@@ -153,11 +153,11 @@ let CharacterWeaponComponent = class CharacterWeaponComponent extends EntityComp
         this.I3r = (t, i) =>
         {
             var e, s;
-            t?.Valid ? (e = t.GetComponent(89); this.vQr(); this.CheckAndHangWeapons(!1), (i ? (this.MQr(0), this) : (this.MQr(0); t = (i = t.GetComponent(225)).HasTag(this.oQr); s = this.Lie.HasTag(this.oQr); this.SyncParagliding(e, t || s), t && !s && (i.RemoveTag(this.oQr); this.Lie.AddTag(this.oQr)), e)).OpenParagliding(!1); this.SoarWing && e.SoarWing && (this.$gl(); this.SoarWing.GetAnimInstance()?.SyncAnimStates(e.SoarWing.GetAnimInstance()))) : this.OpenParagliding(!1)
+            t?.Valid ? (e = t.GetComponent(90); this.vQr(); this.CheckAndHangWeapons(!1), (i ? (this.MQr(0), this) : (this.MQr(0); t = (i = t.GetComponent(227)).HasTag(this.oQr); s = this.Lie.HasTag(this.oQr); this.SyncParagliding(e, t || s), t && !s && (i.RemoveTag(this.oQr); this.Lie.AddTag(this.oQr)), e)).OpenParagliding(!1); this.SoarWing && e.SoarWing && (this.$gl(); this.SoarWing.GetAnimInstance()?.SyncAnimStates(e.SoarWing.GetAnimInstance()))) : this.OpenParagliding(!1)
         };
         this.EQr = (t, i) =>
         {
-            !i || this.ParaglidingIsOpen || this.Entity.GetComponent(193).MoveState !== CharacterUnifiedStateTypes_1.ECharMoveState.Glide || this.OpenParagliding(!0)
+            !i || this.ParaglidingIsOpen || this.Entity.GetComponent(194).MoveState !== CharacterUnifiedStateTypes_1.ECharMoveState.Glide || this.OpenParagliding(!0)
         };
         this.SQr = (t, i) =>
         {
@@ -212,7 +212,7 @@ this.SoarWing?.SkeletalMesh?.GetName()], ["NewClass", t?.GetName()])
             this.AQr()
         };
         this.rc_ = new Set;
-        this.E3y = new Set;
+        this.Ujy = new Set;
         this.mfu = void 0;
         this.$gl = () =>
         {
@@ -259,7 +259,7 @@ this.SoarWing?.SkeletalMesh?.GetName()], ["NewClass", t?.GetName()])
     }
     OnStart()
     {
-        if (this.ActorComp = this.Entity.CheckGetComponent(3); this.oRe = this.Entity.GetComponent(195); this.Lie = this.Entity.GetComponent(225); this.y5r = this.Entity.GetComponent(57); this.I5r = this.Entity.GetComponent(193); this.Xjt = this.ActorComp.CreatureData.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Player; this.zKr = this.Xjt || 4 === this.ActorComp.CreatureData.GetBaseInfo()?.Category.MonsterMatchType || !!ConcomitantWeaponHelper_1.ConcomitantWeaponHelper.GetConcomitantWeaponSubMeshNames(this.Entity); this.iQr = 0; this.AiItemMarkId = 0, !this.ActorComp) return !1;
+        if (this.ActorComp = this.Entity.CheckGetComponent(3); this.oRe = this.Entity.GetComponent(196); this.Lie = this.Entity.GetComponent(227); this.y5r = this.Entity.GetComponent(58); this.I5r = this.Entity.GetComponent(194); this.Xjt = this.ActorComp.CreatureData.GetEntityType() === Protocol_1.Aki.Protocol.kks.zAS; this.zKr = this.Xjt || 4 === this.ActorComp.CreatureData.GetBaseInfo()?.Category.MonsterMatchType || !!ConcomitantWeaponHelper_1.ConcomitantWeaponHelper.GetConcomitantWeaponSubMeshNames(this.Entity); this.iQr = 0; this.AiItemMarkId = 0, !this.ActorComp) return !1;
         this.Sba();
         this.PQr();
         this.xQr();
@@ -656,23 +656,23 @@ this.WeaponEquipInfo.WeaponBreachLevel])
             }
         }
         return this.iQr = i, 0 < this.ActorComp.CreatureData.GetWeaponSkinId() ? this.Lie?.AddTag(skinTag) : this.Lie?.RemoveTag(skinTag);
-        this.I3y(t), !0
+        this.xjy(t), !0
     }
-    I3y(t)
+    xjy(t)
     {
         if (this.Xjt)
         {
-            var i = this.Entity.GetComponent(230);
+            var i = this.Entity.GetComponent(232);
             if (i)
             {
                 var e = new Set(t);
-                for (const s of this.E3y) e.has(s) || (i.RemoveBuff(s, -1, "武器皮肤buff移除", -1n); this.E3y.delete(s));
-                for (const h of e) this.E3y.has(h) || (i.AddBuff(h,
+                for (const s of this.Ujy) e.has(s) || (i.RemoveBuff(s, -1, "武器皮肤buff移除", -1n); this.Ujy.delete(s));
+                for (const h of e) this.Ujy.has(h) || (i.AddBuff(h,
                 {
                     InstigatorId: i.CreatureDataId,
                     PreMessageId: -1n,
                     Reason: "武器皮肤buff添加"
-                }); this.E3y.add(h))
+                }); this.Ujy.add(h))
             }
         }
     }
@@ -934,7 +934,7 @@ this.ActorComp.Actor.GetName()]), !1;
     }
     W7c()
     {
-        return this.I5r?.MoveState === CharacterUnifiedStateTypes_1.ECharMoveState.Soar && 1 !== this.Entity.GetComponent(67)?.CurrentSoarType
+        return this.I5r?.MoveState === CharacterUnifiedStateTypes_1.ECharMoveState.Soar && 1 !== this.Entity.GetComponent(68)?.CurrentSoarType
     }
     UT1()
     {
@@ -1002,6 +1002,6 @@ this.QKr.CharacterWeapons.length], ["Resources", i]);
         this.Lie?.RemoveTag(skinTag)
     }
 };
-CharacterWeaponComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(89)], CharacterWeaponComponent);
+CharacterWeaponComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(90)], CharacterWeaponComponent);
 exports.CharacterWeaponComponent = CharacterWeaponComponent;
 //# sourceMappingURL=CharacterWeaponComponent.js.map

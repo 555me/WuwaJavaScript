@@ -18,6 +18,8 @@ ControllerHolder_1 = require("../Manager/ControllerHolder");
 ModelManager_1 = require("../Manager/ModelManager");
 UiCameraAnimationManager_1 = require("../Module/UiCameraAnimation/UiCameraAnimationManager");
 GravityUtils_1 = require("../Utils/GravityUtils");
+CameraController_Separate_1 = require("./CameraController_Separate");
+CameraController_SeparatePreview_1 = require("./CameraController_SeparatePreview");
 CameraParams_1 = require("./CameraParams");
 CameraUtility_1 = require("./CameraUtility");
 class CameraBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
@@ -44,9 +46,9 @@ class CameraBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
         return this.TmpVector2D2Internal || (this.TmpVector2D2Internal = Vector2D_1.Vector2D.Create());
         this.TmpVector2D2Internal
     }
-    static OnPossess(r)
+    static OnPossess(e)
     {
-        ControllerHolder_1.ControllerHolder.CameraController.OnPossess(r)
+        ControllerHolder_1.ControllerHolder.CameraController.OnPossess(e)
     }
     static GetCameraMode()
     {
@@ -58,21 +60,21 @@ class CameraBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     }
     static GetSequenceCameraActor()
     {
-        return ControllerHolder_1.ControllerHolder.CameraController.MainModel.SequenceCamera.PlayerComponent.GetCurrentLevelSequenceActor()
+        return ControllerHolder_1.ControllerHolder.CameraController.MainModel.SequenceCamera?.GetLevelSequenceActor()
     }
-    static EnterCameraMode(r, e, a, t)
+    static EnterCameraMode(e, r, a, t)
     {
         let o = a;
-        5 === o && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Camera", 106, "EnterCameraMode暂时不支持CurveAsset作为BlendFunction，已自动回退到Linear"); o = 0), ControllerHolder_1.ControllerHolder.CameraController.EnterCameraMode(r, e, o, t)
+        5 === o && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Camera", 106, "EnterCameraMode暂时不支持CurveAsset作为BlendFunction，已自动回退到Linear"); o = 0), ControllerHolder_1.ControllerHolder.CameraController.EnterCameraMode(e, r, o, t)
     }
-    static ExitCameraMode(r, e, a, t)
+    static ExitCameraMode(e, r, a, t)
     {
         let o = a;
-        5 === o && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Camera", 106, "ExitCameraMode暂时不支持CurveAsset作为BlendFunction，已自动回退到Linear"); o = 0), ControllerHolder_1.ControllerHolder.CameraController.ExitCameraMode(r, e, o, t)
+        5 === o && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Camera", 106, "ExitCameraMode暂时不支持CurveAsset作为BlendFunction，已自动回退到Linear"); o = 0), ControllerHolder_1.ControllerHolder.CameraController.ExitCameraMode(e, r, o, t)
     }
-    static SetCameraRotation(r)
+    static SetCameraRotation(e)
     {
-        ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent.SetRotation(r)
+        ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent.SetRotation(e)
     }
     static IsTargetSocketLocationValid()
     {
@@ -90,7 +92,7 @@ class CameraBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     {
         return ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent.CameraRotation.ToUeRotator()
     }
-    static GetFightCameraForward(r)
+    static GetFightCameraForward(e)
     {
         return ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent.CameraForward.ToUeVectorOld()
     }
@@ -98,56 +100,56 @@ class CameraBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     {
         if (ControllerHolder_1.ControllerHolder.CameraController?.MainModel) return ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent.CameraActor
     }
-    static SetFightCameraFollow(r)
+    static SetFightCameraFollow(e)
     {
-        ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent.IsFollowing = r
+        ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent.IsFollowing = e
     }
-    static ApplyCameraModify(r, e, a, t, o, i, n, l, c, C, u, m, s)
+    static ApplyCameraModify(e, r, a, t, o, i, n, l, C, c, u, m, _)
     {
-        CameraUtility_1.CameraUtility.CheckApplyCameraModifyCondition(ModelManager_1.ModelManager.CreatureModel.GetEntityById(u), i, m, (0, puerts_1.$unref)(s)) && ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent.ApplyCameraModify(r, e, a, t, i, n, o, l, c, void 0, C)
+        CameraUtility_1.CameraUtility.CheckApplyCameraModifyCondition(ModelManager_1.ModelManager.CreatureModel.GetEntityById(u), i, m, (0, puerts_1.$unref)(_)) && ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent.ApplyCameraModify(e, r, a, t, i, n, o, l, C, void 0, c)
     }
-    static ForceStopCameraModify(r)
+    static ForceStopCameraModify(e)
     {
-        ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent.ForceStopModify(r)
+        ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent.ForceStopModify(e)
     }
-    static ApplyCameraGuide(r, e, a, t, o, i, n, l, c)
+    static ApplyCameraGuide(e, r, a, t, o, i, n, l, C)
     {
-        CameraBlueprintFunctionLibrary.CacheLookAtVector || (CameraBlueprintFunctionLibrary.CacheLookAtVector = Vector_1.Vector.Create()), CameraBlueprintFunctionLibrary.CacheLookAtVector1 || (CameraBlueprintFunctionLibrary.CacheLookAtVector1 = Vector_1.Vector.Create()), CameraBlueprintFunctionLibrary.CacheLookAtVector.FromUeVector(r);
-        let C = void 0;
-        i.IsNearlyZero(MathUtils_1.MathUtils.KindaSmallNumber) || (CameraBlueprintFunctionLibrary.CacheLookAtVector1.FromUeVector(i); C = CameraBlueprintFunctionLibrary.CacheLookAtVector1), ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent.ApplyCameraGuide(CameraBlueprintFunctionLibrary.CacheLookAtVector, e, a, t, o, C; 0 === n ? void 0 : n, l, c)
+        CameraBlueprintFunctionLibrary.CacheLookAtVector || (CameraBlueprintFunctionLibrary.CacheLookAtVector = Vector_1.Vector.Create()), CameraBlueprintFunctionLibrary.CacheLookAtVector1 || (CameraBlueprintFunctionLibrary.CacheLookAtVector1 = Vector_1.Vector.Create()), CameraBlueprintFunctionLibrary.CacheLookAtVector.FromUeVector(e);
+        let c = void 0;
+        i.IsNearlyZero(MathUtils_1.MathUtils.KindaSmallNumber) || (CameraBlueprintFunctionLibrary.CacheLookAtVector1.FromUeVector(i); c = CameraBlueprintFunctionLibrary.CacheLookAtVector1), ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent.ApplyCameraGuide(CameraBlueprintFunctionLibrary.CacheLookAtVector, r, a, t, o, c; 0 === n ? void 0 : n, l, C)
     }
     static ExitCameraGuide()
     {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 58, "[CameraLookAt] ExitCameraGuide"), ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent.ExitCameraGuide()
     }
-    static EnterCameraExplore(r, e, a, t, o, i, n)
+    static EnterCameraExplore(e, r, a, t, o, i, n)
     {
-        e = UE.KismetMathLibrary.Conv_VectorToVectorDouble(e);
+        r = UE.KismetMathLibrary.Conv_VectorToVectorDouble(r);
         a = UE.KismetMathLibrary.Conv_VectorToVectorDouble(a);
-        ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent.EnterCameraExplore(r, e, a, t, o, i, n)
+        ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent.EnterCameraExplore(e, r, a, t, o, i, n)
     }
-    static ExitCameraExplore(r)
+    static ExitCameraExplore(e)
     {
-        ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent.ExitCameraExplore(r)
+        ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent.ExitCameraExplore(e)
     }
-    static PlayCameraSequence(r, e, a, t, o, i, n, l, c, C, u, m, s, _)
+    static PlayCameraSequence(e, r, a, t, o, i, n, l, C, c, u, m, _, s)
     {
         var d;
-        M = ModelManager_1.ModelManager.CreatureModel.GetEntityById(e);
-        return !!M && !!(d = M.Entity?.GetComponent(3)?.Actor) && !!CameraUtility_1.CameraUtility.CheckCameraSequenceCondition(d, r) && (M = (r = (M.Entity?.GetComponent(44))?.CurrentSkill) ? e : void 0; e = r ? r.SkillId : void 0, ControllerHolder_1.ControllerHolder.CameraController.MainModel.SequenceCamera.PlayerComponent.PlayCameraSequence(a, t, o, d, FNameUtil_1.FNameUtil.GetDynamicFName(i), FNameUtil_1.FNameUtil.GetDynamicFName(n), l, c, C, u, m, s, _, void 0, void 0, M, e))
+        p = ModelManager_1.ModelManager.CreatureModel.GetEntityById(r);
+        return !!p && !!(d = p.Entity?.GetComponent(3)?.Actor) && !!CameraUtility_1.CameraUtility.CheckCameraSequenceCondition(d, e) && (p = (e = (p.Entity?.GetComponent(45))?.CurrentSkill) ? r : void 0; r = e ? e.SkillId : void 0, ControllerHolder_1.ControllerHolder.CameraController.MainModel.SequenceCamera.PlayerComponent.PlayCameraSequence(a, t, o, d, FNameUtil_1.FNameUtil.GetDynamicFName(i), FNameUtil_1.FNameUtil.GetDynamicFName(n), l, C, c, u, m, _, s, void 0, void 0, p, r))
     }
     static GetWidgetCameraActor()
     {
         return ControllerHolder_1.ControllerHolder.CameraController.MainModel.WidgetCamera.DisplayComponent.CineCamera
     }
-    static SetWidgetCameraBlendParams(r, e, a, t, o, i, n, l, c, C, u)
+    static SetWidgetCameraBlendParams(e, r, a, t, o, i, n, l, C, c, u)
     {
         n = UE.KismetMathLibrary.Conv_VectorToVectorDouble(n);
-        ControllerHolder_1.ControllerHolder.CameraController.MainModel.WidgetCamera.BlendComponent.SetBlendParams(r, e, a, t, o, i, n, l, c, C, u)
+        ControllerHolder_1.ControllerHolder.CameraController.MainModel.WidgetCamera.BlendComponent.SetBlendParams(e, r, a, t, o, i, n, l, C, c, u)
     }
-    static PlayCameraOrbital(r, e, a, t, o)
+    static PlayCameraOrbital(e, r, a, t, o)
     {
-        ControllerHolder_1.ControllerHolder.CameraController.MainModel.OrbitalCamera.PlayerComponent.PlayCameraOrbital(r, e, a, t, o)
+        ControllerHolder_1.ControllerHolder.CameraController.MainModel.OrbitalCamera.PlayerComponent.PlayCameraOrbital(e, r, a, t, o)
     }
     static StopCameraOrbital()
     {
@@ -157,9 +159,9 @@ class CameraBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     {
         ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent.ResetArmLengthAndRotation(Rotator_1.Rotator.ZeroRotator)
     }
-    static EnterSequenceDialogue(r)
+    static EnterSequenceDialogue(e)
     {
-        ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent.CameraDialogueController.EnterSequenceDialogue(Vector_1.Vector.Create(r.D_K2_GetActorLocation()))
+        ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent.CameraDialogueController.EnterSequenceDialogue(Vector_1.Vector.Create(e.D_K2_GetActorLocation()))
     }
     static ExitSequenceDialogue()
     {
@@ -169,67 +171,67 @@ class CameraBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     {
         ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent.LoadConfig(), ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent.CameraConfigController.LoadConfig()
     }
-    static SetAimAssistMode(r)
+    static SetAimAssistMode(e)
     {
-        ModelManager_1.ModelManager.CameraModel.MainModel.SetAimAssistMode(r)
+        ModelManager_1.ModelManager.CameraModel.MainModel.SetAimAssistMode(e)
     }
     static IsRoleOnCameraRight()
     {
-        var r = Global_1.Global.BaseCharacter.GetEntityNoBlueprint().GetComponent(1);
-        e = ModelManager_1.ModelManager.CameraModel.MainModel.FightCamera.LogicComponent;
-        return e.CameraRotation.Quaternion(CameraBlueprintFunctionLibrary.TmpQuat), CameraBlueprintFunctionLibrary.TmpQuat.RotateVector(Vector_1.Vector.RightVectorProxy, CameraBlueprintFunctionLibrary.TmpVector), 0 < r.ActorLocationProxy.DotProduct(CameraBlueprintFunctionLibrary.TmpVector) - e.CameraLocation.DotProduct(CameraBlueprintFunctionLibrary.TmpVector)
+        var e = Global_1.Global.BaseCharacter.GetEntityNoBlueprint().GetComponent(1);
+        r = ModelManager_1.ModelManager.CameraModel.MainModel.FightCamera.LogicComponent;
+        return r.CameraRotation.Quaternion(CameraBlueprintFunctionLibrary.TmpQuat), CameraBlueprintFunctionLibrary.TmpQuat.RotateVector(Vector_1.Vector.RightVectorProxy, CameraBlueprintFunctionLibrary.TmpVector), 0 < e.ActorLocationProxy.DotProduct(CameraBlueprintFunctionLibrary.TmpVector) - r.CameraLocation.DotProduct(CameraBlueprintFunctionLibrary.TmpVector)
     }
     static GetIsCameraTargetInScreen()
     {
-        var r = ModelManager_1.ModelManager?.CameraModel?.MainModel.FightCamera?.LogicComponent;
-        return !!r?.IsTargetLocationValid && r.CheckPositionInScreen(r.TargetLocation, r.CameraAdjustController.CheckInScreenMinX, r.CameraAdjustController.CheckInScreenMaxX, r.CameraAdjustController.CheckInScreenMinY, r.CameraAdjustController.CheckInScreenMaxY)
-    }
-    static EnterSpecialGameplayCamera(r)
-    {
         var e = ModelManager_1.ModelManager?.CameraModel?.MainModel.FightCamera?.LogicComponent;
-        if (e) return e.EnterSpecialGameplayCamera(r)
+        return !!e?.IsTargetLocationValid && e.CheckPositionInScreen(e.TargetLocation, e.CameraAdjustController.CheckInScreenMinX, e.CameraAdjustController.CheckInScreenMaxX, e.CameraAdjustController.CheckInScreenMinY, e.CameraAdjustController.CheckInScreenMaxY)
+    }
+    static EnterSpecialGameplayCamera(e)
+    {
+        var r = ModelManager_1.ModelManager?.CameraModel?.MainModel.FightCamera?.LogicComponent;
+        if (r) return r.EnterSpecialGameplayCamera(e)
     }
     static ExitSpecialGameplayCamera()
     {
-        var r = ModelManager_1.ModelManager?.CameraModel?.MainModel.FightCamera?.LogicComponent;
-        r && r.ExitSpecialGameplayCamera()
+        var e = ModelManager_1.ModelManager?.CameraModel?.MainModel.FightCamera?.LogicComponent;
+        e && e.ExitSpecialGameplayCamera()
     }
     static ExitSpecialGameplayCamera2()
     {
-        var r = ModelManager_1.ModelManager?.CameraModel?.MainModel.FightCamera?.LogicComponent;
-        r && r.ExitSpecialGameplayCamera()
+        var e = ModelManager_1.ModelManager?.CameraModel?.MainModel.FightCamera?.LogicComponent;
+        e && e.ExitSpecialGameplayCamera()
     }
-    static SetAimAssistModeByKey(r, e)
+    static SetAimAssistModeByKey(e, r)
     {
-        ModelManager_1.ModelManager.CameraModel?.MainModel.SetAimAssistModeWithKey(r, e)
+        ModelManager_1.ModelManager.CameraModel?.MainModel.SetAimAssistModeWithKey(e, r)
     }
-    static ClearAimAssistModeByKey(r)
+    static ClearAimAssistModeByKey(e)
     {
-        ModelManager_1.ModelManager.CameraModel?.MainModel.ClearAimAssistModeWithKey(r)
+        ModelManager_1.ModelManager.CameraModel?.MainModel.ClearAimAssistModeWithKey(e)
     }
-    static SetSequenceCameraCollisionState(r)
+    static SetSequenceCameraCollisionState(e)
     {
-        var e = ModelManager_1.ModelManager?.CameraModel?.MainModel.SequenceCamera?.PlayerComponent;
-        e && e.SetCameraCollisionState(r)
+        var r = ModelManager_1.ModelManager?.CameraModel?.MainModel.SequenceCamera?.PlayerComponent;
+        r && r.SetCameraCollisionState(e)
     }
-    static SetXRayState(r)
+    static SetXRayState(e)
     {
-        var e = ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera?.LogicComponent?.CameraCollision;
-        e && (e.IsPlayerXRayEnable = r, Log_1.Log.CheckInfo()) && Log_1.Log.Info("Camera", 58, "CameraBlueprintFunctionLibrary SetXRayState", ["isEnable", r])
+        var r = ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera?.LogicComponent?.CameraCollision;
+        r && (r.IsPlayerXRayEnable = e, Log_1.Log.CheckInfo()) && Log_1.Log.Info("Camera", 58, "CameraBlueprintFunctionLibrary SetXRayState", ["isEnable", e])
     }
-    static EnableCameraSpecificLockTarget(r, e)
-    {
-        var a;
-        return ModelManager_1.ModelManager?.CameraModel ? (a = ModelManager_1.ModelManager.CameraModel.MainModel.EnableCameraSpecificLockEntity(r, e), Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 58, "CameraBlueprintFunctionLibrary EnableCameraSpecificLockTarget", ["entityId", r], ["priority", e], ["id", a]), a) : -1
-    }
-    static EnableCameraSpecificLockLocation(r, e)
+    static EnableCameraSpecificLockTarget(e, r)
     {
         var a;
-        return ModelManager_1.ModelManager?.CameraModel ? (r = Vector_1.Vector.Create(r); a = ModelManager_1.ModelManager.CameraModel.MainModel.EnableCameraSpecificLockLocation(r, e), Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 49, "CameraBlueprintFunctionLibrary EnableCameraSpecificLockLocation", ["location", r], ["priority", e], ["id", a]), a) : -1
+        return ModelManager_1.ModelManager?.CameraModel ? (a = ModelManager_1.ModelManager.CameraModel.MainModel.EnableCameraSpecificLockEntity(e, r), Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 58, "CameraBlueprintFunctionLibrary EnableCameraSpecificLockTarget", ["entityId", e], ["priority", r], ["id", a]), a) : -1
     }
-    static DisableCameraSpecificLockOnTarget(r)
+    static EnableCameraSpecificLockLocation(e, r)
     {
-        ModelManager_1.ModelManager?.CameraModel && (ModelManager_1.ModelManager.CameraModel.MainModel.DisableCameraSpecificLockTarget(r), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Camera", 58, "CameraBlueprintFunctionLibrary DisableCameraSpecificLockOnTarget", ["id", r])
+        var a;
+        return ModelManager_1.ModelManager?.CameraModel ? (e = Vector_1.Vector.Create(e); a = ModelManager_1.ModelManager.CameraModel.MainModel.EnableCameraSpecificLockLocation(e, r), Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 49, "CameraBlueprintFunctionLibrary EnableCameraSpecificLockLocation", ["location", e], ["priority", r], ["id", a]), a) : -1
+    }
+    static DisableCameraSpecificLockOnTarget(e)
+    {
+        ModelManager_1.ModelManager?.CameraModel && (ModelManager_1.ModelManager.CameraModel.MainModel.DisableCameraSpecificLockTarget(e), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Camera", 58, "CameraBlueprintFunctionLibrary DisableCameraSpecificLockOnTarget", ["id", e])
     }
     static IsCameraSpecificLockEnable()
     {
@@ -237,65 +239,101 @@ class CameraBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     }
     static GetCameraSpecificLockEntityId()
     {
-        var r = ModelManager_1.ModelManager?.CameraModel?.MainModel.GetCameraSpecificLockTarget();
-        return r && 0 === r.Type ? r.EntityId : -1
+        var e = ModelManager_1.ModelManager?.CameraModel?.MainModel.GetCameraSpecificLockTarget();
+        return e && 0 === e.Type ? e.EntityId : -1
     }
     static EnableSoftLockCamera()
     {
-        var r;
-        return ModelManager_1.ModelManager?.CameraModel ? (r = ModelManager_1.ModelManager.CameraModel.MainModel.EnableSoftLock("Bp EnableSoftLockCamera1"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 58, "CameraBlueprintFunctionLibrary EnableSoftLockCamera", ["handle", r]), r) : -1
+        var e;
+        return ModelManager_1.ModelManager?.CameraModel ? (e = ModelManager_1.ModelManager.CameraModel.MainModel.EnableSoftLock("Bp EnableSoftLockCamera1"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 58, "CameraBlueprintFunctionLibrary EnableSoftLockCamera", ["handle", e]), e) : -1
     }
-    static DisableSoftLockCamera(r)
+    static DisableSoftLockCamera(e)
     {
-        ModelManager_1.ModelManager?.CameraModel && (ModelManager_1.ModelManager.CameraModel.MainModel.DisableSoftLock(r, "Bp DisableSoftLockCamera"), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Camera", 58, "CameraBlueprintFunctionLibrary DisableSoftLockCamera", ["handle", r])
+        ModelManager_1.ModelManager?.CameraModel && (ModelManager_1.ModelManager.CameraModel.MainModel.DisableSoftLock(e, "Bp DisableSoftLockCamera"), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Camera", 58, "CameraBlueprintFunctionLibrary DisableSoftLockCamera", ["handle", e])
     }
-    static SetCameraGravityMode(r, e)
+    static SetCameraGravityMode(e, r)
     {
         var a = ModelManager_1.ModelManager?.CameraModel?.MainModel.FightCamera?.LogicComponent;
-        a?.Valid && (CameraBlueprintFunctionLibrary.TmpVector.DeepCopy(e ?? Vector_1.Vector.DownVectorProxy); a.SetCameraGravityMode(r, CameraBlueprintFunctionLibrary.TmpVector))
+        a?.Valid && (CameraBlueprintFunctionLibrary.TmpVector.DeepCopy(r); a.SetCameraGravityMode(e, CameraBlueprintFunctionLibrary.TmpVector))
     }
     static GetCameraGravityMode()
     {
-        var r = ModelManager_1.ModelManager?.CameraModel?.MainModel.FightCamera?.LogicComponent;
-        return r?.Valid ? r.GravityMode : 0
+        var e = ModelManager_1.ModelManager?.CameraModel?.MainModel.FightCamera?.LogicComponent;
+        return e?.Valid ? e.GravityMode : 0
     }
     static GetCameraGravityDirect()
     {
-        var r = ModelManager_1.ModelManager?.CameraModel?.MainModel.FightCamera?.LogicComponent;
-        return r?.Valid ? r.GravityDirect.ToUeVector() : Vector_1.Vector.DownVectorDouble
+        var e = ModelManager_1.ModelManager?.CameraModel?.MainModel.FightCamera?.LogicComponent;
+        return e?.Valid ? e.GravityDirect.ToUeVector() : Vector_1.Vector.DownVectorDouble
     }
     static GetCameraGravityUp()
     {
-        var r = ModelManager_1.ModelManager?.CameraModel?.MainModel.FightCamera?.LogicComponent;
-        return r?.Valid ? r.GravityUp.ToUeVector() : Vector_1.Vector.UpVectorDouble
+        var e = ModelManager_1.ModelManager?.CameraModel?.MainModel.FightCamera?.LogicComponent;
+        return e?.Valid ? e.GravityUp.ToUeVector() : Vector_1.Vector.UpVectorDouble
     }
     static GetCameraRotationInGravity()
     {
-        var r = ModelManager_1.ModelManager?.CameraModel?.MainModel.FightCamera?.LogicComponent;
-        return r?.Valid ? r.CameraRotationInGravity.ToUeRotator() : Rotator_1.Rotator.ZeroRotator
+        var e = ModelManager_1.ModelManager?.CameraModel?.MainModel.FightCamera?.LogicComponent;
+        return e?.Valid ? e.CameraRotationInGravity.ToUeRotator() : Rotator_1.Rotator.ZeroRotator
     }
     static GetPlayerLocationInGravity()
     {
-        var r = ModelManager_1.ModelManager?.CameraModel?.MainModel.FightCamera?.LogicComponent;
-        return r?.Valid ? r.PlayerLocationInGravity.ToUeVector() : Vector_1.Vector.ZeroVectorDouble
+        var e = ModelManager_1.ModelManager?.CameraModel?.MainModel.FightCamera?.LogicComponent;
+        return e?.Valid ? e.PlayerLocationInGravity.ToUeVector() : Vector_1.Vector.ZeroVectorDouble
     }
     static GetPlayerRotatorInGravity()
     {
-        var r = ModelManager_1.ModelManager?.CameraModel?.MainModel.FightCamera?.LogicComponent;
-        return r?.Valid ? r.PlayerRotatorInGravity.ToUeRotator() : Rotator_1.Rotator.ZeroRotator
+        var e = ModelManager_1.ModelManager?.CameraModel?.MainModel.FightCamera?.LogicComponent;
+        return e?.Valid ? e.PlayerRotatorInGravity.ToUeRotator() : Rotator_1.Rotator.ZeroRotator
     }
-    static InitSeparateCamera(r, e, a, t)
+    static InitSeparateCamera(e, r, a, t)
     {
-        ModelManager_1.ModelManager?.CameraModel && ControllerHolder_1.ControllerHolder.CameraController.GetSeparateCameraModel(r) && (CameraBlueprintFunctionLibrary.TmpVector2D1.FromUeVector2D(e), CameraBlueprintFunctionLibrary.TmpVector2D2.FromUeVector2D(a), r !== CameraParams_1.MAIN_CAMERA && (e = ControllerHolder_1.ControllerHolder.CameraController.GetSeparateCameraModel(CameraParams_1.MAIN_CAMERA); CameraBlueprintFunctionLibrary.TmpVector2D1.X = MathUtils_1.MathUtils.Clamp(e.SeparateCameraLayout.CurrentViewSize.X, 0, 1); CameraBlueprintFunctionLibrary.TmpVector2D2.X = MathUtils_1.MathUtils.Clamp(1 - e.SeparateCameraLayout.CurrentViewSize.X, 0, 1)), ControllerHolder_1.ControllerHolder.CameraController.InitSeparateCamera(r, CameraBlueprintFunctionLibrary.TmpVector2D1, CameraBlueprintFunctionLibrary.TmpVector2D2, t, !1))
+        ModelManager_1.ModelManager?.CameraModel && ControllerHolder_1.ControllerHolder.CameraController.GetSeparateCameraModel(e) && (CameraBlueprintFunctionLibrary.TmpVector2D1.FromUeVector2D(r), CameraBlueprintFunctionLibrary.TmpVector2D2.FromUeVector2D(a), e !== CameraParams_1.MAIN_CAMERA && (r = ControllerHolder_1.ControllerHolder.CameraController.GetSeparateCameraModel(CameraParams_1.MAIN_CAMERA); CameraBlueprintFunctionLibrary.TmpVector2D1.X = MathUtils_1.MathUtils.Clamp(r.SeparateCameraLayout.CurrentViewSize.X, 0, 1); CameraBlueprintFunctionLibrary.TmpVector2D2.X = MathUtils_1.MathUtils.Clamp(1 - r.SeparateCameraLayout.CurrentViewSize.X, 0, 1)), ControllerHolder_1.ControllerHolder.CameraController.InitSeparateCamera(e, CameraBlueprintFunctionLibrary.TmpVector2D1, CameraBlueprintFunctionLibrary.TmpVector2D2, t, !1))
     }
-    static FadeSeparateCamera(r, e, a, t, o, i)
+    static CreateSequenceSeparateCamera(e, r, a, t)
     {
-        ModelManager_1.ModelManager?.CameraModel && ControllerHolder_1.ControllerHolder.CameraController.GetSeparateCameraModel(r) && (CameraBlueprintFunctionLibrary.TmpVector2D1.FromUeVector2D(a), CameraBlueprintFunctionLibrary.TmpVector2D2.FromUeVector2D(t), ControllerHolder_1.ControllerHolder.CameraController.FadeSeparateCamera(r, e, CameraBlueprintFunctionLibrary.TmpVector2D1, CameraBlueprintFunctionLibrary.TmpVector2D2, o, i))
+        return CameraController_Separate_1.SequenceSeparateCameraController.CreateSequenceSeparateCamera(e, r, a, t)
     }
-    static SetOcclusionDitherState(r)
+    static UpdateSequenceSeparateCamera(e, r)
     {
-        var e = ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera?.LogicComponent?.CameraCollision;
-        e && (e.IsActiveOcclusionDither = r, Log_1.Log.CheckInfo()) && Log_1.Log.Info("Camera", 106, "CameraBlueprintFunctionLibrary SetOcclusionDitherState12", ["isEnable", r])
+        CameraController_Separate_1.SequenceSeparateCameraController.UpdateSequenceSeparateCamera(e, r)
+    }
+    static DestroySequenceSeparateCamera(e)
+    {
+        CameraController_Separate_1.SequenceSeparateCameraController.DestroySequenceSeparateCamera(e)
+    }
+    static UpdateSequenceMainCamera(e)
+    {
+        CameraController_Separate_1.SequenceSeparateCameraController.UpdateSequenceMainCamera(e)
+    }
+    static ResetSequenceMainCamera()
+    {
+        CameraController_Separate_1.SequenceSeparateCameraController.ResetSequenceMainCamera()
+    }
+    static BeginSequenceSeparateCameraEditorPreview(e)
+    {
+        return CameraController_SeparatePreview_1.SequenceSeparateCameraPreviewController.BeginEditorPreview(e)
+    }
+    static PrepareSequenceMainCameraEditorPreview(e, r)
+    {
+        return CameraController_SeparatePreview_1.SequenceSeparateCameraPreviewController.PrepareEditorPreviewMainCamera(e, r)
+    }
+    static PrepareSequenceSeparateCameraEditorPreview(e, r, a)
+    {
+        return CameraController_SeparatePreview_1.SequenceSeparateCameraPreviewController.PrepareEditorPreviewSeparateCamera(e, r, a)
+    }
+    static EndSequenceSeparateCameraEditorPreview(e; r = !1)
+    {
+        CameraController_SeparatePreview_1.SequenceSeparateCameraPreviewController.EndEditorPreview(e, r)
+    }
+    static FadeSeparateCamera(e, r, a, t, o, i)
+    {
+        ModelManager_1.ModelManager?.CameraModel && ControllerHolder_1.ControllerHolder.CameraController.GetSeparateCameraModel(e) && (CameraBlueprintFunctionLibrary.TmpVector2D1.FromUeVector2D(a), CameraBlueprintFunctionLibrary.TmpVector2D2.FromUeVector2D(t), ControllerHolder_1.ControllerHolder.CameraController.FadeSeparateCamera(e, r, CameraBlueprintFunctionLibrary.TmpVector2D1, CameraBlueprintFunctionLibrary.TmpVector2D2, o, i))
+    }
+    static SetOcclusionDitherState(e)
+    {
+        var r = ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera?.LogicComponent?.CameraCollision;
+        r && (r.IsActiveOcclusionDither = e, Log_1.Log.CheckInfo()) && Log_1.Log.Info("Camera", 106, "CameraBlueprintFunctionLibrary SetOcclusionDitherState12", ["isEnable", e])
     }
 }
 CameraBlueprintFunctionLibrary.CacheLookAtVector = void 0;

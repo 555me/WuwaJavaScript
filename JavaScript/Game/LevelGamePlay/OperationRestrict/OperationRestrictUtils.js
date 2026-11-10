@@ -226,7 +226,7 @@ class OperationRestrictUtils
     }
     static SetSwitchTeamRoleRestrict(t)
     {
-        this.f0y(-1697149502, t)
+        this.YSy(-1697149502, t)
     }
     static SetMoveRestrictByDisableMoveOption(t)
     {
@@ -236,9 +236,9 @@ class OperationRestrictUtils
     }
     static hYc(t, e)
     {
-        this.f0y(t, e)
+        this.YSy(t, e)
     }
-    static f0y(t, e)
+    static YSy(t, e)
     {
         var i = ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
         FormationDataController_1.FormationDataController.IsPlayerExist(i) ? e ? FormationDataController_1.FormationDataController.HasPlayerTag(i, t, !0) || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelEvent", 40, "[OperationRestrictUtils.SetPlayerRestrictTag] 添加Tag", ["TagName", GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(t)]), FormationDataController_1.FormationDataController.AddPlayerTag(i, t)) : FormationDataController_1.FormationDataController.HasPlayerTag(i, t, !0) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelEvent", 40, "[OperationRestrictUtils.SetPlayerRestrictTag] 删除Tag", ["TagName", GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(t)]), FormationDataController_1.FormationDataController.RemovePlayerTag(i, t)) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 40, "[OperationRestrictUtils.SetPlayerRestrictTag] 找不到当前玩家", ["PlayerId", i], ["TagName", GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(t)])

@@ -56,11 +56,11 @@ class SlidingBlocksController extends ControllerBase_1.ControllerBase
     }
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(16725; this.NJC), Net_1.Net.Register(23738; this.VJC)
+        Net_1.Net.Register(21465; this.NJC), Net_1.Net.Register(23761; this.VJC)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(16725), Net_1.Net.UnRegister(23738)
+        Net_1.Net.UnRegister(21465), Net_1.Net.UnRegister(23761)
     }
     static zCp(o)
     {
@@ -71,7 +71,7 @@ class SlidingBlocksController extends ControllerBase_1.ControllerBase
             d9n: e ?? 0,
             C9n: MathUtils_1.MathUtils.BigIntToLong(i.TreeIncId),
             b5n: i.NodeId
-        }), Net_1.Net.Call(24150, e; e =>
+        }), Net_1.Net.Call(15216, e; e =>
         {
             o?.()
         })) : Log_1.Log.CheckError() && Log_1.Log.Error("SlidingBlocks", 19, "RequestToPlayMainLineSequence:Context为空")
@@ -126,7 +126,7 @@ class SlidingBlocksController extends ControllerBase_1.ControllerBase
                 case 4:
                     SlidingBlocksController.vxp(a), SlidingBlocksController.yxp(a)
             }
-            "Endless" === a.PlayMode && (e = !a.Targets?.length || (l = a.Targets[0].Score, a.Score >= l)), o ? (l = a.Context) ? (r = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTreeOwnerId(l.TreeIncId), (n = Protocol_1.Aki.Protocol.kIC.create()).d9n = r ?? 0; n.C9n = MathUtils_1.MathUtils.BigIntToLong(l.TreeIncId); n.b5n = l.NodeId; n.ulu = e; n.SMs = t.GameData.Score, Net_1.Net.Call(16244, n; e =>
+            "Endless" === a.PlayMode && (e = !a.Targets?.length || (l = a.Targets[0].Score, a.Score >= l)), o ? (l = a.Context) ? (r = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTreeOwnerId(l.TreeIncId), (n = Protocol_1.Aki.Protocol.kIC.create()).d9n = r ?? 0; n.C9n = MathUtils_1.MathUtils.BigIntToLong(l.TreeIncId); n.b5n = l.NodeId; n.ulu = e; n.SMs = t.GameData.Score, Net_1.Net.Call(28527, n; e =>
             {
                 e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && (e = ConfigManager_1.ConfigManager.ErrorCodeConfig.GetTextByErrorId(e.BEs), Log_1.Log.CheckError()) && Log_1.Log.Error("GeneralLogicTree", 19, e)
             })) : Log_1.Log.CheckError() && Log_1.Log.Error("SlidingBlocks", 19, "SendGameEnd:Context为空", ["reason", i]) : (a.ServerData.IsWin = !1, t.SwitchStage(4))
@@ -221,7 +221,7 @@ class SlidingBlocksController extends ControllerBase_1.ControllerBase
     static uLC(e)
     {
         var e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e);
-        return !(!e || !e.IsInit || !(e = e.Entity?.GetComponent(181)) || e.IsPlaying())
+        return !(!e || !e.IsInit || !(e = e.Entity?.GetComponent(182)) || e.IsPlaying())
     }
     static aLC(e)
     {
@@ -476,7 +476,7 @@ class SlidingBlocksController extends ControllerBase_1.ControllerBase
         var o = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e.SequenceEntityPbDataId);
         if (!o) return Log_1.Log.CheckError() && Log_1.Log.Error("SlidingBlocks", 19, "PlaySequenceOnMainLineMode:找不到对应的Entity", ["pbDataId", e.SequenceEntityPbDataId]), !1;
         o.IsInit || (SlidingBlocksController.ELC = new CustomPromise_1.CustomPromise, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AddEntity; this.GUe), await SlidingBlocksController.ELC.Promise, EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AddEntity; this.GUe));
-        const i = o.Entity?.GetComponent(181);
+        const i = o.Entity?.GetComponent(182);
         if (!i) return Log_1.Log.CheckError() && Log_1.Log.Error("SlidingBlocks", 19, "PlaySequenceOnMainLineMode:找不到sceneItemReferenceComponent", ["pbDataId", e.SequenceEntityPbDataId]), !1;
         const t = new CustomPromise_1.CustomPromise;
         var l = TimerSystem_1.TimerSystem.Forever(() =>
@@ -484,7 +484,7 @@ class SlidingBlocksController extends ControllerBase_1.ControllerBase
             i.AllActorReady && t.SetResult()
         }, 1e3);
         await t.Promise, TimerSystem_1.TimerSystem.Remove(l);
-        const r = o.Entity?.GetComponent(225);
+        const r = o.Entity?.GetComponent(227);
         if (!r) return Log_1.Log.CheckError() && Log_1.Log.Error("SlidingBlocks", 19, "PlaySequenceOnMainLineMode:找不到sceneItemTagComponent", ["pbDataId", e.SequenceEntityPbDataId]), !1;
         SlidingBlocksController.zCp();
         const n = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e.SequenceEntityInitState);

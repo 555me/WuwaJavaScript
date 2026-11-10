@@ -45,8 +45,8 @@ let CharacterSkillCdComponent = class CharacterSkillCdComponent extends BaseSkil
     OnInit()
     {
         return super.OnInit();
-        this.cBe = this.Entity.CheckGetComponent(44);
-        this.Bzr = this.Entity.CheckGetComponent(190);
+        this.cBe = this.Entity.CheckGetComponent(45);
+        this.Bzr = this.Entity.CheckGetComponent(191);
         this.fZo = ModelManager_1.ModelManager.SkillCdModel.GetCurWorldSkillCdData();
         this.qzr = new Map;
         this.TGn = new Map;
@@ -62,11 +62,13 @@ let CharacterSkillCdComponent = class CharacterSkillCdComponent extends BaseSkil
         }
         if (this.uIl(), GlobalData_1.GlobalData.IsPlayInEditor)
             for (const i of this.qzr.values()) i.CheckConfigValid();
-        return EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnChangeRoleCoolDownChanged; this.Arn), !0
+        return EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnChangeRoleCoolDownChanged; this.Arn);
+        this.cBe?.AddSkillTableChangeListener(this), !0
     }
     OnEnd()
     {
         super.OnEnd();
+        this.cBe?.RemoveSkillTableChangeListener(this);
         for (const t of this.qzr.values()) t.ClearCdTags(this.Entity.Id);
         return this.fZo && (this.fZo.RemoveEntity(this.Entity); this.fZo = void 0), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnChangeRoleCoolDownChanged; this.Arn), !0
     }
@@ -99,6 +101,12 @@ let CharacterSkillCdComponent = class CharacterSkillCdComponent extends BaseSkil
     ResetMultiSkills(t)
     {
         this.EZo.ResetMultiSkills(t)
+    }
+    OnSkillIdsChanged(t)
+    {
+        var e;
+        i = ModelManager_1.ModelManager.CharacterModel.GetHandleByEntity(this.Entity);
+        for (const r of t) this.qzr.has(r) || (e = this.cBe.GetSkillInfo(r)) && this.InitSkillCdBySkillInfo(r, e)?.InitCdTags(i)
     }
     InitSkillCdBySkillInfo(e, i)
     {
@@ -171,9 +179,9 @@ let CharacterSkillCdComponent = class CharacterSkillCdComponent extends BaseSkil
         if (this.HasModifyCdEffect)
             for (const n of this.BuffComp.BuffEffectManager.FilterById(49)) this.Hoa(n, e, i) && (0 === n.ModifyType || 2 === n.ModifyType ? r += n.ModifyValue : 1 === n.ModifyType && (o *= n.ModifyValue));
         var s = ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(ModelManager_1.ModelManager.CreatureModel.GetPlayerId());
-        if ((s?.GetComponent(227))?.HasModifyCdEffect)
+        if ((s?.GetComponent(229))?.HasModifyCdEffect)
         {
-            s = s?.GetComponent(230);
+            s = s?.GetComponent(232);
             if (s)
                 for (const l of s.BuffEffectManager.FilterById(49)) this.Hoa(l, e, i) && (0 === l.ModifyType || 2 === l.ModifyType ? r += l.ModifyValue : 1 === l.ModifyType && (o *= l.ModifyValue))
         }
@@ -198,10 +206,10 @@ this.Entity.Id], ["limitCount", e], ["skillID", t]), !1)
     ResetCdDelayTime(t)
     {
         var e = this.qzr.get(t);
-        return e ? (e.ResetDelayCd() && ((e = Protocol_1.Aki.Protocol.qe_.create()).r5n = t, CombatMessage_1.CombatNet.Send(24695; this.Entity, e); this.EZo?.ResetMultiSkills(t, !0)), !0) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "修改CD不生效，该技能不记录CD", ["EntityId";
+        return e ? (e.ResetDelayCd() && ((e = Protocol_1.Aki.Protocol.qe_.create()).r5n = t, CombatMessage_1.CombatNet.Send(25432; this.Entity, e); this.EZo?.ResetMultiSkills(t, !0)), !0) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "修改CD不生效，该技能不记录CD", ["EntityId";
 this.Entity.Id], ["skillID", t]), !1)
     }
 };
-CharacterSkillCdComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(228)], CharacterSkillCdComponent);
+CharacterSkillCdComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(230)], CharacterSkillCdComponent);
 exports.CharacterSkillCdComponent = CharacterSkillCdComponent;
 //# sourceMappingURL=CharacterSkillCdComponent.js.map

@@ -176,6 +176,6 @@ this.u1t.GetCreatureDataId()], ["tagId", t], ["tagName", GameplayTagUtils_1.Game
         return !1
     }
 };
-LevelTagComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(216)], LevelTagComponent);
+LevelTagComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(218)], LevelTagComponent);
 exports.LevelTagComponent = LevelTagComponent;
 //# sourceMappingURL=LevelTagComponent.js.map

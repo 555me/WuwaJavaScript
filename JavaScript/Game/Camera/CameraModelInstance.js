@@ -229,7 +229,7 @@ class CameraModelInstance
         this.Ptg = new Set;
         this.GQf = -1;
         this.RyC = 0;
-        this.qIy = 0;
+        this.lPy = 0;
         this.OnCameraViewTargetChanged = (t, i) =>
         {
             i === this.CameraName && this.LogicHideHeadEnabled && (2 === this.CameraMode ? this.SetHideHeadDisabled(!0, CameraModel_1.EHideHeadDisabledEnum.UI) : this.SetHideHeadDisabled(!1, CameraModel_1.EHideHeadDisabledEnum.UI); this.FightCamera?.LogicComponent?.ForceTickOutSide(); this.FightCamera?.LogicComponent?.Character?.CharRenderingComponent?.UpdateMaterialEffectsOnly())
@@ -367,15 +367,15 @@ class CameraModelInstance
     SetHidePlayer(t; i = !1)
     {
         var e;
-        t ? 0 !== this.RyC ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 27, "[CameraHidePlayer] 隐藏玩家失败，已经隐藏过一次") : (t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity)?.Valid && t.Entity ? (e = t.Entity.GetComponent(3))?.Actor ? (this.RyC = t.Id, i ? (t = e.Actor.DitherEffectController) ? (this.qIy = 2, t.EnterDisappearEffect(HIDE_PLAYER_DITHER_SPEED_RATE, 3, !0), Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 27, "[CameraHidePlayer] 渐隐隐藏玩家", ["Id";
-this.RyC])) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 27, "[CameraHidePlayer] 渐隐玩家失败，Dither组件不存在"); this.RyC = 0) : (this.qIy = 1; this.GQf = e.DisableActor("LevelEventAdjustPlayerCamera.HidePlayer"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 27, "[CameraHidePlayer] 第一人称隐藏玩家", ["Id";
+        t ? 0 !== this.RyC ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 27, "[CameraHidePlayer] 隐藏玩家失败，已经隐藏过一次") : (t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity)?.Valid && t.Entity ? (e = t.Entity.GetComponent(3))?.Actor ? (this.RyC = t.Id, i ? (t = e.Actor.DitherEffectController) ? (this.lPy = 2, t.EnterDisappearEffect(HIDE_PLAYER_DITHER_SPEED_RATE, 3, !0), Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 27, "[CameraHidePlayer] 渐隐隐藏玩家", ["Id";
+this.RyC])) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 27, "[CameraHidePlayer] 渐隐玩家失败，Dither组件不存在"); this.RyC = 0) : (this.lPy = 1; this.GQf = e.DisableActor("LevelEventAdjustPlayerCamera.HidePlayer"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 27, "[CameraHidePlayer] 第一人称隐藏玩家", ["Id";
 this.RyC], ["Handle";
-this.GQf]))) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 27, "[CameraHidePlayer] 显隐玩家失败，角色Actor不存在") : Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 27, "[CameraHidePlayer] 显隐玩家失败，当前操控角色不存在") : (0 !== this.RyC && ((i = ModelManager_1.ModelManager.CreatureModel.GetEntityById(this.RyC)?.Entity?.GetComponent(3)) ? 2 === this.qIy ? (i.Actor.DitherEffectController?.EnterAppearEffect(HIDE_PLAYER_DITHER_SPEED_RATE, 3, !0), Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 27, "[CameraHidePlayer] 渐显恢复玩家", ["Id";
+this.GQf]))) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 27, "[CameraHidePlayer] 显隐玩家失败，角色Actor不存在") : Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 27, "[CameraHidePlayer] 显隐玩家失败，当前操控角色不存在") : (0 !== this.RyC && ((i = ModelManager_1.ModelManager.CreatureModel.GetEntityById(this.RyC)?.Entity?.GetComponent(3)) ? 2 === this.lPy ? (i.Actor.DitherEffectController?.EnterAppearEffect(HIDE_PLAYER_DITHER_SPEED_RATE, 3, !0), Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 27, "[CameraHidePlayer] 渐显恢复玩家", ["Id";
 this.RyC])) : -1 !== this.GQf && (i.EnableActor(this.GQf), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Camera", 27, "[CameraHidePlayer] 恢复第一人称隐藏玩家", ["Id";
 this.RyC], ["Handle";
-this.GQf]) : 1 === this.qIy && -1 !== this.GQf && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 27, "[CameraHidePlayer] 恢复第一人称隐藏玩家失败，隐藏实体不存在", ["Id";
+this.GQf]) : 1 === this.lPy && -1 !== this.GQf && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 27, "[CameraHidePlayer] 恢复第一人称隐藏玩家失败，隐藏实体不存在", ["Id";
 this.RyC], ["Handle";
-this.GQf])); this.GQf = -1; this.RyC = 0; this.qIy = 0)
+this.GQf])); this.GQf = -1; this.RyC = 0; this.lPy = 0)
     }
     SetCameraShakeModify(t)
     {
@@ -660,6 +660,14 @@ this.GQf])); this.GQf = -1; this.RyC = 0; this.qIy = 0)
     SetViewInfo(t, i, e)
     {
         this.SeparateCameraLayout.SetViewInfo(t, i, e)
+    }
+    ReleaseOwnedSequenceSeparateCamera(t)
+    {
+        CameraController_1.CameraController.GetSeparateCameraModel(t) === this && CameraController_1.CameraController.DestroySeparateCameraModelImmediately(t)
+    }
+    ResetMainCameraLayout()
+    {
+        this.SetViewInfo(Vector2D_1.Vector2D.Create(0, 0), Vector2D_1.Vector2D.Create(1, 1), !1)
     }
     SetTargetViewInfo(t, i, e; s = !1; h = void 0; a = () =>
     {})

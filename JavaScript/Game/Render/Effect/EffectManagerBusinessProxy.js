@@ -33,7 +33,7 @@ class EffectManagerBusinessProxy
         };
         this.BJe = (e, t, s) =>
         {
-            this.d1r && e === this.C1r && this.d1r.GetComponent(45)?.HasSkillGenre(t, 3) && (this.c1r.Start(); this.m1r.forEach(e =>
+            this.d1r && e === this.C1r && this.d1r.GetComponent(46)?.HasSkillGenre(t, 3) && (this.c1r.Start(); this.m1r.forEach(e =>
             {
                 EffectSystem_1.EffectSystem.IsValid(e) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderEffect", 26, "Effect Recycled By Burst", ["path", EffectSystem_1.EffectSystem.GetPath(e)]), EffectSystem_1.EffectSystem.StopEffectById(e, "[EffectManagerBusinessProxy.OnCharUseSkill]", !0))
             }); this.c1r.Stop())

@@ -32,7 +32,7 @@ class TowerVariationView extends UiTickViewBase_1.UiTickViewBase
         this._fe = !0;
         this.y2t = void 0;
         this.gLt = void 0;
-        this.gfy = void 0;
+        this.Ypy = void 0;
         this.CRo = [];
         this.YDo = () =>
         {
@@ -83,7 +83,7 @@ this.zDo]]
         var e = !ModelManager_1.ModelManager.TowerModel.GetOverLockHasShow();
         r = ModelManager_1.ModelManager.TowerModel.GetDifficultyIsClear(TowerData_1.VARIATION_RISK_DIFFICULTY);
         e && r && this.GetItem(8)?.SetUIActive(!0);
-        this.ffy()
+        this.zpy()
     }
     OnBeforeDestroy()
     {
@@ -105,7 +105,7 @@ this.zDo]]
             e = new TowerAreaItem_1.TowerAreaItem;
             return this.CRo.push(e), e.CreateThenShowByResourceIdAsync(1 === t ? "UiItem_DailyTowerLevelRedItem" : "UiItem_DailyTowerLevelItem", o)
         }, Promise.resolve());
-        this.gfy = new ShareBtnItem_1.ShareBtnItem, await this.gfy.CreateThenShowByActorAsync(this.GetItem(12).GetOwner())
+        this.Ypy = new ShareBtnItem_1.ShareBtnItem, await this.Ypy.CreateThenShowByActorAsync(this.GetItem(12).GetOwner())
     }
     OnStart()
     {
@@ -123,9 +123,9 @@ this.zDo]]
         for (let e = 0; e < this.CRo.length; e++) this.CRo[e].Refresh(r[e]);
         this._rm()
     }
-    ffy()
+    zpy()
     {
-        if (this.gfy)
+        if (this.Ypy)
         {
             let e = 0;
             var r, t;
@@ -133,7 +133,7 @@ this.zDo]]
             i = ModelManager_1.ModelManager.TowerModel.GetDifficultyAllAreaFirstFloor(TowerData_1.VARIATION_RISK_DIFFICULTY);
             for (const a of o) i[a] && (t = ConfigManager_1.ConfigManager.TowerClimbConfig.GetTowerInfo(i[a]); r = ModelManager_1.ModelManager.TowerModel.GetAreaAllStars(t.Difficulty, t.AreaNum); t = ModelManager_1.ModelManager.TowerModel.GetAreaStars(t.Difficulty, t.AreaNum); e = r <= t ? e + 1 : e);
             o = e >= o.length;
-            this.gfy?.SetUiActive(o), o && (this.gfy.SetShareActionId(14); this.gfy.SetClickCallBack(() =>
+            this.Ypy?.SetUiActive(o), o && (this.Ypy.SetShareActionId(14); this.Ypy.SetClickCallBack(() =>
             {
                 UiManager_1.UiManager.OpenView("PhotoSaveView",
                 {

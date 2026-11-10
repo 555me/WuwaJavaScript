@@ -24,7 +24,7 @@ class QuestTreeConfig extends ConfigBase_1.ConfigBase
     {
         return !(this.w9m = void 0)
     }
-    GsS()
+    UfS()
     {
         if (!this.w9m)
         {
@@ -73,7 +73,7 @@ class QuestTreeConfig extends ConfigBase_1.ConfigBase
     }
     GetCustomGotoConfigByQuestIdAndType(e, r, o)
     {
-        e = this.GsS().get(e)?.get(r);
+        e = this.UfS().get(e)?.get(r);
         if (e) return e.get(o) || e.get(1)
     }
     GetAllCustomGotoConfig()

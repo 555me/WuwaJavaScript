@@ -66,7 +66,7 @@ class FormationItem extends BattleChildView_1.BattleChildView
         this.xat = void 0;
         this.wat = !1;
         this.Bat = !1;
-        this.cuS = 0;
+        this.kSS = 0;
         this.bat = !1;
         this.yoh = !1;
         this.rxl = !1;
@@ -121,7 +121,7 @@ class FormationItem extends BattleChildView_1.BattleChildView
         {
             t === this.EntityId && this.Oat()
         };
-        this.SgM = t =>
+        this.TBM = t =>
         {
             t === this.EntityId && this.Jat()
         };
@@ -188,17 +188,17 @@ class FormationItem extends BattleChildView_1.BattleChildView
     }
     Ore()
     {
-        this.GetExtendToggle(0).OnPointDownCallBack.Bind(this.Kat), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiElementEnergyChanged; this.o$e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiEnergyChanged; this.Trc), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiRoleHeadChanged; this.SgM), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiElementHideTagChanged; this.r$e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiHealthChanged; this.hXe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiShieldChanged; this.u$e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiQteEnableTagChanged; this.s$e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiDeadTagChanged; this.RefreshQteActive), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiQteCdTagChanged; this.RefreshQteActive), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharInQteChanged; this.RefreshQteActive), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBattleStateChanged; this.RefreshQteActive), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBattleLinkStatusChanged; this.Eoh)
+        this.GetExtendToggle(0).OnPointDownCallBack.Bind(this.Kat), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiElementEnergyChanged; this.o$e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiEnergyChanged; this.Trc), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiRoleHeadChanged; this.TBM), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiElementHideTagChanged; this.r$e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiHealthChanged; this.hXe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiShieldChanged; this.u$e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiQteEnableTagChanged; this.s$e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiDeadTagChanged; this.RefreshQteActive), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiQteCdTagChanged; this.RefreshQteActive), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharInQteChanged; this.RefreshQteActive), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBattleStateChanged; this.RefreshQteActive), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBattleLinkStatusChanged; this.Eoh)
     }
     kre()
     {
-        this.GetExtendToggle(0).OnPointDownCallBack.Unbind(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiElementEnergyChanged; this.o$e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiEnergyChanged; this.Trc), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiRoleHeadChanged; this.SgM), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiElementHideTagChanged; this.r$e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiHealthChanged; this.hXe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiShieldChanged; this.u$e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiQteEnableTagChanged; this.s$e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiDeadTagChanged; this.RefreshQteActive), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiQteCdTagChanged; this.RefreshQteActive), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharInQteChanged; this.RefreshQteActive), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBattleStateChanged; this.RefreshQteActive), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBattleLinkStatusChanged; this.Eoh)
+        this.GetExtendToggle(0).OnPointDownCallBack.Unbind(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiElementEnergyChanged; this.o$e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiEnergyChanged; this.Trc), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiRoleHeadChanged; this.TBM), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiElementHideTagChanged; this.r$e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiHealthChanged; this.hXe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiShieldChanged; this.u$e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiQteEnableTagChanged; this.s$e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiDeadTagChanged; this.RefreshQteActive), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiQteCdTagChanged; this.RefreshQteActive), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharInQteChanged; this.RefreshQteActive), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBattleStateChanged; this.RefreshQteActive), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBattleLinkStatusChanged; this.Eoh)
     }
     c$e(t)
     {
         var i;
         EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.OnChangeRoleCoolDownChanged; this.qat);
-        this.IsMyRole ? (i = t.GetComponent(225); this.d$e(i, 1414093614; this.jat); this.d$e(i, -2107968822; this.f51)) : (i = t.GetComponent(225); this.d$e(i, 166024319; this.Vat))
+        this.IsMyRole ? (i = t.GetComponent(227); this.d$e(i, 1414093614; this.jat); this.d$e(i, -2107968822; this.f51)) : (i = t.GetComponent(227); this.d$e(i, 166024319; this.Vat))
     }
     d$e(t, i, e)
     {
@@ -264,16 +264,16 @@ class FormationItem extends BattleChildView_1.BattleChildView
             i = 0;
             var e = ModelManager_1.ModelManager.BattleUiModel.GetCurRoleData()?.EntityHandle;
             s = this.RoleData.EntityHandle;
-            e && s?.IsInit && (e = e.Entity.GetComponent(110); t = e.IsQteReady(s)) && (i = e.GetMultiRoleQteType());
+            e && s?.IsInit && (e = e.Entity.GetComponent(111); t = e.IsQteReady(s)) && (i = e.GetMultiRoleQteType());
             this.hht(t, !1, i)
         }
     }
     hht(t, i; e = 0)
     {
-        if (this.Bat !== t || this.cuS !== e)
+        if (this.Bat !== t || this.kSS !== e)
         {
             this.Bat = t;
-            this.cuS = e;
+            this.kSS = e;
             for (var [s, h] of QteTypeNiagaraMap)
             {
                 h = this.GetUiNiagara(h);
@@ -286,7 +286,7 @@ class FormationItem extends BattleChildView_1.BattleChildView
     }
     tht()
     {
-        var t = this.RoleData?.EntityHandle?.Entity?.GetComponent(105);
+        var t = this.RoleData?.EntityHandle?.Entity?.GetComponent(106);
         !t || (t = t.GetChangeRoleCoolDown()) <= 0 || this.Gat(t, t)
     }
     uht(t)
@@ -319,7 +319,7 @@ class FormationItem extends BattleChildView_1.BattleChildView
             this.GetItem(4).SetUIActive(!1)
         }, CURE_DELAY))
     }
-    MgM(t)
+    RBM(t)
     {
         const i = this.GetTexture(9);
         if (i)
@@ -427,7 +427,7 @@ class FormationItem extends BattleChildView_1.BattleChildView
     }
     Jat()
     {
-        if (this.RoleData?.OverrideRoleHeadIcon) this.MgM(this.RoleData.OverrideRoleHeadIcon);
+        if (this.RoleData?.OverrideRoleHeadIcon) this.RBM(this.RoleData.OverrideRoleHeadIcon);
         else
         {
             if (this.RoleSkinConfig)
@@ -438,11 +438,11 @@ class FormationItem extends BattleChildView_1.BattleChildView
             if (this.RoleConfig)
             {
                 const t = this.RoleConfig.RoleHeadIconBig;
-                t && 0 !== t.length && this.EgM(this.RoleConfig)
+                t && 0 !== t.length && this.wBM(this.RoleConfig)
             }
         }
     }
-    EgM(t)
+    wBM(t)
     {
         var i = t.RoleHeadIconBig;
         i && 0 !== i.length && this.dht(i, t.Id)

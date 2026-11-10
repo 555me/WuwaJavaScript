@@ -25,7 +25,7 @@ class SpecialEnergyBarXuanling extends SpecialEnergyBarBase_1.SpecialEnergyBarBa
         {
             this.ppv(i ? 1 : 0)
         };
-        this.Yoy = (t, i) =>
+        this.Esy = (t, i) =>
         {
             this.U$l(i)
         };
@@ -53,7 +53,7 @@ class SpecialEnergyBarXuanling extends SpecialEnergyBarBase_1.SpecialEnergyBarBa
     {
         super.AddEvents();
         this.ListenForTagAddOrRemoveChanged(SOFT_SWORD_TAG_ID; this.Cpv);
-        this.ListenForTagAddOrRemoveChanged(ENERGY_EMPTY_TAG_ID; this.Yoy);
+        this.ListenForTagAddOrRemoveChanged(ENERGY_EMPTY_TAG_ID; this.Esy);
         this.ListenForAttributeChanged(SP_ENERGY_ATTR_ID; this.vpv)
     }
     OnStart()

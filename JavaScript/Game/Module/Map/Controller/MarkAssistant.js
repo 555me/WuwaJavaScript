@@ -35,7 +35,7 @@ class MarkAssistant extends ControllerAssistantBase_1.ControllerAssistantBase
         {
             var a = r.Entity.GetComponent(0);
             t = a.GetPbEntityInitData();
-            a.GetEntityConfigType() === Protocol_1.Aki.Protocol.rLs.Proto_Character || MapUtil_1.MapUtil.IsTemporaryTeleportEntity(t) || ((t = a.GetBaseInfo())?.MapIcon ? (ModelManager_1.ModelManager.MapModel.AddEntityIdToPendingList(r.Id, t.MapIcon), EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, r, EventDefine_1.EEventName.RemoveEntity; this.zpe)) : this.tQd(t?.Category.ExploratoryDegree, r))
+            a.GetEntityConfigType() === Protocol_1.Aki.Protocol.rLs.JAS || MapUtil_1.MapUtil.IsTemporaryTeleportEntity(t) || ((t = a.GetBaseInfo())?.MapIcon ? (ModelManager_1.ModelManager.MapModel.AddEntityIdToPendingList(r.Id, t.MapIcon), EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, r, EventDefine_1.EEventName.RemoveEntity; this.zpe)) : this.tQd(t?.Category.ExploratoryDegree, r))
         };
         this.zpe = (e, r) =>
         {
@@ -139,13 +139,13 @@ class MarkAssistant extends ControllerAssistantBase_1.ControllerAssistantBase
         {
             ModelManager_1.ModelManager.MapModel.FullUpdateBoxSlotInfo(e.ET_)
         };
-        this.lYS = e =>
+        this.BdM = e =>
         {
             ModelManager_1.ModelManager.MapModel.FullUpdateTreasureChestCount(e.R5n)
         };
-        this._YS = e =>
+        this.xdM = e =>
         {
-            ModelManager_1.ModelManager.MapModel.IncrementTreasureChestCount(e.KtS, e.grS, e.frS)
+            ModelManager_1.ModelManager.MapModel.IncrementTreasureChestCount(e._uS, e.rdS, e.odS)
         };
         this.tDi = e =>
         {
@@ -217,11 +217,11 @@ class MarkAssistant extends ControllerAssistantBase_1.ControllerAssistantBase
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(23529; this.VLi), Net_1.Net.Register(25230; this.HLi), Net_1.Net.Register(16185; this.jLi), Net_1.Net.Register(17890; this.rf1), Net_1.Net.Register(28060; this.WLi), Net_1.Net.Register(20105; this.tYa), Net_1.Net.Register(26611; this.XLi), Net_1.Net.Register(24260; this.$Li), Net_1.Net.Register(23653; this.JLi), Net_1.Net.Register(15428; this.ZLi), Net_1.Net.Register(20020; this.jcl), Net_1.Net.Register(21988; this.lYS), Net_1.Net.Register(19516; this._YS), Net_1.Net.Register(20835; this.YLi), Net_1.Net.Register(27173; this.tDi), Net_1.Net.Register(25073; this.iDi), Net_1.Net.Register(28337; this.oDi), Net_1.Net.Register(27290; this.DvC)
+        Net_1.Net.Register(26739; this.VLi), Net_1.Net.Register(17682; this.HLi), Net_1.Net.Register(27725; this.jLi), Net_1.Net.Register(19492; this.rf1), Net_1.Net.Register(19623; this.WLi), Net_1.Net.Register(24503; this.tYa), Net_1.Net.Register(25945; this.XLi), Net_1.Net.Register(26990; this.$Li), Net_1.Net.Register(27094; this.JLi), Net_1.Net.Register(22362; this.ZLi), Net_1.Net.Register(27789; this.jcl), Net_1.Net.Register(23149; this.BdM), Net_1.Net.Register(25587; this.xdM), Net_1.Net.Register(16700; this.YLi), Net_1.Net.Register(16517; this.tDi), Net_1.Net.Register(19074; this.iDi), Net_1.Net.Register(23251; this.oDi), Net_1.Net.Register(27647; this.DvC)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(23529), Net_1.Net.UnRegister(25230), Net_1.Net.UnRegister(16185), Net_1.Net.UnRegister(28060), Net_1.Net.UnRegister(17890), Net_1.Net.UnRegister(20105), Net_1.Net.UnRegister(26611), Net_1.Net.UnRegister(24260), Net_1.Net.UnRegister(23653), Net_1.Net.UnRegister(15428), Net_1.Net.UnRegister(20020), Net_1.Net.UnRegister(21988), Net_1.Net.UnRegister(19516), Net_1.Net.UnRegister(20835), Net_1.Net.UnRegister(27173), Net_1.Net.UnRegister(25073), Net_1.Net.UnRegister(28337), Net_1.Net.UnRegister(27290)
+        Net_1.Net.UnRegister(26739), Net_1.Net.UnRegister(17682), Net_1.Net.UnRegister(27725), Net_1.Net.UnRegister(19623), Net_1.Net.UnRegister(19492), Net_1.Net.UnRegister(24503), Net_1.Net.UnRegister(25945), Net_1.Net.UnRegister(26990), Net_1.Net.UnRegister(27094), Net_1.Net.UnRegister(22362), Net_1.Net.UnRegister(27789), Net_1.Net.UnRegister(23149), Net_1.Net.UnRegister(25587), Net_1.Net.UnRegister(16700), Net_1.Net.UnRegister(16517), Net_1.Net.UnRegister(19074), Net_1.Net.UnRegister(23251), Net_1.Net.UnRegister(27647)
     }
     OnAddEvents()
     {
@@ -321,9 +321,9 @@ class MarkAssistant extends ControllerAssistantBase_1.ControllerAssistantBase
     async RequestTrackInfo()
     {
         var e = Protocol_1.Aki.Protocol.ias.create();
-        e = await Net_1.Net.CallAsync(22743, e);
+        e = await Net_1.Net.CallAsync(20733, e);
         if (e)
-            if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28319);
+            if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20456);
             else
             {
                 for (const n of e.fbs)
@@ -404,8 +404,8 @@ class MarkAssistant extends ControllerAssistantBase_1.ControllerAssistantBase
                     T7n: r,
                     v9n: o
                 });
-                e = await Net_1.Net.CallAsync(17142, e);
-                e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24504) : ModelManager_1.ModelManager.MapModel.ReplaceCustomMarkIcon(e.T7n, e.v9n)
+                e = await Net_1.Net.CallAsync(28254, e);
+                e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25551) : ModelManager_1.ModelManager.MapModel.ReplaceCustomMarkIcon(e.T7n, e.v9n)
             }
         };
         MapOperationQueue_1.MapOperationQueue.RunMapMark(e)
@@ -413,18 +413,18 @@ class MarkAssistant extends ControllerAssistantBase_1.ControllerAssistantBase
     RequestCreateCustomMark(e, r, o)
     {
         var a;
-        e ? ModelManager_1.ModelManager.MapModel.GetMarkCountByType(9) >= ModelManager_1.ModelManager.WorldMapModel.CustomMarkSize ? (Log_1.Log.CheckError() && Log_1.Log.Error("Map", 64, "向服务器请求创建标记时，自定义标记数量已达上限"), o?.(!1)) : (a = e instanceof Vector_1.Vector ? e.Z : 0; a = this.sDi(Vector_1.Vector.Create(e.X, e.Y, a), Protocol_1.Aki.Protocol.w5s.ENUMS.Proto_Custom, r, ModelManager_1.ModelManager.WorldMapModel.CurrentWorldMapConfigId), Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 64, "[CustomMarkItem Debug]MarkAssistant.RequestCreateCustomMark->", ["trackPosition", e], ["configId", r], ["request", a]), Net_1.Net.Call(18642, a; e =>
+        e ? ModelManager_1.ModelManager.MapModel.GetMarkCountByType(9) >= ModelManager_1.ModelManager.WorldMapModel.CustomMarkSize ? (Log_1.Log.CheckError() && Log_1.Log.Error("Map", 64, "向服务器请求创建标记时，自定义标记数量已达上限"), o?.(!1)) : (a = e instanceof Vector_1.Vector ? e.Z : 0; a = this.sDi(Vector_1.Vector.Create(e.X, e.Y, a), Protocol_1.Aki.Protocol.w5s.ENUMS.Proto_Custom, r, ModelManager_1.ModelManager.WorldMapModel.CurrentWorldMapConfigId), Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 64, "[CustomMarkItem Debug]MarkAssistant.RequestCreateCustomMark->", ["trackPosition", e], ["configId", r], ["request", a]), Net_1.Net.Call(16871, a; e =>
         {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27926), o?.(!1)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 64, "[CustomMarkItem Debug]MarkAssistant.response->", ["response.Info", e?.YVn]), o?.(!0))
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18621), o?.(!1)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 64, "[CustomMarkItem Debug]MarkAssistant.response->", ["response.Info", e?.YVn]), o?.(!0))
         })) : (Log_1.Log.CheckError() && Log_1.Log.Error("Map", 64, "向服务器请求创建标记时，坐标不存在"), o?.(!1))
     }
     RequestTrackEnrichmentArea(e, r)
     {
         var o;
         this.KFa ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 64, "[地图系统]->过滤本次请求富集区信息,未收到上次返回", ["锁定状态：";
-this.KFa]) : ((o = Protocol_1.Aki.Protocol.Jm_.create()).L8n = e ?? 0; this.KFa = !0, Net_1.Net.Call(29419, o; e =>
+this.KFa]) : ((o = Protocol_1.Aki.Protocol.Jm_.create()).L8n = e ?? 0; this.KFa = !0, Net_1.Net.Call(27870, o; e =>
         {
-            this.KFa = !1, e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18556);
+            this.KFa = !1, e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27649);
             e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs && r?.()
         }))
     }
@@ -454,8 +454,8 @@ this.KFa]) : ((o = Protocol_1.Aki.Protocol.Jm_.create()).L8n = e ?? 0; this.KFa 
                     {
                         Ika: e
                     });
-                    e = await Net_1.Net.CallAsync(15669, e);
-                    e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24173)
+                    e = await Net_1.Net.CallAsync(16284, e);
+                    e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29212)
                 }
             }
         };
@@ -478,8 +478,8 @@ this.KFa]) : ((o = Protocol_1.Aki.Protocol.Jm_.create()).L8n = e ?? 0; this.KFa 
                 {
                     T7n: o
                 });
-                e = await Net_1.Net.CallAsync(17647, e);
-                Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 64, "向服务端请求追踪标记: 标记id:", ["markId", o]), e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22948), a?.(1, !0)) : (ModelManager_1.ModelManager.MapModel.SetTrackMark(r, e.T7n, !0), ModelManager_1.ModelManager.MapModel.AddTrackMarkId(e.T7n), a?.(0, !0))
+                e = await Net_1.Net.CallAsync(24772, e);
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 64, "向服务端请求追踪标记: 标记id:", ["markId", o]), e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24396), a?.(1, !0)) : (ModelManager_1.ModelManager.MapModel.SetTrackMark(r, e.T7n, !0), ModelManager_1.ModelManager.MapModel.AddTrackMarkId(e.T7n), a?.(0, !0))
             }
         }, MapOperationQueue_1.MapOperationQueue.RunMapMark(e))
     }
@@ -500,7 +500,7 @@ this.KFa]) : ((o = Protocol_1.Aki.Protocol.Jm_.create()).L8n = e ?? 0; this.KFa 
                 {
                     T7n: o
                 });
-                e = await Net_1.Net.CallAsync(29421, e);
+                e = await Net_1.Net.CallAsync(17205, e);
                 Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 64, "向服务端请求取消追踪标记: 标记id:", ["markId", o]), e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Map", 64, "取消追踪标记失败: ", ["标记id:", o], ["错误码:", e.Q4n]), a?.(1, !1)) : (ModelManager_1.ModelManager.MapModel.SetTrackMark(r, e.T7n, !1), ModelManager_1.ModelManager.MapModel.RemoveTrackMarkId(e.T7n), a?.(0, !1))
             }
         }, MapOperationQueue_1.MapOperationQueue.RunMapMark(e))
@@ -521,9 +521,9 @@ this.KFa]) : ((o = Protocol_1.Aki.Protocol.Jm_.create()).L8n = e ?? 0; this.KFa 
         t.Roll = r.Roll;
         t.Yaw = r.Yaw;
         a.R7n = e;
-        a._8n = t, Net_1.Net.Call(20294, a; e =>
+        a._8n = t, Net_1.Net.Call(28616, a; e =>
         {
-            e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 29919)
+            e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 26282)
         }), o?.()
     }
     UpdateCustomMapMarkPosition(e, r)
@@ -533,9 +533,9 @@ this.KFa]) : ((o = Protocol_1.Aki.Protocol.Jm_.create()).L8n = e ?? 0; this.KFa 
             T7n: e,
             l8n: r
         });
-        Net_1.Net.Call(20363, e; e =>
+        Net_1.Net.Call(26212, e; e =>
         {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 17549)
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 26030)
         })
     }
 }

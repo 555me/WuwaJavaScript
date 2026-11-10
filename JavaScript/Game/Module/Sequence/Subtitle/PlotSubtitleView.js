@@ -145,8 +145,8 @@ class PlotSubtitleView extends UiTickViewBase_1.UiTickViewBase
         this.yvo = void 0;
         this.Ivo = void 0;
         this._eo = void 0;
-        this.rKy = void 0;
-        this.oKy = 0;
+        this.PrS = void 0;
+        this.ArS = 0;
         this.qZi = void 0;
         this.HoverIndex = 0;
         this.ueo = void 0;
@@ -156,12 +156,12 @@ class PlotSubtitleView extends UiTickViewBase_1.UiTickViewBase
         this.Fuc = void 0;
         this.Lrt = !0;
         this.xPC = !0;
-        this.cBy = void 0;
-        this.dBy = void 0;
-        this.mBy = void 0;
+        this.g3y = void 0;
+        this.f3y = void 0;
+        this.C3y = void 0;
         this.izC = !1;
         this.rzC = void 0;
-        this.nwy = void 0;
+        this.bUy = void 0;
         this.Hnt = void 0;
         this.neo = void 0;
         this.B8 = void 0;
@@ -215,32 +215,32 @@ class PlotSubtitleView extends UiTickViewBase_1.UiTickViewBase
             this.neo?.SetSelectedDisplay(!1), (this.neo = t).SetSelectedDisplay(!0);
             this.cV0.OnSelectedOptionChanged()
         };
-        this.tyM = () =>
+        this.BqM = () =>
         {
-            this.nKy()
+            this.DrS()
         };
         this.ORf = () =>
         {
             var t;
-            this.IsDestroyOrDestroying || (t = (t = this.RootItem)?.IsValid() ? t.GetRenderCanvas() : void 0) && (this.swy(); t.bPostTickUpdate = !0; this.nwy = TimerSystem_1.TimerSystem.Next(() =>
+            this.IsDestroyOrDestroying || (t = (t = this.RootItem)?.IsValid() ? t.GetRenderCanvas() : void 0) && (this.PUy(); t.bPostTickUpdate = !0; this.bUy = TimerSystem_1.TimerSystem.Next(() =>
             {
                 var t;
-                this.nwy = void 0;
+                this.bUy = void 0;
                 this.IsDestroyOrDestroying || (t = (t = this.RootItem)?.IsValid() ? t.GetRenderCanvas() : void 0) && (t.bPostTickUpdate = !1)
             }))
         };
         this.Xa0 = new Map;
-        this.PwM = new Set;
+        this.o9M = new Set;
         this.Xkm = (t; i = !0; e = "Default") =>
         {
             t ? this.Xa0.delete(e) : this.Xa0.set(e, i);
             this.Ya0()
         };
-        this.bwM = (t, i) =>
+        this.n9M = (t, i) =>
         {
             i = void 0 === i || "" === i ? "Default" : i;
-            t ? this.PwM.delete(i) : this.PwM.add(i);
-            this.DwM()
+            t ? this.o9M.delete(i) : this.o9M.add(i);
+            this.s9M()
         };
         this.owt = t =>
         {
@@ -272,9 +272,9 @@ class PlotSubtitleView extends UiTickViewBase_1.UiTickViewBase
             var e;
             this.qNv(), "LevelB" === this.xSm && ModelManager_1.ModelManager.PlotModel.IsUsingNewLevelBStyle() && (e = this.GetItem(45)) && e.SetAnchorOffsetY(this.I$p(i))
         };
-        this.gBy = () =>
+        this.p3y = () =>
         {
-            this.fBy()
+            this.v3y()
         };
         this.Dvo = t =>
         {
@@ -345,7 +345,7 @@ this.mZi.GetSelectorOffset()]); this.pvo.ShowAllText || 0 === this.mZi.GetSelect
         };
         this.$Ge = t =>
         {
-            "PlotReviewView" === t && (AudioSystem_1.AudioSystem.PostEvent(PlotDefine_1.PLOT_REVIEW_EXIT_AUDIO_EVENT); this.Lrt = !0; this.HQc(!1); this.pha(); this.fBy())
+            "PlotReviewView" === t && (AudioSystem_1.AudioSystem.PostEvent(PlotDefine_1.PLOT_REVIEW_EXIT_AUDIO_EVENT); this.Lrt = !0; this.HQc(!1); this.pha(); this.v3y())
         };
         this.Txm = () =>
         {
@@ -390,7 +390,7 @@ this.mZi.GetSelectorOffset()]); this.pvo.ShowAllText || 0 === this.mZi.GetSelect
             this.Qsu = void 0;
             this.vvo && this.Avo()
         };
-        this.RRy = () =>
+        this.XAy = () =>
         {
             if (!this.Ivo) return 0;
             if (this.Lvo && TimerSystem_1.TimerSystem.Has(this.Lvo))
@@ -552,7 +552,7 @@ this.DZ_]]
             GetCurrentContentDelegate: () => this.CurrentSubtitle,
             GetSelectedOptionDelegate: () => this.neo,
             GetOptionItemsDelegate: () => this.Options,
-            GetAudioRemainingTimeDelegate: this.RRy,
+            GetAudioRemainingTimeDelegate: this.XAy,
             SelectOptionByIndexDelegate: this.dV0,
             SetTextureByPathDelegate: (t, i) =>
             {
@@ -566,8 +566,8 @@ this.DZ_]]
         this.Tvo = !1;
         this.GetSprite(9).SetUIActive(!1);
         this._eo = this.GetItem(19);
-        this.rKy = this.GetItem(53);
-        this.oKy = this.GetItem(3).GetAnchorOffsetY();
+        this.PrS = this.GetItem(53);
+        this.ArS = this.GetItem(3).GetAnchorOffsetY();
         this.GetButton(1).RootUIComp.GetOwner().GetComponentByClass(UE.UIDraggableComponent.StaticClass()).SetActive(!1);
         this.Yeo(!1);
         this.Cto(!1);
@@ -627,7 +627,7 @@ this.DZ_]]
     {
         ModelManager_1.ModelManager.PlotModel.OptionEnable = !0;
         this.mV0();
-        this.swy();
+        this.PUy();
         this.YZt.Clear();
         this.deo?.OnClear();
         this.deo = void 0;
@@ -666,18 +666,18 @@ this.DZ_]]
         ModelManager_1.ModelManager.PlotModel.CanClick = t;
         var i = ModelManager_1.ModelManager.PlotModel.IsNewSubtitleStyleActive();
         this._eo?.SetUIActive(t && !i);
-        this.rKy?.SetUIActive(t && i), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.NavigationRefreshPlotNextPage, t)
+        this.PrS?.SetUIActive(t && i), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.NavigationRefreshPlotNextPage, t)
     }
     Cto(t)
     {
         var i = t && !ModelManager_1.ModelManager.PlotModel.IsNewSubtitleStyleActive();
         this.GetItem(20).SetUIActive(i), "LevelB" === this.xSm && ControllerHolder_1.ControllerHolder.TermExplanationController.SetEnableHyperLink(this.GetText(5), !t)
     }
-    nKy()
+    DrS()
     {
         var t;
         i = this.GetItem(3);
-        i && (t = ModelManager_1.ModelManager.PlotModel.IsNewSubtitleStyleActive() && (ModelManager_1.ModelManager.SequenceModel.IsConstrainAspectActive || ControllerHolder_1.ControllerHolder.MovieModeController.IsHorizontalBlackBarsVisible()); i.SetAnchorOffsetY(this.oKy + (t ? PlotDefine_1.NEW_STYLE_PLOT_TEXT_OFFSET_Y : 0)))
+        i && (t = ModelManager_1.ModelManager.PlotModel.IsNewSubtitleStyleActive() && (ModelManager_1.ModelManager.SequenceModel.IsConstrainAspectActive || ControllerHolder_1.ControllerHolder.MovieModeController.IsHorizontalBlackBarsVisible()); i.SetAnchorOffsetY(this.ArS + (t ? PlotDefine_1.NEW_STYLE_PLOT_TEXT_OFFSET_Y : 0)))
     }
     Neo()
     {
@@ -696,9 +696,9 @@ this.DZ_]]
         this.Oeo();
         this.ResetSubtitle();
         this.Xa0.clear();
-        this.PwM.clear();
-        this.fBy();
-        this.nKy()
+        this.o9M.clear();
+        this.v3y();
+        this.DrS()
     }
     Oeo()
     {
@@ -730,8 +730,8 @@ this.DZ_]]
     }
     OnAddEventListener()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotConfigChanged; this.Rvo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ClearPlotSubtitle; this.rto), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.HidePlotUi; this.Qzi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnInputAnyKey; this.rAt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotDoingTextShow; this.Uvo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotStartShowTalk; this.Dvo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OpenView; this.FQe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView; this.$Ge), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnTermExplanationViewOpening; this.tu1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnTermExplanationViewClosed; this.EI1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotSequencePlay; this.owt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.EnableInteractPlot; this.Xkm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.EnableSkipPlotByReason; this.bwM), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnImmersiveInputStateChange; this.BPC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerMainTypeChange; this.Etl), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UIViewPortSizeChanged; this.ORf), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MovieModeAspectOffsetUpdate; this.tyM), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MovieModeAspectOffsetApply; this.tyM), SequenceController_1.SequenceController.Event.Add(UiAssistant_1.ESequenceEventName.UpdateSeqSubtitle; this.keo), SequenceController_1.SequenceController.Event.Add(UiAssistant_1.ESequenceEventName.HandlePlotOptionSelected; this.Gvo), SequenceController_1.SequenceController.Event.Add(UiAssistant_1.ESequenceEventName.HandleSeqSubtitleEnd; this.Ovo), SequenceController_1.SequenceController.Event.Add(UiAssistant_1.ESequenceEventName.HandleSubSequenceStop; this.Hvo), SequenceController_1.SequenceController.Event.Add(UiAssistant_1.ESequenceEventName.HandleIndependentSeqAudio; this.Kvo);
-        this.deo.AddEventListener(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.EnableSkipPlot; this.gBy), InputDistributeController_1.InputDistributeController.BindTouch(InputMappingsDefine_1.touchIdMappings.Touch1; this.eto);
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotConfigChanged; this.Rvo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ClearPlotSubtitle; this.rto), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.HidePlotUi; this.Qzi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnInputAnyKey; this.rAt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotDoingTextShow; this.Uvo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotStartShowTalk; this.Dvo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OpenView; this.FQe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView; this.$Ge), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnTermExplanationViewOpening; this.tu1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnTermExplanationViewClosed; this.EI1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotSequencePlay; this.owt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.EnableInteractPlot; this.Xkm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.EnableSkipPlotByReason; this.n9M), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnImmersiveInputStateChange; this.BPC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerMainTypeChange; this.Etl), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UIViewPortSizeChanged; this.ORf), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MovieModeAspectOffsetUpdate; this.BqM), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MovieModeAspectOffsetApply; this.BqM), SequenceController_1.SequenceController.Event.Add(UiAssistant_1.ESequenceEventName.UpdateSeqSubtitle; this.keo), SequenceController_1.SequenceController.Event.Add(UiAssistant_1.ESequenceEventName.HandlePlotOptionSelected; this.Gvo), SequenceController_1.SequenceController.Event.Add(UiAssistant_1.ESequenceEventName.HandleSeqSubtitleEnd; this.Ovo), SequenceController_1.SequenceController.Event.Add(UiAssistant_1.ESequenceEventName.HandleSubSequenceStop; this.Hvo), SequenceController_1.SequenceController.Event.Add(UiAssistant_1.ESequenceEventName.HandleIndependentSeqAudio; this.Kvo);
+        this.deo.AddEventListener(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.EnableSkipPlot; this.p3y), InputDistributeController_1.InputDistributeController.BindTouch(InputMappingsDefine_1.touchIdMappings.Touch1; this.eto);
         var t = this.GetItem(3);
         ControllerHolder_1.ControllerHolder.TermExplanationController.RegisterTextHyperlink(this.GetText(5), 0, 1, 3, t, () =>
         {
@@ -740,22 +740,22 @@ this.DZ_]]
     }
     OnRemoveEventListener()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotConfigChanged; this.Rvo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ClearPlotSubtitle; this.rto), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.HidePlotUi; this.Qzi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnInputAnyKey; this.rAt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotDoingTextShow; this.Uvo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotStartShowTalk; this.Dvo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OpenView; this.FQe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView; this.$Ge), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnTermExplanationViewOpening; this.tu1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnTermExplanationViewClosed; this.EI1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotSequencePlay; this.owt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.EnableInteractPlot; this.Xkm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.EnableSkipPlotByReason; this.bwM), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnImmersiveInputStateChange; this.BPC), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerMainTypeChange; this.Etl), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UIViewPortSizeChanged; this.ORf), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MovieModeAspectOffsetUpdate; this.tyM), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MovieModeAspectOffsetApply; this.tyM);
-        this.swy(), SequenceController_1.SequenceController.Event.Remove(UiAssistant_1.ESequenceEventName.UpdateSeqSubtitle; this.keo), SequenceController_1.SequenceController.Event.Remove(UiAssistant_1.ESequenceEventName.HandlePlotOptionSelected; this.Gvo), SequenceController_1.SequenceController.Event.Remove(UiAssistant_1.ESequenceEventName.HandleSeqSubtitleEnd; this.Ovo), SequenceController_1.SequenceController.Event.Remove(UiAssistant_1.ESequenceEventName.HandleSubSequenceStop; this.Hvo), SequenceController_1.SequenceController.Event.Remove(UiAssistant_1.ESequenceEventName.HandleIndependentSeqAudio; this.Kvo);
-        this.deo.RemoveEventListener(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.EnableSkipPlot; this.gBy), InputDistributeController_1.InputDistributeController.UnBindTouch(InputMappingsDefine_1.touchIdMappings.Touch1; this.eto), ControllerHolder_1.ControllerHolder.TermExplanationController.UnRegisterTextHyperlink(this.GetText(5))
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotConfigChanged; this.Rvo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ClearPlotSubtitle; this.rto), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.HidePlotUi; this.Qzi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnInputAnyKey; this.rAt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotDoingTextShow; this.Uvo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotStartShowTalk; this.Dvo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OpenView; this.FQe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView; this.$Ge), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnTermExplanationViewOpening; this.tu1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnTermExplanationViewClosed; this.EI1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotSequencePlay; this.owt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.EnableInteractPlot; this.Xkm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.EnableSkipPlotByReason; this.n9M), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnImmersiveInputStateChange; this.BPC), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerMainTypeChange; this.Etl), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UIViewPortSizeChanged; this.ORf), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MovieModeAspectOffsetUpdate; this.BqM), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MovieModeAspectOffsetApply; this.BqM);
+        this.PUy(), SequenceController_1.SequenceController.Event.Remove(UiAssistant_1.ESequenceEventName.UpdateSeqSubtitle; this.keo), SequenceController_1.SequenceController.Event.Remove(UiAssistant_1.ESequenceEventName.HandlePlotOptionSelected; this.Gvo), SequenceController_1.SequenceController.Event.Remove(UiAssistant_1.ESequenceEventName.HandleSeqSubtitleEnd; this.Ovo), SequenceController_1.SequenceController.Event.Remove(UiAssistant_1.ESequenceEventName.HandleSubSequenceStop; this.Hvo), SequenceController_1.SequenceController.Event.Remove(UiAssistant_1.ESequenceEventName.HandleIndependentSeqAudio; this.Kvo);
+        this.deo.RemoveEventListener(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.EnableSkipPlot; this.p3y), InputDistributeController_1.InputDistributeController.UnBindTouch(InputMappingsDefine_1.touchIdMappings.Touch1; this.eto), ControllerHolder_1.ControllerHolder.TermExplanationController.UnRegisterTextHyperlink(this.GetText(5))
     }
-    swy()
+    PUy()
     {
-        this.nwy?.Remove();
-        this.nwy = void 0;
+        this.bUy?.Remove();
+        this.bUy = void 0;
         var t = this.RootItem;
         t = t?.IsValid() ? t.GetRenderCanvas() : void 0;
         t && (t.bPostTickUpdate = !1)
     }
-    DwM()
+    s9M()
     {
-        this.deo.EnableSkipButton(0 === this.Xa0.size && 0 === this.PwM.size);
-        this.fBy()
+        this.deo.EnableSkipButton(0 === this.Xa0.size && 0 === this.o9M.size);
+        this.v3y()
     }
     Ya0()
     {
@@ -771,9 +771,9 @@ this.DZ_]]
         this.GetButton(0).RootUIComp.SetUIActive(t && this.Wa0);
         this.GetButton(18).RootUIComp.SetUIActive(t && this.Ka0);
         this.Fuc.EnableReviewButton(t && this.Qa0);
-        this.deo.EnableSkipButton(t && 0 === this.PwM.size);
+        this.deo.EnableSkipButton(t && 0 === this.o9M.size);
         this.GetButton(1).RootUIComp.SetUIActive(!i);
-        this.fBy()
+        this.v3y()
     }
     I$p(t)
     {
@@ -824,13 +824,13 @@ this.DZ_]]
     LyC(t)
     {
         var i = ModelManager_1.ModelManager.PlotModel.PlotConfig.CanPause;
-        t && i ? (this.cBy = !0; this.StopTweenAnim(41); this.StopTweenAnim(52); this.bnt(40); this.bnt(51)) : (this.cBy = !1; this.StopTweenAnim(40); this.StopTweenAnim(51); this.bnt(41); this.bnt(52));
-        this.deo && (i = this.deo.IsSkipButtonEnabled(), t && i ? (this.dBy = !0; this.StopTweenAnim(37); this.bnt(36)) : (this.dBy = !1; this.StopTweenAnim(36); this.bnt(37)));
-        this.Fuc && (i = this.Fuc.IsReviewButtonEnabled(), t && i ? (this.mBy = !0; this.StopTweenAnim(39); this.bnt(38)) : (this.mBy = !1; this.StopTweenAnim(38); this.bnt(39)))
+        t && i ? (this.g3y = !0; this.StopTweenAnim(41); this.StopTweenAnim(52); this.bnt(40); this.bnt(51)) : (this.g3y = !1; this.StopTweenAnim(40); this.StopTweenAnim(51); this.bnt(41); this.bnt(52));
+        this.deo && (i = this.deo.IsSkipButtonEnabled(), t && i ? (this.f3y = !0; this.StopTweenAnim(37); this.bnt(36)) : (this.f3y = !1; this.StopTweenAnim(36); this.bnt(37)));
+        this.Fuc && (i = this.Fuc.IsReviewButtonEnabled(), t && i ? (this.C3y = !0; this.StopTweenAnim(39); this.bnt(38)) : (this.C3y = !1; this.StopTweenAnim(38); this.bnt(39)))
     }
-    fBy()
+    v3y()
     {
-        this.xPC && (ModelManager_1.ModelManager.PlotModel.PlotConfig.CanPause && !1 === this.cBy && (this.cBy = !0; this.StopTweenAnim(41); this.StopTweenAnim(52); this.bnt(40); this.bnt(51)); this.deo?.IsSkipButtonEnabled() && !1 === this.dBy && (this.dBy = !0; this.StopTweenAnim(37); this.bnt(36)); this.Fuc?.IsReviewButtonEnabled()) && !1 === this.mBy && (this.mBy = !0; this.StopTweenAnim(39); this.bnt(38))
+        this.xPC && (ModelManager_1.ModelManager.PlotModel.PlotConfig.CanPause && !1 === this.g3y && (this.g3y = !0; this.StopTweenAnim(41); this.StopTweenAnim(52); this.bnt(40); this.bnt(51)); this.deo?.IsSkipButtonEnabled() && !1 === this.f3y && (this.f3y = !0; this.StopTweenAnim(37); this.bnt(36)); this.Fuc?.IsReviewButtonEnabled()) && !1 === this.C3y && (this.C3y = !0; this.StopTweenAnim(39); this.bnt(38))
     }
     HQc(t)
     {
@@ -1013,7 +1013,7 @@ this.gvo]); t = this.gvo);
                 this.Y2n = TimerSystem_1.GameplayTimerSystem.Next(this.Wbn)
             })
         }
-        this.nKy()
+        this.DrS()
     }
     Qbn()
     {

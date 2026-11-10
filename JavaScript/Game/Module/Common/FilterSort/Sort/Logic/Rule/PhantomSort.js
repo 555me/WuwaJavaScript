@@ -92,8 +92,8 @@ class PhantomSort extends CommonSort_1.CommonSort
         };
         this.rRt = (t, i, e) =>
         {
-            t = this.PXS(t);
-            i = this.PXS(i);
+            t = this.edM(t);
+            i = this.edM(i);
             if (0 === t || 0 === i) return t === i ? 0 : 0 === t ? 1 : -1;
             var s = ModelManager_1.ModelManager.InventoryModel;
             a = s.GetPhantomItemData(t)?.GetAddTime() ?? 0;
@@ -453,7 +453,7 @@ class PhantomSort extends CommonSort_1.CommonSort
             return 0 === t && 0 === i || 0 !== t && 0 !== i ? 0 : 0 === t ? -1 : 1
         }
     }
-    PXS(t)
+    edM(t)
     {
         return t instanceof ItemViewData_1.ItemViewData || t instanceof PhantomItemData_1.PhantomItemData ? t.GetUniqueId() : t.Id
     }

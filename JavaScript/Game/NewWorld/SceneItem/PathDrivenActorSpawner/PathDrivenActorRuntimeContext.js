@@ -9,31 +9,31 @@ class PathDrivenActorRuntimeContext
 {
     constructor()
     {
-        this.EOy = new Map;
-        this.IOy = 0
+        this.j8y = new Map;
+        this.$8y = 0
     }
     get Version()
     {
-        return this.IOy
+        return this.$8y
     }
     get StagnationCount()
     {
-        return this.EOy.size
+        return this.j8y.size
     }
     IsStagnated(t)
     {
-        return this.EOy.has(t)
+        return this.j8y.has(t)
     }
     MarkStagnated(t, e)
     {
-        var s = this.EOy.get(t) ?? 0;
+        var s = this.j8y.get(t) ?? 0;
         e = s | e;
-        return e !== s && (this.EOy.set(t, e); 0 === s) && (this.IOy++, !0)
+        return e !== s && (this.j8y.set(t, e); 0 === s) && (this.$8y++, !0)
     }
     UnmarkStagnated(t, e)
     {
-        var s = this.EOy.get(t);
-        return void 0 !== s && (e = s & ~e) !== s && (0 != e ? (this.EOy.set(t, e), !1) : (this.EOy.delete(t); this.IOy++, !0))
+        var s = this.j8y.get(t);
+        return void 0 !== s && (e = s & ~e) !== s && (0 != e ? (this.j8y.set(t, e), !1) : (this.j8y.delete(t); this.$8y++, !0))
     }
     RemoveActor(t)
     {
@@ -41,7 +41,7 @@ class PathDrivenActorRuntimeContext
     }
     Reset()
     {
-        this.EOy.size <= 0 || (this.EOy.clear(); this.IOy++)
+        this.j8y.size <= 0 || (this.j8y.clear(); this.$8y++)
     }
 }
 exports.PathDrivenActorRuntimeContext = PathDrivenActorRuntimeContext;

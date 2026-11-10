@@ -22,7 +22,7 @@ class InputCombinationActionBinding
         this.P_f = new Map;
         this.A_f = new Map;
         this.D_f = new Map;
-        this.etS = new Set;
+        this.c_S = new Set;
         this.ConfigBindingType = 0;
         this.CurrentBindingType = 0
     }
@@ -31,7 +31,7 @@ class InputCombinationActionBinding
         var i = ConfigManager_1.ConfigManager.InputSettingsConfig.GetCombinationActionConfigByActionName(t);
         this.ConfigBindingType = i.ExclusiveType;
         this.CurrentBindingType = i.ExclusiveType;
-        for (const G of i.BlockInput) this.etS.add(G);
+        for (const G of i.BlockInput) this.c_S.add(G);
         if (0 === this.ConfigBindingType)
             for (const K of InputBindingDefine_1.inputBindingTypesArray)
             {
@@ -87,11 +87,11 @@ class InputCombinationActionBinding
         this.P_f.clear();
         this.A_f.clear();
         this.D_f.clear();
-        this.etS.clear()
+        this.c_S.clear()
     }
     GetBlockInputKeySet()
     {
-        return this.etS
+        return this.c_S
     }
     SwitchKeysByBindingType(t)
     {
@@ -133,7 +133,7 @@ class InputCombinationActionBinding
         a = this.x_f(t);
         a.clear();
         for ([e, s] of i) a.set(e, s);
-        this.IfM(t)
+        this.bxM(t)
     }
     ReplaceGamepadKeyMap(t, i)
     {
@@ -141,9 +141,9 @@ class InputCombinationActionBinding
         a = this.B_f(t);
         a.clear();
         for ([e, s] of i) a.set(e, s);
-        this.IfM(t)
+        this.bxM(t)
     }
-    IfM(t)
+    bxM(t)
     {
         var i, e, s, a;
         r = this.x_f(t);

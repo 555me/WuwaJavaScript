@@ -18,80 +18,80 @@ class CodeSkill_Feixue_AirAttack_Common extends CodeSkillBase_1.CodeSkillBase
     {
         super(...arguments);
         this.KTe = 0;
-        this.gzv = !1;
-        this.tzv = !1;
-        this.izv = 0;
-        this.rzv = !1;
-        this.fzv = !1;
-        this.Czv = void 0;
-        this.pzv = () =>
+        this.Ezv = !1;
+        this.lzv = !1;
+        this._zv = 0;
+        this.uzv = !1;
+        this.Izv = !1;
+        this.Tzv = void 0;
+        this.Rzv = () =>
         {
-            this.vzv(2, SLOPE_MONTAGE_INDEX)
+            this.wzv(2, SLOPE_MONTAGE_INDEX)
         };
-        this.yzv = () =>
+        this.Lzv = () =>
         {
-            this.vzv(3, VERTICAL_MONTAGE_INDEX)
+            this.wzv(3, VERTICAL_MONTAGE_INDEX)
         }
     }
     OnBegin(t)
     {
         this.KTe = 0;
-        this.gzv = !1;
-        this.tzv = !1;
-        this.izv = 0;
-        this.rzv = !1;
-        this.Czv = t;
+        this.Ezv = !1;
+        this.lzv = !1;
+        this._zv = 0;
+        this.uzv = !1;
+        this.Tzv = t;
         this.KTe = 1;
         this.SkillComp.PlaySkillMontage(INITIAL_MONTAGE_INDEX, "", 0, () =>
         {
-            this.Szv(t)
-        }) ? this.Mzv() : this.EndSelf(t)
+            this.bzv(t)
+        }) ? this.Pzv() : this.EndSelf(t)
     }
     OnTick(t, i)
     {
         var s;
-        2 !== this.KTe && 3 !== this.KTe || (s = this.Entity.GetComponent(225)) && (s.HasAllTag([40422668, -1867662364]) ? this.azv(i) : this.rzv || (this.rzv = !0, s.HasAnyTag([-1898186757]) ? (this.tzv = !0; this.hzv(i)) : this.EndSelf(i)))
+        2 !== this.KTe && 3 !== this.KTe || (s = this.Entity.GetComponent(227)) && (s.HasAllTag([40422668, -1867662364]) ? this.gzv(i) : this.uzv || (this.uzv = !0, s.HasAnyTag([-1898186757]) ? (this.lzv = !0; this.fzv(i)) : this.EndSelf(i)))
     }
     OnEnd(t)
     {
-        this.Ezv();
-        this.Czv = void 0;
+        this.Dzv();
+        this.Tzv = void 0;
         this.Entity.GetComponent(3)?.Actor.CapsuleComponent?.SetCollisionResponseToChannel(2, 2)
     }
-    Szv(t)
+    bzv(t)
     {
-        this.gzv || this.EndSelf(t)
+        this.Ezv || this.EndSelf(t)
     }
-    Mzv()
+    Pzv()
     {
         var t = this.Entity.GetComponent(19);
-        t && (t.AddGameplayEventListener(1911100074; this.pzv), t.AddGameplayEventListener(1699273796; this.yzv); this.fzv = !0)
+        t && (t.AddGameplayEventListener(1911100074; this.Rzv), t.AddGameplayEventListener(1699273796; this.Lzv); this.Izv = !0)
     }
-    Ezv()
+    Dzv()
     {
         var t;
-        this.fzv && (this.fzv = !1, (t = this.Entity.GetComponent(19))?.RemoveGameplayEventListener(1911100074; this.pzv), t?.RemoveGameplayEventListener(1699273796; this.yzv))
+        this.Izv && (this.Izv = !1, (t = this.Entity.GetComponent(19))?.RemoveGameplayEventListener(1911100074; this.Rzv), t?.RemoveGameplayEventListener(1699273796; this.Lzv))
     }
-    vzv(t, i)
+    wzv(t, i)
     {
-        const s = this.Czv;
-        !s || this.gzv || (this.gzv = !0; this.Ezv(); this.KTe = t; this.SkillComp.PlaySkillMontage(i, "", 0; t =>
+        const s = this.Tzv;
+        !s || this.Ezv || (this.Ezv = !0; this.Dzv(); this.KTe = t; this.SkillComp.PlaySkillMontage(i, "", 0; t =>
         {
-            this.Izv(s, t)
+            this.Azv(s, t)
         }, () =>
         {
-            this.Tzv(s)
+            this.Uzv(s)
         })) || this.EndSelf(s)
     }
-    Izv(t, i)
+    Azv(t, i)
     {
-        i && this.tzv || this.EndSelf(t)
+        i && this.lzv || this.EndSelf(t)
     }
-    Tzv(t)
+    Uzv(t)
     {
-        this.tzv || this.EndSelf(t)
+        this.lzv || this.EndSelf(t)
     }
-    hzv(t)
+    fzv(t)
     {
         this.KTe = 4;
         this.SkillComp.PlaySkillMontage(LAND_ATTACK_MONTAGE_INDEX, "", 0, () =>
@@ -102,9 +102,9 @@ class CodeSkill_Feixue_AirAttack_Common extends CodeSkillBase_1.CodeSkillBase
             this.EndSelf(t)
         }) || this.EndSelf(t)
     }
-    azv(t)
+    gzv(t)
     {
-        this.Entity.GetComponent(196)?.CharacterMovement?.Kuro_GetBlockActorWhenMove() instanceof UE.StaticMeshActor ? (this.izv += UE.GameplayStatics.GetWorldDeltaSeconds(GlobalData_1.GlobalData.World); this.izv > MAX_BLOCK_TIME && this.EndSelf(t)) : this.izv = 0
+        this.Entity.GetComponent(197)?.CharacterMovement?.Kuro_GetBlockActorWhenMove() instanceof UE.StaticMeshActor ? (this._zv += UE.GameplayStatics.GetWorldDeltaSeconds(GlobalData_1.GlobalData.World); this._zv > MAX_BLOCK_TIME && this.EndSelf(t)) : this._zv = 0
     }
 }
 exports.CodeSkill_Feixue_AirAttack_Common = CodeSkill_Feixue_AirAttack_Common;

@@ -71,8 +71,8 @@ class MoveToLocation
     {
         this.Jh = t;
         this.Hte = this.Jh.GetComponent(3);
-        this.mBe = this.Jh.GetComponent(117);
-        this.oRe = this.Jh.GetComponent(195);
+        this.mBe = this.Jh.GetComponent(118);
+        this.oRe = this.Jh.GetComponent(196);
         this.wDe = this.Hte.CreatureData.GetPbDataId()
     }
     SetMoveToLocation(t)
@@ -109,7 +109,7 @@ this.hqn.ReturnTimeoutFailed]); this.MoveEnd(2)))
     UpdateMoveToDirection()
     {
         var t;
-        return this.ezo(), !!this.tzo() || (this.WJo.Normalize(); this.mBe && this.mBe.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Climb ? (MoveToLocation.jJo.DeepCopy(this.Hte.ActorQuatProxy), MoveToLocation.jJo.Inverse(MoveToLocation.jJo), MoveToLocation.jJo.RotateVector(this.WJo; this.WJo); t = this.WJo.X; this.WJo.X = this.WJo.Z; this.WJo.Z = t; this.Hte.SetInputDirect(this.WJo)) : (t = this.hqn.TurnSpeed * (this.Jh?.GetTickInterval() ?? 1); this.Hte.SetOverrideTurnSpeed(t), !this.mBe || this.mBe.MoveState !== CharacterUnifiedStateTypes_1.ECharMoveState.Walk || this.hqn?.IsForward ? (AiContollerLibrary_1.AiControllerLibrary.TurnToDirect(this.Hte; this.WJo, t; this.hqn.IsFly); this.Hte.SetInputDirect(this.Hte.ActorForwardProxy)) : (this.hqn.FaceToPosition && (MoveToLocation.sqn.DeepCopy(this.hqn.FaceToPosition), MoveToLocation.sqn.SubtractionEqual(this.Hte.ActorLocationProxy)), AiContollerLibrary_1.AiControllerLibrary.InputNearestDirection(this.Hte; this.WJo, MoveToLocation.jJo, MoveToLocation.RTe; this.hqn.TurnSpeed; this.hqn.UseNearestDirection; this.hqn.FaceToPosition ? MoveToLocation.sqn : void 0))), !1)
+        return this.ezo(), !!this.tzo() || (this.WJo.Normalize(); this.mBe && this.mBe.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Climb ? (MoveToLocation.jJo.DeepCopy(this.Hte.ActorQuatProxy), MoveToLocation.jJo.Inverse(MoveToLocation.jJo), MoveToLocation.jJo.RotateVector(this.WJo; this.WJo); t = this.WJo.X; this.WJo.X = this.WJo.Z; this.WJo.Z = t; this.Hte.SetInputDirect(this.WJo, !1, 1)) : (t = this.hqn.TurnSpeed * (this.Jh?.GetTickInterval() ?? 1); this.Hte.SetOverrideTurnSpeed(t), !this.mBe || this.mBe.MoveState !== CharacterUnifiedStateTypes_1.ECharMoveState.Walk || this.hqn?.IsForward ? (AiContollerLibrary_1.AiControllerLibrary.TurnToDirect(this.Hte; this.WJo, t; this.hqn.IsFly); this.Hte.SetInputDirect(this.Hte.ActorForwardProxy)) : (this.hqn.FaceToPosition && (MoveToLocation.sqn.DeepCopy(this.hqn.FaceToPosition), MoveToLocation.sqn.SubtractionEqual(this.Hte.ActorLocationProxy)), AiContollerLibrary_1.AiControllerLibrary.InputNearestDirection(this.Hte; this.WJo, MoveToLocation.jJo, MoveToLocation.RTe; this.hqn.TurnSpeed; this.hqn.UseNearestDirection; this.hqn.FaceToPosition ? MoveToLocation.sqn : void 0))), !1)
     }
     StopMove(t)
     {
@@ -162,7 +162,7 @@ this.nRi], ["dotProduct", t]), t < 0
     yJo()
     {
         var t;
-        i = this.Jh.GetComponent(50);
+        i = this.Jh.GetComponent(51);
         i && (t = this.hqn.MoveSpeed; this.hqn.IsFly ? (this.Hte?.Actor.KuroSetMovementMode(
         {
             Mode: 5,

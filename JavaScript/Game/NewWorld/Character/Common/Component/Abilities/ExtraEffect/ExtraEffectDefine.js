@@ -178,6 +178,8 @@ function getBuffEffectClass(e)
             return ExtraEffectMisc_1.ReplaceAbnormalCueEffect;
         case 132:
             return ExtraEffectModifyPassiveSkillProbability_1.ModifyPassiveSkillProbability;
+        case 134:
+            return ExtraEffectMisc_1.RecordAndRestoreStateEffect;
         case 137:
             return ExtraEffectSquadProp_1.BindBuffStackToProp;
         default:

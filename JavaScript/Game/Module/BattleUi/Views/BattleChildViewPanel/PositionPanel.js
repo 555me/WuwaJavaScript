@@ -54,7 +54,7 @@ class PositionPanel extends BattleChildViewPanel_1.BattleChildViewPanel
         this.lYa = void 0;
         this.bac = void 0;
         this.csu = void 0;
-        this.Z9y = void 0;
+        this.aZy = void 0;
         this.Met = !0;
         this.ola = !1;
         this.Eet = "";
@@ -99,7 +99,7 @@ class PositionPanel extends BattleChildViewPanel_1.BattleChildViewPanel
         this.lYa = this.GetText(3);
         this.bac = this.GetText(4);
         this.csu = this.GetItem(5);
-        this.Z9y = this.GetText(6);
+        this.aZy = this.GetText(6);
         this.Hwu = TimeUtil_1.TimeUtil.GetTimeZoneOffsetString(), Info_1.Info.IsBuildShipping || this.iMa();
         this.ola ? this.Met = !0 : Info_1.Info.IsBuildShipping && (this.Met = !1);
         this.pet.SetUIActive(this.Met);
@@ -109,12 +109,12 @@ class PositionPanel extends BattleChildViewPanel_1.BattleChildViewPanel
         this.vet.SetUIActive(!1);
         this.lhh();
         this.wac();
-        this.eHy()
+        this.hZy()
     }
-    eHy()
+    hZy()
     {
         var e;
-        this.Z9y && (HotFixManager_1.HotFixManager.IsTierEnabled() && (e = HotFixManager_1.HotFixManager.GetLocalResourceQualityTierLabel()) ? (this.Z9y.SetText(e); this.Z9y.SetUIActive(!0)) : this.Z9y.SetUIActive(!1))
+        this.aZy && (HotFixManager_1.HotFixManager.IsTierEnabled() && (e = HotFixManager_1.HotFixManager.GetLocalResourceQualityTierLabel()) ? (this.aZy.SetText(e); this.aZy.SetUIActive(!0)) : this.aZy.SetUIActive(!1))
     }
     AddEvents()
     {
@@ -159,7 +159,7 @@ class PositionPanel extends BattleChildViewPanel_1.BattleChildViewPanel
         var t = TimeUtil_1.TimeUtil.DateFormat8(this.Lac; this.Hwu);
         this.bac.SetText(t)
     }
-    static rRM(e, t, i)
+    static x9M(e, t, i)
     {
         var r = Number(t.trim());
         e = e + ` C:${""!==t.trim()&&Number.isInteger(r)?r.toString():"N/A"} S:` + (i?.toString() ?? "N/A");
@@ -201,7 +201,7 @@ C# Enable:${o} Inited:${l} Hit:` + t);
             r = BaseConfigController_1.BaseConfigController.GetPublicValue("AppTag");
             o = cpp_1.KuroApplication.IsWithEditor();
             i.push(`
-Editor: ` + o), i.push(" Branch: " + _), ServerGmController_1.ServerGmController.ShowConfigVersion && (l = PositionPanel.rRM("EditorVersion", BaseConfigController_1.BaseConfigController.GetConfigVersion("UniverseEditorVersion"), ModelManager_1.ModelManager.LoginModel.ServerUniverseEditorVersion), i.push(`
+Editor: ` + o), i.push(" Branch: " + _), ServerGmController_1.ServerGmController.ShowConfigVersion && (l = PositionPanel.x9M("EditorVersion", BaseConfigController_1.BaseConfigController.GetConfigVersion("UniverseEditorVersion"), ModelManager_1.ModelManager.LoginModel.ServerUniverseEditorVersion), i.push(`
 ` + l)), o || (i.push(`
 PatchVer: ` + t), i.push(" Changelist: " + a), i.push(" Tag: " + r)), s?.UseWorldPartition && 0 < (l = ModelManager_1.ModelManager.AreaModel.GetCurrentAreaId(2)) && (o = ModelManager_1.ModelManager.AreaModel.GetArea(l), i.push(`
 Second Map Name: ` + o?.ActorLabel));
@@ -283,7 +283,7 @@ Effect: ${e}(${t}) Pool:${i}/${r}(${o})(${s})(${a})(${l})`
         return ModelManager_1.ModelManager.CreatureModel.GetAllEntities().forEach(e =>
         {
             var t;
-            e.Entity.LastTickFrame === Time_1.Time.Frame && (t = (e = e.Entity.GetComponent(0)).GetPbDataId(), e?.GetEntityType() !== Protocol_1.Aki.Protocol.kks.Proto_Player) && e?.GetEntityType() !== Protocol_1.Aki.Protocol.kks.Proto_Vision && 14000169 !== t && (t = e?.GetPbEntityInitData()) && (i += this.nMa(t.BlueprintType))
+            e.Entity.LastTickFrame === Time_1.Time.Frame && (t = (e = e.Entity.GetComponent(0)).GetPbDataId(), e?.GetEntityType() !== Protocol_1.Aki.Protocol.kks.zAS) && e?.GetEntityType() !== Protocol_1.Aki.Protocol.kks.Proto_Vision && 14000169 !== t && (t = e?.GetPbEntityInitData()) && (i += this.nMa(t.BlueprintType))
         }), Math.floor(i)
     }
     nMa(e)

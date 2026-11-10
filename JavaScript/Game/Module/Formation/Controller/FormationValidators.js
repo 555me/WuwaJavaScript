@@ -30,7 +30,7 @@ fail = e => (
 
 function hasTag(e)
 {
-    return !0 === (ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(225))?.HasTag(e)
+    return !0 === (ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(227))?.HasTag(e)
 }
 const ruleFunctionOpen = () => ModelManager_1.ModelManager.FunctionModel.IsOpen(10007) ? pass : fail(1);
 ruleNotLockByBehaviorTree = (exports.ruleFunctionOpen = ruleFunctionOpen, () => ModelManager_1.ModelManager.FunctionModel.IsLockByBehaviorTree(10007) ? fail(2) : pass);
@@ -46,15 +46,15 @@ ruleTeamNotDead = (exports.ruleEntityValid = ruleEntityValid, () =>
 });
 ruleTagComponentExists = (exports.ruleTeamNotDead = ruleTeamNotDead, () =>
 {
-    return (ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(225))?.Valid ? pass : fail(6)
+    return (ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(227))?.Valid ? pass : fail(6)
 });
 ruleBuffComponentExists = (exports.ruleTagComponentExists = ruleTagComponentExists, () =>
 {
-    return (ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(192))?.Valid ? pass : fail(7)
+    return (ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(193))?.Valid ? pass : fail(7)
 });
 ruleNotOnVehicle = (exports.ruleBuffComponentExists = ruleBuffComponentExists, () =>
 {
-    return (ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(251))?.IsOnVehicle ? fail(8) : pass
+    return (ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(253))?.IsOnVehicle ? fail(8) : pass
 });
 ruleNotInRoleTrial = (exports.ruleNotOnVehicle = ruleNotOnVehicle, () => RoleController_1.RoleController.IsInRoleTrial() ? fail(9) : pass);
 ruleNotInWater = (exports.ruleNotInRoleTrial = ruleNotInRoleTrial, () => hasTag(855966206) ? fail(10) : pass);
@@ -66,15 +66,15 @@ ruleCanSwitchRole = (exports.ruleNotClimbing = ruleNotClimbing, () => hasTag(-16
 ruleNotPhantomTransformedInAir = (exports.ruleCanSwitchRole = ruleCanSwitchRole, () =>
 {
     var e;
-    return hasTag(-2100129479) && (e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity) && (PhantomUtil_1.PhantomUtil.GetSummonedEntity(e, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantVision)?.Entity?.GetComponent(225))?.HasTag(40422668) ? fail(16) : pass
+    return hasTag(-2100129479) && (e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity) && (PhantomUtil_1.PhantomUtil.GetSummonedEntity(e, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantVision)?.Entity?.GetComponent(227))?.HasTag(40422668) ? fail(16) : pass
 });
 ruleNotInElevator = (exports.ruleNotPhantomTransformedInAir = ruleNotPhantomTransformedInAir, () =>
 {
-    return 0 < ((ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(192))?.GetBuffTotalStackById(ELEVATOR_BUFF_ID) ?? 0) ? fail(17) : pass
+    return 0 < ((ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(193))?.GetBuffTotalStackById(ELEVATOR_BUFF_ID) ?? 0) ? fail(17) : pass
 });
 ruleNotWalkingOnWater = (exports.ruleNotInElevator = ruleNotInElevator, () =>
 {
-    var e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(87);
+    var e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(88);
     return e && 0 < e.WalkOnWaterStage ? fail(18) : pass
 });
 ruleInBattleGroup = (exports.ruleNotWalkingOnWater = ruleNotWalkingOnWater, () => 1 === ModelManager_1.ModelManager.SceneTeamModel.CurrentGroupType ? pass : fail(19));

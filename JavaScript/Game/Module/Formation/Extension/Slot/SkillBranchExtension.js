@@ -15,12 +15,12 @@ class FormationSkillBranchToggleHandler
 {
     constructor(t)
     {
-        this.vEy = t;
+        this.gLy = t;
         this.S5g = 0;
         this.Sqv = void 0;
         this.OnRoleSkillBranchChanged = t =>
         {
-            t !== this.S5g || !this.Sqv || this.Sqv.IsMulti && !this.Sqv.IsSelf || ((t = ModelManager_1.ModelManager.RoleModel.GetRoleSkillBranchIndexInCurrentGamePlay(t)) < 0 ? this.vEy()?.SetUiActive(!1) : (this.Sqv = {
+            t !== this.S5g || !this.Sqv || this.Sqv.IsMulti && !this.Sqv.IsSelf || ((t = ModelManager_1.ModelManager.RoleModel.GetRoleSkillBranchIndexInCurrentGamePlay(t)) < 0 ? this.gLy()?.SetUiActive(!1) : (this.Sqv = {
                 ...this.Sqv,
                 ActiveBranchIndex: t
             }; this.Eqv(this.Sqv)))
@@ -29,7 +29,7 @@ class FormationSkillBranchToggleHandler
         {
             this.S5g <= 0 || FormationNetHandler_1.FormationNetHandler.RequestSwitchSkillBranch(this.S5g, t; t =>
             {
-                this.vEy()?.SetActiveBranchIndex(t)
+                this.gLy()?.SetActiveBranchIndex(t)
             })
         };
         this.Tqv = t => ConfigManager_1.ConfigManager.FormationConfig.GetSkillBranchIcon(this.S5g, t)
@@ -44,7 +44,7 @@ class FormationSkillBranchToggleHandler
     {
         this.S5g = 0;
         this.Sqv = void 0;
-        this.vEy()?.SetUiActive(!1)
+        this.gLy()?.SetUiActive(!1)
     }
     ApplyLastDto()
     {
@@ -52,7 +52,7 @@ class FormationSkillBranchToggleHandler
     }
     Eqv(t)
     {
-        var e = this.vEy();
+        var e = this.gLy();
         void 0 !== e && (!t || t.IsHiddenByInstSubType ? e.SetUiActive(!1) : (e.SetUiActive(!0); e.SetToggleInteractive(!(t.IsMulti && !t.IsSelf)); e.SetActiveBranchIndex(t.ActiveBranchIndex), e.RefreshIcon(this.Tqv)))
     }
 }
@@ -62,20 +62,20 @@ class SkillBranchExtension
     constructor()
     {
         this.S1a = void 0;
-        this.yEy = new FormationSkillBranchToggleHandler(() => this.S1a)
+        this.fLy = new FormationSkillBranchToggleHandler(() => this.S1a)
     }
     async OnAttach(t, e)
     {
         t = t.GetSkillBranchToggleItemOwner();
-        void 0 !== t && (this.S1a = new FormationRoleSlotSkillBranchToggleItem; this.S1a.SwitchBranchHandler = this.yEy.SwitchBranchHandler, await this.S1a.CreateThenShowByActorAsync(t); this.S1a.SetUiActive(!1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleSkillBranchChanged; this.yEy.OnRoleSkillBranchChanged), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleSkillBranchInGamePlayChanged; this.yEy.OnRoleSkillBranchChanged))
+        void 0 !== t && (this.S1a = new FormationRoleSlotSkillBranchToggleItem; this.S1a.SwitchBranchHandler = this.fLy.SwitchBranchHandler, await this.S1a.CreateThenShowByActorAsync(t); this.S1a.SetUiActive(!1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleSkillBranchChanged; this.fLy.OnRoleSkillBranchChanged), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleSkillBranchInGamePlayChanged; this.fLy.OnRoleSkillBranchChanged))
     }
     OnDetach()
     {
-        void 0 !== this.S1a && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleSkillBranchChanged; this.yEy.OnRoleSkillBranchChanged), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleSkillBranchInGamePlayChanged; this.yEy.OnRoleSkillBranchChanged); this.yEy.Clear(); this.S1a = void 0)
+        void 0 !== this.S1a && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleSkillBranchChanged; this.fLy.OnRoleSkillBranchChanged), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleSkillBranchInGamePlayChanged; this.fLy.OnRoleSkillBranchChanged); this.fLy.Clear(); this.S1a = void 0)
     }
     OnRefresh(t)
     {
-        void 0 !== this.S1a && this.yEy.Refresh(t.ConfigId, t.SkillBranch)
+        void 0 !== this.S1a && this.fLy.Refresh(t.ConfigId, t.SkillBranch)
     }
     OnSlotStartMove()
     {
@@ -83,7 +83,7 @@ class SkillBranchExtension
     }
     OnSlotStopMove()
     {
-        this.yEy.ApplyLastDto()
+        this.fLy.ApplyLastDto()
     }
 }
 exports.SkillBranchExtension = SkillBranchExtension;

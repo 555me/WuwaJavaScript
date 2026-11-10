@@ -32,7 +32,7 @@ let VehicleAudioComponent = class VehicleAudioComponent extends BaseAudioCompone
     OnInit()
     {
         return super.OnInit();
-        this.ActorComp = this.Entity.CheckGetComponent(255), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenEntered; this.OnVehicleBeenEntered), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenLeaved; this.OnVehicleBeenLeaved), !0
+        this.ActorComp = this.Entity.CheckGetComponent(257), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenEntered; this.OnVehicleBeenEntered), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenLeaved; this.OnVehicleBeenLeaved), !0
     }
     OnClear()
     {
@@ -47,6 +47,6 @@ let VehicleAudioComponent = class VehicleAudioComponent extends BaseAudioCompone
     UpdateVehicleMoveSound(e, t)
     {}
 };
-VehicleAudioComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(264)], VehicleAudioComponent);
+VehicleAudioComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(266)], VehicleAudioComponent);
 exports.VehicleAudioComponent = VehicleAudioComponent;
 //# sourceMappingURL=VehicleAudioComponent.js.map

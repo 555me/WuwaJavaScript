@@ -18,7 +18,7 @@ GiantDefine.SightHeadBoneName = "Bip001Head";
 GiantDefine.GreenLevelUpTotalTime = 1;
 GiantDefine.YellowPreviewTime = .3;
 GiantDefine.EcoDisplayConfigs = {
-    [Protocol_1.Aki.Protocol.VMy.Proto_Fire]:
+    [Protocol_1.Aki.Protocol.Eby.Proto_Fire]:
     {
         OutlineColorHex: "881523",
         IconSpriteNormal: "SP_IconGiantSystem01",
@@ -26,7 +26,7 @@ GiantDefine.EcoDisplayConfigs = {
         MindsetNameKey: "GiantSystemMindsetFire",
         PortraitTexture: "T_GiantSystemQuestPic01JinA"
     },
-    [Protocol_1.Aki.Protocol.VMy.Proto_Water]:
+    [Protocol_1.Aki.Protocol.Eby.Proto_Water]:
     {
         OutlineColorHex: "3b5a9a",
         IconSpriteNormal: "SP_IconGiantSystem03",
@@ -34,7 +34,7 @@ GiantDefine.EcoDisplayConfigs = {
         MindsetNameKey: "GiantSystemMindsetWater",
         PortraitTexture: "T_GiantSystemQuestPic03QiA"
     },
-    [Protocol_1.Aki.Protocol.VMy.Proto_Wood]:
+    [Protocol_1.Aki.Protocol.Eby.Proto_Wood]:
     {
         OutlineColorHex: "2c7266",
         IconSpriteNormal: "SP_IconGiantSystem02",
@@ -46,9 +46,9 @@ GiantDefine.EcoDisplayConfigs = {
 GiantDefine.MindsetAttitudeIconsByLevel = ["SP_IconGiantSystemMainXinTai02", "SP_IconGiantSystemMainXinTai01", "SP_IconGiantSystemMainXinTai03", "SP_IconGiantSystemMainXinTai04"];
 GiantDefine.CollectedCoinQualityColorHex = ["ffed86", "c85cff", "3286ff"];
 exports.protoIdleToKey = {
-    [Protocol_1.Aki.Protocol.HMy.Proto_Common]: ICommon_1.EGiantIdleType.Common,
-    [Protocol_1.Aki.Protocol.HMy.Proto_Watch]: ICommon_1.EGiantIdleType.Watch,
-    [Protocol_1.Aki.Protocol.HMy.Proto_Akimbo]: ICommon_1.EGiantIdleType.Akimbo,
-    [Protocol_1.Aki.Protocol.HMy.Proto_Rest]: ICommon_1.EGiantIdleType.Rest
+    [Protocol_1.Aki.Protocol.Iby.Proto_Common]: ICommon_1.EGiantIdleType.Common,
+    [Protocol_1.Aki.Protocol.Iby.Proto_Watch]: ICommon_1.EGiantIdleType.Watch,
+    [Protocol_1.Aki.Protocol.Iby.Proto_Akimbo]: ICommon_1.EGiantIdleType.Akimbo,
+    [Protocol_1.Aki.Protocol.Iby.Proto_Rest]: ICommon_1.EGiantIdleType.Rest
 };
 //# sourceMappingURL=GiantDefine.js.map

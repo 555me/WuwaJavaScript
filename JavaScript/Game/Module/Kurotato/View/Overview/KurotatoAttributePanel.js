@@ -25,12 +25,12 @@ class KurotatoAttributePanel extends UiPanelBase_1.UiPanelBase
         this.f6m = 1;
         this.nZp = void 0;
         this.pLv = new Map;
-        this.RIy = void 0;
-        this.Riy = () =>
+        this.Xby = void 0;
+        this.Fry = () =>
         {
             this.RefreshAttributeList()
         };
-        this.wIy = () =>
+        this.Yby = () =>
         {
             this.RefreshAttributeList()
         };
@@ -55,8 +55,8 @@ this.zb1]]
     {
         this.edC();
         this.CdC();
-        this.R3a(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.KurotatoOnPropertyUpdate; this.Riy);
-        this.RIy = (0, puerts_1.toManualReleaseDelegate)(this.wIy), ModelManager_1.ModelManager.KurotatoModel.BattleData.AssignAllPlayerAttrListen(this.RIy)
+        this.R3a(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.KurotatoOnPropertyUpdate; this.Fry);
+        this.Xby = (0, puerts_1.toManualReleaseDelegate)(this.Yby), ModelManager_1.ModelManager.KurotatoModel.BattleData.AssignAllPlayerAttrListen(this.Xby)
     }
     HideAllChangeFx()
     {
@@ -69,8 +69,8 @@ this.zb1]]
     }
     OnBeforeDestroy()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.KurotatoOnPropertyUpdate; this.Riy);
-        this.RIy && (ModelManager_1.ModelManager.KurotatoModel.BattleData.RemoveAllPlayerAttrListen(this.RIy), (0, puerts_1.releaseManualReleaseDelegate)(this.wIy); this.RIy = void 0)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.KurotatoOnPropertyUpdate; this.Fry);
+        this.Xby && (ModelManager_1.ModelManager.KurotatoModel.BattleData.RemoveAllPlayerAttrListen(this.Xby), (0, puerts_1.releaseManualReleaseDelegate)(this.Yby); this.Xby = void 0)
     }
     SetSavePropertyMap(t)
     {

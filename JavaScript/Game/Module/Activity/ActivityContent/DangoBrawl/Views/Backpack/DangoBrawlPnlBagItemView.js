@@ -38,48 +38,48 @@ class DangoBrawlPnlBagItemView extends DangoBrawlViewItemBase_1.DangoBrawlViewIt
     constructor()
     {
         super(...arguments);
-        this.YGS = void 0;
+        this.EXS = void 0;
         this.RTv = [];
         this.gkv = void 0;
-        this.zGS = void 0;
-        this.JGS = void 0;
-        this.vPS = t =>
+        this.IXS = void 0;
+        this.TXS = void 0;
+        this.W6S = t =>
         {
-            this.ZGS()
+            this.RXS()
         };
-        this.ExS = (t, e) =>
+        this.Y$S = (t, e) =>
         {
-            this.ZGS()
+            this.RXS()
         };
-        this.qQv = () =>
+        this.mXv = () =>
         {
             var t, e;
-            void 0 !== this.gkv && (t = this.wPS?.GetDisplayCost() ?? 0; e = this.ActData.FightersServerData.GetSelfFighter()?.Cost ?? 0; this.gkv.RefreshOverLimitView(e < t))
+            void 0 !== this.gkv && (t = this.e8S?.GetDisplayCost() ?? 0; e = this.ActData.FightersServerData.GetSelfFighter()?.Cost ?? 0; this.gkv.RefreshOverLimitView(e < t))
         }
     }
-    get eOS()
+    get wXS()
     {
         return this.ItemData instanceof DangoBrawlBackpackItemData_1.DangoBrawlBackpackItemData ? this.ItemData : void 0
     }
-    get tOS()
+    get LXS()
     {
         return this.ItemData instanceof DangoBrawlBenchItemData_1.DockyardBenchItemData ? this.ItemData : void 0
     }
-    get wPS()
+    get e8S()
     {
         return ModelManager_1.ModelManager.DangoBrawlModel?.GetDataController()
     }
-    get iOS()
+    get PXS()
     {
         return this.GetTexture(18)
     }
-    get rOS()
+    get bXS()
     {
         return this.GetTexture(24)
     }
     GetBoundRotate()
     {
-        return void 0 !== this.eOS ? this.eOS.MyRotation : this.tOS?.MyRotation ?? DangoBrawlDefine_1.EDangoBrawlRotate.Direction0
+        return void 0 !== this.wXS ? this.wXS.MyRotation : this.LXS?.MyRotation ?? DangoBrawlDefine_1.EDangoBrawlRotate.Direction0
     }
     OnRegisterComponent()
     {
@@ -101,28 +101,28 @@ class DangoBrawlPnlBagItemView extends DangoBrawlViewItemBase_1.DangoBrawlViewIt
     }
     async OnBeforeStartAsync()
     {
-        var t = this.oOS();
+        var t = this.DXS();
         await Promise.all([super.OnBeforeStartAsync();
 this.LTv(t);
-this.NQv()]);
-        this.nOS();
-        this.sOS();
+this.CXv()]);
+        this.AXS();
+        this.UXS();
         this.yWe(), ModelManager_1.ModelManager.DangoBrawlModel?.GetViewRegistry()?.RegisterLineOwner(this.MyUid, this)
     }
     OnBeforeDestroy()
     {
         super.OnBeforeDestroy(), ModelManager_1.ModelManager.DangoBrawlModel?.GetViewRegistry()?.UnregisterLineOwner(this.MyUid, this);
-        this.aOS();
-        this.hOS();
+        this.BXS();
+        this.xXS();
         this.ClearCombineFlyTween()
     }
     yWe()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlCostChanged; this.qQv), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlInteractionStateChanged; this.vPS), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlItemHoveredChange; this.ExS)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlCostChanged; this.mXv), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlInteractionStateChanged; this.W6S), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlItemHoveredChange; this.Y$S)
     }
-    aOS()
+    BXS()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlItemHoveredChange; this.ExS), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlInteractionStateChanged; this.vPS), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlCostChanged; this.qQv)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlItemHoveredChange; this.Y$S), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlInteractionStateChanged; this.W6S), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlCostChanged; this.mXv)
     }
     RefreshView()
     {
@@ -130,40 +130,40 @@ this.NQv()]);
         super.RefreshView();
         this.RefreshRotation(t);
         this.w9v();
-        this.bGS();
+        this.rXS();
         this.RefreshQualityFx(this.GetItem(21); this.GetItem(22); this.GetUiNiagara(26));
-        this.ZGS();
-        this.ShouldLayoutInGrid() && this._OS();
+        this.RXS();
+        this.ShouldLayoutInGrid() && this.GXS();
         this.SetCombineGuideLineReason(DangoBrawlDefine_1.ECombineLineShowReason.Drag, !1)
     }
     CollectIconTextures(t)
     {
-        super.CollectIconTextures(t), void 0 !== this.iOS && t.push(this.iOS), void 0 !== this.rOS && t.push(this.rOS)
+        super.CollectIconTextures(t), void 0 !== this.PXS && t.push(this.PXS), void 0 !== this.bXS && t.push(this.bXS)
     }
     RefreshRotation(t)
     {
         this.RefreshPosFromRotate(t);
-        this.uOS(t)
+        this.OXS(t)
     }
     SetSelectedVisualState(t)
     {
         super.SetSelectedVisualState(t);
-        this.cOS(EStarShowReason.Selected, t)
+        this.qXS(EStarShowReason.Selected, t)
     }
-    sOS()
+    UXS()
     {
         this.GetItem(25)?.SetRelativeScale3D(DangoBrawlUtil_1.DangoBrawlUtil.GetFxScale(this.ItemData.MyConfigId))
     }
-    ZGS()
+    RXS()
     {
         var t = this.Touch?.GetInputPlatform();
         this.GetItem(23)?.SetUIActive(t === DangoBrawlDefine_1.EInputPlatform.Mobile && (this.Fsm?.CheckIsInState(this.Uid, InteractionStateDefine_1.EInteractionState.Holding) ?? !1) && (this.Operations?.CanExecute(DangoBrawlDefine_1.EDangoBrawlOptionType.Confim) ?? !1))
     }
     PlayStarActiveSeq(t)
     {
-        t < 0 || t >= this.RTv.length || (this.cOS(EStarShowReason.Activating, !0); this.RTv[t]?.PlayActiveSeq(() =>
+        t < 0 || t >= this.RTv.length || (this.qXS(EStarShowReason.Activating, !0); this.RTv[t]?.PlayActiveSeq(() =>
         {
-            this.cOS(EStarShowReason.Activating, !1)
+            this.qXS(EStarShowReason.Activating, !1)
         }))
     }
     PlayItemActiveSeq()
@@ -173,31 +173,31 @@ this.NQv()]);
     OnDragSourceBegin()
     {
         super.OnDragSourceBegin();
-        this.cOS(EStarShowReason.Drag, !0);
+        this.qXS(EStarShowReason.Drag, !0);
         this.SetCombineGuideLineReason(DangoBrawlDefine_1.ECombineLineShowReason.Drag, !0);
-        this.ZGS()
+        this.RXS()
     }
     OnDragSourceEnd()
     {
         super.OnDragSourceEnd();
-        this.cOS(EStarShowReason.Drag, !1);
+        this.qXS(EStarShowReason.Drag, !1);
         this.SetCombineGuideLineReason(DangoBrawlDefine_1.ECombineLineShowReason.Drag, !1);
-        this.ZGS()
+        this.RXS()
     }
     OnMoving()
     {
         super.OnMoving();
         this.RefreshCombineLineAngles();
-        this.dOS()
+        this.FXS()
     }
     OnPointerEnter(t)
     {
-        this.Touch?.GetInputPlatform() === DangoBrawlDefine_1.EInputPlatform.Mobile || DangoBrawlViewManager_1.DangoBrawlViewManager.TryBlockHoverEffect() || (super.OnPointerEnter(t); this.GetOwnerRootItem()?.SetAsLastHierarchy(); this.cOS(EStarShowReason.Hover, !0); this.SetCombineGuideLineReason(DangoBrawlDefine_1.ECombineLineShowReason.Hover, !0))
+        this.Touch?.GetInputPlatform() === DangoBrawlDefine_1.EInputPlatform.Mobile || DangoBrawlViewManager_1.DangoBrawlViewManager.TryBlockHoverEffect() || (super.OnPointerEnter(t); this.GetOwnerRootItem()?.SetAsLastHierarchy(); this.qXS(EStarShowReason.Hover, !0); this.SetCombineGuideLineReason(DangoBrawlDefine_1.ECombineLineShowReason.Hover, !0))
     }
     OnPointerExit(t)
     {
         super.OnPointerExit(t);
-        this.cOS(EStarShowReason.Hover, !1);
+        this.qXS(EStarShowReason.Hover, !1);
         this.SetCombineGuideLineReason(DangoBrawlDefine_1.ECombineLineShowReason.Hover, !1)
     }
     OnDangoBrawlLayerModeChanged(t)
@@ -205,10 +205,10 @@ this.NQv()]);
         super.OnDangoBrawlLayerModeChanged(t);
         this.DraggableComponent?.GetRootComponent()?.SetUIActive(!t)
     }
-    _OS()
+    GXS()
     {
         var t;
-        void 0 !== this.eOS && void 0 !== this.RootItem && this.RootItem.IsValid() && (t = this.eOS.MyLeftTopPos; this.RootItem.SetUIRelativeLocation(new UE.Vector(t.ColIndex * this.GridSize, -t.RowIndex * this.GridSize, 0)))
+        void 0 !== this.wXS && void 0 !== this.RootItem && this.RootItem.IsValid() && (t = this.wXS.MyLeftTopPos; this.RootItem.SetUIRelativeLocation(new UE.Vector(t.ColIndex * this.GridSize, -t.RowIndex * this.GridSize, 0)))
     }
     async LTv(e)
     {
@@ -225,49 +225,49 @@ this.NQv()]);
     }
     ZFv(t)
     {
-        this.GetItem(9)?.SetAlpha(t ? 1 : 0), t && (t = this.gwM(); this.uOS(t))
+        this.GetItem(9)?.SetAlpha(t ? 1 : 0), t && (t = this.N7M(); this.OXS(t))
     }
-    gwM()
+    N7M()
     {
         var t = this.Touch?.DraggingVisual;
         return void 0 !== t && t.SourceUid === this.Uid || void 0 !== (t = this.Touch?.GetInteractionFsm().GetPayLoad()?.Visual) && t.SourceUid === this.Uid ? t.Rotate : this.GetBoundRotate()
     }
-    cOS(t, e)
+    qXS(t, e)
     {
-        e = e ? this.YGS | t : this.YGS & ~t;
-        e !== this.YGS && (this.YGS = e; this.ZFv(this.YGS !== EStarShowReason.None))
+        e = e ? this.EXS | t : this.EXS & ~t;
+        e !== this.EXS && (this.EXS = e; this.ZFv(this.EXS !== EStarShowReason.None))
     }
-    oOS()
+    DXS()
     {
-        return void 0 !== this.eOS ? this.eOS.MyStarPanelPosList.length : void 0 !== this.tOS ? DangoBrawlUtil_1.DangoBrawlUtil.RotateStarPanelPosList(this.tOS.MyConfigId, DangoBrawlDefine_1.EDangoBrawlRotate.Direction0).length : 0
+        return void 0 !== this.wXS ? this.wXS.MyStarPanelPosList.length : void 0 !== this.LXS ? DangoBrawlUtil_1.DangoBrawlUtil.RotateStarPanelPosList(this.LXS.MyConfigId, DangoBrawlDefine_1.EDangoBrawlRotate.Direction0).length : 0
     }
-    uOS(t)
+    OXS(t)
     {
-        void 0 !== this.eOS && void 0 !== this.tOS ? Log_1.Log.CheckError() && Log_1.Log.Error("DangoBrawl", 109, "[RefreshStars]：背包数据与备战席数据同时存在！") : void 0 !== this.eOS ? this.mOS(t) : void 0 !== this.tOS && this.gOS(t)
+        void 0 !== this.wXS && void 0 !== this.LXS ? Log_1.Log.CheckError() && Log_1.Log.Error("DangoBrawl", 109, "[RefreshStars]：背包数据与备战席数据同时存在！") : void 0 !== this.wXS ? this.NXS(t) : void 0 !== this.LXS && this.VXS(t)
     }
-    async mOS(t)
+    async NXS(t)
     {
         await DangoBrawlUtil_1.DangoBrawlUtil.WaitFrame(), await DangoBrawlUtil_1.DangoBrawlUtil.WaitFrame();
-        var e = DangoBrawlUtil_1.DangoBrawlUtil.RotateStarPanelPosList(this.eOS.MyConfigId, t);
+        var e = DangoBrawlUtil_1.DangoBrawlUtil.RotateStarPanelPosList(this.wXS.MyConfigId, t);
         for (let t = 0; t < e.length && t < this.RTv.length; t++)
         {
             var i = e[t];
             this.RTv[t].SetUiRelativeLocation(new UE.Vector2D(i.ColIndex * this.GridSize, -i.RowIndex * this.GridSize))
         }
-        this.dOS()
+        this.FXS()
     }
-    async gOS(t)
+    async VXS(t)
     {
         await DangoBrawlUtil_1.DangoBrawlUtil.WaitFrame(), await DangoBrawlUtil_1.DangoBrawlUtil.WaitFrame();
         var e;
-        i = DangoBrawlUtil_1.DangoBrawlUtil.RotateStarPanelPosList(this.tOS.MyConfigId, t);
+        i = DangoBrawlUtil_1.DangoBrawlUtil.RotateStarPanelPosList(this.LXS.MyConfigId, t);
         for (let t = 0; t < this.RTv.length; t++) this.RTv[t].SetStarVisible(!1), t < i.length && (e = i[t]; this.RTv[t].SetUiRelativeLocation(new UE.Vector2D(e.ColIndex * this.GridSize, -e.RowIndex * this.GridSize)))
     }
-    dOS()
+    FXS()
     {
         DangoBrawlStarUtil_1.DangoBrawlStarUtil.RefreshStarFillByWorldPos(this.RTv; this.Touch?.GetBagDropZoneExtra(); this.ActData; this.MyUid)
     }
-    async NQv()
+    async CXv()
     {
         var t = this.GetItem(11);
         void 0 !== t && t.IsValid() && (this.gkv = new DangoBrawlViewCost_1.DangoBrawlViewCost, await this.gkv.CreateThenShowByActorAsync(t.GetOwner()); this.gkv?.BindData(this.ItemData.MyConfigId))
@@ -279,40 +279,40 @@ this.NQv()]);
     w9v()
     {
         var t, e;
-        void 0 !== this.gkv && (this.gkv.BindData(this.ItemData.MyConfigId); t = this.wPS?.GetDisplayCost() ?? 0; e = this.ActData.FightersServerData.GetSelfFighter()?.Cost ?? 0; this.gkv.RefreshOverLimitView(e < t))
+        void 0 !== this.gkv && (this.gkv.BindData(this.ItemData.MyConfigId); t = this.e8S?.GetDisplayCost() ?? 0; e = this.ActData.FightersServerData.GetSelfFighter()?.Cost ?? 0; this.gkv.RefreshOverLimitView(e < t))
     }
-    bGS()
+    rXS()
     {
         var t = !0 === ConfigManager_1.ConfigManager.DangoBrawlConfig.GetItemConfigById(this.ItemData.MyConfigId)?.IsSpeItem;
         this.GetItem(17)?.SetUIActive(t)
     }
-    nOS()
+    AXS()
     {
         var t = this.GetItem(15);
         e = this.GetItem(14);
-        void 0 === t || void 0 === e ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("DangoBrawl", 109, "[BagItemView] InitCombineLines template or container null uid=" + this.ItemData?.MyUid) : (this.zGS?.Destroy(); this.zGS = new DangoBrawlCombineGuideLineHost_1.DangoBrawlCombineGuideLineHost(this; this.GetDragSourceKind(); this.ActData, t, e))
+        void 0 === t || void 0 === e ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("DangoBrawl", 109, "[BagItemView] InitCombineLines template or container null uid=" + this.ItemData?.MyUid) : (this.IXS?.Destroy(); this.IXS = new DangoBrawlCombineGuideLineHost_1.DangoBrawlCombineGuideLineHost(this; this.GetDragSourceKind(); this.ActData, t, e))
     }
-    hOS()
+    xXS()
     {
-        this.zGS?.Destroy();
-        this.zGS = void 0
+        this.IXS?.Destroy();
+        this.IXS = void 0
     }
     RefreshCombineLineAngles()
     {
-        this.zGS?.RefreshAnglesAndPartners()
+        this.IXS?.RefreshAnglesAndPartners()
     }
     RebuildCombineGuideLinesIfShowing()
     {
-        this.zGS?.RebuildShowing()
+        this.IXS?.RebuildShowing()
     }
     SetCombineGuideLineReason(t, e)
     {
-        e && !DangoBrawlViewManager_1.DangoBrawlViewManager.TryBlockIfLayerMode(!1) ? this.zGS?.SetReason(t, !0) : this.zGS?.SetReason(t, e)
+        e && !DangoBrawlViewManager_1.DangoBrawlViewManager.TryBlockIfLayerMode(!1) ? this.IXS?.SetReason(t, !0) : this.IXS?.SetReason(t, e)
     }
     ClearCombineFlyTween()
     {
-        this.JGS?.Destroy();
-        this.JGS = void 0
+        this.TXS?.Destroy();
+        this.TXS = void 0
     }
     async PlayCombineSubAsync(t)
     {
@@ -329,18 +329,18 @@ this.NQv()]);
             h = a.Y - r - i.Y;
             _ = t.X - i.X;
             l = t.Y - i.Y;
-            g = (e.SetUIRelativeLocation(new UE.Vector(o, h, 0)); e.SetUIActive(!0); this.SequencePlayer?.PlaySequencePurely(DangoBrawlDefine_1.DangoBrawlSeqKey.BackpackCombinB); this.ClearCombineFlyTween(); this.JGS = new LguiFloatTween_1.LguiFloatTween, new CustomPromise_1.CustomPromise);
-            this.JGS.BindUpdateTween(t =>
+            g = (e.SetUIRelativeLocation(new UE.Vector(o, h, 0)); e.SetUIActive(!0); this.SequencePlayer?.PlaySequencePurely(DangoBrawlDefine_1.DangoBrawlSeqKey.BackpackCombinB); this.ClearCombineFlyTween(); this.TXS = new LguiFloatTween_1.LguiFloatTween, new CustomPromise_1.CustomPromise);
+            this.TXS.BindUpdateTween(t =>
             {
                 var e;
                 n.IsValid() && (e = o + (_ - o) * t; t = h + (l - h) * t; n.SetUIRelativeLocation(new UE.Vector(e, t, 0)))
             });
-            this.JGS.BindCompleteTween(() =>
+            this.TXS.BindCompleteTween(() =>
             {
                 n.IsValid() && n.SetUIActive(!1);
                 g.SetResult(void 0)
             });
-            this.JGS.PlayTween(0, 1, DangoBrawlDefine_1.DangoBrawlConst.CombineSubFlyDuration), await g.Promise
+            this.TXS.PlayTween(0, 1, DangoBrawlDefine_1.DangoBrawlConst.CombineSubFlyDuration), await g.Promise
         }
     }
     async PlayCombineMainAsync()
@@ -374,11 +374,11 @@ this.NQv()]);
     }
     NotifyAsPartner(t, e)
     {
-        this.zGS?.SetPartnerReason(t, e)
+        this.IXS?.SetPartnerReason(t, e)
     }
     RefreshLineAngles()
     {
-        this.zGS?.RefreshAngles()
+        this.IXS?.RefreshAngles()
     }
 }
 exports.DangoBrawlPnlBagItemView = DangoBrawlPnlBagItemView;

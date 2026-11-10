@@ -9,6 +9,8 @@ Info_1 = require("../../../../Core/Common/Info");
 Log_1 = require("../../../../Core/Common/Log");
 Stats_1 = require("../../../../Core/Common/Stats");
 QueryTypeDefine_1 = require("../../../../Core/Define/QueryTypeDefine");
+EffectEnvironment_1 = require("../../../../Core/Effect/EffectEnvironment");
+Macro_1 = require("../../../../Core/Preprocessor/Macro");
 TimerSystem_1 = require("../../../../Core/Timer/TimerSystem");
 Quat_1 = require("../../../../Core/Utils/Math/Quat");
 Vector_1 = require("../../../../Core/Utils/Math/Vector");
@@ -72,17 +74,21 @@ class AnimNotifyEffect extends UE.KuroEffectMakerAN
         if (!Info_1.Info.IsInCg() && i instanceof TsBaseCharacter_1.default && !this.GameplayTagsCheck(i)) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 51, "AnimNotifyEffect: 特效GameplayTag检查失败", ["meshComp", t?.GetName()], ["outer", i?.GetName()], ["animation", e?.GetName()]), AnimNotifyEffect.NotifyStat.Stop(), !1;
         if (this.DisableOnVehicle && i instanceof TsBaseCharacter_1.default)
         {
-            var o = i.GetEntityNoBlueprint()?.GetComponent(250);
+            var o = i.GetEntityNoBlueprint()?.GetComponent(252);
             if (o?.IsOnVehicle && "Motorcycle" === o.VehicleType) return Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderEffect", 51, "AnimNotifyEffect: 特效不在骑乘摩托情况下播放", ["meshComp", t?.GetName()], ["outer", i?.GetName()], ["animation", e?.GetName()]), AnimNotifyEffect.NotifyStat.Stop(), !1
         }
         EffectSystem_1.EffectSystem.InitializeWithPreview(!1);
-        let s = Info_1.Info.IsGameRunning() ? 3 : 0;
-        n = (Info_1.Info.IsInCg() && (s = 0), GlobalData_1.GlobalData.IsUiSceneOpen || i.Tags.Contains(RenderConfig_1.RenderConfig.UIName) ? s = 1 : (i instanceof TsBaseCharacter_1.default && i.CharacterActorComponent?.Entity?.GetComponent(44) || i instanceof TsEffectActor_1.default && 0 === i.GetEffectType() || i?.IsA(UE.EffectSystemActor.StaticClass()) && 0 === i.GetEffectType()) && (s = 0), AnimNotifyEffect.CreateEffectContextStat.Start(), void 0);
-        r = (i.IsA(TsBaseCharacter_1.default.StaticClass()) && i.CharacterActorComponent?.Entity ? n = new SkeletalMeshEffectContext_1.SkeletalMeshEffectContext(i.CharacterActorComponent?.Entity.Id) : i.IsA(TsBaseVehicle_1.default.StaticClass()) && i.VehicleActorComponent?.Entity ? n = new SkeletalMeshEffectContext_1.SkeletalMeshEffectContext(i.VehicleActorComponent?.Entity.Id) : i.IsA(UE.TsEffectActor_C.StaticClass()) ? (n = new SkeletalMeshEffectContext_1.SkeletalMeshEffectContext(i.OwnerEntityId)).IsSyncEffectTimeScale = this.IsSyncEffectTimeScale || (ModelManager_1.ModelManager.CharacterModel?.EnabledSelfCentered ?? !1) : i.IsA(UE.EffectSystemActor.StaticClass()) ? (n = new SkeletalMeshEffectContext_1.SkeletalMeshEffectContext(i.GetOwnerEntityId())).IsSyncEffectTimeScale = this.IsSyncEffectTimeScale || (ModelManager_1.ModelManager.CharacterModel?.EnabledSelfCentered ?? !1) : n = new SkeletalMeshEffectContext_1.SkeletalMeshEffectContext(void 0); n.SkeletalMeshComp = t; n.SourceObject = i; n.DisablePostProcess = this.IsDisablePostProcess(t); n.CreateFromType = 1, i?.ActorHasTag(AnimNotifyEffect.TagFlagNoNiagara) && (n.PlayFlag |= 1), AnimNotifyEffect.CreateEffectContextStat.Stop(), AnimNotifyEffect.SpawnEffectStat.Start(), void 0);
+        let n = Info_1.Info.IsGameRunning() ? 3 : 0;
+        s = (Info_1.Info.IsInCg() && (n = 0), GlobalData_1.GlobalData.IsUiSceneOpen || i.Tags.Contains(RenderConfig_1.RenderConfig.UIName) ? n = 1 : (i instanceof TsBaseCharacter_1.default && i.CharacterActorComponent?.Entity?.GetComponent(45) || i instanceof TsEffectActor_1.default && 0 === i.GetEffectType() || i?.IsA(UE.EffectSystemActor.StaticClass()) && 0 === i.GetEffectType()) && (n = 0), AnimNotifyEffect.CreateEffectContextStat.Start(), void 0);
+        r = (i.IsA(TsBaseCharacter_1.default.StaticClass()) && i.CharacterActorComponent?.Entity ? s = new SkeletalMeshEffectContext_1.SkeletalMeshEffectContext(i.CharacterActorComponent?.Entity.Id) : i.IsA(TsBaseVehicle_1.default.StaticClass()) && i.VehicleActorComponent?.Entity ? s = new SkeletalMeshEffectContext_1.SkeletalMeshEffectContext(i.VehicleActorComponent?.Entity.Id) : i.IsA(UE.TsEffectActor_C.StaticClass()) ? (s = new SkeletalMeshEffectContext_1.SkeletalMeshEffectContext(i.OwnerEntityId)).IsSyncEffectTimeScale = this.IsSyncEffectTimeScale || (ModelManager_1.ModelManager.CharacterModel?.EnabledSelfCentered ?? !1) : i.IsA(UE.EffectSystemActor.StaticClass()) ? (s = new SkeletalMeshEffectContext_1.SkeletalMeshEffectContext(i.GetOwnerEntityId())).IsSyncEffectTimeScale = this.IsSyncEffectTimeScale || (ModelManager_1.ModelManager.CharacterModel?.EnabledSelfCentered ?? !1) : s = new SkeletalMeshEffectContext_1.SkeletalMeshEffectContext(void 0); s.SkeletalMeshComp = t; s.SourceObject = i; s.DisablePostProcess = this.IsDisablePostProcess(t); s.CreateFromType = 1, i?.ActorHasTag(AnimNotifyEffect.TagFlagNoNiagara) && (s.PlayFlag |= 1), AnimNotifyEffect.CreateEffectContextStat.Stop(), AnimNotifyEffect.SpawnEffectStat.Start(), void 0);
         Info_1.Info.IsGameRunning() ? i instanceof TsBaseCharacter_1.default ? r = i.CharacterActorComponent?.GetReplaceEffect(f) : i instanceof TsBaseVehicle_1.default && (r = i.VehicleActorComponent?.GetReplaceEffect(f)) : r = EffectUtil_1.EffectUtil.GetPreviewReplaceEffectPath(f);
-        o = EffectSystem_1.EffectSystem.SpawnUnloopedEffect(i, MathUtils_1.MathUtils.DefaultTransformDouble, r || f, "[AnimNotifyEffect.K2_Notify]", n, s);
-        return EffectSystem_1.EffectSystem.SetEffectNotRecord(o, !0), AnimNotifyEffect.SpawnEffectStat.Stop();
-        this.AttachEffectAndSetupTransform(i, o), AnimNotifyEffect.NotifyStat.Stop(), !0
+        o = r || f;
+        if (!o?.length) return Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 37, "[特效框架][AN]特效路径无效", ["meshComp", t?.GetName()], ["outer", i?.GetName()], ["animation", e?.GetName()]), AnimNotifyEffect.SpawnEffectStat.Stop(), AnimNotifyEffect.NotifyStat.Stop(), !1;
+        let c = "[AnimNotifyEffect.K2_Notify]";
+        EffectEnvironment_1.EffectEnvironment.UseLog && (c += ` Animation:${UE.KismetSystemLibrary.GetPathName(e)}, Notify:${this.GetName()},` + " Socket:" + (this.SocketName?.toString() ?? "None"));
+        f = EffectSystem_1.EffectSystem.SpawnUnloopedEffect(i, MathUtils_1.MathUtils.DefaultTransformDouble, o, c, s, n);
+        return EffectSystem_1.EffectSystem.SetEffectNotRecord(f, !0), AnimNotifyEffect.SpawnEffectStat.Stop();
+        this.AttachEffectAndSetupTransform(i, f), AnimNotifyEffect.NotifyStat.Stop(), !0
     }
     AttachEffectAndSetupTransform(t, e)
     {
@@ -98,14 +104,14 @@ class AnimNotifyEffect extends UE.KuroEffectMakerAN
     }
     GameplayTagsCheck(t)
     {
-        const e = t.CharacterActorComponent?.Entity?.GetComponent(225);
+        const e = t.CharacterActorComponent?.Entity?.GetComponent(227);
         return !e || TsAnimNotifyUtils_1.TsAnimNotifyUtils.CheckTags(this.NeedAnyTag; this.PlayNeedTags; t => e.HasTag(t))
     }
     AttachEffectToSkill(e, i)
     {
         if (e instanceof TsBaseCharacter_1.default)
         {
-            e = e.CharacterActorComponent?.Entity?.GetComponent(44);
+            e = e.CharacterActorComponent?.Entity?.GetComponent(45);
             if (e)
             {
                 let t = 0;
@@ -116,7 +122,7 @@ class AnimNotifyEffect extends UE.KuroEffectMakerAN
     AttachEffectToSelfCentered(t, e)
     {
         var i;
-        t instanceof TsBaseCharacter_1.default && ((i = t.CharacterActorComponent?.Entity?.GetComponent(44)) && i.CurrentSkill || (i = t.CharacterActorComponent?.Entity?.GetComponent(327))?.Valid && i.AddEffect(e))
+        t instanceof TsBaseCharacter_1.default && ((i = t.CharacterActorComponent?.Entity?.GetComponent(45)) && i.CurrentSkill || (i = t.CharacterActorComponent?.Entity?.GetComponent(329))?.Valid && i.AddEffect(e))
     }
     K2_PostChangeProperty(t)
     {

@@ -20,17 +20,17 @@ class DangoBrawlBattleBackpackItem extends DangoBrawlItemViewBase_1.DangoBrawlIt
         super(...arguments);
         this.gkv = void 0;
         this.OnClickItem = void 0;
-        this.WnM = void 0;
-        this.KnM = 0;
-        this.QnM = 0;
-        this.XnM = 0;
-        this.YnM = 0;
-        this.znM = 0;
-        this.JnM = void 0;
-        this.nwM = !1;
-        this.esM = t =>
+        this.mMM = void 0;
+        this.gMM = 0;
+        this.fMM = 0;
+        this.CMM = 0;
+        this.pMM = 0;
+        this.vMM = 0;
+        this.yMM = void 0;
+        this.T7M = !1;
+        this.MMM = t =>
         {
-            this.YnM <= 0 || (0 < this.znM ? (t = Math.min(t; this.znM); this.XnM += t; this.YnM += t; this.znM -= t) : this.tsM())
+            this.pMM <= 0 || (0 < this.vMM ? (t = Math.min(t; this.vMM); this.CMM += t; this.pMM += t; this.vMM -= t) : this.EMM())
         };
         this.RefreshOnCDChange = t =>
         {
@@ -64,60 +64,60 @@ class DangoBrawlBattleBackpackItem extends DangoBrawlItemViewBase_1.DangoBrawlIt
         super.OnStart();
         this.GetItem(DangoBrawlItemViewBase_1.EBaseComponents.PnlFrame)?.SetUIActive(!1);
         this.GetItem(DangoBrawlItemViewBase_1.EBaseComponents.Toggle)?.SetUIActive(!1);
-        this.m0y()
+        this.WSy()
     }
     OnBeforeDestroy()
     {
         super.OnBeforeDestroy();
-        this.g0y()
+        this.KSy()
     }
     RegisterFightingTickCallback()
     {
-        void 0 === this.WnM && (this.isM(); this.WnM = ModelManager_1.ModelManager.DangoBrawlModel.GetBattleManager()?.RegisterFightingTickCallback(this.esM, DangoBrawlBattleBackpackItem.rsM))
+        void 0 === this.mMM && (this.IMM(); this.mMM = ModelManager_1.ModelManager.DangoBrawlModel.GetBattleManager()?.RegisterFightingTickCallback(this.MMM, DangoBrawlBattleBackpackItem.TMM))
     }
     UnregisterFightingTickCallback()
     {
-        void 0 !== this.WnM && (ModelManager_1.ModelManager.DangoBrawlModel.GetBattleManager()?.UnregisterFightingTickCallback(this.WnM); this.WnM = void 0; this.isM())
+        void 0 !== this.mMM && (ModelManager_1.ModelManager.DangoBrawlModel.GetBattleManager()?.UnregisterFightingTickCallback(this.mMM); this.mMM = void 0; this.IMM())
     }
-    isM()
+    IMM()
     {
-        this.XnM = 0;
-        this.YnM = 0;
-        this.znM = 0;
-        this.JnM = void 0;
-        this.nwM = !1;
-        this.GetTexture(DangoBrawlItemViewBase_1.EBaseComponents.Icon)?.SetCustomMaterialScalarParameter(DangoBrawlBattleBackpackItem.awl, DangoBrawlBattleBackpackItem.osM);
+        this.CMM = 0;
+        this.pMM = 0;
+        this.vMM = 0;
+        this.yMM = void 0;
+        this.T7M = !1;
+        this.GetTexture(DangoBrawlItemViewBase_1.EBaseComponents.Icon)?.SetCustomMaterialScalarParameter(DangoBrawlBattleBackpackItem.awl, DangoBrawlBattleBackpackItem.RMM);
         this.GetUiNiagara(20)?.SetUIActive(!1)
     }
-    nsM(t)
+    wMM(t)
     {
-        return this.KnM + (this.QnM - this.KnM) * t
+        return this.gMM + (this.fMM - this.gMM) * t
     }
     RefreshOnCdChange(t)
     {
         var a = ModelManager_1.ModelManager.DangoBrawlModel.GetBattleManager()?.FightingClock;
-        this.XnM = a?.FightingElapsed ?? 0;
-        this.YnM = t;
-        this.znM = 0;
-        this.nwM = !1;
-        this.tsM()
+        this.CMM = a?.FightingElapsed ?? 0;
+        this.pMM = t;
+        this.vMM = 0;
+        this.T7M = !1;
+        this.EMM()
     }
     OnWeaponStop(t)
     {
-        t <= 0 || (this.znM += t)
+        t <= 0 || (this.vMM += t)
     }
     TryGetCdSnapshot()
     {
-        if (!(this.YnM <= 0) || this.nwM) return {
-            StartMs: this.XnM,
-            ReadyMs: this.YnM,
-            FreezeRemainMs: this.znM,
-            IsTriggerLimit: this.nwM
+        if (!(this.pMM <= 0) || this.T7M) return {
+            StartMs: this.CMM,
+            ReadyMs: this.pMM,
+            FreezeRemainMs: this.vMM,
+            IsTriggerLimit: this.T7M
         }
     }
     ApplyCdSnapshot(t)
     {
-        t.ReadyMs <= 0 && !t.IsTriggerLimit || (this.XnM = t.StartMs; this.YnM = t.ReadyMs; this.znM = t.FreezeRemainMs; this.nwM = t.IsTriggerLimit; this.tsM(!0))
+        t.ReadyMs <= 0 && !t.IsTriggerLimit || (this.CMM = t.StartMs; this.pMM = t.ReadyMs; this.vMM = t.FreezeRemainMs; this.T7M = t.IsTriggerLimit; this.EMM(!0))
     }
     OnItemEffectShow(a)
     {
@@ -126,21 +126,21 @@ class DangoBrawlBattleBackpackItem extends DangoBrawlItemViewBase_1.DangoBrawlIt
         if (void 0 !== i)
         {
             var e = i.UIAnimShowType === DangoBrawlDefine_1.EDangoBrawlUIItemAnimType.Grayable;
-            a = (this.nwM = e && a.IsTriggerLimit, i.UIAnimSeqName);
+            a = (this.T7M = e && a.IsTriggerLimit, i.UIAnimSeqName);
             let t = !1;
-            a && (this.SequencePlayer?.PlayOrReplaySequenceByName(a); t = !0), t ? (this.JnM = a; this.GetTexture(DangoBrawlItemViewBase_1.EBaseComponents.Icon)?.SetCustomMaterialScalarParameter(DangoBrawlBattleBackpackItem.awl, DangoBrawlBattleBackpackItem.osM)) : e && (a = this.nwM ? DangoBrawlBattleBackpackItem.ssM : DangoBrawlBattleBackpackItem.osM; this.GetTexture(DangoBrawlItemViewBase_1.EBaseComponents.Icon)?.SetCustomMaterialScalarParameter(DangoBrawlBattleBackpackItem.awl, a));
-            this.asM(i)
+            a && (this.SequencePlayer?.PlayOrReplaySequenceByName(a); t = !0), t ? (this.yMM = a; this.GetTexture(DangoBrawlItemViewBase_1.EBaseComponents.Icon)?.SetCustomMaterialScalarParameter(DangoBrawlBattleBackpackItem.awl, DangoBrawlBattleBackpackItem.RMM)) : e && (a = this.T7M ? DangoBrawlBattleBackpackItem.LMM : DangoBrawlBattleBackpackItem.RMM; this.GetTexture(DangoBrawlItemViewBase_1.EBaseComponents.Icon)?.SetCustomMaterialScalarParameter(DangoBrawlBattleBackpackItem.awl, a));
+            this.PMM(i)
         }
     }
     OnEndSequenceEvent(t)
     {
-        this.hsM(t)
+        this.bMM(t)
     }
-    hsM(t)
+    bMM(t)
     {
-        void 0 !== this.JnM && this.JnM === t && (this.JnM = void 0; this.tsM())
+        void 0 !== this.yMM && this.yMM === t && (this.yMM = void 0; this.EMM())
     }
-    asM(s)
+    PMM(s)
     {
         const r = this.GetUiNiagara(20);
         if (void 0 !== r)
@@ -162,24 +162,24 @@ class DangoBrawlBattleBackpackItem extends DangoBrawlItemViewBase_1.DangoBrawlIt
                     } = DangoBrawlUtil_1.DangoBrawlUtil.GetBoundSize(DangoBrawlUtil_1.DangoBrawlUtil.RotatePanelPosList(this.ItemData.MyConfigId, DangoBrawlDefine_1.EDangoBrawlRotate.Direction0));
                     this.SetNiagaraSystemByPath(t, r; t =>
                     {
-                        t && r.IsValid() && (i && (r.SetNiagaraVarVector("Mesh_size", new UE.Vector(n * DangoBrawlBattleBackpackItem.lsM, o * DangoBrawlBattleBackpackItem._sM, 0)), 0 !== e) && (r.SetNiagaraVarFloat("Location_R", n * DangoBrawlBattleBackpackItem.usM); r.SetNiagaraVarFloat("Location_H", o * DangoBrawlBattleBackpackItem.csM)); r.SetUIActive(!0), r.ActivateSystem(!0))
+                        t && r.IsValid() && (i && (r.SetNiagaraVarVector("Mesh_size", new UE.Vector(n * DangoBrawlBattleBackpackItem.DMM, o * DangoBrawlBattleBackpackItem.AMM, 0)), 0 !== e) && (r.SetNiagaraVarFloat("Location_R", n * DangoBrawlBattleBackpackItem.UMM); r.SetNiagaraVarFloat("Location_H", o * DangoBrawlBattleBackpackItem.BMM)); r.SetUIActive(!0), r.ActivateSystem(!0))
                     });
                     r.SetColor(a)
                 }
                 else r.SetUIActive(!1)
             }
     }
-    tsM(a = !1)
+    EMM(a = !1)
     {
-        if (void 0 !== this.JnM) this.GetTexture(DangoBrawlItemViewBase_1.EBaseComponents.Icon)?.SetCustomMaterialScalarParameter(DangoBrawlBattleBackpackItem.awl, DangoBrawlBattleBackpackItem.osM);
-        else if (this.nwM) this.GetTexture(DangoBrawlItemViewBase_1.EBaseComponents.Icon)?.SetCustomMaterialScalarParameter(DangoBrawlBattleBackpackItem.awl, DangoBrawlBattleBackpackItem.ssM);
-        else if (!(0 < this.znM) || a)
+        if (void 0 !== this.yMM) this.GetTexture(DangoBrawlItemViewBase_1.EBaseComponents.Icon)?.SetCustomMaterialScalarParameter(DangoBrawlBattleBackpackItem.awl, DangoBrawlBattleBackpackItem.RMM);
+        else if (this.T7M) this.GetTexture(DangoBrawlItemViewBase_1.EBaseComponents.Icon)?.SetCustomMaterialScalarParameter(DangoBrawlBattleBackpackItem.awl, DangoBrawlBattleBackpackItem.LMM);
+        else if (!(0 < this.vMM) || a)
         {
             var a = (ModelManager_1.ModelManager.DangoBrawlModel.GetBattleManager()?.FightingClock)?.FightingElapsed ?? 0;
-            i = this.YnM - this.XnM;
+            i = this.pMM - this.CMM;
             let t = 0;
-            i <= 0 ? t = 0 : (a = this.YnM - a) <= 0 ? (t = 0; this.YnM = 0) : t = a / i;
-            this.GetTexture(DangoBrawlItemViewBase_1.EBaseComponents.Icon)?.SetCustomMaterialScalarParameter(DangoBrawlBattleBackpackItem.awl; this.nsM(1 - t))
+            i <= 0 ? t = 0 : (a = this.pMM - a) <= 0 ? (t = 0; this.pMM = 0) : t = a / i;
+            this.GetTexture(DangoBrawlItemViewBase_1.EBaseComponents.Icon)?.SetCustomMaterialScalarParameter(DangoBrawlBattleBackpackItem.awl; this.wMM(1 - t))
         }
     }
     RefreshOnShow(t)
@@ -201,35 +201,35 @@ class DangoBrawlBattleBackpackItem extends DangoBrawlItemViewBase_1.DangoBrawlIt
         this.RefreshRotation(t);
         this.RefreshShadow(t);
         this.RefreshPosition();
-        this.dsM();
-        this.bGS();
-        this.msM(t);
+        this.xMM();
+        this.rXS();
+        this.kMM(t);
         this.RefreshQualityFx(this.GetItem(21); this.GetItem(22); this.GetUiNiagara(26));
-        this.isM()
+        this.IMM()
     }
-    msM(t)
+    kMM(t)
     {
-        this.KnM = 0;
-        this.QnM = 1;
+        this.gMM = 0;
+        this.fMM = 1;
         var a = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetDangoBrawlItemById(this.ItemData.MyConfigId);
-        void 0 === a || t < 0 || t >= a.CDMaskRange.length || 2 === (a = a.CDMaskRange[t]?.ArrayInt)?.length && (this.KnM = a[0] / 100; this.QnM = a[1] / 100)
+        void 0 === a || t < 0 || t >= a.CDMaskRange.length || 2 === (a = a.CDMaskRange[t]?.ArrayInt)?.length && (this.gMM = a[0] / 100; this.fMM = a[1] / 100)
     }
-    bGS()
+    rXS()
     {
         var t = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetDangoBrawlItemById(this.ItemData.MyConfigId);
         this.GetItem(17)?.SetUIActive(!0 === t?.IsSpeItem)
     }
-    m0y()
+    WSy()
     {
         var t = this.GetDraggable(DangoBrawlItemViewBase_1.EBaseComponents.Dragable);
         void 0 !== t && (t.OnPointerUpCallBack.Bind(this.GFo), t.OnPointerCancelCallBack.Bind(this.GFo))
     }
-    g0y()
+    KSy()
     {
         var t = this.GetDraggable(DangoBrawlItemViewBase_1.EBaseComponents.Dragable);
         void 0 !== t && (t.OnPointerUpCallBack.Unbind(), t.OnPointerCancelCallBack.Unbind())
     }
-    async dsM()
+    async xMM()
     {
         if (void 0 !== this.ItemData)
         {
@@ -245,7 +245,7 @@ class DangoBrawlBattleBackpackItem extends DangoBrawlItemViewBase_1.DangoBrawlIt
     RefreshRotation(t)
     {
         this.ApplyRotationToPnlRotate(t);
-        this.GetTexture(DangoBrawlItemViewBase_1.EBaseComponents.Icon)?.SetCustomMaterialScalarParameter(DangoBrawlBattleBackpackItem.gsM, .25 * t)
+        this.GetTexture(DangoBrawlItemViewBase_1.EBaseComponents.Icon)?.SetCustomMaterialScalarParameter(DangoBrawlBattleBackpackItem.GMM, .25 * t)
     }
     GetIconScale(t)
     {
@@ -262,13 +262,13 @@ class DangoBrawlBattleBackpackItem extends DangoBrawlItemViewBase_1.DangoBrawlIt
     {
         return this.RootItem
     }
-}(exports.DangoBrawlBattleBackpackItem = DangoBrawlBattleBackpackItem).rsM = 50;
-DangoBrawlBattleBackpackItem.ssM = -.2;
-DangoBrawlBattleBackpackItem.osM = 1.2;
-DangoBrawlBattleBackpackItem.lsM = 15;
-DangoBrawlBattleBackpackItem._sM = 1.5;
-DangoBrawlBattleBackpackItem.csM = 50;
-DangoBrawlBattleBackpackItem.usM = 80;
-DangoBrawlBattleBackpackItem.gsM = FNameUtil_1.FNameUtil.GetDynamicFName("Rotate");
+}(exports.DangoBrawlBattleBackpackItem = DangoBrawlBattleBackpackItem).TMM = 50;
+DangoBrawlBattleBackpackItem.LMM = -.2;
+DangoBrawlBattleBackpackItem.RMM = 1.2;
+DangoBrawlBattleBackpackItem.DMM = 15;
+DangoBrawlBattleBackpackItem.AMM = 1.5;
+DangoBrawlBattleBackpackItem.BMM = 50;
+DangoBrawlBattleBackpackItem.UMM = 80;
+DangoBrawlBattleBackpackItem.GMM = FNameUtil_1.FNameUtil.GetDynamicFName("Rotate");
 DangoBrawlBattleBackpackItem.awl = FNameUtil_1.FNameUtil.GetDynamicFName("Progress");
 //# sourceMappingURL=DangoBrawlBattleBackpackItem.js.map

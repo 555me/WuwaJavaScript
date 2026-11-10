@@ -21,7 +21,7 @@ class ElementalCasketHelper
     {
         if (a && 0 !== a._XC)
         {
-            var o = a.q9y;
+            var o = a.ZeS;
             s = ElementalBoxDefineById_1.configElementalBoxDefineById.GetConfig(o);
             if (s)
             {
@@ -152,7 +152,7 @@ class ElementalCasketHelper
         if (!t?.IsValid()) return new UE.VectorDouble(0, 0, 0);
         var r = e.SceneComponent;
         a = r?.IsValid() ?? !1;
-        o = this.Iky;
+        o = this.T4y;
         switch (e.CenterSource)
         {
             case 2:
@@ -164,7 +164,7 @@ class ElementalCasketHelper
             default:
                 o.FromUeVector(e.Center_Manual)
         }
-        var s = this.Tky;
+        var s = this.R4y;
         switch (e.RotationSource)
         {
             case 1:
@@ -176,10 +176,10 @@ class ElementalCasketHelper
             default:
                 s.FromUeQuat(Quat_1.Quat.Identity)
         }
-        var n = this.Rky;
+        var n = this.w4y;
         return n.FromUeVector(e.RelativeLocation), s.RotateVector(n, n), o.Addition(n, o), o.ToUeVector()
     }
-}(exports.ElementalCasketHelper = ElementalCasketHelper).Iky = Vector_1.Vector.Create();
-ElementalCasketHelper.Tky = Quat_1.Quat.Create();
-ElementalCasketHelper.Rky = Vector_1.Vector.Create();
+}(exports.ElementalCasketHelper = ElementalCasketHelper).T4y = Vector_1.Vector.Create();
+ElementalCasketHelper.R4y = Quat_1.Quat.Create();
+ElementalCasketHelper.w4y = Vector_1.Vector.Create();
 //# sourceMappingURL=ElementalCasketHelper.js.map

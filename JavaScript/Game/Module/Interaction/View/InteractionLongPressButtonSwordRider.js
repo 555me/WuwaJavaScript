@@ -15,7 +15,7 @@ class InteractionLongPressButtonSwordRider extends InteractionLongPressButton_1.
     constructor()
     {
         super(...arguments);
-        this.FWv = void 0;
+        this.$Wv = void 0;
         this.$pt = void 0;
         this.Qtt = void 0;
         this.eUl = !1
@@ -34,13 +34,13 @@ class InteractionLongPressButtonSwordRider extends InteractionLongPressButton_1.
     {
         this.eUl;
         this.eUl;
-        this.FWv = this.GetTexture(1);
+        this.$Wv = this.GetTexture(1);
         this.SetupPressButton(this.GetButton(0));
         this.$pt = this.RootItem ? new UiSequencePlayer_1.UiSequencePlayer(this.RootItem) : void 0
     }
     SetProgress(e)
     {
-        this.FWv?.SetFillAmount(e)
+        this.$Wv?.SetFillAmount(e)
     }
     RefreshKeyItem(e)
     {
@@ -60,7 +60,7 @@ class InteractionLongPressButtonSwordRider extends InteractionLongPressButton_1.
     OnBeforeDestroy()
     {
         super.OnBeforeDestroy();
-        this.FWv = void 0;
+        this.$Wv = void 0;
         this.$pt?.Clear();
         this.$pt = void 0;
         this.Qtt = void 0

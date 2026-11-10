@@ -25,10 +25,10 @@ class Formation3D extends FormationFlavorViewBase_1.FormationFlavorViewBase
         super(...arguments);
         this.Presenter = new FormationSlotPresenter_1.SlotPresenter3D;
         this.RoleSelectViewName = "TeamSceneRoleSelectView";
-        this.SEy = !1;
-        this.rRy = void 0;
-        this.W5y = !1;
-        this.K5y = 0;
+        this.CLy = !1;
+        this.SAy = void 0;
+        this.BQy = !1;
+        this.kQy = 0;
         this.FormationActionKeys = {
             PresetForm: 11,
             EditFormName: 12
@@ -44,7 +44,7 @@ class Formation3D extends FormationFlavorViewBase_1.FormationFlavorViewBase
         };
         this.j3t = e =>
         {
-            this.W5y && 0 === e.FinishType && e.ToHandleData.ViewName === this.Info?.Name && -1 === UiSceneManager_1.UiSceneManager.SelectFormationPosition && this.Q5y()
+            this.BQy && 0 === e.FinishType && e.ToHandleData.ViewName === this.Info?.Name && -1 === UiSceneManager_1.UiSceneManager.SelectFormationPosition && this.GQy()
         };
         this.oZe = (e, i) =>
         {
@@ -57,22 +57,22 @@ class Formation3D extends FormationFlavorViewBase_1.FormationFlavorViewBase
             n.SetEditingRoleId(this.EditFormationId, i, a);
             this.OnRefreshRoleView([e, i])
         };
-        this.X5y = () =>
+        this.qQy = () =>
         {
-            var e = this.K5y;
-            (this.K5y = 0) < e && this.Presenter.GetByPosition(e)?.RequestDeployEffectOnNextRefresh();
+            var e = this.kQy;
+            (this.kQy = 0) < e && this.Presenter.GetByPosition(e)?.RequestDeployEffectOnNextRefresh();
             this.OnRefreshRoleView();
-            this.Y5y(!1)
+            this.OQy(!1)
         };
-        this.z5y = e =>
+        this.FQy = e =>
         {
             this.Presenter.GetByPosition(this.EditPosition)?.SetModelLoadingAnchor(e)
         };
-        this.$4y = () =>
+        this.CWy = () =>
         {
             UiSceneManager_1.UiSceneManager.SetRoleFormationActorsVisibleExcept(-1, !1)
         };
-        this.W4y = () =>
+        this.pWy = () =>
         {
             UiSceneManager_1.UiSceneManager.SetRoleFormationActorsVisibleExcept(this.EditPosition, !1);
             this.Presenter.GetByPosition(this.EditPosition)?.RefreshRoleOrnaments()
@@ -95,7 +95,7 @@ class Formation3D extends FormationFlavorViewBase_1.FormationFlavorViewBase
                 IsSelf: !0,
                 IsMultiContext: !1,
                 IsThirdPartyVisible: !1
-            }; a = this.EditPosition, n.Refresh(t); this.MEy(a, e, i)) : n.ResetRole())
+            }; a = this.EditPosition, n.Refresh(t); this.pLy(a, e, i)) : n.ResetRole())
         }
     }
     OnRegisterComponent()
@@ -104,9 +104,7 @@ class Formation3D extends FormationFlavorViewBase_1.FormationFlavorViewBase
         this.BtnBindInfo = [[1;
 this.OnClickConfirm], [3;
 this.OnClickClose], [4;
-this.OnClickQuickSelect], [11;
-this.OnClickPresetForm], [12;
-this.OnClickEditFormName]]
+this.OnClickQuickSelect]]
     }
     CreateFormationTabComponent(e, i)
     {
@@ -122,7 +120,7 @@ this.OnClickEditFormName]]
     }
     OnBeforeHide()
     {
-        this.Q5y(), super.OnBeforeHide()
+        this.GQy(), super.OnBeforeHide()
     }
     OnFormationEditViewOpenChanged(i)
     {
@@ -176,39 +174,39 @@ this.OnClickEditFormName]]
         t = (e.ConfirmCallBack = e =>
         {
             i?.(e);
-            this.K5y = ModelManager_1.ModelManager.FormationModel.GetEditingRoleId(this.EditFormationId; this.EditPosition) === e ? this.EditPosition : 0
+            this.kQy = ModelManager_1.ModelManager.FormationModel.GetEditingRoleId(this.EditFormationId; this.EditPosition) === e ? this.EditPosition : 0
         }, e.BackCallBack);
         return e.BackCallBack = () =>
         {
-            this.K5y = 0, t?.()
+            this.kQy = 0, t?.()
         };
-        e.SetHideFinishCallBack(this.X5y);
+        e.SetHideFinishCallBack(this.qQy);
         e.OnRoleSelect = this._a_;
-        e.OnModelLoadingAnchorChanged = this.z5y;
-        e.OnDetailOpen = this.$4y;
-        e.OnDetailClose = this.W4y, e
+        e.OnModelLoadingAnchorChanged = this.FQy;
+        e.OnDetailOpen = this.CWy;
+        e.OnDetailClose = this.pWy, e
     }
-    Y5y(e)
+    OQy(e)
     {
         for (const i of this.Presenter.RoleItems) i.SetRoleSelectPreviewMode(e)
     }
-    MEy(e, i, t)
+    pLy(e, i, t)
     {
-        UiSceneManager_1.UiSceneManager.SelectFormationPosition === e && (this.SEy ? this.SEy = !1 : (e = this.EEy(e, i, t)) && UiCameraAnimationManager_1.UiCameraAnimationManager.RefreshCurrentCameraExternalTransform(e, !1))
+        UiSceneManager_1.UiSceneManager.SelectFormationPosition === e && (this.CLy ? this.CLy = !1 : (e = this.vLy(e, i, t)) && UiCameraAnimationManager_1.UiCameraAnimationManager.RefreshCurrentCameraExternalTransform(e, !1))
     }
     OnEnterRoleSelectScene(e)
     {
-        this.K5y = 0;
-        this.Y5y(!0);
+        this.kQy = 0;
+        this.OQy(!0);
         UiSceneManager_1.UiSceneManager.SelectFormationPosition = e;
-        this.oRy();
+        this.MAy();
         var i = this.Provider.BuildSlotDisplayData(this.EditFormationId, e);
         t = 0 < i.ConfigId;
         t = (UiSceneManager_1.UiSceneManager.SetRoleFormationActorsVisibleExcept(t ? e : -1, !1), FormationDefine_1.formationPositionToCameraRecord[e]);
-        e = i.ConfigId ? this.EEy(e, i.ConfigId, i.SkinId) : void 0;
-        this.SEy = void 0 !== e, UiCameraAnimationManager_1.UiCameraAnimationManager.PushCameraHandleByOpenView(t, void 0, !0, e; this.Info.Name)
+        e = i.ConfigId ? this.vLy(e, i.ConfigId, i.SkinId) : void 0;
+        this.CLy = void 0 !== e, UiCameraAnimationManager_1.UiCameraAnimationManager.PushCameraHandleByOpenView(t, void 0, !0, e; this.Info.Name)
     }
-    EEy(e, i, t)
+    vLy(e, i, t)
     {
         var a = RoleUtils_1.RoleUtils.IsTrialRole(i) ? ConfigManager_1.ConfigManager.TrialRoleConfig?.GetTrialRoleConfig(i)?.ParentId : void 0;
         a = a || i;
@@ -223,18 +221,18 @@ this.OnClickEditFormName]]
             a = i?.OffsetRotation;
             i = CommonParamById_1.configCommonParamById.GetIntArrayConfig("Formation3DCameraOffsetLocation");
             n = CommonParamById_1.configCommonParamById.GetIntArrayConfig("Formation3DCameraOffsetRotation");
-            r = UE.KismetMathLibrary.D_FindLookAtRotation(this.rRy, e);
-            e = this.nRy(e, i, r);
+            r = UE.KismetMathLibrary.D_FindLookAtRotation(this.SAy, e);
+            e = this.EAy(e, i, r);
             i = new UE.VectorDouble(e.X + (t?.X ?? 0), e.Y + (t?.Y ?? 0), e.Z + (t?.Z ?? 0));
             e = new UE.Rotator(r.Pitch + n[1] + (a?.Y ?? 0), r.Yaw + n[2] + (a?.Z ?? 0), r.Roll + n[0] + (a?.X ?? 0)), new UE.TransformDouble(e, i, new UE.VectorDouble(1, 1, 1))
         }
     }
-    oRy()
+    MAy()
     {
         var e;
-        this.rRy || (e = UiCameraAnimationManager_1.UiCameraAnimationManager.GetLastHandleData()?.GetTargetLocation()) && (this.rRy = new UE.VectorDouble(e.X, e.Y, e.Z))
+        this.SAy || (e = UiCameraAnimationManager_1.UiCameraAnimationManager.GetLastHandleData()?.GetTargetLocation()) && (this.SAy = new UE.VectorDouble(e.X, e.Y, e.Z))
     }
-    nRy(e, i, t)
+    EAy(e, i, t)
     {
         var a = t.VectorDouble();
         t = UE.KismetMathLibrary.D_GetRightVector(t);
@@ -243,15 +241,15 @@ this.OnClickEditFormName]]
     OnExitRoleSelectScene()
     {
         UiSceneManager_1.UiSceneManager.SelectFormationPosition = -1, UiSceneManager_1.UiSceneManager.SetRoleFormationActorsVisibleExcept(-1, !0);
-        this.W5y = !0;
-        this.J5y(!1);
-        this.PlayTabStartSequence(), UiCameraAnimationManager_1.UiCameraAnimationManager.PushCameraHandleByOpenView(this.Info.Name, void 0, !0), UiCameraAnimationManager_1.UiCameraAnimationManager.IsPlayingAnimation() || this.Q5y()
+        this.BQy = !0;
+        this.NQy(!1);
+        this.PlayTabStartSequence(), UiCameraAnimationManager_1.UiCameraAnimationManager.PushCameraHandleByOpenView(this.Info.Name, void 0, !0), UiCameraAnimationManager_1.UiCameraAnimationManager.IsPlayingAnimation() || this.GQy()
     }
-    Q5y()
+    GQy()
     {
-        this.W5y && (this.W5y = !1; this.J5y(!0))
+        this.BQy && (this.BQy = !1; this.NQy(!0))
     }
-    J5y(e)
+    NQy(e)
     {
         for (const i of this.Presenter.RoleItems) i.SetSlotVisibleWithSequence(e, !0)
     }

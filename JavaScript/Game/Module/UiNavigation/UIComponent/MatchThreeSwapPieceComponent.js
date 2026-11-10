@@ -17,12 +17,12 @@ class MatchThreeSwapPieceComponent extends HotKeyComponent_1.HotKeyComponent
     constructor()
     {
         super(...arguments);
-        this._cM = !1
+        this.HbM = !1
     }
     OnInit()
     {
         var e = this.GetAxisName();
-        StringUtils_1.StringUtils.IsEmpty(e) ? this._cM = !1 : (e = ModelManager_1.ModelManager.InputDistributeModel.GetAxisValue(e); this._cM = Math.abs(e) > AXIS_RELEASE_THRESHOLD)
+        StringUtils_1.StringUtils.IsEmpty(e) ? this.HbM = !1 : (e = ModelManager_1.ModelManager.InputDistributeModel.GetAxisValue(e); this.HbM = Math.abs(e) > AXIS_RELEASE_THRESHOLD)
     }
     OnRefreshSelfHotKeyState(e)
     {
@@ -31,8 +31,8 @@ class MatchThreeSwapPieceComponent extends HotKeyComponent_1.HotKeyComponent
     OnInputAxis(t, n)
     {
         var e = Math.abs(n);
-        if (e <= AXIS_RELEASE_THRESHOLD) this._cM = !1;
-        else if (!(this._cM || e < AXIS_TRIGGER_THRESHOLD))
+        if (e <= AXIS_RELEASE_THRESHOLD) this.HbM = !1;
+        else if (!(this.HbM || e < AXIS_TRIGGER_THRESHOLD))
         {
             let e = 0;
             if (t === InputMappingsDefine_1.axisMappings.UiScroll1) e = 0 < n ? 4 : 3;
@@ -41,16 +41,16 @@ class MatchThreeSwapPieceComponent extends HotKeyComponent_1.HotKeyComponent
                 if (t !== InputMappingsDefine_1.axisMappings.UiScroll2) return;
                 e = 0 < n ? 2 : 1
             }
-            this._cM = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MatchThreeSwapPieceInput, e)
+            this.HbM = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MatchThreeSwapPieceInput, e)
         }
     }
     OnClear()
     {
-        this._cM = !1
+        this.HbM = !1
     }
     OnFinishInputAxis()
     {
-        this._cM = !1
+        this.HbM = !1
     }
 }
 exports.MatchThreeSwapPieceComponent = MatchThreeSwapPieceComponent;

@@ -5,6 +5,7 @@ Object.defineProperty(exports, "__esModule",
 });
 exports.getLangInterface = void 0;
 const CommonParamLang_1 = require("./ConfigCommon/CommonParamLang");
+AvgLocationChangeLang_1 = require("./ConfigQuery/AvgLocationChangeLang");
 CustomSequenceLang_1 = require("./ConfigQuery/CustomSequenceLang");
 FlowTextLang_1 = require("./ConfigQuery/FlowTextLang");
 HotPatchTextLang_1 = require("./ConfigQuery/HotPatchTextLang");
@@ -19,5 +20,5 @@ function getLangInterface(e)
 {
     return langMap.get(e)
 }
-exports.getLangInterface = getLangInterface, langMap.set("CustomSequence", CustomSequenceLang_1.configCustomSequenceLang), langMap.set("FlowText", FlowTextLang_1.configFlowTextLang), langMap.set("HotPatchText", HotPatchTextLang_1.configHotPatchTextLang), langMap.set("MonsterDisplay", MonsterDisplayLang_1.configMonsterDisplayLang), langMap.set("MultiText", MultiTextLang_1.configMultiTextLang), langMap.set("OccupationConfig", OccupationConfigLang_1.configOccupationConfigLang), langMap.set("Speaker", SpeakerLang_1.configSpeakerLang), langMap.set("SubtitleText", SubtitleTextLang_1.configSubtitleTextLang), langMap.set("CommonParam", CommonParamLang_1.configCommonParamLang);
+exports.getLangInterface = getLangInterface, langMap.set("AvgLocationChange", AvgLocationChangeLang_1.configAvgLocationChangeLang), langMap.set("CustomSequence", CustomSequenceLang_1.configCustomSequenceLang), langMap.set("FlowText", FlowTextLang_1.configFlowTextLang), langMap.set("HotPatchText", HotPatchTextLang_1.configHotPatchTextLang), langMap.set("MonsterDisplay", MonsterDisplayLang_1.configMonsterDisplayLang), langMap.set("MultiText", MultiTextLang_1.configMultiTextLang), langMap.set("OccupationConfig", OccupationConfigLang_1.configOccupationConfigLang), langMap.set("Speaker", SpeakerLang_1.configSpeakerLang), langMap.set("SubtitleText", SubtitleTextLang_1.configSubtitleTextLang), langMap.set("CommonParam", CommonParamLang_1.configCommonParamLang);
 //# sourceMappingURL=ConfigDefine.js.map

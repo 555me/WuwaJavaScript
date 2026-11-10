@@ -38,7 +38,7 @@ class BreakWeaknessPanel extends UiPanelBase_1.UiPanelBase
         this.SPe = void 0;
         this.jma = new Vector2D_1.Vector2D;
         this.Wvf = void 0;
-        this.rTy = 0;
+        this.kPy = 0;
         this.rdg = void 0;
         this.Xte = void 0;
         this.tRr = void 0;
@@ -65,7 +65,7 @@ class BreakWeaknessPanel extends UiPanelBase_1.UiPanelBase
         this.ddg = 0;
         this.kk1 = 0;
         this.mdg = 0;
-        this.oTy = !1;
+        this.GPy = !1;
         this.dat = () =>
         {
             this._at = void 0;
@@ -236,14 +236,14 @@ this._Cu]]) : this.ComponentRegisterInfos = [[0, UE.UIItem]]
     Cat()
     {
         var i;
-        this.Wvf?.Valid ? (this.NGf(); this.FGf ? (this.nTy(); this.dXf() ? (i = this.Wvf.Entity.GetComponent(135))?.IsPawnInteractive() && (i.InteractPawn(); this.uxn = !0) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "破弱按钮不可见，不执行破弱", ["ChildVisible";
+        this.Wvf?.Valid ? (this.NGf(); this.FGf ? (this.qPy(); this.dXf() ? (i = this.Wvf.Entity.GetComponent(136))?.IsPawnInteractive() && (i.InteractPawn(); this.uxn = !0) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "破弱按钮不可见，不执行破弱", ["ChildVisible";
 this.mat], ["TagVisible";
 this.Kvf], ["SkillAnimVisible";
 this.Zav])) : this.Lri()) : this.fat()
     }
     ShowByEntity(i, t)
     {
-        this.Wvf?.Id !== i && ((i = ModelManager_1.ModelManager.CreatureModel.GetEntityById(i)) ? (this.m$e(); this.Wvf = i; this.rdg = this.Wvf.Entity.GetComponent(97); this._o(); this.Kbe()) : this.fat())
+        this.Wvf?.Id !== i && ((i = ModelManager_1.ModelManager.CreatureModel.GetEntityById(i)) ? (this.m$e(); this.Wvf = i; this.rdg = this.Wvf.Entity.GetComponent(98); this._o(); this.Kbe()) : this.fat())
     }
     HideByEntity(i)
     {
@@ -256,7 +256,7 @@ this.Zav])) : this.Lri()) : this.fat()
     rhv()
     {
         var i = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
-        i?.Valid ? (this.Xte = i.Entity.GetComponent(225); this.tRr = i.Entity.GetComponent(44); this.c$e(); this.Sri(0, !1); this.Jrt(0, !1); this.ehv(0, !1)) : (this.Xte = void 0; this.tRr = void 0; this.Lri())
+        i?.Valid ? (this.Xte = i.Entity.GetComponent(227); this.tRr = i.Entity.GetComponent(45); this.c$e(); this.Sri(0, !1); this.Jrt(0, !1); this.ehv(0, !1)) : (this.Xte = void 0; this.tRr = void 0; this.Lri())
     }
     _o()
     {
@@ -353,7 +353,7 @@ this.Zav])
     }
     Lri()
     {
-        this.nTy();
+        this.qPy();
         this.dXf() && this.mat && (Info_1.Info.IsInTouch() ? this.Htf = !0 : this.Woi(); this.Htf) ? this.ehr(!0) : this.ehr(!1)
     }
     ehr(i)
@@ -384,17 +384,17 @@ this.Zav])
     }
     dXf()
     {
-        return this.oTy
+        return this.GPy
     }
-    d6y()
+    iXy()
     {
         return this.cat.GetVisibleByReason(childType, 2)
     }
-    nTy()
+    qPy()
     {
-        var i = this.FGf && this.d6y() && this.Kvf && this.Zav;
+        var i = this.FGf && this.iXy() && this.Kvf && this.Zav;
         t = this.Wvf?.Id ?? 0;
-        i === this.oTy && this.rTy === t || (this.oTy = i; this.rTy = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BreakWeaknessPanelLogicVisibleChange, i, t))
+        i === this.GPy && this.kPy === t || (this.GPy = i; this.kPy = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BreakWeaknessPanelLogicVisibleChange, i, t))
     }
     Lrg()
     {

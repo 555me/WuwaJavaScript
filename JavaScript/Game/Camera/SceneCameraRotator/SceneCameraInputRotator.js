@@ -59,7 +59,7 @@ class SceneCameraInputRotator extends SceneCameraRotatorBase_1.SceneCameraRotato
             s = s.CharacterEntityHandle;
             if (s && s.IsInit)
             {
-                s = s.Entity?.GetComponent(70);
+                s = s.Entity?.GetComponent(71);
                 if (s)
                 {
                     let [t, i] = s.GetCameraInput();

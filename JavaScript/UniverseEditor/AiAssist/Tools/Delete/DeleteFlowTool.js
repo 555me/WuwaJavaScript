@@ -4,14 +4,14 @@ Object.defineProperty(exports, "__esModule",
     value: !0
 });
 exports.DeleteFlowTool = void 0;
-const EditorObject_1 = require("../../../Common/Operation/EditorObject");
+const EditorObjectUid_1 = require("../../../Common/Operation/EditorObjectUid");
 FlowListManager_1 = require("../../../EditorCommon/FlowListManager");
 AiToolUtils_1 = require("../Shared/AiToolUtils");
 class DeleteFlowTool
 {
     constructor(e, o)
     {
-        this.nsS = e;
+        this.tfS = e;
         this.Definition = {
             Name: "delete_flow",
             Description: "删除一个 Flow；当所属 FlowList 中的最后一个 Flow 被删除时，整个 FlowList 文件也会被一并清理。优先使用 Uid。",
@@ -44,15 +44,15 @@ class DeleteFlowTool
                 Description: "删除结果 { Uid, FlowListId, FlowId }"
             }
         };
-        this.CnS = o ?? FlowListManager_1.FlowListManager.Instance
+        this.dgS = o ?? FlowListManager_1.FlowListManager.Instance
     }
     Execute(e, o)
     {
         var t = "string" == typeof e.Uid && 0 < e.Uid.length ? e.Uid : void 0;
         let i = void 0;
         r = void 0;
-        if (void 0 !== t) i = (0, EditorObject_1.getFlowListIdByUid)(t);
-        r = (0, EditorObject_1.getFlowIdByUid)(t);
+        if (void 0 !== t) i = (0, EditorObjectUid_1.getFlowListIdByUid)(t);
+        r = (0, EditorObjectUid_1.getFlowIdByUid)(t);
         else
         {
             var s = (0, AiToolUtils_1.parseOptionalNumber)(e.FlowListId, "FlowListId");
@@ -70,7 +70,7 @@ class DeleteFlowTool
                 Message: "需要提供 Uid，或同时提供 FlowListId 与 FlowId"
             }
         };
-        s = this.CnS.GetById(i);
+        s = this.dgS.GetById(i);
         if (!s) return {
             Success: !1,
             Error:
@@ -89,7 +89,7 @@ class DeleteFlowTool
         };
         try
         {
-            this.nsS.DeleteFlow(i, r)
+            this.tfS.DeleteFlow(i, r)
         }
         catch (e)
         {
@@ -102,7 +102,7 @@ class DeleteFlowTool
                 }
             }
         }
-        e = t ?? (0, EditorObject_1.genFlowUid)(i, r);
+        e = t ?? (0, EditorObjectUid_1.genFlowUid)(i, r);
         return {
             Success: !0,
             Data:

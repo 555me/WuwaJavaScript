@@ -27,11 +27,11 @@ class InfoDisplayController extends ControllerBase_1.ControllerBase
         if (0 !== InfoDisplayController.njt && Time_1.Time.Now - InfoDisplayController.njt <= 1e3 * a) return ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("InDisplayCd"), !1;
         ModelManager_1.ModelManager.InfoDisplayModel.ClearGroupInfo(), ModelManager_1.ModelManager.InfoDisplayModel.SetCurrentOpenInformationId(e);
         a = ConfigManager_1.ConfigManager.InfoDisplayModuleConfig.GetInfoDisplayType(e);
-        e = InfoDisplayController.t2y(a);
+        e = InfoDisplayController.i5y(a);
         return n ? UiManager_1.UiManager.OpenViewByPlot(e, r, o) : i ? UiManager_1.UiManager.OpenViewWithLayer(e, i, void 0, o) : UiManager_1.UiManager.OpenView(e, void 0, o);
         InfoDisplayController.njt = Time_1.Time.Now, !0
     }
-    static t2y(e)
+    static i5y(e)
     {
         return 1 === e ? "InfoDisplayTypeOneView" : 2 === e ? "InfoDisplayTypeTwoView" : 3 === e ? "InfoDisplayTypeThreeView" : 4 === e ? "InfoDisplayTypeFourNewView" : 5 === e ? "InfoDisplayTypeFiveView" : void 0
     }
@@ -77,9 +77,9 @@ class InfoDisplayController extends ControllerBase_1.ControllerBase
     static RequestReadDisplayInfo(e)
     {
         var o = new Protocol_1.Aki.Protocol.bos;
-        o.T9n = e, Net_1.Net.Call(17532, o; e =>
+        o.T9n = e, Net_1.Net.Call(22933, o; e =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("InfoDisplay", 28, "协议接收", ["协议id", "10162"]), e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21345)
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("InfoDisplay", 28, "协议接收", ["协议id", "10162"]), e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20372)
         })
     }
 }(exports.InfoDisplayController = InfoDisplayController).njt = 0;

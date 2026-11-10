@@ -20,72 +20,72 @@ class CodeSkill_Feixue_Z extends CodeSkillBase_1.CodeSkillBase
     {
         super(...arguments);
         this.KTe = 0;
-        this.fJv = !1;
+        this.IJv = !1;
         this.N7p = !1;
-        this.CJv = !1;
-        this.pJv = !1;
-        this.Czv = void 0;
-        this.vJv = [];
-        this.eJv = void 0;
-        this.yJv = void 0;
-        this.SJv = void 0;
-        this.MJv = () =>
+        this.TJv = !1;
+        this.RJv = !1;
+        this.Tzv = void 0;
+        this.wJv = [];
+        this.hJv = void 0;
+        this.LJv = void 0;
+        this.bJv = void 0;
+        this.PJv = () =>
         {
-            this.fJv = !0;
-            this.N7p && this.EJv()
+            this.IJv = !0;
+            this.N7p && this.DJv()
         };
-        this.IJv = () =>
+        this.AJv = () =>
         {
             this.N7p = !0;
-            this.fJv && this.EJv()
+            this.IJv && this.DJv()
         };
-        this.TJv = (t, i) =>
+        this.UJv = (t, i) =>
         {
-            i && (i = this.Czv) && !this.CJv && this.EndSelf(i)
+            i && (i = this.Tzv) && !this.TJv && this.EndSelf(i)
         };
-        this.RJv = (t, i) =>
+        this.xJv = (t, i) =>
         {
-            i && (this.yJv?.EndTask(); this.yJv = void 0; this.EJv())
+            i && (this.LJv?.EndTask(); this.LJv = void 0; this.DJv())
         };
-        this.wJv = (t, i) =>
+        this.BJv = (t, i) =>
         {
-            i && (this.SJv?.EndTask(); this.SJv = void 0; this.LJv())
+            i && (this.bJv?.EndTask(); this.bJv = void 0; this.kJv())
         }
     }
     OnBegin(i)
     {
         this.KTe = 0;
-        this.fJv = !1;
+        this.IJv = !1;
         this.N7p = !1;
-        this.CJv = !1;
-        this.pJv = !1;
-        this.Czv = i;
+        this.TJv = !1;
+        this.RJv = !1;
+        this.Tzv = i;
         this.KTe = 1;
         this.SkillComp.PlaySkillMontage(CHARGE_START_MONTAGE_INDEX, "", 0; t =>
         {
-            this.bJv(i, t)
+            this.GJv(i, t)
         }; t =>
         {
-            this.PJv(i, t)
-        }) ? (this.hJv(); this.DJv(); this.AJv(); this.UJv(); this.xJv()) : this.EndSelf(i)
+            this.qJv(i, t)
+        }) ? (this.fJv(); this.OJv(); this.FJv(); this.NJv(); this.VJv()) : this.EndSelf(i)
     }
     OnEnd(t)
     {
-        this.BJv();
-        this.eJv?.EndTask();
-        this.eJv = void 0;
-        this.yJv?.EndTask();
-        this.yJv = void 0;
-        this.SJv?.EndTask();
-        this.SJv = void 0;
-        this.Czv = void 0
+        this.HJv();
+        this.hJv?.EndTask();
+        this.hJv = void 0;
+        this.LJv?.EndTask();
+        this.LJv = void 0;
+        this.bJv?.EndTask();
+        this.bJv = void 0;
+        this.Tzv = void 0
     }
-    EJv()
+    DJv()
     {
-        var t = this.Czv;
-        t && !this.pJv && (this.pJv = !0; this.CJv = !0; this.kJv(t))
+        var t = this.Tzv;
+        t && !this.RJv && (this.RJv = !0; this.TJv = !0; this.jJv(t))
     }
-    kJv(t)
+    jJv(t)
     {
         this.KTe = 3;
         this.SkillComp.PlaySkillMontage(RELEASE_MONTAGE_INDEX, "", 0, () =>
@@ -96,60 +96,60 @@ class CodeSkill_Feixue_Z extends CodeSkillBase_1.CodeSkillBase
             this.EndSelf(t)
         }) || this.EndSelf(t)
     }
-    bJv(t, i)
+    GJv(t, i)
     {
-        1 === this.KTe && (i ? this.CJv || this.EndSelf(t) : this.GJv(t))
-    }
-    PJv(t, i)
-    {
-        i || this.GJv(t)
-    }
-    GJv(i)
-    {
-        1 !== this.KTe || (this.KTe = 2; this.SkillComp.PlaySkillMontage(CHARGE_LOOP_MONTAGE_INDEX, "", 0; t =>
-        {
-            this.qJv(i, t)
-        })) || this.EndSelf(i)
+        1 === this.KTe && (i ? this.TJv || this.EndSelf(t) : this.$Jv(t))
     }
     qJv(t, i)
     {
-        i && !this.CJv && this.EndSelf(t)
+        i || this.$Jv(t)
     }
-    DJv()
+    $Jv(i)
+    {
+        1 !== this.KTe || (this.KTe = 2; this.SkillComp.PlaySkillMontage(CHARGE_LOOP_MONTAGE_INDEX, "", 0; t =>
+        {
+            this.WJv(i, t)
+        })) || this.EndSelf(i)
+    }
+    WJv(t, i)
+    {
+        i && !this.TJv && this.EndSelf(t)
+    }
+    OJv()
     {
         var t = this.Entity.GetComponent(19);
-        i = t?.AddGameplayEventListenerOnce(-667277130; this.MJv);
-        i = (i && this.vJv.push(i), t?.AddGameplayEventListenerOnce(-529517393; this.IJv));
-        i && this.vJv.push(i)
+        i = t?.AddGameplayEventListenerOnce(-667277130; this.PJv);
+        i = (i && this.wJv.push(i), t?.AddGameplayEventListenerOnce(-529517393; this.AJv));
+        i && this.wJv.push(i)
     }
-    BJv()
+    HJv()
     {
-        for (const t of this.vJv) t.EndTask();
-        this.vJv.length = 0
+        for (const t of this.wJv) t.EndTask();
+        this.wJv.length = 0
     }
-    hJv()
+    fJv()
     {
-        var t = this.Entity.GetComponent(225);
-        this.eJv = t?.ListenForTagAddOrRemove(-1388400236; this.TJv)
+        var t = this.Entity.GetComponent(227);
+        this.hJv = t?.ListenForTagAddOrRemove(-1388400236; this.UJv)
     }
-    AJv()
+    FJv()
     {
-        var t = this.Entity.GetComponent(225);
-        this.yJv = t?.ListenForTagAddOrRemove(123096699; this.RJv)
+        var t = this.Entity.GetComponent(227);
+        this.LJv = t?.ListenForTagAddOrRemove(123096699; this.xJv)
     }
-    UJv()
+    NJv()
     {
-        this.Entity.GetComponent(225)?.HasTag(123096699) && this.EJv()
+        this.Entity.GetComponent(227)?.HasTag(123096699) && this.DJv()
     }
-    xJv()
+    VJv()
     {
-        var t = this.Entity.GetComponent(225);
-        this.SJv = t?.ListenForTagAddOrRemove(332850079; this.wJv)
+        var t = this.Entity.GetComponent(227);
+        this.bJv = t?.ListenForTagAddOrRemove(332850079; this.BJv)
     }
-    LJv()
+    kJv()
     {
         var t;
-        i = this.Czv;
+        i = this.Tzv;
         i && (t = BulletUtil_1.BulletUtil.GetSkillContextId(this.Entity, i.SkillId), BulletController_1.BulletController.CreateBulletCustomTarget(this.Entity, PARRY_TIMESTOP_BULLET_ID, void 0,
         {
             SkillId: i.SkillId,

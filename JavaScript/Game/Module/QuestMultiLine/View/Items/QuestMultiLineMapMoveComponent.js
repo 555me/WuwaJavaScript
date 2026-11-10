@@ -13,13 +13,13 @@ class QuestMultiLineMapMoveComponent extends BuildingMapMoveComponent_1.Building
     {
         super(e, !0, !1, !1)
     }
-    static moy()
+    static qny()
     {
         return [Math.max(0, CommonParamById_1.configCommonParamById.GetIntConfig("QuestMultiLineDragOffsetX") ?? 100), Math.max(0, CommonParamById_1.configCommonParamById.GetIntConfig("QuestMultiLineDragOffsetY") ?? 100)]
     }
     UpdateMoveSafeArea()
     {
-        var [e, t] = QuestMultiLineMapMoveComponent.moy();
+        var [e, t] = QuestMultiLineMapMoveComponent.qny();
         this.MoveSafeArea.MinX = -e;
         this.MoveSafeArea.MaxX = e;
         this.MoveSafeArea.MinY = -t;
@@ -27,7 +27,7 @@ class QuestMultiLineMapMoveComponent extends BuildingMapMoveComponent_1.Building
     }
     UpdateMoveDangerousArea()
     {
-        var [e, t] = QuestMultiLineMapMoveComponent.moy();
+        var [e, t] = QuestMultiLineMapMoveComponent.qny();
         e = e + QuestMultiLineDefine_1.MAP_DRAG_REBOUND_X;
         t = t + QuestMultiLineDefine_1.MAP_DRAG_REBOUND_Y;
         this.MoveDangerousArea.MinX = -e;

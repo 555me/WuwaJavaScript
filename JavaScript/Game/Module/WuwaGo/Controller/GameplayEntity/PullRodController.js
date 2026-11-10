@@ -84,7 +84,7 @@ this.M00.State]), await GameplayEntityActionExecutor_1.GameplayEntityActionExecu
     }
     $A0()
     {
-        return this.M00.EntityHandle?.Entity?.GetComponent(222)
+        return this.M00.EntityHandle?.Entity?.GetComponent(224)
     }
     Vhv(t, e)
     {

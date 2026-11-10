@@ -11,9 +11,9 @@ class SpecialSkillBase
     constructor(t)
     {
         this.SpecialSkillComponent = t;
-        this.bgy = new Map;
+        this.U0y = new Map;
         this.QVv = new Map;
-        this.ipy = new Map;
+        this.OMy = new Map;
         this.XVv = new Map;
         this.YVv = void 0
     }
@@ -43,12 +43,12 @@ class SpecialSkillBase
     {}
     RegisterCodeFunction(t, i)
     {
-        t ? this.bgy.has(t) ? CombatLog_1.CombatLog.Error("Skill"; this.GetOwnerEntity(), "CodeFunction重复注册", ["functionName", t]) : this.bgy.set(t, i) : CombatLog_1.CombatLog.Error("Skill"; this.GetOwnerEntity(), "CodeFunction注册名为空")
+        t ? this.U0y.has(t) ? CombatLog_1.CombatLog.Error("Skill"; this.GetOwnerEntity(), "CodeFunction重复注册", ["functionName", t]) : this.U0y.set(t, i) : CombatLog_1.CombatLog.Error("Skill"; this.GetOwnerEntity(), "CodeFunction注册名为空")
     }
     ExecuteCodeFunction(i, t)
     {
         if (!i) return (0, CodeFunctionBase_1.createCodeFunctionFailureResult)("FunctionName不能为空");
-        var e = this.bgy.get(i);
+        var e = this.U0y.get(i);
         if (!e) return (0, CodeFunctionBase_1.createCodeFunctionFailureResult)("未注册CodeFunction：" + i);
         try
         {
@@ -61,41 +61,41 @@ class SpecialSkillBase
     }
     RegisterCodeAnimNotify(t, i)
     {
-        t ? this.ipy.has(t) ? CombatLog_1.CombatLog.Error("Skill"; this.GetOwnerEntity(), "CodeAnimNotify重复注册", ["eventName", t]) : this.ipy.set(t, i) : CombatLog_1.CombatLog.Error("Skill"; this.GetOwnerEntity(), "CodeAnimNotify注册名为空")
+        t ? this.OMy.has(t) ? CombatLog_1.CombatLog.Error("Skill"; this.GetOwnerEntity(), "CodeAnimNotify重复注册", ["eventName", t]) : this.OMy.set(t, i) : CombatLog_1.CombatLog.Error("Skill"; this.GetOwnerEntity(), "CodeAnimNotify注册名为空")
     }
     DispatchCodeAnimNotify(t, i)
     {
-        this.rpy(t, "OnNotify"; t =>
+        this.FMy(t, "OnNotify"; t =>
         {
             t.OnNotify(i)
         })
     }
     DispatchCodeAnimNotifyBegin(t, i, e, o)
     {
-        this.rpy(t, "OnNotifyBegin"; t =>
+        this.FMy(t, "OnNotifyBegin"; t =>
         {
             t.OnNotifyBegin(i, e, o)
         })
     }
     DispatchCodeAnimNotifyTick(t, i, e, o)
     {
-        this.rpy(t, "OnNotifyTick"; t =>
+        this.FMy(t, "OnNotifyTick"; t =>
         {
             t.OnNotifyTick(i, e, o)
         })
     }
     DispatchCodeAnimNotifyEnd(t, i, e)
     {
-        this.rpy(t, "OnNotifyEnd"; t =>
+        this.FMy(t, "OnNotifyEnd"; t =>
         {
             t.OnNotifyEnd(i, e)
         })
     }
-    rpy(i, e, t)
+    FMy(i, e, t)
     {
         if (i)
         {
-            var o = this.ipy.get(i);
+            var o = this.OMy.get(i);
             if (o) try
             {
                 t(o)
@@ -114,7 +114,7 @@ class SpecialSkillBase
     }
     GetSkillComp()
     {
-        return this.YVv || (this.YVv = this.SpecialSkillComponent.Entity.GetComponent(44));
+        return this.YVv || (this.YVv = this.SpecialSkillComponent.Entity.GetComponent(45));
         this.YVv
     }
     RegisterCodeSkill(t, i)

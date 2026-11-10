@@ -93,21 +93,21 @@ class VideoResUpdate
         return this.kso || (this.kso = new UE.KuroNetworkChange);
         this.kso
     }
-    static tMS(e)
+    static FkS(e)
     {
         return RemoteConfig_1.RemoteInfo.IsResourceQualityTierEnabled() ? (e = e ?? RemoteConfig_1.RemoteInfo.ActiveTier) === LauncherDeviceTierLib_1.ETier.None ? LauncherDeviceTierLib_1.LauncherDeviceTierLib.GetHighestSupportTier() : e : LauncherDeviceTierLib_1.ETier.None
     }
     static GetVideoMap(e)
     {
-        e = this.tMS(e);
-        let t = this.iMS.get(e);
-        return t || (t = new Map; this.iMS.set(e, t)), t
+        e = this.FkS(e);
+        let t = this.NkS.get(e);
+        return t || (t = new Map; this.NkS.set(e, t)), t
     }
-    static rMS(e)
+    static VkS(e)
     {
-        e = this.tMS(e);
-        let t = this.oMS.get(e);
-        return t || (t = new Map; this.oMS.set(e, t)), t
+        e = this.FkS(e);
+        let t = this.HkS.get(e);
+        return t || (t = new Map; this.HkS.set(e, t)), t
     }
     static get ZF1()
     {
@@ -119,7 +119,7 @@ class VideoResUpdate
     }
     static SetViewMgr(e)
     {
-        VideoResUpdate.rgM = e
+        VideoResUpdate.aBM = e
     }
     static ResetNetworkTypeRecord()
     {
@@ -265,7 +265,7 @@ class VideoResUpdate
     }
     static CheckVideoManifestsData()
     {
-        UE.KuroLauncherLibrary.NeedHotPatch() && 0 === VideoResUpdate.ZF1.size && VideoResUpdate.YfC(this.tMS())
+        UE.KuroLauncherLibrary.NeedHotPatch() && 0 === VideoResUpdate.ZF1.size && VideoResUpdate.YfC(this.FkS())
     }
     static GetPreDownloadRequireFiles()
     {
@@ -319,7 +319,7 @@ class VideoResUpdate
     }
     static IsVideoDirExists()
     {
-        return UE.BlueprintPathsLibrary.DirectoryExists(`${ResPackageInfo_1.ResPackageInfo.GetResSaveDir()}Video/${this.NRS()}Paks`)
+        return UE.BlueprintPathsLibrary.DirectoryExists(`${ResPackageInfo_1.ResPackageInfo.GetResSaveDir()}Video/${this.mVS()}Paks`)
     }
     static DeleteLegacyVideoDir()
     {
@@ -328,7 +328,7 @@ class VideoResUpdate
     }
     static DeleteTierVideoDir(e)
     {
-        var t = (0, LauncherDeviceTierLib_1.TierToLabel)(this.tMS(e));
+        var t = (0, LauncherDeviceTierLib_1.TierToLabel)(this.FkS(e));
         t = ResPackageInfo_1.ResPackageInfo.GetResSaveDir() + "Video/" + (t ? t.toLowerCase() : "Paks");
         for (const i of this.GetVideoMap(e).values()) UE.KuroPakMountStatic.UnmountPak(i.LocalPath + "/" + i.PakFileName);
         return LauncherLog_1.LauncherLog.Info("删除档位视频目录", ["dir", t]), UE.BlueprintPathsLibrary.DirectoryExists(t) && UE.KuroLauncherLibrary.DeleteDirectory(t), t
@@ -355,7 +355,7 @@ class VideoResUpdate
         let i = !0;
         return await (0, ProcedureUtil_1.whetherRepeatDoOnFailedAsync)(async () =>
         {
-            for (const e of VideoResUpdate.sMS())
+            for (const e of VideoResUpdate.$kS())
             {
                 if (await VideoResUpdate.JfC(e), !await VideoResUpdate.zfC(e)) return {
                     Success: !1
@@ -369,29 +369,29 @@ class VideoResUpdate
             }
         }, async (e, t) =>
         {
-            return await VideoResUpdate.rgM?.ShowDialog(!0, "HotFixTipsTitle", "DownloadIndexFileFailed", "HotFixQuit", "HotFixRetry", void 0).catch(e =>
+            return await VideoResUpdate.aBM?.ShowDialog(!0, "HotFixTipsTitle", "DownloadIndexFileFailed", "HotFixQuit", "HotFixRetry", void 0).catch(e =>
             {
                 LauncherLog_1.LauncherLog.ErrorWithStack("弹窗异常（视频资源清单下载失败）", e)
-            }) ? t() : (i = !1, AppUtil_1.AppUtil.QuitGame("UpdateVideoSource failed"), await VideoResUpdate.rgM?.WaitFrame(),
+            }) ? t() : (i = !1, AppUtil_1.AppUtil.QuitGame("UpdateVideoSource failed"), await VideoResUpdate.aBM?.WaitFrame(),
             {
                 Success: !0
             })
-        }, void 0 === VideoResUpdate.rgM), i
+        }, void 0 === VideoResUpdate.aBM), i
     }
-    static sMS()
+    static $kS()
     {
         var e;
         return RemoteConfig_1.RemoteInfo.IsResourceQualityTierEnabled() ? 0 < (e = [...RemoteConfig_1.RemoteInfo.NewTierConfig.keys()]).length ? e : [RemoteConfig_1.RemoteInfo.ActiveTier] : [LauncherDeviceTierLib_1.ETier.None]
     }
     static async JfC(e)
     {
-        var t = this.tMS(e);
+        var t = this.FkS(e);
         e = await this.RequestVideoCfgForPath(BaseConfigController_1.BaseConfigController.GetMixUri() + "/" + this.KSr.GetPlatform(), e);
-        e ? VideoResUpdate.aMS.set(t, e) : VideoResUpdate.aMS.delete(t)
+        e ? VideoResUpdate.WkS.set(t, e) : VideoResUpdate.WkS.delete(t)
     }
     static async zfC(e)
     {
-        var t = VideoResUpdate.aMS.get(this.tMS(e));
+        var t = VideoResUpdate.WkS.get(this.FkS(e));
         return !!t && this.DownloadVideoCfgManifestForConfig(t, BaseConfigController_1.BaseConfigController.GetMixUri(), AppUtil_1.AppUtil.GetAppVersion(), e)
     }
     static YfC(e)
@@ -399,7 +399,7 @@ class VideoResUpdate
         var t;
         i = this.GetVideoMap(e);
         o = this.ResolveVideoManifestsFromPath(i, BaseConfigController_1.BaseConfigController.GetMixUri(), BaseConfigController_1.BaseConfigController.GetResUri(), AppUtil_1.AppUtil.GetAppVersion(), e);
-        a = this.rMS(e);
+        a = this.VkS(e);
         for ([t] of i)
         {
             var r = Number(t.split("_")[0]);
@@ -409,8 +409,8 @@ class VideoResUpdate
     }
     static async RequestVideoCfgForPath(e, t)
     {
-        LauncherLog_1.LauncherLog.Info("get VideoCfg for path", ["path", e], ["tier", (0, LauncherDeviceTierLib_1.TierToLabel)(this.tMS(t))]);
-        var i = `${e}/VideoConfig${this.nMS(t)}.json`;
+        LauncherLog_1.LauncherLog.Info("get VideoCfg for path", ["path", e], ["tier", (0, LauncherDeviceTierLib_1.TierToLabel)(this.FkS(t))]);
+        var i = `${e}/VideoConfig${this.jkS(t)}.json`;
         let o = void 0;
         for (const s of UrlPrefixDownload_1.UrlPrefixSelector.GetAllPrefixList())
         {
@@ -438,27 +438,27 @@ class VideoResUpdate
         e = (o.HashString = e.IndexSha1; o.Size = 0n; o.bUseDownloadCache = !1; o.Url = t; o.SavePath = a, new Array);
         return e.push(o), i.RequestFilesWithPrefix(e, r, DOWNLOAD_TRY_COUNT)
     }
-    static nMS(e)
+    static jkS(e)
     {
-        e = (0, LauncherDeviceTierLib_1.TierToLabel)(this.tMS(e));
+        e = (0, LauncherDeviceTierLib_1.TierToLabel)(this.FkS(e));
         return e ? "_" + e.toLowerCase() : ""
     }
-    static NRS(e)
+    static mVS(e)
     {
-        e = (0, LauncherDeviceTierLib_1.TierToLabel)(this.tMS(e));
+        e = (0, LauncherDeviceTierLib_1.TierToLabel)(this.FkS(e));
         return e ? e.toLowerCase() + "/" : ""
     }
     static ZfC(e, t)
     {
-        return `${ResPackageInfo_1.ResPackageInfo.GetResSaveDir()}Video/${this.NRS(t)}${e}/VideoManifest.json`
+        return `${ResPackageInfo_1.ResPackageInfo.GetResSaveDir()}Video/${this.mVS(t)}${e}/VideoManifest.json`
     }
     static egC(e, t, i)
     {
-        return `${e}/${this.KSr.GetPlatform()}/${t}/Video/VideoManifest${this.nMS(i)}.json`
+        return `${e}/${this.KSr.GetPlatform()}/${t}/Video/VideoManifest${this.jkS(i)}.json`
     }
     static GetVideoLocalSavePath(e)
     {
-        return `${ResPackageInfo_1.ResPackageInfo.GetResSaveDir()}Video/${this.NRS(e)}Paks`
+        return `${ResPackageInfo_1.ResPackageInfo.GetResSaveDir()}Video/${this.mVS(e)}Paks`
     }
     static igC(e, t)
     {
@@ -493,14 +493,14 @@ class VideoResUpdate
     static GetVideoResPakByVideoIds(e, t)
     {
         var i;
-        o = this.rMS(t);
+        o = this.VkS(t);
         a = new Array;
         for (const r of e) o.has(r) && (i = o.get(r), a.includes(i) || a.push(i));
         return a
     }
-}(exports.VideoResUpdate = VideoResUpdate).aMS = new Map;
-VideoResUpdate.iMS = new Map;
-VideoResUpdate.oMS = new Map;
+}(exports.VideoResUpdate = VideoResUpdate).WkS = new Map;
+VideoResUpdate.NkS = new Map;
+VideoResUpdate.HkS = new Map;
 VideoResUpdate.tN1 = new Map;
 VideoResUpdate.YF1 = new Map;
 VideoResUpdate.zF1 = new Map;
@@ -510,7 +510,7 @@ VideoResUpdate.ON1 = new Map;
 VideoResUpdate.KSr = void 0;
 VideoResUpdate.ba1 = !1;
 VideoResUpdate.XF1 = !1;
-VideoResUpdate.rgM = void 0;
+VideoResUpdate.aBM = void 0;
 VideoResUpdate.oyr = !1;
 VideoResUpdate.DIm = void 0;
 VideoResUpdate.kso = void 0;

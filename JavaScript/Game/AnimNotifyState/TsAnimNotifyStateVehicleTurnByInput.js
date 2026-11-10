@@ -30,7 +30,7 @@ class TsAnimNotifyStateVehicleTurnByInput extends TsAnimNotifyStateBase_1.defaul
     {
         var n, u;
         t = t.GetOwner();
-        return t instanceof TsBaseVehicle_1.default && (u = ((n = t.VehicleActorComponent)?.Entity)?.GetComponent(257), !(!n || !u || (this.KeepVelocity(t), 0)))
+        return t instanceof TsBaseVehicle_1.default && (u = ((n = t.VehicleActorComponent)?.Entity)?.GetComponent(259), !(!n || !u || (this.KeepVelocity(t), 0)))
     }
     K2_NotifyTick(t, e, i)
     {

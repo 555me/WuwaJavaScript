@@ -18,7 +18,7 @@ class ManualSequencePlayer
         this.b2t = void 0;
         this.Cxo = void 0;
         this.Hzp = 0;
-        this.qyS = 0
+        this.MBS = 0
     }
     Init(e, t, r)
     {
@@ -28,8 +28,8 @@ class ManualSequencePlayer
             LevelSequencePreprocessHelper_1.LevelSequencePreprocessHelper.Apply(e, r);
             this.b2t.SetSequence(e), (r = this.b2t.SequencePlayer) && (r.Play(); r.SetPlayRate(0), r.Pause())
         }
-        return t ? this.FyS() : this.NyS();
-        this.VyS(), !0
+        return t ? this.EBS() : this.IBS();
+        this.TBS(), !0
     }
     SetPositionBySeconds(e, t)
     {
@@ -52,7 +52,7 @@ class ManualSequencePlayer
     }
     GetEndSeconds()
     {
-        return this.qyS
+        return this.MBS
     }
     GetPlayer()
     {
@@ -80,13 +80,13 @@ class ManualSequencePlayer
         }
         this.Cxo = void 0
     }
-    VyS()
+    TBS()
     {
         var e;
         t = this.b2t?.SequencePlayer;
-        t ? (e = t.GetStartTime(); t = t.GetEndTime(); this.Hzp = (e.Time.FrameNumber.Value + e.Time.SubFrame) * e.Rate.Denominator / e.Rate.Numerator; this.qyS = (t.Time.FrameNumber.Value + t.Time.SubFrame) * t.Rate.Denominator / t.Rate.Numerator) : (this.Hzp = 0; this.qyS = 0)
+        t ? (e = t.GetStartTime(); t = t.GetEndTime(); this.Hzp = (e.Time.FrameNumber.Value + e.Time.SubFrame) * e.Rate.Denominator / e.Rate.Numerator; this.MBS = (t.Time.FrameNumber.Value + t.Time.SubFrame) * t.Rate.Denominator / t.Rate.Numerator) : (this.Hzp = 0; this.MBS = 0)
     }
-    FyS()
+    EBS()
     {
         if (this.b2t)
         {
@@ -97,7 +97,7 @@ class ManualSequencePlayer
             this.b2t.DefaultInstanceData?.IsA(UE.DefaultLevelSequenceInstanceData.StaticClass()) ? this.b2t.DefaultInstanceData.TransformOrigin = new UE.Transform(e.op_ToVector()) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 80, "[ManualSequencePlayer] DefaultInstanceData 缺失或类型不符, 中心偏移未写入")
         }
     }
-    NyS()
+    IBS()
     {
         var e;
         this.b2t && ((e = new UE.VectorDouble).Set(0, 0, 0); this.b2t.bOverrideInstanceData = !1; this.b2t.DefaultInstanceData?.IsA(UE.DefaultLevelSequenceInstanceData.StaticClass())) && (this.b2t.DefaultInstanceData.TransformOrigin = new UE.Transform(e.op_ToVector()))

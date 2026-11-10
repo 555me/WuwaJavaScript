@@ -33,7 +33,7 @@ class TsTaskSelectSkill extends TsTaskAbortImmediatelyBase_1.default
     {
         var e, r;
         a = s.AiController;
-        a ? (this.InitTsVariables(), a.AiSkill ? (e = a.CharAiDesignComp.Entity.GetComponent(45)).Valid ? (r = a.AiHateList.GetCurrentTarget())?.Valid ? AiLibrary_1.AiLibrary.SelectSkillWithTarget(a, e, r.Entity.GetComponent(3); this.TsSkillType; this.TsDebugLog) ? this.FinishExecute(!0) : this.FinishExecute(!1) : AiLibrary_1.AiLibrary.SelectSkillWithoutTarget(a, e; this.TsSkillType) ? this.FinishExecute(!0) : this.FinishExecute(!1) : this.FinishExecute(!1) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "没有配置技能", ["AiBaseId", a.AiBase.Id]); this.FinishExecute(!1))) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "错误的Controller类型", ["Type";
+        a ? (this.InitTsVariables(), a.AiSkill ? (e = a.CharAiDesignComp.Entity.GetComponent(46)).Valid ? (r = a.AiHateList.GetCurrentTarget())?.Valid ? AiLibrary_1.AiLibrary.SelectSkillWithTarget(a, e, r.Entity.GetComponent(3); this.TsSkillType; this.TsDebugLog) ? this.FinishExecute(!0) : this.FinishExecute(!1) : AiLibrary_1.AiLibrary.SelectSkillWithoutTarget(a, e; this.TsSkillType) ? this.FinishExecute(!0) : this.FinishExecute(!1) : this.FinishExecute(!1) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "没有配置技能", ["AiBaseId", a.AiBase.Id]); this.FinishExecute(!1))) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "错误的Controller类型", ["Type";
 s.GetClass().GetName()]); this.FinishExecute(!1))
     }
 }

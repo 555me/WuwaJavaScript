@@ -37,15 +37,15 @@ class ActivityDangoBrawlData extends ActivityData_1.ActivityBaseData
     constructor()
     {
         super(...arguments);
-        this.nQv = void 0;
-        this.cMM = 1e4;
-        this.dMM = 10;
-        this.ELS = new Set;
+        this.oQv = void 0;
+        this.qNM = 1e4;
+        this.FNM = 10;
+        this.Y5S = new Set;
         this.InstBase = void 0;
-        this.ILS = new Map;
-        this.rEM = new Map;
-        this.TLS = new DangoBrawlServerData_1.DangoBrawlBackPackServerData;
-        this.RLS = new DangoBrawlServerData_1.DangoBrawlBenchServerData;
+        this.z5S = new Map;
+        this._4M = new Map;
+        this.J5S = new DangoBrawlServerData_1.DangoBrawlBackPackServerData;
+        this.Z5S = new DangoBrawlServerData_1.DangoBrawlBenchServerData;
         this.ShopServerData = new DangoBrawlServerData_1.DangoBrawlShopServerData;
         this.OpponentBackPackServerData = new DangoBrawlServerData_1.DangoBrawlBackPackServerData;
         this.FightersServerData = new DangoBrawlServerData_1.DangoBrawlFightersServerData;
@@ -56,16 +56,16 @@ class ActivityDangoBrawlData extends ActivityData_1.ActivityBaseData
     }
     OnInit(t)
     {
-        this.nQv = new DangoBrawlOutGameData_1.DangoBrawlOutGameData
+        this.oQv = new DangoBrawlOutGameData_1.DangoBrawlOutGameData
     }
     PhraseEx(t)
     {
         t = t.Puv;
-        void 0 !== t && (this.nQv?.PhraseEx(this.Id, t); this.EnsureUnlockReadInitialized())
+        void 0 !== t && (this.oQv?.PhraseEx(this.Id, t); this.EnsureUnlockReadInitialized())
     }
     GetExDataFinishShowState()
     {
-        return void 0 !== this.nQv && this.nQv.IsAllLimitRewardClaimed() && this.nQv.IsAllShopGoodsSoldOut()
+        return void 0 !== this.oQv && this.oQv.IsAllLimitRewardClaimed() && this.oQv.IsAllShopGoodsSoldOut()
     }
     GetExDataRedPointShowState()
     {
@@ -77,114 +77,114 @@ class ActivityDangoBrawlData extends ActivityData_1.ActivityBaseData
     }
     GetOutGameData()
     {
-        return this.nQv
+        return this.oQv
     }
-    mMM(t)
+    NNM(t)
     {
-        return t < this.cMM ? t * this.dMM : t % this.cMM
+        return t < this.qNM ? t * this.FNM : t % this.qNM
     }
-    wLS(t, a)
+    e6S(t, a)
     {
-        return ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, t, 0; this.mMM(a)) === ActivityDangoBrawlData.LLS
+        return ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, t, 0; this.NNM(a)) === ActivityDangoBrawlData.t6S
     }
-    PLS(t, a)
+    i6S(t, a)
     {
-        ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.Id, t, 0; this.mMM(a), ActivityDangoBrawlData.bLS)
+        ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.Id, t, 0; this.NNM(a), ActivityDangoBrawlData.r6S)
     }
-    DLS(t, a)
+    o6S(t, a)
     {
-        ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.Id, t, 0; this.mMM(a), ActivityDangoBrawlData.LLS)
+        ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.Id, t, 0; this.NNM(a), ActivityDangoBrawlData.t6S)
     }
-    ALS()
+    n6S()
     {
-        return ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, EDangoBrawlStorageKey.UnlockReadInitialized, 0, 0) === ActivityDangoBrawlData.bLS
+        return ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, EDangoBrawlStorageKey.UnlockReadInitialized, 0, 0) === ActivityDangoBrawlData.r6S
     }
     EnsureUnlockReadInitialized()
     {
-        if (void 0 !== this.nQv && !this.ALS())
+        if (void 0 !== this.oQv && !this.n6S())
         {
-            for (const t of this.nQv.GetAllLevelDataList()) t.IsLocked || t.IsPassed || this.PLS(EDangoBrawlStorageKey.NewLevelRead, t.Id);
-            for (const a of this.nQv.GetUnlockedRoleIds()) this.PLS(EDangoBrawlStorageKey.NewRoleRead, a);
-            for (const e of this.nQv.GetUnlockedItemIds()) this.PLS(EDangoBrawlStorageKey.NewItemRead, e);
-            ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.Id, EDangoBrawlStorageKey.UnlockReadInitialized, 0, 0, ActivityDangoBrawlData.bLS)
+            for (const t of this.oQv.GetAllLevelDataList()) t.IsLocked || t.IsPassed || this.i6S(EDangoBrawlStorageKey.NewLevelRead, t.Id);
+            for (const a of this.oQv.GetUnlockedRoleIds()) this.i6S(EDangoBrawlStorageKey.NewRoleRead, a);
+            for (const e of this.oQv.GetUnlockedItemIds()) this.i6S(EDangoBrawlStorageKey.NewItemRead, e);
+            ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.Id, EDangoBrawlStorageKey.UnlockReadInitialized, 0, 0, ActivityDangoBrawlData.r6S)
         }
     }
     OnNewRolesUnlocked(t)
     {
         this.EnsureUnlockReadInitialized();
-        for (const a of t) this.DLS(EDangoBrawlStorageKey.NewRoleRead, a)
+        for (const a of t) this.o6S(EDangoBrawlStorageKey.NewRoleRead, a)
     }
     OnNewItemsUnlocked(t)
     {
         this.EnsureUnlockReadInitialized();
-        for (const a of t) this.DLS(EDangoBrawlStorageKey.NewItemRead, a)
+        for (const a of t) this.o6S(EDangoBrawlStorageKey.NewItemRead, a)
     }
     OnNewLevelsUnlocked(t)
     {
         this.EnsureUnlockReadInitialized();
-        for (const a of t) this.DLS(EDangoBrawlStorageKey.NewLevelRead, a)
+        for (const a of t) this.o6S(EDangoBrawlStorageKey.NewLevelRead, a)
     }
     HasFirstOpenPageRedDot()
     {
-        return ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, EDangoBrawlStorageKey.FirstOpenPage, 0, 0) === ActivityDangoBrawlData.LLS
+        return ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, EDangoBrawlStorageKey.FirstOpenPage, 0, 0) === ActivityDangoBrawlData.t6S
     }
     SetFirstOpenPageRedDot(t)
     {
-        ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.Id, EDangoBrawlStorageKey.FirstOpenPage, 0, 0, t ? ActivityDangoBrawlData.LLS : ActivityDangoBrawlData.bLS), t || EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.Id)
+        ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.Id, EDangoBrawlStorageKey.FirstOpenPage, 0, 0, t ? ActivityDangoBrawlData.t6S : ActivityDangoBrawlData.r6S), t || EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.Id)
     }
     HasNewLevelRedDot(t = void 0)
     {
-        if (void 0 !== this.nQv)
+        if (void 0 !== this.oQv)
         {
             var a;
-            if ("number" == typeof t) return void 0 !== (a = this.nQv.GetLevelData(t)) && !a.IsLocked && !a.IsPassed && this.wLS(EDangoBrawlStorageKey.NewLevelRead, t);
-            for (const e of void 0 !== t ? this.nQv.GetLevelDataList(t) : this.nQv.GetAllLevelDataList())
-                if (!e.IsLocked && !e.IsPassed && this.wLS(EDangoBrawlStorageKey.NewLevelRead, e.Id)) return !0
+            if ("number" == typeof t) return void 0 !== (a = this.oQv.GetLevelData(t)) && !a.IsLocked && !a.IsPassed && this.e6S(EDangoBrawlStorageKey.NewLevelRead, t);
+            for (const e of void 0 !== t ? this.oQv.GetLevelDataList(t) : this.oQv.GetAllLevelDataList())
+                if (!e.IsLocked && !e.IsPassed && this.e6S(EDangoBrawlStorageKey.NewLevelRead, e.Id)) return !0
         }
         return !1
     }
     MarkNewLevelRead(t = void 0; a = void 0)
     {
-        if (void 0 !== this.nQv)
+        if (void 0 !== this.oQv)
         {
-            if (void 0 !== t) this.PLS(EDangoBrawlStorageKey.NewLevelRead, t);
+            if (void 0 !== t) this.i6S(EDangoBrawlStorageKey.NewLevelRead, t);
             else
-                for (const e of void 0 !== a ? this.nQv.GetLevelDataList(a) : this.nQv.GetAllLevelDataList()) e.IsLocked || e.IsPassed || this.PLS(EDangoBrawlStorageKey.NewLevelRead, e.Id);
+                for (const e of void 0 !== a ? this.oQv.GetLevelDataList(a) : this.oQv.GetAllLevelDataList()) e.IsLocked || e.IsPassed || this.i6S(EDangoBrawlStorageKey.NewLevelRead, e.Id);
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.Id)
         }
     }
     HasNewRoleRedDot(t)
     {
-        if (void 0 !== this.nQv)
+        if (void 0 !== this.oQv)
         {
-            if (void 0 !== t) return this.nQv.IsRoleUnlocked(t) && this.wLS(EDangoBrawlStorageKey.NewRoleRead, t);
-            for (const t of this.nQv.GetUnlockedRoleIds())
-                if (this.wLS(EDangoBrawlStorageKey.NewRoleRead, t)) return !0
+            if (void 0 !== t) return this.oQv.IsRoleUnlocked(t) && this.e6S(EDangoBrawlStorageKey.NewRoleRead, t);
+            for (const t of this.oQv.GetUnlockedRoleIds())
+                if (this.e6S(EDangoBrawlStorageKey.NewRoleRead, t)) return !0
         }
         return !1
     }
     MarkNewRoleRead(t = void 0)
     {
-        if (void 0 !== this.nQv)
+        if (void 0 !== this.oQv)
         {
             if (void 0 !== t)
             {
-                this.PLS(EDangoBrawlStorageKey.NewRoleRead, t);
-                t = this.nQv.GetOppositePlayerRoleId(t);
-                0 < t && this.PLS(EDangoBrawlStorageKey.NewRoleRead, t)
+                this.i6S(EDangoBrawlStorageKey.NewRoleRead, t);
+                t = this.oQv.GetOppositePlayerRoleId(t);
+                0 < t && this.i6S(EDangoBrawlStorageKey.NewRoleRead, t)
             }
             else
-                for (const a of this.nQv.GetUnlockedRoleIds()) this.PLS(EDangoBrawlStorageKey.NewRoleRead, a);
+                for (const a of this.oQv.GetUnlockedRoleIds()) this.i6S(EDangoBrawlStorageKey.NewRoleRead, a);
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.Id)
         }
     }
     HasNewItemRedDot(t = void 0)
     {
-        if (void 0 !== this.nQv)
+        if (void 0 !== this.oQv)
         {
             var a = void 0 === t || 0 === t ? void 0 : t;
-            for (const e of this.nQv.GetUnlockedItemIds())
-                if (this.wLS(EDangoBrawlStorageKey.NewItemRead, e))
+            for (const e of this.oQv.GetUnlockedItemIds())
+                if (this.e6S(EDangoBrawlStorageKey.NewItemRead, e))
                 {
                     if (void 0 === a) return !0;
                     if (ConfigManager_1.ConfigManager.DangoBrawlConfig.GetDangoBrawlItemById(e)?.Type === a) return !0
@@ -194,69 +194,69 @@ class ActivityDangoBrawlData extends ActivityData_1.ActivityBaseData
     }
     HasNewItemUnlockAnim(t)
     {
-        return this.ELS.has(t)
+        return this.Y5S.has(t)
     }
     RemoveNewItemUnlockAnim(t)
     {
-        return this.ELS.delete(t)
+        return this.Y5S.delete(t)
     }
     CollectNewItemRedDotOnTabOpen(t = void 0)
     {
-        if (this.ELS.clear(), void 0 !== this.nQv)
+        if (this.Y5S.clear(), void 0 !== this.oQv)
         {
             var a = void 0 === t || 0 === t ? void 0 : t;
-            for (const e of this.nQv.GetUnlockedItemIds())
-                if (this.wLS(EDangoBrawlStorageKey.NewItemRead, e))
+            for (const e of this.oQv.GetUnlockedItemIds())
+                if (this.e6S(EDangoBrawlStorageKey.NewItemRead, e))
                 {
                     if (void 0 !== a)
                         if (ConfigManager_1.ConfigManager.DangoBrawlConfig.GetDangoBrawlItemById(e)?.Type !== a) continue;
-                    this.ELS.add(e);
-                    this.PLS(EDangoBrawlStorageKey.NewItemRead, e)
+                    this.Y5S.add(e);
+                    this.i6S(EDangoBrawlStorageKey.NewItemRead, e)
                 } EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.Id)
         }
     }
     MarkNewItemRead(t = void 0)
     {
-        if (void 0 !== this.nQv)
+        if (void 0 !== this.oQv)
         {
             var a = void 0 === t || 0 === t ? void 0 : t;
-            for (const e of this.nQv.GetUnlockedItemIds())
+            for (const e of this.oQv.GetUnlockedItemIds())
             {
                 if (void 0 !== a)
                     if (ConfigManager_1.ConfigManager.DangoBrawlConfig.GetDangoBrawlItemById(e)?.Type !== a) continue;
-                this.PLS(EDangoBrawlStorageKey.NewItemRead, e)
+                this.i6S(EDangoBrawlStorageKey.NewItemRead, e)
             }
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.Id)
         }
     }
     HasShopRedDot()
     {
-        return this.YlM() || this.zlM()
+        return this.RRM() || this.wRM()
     }
-    YlM()
+    RRM()
     {
-        return ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, EDangoBrawlStorageKey.FirstOpenShop, 0, 0) === ActivityDangoBrawlData.LLS
+        return ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, EDangoBrawlStorageKey.FirstOpenShop, 0, 0) === ActivityDangoBrawlData.t6S
     }
-    zlM()
+    wRM()
     {
         var t = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetActivityConfigById(this.Id);
         return void 0 !== t && !((t = t.ShopId) <= 0) && ModelManager_1.ModelManager.PayShopModel.CheckShopItemCheckFlag(t)
     }
     SetShopRedDot(t)
     {
-        ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.Id, EDangoBrawlStorageKey.FirstOpenShop, 0, 0, t ? ActivityDangoBrawlData.LLS : ActivityDangoBrawlData.bLS), t || EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.Id)
+        ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.Id, EDangoBrawlStorageKey.FirstOpenShop, 0, 0, t ? ActivityDangoBrawlData.t6S : ActivityDangoBrawlData.r6S), t || EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.Id)
     }
     MarkShopRead()
     {
-        this.YlM() && this.SetShopRedDot(!1)
+        this.RRM() && this.SetShopRedDot(!1)
     }
     HasLimitRewardRedDot()
     {
-        return !0 === this.nQv?.IsTaskHasRedDot() || !0 === this.nQv?.IsScoreRewardHasRedDot()
+        return !0 === this.oQv?.IsTaskHasRedDot() || !0 === this.oQv?.IsScoreRewardHasRedDot()
     }
     GetSettleRewardedItems()
     {
-        return this.ILS
+        return this.z5S
     }
     ProtoInstBaseNotify(t)
     {
@@ -264,14 +264,14 @@ class ActivityDangoBrawlData extends ActivityData_1.ActivityBaseData
         this.InstBase = t;
         this.ShopServerData.Init(t.flu);
         this.FightersServerData.Init(t.Nz0);
-        this.TLS.MyInfoList = [...t.lz0.cz0];
+        this.J5S.MyInfoList = [...t.lz0.cz0];
         this.OpponentBackPackServerData.MyInfoList = [...t.h_v];
-        this.RLS.MyInfoList = [...t.lz0.dz0];
+        this.Z5S.MyInfoList = [...t.lz0.dz0];
         t.SZ0 === Protocol_1.Aki.Protocol.Tnv.Proto_EventSelect && (this.EventSelectServerData.CurrentEventSelectInfo = t.mlu);
         this.BagpackData = new DangoBrawlBackpackData_1.DangoBrawlBackpackData;
-        this.BagpackData.Init(this.Id; this.TLS);
+        this.BagpackData.Init(this.Id; this.J5S);
         this.BenchData = new DangoBrawlBenchData_1.DangoBrawlBenchData;
-        this.BenchData.Init(this.Id; this.RLS);
+        this.BenchData.Init(this.Id; this.Z5S);
         this.BackpackViewData = new DangoBrawlBackpackViewData_1.DangoBrawlBackpackViewData, ModelManager_1.ModelManager.DangoBrawlModel.GetBattleManager()?.OnBaseNotify(t)
     }
     ProtoInstPrepareNotify(t)
@@ -280,7 +280,7 @@ class ActivityDangoBrawlData extends ActivityData_1.ActivityBaseData
     {}
     ProtoRoundSwitchNotify(t)
     {
-        this.rEM.clear(), void 0 !== this.InstBase && (this.InstBase.sz0 = t.sz0; this.InstBase.nz0 = t.nz0; this.InstBase.Zg1 = t.Zg1; this.InstBase.az0 = t.az0; this.InstBase.hz0.length = 0; this.InstBase.hz0.push(...t.hz0));
+        this._4M.clear(), void 0 !== this.InstBase && (this.InstBase.sz0 = t.sz0; this.InstBase.nz0 = t.nz0; this.InstBase.Zg1 = t.Zg1; this.InstBase.az0 = t.az0; this.InstBase.hz0.length = 0; this.InstBase.hz0.push(...t.hz0));
         this.ShopServerData.UpdateShopInfo(t.flu);
         this.FightersServerData.UpdateFighters(t.Nz0);
         this.OpponentBackPackServerData.MyInfoList = [...t.h_v], void 0 !== t.mlu && (this.EventSelectServerData.CurrentEventSelectInfo = t.mlu);
@@ -296,16 +296,16 @@ class ActivityDangoBrawlData extends ActivityData_1.ActivityBaseData
         var a = t.lz0;
         if (void 0 !== a)
         {
-            this.TLS.MyInfoList = [...a.cz0];
-            this.RLS.MyInfoList = [...a.dz0];
+            this.J5S.MyInfoList = [...a.cz0];
+            this.Z5S.MyInfoList = [...a.dz0];
             this.BagpackData = new DangoBrawlBackpackData_1.DangoBrawlBackpackData;
-            this.BagpackData.Init(this.Id; this.TLS);
+            this.BagpackData.Init(this.Id; this.J5S);
             var e, i, o;
             r = new Map;
             if (void 0 !== this.BenchData)
                 for (const n of this.BenchData.GetItemList()) r.set(n.MyUid, [n.MyDropLguiPos, n.MyRotation]);
             this.BenchData = new DangoBrawlBenchData_1.DangoBrawlBenchData;
-            this.BenchData.Init(this.Id; this.RLS);
+            this.BenchData.Init(this.Id; this.Z5S);
             for ([e, [i, o]] of r) void 0 !== this.BenchData.GetItem(e) && this.BenchData.MoveItem(e, i, o)
         }
         void 0 !== t.flu && this.ShopServerData.UpdateShopInfo(t.flu), void 0 !== this.BackpackViewData && (this.BackpackViewData.PendingBenchDropLguiPos = void 0)
@@ -315,18 +315,18 @@ class ActivityDangoBrawlData extends ActivityData_1.ActivityBaseData
         var a, e;
         i = ModelManager_1.ModelManager.DangoBrawlModel.GetBattleManager(!1);
         void 0 !== i && (i.FinalWin = t.nD1), void 0 !== this.InstBase && (this.InstBase.sz0 = t.sz0; this.InstBase.nz0 = t.nz0);
-        this.ILS.clear();
-        for ([a, e] of Object.entries(t.MOy)) this.ILS.set(Number(a), e)
+        this.z5S.clear();
+        for ([a, e] of Object.entries(t.b8y)) this.z5S.set(Number(a), e)
     }
     OnDangoBrawlItemGiveCoinNotify(t)
     {
         void 0 !== this.InstBase && (this.InstBase.az0 = t.az0);
-        for (const a of t.OUs) a.L4d <= 0 || this.rEM.set(a.L4d, (this.rEM.get(a.L4d) ?? 0) + a.SeS)
+        for (const a of t.OUs) a.L4d <= 0 || this._4M.set(a.L4d, (this._4M.get(a.L4d) ?? 0) + a.X1S)
     }
     ConsumeRoundGiveCoinDelta(t)
     {
-        var a = this.rEM.get(t) ?? 0;
-        return a <= 0 ? 0 : (this.rEM.delete(t), a)
+        var a = this._4M.get(t) ?? 0;
+        return a <= 0 ? 0 : (this._4M.delete(t), a)
     }
     OnDangoBrawlLoseCountChange(t)
     {
@@ -335,14 +335,14 @@ class ActivityDangoBrawlData extends ActivityData_1.ActivityBaseData
     OnDangoBrawlFighterAttrChange(t)
     {
         this.FightersServerData.GetFighter(t.uE1)?.SetFinalAttrs(t.Az0);
-        this.ULS(t.uE1, t.Az0)
+        this.s6S(t.uE1, t.Az0)
     }
-    ULS(t, a)
+    s6S(t, a)
     {
         t = this.FightersServerData.GetFighter(t);
         if (void 0 !== t)
         {
-            var t = t.Camp === Protocol_1.Aki.Protocol.Rnv.Proto_Player;
+            var t = t.Camp === Protocol_1.Aki.Protocol.Rnv.zAS;
             e = ModelManager_1.ModelManager.DangoBrawlModel.GetBattleManager(!1)?.GetEntity(t)?.GetComponent(DangoAttributeComponent_1.DangoAttributeComponent);
             if (void 0 !== e)
                 for (var [i, o] of Object.entries(a)) e.SetAttribute(Number(i), o)
@@ -430,6 +430,6 @@ class ActivityDangoBrawlData extends ActivityData_1.ActivityBaseData
             for (const i of e.GetTaskDataList(t)) 0 === i.Status && a.push(i.ConfigId);
         return a
     }
-}(exports.ActivityDangoBrawlData = ActivityDangoBrawlData).LLS = 0;
-ActivityDangoBrawlData.bLS = 1;
+}(exports.ActivityDangoBrawlData = ActivityDangoBrawlData).t6S = 0;
+ActivityDangoBrawlData.r6S = 1;
 //# sourceMappingURL=ActivityDangoBrawlData.js.map

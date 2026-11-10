@@ -101,7 +101,7 @@ class UiBehaviorGachaSequence
                 a = ConfigManager_1.ConfigManager.GachaConfig.GetRoleInfoById(e);
                 i = (this.Hha?.UpdateGachaShowItem(e, a.QualityId); this.RoleShowSequence = r.SequencePlayer; this.RoleShowSequence.GetStartTime().Time);
                 this.RoleShowSequence.SetPlaybackPosition(new UE.MovieSceneSequencePlaybackParams(i, 0, "", 0, 1));
-                this.RoleShowSequence.PlayTo(new UE.MovieSceneSequencePlaybackParams(i, 0, "A", 2, 0))
+                this.RoleShowSequence.PlayToWithEventSweep(new UE.MovieSceneSequencePlaybackParams(i, 0, "A", 2, 0))
             }
         }
         else Log_1.Log.CheckError() && Log_1.Log.Error("GachaSequencePlayer", 59, "未设置SceneSequenceCamera")

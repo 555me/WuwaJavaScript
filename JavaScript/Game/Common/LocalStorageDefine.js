@@ -202,7 +202,8 @@ exports.ELocalStorageDeviceKey = exports.ELocalStoragePlayerKey = exports.ELocal
         e[e.GamepadRightStickDeadZone = 192] = "GamepadRightStickDeadZone";
         e[e.GamepadLeftTriggerDeadZone = 193] = "GamepadLeftTriggerDeadZone";
         e[e.GamepadRightTriggerDeadZone = 194] = "GamepadRightTriggerDeadZone";
-        e[e.RoleLangCustomNeedCover = 195] = "RoleLangCustomNeedCover"
+        e[e.RoleLangCustomNeedCover = 195] = "RoleLangCustomNeedCover";
+        e[e.VulkanRefreshRevision = 196] = "VulkanRefreshRevision"
     }(ELocalStorageGlobalKey = exports.ELocalStorageGlobalKey || (exports.ELocalStorageGlobalKey = {})),
     function (e)
     {

@@ -167,7 +167,7 @@ class MonsterDeathEffectMachine
     }
     eGl()
     {
-        this.Jh?.GetComponent(139)?.SetTimeScale(100, 0, void 0, DEATH_EFFECT_MAX_TIME, 13)
+        this.Jh?.GetComponent(140)?.SetTimeScale(100, 0, void 0, DEATH_EFFECT_MAX_TIME, 13)
     }
     tGl()
     {

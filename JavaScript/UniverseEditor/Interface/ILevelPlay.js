@@ -1,6 +1,11 @@
 "use strict";
 var ELevelPlayExploratoryCheckTiming, ELevelPlayInteractResetTime, ELevelPlayInfoMappingType, ETrapDefenseSpawnMonsterCondition, EMonsterSourceType, ERollBlockGridType, ERollBlockBlockType, ERollBlockItemType, ERollBlockLayType, ERollBlockHintStepType, EFindSunSpiritGridType, EFindSunSpiritGridState, EDartSkillConditionType, EDartSkillResultType, EDartboardZoneType;
 
+function isDynamicLevelPlay(e)
+{
+    return "DynamicLevelPlay" === e?.Type
+}
+
 function isRollBlockWalkableGrid(e)
 {
     return [ERollBlockGridType.Floor, ERollBlockGridType.Goal, ERollBlockGridType.LinkGoal, ERollBlockGridType.JumpFloor, ERollBlockGridType.FallFloor, ERollBlockGridType.BreakTrigger, ERollBlockGridType.Quantum].includes(e)
@@ -9,7 +14,7 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-exports.EDartboardZoneType = exports.EDartSkillResultType = exports.EDartSkillConditionType = exports.twoDimensionLevelTypeNames = exports.EFindSunSpiritGridState = exports.EFindSunSpiritGridType = exports.ERollBlockHintStepType = exports.ERollBlockLayType = exports.ERollBlockItemType = exports.ERollBlockBlockType = exports.isRollBlockWalkableGrid = exports.ERollBlockGridType = exports.EMonsterSourceType = exports.ETrapDefenseSpawnMonsterCondition = exports.ELevelPlayInfoMappingType = exports.decisionBtTypeNameMap = exports.levelPlayTypeNameMap = exports.ELevelPlayInteractResetTime = exports.ELevelPlayExploratoryCheckTiming = void 0,
+exports.EDartboardZoneType = exports.EDartSkillResultType = exports.EDartSkillConditionType = exports.twoDimensionLevelTypeNames = exports.EFindSunSpiritGridState = exports.EFindSunSpiritGridType = exports.ERollBlockHintStepType = exports.ERollBlockLayType = exports.ERollBlockItemType = exports.ERollBlockBlockType = exports.isRollBlockWalkableGrid = exports.ERollBlockGridType = exports.EMonsterSourceType = exports.ETrapDefenseSpawnMonsterCondition = exports.ELevelPlayInfoMappingType = exports.decisionBtTypeNameMap = exports.levelPlayTypeNameMap = exports.isDynamicLevelPlay = exports.ELevelPlayInteractResetTime = exports.ELevelPlayExploratoryCheckTiming = void 0,
     function (e)
     {
         e[e.OnCompletion = 0] = "OnCompletion"
@@ -20,6 +25,7 @@ exports.EDartboardZoneType = exports.EDartSkillResultType = exports.EDartSkillCo
         e.Daily = "Daily";
         e.MidNight = "MidNight"
     }(ELevelPlayInteractResetTime = exports.ELevelPlayInteractResetTime || (exports.ELevelPlayInteractResetTime = {}));
+exports.isDynamicLevelPlay = isDynamicLevelPlay;
 exports.levelPlayTypeNameMap = {
     MonsterTreasure: "怪守宝箱",
     MonsterKill: "复合杀怪",
@@ -37,7 +43,8 @@ exports.levelPlayTypeNameMap = {
     LordGym: "全息战略",
     RebornBoss: "大世界复刷领主",
     Dungeon: "副本主控",
-    DecisionBt: "副本决策行为树"
+    DecisionBt: "副本决策行为树",
+    DynamicLevelPlay: "动态玩法"
 };
 exports.decisionBtTypeNameMap = {
         Bvb: "声骸竞技场"

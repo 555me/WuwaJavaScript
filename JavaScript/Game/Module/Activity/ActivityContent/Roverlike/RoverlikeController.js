@@ -38,11 +38,11 @@ class RoverlikeController extends UiControllerBase_1.UiControllerBase
 {
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(19891, RoverlikeController.gCv), Net_1.Net.Register(28630, RoverlikeController.fCv), Net_1.Net.Register(26956, RoverlikeController.CCv), Net_1.Net.Register(29516, RoverlikeController.pCv), Net_1.Net.Register(26373, RoverlikeController.vCv), Net_1.Net.Register(17019, RoverlikeController.yCv), Net_1.Net.Register(23339, RoverlikeController.SCv), Net_1.Net.Register(21564, RoverlikeController.MCv), Net_1.Net.Register(20174, RoverlikeController.XJy), Net_1.Net.Register(20460, RoverlikeController.ECv), Net_1.Net.Register(28895, RoverlikeController.ICv), Net_1.Net.Register(15360, RoverlikeController.TCv), Net_1.Net.Register(18535, RoverlikeController.JAv), Net_1.Net.Register(18452, RoverlikeController.KNv), Net_1.Net.Register(22418, RoverlikeController.R$v), Net_1.Net.Register(29726, RoverlikeController.puy)
+        Net_1.Net.Register(16398, RoverlikeController.gCv), Net_1.Net.Register(25772, RoverlikeController.fCv), Net_1.Net.Register(17268, RoverlikeController.CCv), Net_1.Net.Register(15783, RoverlikeController.pCv), Net_1.Net.Register(19486, RoverlikeController.vCv), Net_1.Net.Register(23276, RoverlikeController.yCv), Net_1.Net.Register(18551, RoverlikeController.SCv), Net_1.Net.Register(18904, RoverlikeController.MCv), Net_1.Net.Register(23170, RoverlikeController.ElS), Net_1.Net.Register(26853, RoverlikeController.ECv), Net_1.Net.Register(23210, RoverlikeController.ICv), Net_1.Net.Register(16943, RoverlikeController.TCv), Net_1.Net.Register(22228, RoverlikeController.JAv), Net_1.Net.Register(15569, RoverlikeController.KNv), Net_1.Net.Register(24427, RoverlikeController.R$v), Net_1.Net.Register(27960, RoverlikeController.gmy)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(19891), Net_1.Net.UnRegister(28630), Net_1.Net.UnRegister(26956), Net_1.Net.UnRegister(29516), Net_1.Net.UnRegister(26373), Net_1.Net.UnRegister(17019), Net_1.Net.UnRegister(23339), Net_1.Net.UnRegister(21564), Net_1.Net.UnRegister(20174), Net_1.Net.UnRegister(20460), Net_1.Net.UnRegister(28895), Net_1.Net.UnRegister(15360), Net_1.Net.UnRegister(18535), Net_1.Net.UnRegister(18452), Net_1.Net.UnRegister(22418), Net_1.Net.UnRegister(29726)
+        Net_1.Net.UnRegister(16398), Net_1.Net.UnRegister(25772), Net_1.Net.UnRegister(17268), Net_1.Net.UnRegister(15783), Net_1.Net.UnRegister(19486), Net_1.Net.UnRegister(23276), Net_1.Net.UnRegister(18551), Net_1.Net.UnRegister(18904), Net_1.Net.UnRegister(23170), Net_1.Net.UnRegister(26853), Net_1.Net.UnRegister(23210), Net_1.Net.UnRegister(16943), Net_1.Net.UnRegister(22228), Net_1.Net.UnRegister(15569), Net_1.Net.UnRegister(24427), Net_1.Net.UnRegister(27960)
     }
     static OnAddEvents()
     {
@@ -61,71 +61,71 @@ class RoverlikeController extends UiControllerBase_1.UiControllerBase
         return EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnRevive, RoverlikeController.UQe) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRevive, RoverlikeController.UQe);
         this.QNv(), !0
     }
-    static QLy(e)
+    static eky(e)
     {
         e = ConfigManager_1.ConfigManager.RoverlikeConfig?.GetBlessRoleConfigListByUnlockInsId(e);
         if (e)
-            for (const o of e) this.XLy.includes(o.Id) || this.XLy.push(o.Id)
+            for (const o of e) this.tky.includes(o.Id) || this.tky.push(o.Id)
     }
     static PlayMainViewUnlockFlow()
     {
-        this.YLy = !1;
-        this.zLy().finally(() =>
+        this.iky = !1;
+        this.rky().finally(() =>
         {
-            this.YLy = !0;
-            this.JLy || 0 !== this.XLy.length || this.ZLy()
+            this.iky = !0;
+            this.oky || 0 !== this.tky.length || this.nky()
         });
         this.PlayRoleUnlockQueue()
     }
     static PlayRoleUnlockQueue()
     {
-        this.eby()
+        this.sky()
     }
-    static eby()
+    static sky()
     {
         var e;
-        this.JLy || (void 0 === (e = this.XLy.shift()) ? this.YLy && this.ZLy() : (this.JLy = !0; e = {
+        this.oky || (void 0 === (e = this.tky.shift()) ? this.iky && this.nky() : (this.oky = !0; e = {
             BlessRoleId: e,
             OnClosed: () =>
             {
-                this.JLy = !1;
-                this.eby()
+                this.oky = !1;
+                this.sky()
             }
         }, UiManager_1.UiManager.OpenView("RoverlikeRoleUnlockView", e)))
     }
-    static async zLy()
+    static async rky()
     {
         var e = [];
-        for (const r of await this.pWy()) r.lvv?.CMs && e.push(r);
-        if (this.tby)
+        for (const r of await this.$tS()) r.lvv?.CMs && e.push(r);
+        if (this.aky)
         {
             var o = [];
-            for (const t of e) this.iby.has(t.v9n) || (o.push(t); this.iby.add(t.v9n));
-            this.rby = o
+            for (const t of e) this.hky.has(t.v9n) || (o.push(t); this.hky.add(t.v9n));
+            this.lky = o
         }
         else
         {
-            this.tby = !0;
-            this.rby = [];
-            for (const l of e) this.iby.add(l.v9n)
+            this.aky = !0;
+            this.lky = [];
+            for (const l of e) this.hky.add(l.v9n)
         }
     }
-    static ZLy()
+    static nky()
     {
-        var e = this.rby;
-        this.rby = [];
-        0 === e.length ? this.nrS() : (e = {
+        var e = this.lky;
+        this.lky = [];
+        0 === e.length ? this.KcS() : (e = {
             Loots: e,
-            OnClosed: this.nrS
+            OnClosed: this.KcS
         }, UiManager_1.UiManager.OpenView("RoverlikeLootUnlockView", e))
     }
-    static tpy()
+    static qMy()
     {
         ModelManager_1.ModelManager.RoverlikeModel.ClearInstanceData();
         var e = ActivityControllerHolder_1.ActivityControllerHolder.RoverlikeActivityController?.GetCurrentActivityData();
         e && e.CheckIfInOpenTime() && (ModelManager_1.ModelManager.RoverlikeModel.HasNewSettle = !0), ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera?.LogicComponent?.CameraCollision?.SetCameraCollisionMode(0), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAction(InputMappingsDefine_1.actionMappings.大招; this.bMe)
     }
-    static vuy(e)
+    static fmy(e)
     {
         var o = [];
         r = e.aC1;
@@ -134,31 +134,31 @@ class RoverlikeController extends UiControllerBase_1.UiControllerBase
             r = ConfigManager_1.ConfigManager.RoverlikeConfig.GetEffectConfig(r);
             if (!r || !r.ClientDisplay) return o
         }
-        this.yuy(o, 0, e.oiy);
-        this.yuy(o, 1, e.az0);
-        this.yuy(o, 2, e.$mv);
-        this.yuy(o, 3, e.niy / 100);
+        this.Cmy(o, 0, e.wry);
+        this.Cmy(o, 1, e.az0);
+        this.Cmy(o, 2, e.$mv);
+        this.Cmy(o, 3, e.Lry / 100);
         for (const a of e.mOs ?? [])
         {
-            var t = ConfigManager_1.ConfigManager.RoverlikeConfig?.GetItemConfig(a.siy);
-            t && (t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t.Name) ?? ""; this.yuy(o, 4, a.Zg1, [t, a.Zg1.toString()]))
+            var t = ConfigManager_1.ConfigManager.RoverlikeConfig?.GetItemConfig(a.bry);
+            t && (t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t.Name) ?? ""; this.Cmy(o, 4, a.Zg1, [t, a.Zg1.toString()]))
         }
-        for (const _ of e.g6y ?? [])
+        for (const _ of e.jXy ?? [])
         {
-            var l = _.f6y;
+            var l = _.$Xy;
             i = ConfigManager_1.ConfigManager.PropertyIndexConfig.GetPropertyIndexInfo(l);
             if (i)
             {
                 var n = (ActivityControllerHolder_1.ActivityControllerHolder.RoverlikeActivityController?.GetCurrentActivityData()).GetParamConfig().AttributeName.get(l);
                 let e = "";
                 e = StringUtils_1.StringUtils.IsEmpty(n) ? MultiTextLang_1.configMultiTextLang.GetLocalTextNew(i.Name) ?? "" : MultiTextLang_1.configMultiTextLang.GetLocalTextNew(n) ?? "";
-                n = ModelManager_1.ModelManager.AttributeModel.GetFormatAttributeValueString(l, _.C6y, i.IsPercent);
-                this.yuy(o, 5, _.C6y, [e, n])
+                n = ModelManager_1.ModelManager.AttributeModel.GetFormatAttributeValueString(l, _.WXy, i.IsPercent);
+                this.Cmy(o, 5, _.WXy, [e, n])
             }
         }
         return o
     }
-    static yuy(e, o, r, t)
+    static Cmy(e, o, r, t)
     {
         var l;
         0 !== r && (l = RoverlikeDefine_1.roverlikeFloatTextKeyMap[o]; o = {
@@ -167,12 +167,12 @@ class RoverlikeController extends UiControllerBase_1.UiControllerBase
             TextParam: t ?? [r.toString()]
         }, e.push(o))
     }
-    static Suy(e)
+    static pmy(e)
     {
         ModelManager_1.ModelManager.RoverlikeModel.EnqueueFloatText(e);
-        this.CAy()
+        this.Hqy()
     }
-    static CAy()
+    static Hqy()
     {
         UiManager_1.UiManager.IsViewOpen("RoverlikeInfoTipsView") || ModelManager_1.ModelManager.RoverlikeModel.IsFloatTextEmpty || UiManager_1.UiManager.OpenView("RoverlikeInfoTipsView")
     }
@@ -183,7 +183,7 @@ class RoverlikeController extends UiControllerBase_1.UiControllerBase
     static async RCv()
     {
         var e = Protocol_1.Aki.Protocol.Vdv.create();
-        e = (e.w6n = ActivityControllerHolder_1.ActivityControllerHolder.RoverlikeActivityController.GetCurrentActivityData().Id, await Net_1.Net.CallAsync(24658, e));
+        e = (e.w6n = ActivityControllerHolder_1.ActivityControllerHolder.RoverlikeActivityController.GetCurrentActivityData().Id, await Net_1.Net.CallAsync(21542, e));
         e && e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs || Log_1.Log.CheckError() && Log_1.Log.Error("Roverlike", 38, "[俯视角肉鸽] 进入下个房间失败")
     }
     static OpenRoverRogueLootViewRequest()
@@ -193,7 +193,7 @@ class RoverlikeController extends UiControllerBase_1.UiControllerBase
         e = e?.GetEquippedLootId() ?? 0;
         o = {
             IsInGame: !1,
-            Loots: [...this.vWy],
+            Loots: [...this.WtS],
             EnableUse: !o,
             EquippedLootIds: 0 < e ? [e] : []
         };
@@ -204,7 +204,7 @@ class RoverlikeController extends UiControllerBase_1.UiControllerBase
         var r = (ActivityControllerHolder_1.ActivityControllerHolder.RoverlikeActivityController?.GetCurrentActivityData())?.GetEquippedLootId() ?? 0;
         r = {
             IsInGame: !1,
-            Loots: [...this.vWy],
+            Loots: [...this.WtS],
             EnableUse: !0,
             EquippedLootIds: 0 < r ? [r] : [],
             DefaultSelectedLootId: e,
@@ -229,27 +229,27 @@ class RoverlikeController extends UiControllerBase_1.UiControllerBase
     {
         const r = ActivityControllerHolder_1.ActivityControllerHolder.RoverlikeActivityController?.GetCurrentActivityData();
         var e, t;
-        r && (e = r.Id, (t = Protocol_1.Aki.Protocol.jdv.create()).w6n = e, Net_1.Net.Call(22892, t; e =>
+        r && (e = r.Id, (t = Protocol_1.Aki.Protocol.jdv.create()).w6n = e, Net_1.Net.Call(29791, t; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21420) : this.yRv(r, e, o))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27005) : this.yRv(r, e, o))
         }))
     }
     static yRv(e, o, r)
     {
-        o.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(o.Q4n, 21420) : (e.LevelSelectData.UpdateEntries(o.qmv ?? []), e.RefreshNewLevelUnlockRedDot(), r?.())
+        o.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(o.Q4n, 27005) : (e.LevelSelectData.UpdateEntries(o.qmv ?? []), e.RefreshNewLevelUnlockRedDot(), r?.())
     }
     static RequestUnlockTalentNode(o, r)
     {
         const t = ActivityControllerHolder_1.ActivityControllerHolder.RoverlikeActivityController?.GetCurrentActivityData();
         var e, l, i;
-        !t || !(e = t.TalentTreeData.GetNodeData(o)) || !t.TalentTreeData.IsTalentCanUnlock(e) || (e = e.NextLevelId) <= 0 || (l = t.Id, (i = Protocol_1.Aki.Protocol.Qdv.create()).w6n = l; i.P4d = e, Net_1.Net.Call(19911, i; e =>
+        !t || !(e = t.TalentTreeData.GetNodeData(o)) || !t.TalentTreeData.IsTalentCanUnlock(e) || (e = e.NextLevelId) <= 0 || (l = t.Id, (i = Protocol_1.Aki.Protocol.Qdv.create()).w6n = l; i.P4d = e, Net_1.Net.Call(16548, i; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22696) : this.MRv(t, e, o, r))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 15025) : this.MRv(t, e, o, r))
         }))
     }
     static MRv(e, o, r, t)
     {
-        o.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(o.Q4n, 22696) : e.TalentTreeData.LocalUnlockNextTalentLevel(r) && t?.()
+        o.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(o.Q4n, 15025) : e.TalentTreeData.LocalUnlockNextTalentLevel(r) && t?.()
     }
     static RoverRogueStartRequest(e, o, r, t, l, i)
     {
@@ -273,36 +273,36 @@ class RoverlikeController extends UiControllerBase_1.UiControllerBase
     static RoverRogueQuitRequest(e, o)
     {
         var r = Protocol_1.Aki.Protocol.wdv.create();
-        r.w6n = e, Net_1.Net.Call(22259, r; e =>
+        r.w6n = e, Net_1.Net.Call(27391, r; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27155), o?.(!1)) : (this.tpy(), o?.(!0)))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16168), o?.(!1)) : (this.qMy(), o?.(!0)))
         })
     }
     static RoverRogueResultRequest(e, o, r)
     {
         var t = Protocol_1.Aki.Protocol.Pdv.create();
         t.w6n = e;
-        t.r6n = o, Net_1.Net.Call(20506, t; e =>
+        t.r6n = o, Net_1.Net.Call(28320, t; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18585), r?.(!1)) : void 0 === (e = e?.Pmv) || this.wCv(e) ? r?.(!1) : (r?.(!0), UiManager_1.UiManager.OpenView("RoverlikeResultView", e)))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20710), r?.(!1)) : void 0 === (e = e?.Pmv) || this.wCv(e) ? r?.(!1) : (r?.(!0), UiManager_1.UiManager.OpenView("RoverlikeResultView", e)))
         })
     }
     static RoverRogueExitRequest()
     {
         this.CheckInRoverlike() ? ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.LeaveInstanceDungeon().then(() =>
         {
-            this.tpy()
-        }) : (UiManager_1.UiManager.CloseView("RoverlikeResultView"); this.tpy())
+            this.qMy()
+        }) : (UiManager_1.UiManager.CloseView("RoverlikeResultView"); this.qMy())
     }
     static OpenRoverlikeGeneralObtainView(e)
     {
-        RoverlikeController.bry(e) && RoverlikeController.Pry()
+        RoverlikeController.Yoy(e) && RoverlikeController.zoy()
     }
-    static Pry()
+    static zoy()
     {
         UiManager_1.UiManager.IsViewOpen("RoverlikeGeneralObtainView") || UiManager_1.UiManager.OpenView("RoverlikeGeneralObtainView")
     }
-    static bry(e)
+    static Yoy(e)
     {
         var o = ModelManager_1.ModelManager.RoverlikeModel.ActionData;
         return !!o && (0 === e.Entries.length ? (Log_1.Log.CheckError() && Log_1.Log.Error("Roverlike", 38, "[俯视角肉鸽] 打开通用获得界面失败，Entries为空"), !1) : (e = {
@@ -315,78 +315,78 @@ class RoverlikeController extends UiControllerBase_1.UiControllerBase
         return 0 !== e.length && (e = {
             Entries: e.map(e => new RoverlikeGainEntry_1.RoverlikeGainEntry(e)),
             IsLose: o
-        }, RoverlikeController.bry(e))
+        }, RoverlikeController.Yoy(e))
     }
     static RoverRogueChooseDataResultRequest(o, e, r)
     {
         const t = ModelManager_1.ModelManager.RoverlikeModel.ActionData;
         var l;
-        t ? ((l = Protocol_1.Aki.Protocol.Bdv.create()).RHn = o; l.w5n = e, Net_1.Net.Call(19909, l; e =>
+        t ? ((l = Protocol_1.Aki.Protocol.Bdv.create()).RHn = o; l.w5n = e, Net_1.Net.Call(29940, l; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18760), r?.(!1)) : (t.RemoveChooseData(o), r?.(!0)))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20137), r?.(!1)) : (t.RemoveChooseData(o), r?.(!0)))
         })) : r?.(!1)
     }
     static RoverRogueRefreshGainRequest(e, o)
     {
         const r = ModelManager_1.ModelManager.RoverlikeModel.ActionData;
         var t;
-        r ? ((t = Protocol_1.Aki.Protocol.Gdv.create()).RHn = e, Net_1.Net.Call(20036, t; e =>
+        r ? ((t = Protocol_1.Aki.Protocol.Gdv.create()).RHn = e, Net_1.Net.Call(29906, t; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28469), o?.(!1)) : (e.xmv && r.SetChooseData(e.xmv), o?.(!0), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("RoverRogue_RefreshSuccess")))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21110), o?.(!1)) : (e.xmv && r.SetChooseData(e.xmv), o?.(!0), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("RoverRogue_RefreshSuccess")))
         })) : o?.(!1)
     }
     static RoverRogueGiveUpGainRequest(o, r)
     {
         const t = ModelManager_1.ModelManager.RoverlikeModel.ActionData;
         var e;
-        t ? ((e = Protocol_1.Aki.Protocol.Odv.create()).RHn = o, Net_1.Net.Call(17559, e; e =>
+        t ? ((e = Protocol_1.Aki.Protocol.Odv.create()).RHn = o, Net_1.Net.Call(28315, e; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20859), r?.(!1)) : (t.RemoveChooseData(o), r?.(!0)))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19016), r?.(!1)) : (t.RemoveChooseData(o), r?.(!0)))
         })) : r?.(!1)
     }
     static RoverRogueShopBuyRequest(e, o, r)
     {
         var t = Protocol_1.Aki.Protocol.Ydv.create();
         t.w6n = e;
-        t.Fmv = o, Net_1.Net.Call(17480, t; e =>
+        t.Fmv = o, Net_1.Net.Call(15194, t; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29643), r?.(!1)) : r?.(!0))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29518), r?.(!1)) : r?.(!0))
         })
     }
     static RoverRogueShopRefreshRequest(e, o)
     {
         var r = Protocol_1.Aki.Protocol.Jdv.create();
-        r.w6n = e, Net_1.Net.Call(18096, r; e =>
+        r.w6n = e, Net_1.Net.Call(21321, r; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25485), o?.(void 0)) : (o?.(e.Omv ?? void 0), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("RoverRogue_RefreshSuccess")))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21963), o?.(void 0)) : (o?.(e.Omv ?? void 0), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("RoverRogue_RefreshSuccess")))
         })
     }
     static RoverRogueBlessGroupSelectRequest(e, o, r)
     {
         var t = Protocol_1.Aki.Protocol.amv.create();
         t.w6n = e;
-        t.Bmv = o, Net_1.Net.Call(20925, t; e =>
+        t.Bmv = o, Net_1.Net.Call(25277, t; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20594), r?.(!1)) : r?.(!0))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16971), r?.(!1)) : r?.(!0))
         })
     }
     static RoverRogueEventSelectRequest(e, o, r)
     {
         var t = Protocol_1.Aki.Protocol._mv.create();
         t._gv = e;
-        t.l4c = o, Net_1.Net.Call(25491, t; e =>
+        t.l4c = o, Net_1.Net.Call(25790, t; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29946), r?.(!1)) : r?.(!0))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18651), r?.(!1)) : r?.(!0))
         })
     }
-    static async pWy()
+    static async $tS()
     {
         var e = Protocol_1.Aki.Protocol.Cvv.create();
-        e = (e.w6n = ActivityControllerHolder_1.ActivityControllerHolder.RoverlikeActivityController.GetCurrentActivityData().Id, await Net_1.Net.CallAsync(28236, e));
-        return e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20010) : (this.vWy = this.oby(e.dvv), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RoverlikeLootInfoUpdate)));
-        this.vWy
+        e = (e.w6n = ActivityControllerHolder_1.ActivityControllerHolder.RoverlikeActivityController.GetCurrentActivityData().Id, await Net_1.Net.CallAsync(19483, e));
+        return e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 17028) : (this.WtS = this._ky(e.dvv), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RoverlikeLootInfoUpdate)));
+        this.WtS
     }
-    static oby(e)
+    static _ky(e)
     {
         var o = ActivityControllerHolder_1.ActivityControllerHolder.RoverlikeActivityController?.GetCurrentActivityData()?.Id ?? 0;
         o = ConfigManager_1.ConfigManager.RoverlikeConfig?.GetLootConfigListByActivityId(o) ?? [];
@@ -397,11 +397,11 @@ class RoverlikeController extends UiControllerBase_1.UiControllerBase
         for (const n of o)
         {
             var l = r.get(n.Id);
-            t.push(l ?? this.nby(n.Id))
+            t.push(l ?? this.uky(n.Id))
         }
         return t
     }
-    static nby(e)
+    static uky(e)
     {
         var o = Protocol_1.Aki.Protocol.pgv.create();
         return o.h5n = Protocol_1.Aki.Protocol.mgv.Proto_RoverRogueGainLootItem;
@@ -413,15 +413,15 @@ class RoverlikeController extends UiControllerBase_1.UiControllerBase
     {
         var r = Protocol_1.Aki.Protocol.MLv.create();
         r.w6n = ActivityControllerHolder_1.ActivityControllerHolder.RoverlikeActivityController.GetCurrentActivityData().Id;
-        r.vmv = e, Net_1.Net.Call(18020, r; e =>
+        r.vmv = e, Net_1.Net.Call(22152, r; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20028), o?.(!1)) : o?.(!0))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28188), o?.(!1)) : o?.(!0))
         })
     }
     static GetEquippedLootLevel()
     {
         const o = (ActivityControllerHolder_1.ActivityControllerHolder.RoverlikeActivityController?.GetCurrentActivityData())?.GetEquippedLootId() ?? 0;
-        return o <= 0 ? 0 : this.vWy.find(e => e.v9n === o)?.lvv?.uvv ?? 0
+        return o <= 0 ? 0 : this.WtS.find(e => e.v9n === o)?.lvv?.uvv ?? 0
     }
     static RoverRogueOutGameLootChangeRequest(r, t, l)
     {
@@ -454,10 +454,10 @@ class RoverlikeController extends UiControllerBase_1.UiControllerBase
     {
         const t = ActivityControllerHolder_1.ActivityControllerHolder.RoverlikeActivityController?.GetCurrentActivityData();
         var o;
-        !t || 0 === (e = Array.isArray(e) ? e : [e]).length ? r?.(!1) : ((o = Protocol_1.Aki.Protocol.jGv.create()).w6n = t.Id; o.cOl = e, Net_1.Net.Call(25823, o; e =>
+        !t || 0 === (e = Array.isArray(e) ? e : [e]).length ? r?.(!1) : ((o = Protocol_1.Aki.Protocol.jGv.create()).w6n = t.Id; o.cOl = e, Net_1.Net.Call(29942, o; e =>
         {
             if (e)
-                if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20042), r?.(!1);
+                if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 15438), r?.(!1);
                 else
                 {
                     for (const o of e.QGv ?? []) t.QuestData.MarkTaken(o);
@@ -468,7 +468,7 @@ class RoverlikeController extends UiControllerBase_1.UiControllerBase
     }
     static RoleDeathStart(e)
     {
-        e.GetComponent(3)?.IsRoleAndCtrlByMe && (this.Zqy = !1; this.QNv(); this.XNv = TimerSystem_1.GameplayTimerSystem.Delay(() =>
+        e.GetComponent(3)?.IsRoleAndCtrlByMe && (this.v8y = !1; this.QNv(); this.XNv = TimerSystem_1.GameplayTimerSystem.Delay(() =>
         {
             this.QNv();
             ModelManager_1.ModelManager.DeadReviveModel.BlockAllInput = !1, InputDistributeController_1.InputDistributeController.RefreshInputTag();
@@ -482,21 +482,21 @@ class RoverlikeController extends UiControllerBase_1.UiControllerBase
     static RoleDeathEnded(e)
     {
         var o;
-        this.Zqy || e.GetComponent(3)?.IsRoleAndCtrlByMe && (this.Zqy = !0; this.QNv(), (o = ModelManager_1.ModelManager.RoverlikeModel.ConsumeReviveTimes()) || e.DisableByKey(10), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Roverlike", 68, "[俯视角肉鸽] 消耗复活次数", ["ReviveTimes", ModelManager_1.ModelManager.RoverlikeModel.GetReviveTimes()], ["Result", o]), ControllerHolder_1.ControllerHolder.DeadReviveController.DoDeadFinish(o))
+        this.v8y || e.GetComponent(3)?.IsRoleAndCtrlByMe && (this.v8y = !0; this.QNv(), (o = ModelManager_1.ModelManager.RoverlikeModel.ConsumeReviveTimes()) || e.DisableByKey(10), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Roverlike", 68, "[俯视角肉鸽] 消耗复活次数", ["ReviveTimes", ModelManager_1.ModelManager.RoverlikeModel.GetReviveTimes()], ["Result", o]), ControllerHolder_1.ControllerHolder.DeadReviveController.DoDeadFinish(o))
     }
 }
 exports.RoverlikeController = RoverlikeController, (_a = RoverlikeController).nye = () =>
 {
     ModelManager_1.ModelManager.RoverlikeModel.NeedOpenMainView && _a.tHu()
 };
-RoverlikeController.XLy = [];
-RoverlikeController.JLy = !1;
-RoverlikeController.iby = new Set;
-RoverlikeController.tby = !1;
-RoverlikeController.rby = [];
-RoverlikeController.YLy = !1;
-RoverlikeController.vWy = [];
-RoverlikeController.nrS = () =>
+RoverlikeController.tky = [];
+RoverlikeController.oky = !1;
+RoverlikeController.hky = new Set;
+RoverlikeController.aky = !1;
+RoverlikeController.lky = [];
+RoverlikeController.iky = !1;
+RoverlikeController.WtS = [];
+RoverlikeController.KcS = () =>
 {
     EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGuideTriggerEvent, "RoverlikeUnlockShowEnd")
 }, RoverlikeController.R$v = e =>
@@ -525,7 +525,7 @@ RoverlikeController.vCv = e =>
     void 0 === o || _a.wCv(o) || (o._qs ? TimerSystem_1.GameplayTimerSystem.Delay(() =>
     {
         UiManager_1.UiManager.OpenView("RoverlikeResultView", o)
-    }, RoverlikeDefine_1.ROVERLIKE_DEAD_ANIM_DALAY_TIME) : (ModelManager_1.ModelManager.RoverlikeModel.SaveLastPassRoleTypeId(), void 0 !== (e = ActivityControllerHolder_1.ActivityControllerHolder.RoverlikeActivityController?.GetCurrentActivityData()?.LevelSelectData) && e.IsPassed(o.r6n) || _a.QLy(o.r6n), UiManager_1.UiManager.OpenView("RoverlikeResultView", o)))
+    }, RoverlikeDefine_1.ROVERLIKE_DEAD_ANIM_DALAY_TIME) : (ModelManager_1.ModelManager.RoverlikeModel.SaveLastPassRoleTypeId(), void 0 !== (e = ActivityControllerHolder_1.ActivityControllerHolder.RoverlikeActivityController?.GetCurrentActivityData()?.LevelSelectData) && e.IsPassed(o.r6n) || _a.eky(o.r6n), UiManager_1.UiManager.OpenView("RoverlikeResultView", o)))
 };
 RoverlikeController.yCv = e =>
 {
@@ -538,10 +538,10 @@ RoverlikeController.SCv = e =>
 {
     ModelManager_1.ModelManager.RoverlikeModel.InstanceData && ModelManager_1.ModelManager.RoverlikeModel.InstanceData.ApplyGainDataUpdate(e)
 };
-RoverlikeController.puy = e =>
+RoverlikeController.gmy = e =>
 {
-    e = _a.vuy(e);
-    0 !== e.length && _a.Suy(e)
+    e = _a.fmy(e);
+    0 !== e.length && _a.pmy(e)
 };
 RoverlikeController.bMe = (e, o) =>
 {
@@ -577,7 +577,7 @@ RoverlikeController.MCv = e =>
     e = e.Omv;
     e && !UiManager_1.UiManager.IsViewOpen("RoverlikeGameShopView") && UiManager_1.UiManager.OpenView("RoverlikeGameShopView", e)
 };
-RoverlikeController.XJy = e =>
+RoverlikeController.ElS = e =>
 {
     e = e.Omv;
     e && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RoverlikeShopInfoUpdate, e)
@@ -599,7 +599,7 @@ RoverlikeController.ECv = e =>
         }
         e && RoverlikeController.LCv(l.hgv, !0) && (o = !0), RoverlikeController.LCv(l.agv, !1) && (o = !0)
     }
-    o && RoverlikeController.Pry()
+    o && RoverlikeController.zoy()
 };
 RoverlikeController.ICv = e =>
 {
@@ -644,10 +644,10 @@ RoverlikeController.JAv = e =>
     UiManager_1.UiManager.OpenView("RoverlikeLootView", e)
 };
 RoverlikeController.XNv = void 0;
-RoverlikeController.Zqy = !1;
+RoverlikeController.v8y = !1;
 RoverlikeController.UQe = e =>
 {
-    _a.CheckInRoverlike() && e.GetComponent(3)?.IsRoleAndCtrlByMe && (_a.Zqy = !1, e.HasDisableKey(10) && e.EnableByKey(10); e = e.GetComponent(230)) && e.AddBuff(REVIVE_EFFECT_BUFF_ID,
+    _a.CheckInRoverlike() && e.GetComponent(3)?.IsRoleAndCtrlByMe && (_a.v8y = !1, e.HasDisableKey(10) && e.EnableByKey(10); e = e.GetComponent(232)) && e.AddBuff(REVIVE_EFFECT_BUFF_ID,
     {
         InstigatorId: e.CreatureDataId,
         Reason: "Roverlike角色复活效果"

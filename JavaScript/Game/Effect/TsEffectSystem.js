@@ -563,7 +563,7 @@ this.constructor.name], ["error", t])
     ope(t)
     {
         var e;
-        return !!EffectEnvironment_1.EffectEnvironment.DisableOtherEffect && !(!(e = t.GetContext()) || t.GetEffectData()?.IgnoreDisable || !(e.CreateFromType & EEffectCreateFromType_1.NEED_CHECK_DISABLE_MASK) || !(t = ModelManager_1.ModelManager.CreatureModel.GetEntityById(e.EntityId))?.Valid || (e = t.Entity.GetComponent(0)).GetEntityType() !== Protocol_1.Aki.Protocol.kks.Proto_Player || e.GetPlayerId() === ModelManager_1.ModelManager.CreatureModel.GetPlayerId())
+        return !!EffectEnvironment_1.EffectEnvironment.DisableOtherEffect && !(!(e = t.GetContext()) || t.GetEffectData()?.IgnoreDisable || !(e.CreateFromType & EEffectCreateFromType_1.NEED_CHECK_DISABLE_MASK) || !(t = ModelManager_1.ModelManager.CreatureModel.GetEntityById(e.EntityId))?.Valid || (e = t.Entity.GetComponent(0)).GetEntityType() !== Protocol_1.Aki.Protocol.kks.zAS || e.GetPlayerId() === ModelManager_1.ModelManager.CreatureModel.GetPlayerId())
     }
     ClearPool()
     {

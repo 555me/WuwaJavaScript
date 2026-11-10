@@ -46,8 +46,8 @@ class ActivityBaseData
         this.CTg = 0;
         this.LocalConfig = void 0;
         this.SortSinkStateCached = !1;
-        this.yIS = !1;
-        this.E5y = !1
+        this.cOS = !1;
+        this.YKy = !1
     }
     get Id()
     {
@@ -380,11 +380,11 @@ this.Id])
     {}
     RegisterEvents()
     {
-        this.yIS || (this.yIS = !0; this.OnAddEvents())
+        this.cOS || (this.cOS = !0; this.OnAddEvents())
     }
     UnRegisterEvents()
     {
-        this.yIS && (this.yIS = !1; this.OnRemoveEvents())
+        this.cOS && (this.cOS = !1; this.OnRemoveEvents())
     }
     Init(t)
     {
@@ -436,13 +436,13 @@ this.P4e], ["ShowTime", [this.U4e;
 this.EndShowTimeInternal]], ["OpenTime", [this.WFe;
 this.EndOpenTimeInternal]], ["HasRedDot";
 this.RedPointShowState]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.FFe);
-        this.I5y()
+        this.zKy()
     }
-    I5y()
+    zKy()
     {
         var t = this.FinishSinkState;
-        t && !this.E5y && ModelManager_1.ModelManager.ActivityModel?.SendActivityFinishSinkLogData(this);
-        this.E5y = t
+        t && !this.YKy && ModelManager_1.ModelManager.ActivityModel?.SendActivityFinishSinkLogData(this);
+        this.YKy = t
     }
     OnAddEvents()
     {}

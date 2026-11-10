@@ -82,12 +82,12 @@ class PlotController extends UiControllerBase_1.UiControllerBase
     }
     static OnAddEvents()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BeforeLoadMap, PlotController.SYi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDoneAndCloseLoading, PlotController.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole, PlotController.OnChangeRole), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnStartLoadingState, PlotController.hMe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBattleStateChanged, PlotController.Zpe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLeaveOnlineWorld, PlotController.Mze), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUpdateSceneTeam, PlotController.dLe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GeneralLogicTreePrepareRollback, PlotController.BMc), Net_1.Net.Register(19296; this.Y$p);
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BeforeLoadMap, PlotController.SYi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDoneAndCloseLoading, PlotController.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole, PlotController.OnChangeRole), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnStartLoadingState, PlotController.hMe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBattleStateChanged, PlotController.Zpe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLeaveOnlineWorld, PlotController.Mze), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUpdateSceneTeam, PlotController.dLe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GeneralLogicTreePrepareRollback, PlotController.BMc), Net_1.Net.Register(24692; this.Y$p);
         this.PlotViewManager.RegisterEvent()
     }
     static OnRemoveEvents()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BeforeLoadMap, PlotController.SYi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDoneAndCloseLoading, PlotController.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole, PlotController.OnChangeRole), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnStartLoadingState, PlotController.hMe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBattleStateChanged, PlotController.Zpe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLeaveOnlineWorld, PlotController.Mze), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUpdateSceneTeam, PlotController.dLe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GeneralLogicTreePrepareRollback, PlotController.BMc), Net_1.Net.UnRegister(19296);
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BeforeLoadMap, PlotController.SYi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDoneAndCloseLoading, PlotController.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole, PlotController.OnChangeRole), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnStartLoadingState, PlotController.hMe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBattleStateChanged, PlotController.Zpe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLeaveOnlineWorld, PlotController.Mze), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUpdateSceneTeam, PlotController.dLe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GeneralLogicTreePrepareRollback, PlotController.BMc), Net_1.Net.UnRegister(24692);
         this.PlotViewManager.UnRegisterEvent()
     }
     static OnClear()
@@ -132,18 +132,18 @@ class PlotController extends UiControllerBase_1.UiControllerBase
         ModelManager_1.ModelManager.PlotModel.PlotResult.FlowId = e.FlowId;
         ModelManager_1.ModelManager.PlotModel.PlotResult.StateId = e.StateId;
         ModelManager_1.ModelManager.PlotModel.PlotResult.FlowIncId = e.FlowIncId, e.IsBackground || "LevelA" !== e.PlotLevel && "LevelB" !== e.PlotLevel || ModelManager_1.ModelManager.PlotModel.SetInPlotGameBudget(!0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PlotNetworkStart, e);
-        this.Kuy.Enter(e)
+        this.jmy.Enter(e)
     }
     static EnsureFormationMemoryMaskBeforePlotEnd()
     {
-        this.Kuy.EnsureMaskBeforePlotEnd()
+        this.jmy.EnsureMaskBeforePlotEnd()
     }
     static OnEndPlotNetwork()
     {
         PlotSequenceInertiaKeeper_1.PlotSequenceInertiaKeeper.Stop("PlotController.OnEndPlotNetwork"), PerfSightController_1.PerfSightController.IsEnable && (cpp_1.FKuroPerfSightHelper.EndExtTag("Plot"), cpp_1.FKuroPerfSightHelper.EndExtTag(this.qwa); this.qwa = "");
         ModelManager_1.ModelManager.PlotModel.KeepBgAudio = !1, ModelManager_1.ModelManager.PlotModel.ResetAudioState();
         ModelManager_1.ModelManager.PlotModel.IsInPlot = !1;
-        this.Kuy.Restore(), ModelManager_1.ModelManager.PlotModel.FinishMontage(), ControllerHolder_1.ControllerHolder.SequenceController.ManualFinish(), ModelManager_1.ModelManager.PlotModel.SetRender(!1), ModelManager_1.ModelManager.PlotModel.SetInPlotGameBudget(!1), ModelManager_1.ModelManager.PlotModel.FinishTemplate(), ModelManager_1.ModelManager.PlotModel.PlotWeather.OnPlotEnd(), ModelManager_1.ModelManager.PlotModel.PlotTimeOfDay.OnPlotEnd(), ModelManager_1.ModelManager.PlotModel.PlotCleanRange.Close(), ModelManager_1.ModelManager.PlotModel.PlotAvg.OnPlotEnd(), ModelManager_1.ModelManager.PlotModel.ClearOptionReadState();
+        this.jmy.Restore(), ModelManager_1.ModelManager.PlotModel.FinishMontage(), ControllerHolder_1.ControllerHolder.SequenceController.ManualFinish(), ModelManager_1.ModelManager.PlotModel.SetRender(!1), ModelManager_1.ModelManager.PlotModel.SetInPlotGameBudget(!1), ModelManager_1.ModelManager.PlotModel.FinishTemplate(), ModelManager_1.ModelManager.PlotModel.PlotWeather.OnPlotEnd(), ModelManager_1.ModelManager.PlotModel.PlotTimeOfDay.OnPlotEnd(), ModelManager_1.ModelManager.PlotModel.PlotCleanRange.Close(), ModelManager_1.ModelManager.PlotModel.PlotAvg.OnPlotEnd(), ModelManager_1.ModelManager.PlotModel.ClearOptionReadState();
         ModelManager_1.ModelManager.PlotModel.PlotConfig.DisableInput = !1;
         ModelManager_1.ModelManager.PlotModel.IsTipsViewShowed = !1;
         ModelManager_1.ModelManager.PlotModel.CurTalkItem = void 0;
@@ -244,7 +244,7 @@ class PlotController extends UiControllerBase_1.UiControllerBase
     {
         var e;
         t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
-        t && !this.TYi.has(t.Id) && (this.TYi.add(t.Id); e = t?.Entity?.GetComponent(192), (t = t?.Entity?.GetComponent(225)) && (t.HasTag(this.LYi) || t.AddTag(this.LYi), t.HasTag(this.DYi) || t.AddTag(this.DYi)), e?.AddBuff(CharacterBuffIds_1.buffId.StoryInvincibleCommon,
+        t && !this.TYi.has(t.Id) && (this.TYi.add(t.Id); e = t?.Entity?.GetComponent(193), (t = t?.Entity?.GetComponent(227)) && (t.HasTag(this.LYi) || t.AddTag(this.LYi), t.HasTag(this.DYi) || t.AddTag(this.DYi)), e?.AddBuff(CharacterBuffIds_1.buffId.StoryInvincibleCommon,
         {
             InstigatorId: e.CreatureDataId,
             Reason: "PlotController.ProtectCurrentRole"
@@ -261,8 +261,8 @@ class PlotController extends UiControllerBase_1.UiControllerBase
     }
     static RYi(e, t)
     {
-        var o = e?.GetComponent(192);
-        e = e?.GetComponent(225);
+        var o = e?.GetComponent(193);
+        e = e?.GetComponent(227);
         t && (e?.RemoveTag(this.LYi), e?.RemoveTag(this.DYi)), o?.RemoveBuff(CharacterBuffIds_1.buffId.StoryInvincibleCommon, -1, "PlotController.RemoveProtect")
     }
     static IsEnableInteract()
@@ -287,7 +287,7 @@ class PlotController extends UiControllerBase_1.UiControllerBase
         {
             var o = ModelManager_1.ModelManager.CreatureModel.GetEntityById(e);
             if (!o) return this.EndInteraction(), !1;
-            var r = o.Entity.GetComponent(217);
+            var r = o.Entity.GetComponent(219);
             if (!r) return this.EndInteraction(), !1;
             if (!r.IsPawnInteractive()) return this.EndInteraction(), !1;
             ModelManager_1.ModelManager.PlotModel.CurrentInteractEntity = o, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 37, "设置当前交互目标", ["EntityId", e]), EventSystem_1.EventSystem.EmitWithTarget(o.Entity, EventDefine_1.EEventName.OnInteractPlotStart);
@@ -541,7 +541,7 @@ this.vRp]); this.vRp = void 0; this.yRp = void 0; this.SRp = void 0) : (this.vRp
 }
 exports.PlotController = PlotController, (_a = PlotController).PlotViewManager = new PlotViewManager_1.PlotViewManager;
 PlotController.yYi = new PlotFormation_1.PlotFormation;
-PlotController.Kuy = new PlotFormationMemory_1.PlotFormationMemory;
+PlotController.jmy = new PlotFormationMemory_1.PlotFormationMemory;
 PlotController.Vwu = new PlotSwitchSubLevel_1.PlotSwitchSubLevel;
 PlotController.LYi = 1659230325;
 PlotController.DYi = 426183687;

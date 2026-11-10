@@ -10,7 +10,7 @@ class PerformStopMove extends PerformActionBase_1.PerformActionBase
     OnExecute()
     {
         var e;
-        this.PerformComp.Entity.GetComponent(2) && (e = this.PerformComp.Entity.GetComponent(54)) && (0 === this.Param.Method ? e.PausePatrol(this.Param.SplineId; this.Param.Context) : e.StopPatrol(this.Param.SplineId));
+        this.PerformComp.Entity.GetComponent(2) && (e = this.PerformComp.Entity.GetComponent(55)) && (0 === this.Param.Method ? e.PausePatrol(this.Param.SplineId; this.Param.Context) : e.StopPatrol(this.Param.SplineId));
         this.FinishExecute()
     }
 }

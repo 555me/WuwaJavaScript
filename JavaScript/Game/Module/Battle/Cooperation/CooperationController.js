@@ -22,7 +22,7 @@ class CooperationController
             a = r?.EntityHandle;
             if (a && r.GetCreatureDataId() !== e)
             {
-                var n = a.Entity.CheckGetComponent(225);
+                var n = a.Entity.CheckGetComponent(227);
                 a = !0 === a.Entity.GetComponent(31)?.IsSummonSitDownLocked;
                 l = o.GetTeamItem(e,
                 {

@@ -40,7 +40,7 @@ let ExecutionComponent = class ExecutionComponent extends EntityComponent_1.Enti
         this.Ttn = void 0;
         this.Ltn = (e, t) =>
         {
-            var o = this.Entity.GetComponent(217);
+            var o = this.Entity.GetComponent(219);
             o ? (this.vzi = o.GetInteractController(); this.vzi ? t ? this.Dtn() ? this.Rtn() : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 4, "队伍内没有符合处决条件的角色") : this.Itn && (this.vzi.RemoveClientInteractOption(this.Itn); this.Itn = void 0) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 4, "Can not find interactController")) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 4, "Can not find PawnInteractNewComponent")
         }
     }
@@ -50,7 +50,7 @@ let ExecutionComponent = class ExecutionComponent extends EntityComponent_1.Enti
     }
     OnActivate()
     {
-        var e = this.Entity.GetComponent(225);
+        var e = this.Entity.GetComponent(227);
         t = this.Entity.GetComponent(0);
         o = t.GetMonsterComponent().FightConfigId;
         this.Ttn = MonsterBattleConfById_1.configMonsterBattleConfById.GetConfig(o);
@@ -218,7 +218,7 @@ this.Ttn.Id])
     }
     xtn(e, t)
     {
-        t = e.GetComponent(45)?.BeginSkill(t.ExecutionSkillId,
+        t = e.GetComponent(46)?.BeginSkill(t.ExecutionSkillId,
         {
             Reason: "ExecutionComponent.UseExecutionSkill"
         });
@@ -227,7 +227,7 @@ this.Entity.Id], ["是否成功执行", t]), t ?? !1
     }
     wtn(e)
     {
-        e = e.GetComponent(192);
+        e = e.GetComponent(193);
         e?.AddBuff(CharacterBuffIds_1.buffId.ChangeRoleBuff,
         {
             InstigatorId: e?.CreatureDataId,
@@ -236,9 +236,9 @@ this.Entity.Id], ["是否成功执行", t]), t ?? !1
     }
     btn(e)
     {
-        e.GetComponent(192)?.RemoveBuff(CharacterBuffIds_1.buffId.ChangeRoleBuff, -1, "处决换人失败")
+        e.GetComponent(193)?.RemoveBuff(CharacterBuffIds_1.buffId.ChangeRoleBuff, -1, "处决换人失败")
     }
 };
-ExecutionComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(96)], ExecutionComponent);
+ExecutionComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(97)], ExecutionComponent);
 exports.ExecutionComponent = ExecutionComponent;
 //# sourceMappingURL=ExecutionComponent.js.map

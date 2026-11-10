@@ -18,13 +18,15 @@ class ManipulateInputLayer extends InputLayer_1.InputLayer
         super(...arguments);
         this.Lie = void 0;
         this.cBe = void 0;
-        this.EIe = void 0
+        this.EIe = void 0;
+        this.PDM = [-972568039, -769749747, 40422668];
+        this.bDM = [1491611589, 20810141, 1173061094]
     }
     Init(t)
     {
         t = t.Entity;
-        this.Lie = t.GetComponent(213);
-        this.cBe = t.GetComponent(45);
+        this.Lie = t.GetComponent(215);
+        this.cBe = t.GetComponent(46);
         this.EIe = t.GetComponent(0)
     }
     Clear()
@@ -43,7 +45,7 @@ class ManipulateInputLayer extends InputLayer_1.InputLayer
         switch (t)
         {
             case InputEnums_1.EInputAction.攻击:
-                return n.CastSkillId && !this.Lie.HasTag(-972568039) && this.cBe.BeginSkillAsync(n.CastSkillId,
+                return n.CastSkillId && !this.Lie.HasAnyTag(this.PDM) && this.cBe.BeginSkillAsync(n.CastSkillId,
                 {
                     Reason: "Manipulate InputLayer, Item Throw"
                 });
@@ -91,7 +93,7 @@ class ManipulateInputLayer extends InputLayer_1.InputLayer
     }
     Q0l()
     {
-        return !!this.Lie.HasAnyTag([1491611589, 20810141, 1173061094]) && !this.Lie.HasTag(-611290244)
+        return !!this.Lie.HasAnyTag(this.bDM) && !this.Lie.HasTag(-611290244)
     }
 }
 exports.ManipulateInputLayer = ManipulateInputLayer;

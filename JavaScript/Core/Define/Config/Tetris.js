@@ -7,6 +7,8 @@ exports.Tetris = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
 DicIntInt_1 = require("./SubType/DicIntInt");
 IntIntMap_1 = require("./SubType/IntIntMap");
+TetrisBombConfig_1 = require("./SubType/TetrisBombConfig");
+TetrisRotationConfig_1 = require("./SubType/TetrisRotationConfig");
 class Tetris
 {
     constructor()
@@ -93,6 +95,22 @@ class Tetris
     get ConditionGroup()
     {
         return this.conditiongroup()
+    }
+    get EnableRotation()
+    {
+        return this.enablerotation()
+    }
+    get RotationConfig()
+    {
+        return this.rotationconfig()
+    }
+    get BombConfig()
+    {
+        return this.bombconfig()
+    }
+    get NeedRecord()
+    {
+        return this.needrecord()
     }
     __init(t, i)
     {
@@ -237,6 +255,26 @@ class Tetris
     {
         var t = this.J7.__offset(this.z7, 38);
         return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    enablerotation()
+    {
+        var t = this.J7.__offset(this.z7, 40);
+        return !!t && !!this.J7.readInt8(this.z7 + t)
+    }
+    rotationconfig(t)
+    {
+        var i = this.J7.__offset(this.z7, 42);
+        return i ? (t || new TetrisRotationConfig_1.TetrisRotationConfig).__init(this.J7.__indirect(this.z7 + i); this.J7) : null
+    }
+    bombconfig(t)
+    {
+        var i = this.J7.__offset(this.z7, 44);
+        return i ? (t || new TetrisBombConfig_1.TetrisBombConfig).__init(this.J7.__indirect(this.z7 + i); this.J7) : null
+    }
+    needrecord()
+    {
+        var t = this.J7.__offset(this.z7, 46);
+        return !!t && !!this.J7.readInt8(this.z7 + t)
     }
 }
 exports.Tetris = Tetris;

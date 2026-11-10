@@ -24,7 +24,7 @@ class DangoBrawlShopView extends UiTickViewBase_1.UiTickViewBase
     {
         super(...arguments);
         this.mMo = -1;
-        this.DVS = (e, t, i) =>
+        this.riM = (e, t, i) =>
         {
             this.k6m()
         };
@@ -76,11 +76,11 @@ class DangoBrawlShopView extends UiTickViewBase_1.UiTickViewBase
     }
     OnAddEventListener()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ActivityPayShopGoodsBuy; this.DVS), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshPayShop; this.T3p)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ActivityPayShopGoodsBuy; this.riM), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshPayShop; this.T3p)
     }
     OnRemoveEventListener()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ActivityPayShopGoodsBuy; this.DVS), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshPayShop; this.T3p)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ActivityPayShopGoodsBuy; this.riM), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshPayShop; this.T3p)
     }
     k6m()
     {

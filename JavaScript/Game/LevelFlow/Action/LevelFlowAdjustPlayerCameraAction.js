@@ -104,7 +104,7 @@ class LevelFlowAdjustPlayerCameraAction extends LevelFlowActionBase_1.LevelFlowA
     }
     TLe(e; o = void 0)
     {
-        ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent?.CameraConfigController.EnableHookConfig(e.Option.Type, o), Global_1.Global.BaseCharacter && ModelManager_1.ModelManager.CreatureModel.GetEntityById(Global_1.Global.BaseCharacter.EntityId)?.Entity?.GetComponent(70)?.InterruptAutoMoving("进入相机调整AdjustPlayerCamera", !0)
+        ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent?.CameraConfigController.EnableHookConfig(e.Option.Type, o), Global_1.Global.BaseCharacter && ModelManager_1.ModelManager.CreatureModel.GetEntityById(Global_1.Global.BaseCharacter.EntityId)?.Entity?.GetComponent(71)?.InterruptAutoMoving("进入相机调整AdjustPlayerCamera", !0)
     }
 }
 exports.LevelFlowAdjustPlayerCameraAction = LevelFlowAdjustPlayerCameraAction;

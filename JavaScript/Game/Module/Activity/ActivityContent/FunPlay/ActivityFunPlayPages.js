@@ -34,7 +34,7 @@ class ActivityFunPlayPages extends UiPanelBase_1.UiPanelBase
         {
             var t;
             s = ModelManager_1.ModelManager.ActivityFunPlayModel.GetCurrentChallengeData();
-            s && (t = s.GetSharpComments(); this.Esd(i, t.length); t = t[i], [i, s] = (this.vsd = t.CommentId; this.SetTextureByPath(t.RoleHeadPath; this.GetTexture(7)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), t.RoleName), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), t.Comment); s.GetFinishMonthAndDay()), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(10), t.TimeTxt, i, s); this.SetTextureByPath(t.PhotoPath; this.GetTexture(12)); this.w0y(t))
+            s && (t = s.GetSharpComments(); this.Esd(i, t.length); t = t[i], [i, s] = (this.vsd = t.CommentId; this.SetTextureByPath(t.RoleHeadPath; this.GetTexture(7)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), t.RoleName), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), t.Comment); s.GetFinishMonthAndDay()), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(10), t.TimeTxt, i, s); this.SetTextureByPath(t.PhotoPath; this.GetTexture(12)); this.aMy(t))
         }
     }
     OnRegisterComponent()
@@ -59,7 +59,7 @@ this.nHt]]
         {
             const e = t.GetSharpComments();
             var s = e.length <= 0;
-            if (this.GetItem(1).SetUIActive(!s); this.GetItem(5).SetUIActive(s); this.GetItem(6).SetUIActive(!s); this.GetText(10).SetUIActive(!s); this.GetItem(13).SetUIActive(s); this.w0y(void 0), s) LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), "Activity_105900001_Lock");
+            if (this.GetItem(1).SetUIActive(!s); this.GetItem(5).SetUIActive(s); this.GetItem(6).SetUIActive(!s); this.GetText(10).SetUIActive(!s); this.GetItem(13).SetUIActive(s); this.aMy(void 0), s) LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), "Activity_105900001_Lock");
             else
             {
                 const e = t.GetSharpComments();
@@ -76,7 +76,7 @@ this.nHt]]
             this.tPe?.SelectGridProxy(this.psd, !0)
         })
     }
-    w0y(i)
+    aMy(i)
     {
         var i = i?.VarState;
         t = i === ActivityFunPlayDefine_1.FUN_PLAY_VAR_STATE_NORMAL;

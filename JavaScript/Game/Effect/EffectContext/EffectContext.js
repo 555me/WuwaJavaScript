@@ -14,6 +14,7 @@ class EffectContext
         this.DisablePostProcess = !1;
         this.CreateFromType = 0;
         this.PlayFlag = 0;
+        this.EndInnerAnimNotifyStatesOnStop = !1;
         this.HitEffectType = 0;
         this.tK1 = void 0;
         this.EntityId = t;
@@ -35,6 +36,7 @@ class EffectContext
         t.DisablePostProcess = this.DisablePostProcess;
         t.CreateFromType = this.CreateFromType;
         t.PlayFlag = this.PlayFlag;
+        t.EndInnerAnimNotifyStatesOnStop = this.EndInnerAnimNotifyStatesOnStop;
         t.CreateFromBpEffectActor = this.SourceObject instanceof UE.BP_EffectActor_C;
         t.HitEffectType = this.HitEffectType;
         t.AnsSlotName = this.tK1

@@ -45,12 +45,12 @@ class SkillRunner
 {
     constructor(t, e)
     {
-        this.p7S = t;
+        this.jnM = t;
         this.Nzr = e;
         this.N7p = new Array(e.length).fill(!1);
-        this.FullNode = SkillRunner.v7S(e)
+        this.FullNode = SkillRunner.$nM(e)
     }
-    static v7S(t)
+    static $nM(t)
     {
         let e = 0;
         for (const s of t) s.EnergyNode > e && (e = s.EnergyNode);
@@ -61,8 +61,8 @@ class SkillRunner
         for (let t = 0; t < this.Nzr.length; t++)
         {
             var e = this.Nzr[t];
-            if (!this.N7p[t] && this.p7S.Reached(e.EnergyNode)) return this.N7p[t] = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("MatchThree", 88, "[TakeReleasable] 技能到达节点，登记释放", ["SkillId", e.Id], ["Node", e.EnergyNode], ["Energy";
-this.p7S.Energy]), e
+            if (!this.N7p[t] && this.jnM.Reached(e.EnergyNode)) return this.N7p[t] = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("MatchThree", 88, "[TakeReleasable] 技能到达节点，登记释放", ["SkillId", e.Id], ["Node", e.EnergyNode], ["Energy";
+this.jnM.Energy]), e
         }
     }
     IsUltimate(t)
@@ -71,9 +71,9 @@ this.p7S.Energy]), e
     }
     CompleteRelease(t)
     {
-        this.IsUltimate(t) && (this.p7S.StartNewCycle(this.FullNode); this.N7p.fill(!1), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("MatchThree", 88, "[CompleteRelease] 大招释放完毕，能量归零开新一轮", ["SkillId", t.Id], ["FullNode";
+        this.IsUltimate(t) && (this.jnM.StartNewCycle(this.FullNode); this.N7p.fill(!1), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("MatchThree", 88, "[CompleteRelease] 大招释放完毕，能量归零开新一轮", ["SkillId", t.Id], ["FullNode";
 this.FullNode], ["溢出能量";
-this.p7S.Energy])
+this.jnM.Energy])
     }
     Reset()
     {

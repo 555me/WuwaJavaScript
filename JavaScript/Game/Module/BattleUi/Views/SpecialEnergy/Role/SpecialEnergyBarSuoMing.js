@@ -13,7 +13,6 @@ SpecialEnergyBarSuoMingSlot_1 = require("./SpecialEnergyBarSuoMingSlot");
 STRENGTH_CONFIG_ID = 131201;
 stateStrengthTagId = -461305797;
 stateFinalTagId = -398394706;
-prepareTriggerFinalTagId = 1661457745;
 STRENGTH_ATTR_ID = CharacterAttributeTypes_1.EAttributeId.Proto_SpecialEnergy2;
 MAX_STRENGTH_ATTR_ID = CharacterAttributeTypes_1.EAttributeId.Proto_SpecialEnergy2Max;
 class SpecialEnergyBarSuoMing extends SpecialEnergyBarBase_1.SpecialEnergyBarBase
@@ -21,55 +20,49 @@ class SpecialEnergyBarSuoMing extends SpecialEnergyBarBase_1.SpecialEnergyBarBas
     constructor()
     {
         super(...arguments);
-        this.JsS = void 0;
+        this.QfS = void 0;
         this._ii = 3;
         this.pMc = void 0;
-        this.ZsS = void 0;
+        this.XfS = void 0;
         this.bst = void 0;
         this.p2a = 0;
         this.Nml = !1;
         this.rdt = 0;
-        this.ktS = (t, i) =>
+        this.fuS = (t, i) =>
         {
             this._Oe()
         };
-        this.iyM = (t, i) =>
+        this.YfS = (t, i, s) =>
         {
-            i ? (this.ZsS?.UpdateFinalStateRemainingPercent(1); this.PlayTweenAnim(14)) : (1 === this._ii && (this.StopTweenAnim(14); this.PlayTweenAnim(11)); 2 === this._ii && (this.StopTweenAnim(14); this.PlayTweenAnim(12)));
-            this.ZsS?.SetIsInPrepareState(i)
-        };
-        this.eaS = (t, i, s) =>
-        {
-            this.taS()
+            this.zfS()
         }
     }
     OnRegisterComponent()
     {
-        this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UITexture], [6, UE.UITexture], [7, UE.UITexture], [8, UE.UIItem], [9, UE.UIItem], [10, UE.UIItem], [11, UE.UIItem], [12, UE.UIItem], [13, UE.UIItem], [14, UE.UIItem]]
+        this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UITexture], [6, UE.UITexture], [7, UE.UITexture], [8, UE.UIItem], [9, UE.UIItem], [10, UE.UIItem], [11, UE.UIItem], [12, UE.UIItem], [13, UE.UIItem]]
     }
     OnInitData()
     {
-        this.JsS = ModelManager_1.ModelManager.BattleUiModel.SpecialEnergyBarData.GetSpecialEnergyBarInfo(STRENGTH_CONFIG_ID)
+        this.QfS = ModelManager_1.ModelManager.BattleUiModel.SpecialEnergyBarData.GetSpecialEnergyBarInfo(STRENGTH_CONFIG_ID)
     }
     AddEvents()
     {
         super.AddEvents();
-        this.ListenForTagAddOrRemoveChanged(stateStrengthTagId; this.ktS);
-        this.ListenForTagAddOrRemoveChanged(stateFinalTagId; this.ktS);
-        this.ListenForTagAddOrRemoveChanged(prepareTriggerFinalTagId; this.iyM);
-        this.ListenForAttributeChanged(STRENGTH_ATTR_ID; this.eaS);
-        this.ListenForAttributeChanged(MAX_STRENGTH_ATTR_ID; this.eaS)
+        this.ListenForTagAddOrRemoveChanged(stateStrengthTagId; this.fuS);
+        this.ListenForTagAddOrRemoveChanged(stateFinalTagId; this.fuS);
+        this.ListenForAttributeChanged(STRENGTH_ATTR_ID; this.YfS);
+        this.ListenForAttributeChanged(MAX_STRENGTH_ATTR_ID; this.YfS)
     }
-    iaS(t, i)
+    JfS(t, i)
     {
         t = this.AttributeComponent.GetCurrentValue(t);
         i = this.AttributeComponent.GetCurrentValue(i);
         return 0 < i ? t / i : 0
     }
-    taS()
+    zfS()
     {
-        var t = this.iaS(STRENGTH_ATTR_ID, MAX_STRENGTH_ATTR_ID);
-        i = this.iaS(this.Config.AttributeId; this.Config.MaxAttributeId);
+        var t = this.JfS(STRENGTH_ATTR_ID, MAX_STRENGTH_ATTR_ID);
+        i = this.JfS(this.Config.AttributeId; this.Config.MaxAttributeId);
         this.GetTexture(6)?.SetUIActive(0 < t);
         this.GetTexture(7)?.SetUIActive(1 <= t && 1 <= i)
     }
@@ -82,9 +75,9 @@ class SpecialEnergyBarSuoMing extends SpecialEnergyBarBase_1.SpecialEnergyBarBas
         this.pMc = new SpecialEnergyBarSlot_1.SpecialEnergyBarSlot;
         this.pMc.InitData(this.RoleData; this.Config);
         this.pMc.ForceHideBottomLine = !0, await this.pMc.InitByActorAsync(this.GetItem(0).GetOwner());
-        this.ZsS = new SpecialEnergyBarSuoMingSlot_1.SpecialEnergyBarSuoMingSlot;
-        this.ZsS.InitData(this.RoleData; this.JsS);
-        this.ZsS.ForceHideBottomLine = !0, await this.ZsS.InitByActorAsync(this.GetItem(1).GetOwner())
+        this.XfS = new SpecialEnergyBarSuoMingSlot_1.SpecialEnergyBarSuoMingSlot;
+        this.XfS.InitData(this.RoleData; this.QfS);
+        this.XfS.ForceHideBottomLine = !0, await this.XfS.InitByActorAsync(this.GetItem(1).GetOwner())
     }
     OnStart()
     {
@@ -94,19 +87,18 @@ class SpecialEnergyBarSuoMing extends SpecialEnergyBarBase_1.SpecialEnergyBarBas
         this.InitTweenAnim(11);
         this.InitTweenAnim(12);
         this.InitTweenAnim(13);
-        this.InitTweenAnim(14);
         this.PlayTweenAnim(8);
         this._Oe();
-        this.taS()
+        this.zfS()
     }
     Tick(t)
     {
         super.Tick(t);
         this.pMc?.Tick(t);
-        this.ZsS?.Tick(t);
+        this.XfS?.Tick(t);
         this.tst();
-        this.raS();
-        this.oaS()
+        this.ZfS();
+        this.eCS()
     }
     _Oe()
     {
@@ -114,37 +106,34 @@ class SpecialEnergyBarSuoMing extends SpecialEnergyBarBase_1.SpecialEnergyBarBas
     }
     Owt(t)
     {
-        this._ii !== t && (this.GetItem(0)?.SetUIActive(0 === t); this.GetItem(1)?.SetUIActive(0 !== t); this.naS(this._ii, t); this._ii = t; this.OnBarPercentChanged(); this.ZsS?.SetIsInFinalState(2 === t))
+        this._ii !== t && (this.GetItem(0)?.SetUIActive(0 === t); this.GetItem(1)?.SetUIActive(0 !== t); this.tCS(this._ii, t); this._ii = t; this.OnBarPercentChanged(); this.XfS?.SetIsInFinalState(2 === t))
     }
-    naS(t, i)
+    tCS(t, i)
     {
         3 !== t && 0 === i && (this.StopTweenAnim(11); this.StopTweenAnim(12); this.PlayTweenAnim(10));
-        1 === i && (this.StopTweenAnim(14); this.StopTweenAnim(10); this.StopTweenAnim(12); this.StopTweenAnim(8); this.rdt < 1 && 0 === t && this.PlayTweenAnim(9); this.PlayTweenAnim(11));
-        2 === i && (this.StopTweenAnim(14); this.StopTweenAnim(10); this.StopTweenAnim(11); this.StopTweenAnim(8); this.PlayTweenAnim(12))
+        1 === i && (this.StopTweenAnim(10); this.StopTweenAnim(12); this.StopTweenAnim(8); this.PlayTweenAnim(11));
+        2 === i && (this.StopTweenAnim(10); this.StopTweenAnim(11); this.StopTweenAnim(8); this.PlayTweenAnim(12))
     }
     OnBarPercentChanged()
     {
         var t = this.PercentMachine.GetCurPercent();
-        0 === this._ii ? (this.rdt < 1 && 1 <= t && (this.StopTweenAnim(8); this.PlayTweenAnim(9)), 1 <= this.rdt && t < 1 && (this.StopTweenAnim(9); this.PlayTweenAnim(8))) : this.taS();
+        0 === this._ii ? (this.rdt < 1 && 1 <= t && (this.StopTweenAnim(8); this.PlayTweenAnim(9)), 1 <= this.rdt && t < 1 && (this.StopTweenAnim(9); this.PlayTweenAnim(8))) : this.zfS();
         this.rdt = t
     }
-    raS()
+    ZfS()
     {
-        var t = 2 === this._ii && void 0 !== this.bst && this.bst.GetRemainDuration() < this.JsS.ExtraFloatParams[0];
+        var t = 2 === this._ii && void 0 !== this.bst && this.bst.GetRemainDuration() < this.QfS.ExtraFloatParams[0];
         this.bMc(t)
     }
-    oaS()
+    eCS()
     {
-        if (2 === this._ii)
-        {
-            let t = 0;
-            2 === this._ii && this.bst && 0 < this.bst.Duration && (t = this.bst.GetRemainDuration() / this.bst.Duration);
-            this.ZsS?.UpdateFinalStateRemainingPercent(t)
-        }
+        let t = 0;
+        2 === this._ii && this.bst && 0 < this.bst.Duration && (t = this.bst.GetRemainDuration() / this.bst.Duration);
+        this.XfS?.UpdateFinalStateRemainingPercent(t)
     }
     tst()
     {
-        2 !== this._ii || this.bst && this.BuffComponent?.GetBuffByHandle(this.p2a) || (this.JsS?.BuffId ? (this.bst = this.BuffComponent?.GetBuffById(this.JsS.BuffId); this.p2a = this.bst?.Handle ?? 0) : (this.bst = void 0; this.p2a = 0))
+        2 !== this._ii || this.bst && this.BuffComponent?.GetBuffByHandle(this.p2a) || (this.QfS?.BuffId ? (this.bst = this.BuffComponent?.GetBuffById(this.QfS.BuffId); this.p2a = this.bst?.Handle ?? 0) : (this.bst = void 0; this.p2a = 0))
     }
     bMc(t)
     {

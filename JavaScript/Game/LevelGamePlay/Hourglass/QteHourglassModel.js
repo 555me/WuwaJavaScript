@@ -16,45 +16,45 @@ class QteHourglassModel extends ModelBase_1.ModelBase
     constructor()
     {
         super(...arguments);
-        this.LIy = void 0;
+        this.ePy = void 0;
         this.dce = !1;
-        this.bIy = 0;
-        this.PIy = new Set;
+        this.tPy = 0;
+        this.iPy = new Set;
         this.H7v = [];
         this.j7v = new Set;
         this.oIl = e =>
         {
             var t, s;
-            this.dce && void 0 !== e && !this.j7v.has(e) && ((t = ModelManager_1.ModelManager.CommonQteModel?.GetQteContext(e)) ? this.PIy.has(t.QteId) && (s = this.K7v(t); this.j7v.add(e); this.H7v.push(s), Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 27, "[QteHourglassModel] CommonQteEnd记录完成", ["HandleId", e], ["QteId", t.QteId], ["IsSuccess", t.IsSuccess()], ["IsFail", t.IsFail()]); this.LIy?.NotifyCommonQteCompleted(s)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 27, "[QteHourglassModel] CommonQteEnd未找到上下文", ["HandleId", e]))
+            this.dce && void 0 !== e && !this.j7v.has(e) && ((t = ModelManager_1.ModelManager.CommonQteModel?.GetQteContext(e)) ? this.iPy.has(t.QteId) && (s = this.K7v(t); this.j7v.add(e); this.H7v.push(s), Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 27, "[QteHourglassModel] CommonQteEnd记录完成", ["HandleId", e], ["QteId", t.QteId], ["IsSuccess", t.IsSuccess()], ["IsFail", t.IsFail()]); this.ePy?.NotifyCommonQteCompleted(s)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 27, "[QteHourglassModel] CommonQteEnd未找到上下文", ["HandleId", e]))
         };
         this.$Ge = e =>
         {
-            "QteHourglassView" === e && this.dce && (this.bIy++; this.DIy(); this.AIy())
+            "QteHourglassView" === e && this.dce && (this.tPy++; this.rPy(); this.oPy())
         }
     }
     OpenGameplay(e)
     {
         this.CloseGameplay();
         this.dce = !0;
-        this.bIy++;
-        const s = this.bIy;
-        this.UIy(e);
-        this.xIy();
+        this.tPy++;
+        const s = this.tPy;
+        this.nPy(e);
+        this.sPy();
         e = {
             Config: e,
             AutoStartQte: !1
         };
         UiManager_1.UiManager.OpenView("QteHourglassView", e, (e, t) =>
         {
-            this.bIy === s && this.dce ? e ? (this.LIy = UiManager_1.UiManager.GetView(t); this.BIy()) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 27, "[QteHourglassModel] 打开界面失败"); this.DIy(); this.AIy()) : e && UiManager_1.UiManager.IsViewOpen("QteHourglassView") && UiManager_1.UiManager.CloseView("QteHourglassView")
+            this.tPy === s && this.dce ? e ? (this.ePy = UiManager_1.UiManager.GetView(t); this.aPy()) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 27, "[QteHourglassModel] 打开界面失败"); this.rPy(); this.oPy()) : e && UiManager_1.UiManager.IsViewOpen("QteHourglassView") && UiManager_1.UiManager.CloseView("QteHourglassView")
         })
     }
     CloseGameplay()
     {
         var e = UiManager_1.UiManager.IsViewOpen("QteHourglassView");
-        this.bIy++;
-        this.DIy();
-        this.AIy(), e && UiManager_1.UiManager.CloseView("QteHourglassView")
+        this.tPy++;
+        this.rPy();
+        this.oPy(), e && UiManager_1.UiManager.CloseView("QteHourglassView")
     }
     OnClear()
     {
@@ -68,28 +68,28 @@ class QteHourglassModel extends ModelBase_1.ModelBase
     {
         return this.CloseGameplay(), !0
     }
-    xIy()
+    sPy()
     {
         EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.CommonQteEnd; this.oIl) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CommonQteEnd; this.oIl), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.CloseView; this.$Ge) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView; this.$Ge)
     }
-    DIy()
+    rPy()
     {
         EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.CommonQteEnd; this.oIl) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CommonQteEnd; this.oIl), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.CloseView; this.$Ge) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView; this.$Ge)
     }
-    UIy(e)
+    nPy(e)
     {
-        this.PIy.clear();
-        for (const t of e.QteConfigs ?? []) this.PIy.add(t.QteId)
+        this.iPy.clear();
+        for (const t of e.QteConfigs ?? []) this.iPy.add(t.QteId)
     }
-    BIy()
+    aPy()
     {
-        for (const e of this.H7v) this.LIy?.NotifyCommonQteCompleted(e)
+        for (const e of this.H7v) this.ePy?.NotifyCommonQteCompleted(e)
     }
-    AIy()
+    oPy()
     {
-        this.LIy = void 0;
+        this.ePy = void 0;
         this.dce = !1;
-        this.PIy.clear();
+        this.iPy.clear();
         this.H7v.length = 0;
         this.j7v.clear()
     }

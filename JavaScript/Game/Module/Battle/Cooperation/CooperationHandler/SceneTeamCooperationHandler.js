@@ -13,12 +13,12 @@ class SceneTeamCooperationHandler
     Trigger(e, r)
     {
         var o = r.EntityHandle;
-        n = o.Entity.GetComponent(110).IsInQte;
-        o = o.Entity.CheckGetComponent(105).IsChangeRoleCoolDown();
+        n = o.Entity.GetComponent(111).IsInQte;
+        o = o.Entity.CheckGetComponent(106).IsChangeRoleCoolDown();
         if (!n)
         {
             if (o) return ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("EditBattleTeamInCD"), !1;
-            n = e.EntityHandle.Entity.GetComponent(225);
+            n = e.EntityHandle.Entity.GetComponent(227);
             if (n.HasTag(-2044964178) && n.HasAnyTag(SceneTeamDefine_1.beHitTagList)) return Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 49, "被击硬直时间无法换人", ["roleId";
 e.GetConfigId]), !1
         }

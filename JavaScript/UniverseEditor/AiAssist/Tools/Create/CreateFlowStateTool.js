@@ -4,15 +4,15 @@ Object.defineProperty(exports, "__esModule",
     value: !0
 });
 exports.CreateFlowStateTool = void 0;
-const EditorObject_1 = require("../../../Common/Operation/EditorObject");
+const EditorObjectUid_1 = require("../../../Common/Operation/EditorObjectUid");
 AiToolUtils_1 = require("../Shared/AiToolUtils");
 class CreateFlowStateTool
 {
     constructor(e, t, o)
     {
-        this.YnS = e;
-        this.znS = t;
-        this.JnS = o;
+        this.WgS = e;
+        this.KgS = t;
+        this.QgS = o;
         this.Definition = {
             Name: "create_flow_state",
             Description: "在指定 Flow 下创建一个新的 State。FlowListId / FlowId 缺省时尝试从当前工具上下文 primary 推断。",
@@ -47,7 +47,7 @@ class CreateFlowStateTool
         e = "number" == typeof e.FlowId ? e.FlowId : Number(e.FlowId);
         let i = Number.isFinite(o) && 0 < o ? o : void 0;
         r = Number.isFinite(e) && 0 < e ? e : void 0;
-        if (void 0 !== i && void 0 !== r || !(o = (0, AiToolUtils_1.getPrimaryContextObject)(t)) || "Flow" !== o.ObjectType && "FlowState" !== o.ObjectType || (i ??= (0, EditorObject_1.getFlowListIdByUid)(o.Uid), r ??= (0, EditorObject_1.getFlowIdByUid)(o.Uid)), void 0 === i || void 0 === r) return {
+        if (void 0 !== i && void 0 !== r || !(o = (0, AiToolUtils_1.getPrimaryContextObject)(t)) || "Flow" !== o.ObjectType && "FlowState" !== o.ObjectType || (i ??= (0, EditorObjectUid_1.getFlowListIdByUid)(o.Uid), r ??= (0, EditorObjectUid_1.getFlowIdByUid)(o.Uid)), void 0 === i || void 0 === r) return {
             Success: !1,
             Error:
             {
@@ -57,8 +57,8 @@ class CreateFlowStateTool
         };
         try
         {
-            var s = this.YnS.CreateFlowState(i, r);
-            a = (0, AiToolUtils_1.validateObjectAfterChange)(s.Uid; this.znS; this.JnS);
+            var s = this.WgS.CreateFlowState(i, r);
+            a = (0, AiToolUtils_1.validateObjectAfterChange)(s.Uid; this.KgS; this.QgS);
             return {
                 Success: !0,
                 Data:
@@ -67,8 +67,8 @@ class CreateFlowStateTool
                     StateId: s.State.Id,
                     FlowId: r,
                     FlowListId: i,
-                    DisplayName: this.znS.GetDisplayName(s.Uid),
-                    FilePath: this.znS.GetFilePath(s.Uid),
+                    DisplayName: this.KgS.GetDisplayName(s.Uid),
+                    FilePath: this.KgS.GetFilePath(s.Uid),
                     Validation: a
                 },
                 Metadata:

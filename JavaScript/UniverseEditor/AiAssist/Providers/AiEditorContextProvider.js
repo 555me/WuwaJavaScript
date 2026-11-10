@@ -15,22 +15,24 @@ EntityOutlinerManager_1 = require("../../Editor/Common/TransientEntity/EntityOut
 TransientEntityHandlerManager_1 = require("../../Editor/Common/TransientEntity/TransientEntityHandlerManager");
 TransientEntityLoader_1 = require("../../Editor/Common/TransientEntity/TransientEntityLoader");
 LevelDataManager_1 = require("../../EditorCommon/LevelDataManager");
+EditorMcpConnectionState_1 = require("../../EditorCommon/Mcp/EditorMcpConnectionState");
 class AiEditorContextProvider
 {
     constructor(e)
     {
-        this._nS = e?.GetCurrentLevelId ?? (() => LevelEditorUtil_1.LevelEditorUtil.GetCurrentLevelId());
-        this.unS = e?.GetCurrentWorldName ?? (() => LevelEditorUtil_1.LevelEditorUtil.GetCurrentWorldName());
-        this.cnS = e?.GetCameraHitPosition ?? (() => LevelEditorUtil_1.LevelEditorUtil.GetCameraHitPosInfoOrNull());
-        this.dnS = e?.ListEntityFolders ?? (e => this.mnS(e))
+        this.sgS = e?.GetCurrentLevelId ?? (() => LevelEditorUtil_1.LevelEditorUtil.GetCurrentLevelId());
+        this.agS = e?.GetCurrentWorldName ?? (() => LevelEditorUtil_1.LevelEditorUtil.GetCurrentWorldName());
+        this.hgS = e?.GetCameraHitPosition ?? (() => LevelEditorUtil_1.LevelEditorUtil.GetCameraHitPosInfoOrNull());
+        this.lgS = e?.ListEntityFolders ?? (e => this._gS(e));
+        this.rQM = e?.IsMcpClientConnected ?? (() => EditorMcpConnectionState_1.EditorMcpConnectionState.Instance.HasConnectedClient)
     }
     GetCurrentLevelId()
     {
-        return this._nS()
+        return this.sgS()
     }
     GetCurrentWorldName()
     {
-        return this.unS()
+        return this.agS()
     }
     IsLevelLoaded(e)
     {
@@ -38,20 +40,24 @@ class AiEditorContextProvider
     }
     ListEntityFolders(e)
     {
-        return this.dnS(e)
+        return this.lgS(e)
     }
-    mnS(e)
+    _gS(e)
     {
         e = LevelDataManager_1.LevelDataManagerHub.Instance.GetLevelDataManagerById(e);
         return e ? EntityOutlinerManager_1.EntityOutlinerManager.Instance.ListFolderPaths(e) : []
     }
     GetCameraHitPosition()
     {
-        return this.cnS()
+        return this.hgS()
     }
     IsInPie()
     {
         return ue_1.EditorOperations.IsInPie()
+    }
+    IsMcpClientConnected()
+    {
+        return this.rQM()
     }
     OpenLevel(r)
     {

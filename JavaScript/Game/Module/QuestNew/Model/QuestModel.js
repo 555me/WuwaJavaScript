@@ -48,7 +48,7 @@ class QuestNewModel extends ModelBase_1.ModelBase
         this.hlv = void 0;
         this.llv = void 0;
         this.CurShowUpdateTipsQuest = void 0;
-        this.zMM = void 0;
+        this.o4M = void 0;
         this.bH1 = 0;
         this.ano = void 0;
         this.ActivityIdsByQuestId = void 0;
@@ -105,7 +105,7 @@ class QuestNewModel extends ModelBase_1.ModelBase
         }
         return this.alv.SetTrack(void 0);
         this.hlv = void 0;
-        this.zMM = void 0;
+        this.o4M = void 0;
         this.ono?.clear();
         this.ono = void 0;
         this.rno?.clear();
@@ -210,13 +210,13 @@ class QuestNewModel extends ModelBase_1.ModelBase
     }
     AttachTrackSlot(e)
     {
-        this.hlv ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Quest", 28, "[追踪槽] 重复 Attach，已忽略") : (this.hlv = e; this.zMM = this.CurShowUpdateTipsQuest; this.CurShowUpdateTipsQuest = void 0, (e = this.alv.GetTrack()) && (this.llv = e).SetTrack(!1, 0))
+        this.hlv ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Quest", 28, "[追踪槽] 重复 Attach，已忽略") : (this.hlv = e; this.o4M = this.CurShowUpdateTipsQuest; this.CurShowUpdateTipsQuest = void 0, (e = this.alv.GetTrack()) && (this.llv = e).SetTrack(!1, 0))
     }
     DetachTrackSlot()
     {
         var e;
-        (this.hlv = void 0) === this.CurShowUpdateTipsQuest && void 0 !== this.zMM && (this.CurShowUpdateTipsQuest = this.zMM);
-        this.zMM = void 0;
+        (this.hlv = void 0) === this.CurShowUpdateTipsQuest && void 0 !== this.o4M && (this.CurShowUpdateTipsQuest = this.o4M);
+        this.o4M = void 0;
         this.llv && (e = this.llv; this.llv = void 0, e.IsProgressing) && this.alv.GetTrack()?.Id === e.Id && e.SetTrack(!0, 0)
     }
     _lv()

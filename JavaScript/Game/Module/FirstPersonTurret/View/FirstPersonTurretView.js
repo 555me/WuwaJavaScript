@@ -24,7 +24,7 @@ class FirstPersonTurretSkillItem extends BattleSkillItem_1.BattleSkillItem
     {
         super(...arguments);
         this.CSo = void 0;
-        this.tYv = new Set
+        this.CYv = new Set
     }
     Initialize(t)
     {
@@ -37,7 +37,7 @@ class FirstPersonTurretSkillItem extends BattleSkillItem_1.BattleSkillItem
     Refresh(t)
     {
         super.Refresh(t);
-        this.iYv()
+        this.pYv()
     }
     RefreshKey()
     {
@@ -55,13 +55,13 @@ class FirstPersonTurretSkillItem extends BattleSkillItem_1.BattleSkillItem
     {
         var t = Global_1.Global.CharacterController;
         if (t)
-            for (const e of this.tYv) t.SetActionEnable(e, !0);
-        this.tYv.clear()
+            for (const e of this.CYv) t.SetActionEnable(e, !0);
+        this.CYv.clear()
     }
-    iYv()
+    pYv()
     {
         var t = this.SkillButtonData?.GetActionName();
-        t && (Global_1.Global.CharacterController?.SetActionEnable(t, !1); this.tYv.add(t))
+        t && (Global_1.Global.CharacterController?.SetActionEnable(t, !1); this.CYv.add(t))
     }
 }
 class FirstPersonTurretRoleHpPanel extends UiPanelBase_1.UiPanelBase
@@ -204,7 +204,7 @@ class FirstPersonTurretView extends UiTickViewBase_1.UiTickViewBase
         };
         this.lqt = () =>
         {
-            this.ndy()
+            this.rfy()
         };
         this.uZe = () =>
         {
@@ -288,7 +288,7 @@ class FirstPersonTurretView extends UiTickViewBase_1.UiTickViewBase
         this.jet = this.GetButton(Info_1.Info.IsInTouch() ? 6 : 5);
         this.jet?.OnClickCallBack.Bind(this.ba0), await Promise.all([this.gFv();
 this.Ua0()]);
-        this.ndy();
+        this.rfy();
         this.Cet();
         for (const t of this.det) t.RefreshEnable(!0), t.RefreshSkillCoolDownOnShow()
     }
@@ -302,7 +302,7 @@ this.Ua0()]);
     }
     OnAfterShow()
     {
-        this.ndy()
+        this.rfy()
     }
     OnTick(t)
     {
@@ -408,7 +408,7 @@ this.Da0(this.GetButton(4),
         if (t)
             for (const i of t) e(i)
     }
-    ndy()
+    rfy()
     {
         Info_1.Info.IsInGamepad() ? ControllerHolder_1.ControllerHolder.GamepadController.TryAddFeedbackReason("FirstPersonTurret", PS_FEEDBACK_ID) : ControllerHolder_1.ControllerHolder.GamepadController.RemoveFeedbackReason("FirstPersonTurret")
     }

@@ -20,7 +20,7 @@ class GroundSwordStackItem extends GridProxyAbstract_1.GridProxyAbstract
         super(...arguments);
         this.$pt = void 0;
         this.ac = 2;
-        this.Rny = 0
+        this.Iay = 0
     }
     OnRegisterComponent()
     {
@@ -32,7 +32,7 @@ class GroundSwordStackItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     OnBeforeDestroy()
     {
-        this.Rny++;
+        this.Iay++;
         this.$pt?.Clear();
         this.$pt = void 0
     }
@@ -43,17 +43,17 @@ class GroundSwordStackItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     $lm(t, e)
     {
-        var i = ++this.Rny;
-        this.wny(t, e, i)
+        var i = ++this.Iay;
+        this.Tay(t, e, i)
     }
-    async wny(t, e, i)
+    async Tay(t, e, i)
     {
-        if (2 !== e) return 2 === t ? await this.Lny(SEQUENCE_UNLOCK, i) && await this.Lny(SEQUENCE_FULL, i) ? void(0 === e && await this.Lny(SEQUENCE_PRE_USE, i)) : void 0 : void(1 === t && 0 === e ? await this.Lny(SEQUENCE_PRE_USE, i) : 0 === t && 1 === e && await this.Lny(SEQUENCE_USE, i) && await this.Lny(SEQUENCE_FULL, i));
+        if (2 !== e) return 2 === t ? await this.Ray(SEQUENCE_UNLOCK, i) && await this.Ray(SEQUENCE_FULL, i) ? void(0 === e && await this.Ray(SEQUENCE_PRE_USE, i)) : void 0 : void(1 === t && 0 === e ? await this.Ray(SEQUENCE_PRE_USE, i) : 0 === t && 1 === e && await this.Ray(SEQUENCE_USE, i) && await this.Ray(SEQUENCE_FULL, i));
         Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 18, "[3.6 地面御剑][GroundSwordStackItem]: 收到 UI 过渡到锁定态的请求，但当前无锁定动效链路，跳过处理", ["oldState", "" + t], ["newState", "" + e])
     }
-    async Lny(t, e)
+    async Ray(t, e)
     {
-        return !(e !== this.Rny || !this.$pt?.IsValid()) && (await this.$pt.PlaySequenceAsync(t, new CustomPromise_1.CustomPromise); e === this.Rny) && (this.$pt?.IsValid() ?? !1)
+        return !(e !== this.Iay || !this.$pt?.IsValid()) && (await this.$pt.PlaySequenceAsync(t, new CustomPromise_1.CustomPromise); e === this.Iay) && (this.$pt?.IsValid() ?? !1)
     }
 }
 exports.GroundSwordStackItem = GroundSwordStackItem;

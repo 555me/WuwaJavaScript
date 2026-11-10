@@ -73,7 +73,7 @@ let PlayerBuffComponent = PlayerBuffComponent_1 = class PlayerBuffComponent exte
     {
         return super.OnInit();
         this.SetBuffComponentType(1);
-        this.TimeScaleComponent = this.Entity.GetComponent(139), !0
+        this.TimeScaleComponent = this.Entity.GetComponent(140), !0
     }
     OnInitData(t)
     {
@@ -171,19 +171,19 @@ this.Entity.Id]), !1)
     }
     GetCurrentBuffComponent()
     {
-        return this.GetEntity()?.GetComponent(192)
+        return this.GetEntity()?.GetComponent(193)
     }
     GetSkillComponent()
     {
-        return this.GetEntity()?.GetComponent(44)
+        return this.GetEntity()?.GetComponent(45)
     }
     GetAttributeComponent()
     {
-        return this.GetEntity()?.GetComponent(190)
+        return this.GetEntity()?.GetComponent(191)
     }
     GetTagComponent()
     {
-        return this.GetEntity()?.GetComponent(225)
+        return this.GetEntity()?.GetComponent(227)
     }
     CheckAdd(t, e, o)
     {
@@ -203,11 +203,11 @@ this.Entity.Id]), !1)
     }
     GetBuffLevel(t)
     {
-        return this.GetEntity()?.GetComponent(192)?.GetBuffLevel(t)
+        return this.GetEntity()?.GetComponent(193)?.GetBuffLevel(t)
     }
     GetCueComponent()
     {
-        return this.Entity.GetComponent(246)
+        return this.Entity.GetComponent(248)
     }
     GetFormationBuffTotalStackById(t; e = !1)
     {
@@ -238,7 +238,7 @@ this.Entity.Id]), !1)
                 var m = B.EntityHandle?.Entity;
                 if (B.EntityHandle?.Valid && m)
                 {
-                    var l = m?.GetComponent(192);
+                    var l = m?.GetComponent(193);
                     if (l && C.RemoveBuffWithTags && 0 < C.RemoveBuffWithTags.length)
                     {
                         const h = `因为buff${t.Id}(handle=${t.Handle})的RemoveBuffWithTags导致移除`;
@@ -267,22 +267,22 @@ this.Entity.Id]), !1)
     }
     BroadcastAddBuff(t, e, o, n, f)
     {
-        !t || t.Id < 0 || !this.NeedBroadcastBuff(t, n) || !t.IsInstantBuff() && t.Handle < 0 || ((n = Protocol_1.Aki.Protocol.ie_.create()).uVn = t.Handle; n.s5n = MathUtils_1.MathUtils.NumberToLong(t.Id); n.F6n = t.Level; n.Rjn = t.InstigatorId ?? 0; n.xjn = e; n.n5n = t.Duration; n.Bjn = t.StackCount; n.WHn = t.IsActive(); n.x9n = f; n.tcp = MathUtils_1.MathUtils.NumberToLong(0), void 0 !== t.GetConfigOverrideListenerId() && void 0 !== (e = t.Config.Id) && e !== t.Id && (n.tcp = MathUtils_1.MathUtils.NumberToLong(e)), CombatMessage_1.CombatNet.Send(29488; this.Entity, Protocol_1.Aki.Protocol.ie_.create(n), t.PreMessageId, t.MessageId, o))
+        !t || t.Id < 0 || !this.NeedBroadcastBuff(t, n) || !t.IsInstantBuff() && t.Handle < 0 || ((n = Protocol_1.Aki.Protocol.ie_.create()).uVn = t.Handle; n.s5n = MathUtils_1.MathUtils.NumberToLong(t.Id); n.F6n = t.Level; n.Rjn = t.InstigatorId ?? 0; n.xjn = e; n.n5n = t.Duration; n.Bjn = t.StackCount; n.WHn = t.IsActive(); n.x9n = f; n.tcp = MathUtils_1.MathUtils.NumberToLong(0), void 0 !== t.GetConfigOverrideListenerId() && void 0 !== (e = t.Config.Id) && e !== t.Id && (n.tcp = MathUtils_1.MathUtils.NumberToLong(e)), CombatMessage_1.CombatNet.Send(17445; this.Entity, Protocol_1.Aki.Protocol.ie_.create(n), t.PreMessageId, t.MessageId, o))
     }
     BroadcastActivateBuff(t, e)
     {
         var o;
-        PlayerBuffComponent_1.R__.Start(), !t || t.Id < 0 || !this.NeedBroadcastBuff(t) || ((o = Protocol_1.Aki.Protocol.pe_.create()).uVn = t.Handle; o.qjn = e, CombatMessage_1.CombatNet.Send(20926; this.Entity, o)), PlayerBuffComponent_1.R__.Stop()
+        PlayerBuffComponent_1.R__.Start(), !t || t.Id < 0 || !this.NeedBroadcastBuff(t) || ((o = Protocol_1.Aki.Protocol.pe_.create()).uVn = t.Handle; o.qjn = e, CombatMessage_1.CombatNet.Send(16028; this.Entity, o)), PlayerBuffComponent_1.R__.Stop()
     }
     BroadcastBuffStackChanged(t, e, o, n, f, r, i, s)
     {
         var a;
-        !t || t.Id < 0 || !this.NeedBroadcastBuff(t) || ((a = Protocol_1.Aki.Protocol.Re_.create()).cVn = t.Handle; a.Gjn = o; a.Ojn = n; a.Rjn = s ?? 0, a.$L1 = 1 === f; a.WL1 = 1 === r, 0 < (o = t.GetRemainDuration()) && (a.n5n = o); a.x9n = i ?? "", CombatMessage_1.CombatNet.Send(21666; this.Entity, a, void 0))
+        !t || t.Id < 0 || !this.NeedBroadcastBuff(t) || ((a = Protocol_1.Aki.Protocol.Re_.create()).cVn = t.Handle; a.Gjn = o; a.Ojn = n; a.Rjn = s ?? 0, a.$L1 = 1 === f; a.WL1 = 1 === r, 0 < (o = t.GetRemainDuration()) && (a.n5n = o); a.x9n = i ?? "", CombatMessage_1.CombatNet.Send(17747; this.Entity, a, void 0))
     }
     BroadcastRemoveBuff(t, e, o, n, f, r)
     {
         var i, s;
-        !t || t.Id < 0 || !this.NeedBroadcastBuff(t) || (i = this.Entity.GetComponent(0)?.GetCreatureDataId(), (s = Protocol_1.Aki.Protocol.re_.create()).uVn = t.Handle; s.F4n = MathUtils_1.MathUtils.NumberToLong(i); s.Ojn = e; s.x9n = f ?? ""; s.Rjn = MathUtils_1.MathUtils.NumberToLong(r ?? 0), CombatMessage_1.CombatNet.Send(20358; this.Entity, s, n, void 0, o))
+        !t || t.Id < 0 || !this.NeedBroadcastBuff(t) || (i = this.Entity.GetComponent(0)?.GetCreatureDataId(), (s = Protocol_1.Aki.Protocol.re_.create()).uVn = t.Handle; s.F4n = MathUtils_1.MathUtils.NumberToLong(i); s.Ojn = e; s.x9n = f ?? ""; s.Rjn = MathUtils_1.MathUtils.NumberToLong(r ?? 0), CombatMessage_1.CombatNet.Send(29542; this.Entity, s, n, void 0, o))
     }
     AddBuffOrder(t, e)
     {
@@ -347,6 +347,6 @@ PlayerBuffComponent.G__ = Stats_1.Stat.Create("PlayerBuffComponent.OnBuffStackIn
 PlayerBuffComponent.F__ = Stats_1.Stat.Create("PlayerBuffComponent.OnBuffStackDecreased");
 PlayerBuffComponent.N__ = Stats_1.Stat.Create("PlayerBuffComponent.OnBuffActiveChanged");
 PlayerBuffComponent.R__ = Stats_1.Stat.Create("PlayerBuffComponent.BroadcastActivateBuff");
-PlayerBuffComponent = PlayerBuffComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(219)], PlayerBuffComponent);
+PlayerBuffComponent = PlayerBuffComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(221)], PlayerBuffComponent);
 exports.PlayerBuffComponent = PlayerBuffComponent;
 //# sourceMappingURL=PlayerBuffComponent.js.map

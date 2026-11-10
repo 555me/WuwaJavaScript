@@ -9,21 +9,21 @@ class ResultKeeper
     constructor()
     {
         this.Score = 0;
-        this.J8S = new Map
+        this.InM = new Map
     }
     ClearedCountOf(e)
     {
-        return this.J8S.get(e) ?? 0
+        return this.InM.get(e) ?? 0
     }
     OnSequencesSolved(e)
     {
         this.Score += e.SegmentScore;
-        for (const s of e.ClearedThisSegment) this.J8S.set(s, (this.J8S.get(s) ?? 0) + 1)
+        for (const s of e.ClearedThisSegment) this.InM.set(s, (this.InM.get(s) ?? 0) + 1)
     }
     Reset()
     {
         this.Score = 0;
-        this.J8S.clear()
+        this.InM.clear()
     }
 }
 exports.ResultKeeper = ResultKeeper;

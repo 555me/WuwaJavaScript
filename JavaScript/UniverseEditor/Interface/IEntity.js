@@ -705,7 +705,8 @@ exports.entityDetailsAki = {
 - 通过[RefreshComponent](https://kurogame.feishu.cn/wiki/GSYbwSgJOiu02GkZag2cRT0XnRc#part-QD1BdiIyoo5hcIxROsScAkipnqg)组件设置采集后的再生规则。`,
         EntityLogic: "Item",
         EntityType: "采集物带钩锁(CollectWithHook)",
-        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "CollectComponent", "InteractComponent", "RangeComponent", "TriggerComponent", "AdsorbComponent", "RefreshComponent", "RewardComponent", "SceneItemLifeCycleComponent", "AttachTargetComponent", "InteractAudioComponent", "HookLockPoint", "SceneItemMovementComponent"]
+        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "CollectComponent", "InteractComponent", "RangeComponent", "TriggerComponent", "AdsorbComponent", "RefreshComponent", "RewardComponent", "SceneItemLifeCycleComponent", "AttachTargetComponent", "InteractAudioComponent", "HookLockPoint", "SceneItemMovementComponent", "NearbyTrackingComponent"],
+        DefaultDisabledComponents: ["NearbyTrackingComponent"]
     },
     TreasureBox:
     {
@@ -948,7 +949,8 @@ exports.entityDetailsAki = {
 - 通过[EntityStateComponent](https://kurogame.feishu.cn/wiki/GSYbwSgJOiu02GkZag2cRT0XnRc#part-Q0ZVdEDKloUC7gxs0fOckFQpn3g)组件设置成功匹配后的状态变化。`,
         EntityLogic: "Item",
         EntityType: "控物吸附底座(AdsorptionFoundation)",
-        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "RangeComponent", "TriggerComponent", "TrampleComponent", "ItemFoundation2"]
+        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "RangeComponent", "TriggerComponent", "TrampleComponent", "ItemFoundation2", "ConditionListenerComponent", "ClientConditionListenerComponent"],
+        DefaultDisabledComponents: ["ConditionListenerComponent", "ClientConditionListenerComponent"]
     },
     InteractFoundation:
     {
@@ -1129,8 +1131,8 @@ exports.entityDetailsAki = {
 - 通过[SceneItemLifeCycleComponent](https://kurogame.feishu.cn/wiki/GSYbwSgJOiu02GkZag2cRT0XnRc#part-PQdydwA0XoLWVZxb3aGcXt9PnXf)组件来配置实体出生以及被摧毁时的表现与出发逻辑。`,
         EntityLogic: "Item",
         EntityType: "场景可被破坏物(Destructible)",
-        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "DestructibleItem", "SceneItemLifeCycleComponent", "RefreshComponent", "RewardComponent", "FightInteractComponent", "AttachTargetComponent", "CollectComponent"],
-        DefaultDisabledComponents: ["CollectComponent"]
+        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "DestructibleItem", "SceneItemLifeCycleComponent", "RefreshComponent", "RewardComponent", "FightInteractComponent", "AttachTargetComponent", "CollectComponent", "IndependentSystemRewardComponent"],
+        DefaultDisabledComponents: ["CollectComponent", "IndependentSystemRewardComponent"]
     },
     DestructibleWithSceneItemAttribute:
     {
@@ -1165,6 +1167,19 @@ exports.entityDetailsAki = {
         EntityLogic: "ServerOnly",
         EntityType: "玩法中心实体(LevelPlay2)",
         Components: ["BaseInfoComponent", "LevelPlayComponent"]
+    },
+    DynamicLevelPlay:
+    {
+        Category: "其他类型",
+        Owner: 7,
+        Status: "可使用",
+        Description: `
+这个类型下仅有一种实体——动态玩法中心实体，投放在动态实体包内，充当动态玩法的中心实体。
+- 通过DynamicLevelPlayComponent组件标识动态玩法中心实体，组件内配置对应的动态玩法Id。
+- 服务器投放实体包后，按中心实体上的动态玩法Id驱动对应玩法的行为树。`,
+        EntityLogic: "Item",
+        EntityType: "动态玩法中心实体(DynamicLevelPlay)",
+        Components: ["BaseInfoComponent", "ModelComponent", "DynamicLevelPlayComponent"]
     },
     LevelPlayReward:
     {
@@ -1392,6 +1407,16 @@ exports.entityDetailsAki = {
         EntityType: "Sequence电梯(SequenceLift)",
         EntityLogic: "Item",
         Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "SceneActorRefComponent", "LevelSequenceFrameEventComponent", "InteractComponent", "LiftComponent", "RangeComponent", "TriggerComponent", "AttachTargetComponent", "SceneItemMovementComponent", "VarComponent"]
+    },
+    SequenceLiftWithSceneItemAttribute:
+    {
+        Category: "机关玩法类",
+        Owner: 22,
+        Status: "开发中",
+        Description: "Sequence电梯，在其基础上增加SceneItemAttributeComponent",
+        EntityType: "带场景物件属性的Sequence电梯(SequenceLiftWithSceneItemAttribute)",
+        EntityLogic: "Item",
+        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "SceneActorRefComponent", "LevelSequenceFrameEventComponent", "InteractComponent", "LiftComponent", "RangeComponent", "TriggerComponent", "AttachTargetComponent", "SceneItemMovementComponent", "SceneItemAttributeComponent", "VarComponent"]
     },
     SpawnMonster:
     {
@@ -2222,7 +2247,8 @@ exports.entityDetailsAki = {
 该类型的实体可使用探索技能进行交互，详情点击跳转👉https://kurogame.feishu.cn/wiki/FqEKwqThziWMtrkidXcclEqMnbh。`,
         EntityType: "探索技能组交互物(ExploreSkillGroupInteractor)",
         EntityLogic: "Item",
-        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "RangeComponent", "ExploreSkillInteractGroupComponent", "AttachTargetComponent"]
+        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "RangeComponent", "ExploreSkillInteractGroupComponent", "AttachTargetComponent", "SceneItemAttributeComponent", "SceneBulletComponent"],
+        DefaultDisabledComponents: ["SceneItemAttributeComponent", "SceneBulletComponent"]
     },
     PullingObject:
     {
@@ -2244,6 +2270,16 @@ exports.entityDetailsAki = {
         EntityType: "行人NPC生成器(SpawnPasserbyNpc)",
         EntityLogic: "Item",
         Components: ["BaseInfoComponent", "ModelComponent", "PasserbyNpcSpawnComponent"]
+    },
+    SpawnLiftPasserbyNpc:
+    {
+        Category: "机关玩法类",
+        Owner: 22,
+        Status: "开发中",
+        Description: "",
+        EntityType: "电梯行人NPC生成器(SpawnLiftPasserbyNpc)",
+        EntityLogic: "Item",
+        Components: ["BaseInfoComponent", "ModelComponent", "PasserbyNpcSpawnComponent", "AttachTargetComponent"]
     },
     LightDeliver:
     {
@@ -2604,8 +2640,8 @@ exports.entityDetailsAki = {
         Description: "",
         EntityLogic: "Item",
         EntityType: "监控摄像头(Monitor)",
-        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "TargetGearComponent", "FightInteractComponent", "SceneItemLifeCycleComponent", "SceneItemMovementComponent", "AttachTargetComponent", "RotatorComponent2", "MonitorComponent", "SceneItemAttributeComponent", "ProceduralVisualComponent", "NearbyTrackingComponent"],
-        DefaultDisabledComponents: ["ProceduralVisualComponent", "NearbyTrackingComponent"]
+        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "TargetGearComponent", "FightInteractComponent", "SceneItemLifeCycleComponent", "SceneItemMovementComponent", "AttachTargetComponent", "RotatorComponent2", "MonitorComponent", "SceneItemAttributeComponent", "ProceduralVisualComponent", "NearbyTrackingComponent", "ConditionListenerComponent", "ClientConditionListenerComponent"],
+        DefaultDisabledComponents: ["ProceduralVisualComponent", "NearbyTrackingComponent", "ConditionListenerComponent", "ClientConditionListenerComponent"]
     },
     WaterCollection:
     {
@@ -3115,6 +3151,16 @@ exports.entityDetailsAki = {
         Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "CollectComponent", "InteractComponent", "RangeComponent", "TriggerComponent", "ClientTriggerComponent", "HookLockPoint", "RefreshComponent", "RewardComponent", "SceneItemLifeCycleComponent", "InteractAudioComponent", "NearbyTrackingComponent", "DestructibleItem", "FightInteractComponent", "SceneItemMovementComponent"],
         DefaultDisabledComponents: ["SceneItemMovementComponent"]
     },
+    AttachableDestructible:
+    {
+        Category: "场景交互类",
+        Owner: 16,
+        Status: "可使用",
+        Description: "可Attach移动的可破坏物",
+        EntityLogic: "Item",
+        EntityType: "可Attach破坏物(AttachableDestructible)",
+        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "RangeComponent", "TriggerComponent", "SceneItemLifeCycleComponent", "InteractAudioComponent", "DestructibleItem", "FightInteractComponent", "AttachTargetComponent", "SceneItemMovementComponent"]
+    },
     ExhibitBase:
     {
         Category: "机关玩法类",
@@ -3440,6 +3486,37 @@ exports.entityDetailsAki = {
         EntityType: "场景建筑(SceneBuilding)",
         EntityLogic: "Item",
         Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "NavMeshComponent"]
+    },
+    DynamicLevelPlayRandomPoint:
+    {
+        Category: "场景类",
+        Owner: 7,
+        Status: "可使用",
+        Description: "动态玩法随机点位实体",
+        EntityType: "动态玩法随机点位(DynamicLevelPlayRandomPoint)",
+        EntityLogic: "ClientOnly",
+        Components: ["BaseInfoComponent", "DynamicLevelPlayRandomPointComponent"]
+    },
+    Electricity:
+    {
+        Category: "机关玩法类",
+        Owner: 11,
+        Status: "开发中",
+        Description: "",
+        EntityType: "电流(Electricity)",
+        EntityLogic: "Item",
+        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "RangeComponent", "TriggerComponent", "ClientTriggerComponent", "SceneItemMovementComponent", "SceneItemLifeCycleComponent", "SceneActorRefComponent"]
+    },
+    FrequencyPaint:
+    {
+        Category: "机关玩法类",
+        Owner: 12,
+        Status: "可使用",
+        Description: "4.1频率透视玩法机关",
+        EntityType: "频率透视机关(FrequencyPaint)",
+        EntityLogic: "Item",
+        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "FrequencyPaintComponent", "RangeComponent", "TriggerComponent", "AttachTargetComponent", "SceneItemMovementComponent", "SceneItemLifeCycleComponent", "DestructibleItem", "TeleControl2", "ResetSelfPosComponent", "LevelPrefabPerformComponent"],
+        DefaultDisabledComponents: ["TriggerComponent", "SceneItemMovementComponent", "SceneItemLifeCycleComponent", "DestructibleItem", "TeleControl2", "ResetSelfPosComponent", "LevelPrefabPerformComponent"]
     }
 };
 exports.entityDetails = {

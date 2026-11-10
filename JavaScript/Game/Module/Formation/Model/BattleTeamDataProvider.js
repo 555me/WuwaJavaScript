@@ -50,8 +50,8 @@ class BattleTeamDataProvider
             IsMultiContext: l,
             IsThirdPartyVisible: ControllerHolder_1.ControllerHolder.KuroSdkController.NeedShowThirdPartyId() && (l || ModelManager_1.ModelManager.GameModeModel.IsMulti),
             SkillBranch: this.kqv(a.ConfigId, e, n),
-            WeeklyRogue: this.Ciy(a.ConfigId),
-            TowerCost: this.piy(a.ConfigId),
+            WeeklyRogue: this.vsy(a.ConfigId),
+            TowerCost: this.ysy(a.ConfigId),
             Prepare: v
         }
     }
@@ -73,13 +73,13 @@ class BattleTeamDataProvider
             IsThirdPartyVisible: !1
         }
     }
-    Ciy(e)
+    vsy(e)
     {
         if (ModelManager_1.ModelManager.WeeklyRogueModel.IsWeeklyRogueOpen()) return {
             IsRecommendRole: ModelManager_1.ModelManager.WeeklyRogueModel.CheckIsRecommendRole(e)
         }
     }
-    piy(e)
+    ysy(e)
     {
         var r = ModelManager_1.ModelManager.TowerModel;
         if (r.IsOpenFloorFormation()) return {

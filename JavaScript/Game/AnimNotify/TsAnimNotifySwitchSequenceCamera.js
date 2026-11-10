@@ -51,7 +51,7 @@ class TsAnimNotifySwitchSequenceCamera extends TsAnimNotifyBase_1.default
         let r = void 0;
         s = this.生效客户端;
         if (this.启用特定功能下的镜头配置 && (r = this.GetSpecificConfig()) && (s = r.OverrideCondition), !CameraUtility_1.CameraUtility.CheckCameraSequenceCondition(e, s)) return !1;
-        t = (t.Entity?.GetComponent(44))?.CurrentSkill;
+        t = (t.Entity?.GetComponent(45))?.CurrentSkill;
         const a = t ? e.EntityId : void 0;
         h = t?.SkillId ?? void 0;
         return this.ShotBeforePlaying ? (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.GetSceneColorShotBeforeTonemapNow 1"), TimerSystem_1.TimerSystem.Next(() =>

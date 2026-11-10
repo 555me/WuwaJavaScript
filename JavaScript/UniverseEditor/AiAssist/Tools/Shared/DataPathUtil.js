@@ -7,7 +7,7 @@ function getDataPathPrefix(t, e)
         case "Entity":
         case "EntityTemplate":
             var a;
-            return e.GetSize() < 2 ? void 0 : "string" == typeof (a = e.Get(1)?.Key) ? a : "";
+            return e.GetSize() < 2 ? void 0 : "ComponentsData" !== e.Get(1)?.Scheme.Name ? void 0 : "string" == typeof (a = e.Get(1)?.Key) ? a : "";
         default:
             return
     }

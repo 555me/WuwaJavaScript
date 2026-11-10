@@ -37,6 +37,7 @@ ConfigManager_1 = require("../../Manager/ConfigManager");
 ControllerHolder_1 = require("../../Manager/ControllerHolder");
 ModelManager_1 = require("../../Manager/ModelManager");
 SeamlessTravelController_1 = require("../../Module/SeamlessTravel/SeamlessTravelController");
+ClientEntityContainer_1 = require("../Define/ClientEntityContainer");
 CreatureDensityContainer_1 = require("../Define/CreatureDensityContainer");
 EntityContainer_1 = require("../Define/EntityContainer");
 ComponentReadHelper_1 = require("../EntityReadCode/Component/ComponentReadHelper");
@@ -84,6 +85,7 @@ class CreatureModel extends ModelBase_1.ModelBase
         this.ActorMovableHandleMap = new Map;
         this.LeavingLevel = !1;
         this.ifl = 0;
+        this.c9y = new ClientEntityContainer_1.ClientEntityContainer;
         this.AMr = () =>
         {
             for (const t of this.GetAllEntities()) this.dMr.has(t.Id) || SeamlessTravelController_1.SeamlessTravelController.WasRoleEntityInSeamlessTraveling(t.Entity) || this.dMr.set(t.Id, t.Entity.Disable("[CharacterModel.OnLoadMap] Loading"));
@@ -106,7 +108,7 @@ class CreatureModel extends ModelBase_1.ModelBase
                 for (const i of this.GetAllEntities())
                 {
                     var e;
-                    Global_1.Global.BaseCharacter?.IsValid() && Global_1.Global.BaseCharacter.EntityId === i.Id || i.Entity.GetComponent(0).GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_SceneItem || this.dMr.has(i.Id) || this.NCa.has(i.Id) || (i.IsInit ? ((e = i.Entity.GetComponent(128)) && (e = e.DisableTickWithLog("CreatureModel.OnTeleportStart"); this.NCa.set(i.Id, e)), (e = i.Entity.GetComponent(130)) && (e.TeleportLock = !0)) : this.dMr.set(i.Id, i.Entity.Disable("CreatureModel.OnTeleportStart")))
+                    Global_1.Global.BaseCharacter?.IsValid() && Global_1.Global.BaseCharacter.EntityId === i.Id || i.Entity.GetComponent(0).GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_SceneItem || this.dMr.has(i.Id) || this.NCa.has(i.Id) || (i.IsInit ? ((e = i.Entity.GetComponent(129)) && (e = e.DisableTickWithLog("CreatureModel.OnTeleportStart"); this.NCa.set(i.Id, e)), (e = i.Entity.GetComponent(131)) && (e.TeleportLock = !0)) : this.dMr.set(i.Id, i.Entity.Disable("CreatureModel.OnTeleportStart")))
                 }
                 this.CMr = !0
             }
@@ -124,7 +126,7 @@ class CreatureModel extends ModelBase_1.ModelBase
                 for (var [i, r] of this.NCa)
                 {
                     i = ModelManager_1.ModelManager.CreatureModel.GetEntityById(i);
-                    i?.Valid && (i.Entity.GetComponent(128).EnableTickWithLog(r, "CreatureModel.OnTeleportComplete"); r = i.Entity.GetComponent(130)) && (r.OnEntityBudgetTickEnableChange(!0); r.TeleportLock = !1)
+                    i?.Valid && (i.Entity.GetComponent(129).EnableTickWithLog(r, "CreatureModel.OnTeleportComplete"); r = i.Entity.GetComponent(131)) && (r.OnEntityBudgetTickEnableChange(!0); r.TeleportLock = !1)
                 }
                 this.dMr.clear();
                 this.NCa.clear()
@@ -871,6 +873,26 @@ this.EnableEntityLog]), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.A
             default:
                 return 1
         }
+    }
+    AddClientEntity(t, e)
+    {
+        return this.c9y.AddClientEntity(t, e)
+    }
+    GetClientEntityInfo(t)
+    {
+        return this.c9y.GetClientEntityInfo(t)
+    }
+    GetAllClientEntityInfos()
+    {
+        return this.c9y.GetAllClientEntityInfos()
+    }
+    HasClientEntity(t)
+    {
+        return this.c9y.HasClientEntity(t)
+    }
+    RemoveClientEntity(t)
+    {
+        return this.c9y.RemoveClientEntity(t)
     }
 }
 exports.CreatureModel = CreatureModel;

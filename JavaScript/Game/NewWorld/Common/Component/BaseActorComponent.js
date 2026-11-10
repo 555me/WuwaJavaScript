@@ -131,9 +131,9 @@ let BaseActorComponent = BaseActorComponent_1 = class BaseActorComponent extends
         this.DefaultHalfHeightInternal = 0;
         this.ReplaceEffectMap = new Map;
         this.ReplaceMontageMap = new Map;
-        this.mIy = void 0;
-        this.gIy = void 0;
-        this.fIy = void 0
+        this.Nby = void 0;
+        this.Vby = void 0;
+        this.Hby = void 0
     }
     get IsAutonomousProxy()
     {
@@ -183,8 +183,8 @@ let BaseActorComponent = BaseActorComponent_1 = class BaseActorComponent extends
     }
     OnStart()
     {
-        return this.MoveComp = this.Entity.GetComponent(50);
-        this.VehicleMoveComp = this.Entity.GetComponent(257);
+        return this.MoveComp = this.Entity.GetComponent(51);
+        this.VehicleMoveComp = this.Entity.GetComponent(259);
         this.vJ = ModelManager_1.ModelManager.CreatureModel?.GetEntityById(this.Entity.Id), !0
     }
     OnActivate()
@@ -511,10 +511,10 @@ this.CreatureData?.GetCreatureDataId()]), !1)
                 this.k3c(t, i; this.B3c)
         }
     }
-    CheckIsForbidSettingLocAndRot(t = !1; i = !1; e = !0)
+    CheckIsForbidSettingLocAndRot(t = !1; i = !1; e = !0, s)
     {
-        i = !!this.B3c.size && i;
-        t = !!this.D3c.size && t;
+        i = i && (void 0 === s ? !!this.B3c.size : this.B3c.has(s));
+        t = t && (void 0 === s ? !!this.D3c.size : this.D3c.has(s));
         return !(!i && !t || (e && Log_1.Log.CheckError() && Log_1.Log.Error("Test", 51, "[BaseActorComp] 检测到异常的设置位置或旋转行为", ["PbDataId";
 this.CreatureData.GetPbDataId()], ["CreatureId";
 this.CreatureData.GetCreatureDataId()], ["TargetLoc";
@@ -564,7 +564,7 @@ this.CreatureData?.GetPbDataId()], ["Handle", t]);
                 this.ActorInternal.SetActorHiddenInGame(!t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSetActorHidden; this.Entity.Id, t);
                 this.vJ && EventSystem_1.EventSystem.EmitWithTarget(this.vJ, EventDefine_1.EEventName.OnSetActorHidden; this.Entity.Id, t)
             };
-            this.Entity.GetComponent(131) ? TimerSystem_1.TimerSystem.Next(() =>
+            this.Entity.GetComponent(132) ? TimerSystem_1.TimerSystem.Next(() =>
             {
                 this.ActorInternal?.IsValid() && i()
             }) : i()
@@ -589,7 +589,7 @@ this.CreatureData?.GetPbDataId()], ["Handle", t]);
     }
     DumpDisableTickInfo()
     {
-        var t = this.Entity.GetComponent(128);
+        var t = this.Entity.GetComponent(129);
         return t ? t.DumpDisableTickInfo() : ""
     }
     SetActorVisible(t, i)
@@ -602,7 +602,7 @@ this.CreatureData?.GetPbDataId()], ["Handle", t]);
     }
     SetTickEnable(t, i)
     {
-        t ? this.Vrn && (this.Entity.GetComponent(128)?.EnableTickWithLog(this.Vrn, i); this.Vrn = void 0) : this.Vrn || (this.Vrn = this.Entity.GetComponent(128)?.DisableTickWithLog(i))
+        t ? this.Vrn && (this.Entity.GetComponent(129)?.EnableTickWithLog(this.Vrn, i); this.Vrn = void 0) : this.Vrn || (this.Vrn = this.Entity.GetComponent(129)?.DisableTickWithLog(i))
     }
     OnClear()
     {
@@ -639,36 +639,36 @@ this.CreatureData?.GetPbDataId()], ["Handle", t]);
     }
     static RegisterDebugCube(t)
     {
-        BaseActorComponent_1.CIy.add(t);
-        t.SetActorHiddenInGame(!BaseActorComponent_1.pIy)
+        BaseActorComponent_1.jby.add(t);
+        t.SetActorHiddenInGame(!BaseActorComponent_1.$by)
     }
     static UnregisterDebugCube(t)
     {
-        BaseActorComponent_1.CIy.delete(t)
+        BaseActorComponent_1.jby.delete(t)
     }
     static SetAllDebugCubesVisible(t)
     {
-        BaseActorComponent_1.pIy = t;
-        for (const i of BaseActorComponent_1.CIy) i?.IsValid() ? i.SetActorHiddenInGame(!t) : BaseActorComponent_1.CIy.delete(i)
+        BaseActorComponent_1.$by = t;
+        for (const i of BaseActorComponent_1.jby) i?.IsValid() ? i.SetActorHiddenInGame(!t) : BaseActorComponent_1.jby.delete(i)
     }
     static ApplyDebugCubeMaterial(t)
     {
-        BaseActorComponent_1.vIy || (BaseActorComponent_1.vIy = ResourceSystem_1.ResourceSystem.Load("/Game/Aki/UniverseEditor/Res/M_Sphere.M_Sphere", UE.MaterialInterface)), BaseActorComponent_1.vIy && t.SetMaterial(0, BaseActorComponent_1.vIy)
+        BaseActorComponent_1.Wby || (BaseActorComponent_1.Wby = ResourceSystem_1.ResourceSystem.Load("/Game/Aki/UniverseEditor/Res/M_Sphere.M_Sphere", UE.MaterialInterface)), BaseActorComponent_1.Wby && t.SetMaterial(0, BaseActorComponent_1.Wby)
     }
     ShowDebugLocationCube(t)
     {
-        t ? GlobalData_1.GlobalData.IsPlayInEditor && this.ActorInternal?.IsValid() && (this.mIy?.IsValid() || (this.mIy = this.yIy(new UE.VectorDouble(.6, .6, .6), new UE.VectorDouble(0, 0, 0), !1)); this.gIy?.IsValid() || (this.gIy = this.yIy(new UE.VectorDouble(.3, .3, .3), new UE.VectorDouble(0, 0, -this.ScaledHalfHeight), !1)); this.fIy?.IsValid() || (this.fIy = this.yIy(new UE.VectorDouble(1.2, .2, .2), new UE.VectorDouble(80, 0, 0), !0))) : this.ClearDebugLocationCube()
+        t ? GlobalData_1.GlobalData.IsPlayInEditor && this.ActorInternal?.IsValid() && (this.Nby?.IsValid() || (this.Nby = this.Kby(new UE.VectorDouble(.6, .6, .6), new UE.VectorDouble(0, 0, 0), !1)); this.Vby?.IsValid() || (this.Vby = this.Kby(new UE.VectorDouble(.3, .3, .3), new UE.VectorDouble(0, 0, -this.ScaledHalfHeight), !1)); this.Hby?.IsValid() || (this.Hby = this.Kby(new UE.VectorDouble(1.2, .2, .2), new UE.VectorDouble(80, 0, 0), !0))) : this.ClearDebugLocationCube()
     }
     ClearDebugLocationCube()
     {
-        this.mIy?.IsValid() && (BaseActorComponent_1.UnregisterDebugCube(this.mIy); this.mIy.K2_DestroyActor());
-        this.mIy = void 0;
-        this.gIy?.IsValid() && (BaseActorComponent_1.UnregisterDebugCube(this.gIy); this.gIy.K2_DestroyActor());
-        this.gIy = void 0;
-        this.fIy?.IsValid() && (BaseActorComponent_1.UnregisterDebugCube(this.fIy); this.fIy.K2_DestroyActor());
-        this.fIy = void 0
+        this.Nby?.IsValid() && (BaseActorComponent_1.UnregisterDebugCube(this.Nby); this.Nby.K2_DestroyActor());
+        this.Nby = void 0;
+        this.Vby?.IsValid() && (BaseActorComponent_1.UnregisterDebugCube(this.Vby); this.Vby.K2_DestroyActor());
+        this.Vby = void 0;
+        this.Hby?.IsValid() && (BaseActorComponent_1.UnregisterDebugCube(this.Hby); this.Hby.K2_DestroyActor());
+        this.Hby = void 0
     }
-    yIy(t, i, e)
+    Kby(t, i, e)
     {
         var s;
         o = ActorSystem_1.ActorSystem.Spawn(UE.StaticMeshActor.StaticClass(); this.ActorTransform, void 0);
@@ -677,9 +677,8 @@ this.CreatureData?.GetPbDataId()], ["Handle", t]);
         o.SetActorHiddenInGame(!1), o.D_SetActorScale3D(t), o.K2_AttachToActor(this.ActorInternal, void 0, 2, e ? 2 : 1, 1, !0), o.D_K2_SetActorRelativeLocation(i, !1, void 0, !0), BaseActorComponent_1.RegisterDebugCube(o), o
     }
 };
-BaseActorComponent.CIy = new Set;
-BaseActorComponent.pIy = !1;
-BaseActorComponent.vIy = void 0;
+BaseActorComponent.jby = new Set, BaseActorComponent.$by = !1;
+BaseActorComponent.Wby = void 0;
 BaseActorComponent = BaseActorComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(1)], BaseActorComponent);
 exports.BaseActorComponent = BaseActorComponent;
 //# sourceMappingURL=BaseActorComponent.js.map

@@ -53,7 +53,7 @@ let RoleBuffComponent = RoleBuffComponent_1 = class RoleBuffComponent extends Ch
     }
     GetFormationBuffComp()
     {
-        if (this.HasBuffAuthority()) return FormationDataController_1.FormationDataController.GetPlayerEntity(ModelManager_1.ModelManager.CreatureModel.GetPlayerId())?.GetComponent(219);
+        if (this.HasBuffAuthority()) return FormationDataController_1.FormationDataController.GetPlayerEntity(ModelManager_1.ModelManager.CreatureModel.GetPlayerId())?.GetComponent(221);
         CombatLog_1.CombatLog.Warn("Buff"; this.Entity, "暂不支持对其它玩家操作编队buff")
     }
     OnInit()
@@ -113,7 +113,7 @@ this.GetDebugName()], ["原因", r]), 0)
                 if (i.some(e => e.Entity === this.Entity))
                     for (const h of i)
                     {
-                        var u = h.Entity?.GetComponent(192);
+                        var u = h.Entity?.GetComponent(193);
                         h.Entity !== this.Entity && u && s.push(u)
                     }
                 var a = e.Id;
@@ -207,6 +207,6 @@ this.GetDebugName()], ["原因", r]), 0)
     }
 };
 RoleBuffComponent.FrozenImmuneTags = [400631093, -2100129479, -1009010563, -1221493771, 1733479717, 855966206, 1918148596, 1918148596];
-RoleBuffComponent = RoleBuffComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(210)], RoleBuffComponent);
+RoleBuffComponent = RoleBuffComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(212)], RoleBuffComponent);
 exports.RoleBuffComponent = RoleBuffComponent;
 //# sourceMappingURL=RoleBuffComponent.js.map

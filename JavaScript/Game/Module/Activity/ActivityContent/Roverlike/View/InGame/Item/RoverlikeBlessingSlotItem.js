@@ -33,11 +33,11 @@ class RoverlikeBlessingSlotItem extends GridProxyAbstract_1.GridProxyAbstract
         var i = this.GetTexture(1);
         o = this.GetSprite(3);
         s = this.GetSprite(0);
-        if (e.Id <= 0) return s.SetUIActive(!1), (n = ActivityControllerHolder_1.ActivityControllerHolder.RoverlikeActivityController?.GetCurrentActivityData()?.GetParamConfig().SlotEmptyIcon.get(e.SlotId)) ? void this.uMy(n, i, o) : (i.SetUIActive(!1), void o.SetUIActive(!1));
+        if (e.Id <= 0) return s.SetUIActive(!1), (n = ActivityControllerHolder_1.ActivityControllerHolder.RoverlikeActivityController?.GetCurrentActivityData()?.GetParamConfig().SlotEmptyIcon.get(e.SlotId)) ? void this.Uwy(n, i, o) : (i.SetUIActive(!1), void o.SetUIActive(!1));
         var n = ConfigManager_1.ConfigManager.RoverlikeConfig.GetBlessConfig(e.Id);
-        n && ((e = ConfigManager_1.ConfigManager.RoverlikeConfig.GetBlessRoleConfig(n.BlessRoleId)) && this.uMy(e.IconPath, i, o); e = ConfigManager_1.ConfigManager.RoverlikeConfig.GetQualityConfig(n.Quality)) && (this.SetSpriteByPath(e.BlessSlotQuality, s, !1); s.SetUIActive(!0))
+        n && ((e = ConfigManager_1.ConfigManager.RoverlikeConfig.GetBlessRoleConfig(n.BlessRoleId)) && this.Uwy(e.IconPath, i, o); e = ConfigManager_1.ConfigManager.RoverlikeConfig.GetQualityConfig(n.Quality)) && (this.SetSpriteByPath(e.BlessSlotQuality, s, !1); s.SetUIActive(!0))
     }
-    uMy(e, t, r)
+    Uwy(e, t, r)
     {
         var i = e.includes("Atlas");
         t.SetUIActive(!i);

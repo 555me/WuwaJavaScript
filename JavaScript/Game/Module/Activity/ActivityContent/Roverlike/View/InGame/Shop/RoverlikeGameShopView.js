@@ -38,7 +38,7 @@ class RoverlikeGameShopView extends RoverlikeActionViewBase_1.RoverlikeActionVie
         {
             e === this.YUv && this.JUv && this.exv(this.JUv)
         };
-        this.YJy = e =>
+        this.IlS = e =>
         {
             this.exv(e), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("RoverRogue_RefreshSuccess")
         };
@@ -101,9 +101,9 @@ class RoverlikeGameShopView extends RoverlikeActionViewBase_1.RoverlikeActionVie
         this.sxv = () =>
         {
             var e = new RoverlikeGameShopGroupItem_1.RoverlikeGameShopGroupItem;
-            return e.BindOnGridSelect(this.ixv), e.BindOnGridsRefreshed(this.prS), e
+            return e.BindOnGridSelect(this.ixv), e.BindOnGridsRefreshed(this.tdS), e
         };
-        this.prS = e =>
+        this.tdS = e =>
         {
             0 !== this.xSf && this.ZUv === e && (e = this.zUv?.GetScrollItemByKey(e)?.GetGridNavigationItem(this.xSf)) && ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationFocusForView(e, !0)
         }
@@ -131,11 +131,11 @@ this.zao.CreateThenShowByActorAsync(this.GetItem(5).GetOwner())]);
     OnStart()
     {
         var e = this.OpenParam;
-        e && (this.exv(e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoverlikeShopInfoUpdate; this.YJy), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPlayerCurrencyChange; this.yUv))
+        e && (this.exv(e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoverlikeShopInfoUpdate; this.IlS), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPlayerCurrencyChange; this.yUv))
     }
     OnBeforeDestroy()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoverlikeShopInfoUpdate; this.YJy), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPlayerCurrencyChange; this.yUv);
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoverlikeShopInfoUpdate; this.IlS), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPlayerCurrencyChange; this.yUv);
         this.JUv = void 0;
         this.xSf = 0;
         this.ZUv = void 0

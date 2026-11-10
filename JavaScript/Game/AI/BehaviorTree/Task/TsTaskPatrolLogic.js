@@ -108,11 +108,11 @@ class TsTaskPatrolLogic extends TsTaskAbortImmediatelyBase_1.default
         this.FrameSeconds = GameSettingsDeviceRender_1.GameSettingsDeviceRender.FrameSeconds;
         this.PatrolLogic = t.AiPatrol;
         this.PatrolConfig = this.PatrolLogic.GetConfig();
-        this.PatrolConfig ? (this.IsMoveFlyingState = this.PatrolConfig.ContainZ; this.Entity = t.CharAiDesignComp.Entity; this.ActorComp = t.CharActorComp; this.MoveComp = this.Entity.GetComponent(50); this.IsMoveFlyingState && this.MoveComp && this.ActorComp?.Actor.KuroSetMovementMode(
+        this.PatrolConfig ? (this.IsMoveFlyingState = this.PatrolConfig.ContainZ; this.Entity = t.CharAiDesignComp.Entity; this.ActorComp = t.CharActorComp; this.MoveComp = this.Entity.GetComponent(51); this.IsMoveFlyingState && this.MoveComp && this.ActorComp?.Actor.KuroSetMovementMode(
         {
             Mode: 5,
             Context: "[TsTaskPatrolLogic.InitComp]"
-        }); this.StateComp = this.Entity.GetComponent(117); this.AnimComp = this.Entity.GetComponent(195); this.PatrolLogic.IsInitialized || this.PatrolLogic.GeneratePatrol(!1); this.IsSplineLoading = !0; this.IsInitComp = !0) : this.Finish(!1)
+        }); this.StateComp = this.Entity.GetComponent(118); this.AnimComp = this.Entity.GetComponent(196); this.PatrolLogic.IsInitialized || this.PatrolLogic.GeneratePatrol(!1); this.IsSplineLoading = !0; this.IsInitComp = !0) : this.Finish(!1)
     }
     ReceiveExecuteAI(t, i)
     {

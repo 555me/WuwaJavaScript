@@ -100,8 +100,8 @@ class TopPanel extends BattleChildViewPanel_1.BattleChildViewPanel
         this.uaC = void 0;
         this.caC = void 0;
         this.$WC = void 0;
-        this.ULy = void 0;
-        this.xLy = void 0;
+        this.kBy = void 0;
+        this.GBy = void 0;
         this.NLv = void 0;
         this.Oze = !1;
         this.Wot = !1;
@@ -348,7 +348,7 @@ this.xF1();
 this.W9a();
 this.yml();
 this.qMl();
-this.nXS();
+this.bcM();
 this.vO_();
 this.jL1();
 this.paC();
@@ -356,7 +356,7 @@ this.art();
 this.Jom();
 this.eGm();
 this.KWC();
-this.BLy()]);
+this.qBy()]);
         this.Ntt();
         this.PNf?.CollapseToDefault();
         this.NLv = new BattleTopPanelHookCenter_1.BattleTopPanelHookCenter, await this.NLv.OnInitAsync(this)
@@ -387,7 +387,7 @@ this.BLy()]);
         this.zom?.ShowBattleVisibleChildView();
         this.bqm?.ShowBattleVisibleChildView();
         this.$WC?.ShowBattleVisibleChildView();
-        this.ULy?.ShowBattleVisibleChildView();
+        this.kBy?.ShowBattleVisibleChildView();
         this.Oze && !this.Qet.GetActive() && this.Qet.RefreshButtonState();
         this.NLv?.OnShow(this)
     }
@@ -411,7 +411,7 @@ this.BLy()]);
         this.zom?.HideBattleVisibleChildView();
         this.bqm?.HideBattleVisibleChildView();
         this.$WC?.HideBattleVisibleChildView();
-        this.ULy?.HideBattleVisibleChildView();
+        this.kBy?.HideBattleVisibleChildView();
         this.NLv?.OnHide(this)
     }
     Ntt()
@@ -563,7 +563,7 @@ this.BLy()]);
     {
         var t = HonamiStoryUtil_1.HonamiStoryUtil.CheckInHonamiStoryDungeon();
         i = ModelManager_1.ModelManager.FlagChallengeBattleModel?.IsInFlagChallengeDungeon ?? !1;
-        t ? this._Qd() : i ? this.vaC() : this.WWC() ? this.QWC() : ModelManager_1.ModelManager.RecallQuestModel.IsInRecallInstance() ? this.kLy() : this.Ftt();
+        t ? this._Qd() : i ? this.vaC() : this.WWC() ? this.QWC() : ModelManager_1.ModelManager.RecallQuestModel.IsInRecallInstance() ? this.OBy() : this.Ftt();
         this.NLv?.OnRefresh(this)
     }
     _Qd()
@@ -599,7 +599,7 @@ this.BLy()]);
         this.Yet.SetOtherHide(!t);
         this.fDn.SetOtherHide(!t)
     }
-    kLy()
+    OBy()
     {
         this.Het.forEach(t =>
         {
@@ -609,9 +609,9 @@ this.BLy()]);
         this.Wet?.SetOtherHide(!1);
         this.Jet?.SetOtherHide(!1);
         this.Xet?.SetOtherHide(!1);
-        this.xLy?.SetOtherHide(!1);
-        this.ULy?.SetVisible(0, !0);
-        this.ULy?.ShowBattleVisibleChildView(!0)
+        this.GBy?.SetOtherHide(!1);
+        this.kBy?.SetVisible(0, !0);
+        this.kBy?.ShowBattleVisibleChildView(!0)
     }
     async Stt()
     {
@@ -658,7 +658,7 @@ this.BLy()]);
         i = this.GetItem(6);
         i = await this.Vtt(i, t, void 0, !0);
         i.BindOnClicked(this._tt);
-        this.xLy = i
+        this.GBy = i
     }
     async eGm()
     {
@@ -702,7 +702,7 @@ this.BLy()]);
         var t = this.GetItem(15);
         this.zet = await this.NewDynamicChildViewAsync(t.GetOwner(), SilentAreaInfoView_1.SilentAreaView)
     }
-    async nXS()
+    async bcM()
     {
         var t = this.GetItem(24);
         this.PNf = await this.NewDynamicChildViewByResourceId(t, "UiItem_RewardList", RewardListView_1.RewardListView)
@@ -921,10 +921,10 @@ this.BLy()]);
         this.caC.SetGetOtherHideCallCall(this.gaC);
         this.caC.SetOtherHide(this.gaC())
     }
-    async BLy()
+    async qBy()
     {
         var t;
-        ModelManager_1.ModelManager.RecallQuestModel.IsInRecallInstance() && void 0 === this.ULy && (t = this.GetItem(40); this.ULy = new RecallTopPanel_1.RecallTopPanel, await this.ULy.NewByRootActorAsync(t.GetOwner()))
+        ModelManager_1.ModelManager.RecallQuestModel.IsInRecallInstance() && void 0 === this.kBy && (t = this.GetItem(40); this.kBy = new RecallTopPanel_1.RecallTopPanel, await this.kBy.NewByRootActorAsync(t.GetOwner()))
     }
     async KWC()
     {

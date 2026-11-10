@@ -18,7 +18,7 @@ class TsAnimNotifyRoleSitDown extends TsAnimNotifyBase_1.default
         {
             var s = e.CharacterActorComponent.Entity.GetComponent(31);
             if (s) return s.DoSitDownAction(), !0;
-            s = e.CharacterActorComponent.Entity.GetComponent(101);
+            s = e.CharacterActorComponent.Entity.GetComponent(102);
             s?.CurrentChairEntity && s.DoSitDownAction(s.CurrentChairEntity)
         }
         return !0

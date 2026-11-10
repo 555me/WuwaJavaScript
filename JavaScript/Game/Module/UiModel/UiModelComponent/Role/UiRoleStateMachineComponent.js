@@ -30,11 +30,11 @@ let UiRoleStateMachineComponent = class UiRoleStateMachineComponent extends UiMo
         this.vBr = !1;
         this.MBr = !1;
         this.EBr = !1;
-        this.a6y = !1;
+        this.YQy = !1;
         this.OnRoleMeshLoadComplete = () =>
         {
             this.SBr();
-            this.h6y();
+            this.zQy();
             this.m8()
         }
     }
@@ -61,18 +61,18 @@ let UiRoleStateMachineComponent = class UiRoleStateMachineComponent extends UiMo
     }
     SetInstantAttributeBlend(e)
     {
-        this.a6y = e;
-        this.h6y()
+        this.YQy = e;
+        this.zQy()
     }
     m8()
     {
         var e;
         2 === this.ywr.GetModelLoadState() && (e = this.n$t.MainMeshComponent; this.n$t.GetAnimInstanceFromSkeletalMesh(e)?.SetState(this.Ndo; this.vBr; this.EBr; this.MBr))
     }
-    h6y()
+    zQy()
     {
         var e;
-        2 === this.ywr.GetModelLoadState() && (e = this.n$t.MainMeshComponent; this.n$t.GetAnimInstanceFromSkeletalMesh(e)?.SetInstantAttributeBlend(this.a6y))
+        2 === this.ywr.GetModelLoadState() && (e = this.n$t.MainMeshComponent; this.n$t.GetAnimInstanceFromSkeletalMesh(e)?.SetInstantAttributeBlend(this.YQy))
     }
     SBr()
     {

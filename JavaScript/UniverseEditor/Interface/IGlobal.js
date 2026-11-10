@@ -1,102 +1,8 @@
 "use strict";
-Object.defineProperty(exports, "__esModule",
-{
-    value: !0
-});
-exports.globalConfigTemp = exports.globalConfig = exports.BRANCH_EXTENSIONS_DIR = exports.USE_TEMP_PATH = exports.GLOBAL_CONFIG_PATH = void 0;
-const Init_1 = require("./Init");
 
 function getGlobalConfig()
 {
-    return (0, Init_1.isUe5)() ?
-    {
-        ActionConfigPath: "Content/Data/Json/Action.json",
-        ComponentConfigPath: "Content/Data/Json/Component.json",
-        EntityConfigPath: "Content/Data/Json/Entity.json",
-        BlueprintConfigPath: "Content/Data/Json/Blueprint.json",
-        EntityStateConfigPath: "Content/Data/Json/EntityState.json",
-        EntityOwnerConfigPath: "Content/Data/Json/EntityOwner.json",
-        ChildEntityOwnerConfigPath: "Content/Data/Json/ChildEntityOwner.json",
-        EntityFixProcessorPath: "Content/Data/Json/EntityFixProcessor.json",
-        AlwaysLoadEntityConfigPath: "Content/Data/Json/AlwaysLoadEntity.json",
-        LevelsConfigPath: "Content/Data/Json/Level.json",
-        SubWpMapConfigPath: "Content/Data/Json/SubWpMap.json",
-        LevelsDir: "Content/Data/Levels",
-        LevelsDataDir: "Content/Data/LevelsData",
-        TemplateDir: "Content/Data/Template",
-        TemplateConfigPath: "Content/Data/Json/Template.json",
-        PrefabDir: "Content/Data/Prefab",
-        BundleDir: "Content/Data/Bundle",
-        PrefabConfigPath: "Content/Data/Json/PrefabConfig.json",
-        EntityDataConfigPath: "Content/Data/Json/EntityData.json",
-        TypeScriptRoot: "TypeScript",
-        CsvFileDir: "Content/Data/Tables",
-        FlowListDir: "Content/Data/FlowList",
-        QuestListDir: "Content/Data/QuestList",
-        QuestListExportDir: "Content/Data/ExportQuestList",
-        LevelPlayListDir: "Content/Data/LevelPlayList",
-        LevelPlayListExportDir: "Content/Data/ExportLevelPlayList",
-        DynamicLevelPlayListExportDir: "Content/Data/ExportDynamicLevelPlayList",
-        TwoDimensionLevelListDir: "Content/Data/TowDimensionLevelList",
-        DangoBrawlObjectTemplateDir: "Content/Data/DangoBrawlObjectTemplate",
-        MarbleLevelConfigPath: "Content/Data/Json/MarbleLevel.json",
-        DangoBrawlLevelConfigPath: "Content/Data/Json/DangoBrawlLevel.json",
-        DangoBrawlObjectTemplateConfigPath: "Content/Data/Json/DangoBrawlObjectTemplate.json",
-        FunctionalTestDir: "Content/Data/FunctionalTest",
-        FlowTemplateConfigPath: "Content/Data/Json/FlowTemplate.json",
-        FlowTemplateCameraDir: "Content/Data/FlowTemplateCamera",
-        FlowTemplateCameraConfigPath: "Content/Data/Json/FlowTemplateCamera.json",
-        FlowTemplateCameraConfgSourcePath: "Content/Data/FlowTemplateCamera/FlowTemplateCamera.json",
-        GlobalVarConfigPath: "Content/Data/Json/GlobalVar.json",
-        SystemVarConfigPath: "Content/Data/Json/SystemVar.json",
-        VehicleRidingRolesConfigPath: "Content/Data/Json/VehicleRidingRoles.json",
-        GridItemShapeConfigPath: "Content/Data/Json/GridItemShapeConfigPath.json",
-        OccupationConfigPath: "Content/Data/Json/Occupation.json",
-        OccupiedExportPath: "Content/Data/Json/OccupiedExport.json",
-        InteractOptionConfigPath: "Content/Data/InteractOption.json",
-        AreaEntitiesPath: "Content/Data/Json/AreaEntitiesPath.json",
-        BtConfigPath: "Content/Data/Json/BtConfig.json",
-        MontageConfigPath: "Content/Data/Json/MontageConfig.json",
-        AbpMontageConfigPath: "Content/Data/Json/AbpMontageConfig.json",
-        AbpOverlayMontageConfigPath: "Content/Data/Json/AbpOverlayMontageConfig.json",
-        AbpStateConfigPath: "Content/Data/Json/AbpStateConfig.json",
-        FaceExpressionConfigPath: "Content/Data/Json/FaceExpressionConfig.json",
-        AoiGroupPath: "Content/Data/Json/AoiGroupPath.json",
-        EntityPerformanceDataPath: "Content/Data/Json/EntityPerformanceData.json",
-        ActorRefConfigPath: "Content/Data/Json/ActorRefConfig.json",
-        AoiDefineDataPath: "Content/Data/Json/AoiDefine.json",
-        EditorStartConfig: "Content/Data/Json/EditorStartConfig.json",
-        BubbleConfigPath: "Content/Data/Json/BubbleConfig.json",
-        LevelEntityVoxelPath: "Content/Data/Json/LevelEntityVoxel.json",
-        TidTextTempPath: "",
-        AudioStatePath: "",
-        PlotHandBookPath: "Content/Data/Json/PlotHandBook.json",
-        PlotPositionPath: "Content/Data/Json/PlotPosition.json",
-        TextLibraryDir: "Content/Data/Tables",
-        EnrichmentArea: "Content/Data/Json/EnrichmentArea.json",
-        BrokenRockConfig: "Content/Data/Json/BrokenRockConfig.json",
-        FishingRouletteConfig: "Content/Data/Json/FishingRouletteConfig.json",
-        AreaQuestTracking: "Content/Data/Json/AreaQuestTracking.json",
-        LevelBuildingGrids: "Content/Data/Json/LevelBuildingGrids.json",
-        GlobalFixConfigPath: "Content/Data/Json/GlobalFixConfig.json",
-        AreaFunctionConfigPath: "Content/Data/Json/AreaFunctionConfig.json",
-        DynamicSpawnMonsterRandomPoolConfigPath: "Content/Data/Json/DynamicSpawnMonsterRandomPoolConfig.json",
-        EntityCustomPrimitiveData: "Content/Data/Json/EntityCustomPrimitiveData.json",
-        AnimalStandbyTagPath: "Content/Data/Json/AnimalStandbyTag.json",
-        AnsPerformDataPath: "Content/Data/Json/AnsPerformData.json",
-        RoadZonePath: "Content/Data/Json/RoadZone.json",
-        UltraLeaveRadiusLevelPlayPath: "Content/Data/Json/UltraLeaveRadiusLevelPlay.json",
-        AreaTeleportPath: "Content/Data/Json/AreaTeleportData.json",
-        SeqAreaPath: "Content/Data/Json/SeqAreaData.json",
-        DungeonAreaOwnerDataPath: "Content/Data/Json/DungeonAreaOwnerData.json",
-        DungeonAreaReachableDataPath: "Content/Data/Json/DungeonAreaReachableData.json",
-        TimeSchedulePath: "Content/Data/Json/TimeSchedule.json",
-        AiBehaviorTreePath: "Content/Data/Json/AiBehaviorTree.json",
-        RecallDataConfigPath: "Content/Data/Json/RecallData.json",
-        CombatOperationCaptureDir: "Content/Data/CombatOperationCapture",
-        RecallEntityConfigPath: "Content/Data/Json/RecallEntityConfig.json"
-    } :
-    {
+    return {
         FlowListDir: "../Config/Raw/Tables/k.可视化编辑/j.剧情",
         QuestListDir: "../Config/Raw/Tables/k.可视化编辑/r.任务",
         LevelPlayListDir: "../Config/Raw/Tables/k.可视化编辑/w.玩法",
@@ -192,10 +98,17 @@ function getGlobalConfig()
         TimeSchedulePath: "../Config/Raw/Tables/k.可视化编辑/__Temp__/Json/TimeSchedule.json",
         AiBehaviorTreePath: "../Config/Raw/Tables/k.可视化编辑/__Temp__/Json/AiBehaviorTree.json",
         RecallDataConfigPath: "../Config/Raw/Tables/k.可视化编辑/__Temp__/Json/RecallData.json",
-        RecallEntityConfigPath: "../Config/Raw/Tables/k.可视化编辑/__Temp__/Json/RecallEntityConfig.json"
+        RecallEntityConfigPath: "../Config/Raw/Tables/k.可视化编辑/__Temp__/Json/RecallEntityConfig.json",
+        DarkTideSpotPlanDir: "../Config/Raw/Tables/k.可视化编辑/s.随机点位规划/h.黑潮随机玩法点位",
+        DarkTideSpotPlanPath: "../Config/Raw/Tables/k.可视化编辑/__Temp__/Json/DarkTideSpotPlan.json"
     }
 }
-exports.GLOBAL_CONFIG_PATH = (0, Init_1.isUe5)() ? "Content/Aki/Data/Json/Global.json" : "../Config/Raw/Tables/k.可视化编辑/Global.json";
+Object.defineProperty(exports, "__esModule",
+{
+    value: !0
+});
+exports.globalConfigTemp = exports.globalConfig = exports.BRANCH_EXTENSIONS_DIR = exports.USE_TEMP_PATH = exports.GLOBAL_CONFIG_PATH = void 0;
+exports.GLOBAL_CONFIG_PATH = "../Config/Raw/Tables/k.可视化编辑/Global.json";
 exports.USE_TEMP_PATH = "../Config/Raw/Tables/k.可视化编辑/__Temp__/UseTemp";
 exports.BRANCH_EXTENSIONS_DIR = "../Config/Raw/Tables/k.可视化编辑/b.BranchExtensions";
 exports.globalConfig = getGlobalConfig();
@@ -291,6 +204,8 @@ exports.globalConfigTemp = {
     DynamicLevelPlayListExportDir: "Content/Aki/UniverseEditorConfig/DynamicLevelPlay",
     RecallDataConfigPath: "Content/Aki/UniverseEditorConfig/Json/RecallData.json",
     CombatOperationCaptureDir: "Content/Aki/UniverseEditorConfig/CombatOperationCapture",
-    RecallEntityConfigPath: "Content/Aki/UniverseEditorConfig/Json/RecallEntityConfig.json"
+    RecallEntityConfigPath: "Content/Aki/UniverseEditorConfig/Json/RecallEntityConfig.json",
+    DarkTideSpotPlanDir: "Content/Aki/UniverseEditorConfig/DarkTideSpotPlan",
+    DarkTideSpotPlanPath: "Content/Aki/UniverseEditorConfig/Json/DarkTideSpotPlan.json"
 };
 //# sourceMappingURL=IGlobal.js.map

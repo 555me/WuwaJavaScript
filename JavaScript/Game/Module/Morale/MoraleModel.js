@@ -378,7 +378,7 @@ class MoraleModel extends ModelBase_1.ModelBase
     }
     GetBattleIsShowBuff()
     {
-        return !!(FormationDataController_1.FormationDataController.GetPlayerEntity(ModelManager_1.ModelManager.CreatureModel.GetPlayerId())?.GetComponent(219))?.HasBuff(this.GamePlayFinishTeamBuffId)
+        return !!(FormationDataController_1.FormationDataController.GetPlayerEntity(ModelManager_1.ModelManager.CreatureModel.GetPlayerId())?.GetComponent(221))?.HasBuff(this.GamePlayFinishTeamBuffId)
     }
     CheckSumLevelChanged(e, t)
     {

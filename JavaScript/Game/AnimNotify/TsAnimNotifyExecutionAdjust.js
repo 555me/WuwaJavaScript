@@ -30,7 +30,7 @@ class TsAnimNotifyExecutionAdjust extends TsAnimNotifyBase_1.default
         e = e.GetOwner();
         if (e instanceof TsBaseCharacter_1.default)
         {
-            var i = e.CharacterActorComponent.Entity.GetComponent(58);
+            var i = e.CharacterActorComponent.Entity.GetComponent(59);
             if (i)
             {
                 i = i.PendingCaughtList.get(this.CaughtId);

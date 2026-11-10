@@ -119,7 +119,7 @@ let RoleSceneInteractComponent = RoleSceneInteractComponent_1 = class RoleSceneI
                     this.ExploreComponent.SendHookMovePushProxy(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 80, "SendHookTargetRequest", ["SyncEnabled";
 this.SyncEnabled], ["SkillId", t]), !notSendHookLockPointSkillIds.has(t) && this.SyncEnabled && (ModelManager_1.ModelManager.ExploreModel.CompositeExploreSkillSession.TryCleanStaleCompositeSession(t, "Character", "(角色)技能开始时检测到残留会话"), (e = ModelManager_1.ModelManager.ExploreModel.CompositeExploreSkillSession.ActiveCompositeSession) && e.Config.ExitSkillId === t && e.EnterSent ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 80, "(角色)复合探索技能: 跳过SendHookTargetRequest, Enter已由入口技能发送", ["SkillId", t], ["CompositeName", e.Config.Name]) : this.ExploreComponent?.SendHookTargetRequestProxy(i.Point, () =>
                     {
-                        var t = this.Entity.GetComponent(45);
+                        var t = this.Entity.GetComponent(46);
                         this.SetIsHookEndByInterrupt(!0);
                         for (const e of GrapplingHookPointDefine_1.updateTargetSkillIds) t.EndSkill(e, "(角色)探索组件请求服务器返回错误码");
                         Log_1.Log.CheckError() && Log_1.Log.Error("Character", 80, "(角色)探索组件请求服务器返回错误码", ["EntityConfigId", i.Point.EntityConfigId])
@@ -148,7 +148,7 @@ this.SyncEnabled], ["SkillId", e]), i.Point.ChangeHookPointState(0); this.SyncEn
         {
             if (e.Id === this.CurrentInteractingTarget?.Point.Entity.Id)
             {
-                var i = this.Entity.GetComponent(45);
+                var i = this.Entity.GetComponent(46);
                 this.SetIsHookEndByInterrupt(!0);
                 for (const n of GrapplingHookPointDefine_1.updateTargetSkillIds) i.EndSkill(n, "CurrentTarget is Remove");
                 Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 32, "钩锁点在勾的时候被删除，请检查配置", ["PbDataId", e.Entity.GetComponent(0)?.GetPbDataId()])
@@ -167,8 +167,8 @@ this.SyncEnabled], ["SkillId", e]), i.Point.ChangeHookPointState(0); this.SyncEn
     {
         return super.OnStart();
         this.ActorComp = this.Entity.GetComponent(3);
-        this.ExploreComponent = this.Entity.GetComponent(61);
-        this.Lie = this.Entity.GetComponent(225);
+        this.ExploreComponent = this.Entity.GetComponent(62);
+        this.Lie = this.Entity.GetComponent(227);
         this.Mkg = this.ActorComp.IsRoleAndCtrlByMe;
         this.Mkg ? (this.Lie.ListenForTagAddOrRemove(283451623, (t, e) =>
         {
@@ -281,12 +281,12 @@ this.Gfg], ["Reason", t]);
         for (const E of GrapplingHookPointComponent_1.GrapplingHookPointComponent.PlayerDetectableHookPoints)
             if (!E.Entity.GetComponent(0)?.GetRemoveState() && E.CheckCondition() && E.WasRecentlyRenderOnScreen() && this.x1h(E.MatchRoleOption) && !E.IsInCd)
             {
-                var c = E.Entity.GetComponent(150);
+                var c = E.Entity.GetComponent(151);
                 if (!(E.DisableInBornState && c?.IsInState(0) || c?.IsInState(3) || E.IsHookDisabled || E === this.CurrentInteractingTarget?.Point && 0 === this.CurrentInteractingTarget.PortalPairId && this.CurrentInteractingTarget.PortalA2B))
                 {
                     if (E.UseRangeComponent)
                     {
-                        if (!E.Entity.GetComponent(94)?.IsOverlappingPlayer())
+                        if (!E.Entity.GetComponent(95)?.IsOverlappingPlayer())
                         {
                             BaseSceneInteractComponent_1.HookPointUtils.HookPointSetDelete(this.eKs, E);
                             continue
@@ -329,9 +329,9 @@ this.Gfg], ["Reason", t]);
         if (!t) return [!1, void 0];
         var n = ModelManager_1.ModelManager.PortalModel.GetPortal(t);
         if (!n || !n.Portal1Enable || !n.Portal2Enable) return [!1, void 0];
-        var s = ModelManager_1.ModelManager.CreatureModel?.GetEntity(t)?.Entity?.GetComponent(236);
+        var s = ModelManager_1.ModelManager.CreatureModel?.GetEntity(t)?.Entity?.GetComponent(238);
         if (!s) return [!1, void 0];
-        var o = ModelManager_1.ModelManager.CreatureModel?.GetEntity(s.GetPairCreatureDataId())?.Entity?.GetComponent(236);
+        var o = ModelManager_1.ModelManager.CreatureModel?.GetEntity(s.GetPairCreatureDataId())?.Entity?.GetComponent(238);
         if (!o) return [!1, void 0];
         this.chh.FromUeTransform(e ? n.PortalWorldTransform1 : n.PortalWorldTransform2);
         var h = this.chh;
@@ -354,7 +354,7 @@ this.Gfg], ["Reason", t]);
         for (const d of GrapplingHookPointComponent_1.GrapplingHookPointComponent.PlayerDetectableHookPoints)
             if (!d.Entity.GetComponent(0)?.GetRemoveState() && d.CheckCondition() && d.WasRecentlyRenderOnScreen() && this.x1h(d.MatchRoleOption) && !d.IsInCd)
             {
-                var M = d.Entity.GetComponent(150);
+                var M = d.Entity.GetComponent(151);
                 if (!(d.DisableInBornState && M?.IsInState(0) || M?.IsInState(3) || "FixedPointHook" !== d.GetHookInteractType() || d.IsHookDisabled || d === this.CurrentInteractingTarget?.Point && t === this.CurrentInteractingTarget.PortalPairId && e === this.CurrentInteractingTarget.PortalA2B))
                 {
                     M = Vector_1.Vector.DistSquared(d.HookLocation, c);
@@ -436,7 +436,7 @@ this.Gfg], ["Reason", t]);
     {
         if (ModelManager_1.ModelManager.SunSpiritModel?.GetIsSunSpiritEnable())
         {
-            if (this.NextLegal && this.NextTarget) return (n = this.NextTarget.Point.Entity.GetComponent(356))?.Valid && n.GetCanBeWatchSelect() ? n : void 0;
+            if (this.NextLegal && this.NextTarget) return (n = this.NextTarget.Point.Entity.GetComponent(358))?.Valid && n.GetCanBeWatchSelect() ? n : void 0;
             if (this.bsr)
             {
                 var n = ModelManager_1.ModelManager.CameraModel?.MainModel.CurrentCameraActor;
@@ -459,12 +459,12 @@ this.Gfg], ["Reason", t]);
                     for (const I of GrapplingHookPointComponent_1.GrapplingHookPointComponent.PlayerDetectableHookPoints)
                         if ("SunSpiritLauncher" === I.GetHookInteractType() && !I.Entity.GetComponent(0)?.GetRemoveState())
                         {
-                            var l = I.Entity.GetComponent(356);
-                            if (l?.Valid && l.GetCanBeWatchSelect() && I.WasRecentlyRenderOnScreen() && this.x1h(I.MatchRoleOption) && !I.Entity.GetComponent(150)?.IsInState(3) && !I.IsHookDisabled)
+                            var l = I.Entity.GetComponent(358);
+                            if (l?.Valid && l.GetCanBeWatchSelect() && I.WasRecentlyRenderOnScreen() && this.x1h(I.MatchRoleOption) && !I.Entity.GetComponent(151)?.IsInState(3) && !I.IsHookDisabled)
                             {
                                 if (I.UseRangeComponent)
                                 {
-                                    if (!I.Entity.GetComponent(94)?.IsOverlappingPlayer()) continue
+                                    if (!I.Entity.GetComponent(95)?.IsOverlappingPlayer()) continue
                                 }
                                 else if (Vector_1.Vector.DistSquared(I.TriggerLocation, c) > I.NormalHookMaxRadiusSquared) continue;
                                 var m;
@@ -481,7 +481,7 @@ this.Gfg], ["Reason", t]);
     {
         if (this.Lie?.HasTag(-1009010563) && !(0 <= this.CurrentPathwayIndex && this.CurrentPathwayIndex + 1 < this.CurrentPathways.length))
         {
-            var t = this.Entity.GetComponent(45);
+            var t = this.Entity.GetComponent(46);
             for (const e of GrapplingHookPointDefine_1.updateTargetSkillIds) t.EndSkill(e, "Portal Stop skill (fix hook without portal)");
             Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 40, "没有透过传送门勾取钩锁点，但勾的过程中穿过传送门，请检查钩锁点是否离传送门过近", ["PbDataId";
 this.CurrentInteractingTarget?.Point.Entity.GetComponent(0)?.GetPbDataId()])
@@ -530,7 +530,7 @@ this.CurrentInteractingTarget?.Point.Entity.GetComponent(0)?.GetPbDataId()])
         c = s * s;
         let l = !0;
         for (const C of GrapplingHookPointComponent_1.GrapplingHookPointComponent.PlayerDetectableHookPoints)
-            if (!C.Entity.GetComponent(0)?.GetRemoveState() && C.CheckHookEnableCondition() && C.WasRecentlyRenderOnScreen() && !C.IsInCd && !C.Entity.GetComponent(150)?.IsInState(3) && (C !== this.CurrentInteractingTarget?.Point || 0 !== this.CurrentInteractingTarget.PortalPairId || !this.CurrentInteractingTarget.PortalA2B))
+            if (!C.Entity.GetComponent(0)?.GetRemoveState() && C.CheckHookEnableCondition() && C.WasRecentlyRenderOnScreen() && !C.IsInCd && !C.Entity.GetComponent(151)?.IsInState(3) && (C !== this.CurrentInteractingTarget?.Point || 0 !== this.CurrentInteractingTarget.PortalPairId || !this.CurrentInteractingTarget.PortalA2B))
             {
                 var m = this.$Ws;
                 if (C.HookLocation.Subtraction(t, m), e.RotateVector(m, m), !(m.X <= 0 || m.X > i))
@@ -555,7 +555,7 @@ this.CurrentInteractingTarget?.Point.Entity.GetComponent(0)?.GetPbDataId()])
     {
         if (t)
         {
-            var o = e.Entity.GetComponent(222)?.Owner;
+            var o = e.Entity.GetComponent(224)?.Owner;
             if (!o) return !0;
             var h = e.IsIgnorePlayerCollision;
             for (let n = 0; n < s.Actors.Num(); n++)
@@ -588,13 +588,13 @@ this.CurrentInteractingTarget?.Point.Entity.GetComponent(0)?.GetPbDataId()])
     }
     SetDataFromOldRole(t)
     {
-        t = t.Entity.GetComponent(112);
+        t = t.Entity.GetComponent(113);
         this.uSf = t.uSf
     }
 };
 RoleSceneInteractComponent.f7r = !1;
 RoleSceneInteractComponent.TraceDebug = !1;
 RoleSceneInteractComponent.DebugLog = !1;
-RoleSceneInteractComponent = RoleSceneInteractComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(112)], RoleSceneInteractComponent);
+RoleSceneInteractComponent = RoleSceneInteractComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(113)], RoleSceneInteractComponent);
 exports.RoleSceneInteractComponent = RoleSceneInteractComponent;
 //# sourceMappingURL=RoleSceneInteractComponent.js.map

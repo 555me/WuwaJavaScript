@@ -28,7 +28,7 @@ class FormationRoleSlot extends FormationSlotBase_1.FormationSlotBase
         this.mOv = 0;
         this.j5t = !1;
         this.fOv = void 0;
-        this.LuM = void 0;
+        this.VPM = void 0;
         this.N5t = void 0;
         this.O5t = void 0;
         this.k5t = void 0;
@@ -71,17 +71,17 @@ this.OnClickChooseButton]]
     }
     OnDragShowProgress(t)
     {
-        this.vPy();
+        this.T2y();
         this.GetItem(39).SetUIActive(!1);
         this.NLg?.SetBarFill(t)
     }
     OnDragShowEnd()
     {
-        this.vPy();
+        this.T2y();
         this.GetItem(39).SetUIActive(!1);
         this.NLg?.SetBarFill(0)
     }
-    vPy()
+    T2y()
     {
         this.sHg && (this.oHg?.StopCurrentSequence(); this.nHg?.PlaySequencePurely("CircleOut"); this.sHg = !1)
     }
@@ -280,15 +280,15 @@ this.OnClickChooseButton]]
             {
                 case Protocol_1.Aki.Protocol.G5s.Proto_Selecting:
                     this.SOv(3);
-                    this.LuM !== i && this.SPe.PlayLevelSequenceByName("Connecting");
-                    this.LuM = i;
+                    this.VPM !== i && this.SPe.PlayLevelSequenceByName("Connecting");
+                    this.VPM = i;
                     break;
                 case Protocol_1.Aki.Protocol.G5s.CTs:
-                    this.fOv.IsHost ? this.SOv(1) : (this.SOv(5); this.LuM !== i && this.SPe.PlayLevelSequenceByName("Match"); this.LuM = i);
+                    this.fOv.IsHost ? this.SOv(1) : (this.SOv(5); this.VPM !== i && this.SPe.PlayLevelSequenceByName("Match"); this.VPM = i);
                     break;
                 default:
                     this.SOv(this.ConfigId ? 1 : 0);
-                    this.LuM = Protocol_1.Aki.Protocol.G5s.Proto_Wait
+                    this.VPM = Protocol_1.Aki.Protocol.G5s.Proto_Wait
             }
         }
         else this.SOv(this.ConfigId ? 1 : 0)

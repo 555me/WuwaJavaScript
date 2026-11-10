@@ -47,7 +47,7 @@ let MonsterDeathComponent = class MonsterDeathComponent extends BaseDeathCompone
             this.ClearDeathTasks();
             this.Xte?.Valid && (this.Xte.AddTag(1963731483); this.Xte.AddTag(-208062360));
             this.Entity.Disable("[DeathComponent.SetActive] 死亡隐藏");
-            this.Entity.GetComponent(49)?.CancelForceDisableAnimOptimization(6), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DropItemStarted; this.Entity?.Id), ControllerHolder_1.ControllerHolder.CreatureController.DelayRemoveEntityFinished(this.Entity)
+            this.Entity.GetComponent(50)?.CancelForceDisableAnimOptimization(6), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DropItemStarted; this.Entity?.Id), ControllerHolder_1.ControllerHolder.CreatureController.DelayRemoveEntityFinished(this.Entity)
         };
         this.zpe = () =>
         {
@@ -56,7 +56,7 @@ let MonsterDeathComponent = class MonsterDeathComponent extends BaseDeathCompone
     }
     OnInit()
     {
-        return this.Xte = this.Entity.CheckGetComponent(225), !0
+        return this.Xte = this.Entity.CheckGetComponent(227), !0
     }
     OnStart()
     {
@@ -71,7 +71,7 @@ let MonsterDeathComponent = class MonsterDeathComponent extends BaseDeathCompone
     }
     ExecuteDeath(e)
     {
-        return !!super.ExecuteDeath(e) && (SceneTeamController_1.SceneTeamController.EmitEvent(this.Entity, EventDefine_1.EEventName.CharOnRoleDeadBefore); this.Entity.GetComponent(192)?.RemoveBuffByEffectType(36, "实体死亡移除冰冻buff"); this.Xte.AddTag(1008164187); this.Entity.GetComponent(198)?.DetachFromHost(!0, !1, !1); this.Entity.GetComponent(45)?.StopAllSkills("MonsterDeathComponent.ExecuteDeath"); this.Entity.GetComponent(117)?.ResetCharState(); this.Entity.GetComponent(192)?.RemoveAllDurationBuffs("实体死亡清理持续型buff"); this.Xte?.HasTag(563345536) && (this.Entity.GetComponent(1)?.Owner)?.SetActorEnableCollision(!1); this.PlayDeathAnimation(e); this.Bml(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CharOnRoleDead; this.Entity.Id), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf), !0)
+        return !!super.ExecuteDeath(e) && (SceneTeamController_1.SceneTeamController.EmitEvent(this.Entity, EventDefine_1.EEventName.CharOnRoleDeadBefore); this.Entity.GetComponent(193)?.RemoveBuffByEffectType(36, "实体死亡移除冰冻buff"); this.Xte.AddTag(1008164187); this.Entity.GetComponent(199)?.DetachFromHost(!0, !1, !1); this.Entity.GetComponent(46)?.StopAllSkills("MonsterDeathComponent.ExecuteDeath"); this.Entity.GetComponent(118)?.ResetCharState(); this.Entity.GetComponent(193)?.RemoveAllDurationBuffs("实体死亡清理持续型buff"); this.Xte?.HasTag(563345536) && (this.Entity.GetComponent(1)?.Owner)?.SetActorEnableCollision(!1); this.PlayDeathAnimation(e); this.Bml(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CharOnRoleDead; this.Entity.Id), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf), !0)
     }
     PlayDeathAnimation(i)
     {
@@ -79,7 +79,7 @@ let MonsterDeathComponent = class MonsterDeathComponent extends BaseDeathCompone
         {
             if (!this.xzd() && !this.TryPlayDeathMontageWithTag(this.OnDeathEnded, i, !0))
             {
-                var e = this.Entity.GetComponent(117)?.PositionState;
+                var e = this.Entity.GetComponent(118)?.PositionState;
                 if (e === CharacterUnifiedStateTypes_1.ECharPositionState.Water) this.PlayDeathMontageWithType(1; this.OnDeathEnded, i, !0);
                 else
                 {
@@ -141,6 +141,6 @@ let MonsterDeathComponent = class MonsterDeathComponent extends BaseDeathCompone
         }
     }
 };
-MonsterDeathComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(201)], MonsterDeathComponent);
+MonsterDeathComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(203)], MonsterDeathComponent);
 exports.MonsterDeathComponent = MonsterDeathComponent;
 //# sourceMappingURL=MonsterDeathComponent.js.map

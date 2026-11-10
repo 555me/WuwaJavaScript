@@ -60,9 +60,9 @@ let CharacterFollowComponent = class CharacterFollowComponent extends EntityComp
     OnStart()
     {
         return this.u1t = this.Entity.GetComponent(0);
-        this.oRe = this.Entity.GetComponent(195);
+        this.oRe = this.Entity.GetComponent(196);
         this.ActorComp = this.Entity.GetComponent(3);
-        this.cBe = this.Entity.GetComponent(44), !0
+        this.cBe = this.Entity.GetComponent(45), !0
     }
     OnActivate()
     {
@@ -74,7 +74,7 @@ let CharacterFollowComponent = class CharacterFollowComponent extends EntityComp
     }
     zCg(t)
     {
-        this.YCg = t, 0 !== this.YCg && (t = EntitySystem_1.EntitySystem.Get(this.YCg)?.GetComponent(107)) && this.Entity.GetComponent(45)?.ResetRoleGrowComponent(t)
+        this.YCg = t, 0 !== this.YCg && (t = EntitySystem_1.EntitySystem.Get(this.YCg)?.GetComponent(108)) && this.Entity.GetComponent(46)?.ResetRoleGrowComponent(t)
     }
     GetRoleActor()
     {
@@ -100,7 +100,7 @@ let CharacterFollowComponent = class CharacterFollowComponent extends EntityComp
     RemoveFromAttributeHolder()
     {
         var t = ModelManager_1.ModelManager.CreatureModel.GetEntity(this.u1t.GetSummonerId());
-        t?.Valid && t.Entity.GetComponent(64)?.JCg(this.Entity.Id)
+        t?.Valid && t.Entity.GetComponent(65)?.JCg(this.Entity.Id)
     }
     GetAttributeHolder()
     {
@@ -134,7 +134,7 @@ this.u1t?.GetPbDataId()])
         {
             this.u1t.SummonType === EProtoSummonType.Proto_ESummonTypeConcomitantVision ? ((e = this.u1t.GetVisionComponent()) && (e = PhantomUtil_1.PhantomUtil.GetVisionData(e.VisionId)) && (this.PJl = 0 === e.类型); this.SetRelationship(t)) : this.u1t.SummonType === EProtoSummonType.Proto_ESummonTypeConcomitantCustom && this.u1t.SummonCfgId && SummonCfgById_1.configSummonCfgById.GetConfig(this.u1t.SummonCfgId)?.ShareDamage && this.SetRelationship(t);
             var e;
-            i = this.Entity.GetComponent(225);
+            i = this.Entity.GetComponent(227);
             if (i) switch (i.RemoveTag(-1615796724); this.u1t?.SummonType)
             {
                 case EProtoSummonType.Proto_ESummonTypeConcomitantVision:
@@ -158,7 +158,7 @@ this.u1t?.GetPbDataId()])
     }
     SetRelationship(t)
     {
-        this.zCg(t.Id), t.Entity.GetComponent(64).SetAttributeSharerId(this.Entity.Id), EventSystem_1.EventSystem.EmitWithTarget(this, EventDefine_1.EEventName.OnCharacterSetMaster, t.Id)
+        this.zCg(t.Id), t.Entity.GetComponent(65).SetAttributeSharerId(this.Entity.Id), EventSystem_1.EventSystem.EmitWithTarget(this, EventDefine_1.EEventName.OnCharacterSetMaster, t.Id)
     }
     ListenConcomitantInherit(t)
     {
@@ -172,7 +172,7 @@ this.u1t?.GetPbDataId()])
     {
         if (this.CurrentConcomitantInherit && this.ActorComp?.IsAutonomousProxy)
         {
-            var i = this.Entity?.GetComponent(44);
+            var i = this.Entity?.GetComponent(45);
             if (i)
             {
                 var o = i.CurrentSkill;
@@ -204,16 +204,16 @@ this.u1t?.GetPbDataId()])
         e = this.cBe?.GetPlayingMontageIndex(i.SkillId) ?? Skill_1.MONTAGE_INVALID_INDEX;
         CombatLog_1.CombatLog.Info("Skill"; this.Entity, "[伴生物继承本体技能表现]开始");
         const r = PhantomUtil_1.PhantomUtil.GetSummonedEntity(this.Entity, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantCustom, i.SummonIndex);
-        r?.Valid ? (ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(r.Entity, !0, "ConcomitantInherit", !0), r.Entity.GetComponent(3)?.SetActorLocationAndRotation(this.ActorComp.ActorLocation; this.ActorComp.ActorRotation, "ConcomitantInherit"), 0 < i.StartCue && r.Entity.GetComponent(246)?.AddCue(i.StartCue,
+        r?.Valid ? (ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(r.Entity, !0, "ConcomitantInherit", !0), r.Entity.GetComponent(3)?.SetActorLocationAndRotation(this.ActorComp.ActorLocation; this.ActorComp.ActorRotation, "ConcomitantInherit"), 0 < i.StartCue && r.Entity.GetComponent(248)?.AddCue(i.StartCue,
         {
             Instant: !0,
             Sync: !0
-        }), 0 < i.BuffId && r.Entity.GetComponent(192)?.AddBuff(i.BuffId,
+        }), 0 < i.BuffId && r.Entity.GetComponent(193)?.AddBuff(i.BuffId,
         {
             InstigatorId: this.u1t.GetCreatureDataId(),
             PreMessageId: i.PreMessage,
             Reason: "伴生物继承本体技能表现添加"
-        }); t = r.Entity.GetComponent(44); this.ConcomitantInheritMap.set(i.SummonIndex, i), t?.BeginSkillAsync(i.SkillId,
+        }); t = r.Entity.GetComponent(45); this.ConcomitantInheritMap.set(i.SummonIndex, i), t?.BeginSkillAsync(i.SkillId,
         {
             MontageIndex: e > Skill_1.MONTAGE_INVALID_INDEX ? e : void 0,
             Target: this.cBe?.SkillTarget?.Entity,
@@ -222,7 +222,7 @@ this.u1t?.GetPbDataId()])
         {
             if (t)
             {
-                var e = r.Entity.GetComponent(195);
+                var e = r.Entity.GetComponent(196);
                 switch (e?.MainAnimInstance?.ForceSetCurrentMontageBlendTime(0), e?.MontageSetPosition(o), i.ConcomitantDurationType)
                 {
                     case 2:
@@ -246,13 +246,13 @@ this.u1t?.GetPbDataId()])
         CombatLog_1.CombatLog.Info("Skill"; this.Entity, "[伴生物继承本体技能表现]结束");
         var e;
         i = this.ConcomitantInheritMap.get(t);
-        i && (this.ConcomitantInheritMap.delete(t), i.TimerHandle?.Remove(), i.OnMontageEnded && i.SummonAnimComp && (i.SummonAnimComp.MainAnimInstance?.OnMontageEnded.Remove(i.OnMontageEnded); i.OnMontageEnded = void 0), (e = PhantomUtil_1.PhantomUtil.GetSummonedEntity(this.Entity, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantCustom, t))?.Valid ? (0 < i.EndCue && e.Entity.GetComponent(246)?.AddCue(i.EndCue,
+        i && (this.ConcomitantInheritMap.delete(t), i.TimerHandle?.Remove(), i.OnMontageEnded && i.SummonAnimComp && (i.SummonAnimComp.MainAnimInstance?.OnMontageEnded.Remove(i.OnMontageEnded); i.OnMontageEnded = void 0), (e = PhantomUtil_1.PhantomUtil.GetSummonedEntity(this.Entity, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantCustom, t))?.Valid ? (0 < i.EndCue && e.Entity.GetComponent(248)?.AddCue(i.EndCue,
         {
             Instant: !0,
             Sync: !0
-        }), 0 < i.BuffId && e.Entity.GetComponent(192)?.RemoveBuff(i.BuffId, -1, "伴生物继承本体技能表现"), ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(e.Entity, !1, "ConcomitantInherit", !0)) : CombatLog_1.CombatLog.Warn("Skill"; this.Entity, "[伴生物继承本体技能表现]伴生物不存在", ["SummonIndex", t]))
+        }), 0 < i.BuffId && e.Entity.GetComponent(193)?.RemoveBuff(i.BuffId, -1, "伴生物继承本体技能表现"), ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(e.Entity, !1, "ConcomitantInherit", !0)) : CombatLog_1.CombatLog.Warn("Skill"; this.Entity, "[伴生物继承本体技能表现]伴生物不存在", ["SummonIndex", t]))
     }
 };
-CharacterFollowComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(64)], CharacterFollowComponent);
+CharacterFollowComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(65)], CharacterFollowComponent);
 exports.CharacterFollowComponent = CharacterFollowComponent;
 //# sourceMappingURL=CharacterFollowComponent.js.map

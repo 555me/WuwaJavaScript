@@ -210,7 +210,7 @@ this.GameplayType]); this.FinalizeGameplay(t)) : "DaemonHack" === e ? this.OpenD
         {
             var i;
             a = this.GetState(t)?.Owner?.CharacterActorComponent;
-            a?.Valid && a.Entity ? (i = a.Entity.GetComponent(44)) ? await i.BeginSkillAsync(e) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 106, "[TsAnimNotifyStateOpenSimpleGameplay] 释放结果技能", ["SkillId", e]) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 106, "[TsAnimNotifyStateOpenSimpleGameplay] 无法获取BaseSkillComponent") : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 106, "[TsAnimNotifyStateOpenSimpleGameplay] 触发ANS的Actor为空或已失效，无法释放结果技能")
+            a?.Valid && a.Entity ? (i = a.Entity.GetComponent(45)) ? await i.BeginSkillAsync(e) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 106, "[TsAnimNotifyStateOpenSimpleGameplay] 释放结果技能", ["SkillId", e]) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 106, "[TsAnimNotifyStateOpenSimpleGameplay] 无法获取BaseSkillComponent") : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 106, "[TsAnimNotifyStateOpenSimpleGameplay] 触发ANS的Actor为空或已失效，无法释放结果技能")
         }
         catch (t)
         {

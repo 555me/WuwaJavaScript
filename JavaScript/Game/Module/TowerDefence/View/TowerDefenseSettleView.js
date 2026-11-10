@@ -24,8 +24,8 @@ class TowerDefenseSettleView extends UiViewBase_1.UiViewBase
     constructor()
     {
         super(...arguments);
-        this.ACy = new Map;
-        this.DCy = void 0;
+        this.lSy = new Map;
+        this._Sy = void 0;
         this.Yra = () =>
         {
             var e = ItemRewardController_1.ItemRewardController.BuildExploreFriendIdList();
@@ -54,15 +54,15 @@ class TowerDefenseSettleView extends UiViewBase_1.UiViewBase
     }
     async OnBeforeStartAsync()
     {
-        await Promise.all([this.UCy();
-this.xCy()]);
+        await Promise.all([this.uSy();
+this.cSy()]);
         this.mGe();
         this.D6v();
-        this.BCy()
+        this.dSy()
     }
     OnBeforeShow()
     {
-        this.UiViewSequence.StartSequenceName = this.kCy()?.KRs ? "Success" : "Fail"
+        this.UiViewSequence.StartSequenceName = this.mSy()?.KRs ? "Success" : "Fail"
     }
     OnAfterShow()
     {
@@ -72,41 +72,41 @@ this.xCy()]);
     {
         UiManager_1.UiManager.IsViewOpen("FriendApplyView") && UiManager_1.UiManager.CloseView("FriendApplyView")
     }
-    kCy()
+    mSy()
     {
         return this.OpenParam
     }
-    async UCy()
+    async uSy()
     {
         this.GetItem(5)?.SetUIActive(!1);
-        var e = [this.GCy(0; this.dbf);
-this.GCy(1; this.s3v)];
+        var e = [this.gSy(0; this.dbf);
+this.gSy(1; this.s3v)];
         await Promise.all(e);
-        this.ACy.get(0).SetBtnTextById(TowerDefenceDefine_1.SETTLE_TEXT_EXIT_BTN);
-        this.ACy.get(1)?.SetBtnTextById(TowerDefenceDefine_1.SETTLE_TEXT_RESTART_BTN)
+        this.lSy.get(0).SetBtnTextById(TowerDefenceDefine_1.SETTLE_TEXT_EXIT_BTN);
+        this.lSy.get(1)?.SetBtnTextById(TowerDefenceDefine_1.SETTLE_TEXT_RESTART_BTN)
     }
-    async GCy(e, t)
+    async gSy(e, t)
     {
         var i = this.GetItem(5);
         r = this.GetItem(4);
         i = LguiUtil_1.LguiUtil.DuplicateActor(i.GetOwner(), r);
         r = new TowerDefenseSettleButton;
-        this.ACy.set(e, r), await r.InitializeAsync(i, t);
+        this.lSy.set(e, r), await r.InitializeAsync(i, t);
         r.SetActive(!0)
     }
-    async xCy()
+    async cSy()
     {
         var e = this.GetItem(20);
-        this.DCy = new TowerDefenseSettleRecordPanel, await this.DCy.CreateThenShowByResourceIdAsync("Uiitem_ResultRecord", e)
+        this._Sy = new TowerDefenseSettleRecordPanel, await this._Sy.CreateThenShowByResourceIdAsync("Uiitem_ResultRecord", e)
     }
     mGe()
     {
         var e;
-        t = this.kCy();
+        t = this.mSy();
         i = this.GetText(1);
-        t ? (e = t.KRs ? TowerDefenceDefine_1.SETTLE_TEXT_TITLE_WIN : TowerDefenceDefine_1.SETTLE_TEXT_TITLE_LOSE, LguiUtil_1.LguiUtil.SetLocalTextNew(i, e), t.KRs && this.qCy(i)) : i.SetText("")
+        t ? (e = t.KRs ? TowerDefenceDefine_1.SETTLE_TEXT_TITLE_WIN : TowerDefenceDefine_1.SETTLE_TEXT_TITLE_LOSE, LguiUtil_1.LguiUtil.SetLocalTextNew(i, e), t.KRs && this.fSy(i)) : i.SetText("")
     }
-    qCy(e)
+    fSy(e)
     {
         var t = e.GetOwner().GetComponentByClass(UE.UIEffectOutline.StaticClass());
         e.outlineColor = UE.Color.FromHex(SUCCESS_OUTLINE_COLOR);
@@ -117,13 +117,13 @@ this.GCy(1; this.s3v)];
     D6v()
     {
         var e, t;
-        i = this.kCy();
-        i && this.DCy && (e = TowerDefenceInstanceById_1.configTowerDefenceInstanceById.GetConfig(i.r6n)?.IsDifficult ?? !1, !i.KRs && e ? this.DCy.SetTitleOnly(TowerDefenceDefine_1.SETTLE_TEXT_RECORD_TITLE_CHALLENGE_LOSE) : (this.DCy.SetTitleById(e ? TowerDefenceDefine_1.SETTLE_TEXT_RECORD_TITLE_CHALLENGE : TowerDefenceDefine_1.SETTLE_TEXT_RECORD_TITLE_NORMAL), i.KRs && e ? (t = 0 !== i.Qxs && i.JM_ > i.Qxs; this.DCy.SetRecord(TimeUtil_1.TimeUtil.GetTimeString(i.Qxs), t)) : i.KRs && !e ? (t = i.SMs > i.tBs && 0 !== i.SMs; this.DCy.SetRecordRolling(i.SMs, t)) : this.DCy.SetRecordRolling(i.SMs, !1)))
+        i = this.mSy();
+        i && this._Sy && (e = TowerDefenceInstanceById_1.configTowerDefenceInstanceById.GetConfig(i.r6n)?.IsDifficult ?? !1, !i.KRs && e ? this._Sy.SetTitleOnly(TowerDefenceDefine_1.SETTLE_TEXT_RECORD_TITLE_CHALLENGE_LOSE) : (this._Sy.SetTitleById(e ? TowerDefenceDefine_1.SETTLE_TEXT_RECORD_TITLE_CHALLENGE : TowerDefenceDefine_1.SETTLE_TEXT_RECORD_TITLE_NORMAL), i.KRs && e ? (t = 0 !== i.Qxs && i.JM_ > i.Qxs; this._Sy.SetRecord(TimeUtil_1.TimeUtil.GetTimeString(i.Qxs), t)) : i.KRs && !e ? (t = i.SMs > i.tBs && 0 !== i.SMs; this._Sy.SetRecordRolling(i.SMs, t)) : this._Sy.SetRecordRolling(i.SMs, !1)))
     }
-    BCy()
+    dSy()
     {
-        var e = this.kCy();
-        t = this.ACy.get(1);
+        var e = this.mSy();
+        t = this.lSy.get(1);
         e && t && (TowerDefenceInstanceById_1.configTowerDefenceInstanceById.GetConfig(e.r6n)?.IsDifficult ?? !1 ? t.SetFloatText(TowerDefenceDefine_1.SETTLE_TEXT_HIGHEST_TIME, TimeUtil_1.TimeUtil.GetTimeString(e.JM_)) : t.SetFloatText(TowerDefenceDefine_1.SETTLE_TEXT_HIGHEST_SCORE, e.tBs.toString()))
     }
 }

@@ -20,7 +20,7 @@ class BaseFieldShapeStrategy
     {
         this.Context = e;
         this.CenterOffset = Vector_1.Vector.Create();
-        this.$ky = Vector_1.Vector.Create();
+        this.W4y = Vector_1.Vector.Create();
         this.WorldCenter = Vector_1.Vector.Create();
         this.CenterOffset.FromConfigVector(t)
     }
@@ -33,7 +33,7 @@ class BaseFieldShapeStrategy
     GetRotatedCenterOffset()
     {
         var e = this.Context.GetBaseActorComponent();
-        return e ? (e.ActorQuatProxy.RotateVector(this.CenterOffset; this.$ky); this.$ky) : this.CenterOffset
+        return e ? (e.ActorQuatProxy.RotateVector(this.CenterOffset; this.W4y); this.W4y) : this.CenterOffset
     }
 }
 class ConeFieldShapeStrategy extends BaseFieldShapeStrategy
@@ -42,33 +42,33 @@ class ConeFieldShapeStrategy extends BaseFieldShapeStrategy
     {
         super(e, t.Center);
         this.ShapeType = 1;
-        this.Wky = Rotator_1.Rotator.Create();
-        this.Kky = Vector_1.Vector.Create();
-        this.Qky = Vector_1.Vector.Create();
-        this.VSy = 0;
-        this.$Sy = ElementalCasketDefine_1.MIN_CONE_HEIGHT;
-        this.WSy = ElementalCasketDefine_1.MIN_CONE_HEIGHT;
-        this.VSy = t.HalfAngle;
-        this.$Sy = t.Height;
-        this.WSy = this.$Sy;
+        this.K4y = Rotator_1.Rotator.Create();
+        this.Q4y = Vector_1.Vector.Create();
+        this.X4y = Vector_1.Vector.Create();
+        this.uwy = 0;
+        this.mwy = ElementalCasketDefine_1.MIN_CONE_HEIGHT;
+        this.gwy = ElementalCasketDefine_1.MIN_CONE_HEIGHT;
+        this.uwy = t.HalfAngle;
+        this.mwy = t.Height;
+        this.gwy = this.mwy;
         e = t.Yaw ?? 0;
         t = t.Pitch ?? 0;
-        this.Wky.Set(t - 90, e, 0), Rotator_1.Rotator.Create(t, e, 0).Vector(this.Kky)
+        this.K4y.Set(t - 90, e, 0), Rotator_1.Rotator.Create(t, e, 0).Vector(this.Q4y)
     }
     ApplyStaticConfig(e)
     {
         e.Kind = 3;
         e.CenterSource = 1;
         e.RotationSource = 1;
-        e.RelativeRotation = this.Wky.ToUeRotator();
+        e.RelativeRotation = this.K4y.ToUeRotator();
         e.RelativeLocation = this.CenterOffset.ToUeVectorOld();
-        e.ConeHalfAngle = this.VSy * MathUtils_1.MathUtils.DegToRad;
-        e.ConeHeight = this.WSy
+        e.ConeHalfAngle = this.uwy * MathUtils_1.MathUtils.DegToRad;
+        e.ConeHeight = this.gwy
     }
     SyncRuntime(e)
     {
-        var t = this.KSy();
-        this.WSy = this.QSy(t), e?.IsValid() && (e.ConeHeight = this.WSy)
+        var t = this.fwy();
+        this.gwy = this.Cwy(t), e?.IsValid() && (e.ConeHeight = this.gwy)
     }
     FillSnapshot(e)
     {
@@ -76,23 +76,23 @@ class ConeFieldShapeStrategy extends BaseFieldShapeStrategy
             ...e,
             ShapeType: this.ShapeType,
             Center: this.GetWorldCenter(e.Center),
-            ConeAxis: this.KSy(),
-            ConeHalfAngle: this.VSy * MathUtils_1.MathUtils.DegToRad,
-            ConeHeight: this.WSy
+            ConeAxis: this.fwy(),
+            ConeHalfAngle: this.uwy * MathUtils_1.MathUtils.DegToRad,
+            ConeHeight: this.gwy
         };
         return ControllerHolder_1.ControllerHolder.ElementalFieldDebugDrawController?.DebugDrawConeSnapshot(e), e
     }
-    KSy()
+    fwy()
     {
         var e = this.Context.GetBaseActorComponent();
-        return (e ? (e.ActorQuatProxy.RotateVector(this.Kky; this.Qky); this.Qky) : this.Kky).ToUeVectorOld()
+        return (e ? (e.ActorQuatProxy.RotateVector(this.Q4y; this.X4y); this.X4y) : this.Q4y).ToUeVectorOld()
     }
-    QSy(e)
+    Cwy(e)
     {
         var t, i, s;
         r = this.Context.GetBaseActorComponent()?.Owner;
         a = GlobalData_1.GlobalData.World;
-        return r?.IsValid() && a && (r = r.D_K2_GetActorLocation(); i = this.GetRotatedCenterOffset(); s = r.X + i.X; t = r.Y + i.Y; r = r.Z + i.Z, (i = ModelManager_1.ModelManager.TraceElementModel.GetTraceTypeElement(UE.TraceSphereElement.StaticClass(), ElementalCasketDefine_1.coneTraceChannel, a)).Radius = ElementalCasketDefine_1.CONE_TRACE_SPHERE_RADIUS, (a = this.Context.GetIgnoreActors()) && (i.ActorsToIgnore = a), GlobalData_1.GlobalData.IsPlayInEditor && i.SetDrawDebugTrace(1); i.SetStartLocation(s, t, r); i.SetEndLocation(s + e.X * this.$Sy, t + e.Y * this.$Sy, r + e.Z * this.$Sy), TraceElementCommon_1.TraceElementCommon.SphereTrace(i, ElementalCasketDefine_1.PROFILE_CONE_TRACE)) && (a = i.HitResult)?.bBlockingHit ? (s = a.DistanceArray.Get(0), Math.max(ElementalCasketDefine_1.MIN_CONE_HEIGHT, Math.min(this.$Sy, s))) : this.$Sy
+        return r?.IsValid() && a && (r = r.D_K2_GetActorLocation(); i = this.GetRotatedCenterOffset(); s = r.X + i.X; t = r.Y + i.Y; r = r.Z + i.Z, (i = ModelManager_1.ModelManager.TraceElementModel.GetTraceTypeElement(UE.TraceSphereElement.StaticClass(), ElementalCasketDefine_1.coneTraceChannel, a)).Radius = ElementalCasketDefine_1.CONE_TRACE_SPHERE_RADIUS, (a = this.Context.GetIgnoreActors()) && (i.ActorsToIgnore = a), GlobalData_1.GlobalData.IsPlayInEditor && i.SetDrawDebugTrace(1); i.SetStartLocation(s, t, r); i.SetEndLocation(s + e.X * this.mwy, t + e.Y * this.mwy, r + e.Z * this.mwy), TraceElementCommon_1.TraceElementCommon.SphereTrace(i, ElementalCasketDefine_1.PROFILE_CONE_TRACE)) && (a = i.HitResult)?.bBlockingHit ? (s = a.DistanceArray.Get(0), Math.max(ElementalCasketDefine_1.MIN_CONE_HEIGHT, Math.min(this.mwy, s))) : this.mwy
     }
 }
 class SphereFieldShapeStrategy extends BaseFieldShapeStrategy
@@ -129,18 +129,18 @@ class BoxFieldShapeStrategy extends BaseFieldShapeStrategy
         super(e, t.Center);
         this.ShapeType = 3;
         this.A4f = Vector_1.Vector.Create();
-        this.Wky = void 0;
+        this.K4y = void 0;
         this.dK0 = Rotator_1.Rotator.Create();
         this.A4f.FromConfigVector(t.Size);
         e = t.Rotator;
-        e && (this.Wky = Rotator_1.Rotator.Create(e.Y ?? 0, e.Z ?? 0, e.X ?? 0))
+        e && (this.K4y = Rotator_1.Rotator.Create(e.Y ?? 0, e.Z ?? 0, e.X ?? 0))
     }
     ApplyStaticConfig(e)
     {
         e.Kind = 1;
         e.CenterSource = 1;
         e.RelativeLocation = this.CenterOffset.ToUeVectorOld();
-        this.Wky && (e.RelativeRotation = this.Wky.ToUeRotator());
+        this.K4y && (e.RelativeRotation = this.K4y.ToUeRotator());
         e.HalfExtent = this.A4f.ToUeVectorOld()
     }
     FillSnapshot(e)
@@ -150,14 +150,14 @@ class BoxFieldShapeStrategy extends BaseFieldShapeStrategy
             ShapeType: this.ShapeType,
             Center: this.GetWorldCenter(e.Center),
             BoxSize: this.A4f.ToUeVector(),
-            BoxRotation: this.Xky()
+            BoxRotation: this.Y4y()
         };
         return ControllerHolder_1.ControllerHolder.ElementalFieldDebugDrawController?.DebugDrawBoxSnapshot(e), e
     }
-    Xky()
+    Y4y()
     {
         var e = this.Context.GetBaseActorComponent();
-        return e ? (this.dK0.DeepCopy(e.ActorRotationProxy); this.Wky && this.dK0.AdditionEqual(this.Wky); this.dK0.ToUeRotator()) : this.Wky?.ToUeRotator()
+        return e ? (this.dK0.DeepCopy(e.ActorRotationProxy); this.K4y && this.dK0.AdditionEqual(this.K4y); this.dK0.ToUeRotator()) : this.K4y?.ToUeRotator()
     }
 }
 

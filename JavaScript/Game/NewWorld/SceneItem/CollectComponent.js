@@ -34,6 +34,6 @@ let CollectComponent = CollectComponent_1 = class CollectComponent extends Entit
         return this.IPa
     }
 };
-CollectComponent = CollectComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(290)], CollectComponent);
+CollectComponent = CollectComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(292)], CollectComponent);
 exports.CollectComponent = CollectComponent;
 //# sourceMappingURL=CollectComponent.js.map

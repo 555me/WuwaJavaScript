@@ -99,7 +99,7 @@ class TrackedMarkForTower extends TrackedMark_1.TrackedMark
             if (!t) return;
             t = t.Entity;
             if (!t) return;
-            if (this.$te = t.GetComponent(190), !this.$te) return
+            if (this.$te = t.GetComponent(191), !this.$te) return
         }
         var i, e;
         t = this.$te.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_Life);

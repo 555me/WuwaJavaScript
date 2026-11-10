@@ -54,7 +54,7 @@ class MontageConfig extends SceneItemVehicleFeature
         if (t)
         {
             this.wO_ = new Map;
-            this.Lie = this.ActorComp?.Entity.GetComponent(225);
+            this.Lie = this.ActorComp?.Entity.GetComponent(227);
             for (const i of t)
             {
                 var e = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(i.TargetState);
@@ -99,7 +99,7 @@ class GameplayCueConfig extends SceneItemVehicleFeature
         t = t.MovePerformConfig?.PlayerSpeedEffectConfigs;
         if (t)
         {
-            if (this.ph_ = this.ActorComp?.Entity.GetComponent(260), !this.ph_) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 43, "[SceneItemVehicle] 机关载具没有VehicleSceneItemPerformComponent", ["EntityId";
+            if (this.ph_ = this.ActorComp?.Entity.GetComponent(262), !this.ph_) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 43, "[SceneItemVehicle] 机关载具没有VehicleSceneItemPerformComponent", ["EntityId";
 this.ActorComp?.Entity.Id], ["PbDataId";
 this.ActorComp?.CreatureData?.GetPbDataId()]), !1;
             this.RO_ = [];
@@ -152,7 +152,7 @@ this.ActorComp?.CreatureData?.GetPbDataId()]), !1;
             for (const e of this.ph_.PassengerInfoMap)
             {
                 var t;
-                e[1].IsRolePassenger() && (t = e[1].PassengerEntity?.GetComponent(246)) && this.AO_.push(t)
+                e[1].IsRolePassenger() && (t = e[1].PassengerEntity?.GetComponent(248)) && this.AO_.push(t)
             }
         }
     }
@@ -234,7 +234,7 @@ let SceneItemVehicleComponent = class SceneItemVehicleComponent extends EntityCo
     OnStart()
     {
         return this.Ovr = this.Entity.GetComponent(0);
-        this.Hte = this.Entity.GetComponent(222);
+        this.Hte = this.Entity.GetComponent(224);
         this.aGe(), !0
     }
     OnTick(t)
@@ -313,6 +313,6 @@ this.Ovr?.GetPbDataId()])
         return this.Hte?.GetReferenceActor(t)?.RootComponent
     }
 };
-SceneItemVehicleComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(313)], SceneItemVehicleComponent);
+SceneItemVehicleComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(315)], SceneItemVehicleComponent);
 exports.SceneItemVehicleComponent = SceneItemVehicleComponent;
 //# sourceMappingURL=SceneItemVehicleComponent.js.map

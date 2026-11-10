@@ -39,24 +39,24 @@ class DangoBrawlMontageComponent extends ActivityGameplayComponentBase_1.Activit
         this.F$ = new Map;
         this.XLv = new Map;
         this.YLv = void 0;
-        this.qPS = void 0;
+        this.c8S = void 0;
         this.vAa = !1;
-        this.NPS = 0;
-        this.VPS = 0;
-        this.HPS = EMovePhase.None;
-        this.jPS = 0;
+        this.d8S = 0;
+        this.m8S = 0;
+        this.g8S = EMovePhase.None;
+        this.f8S = 0;
         this.Uk0 = 0;
-        this.$PS = 0;
-        this.WPS = 0;
+        this.C8S = 0;
+        this.p8S = 0;
         this.G2e = EDangoBrawlMontageState.Idle;
-        this.KPS = !1;
-        this.QPS = !1;
-        this.XPS = !1;
-        this.YPS = void 0;
-        this.zPS = (t, a) =>
+        this.v8S = !1;
+        this.y8S = !1;
+        this.S8S = !1;
+        this.M8S = void 0;
+        this.E8S = (t, a) =>
         {
             var e;
-            void 0 === t || a || void 0 !== (e = this.Jx0(t)) && this.JPS(t, e, a)
+            void 0 === t || a || void 0 !== (e = this.Jx0(t)) && this.I8S(t, e, a)
         };
         this.zLv = (t, a) =>
         {
@@ -66,11 +66,11 @@ class DangoBrawlMontageComponent extends ActivityGameplayComponentBase_1.Activit
                 if (void 0 !== e)
                 {
                     Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoBrawl", 78, "[DangoBrawlBattleLog] 蒙太奇结束回调", ["side";
-this.ZPS], ["endedState", e], ["interrupted", a], ["isTerminated";
-this.KPS], ["pendingVictory";
-this.XPS], ["chainAdvanced";
-this.YPS === t]), e !== EDangoBrawlMontageState.Victory && e !== EDangoBrawlMontageState.Defeat || (this.QPS = !0);
-                    this.JPS(t, e, a);
+this.T8S], ["endedState", e], ["interrupted", a], ["isTerminated";
+this.v8S], ["pendingVictory";
+this.S8S], ["chainAdvanced";
+this.M8S === t]), e !== EDangoBrawlMontageState.Victory && e !== EDangoBrawlMontageState.Defeat || (this.y8S = !0);
+                    this.I8S(t, e, a);
                     t = this.XLv.get(e);
                     if (void 0 !== t)
                         for (const o of t) o(a)
@@ -84,7 +84,7 @@ this.YPS === t]), e !== EDangoBrawlMontageState.Victory && e !== EDangoBrawlMont
     }
     IsTerminalAnimFinished()
     {
-        return this.QPS
+        return this.y8S
     }
     IsPlayingDefeat()
     {
@@ -92,13 +92,13 @@ this.YPS === t]), e !== EDangoBrawlMontageState.Victory && e !== EDangoBrawlMont
     }
     GetJumpDurationMs()
     {
-        return this.NPS
+        return this.d8S
     }
     GetLandDurationMs()
     {
-        return this.VPS
+        return this.m8S
     }
-    get ZPS()
+    get T8S()
     {
         var t = this.OwnerEntity.GetComponent(DangoBrawlDataComponent_1.DangoBrawlDataComponent);
         return void 0 === t ? "?" : t.Data.Identity === DangoBrawlEntityDefine_1.EDangoBrawlSide.Self ? "Self" : "Opponent"
@@ -109,16 +109,16 @@ this.YPS === t]), e !== EDangoBrawlMontageState.Victory && e !== EDangoBrawlMont
     }
     ResetTerminalState()
     {
-        this.KPS = !1;
-        this.QPS = !1;
-        this.XPS = !1;
-        this.YPS = void 0;
-        this.HPS = EMovePhase.None
+        this.v8S = !1;
+        this.y8S = !1;
+        this.S8S = !1;
+        this.M8S = void 0;
+        this.g8S = EMovePhase.None
     }
     async LoadAsync()
     {
         if (this.vAa) return Log_1.Log.CheckError() && Log_1.Log.Error("DangoBrawl", 78, "DangoBrawlMontageComponent 已 End，禁止 LoadAsync"), Promise.resolve();
-        if (void 0 !== this.qPS) return this.qPS.Promise;
+        if (void 0 !== this.c8S) return this.c8S.Promise;
         var t = this.OwnerEntity.CheckGetComponent(DangoBrawlDataComponent_1.DangoBrawlDataComponent);
         if (void 0 === t) return Promise.resolve();
         var a = t.Data.DangoId;
@@ -131,7 +131,7 @@ this.YPS === t]), e !== EDangoBrawlMontageState.Victory && e !== EDangoBrawlMont
         t.Data.Identity === DangoBrawlEntityDefine_1.EDangoBrawlSide.Self ? void 0 !== (t = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetRoleConfigById(a)) && (e = t.MontageIdle; o = t.MontageAttack; i = t.MontageAttackLoop; n = t.MontageAttackEnd; s = t.MontageSuccess; r = t.MontageFail) : void 0 !== (t = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetOpponentConfigById(a)) && (e = t.MontageIdle; o = t.MontageAttack; i = t.MontageAttackLoop; n = t.MontageAttackEnd; s = t.MontageSuccess; r = t.MontageFail);
         a = new Map([[EDangoBrawlMontageState.Idle, e], [EDangoBrawlMontageState.AttackStart, o], [EDangoBrawlMontageState.AttackLoop, i], [EDangoBrawlMontageState.AttackEnd, n], [EDangoBrawlMontageState.Victory, s], [EDangoBrawlMontageState.Defeat, r]]);
         const h = new CustomPromise_1.CustomPromise;
-        this.qPS = h;
+        this.c8S = h;
         var g = [];
         for (const l of a) l[1] && g.push(l);
         if (0 === g.length) h.SetResult(void 0);
@@ -143,7 +143,7 @@ this.YPS === t]), e !== EDangoBrawlMontageState.Victory && e !== EDangoBrawlMont
                 const [v, B] = D;
                 ResourceSystem_1.ResourceSystem.LoadAsync(B, UE.AnimMontage; t =>
                 {
-                    this.vAa || (void 0 === t ? Log_1.Log.CheckError() && Log_1.Log.Error("DangoBrawl", 78, "DangoBrawlMontageComponent 加载蒙太奇失败", ["state", v], ["path", B]) : (this.F$.set(v, t); v === EDangoBrawlMontageState.AttackStart ? this.NPS = t.GetPlayLength() * CommonDefine_1.MILLIONSECOND_PER_SECOND : v === EDangoBrawlMontageState.AttackEnd && (this.VPS = t.GetPlayLength() * CommonDefine_1.MILLIONSECOND_PER_SECOND)));
+                    this.vAa || (void 0 === t ? Log_1.Log.CheckError() && Log_1.Log.Error("DangoBrawl", 78, "DangoBrawlMontageComponent 加载蒙太奇失败", ["state", v], ["path", B]) : (this.F$.set(v, t); v === EDangoBrawlMontageState.AttackStart ? this.d8S = t.GetPlayLength() * CommonDefine_1.MILLIONSECOND_PER_SECOND : v === EDangoBrawlMontageState.AttackEnd && (this.m8S = t.GetPlayLength() * CommonDefine_1.MILLIONSECOND_PER_SECOND)));
                     0 === --a && h.SetResult(void 0)
                 })
             }
@@ -153,51 +153,51 @@ this.YPS === t]), e !== EDangoBrawlMontageState.Victory && e !== EDangoBrawlMont
     PlayMontage(t)
     {
         var a, e;
-        this.KPS ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoBrawl", 78, "[DangoBrawlBattleLog] 蒙太奇 PlayMontage 被拦(已终结)", ["side";
-this.ZPS], ["reqState", t], ["curState";
+        this.v8S ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoBrawl", 78, "[DangoBrawlBattleLog] 蒙太奇 PlayMontage 被拦(已终结)", ["side";
+this.T8S], ["reqState", t], ["curState";
 this.G2e]) : void 0 !== (a = this.Suo()) && (void 0 === (e = this.F$.get(t)) ? Log_1.Log.CheckError() && Log_1.Log.Error("DangoBrawl", 78, "DangoBrawlMontageComponent 播放失败：未加载该状态的蒙太奇", ["state", t]) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoBrawl", 78, "[DangoBrawlBattleLog] 蒙太奇播放", ["side";
-this.ZPS], ["from";
+this.T8S], ["from";
 this.G2e], ["to", t], ["pendingVictory";
-this.XPS]); t === EDangoBrawlMontageState.AttackStart && (this.YPS = void 0); this.G2e = t; this.JLv(a), a.Montage_Play(e, 1); t === EDangoBrawlMontageState.AttackStart ? this.ebS() : t === EDangoBrawlMontageState.AttackEnd && this.$LC()))
+this.S8S]); t === EDangoBrawlMontageState.AttackStart && (this.M8S = void 0); this.G2e = t; this.JLv(a), a.Montage_Play(e, 1); t === EDangoBrawlMontageState.AttackStart ? this.R8S() : t === EDangoBrawlMontageState.AttackEnd && this.$LC()))
     }
     PlayDefeat()
     {
         var t, a, e;
-        this.KPS ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoBrawl", 78, "[DangoBrawlBattleLog] 蒙太奇 PlayDefeat 被拦(已终结)", ["side";
-this.ZPS], ["curState";
-this.G2e]) : (this.KPS = !0, void 0 !== (t = this.Suo()) && (e = void 0 !== (a = this.F$.get(EDangoBrawlMontageState.Defeat)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoBrawl", 78, "[DangoBrawlBattleLog] 蒙太奇 PlayDefeat", ["side";
-this.ZPS], ["from";
-this.G2e], ["hasDefeatMontage", e]), e && (this.G2e = EDangoBrawlMontageState.Defeat; this.JLv(t), t.Montage_Play(a, 1)); this.tbS()))
+        this.v8S ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoBrawl", 78, "[DangoBrawlBattleLog] 蒙太奇 PlayDefeat 被拦(已终结)", ["side";
+this.T8S], ["curState";
+this.G2e]) : (this.v8S = !0, void 0 !== (t = this.Suo()) && (e = void 0 !== (a = this.F$.get(EDangoBrawlMontageState.Defeat)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoBrawl", 78, "[DangoBrawlBattleLog] 蒙太奇 PlayDefeat", ["side";
+this.T8S], ["from";
+this.G2e], ["hasDefeatMontage", e]), e && (this.G2e = EDangoBrawlMontageState.Defeat; this.JLv(t), t.Montage_Play(a, 1)); this.w8S()))
     }
     PlayVictorySequence()
     {
-        if (this.KPS) Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoBrawl", 78, "[DangoBrawlBattleLog] 蒙太奇 PlayVictorySequence 被拦(已终结)", ["side";
-this.ZPS], ["curState";
+        if (this.v8S) Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoBrawl", 78, "[DangoBrawlBattleLog] 蒙太奇 PlayVictorySequence 被拦(已终结)", ["side";
+this.T8S], ["curState";
 this.G2e]);
         else switch (Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoBrawl", 78, "[DangoBrawlBattleLog] 蒙太奇 PlayVictorySequence 入口", ["side";
-this.ZPS], ["curState";
+this.T8S], ["curState";
 this.G2e]); this.G2e)
         {
             case EDangoBrawlMontageState.Idle:
             case EDangoBrawlMontageState.AttackEnd:
-                this.ibS();
+                this.L8S();
                 break;
             case EDangoBrawlMontageState.AttackLoop:
-                this.XPS = !0;
+                this.S8S = !0;
                 this.PlayMontage(EDangoBrawlMontageState.AttackEnd);
                 break;
             default:
-                this.XPS = !0
+                this.S8S = !0
         }
     }
-    ibS()
+    L8S()
     {
         var t, a, e;
-        this.KPS || (this.KPS = !0, void 0 !== (t = this.Suo()) && (e = void 0 !== (a = this.F$.get(EDangoBrawlMontageState.Victory)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoBrawl", 78, "[DangoBrawlBattleLog] 蒙太奇 PlayVictory", ["side";
-this.ZPS], ["from";
-this.G2e], ["hasVictoryMontage", e]), e) && (this.G2e = EDangoBrawlMontageState.Victory; this.JLv(t), t.Montage_Play(a, 1); this.rbS()))
+        this.v8S || (this.v8S = !0, void 0 !== (t = this.Suo()) && (e = void 0 !== (a = this.F$.get(EDangoBrawlMontageState.Victory)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoBrawl", 78, "[DangoBrawlBattleLog] 蒙太奇 PlayVictory", ["side";
+this.T8S], ["from";
+this.G2e], ["hasVictoryMontage", e]), e) && (this.G2e = EDangoBrawlMontageState.Victory; this.JLv(t), t.Montage_Play(a, 1); this.P8S()))
     }
-    rbS()
+    P8S()
     {
         var t, a;
         e = this.OwnerEntity.GetComponent(DangoBrawlDataComponent_1.DangoBrawlDataComponent);
@@ -212,19 +212,19 @@ this.G2e], ["hasVictoryMontage", e]), e) && (this.G2e = EDangoBrawlMontageState.
         var t, a;
         !0 === this.OwnerEntity.GetComponent(DangoBrawlActorComponent_1.DangoBrawlActorComponent)?.IsAnimationReady && void 0 !== (t = this.Suo()) && void 0 !== (a = this.F$.get(this.G2e)) && t.Montage_Resume(a)
     }
-    ebS()
+    R8S()
     {
         var t;
         a = this.OwnerEntity.GetComponent(DangoBrawlActorComponent_1.DangoBrawlActorComponent);
-        void 0 !== a && (a = a.GetBornLocationZ(); t = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetDangoJumpHeight(); this.HPS = EMovePhase.Rising; this.jPS = 0; this.Uk0 = this.NPS; this.$PS = a; this.WPS = a + t)
+        void 0 !== a && (a = a.GetBornLocationZ(); t = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetDangoJumpHeight(); this.g8S = EMovePhase.Rising; this.f8S = 0; this.Uk0 = this.d8S; this.C8S = a; this.p8S = a + t)
     }
     $LC()
     {
         var t;
         a = this.OwnerEntity.GetComponent(DangoBrawlActorComponent_1.DangoBrawlActorComponent);
-        void 0 !== a && (t = a.GetBornLocationZ(); this.HPS = EMovePhase.Falling; this.jPS = 0; this.Uk0 = this.VPS; this.$PS = a.GetActorLocationZ(); this.WPS = t)
+        void 0 !== a && (t = a.GetBornLocationZ(); this.g8S = EMovePhase.Falling; this.f8S = 0; this.Uk0 = this.m8S; this.C8S = a.GetActorLocationZ(); this.p8S = t)
     }
-    tbS()
+    w8S()
     {
         var a = this.OwnerEntity.GetComponent(DangoBrawlActorComponent_1.DangoBrawlActorComponent);
         if (void 0 !== a)
@@ -233,32 +233,32 @@ this.G2e], ["hasVictoryMontage", e]), e) && (this.G2e = EDangoBrawlMontageState.
             a = a.GetActorLocationZ();
             o = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetDangoJumpHeight();
             i = a - e;
-            if (i <= 0 || o <= 0) this.HPS = EMovePhase.None;
+            if (i <= 0 || o <= 0) this.g8S = EMovePhase.None;
             else
             {
                 let t = i / o;
                 1 < t && (t = 1);
-                this.HPS = EMovePhase.Falling;
-                this.jPS = 0;
-                this.Uk0 = this.VPS * t;
-                this.$PS = a;
-                this.WPS = e
+                this.g8S = EMovePhase.Falling;
+                this.f8S = 0;
+                this.Uk0 = this.m8S * t;
+                this.C8S = a;
+                this.p8S = e
             }
         }
     }
     OnTick(a)
     {
-        if (this.HPS !== EMovePhase.None)
+        if (this.g8S !== EMovePhase.None)
         {
             var e = this.OwnerEntity.GetComponent(DangoBrawlActorComponent_1.DangoBrawlActorComponent);
-            if (void 0 === e) this.HPS = EMovePhase.None;
+            if (void 0 === e) this.g8S = EMovePhase.None;
             else
             {
-                this.jPS += a;
-                let t = 0 < this.Uk0 ? this.jPS / this.Uk0 : 1;
+                this.f8S += a;
+                let t = 0 < this.Uk0 ? this.f8S / this.Uk0 : 1;
                 1 <= t && (t = 1);
-                a = this.$PS + (this.WPS - this.$PS) * t;
-                e.SetActorLocationZ(a), 1 <= t && (this.HPS = EMovePhase.None)
+                a = this.C8S + (this.p8S - this.C8S) * t;
+                e.SetActorLocationZ(a), 1 <= t && (this.g8S = EMovePhase.None)
             }
         }
     }
@@ -274,16 +274,16 @@ this.G2e], ["hasVictoryMontage", e]), e) && (this.G2e = EDangoBrawlMontageState.
     }
     OnEnd()
     {
-        this.vAa = !0, void 0 !== this.YLv && (this.YLv.OnMontageEnded.Remove(this.zLv); this.YLv.OnMontageBlendingOut.Remove(this.zPS); this.YLv = void 0);
+        this.vAa = !0, void 0 !== this.YLv && (this.YLv.OnMontageEnded.Remove(this.zLv); this.YLv.OnMontageBlendingOut.Remove(this.E8S); this.YLv = void 0);
         this.F$.clear();
         this.XLv.clear();
-        this.NPS = 0;
-        this.VPS = 0;
-        this.HPS = EMovePhase.None;
-        this.KPS = !1;
-        this.QPS = !1;
-        this.XPS = !1;
-        this.YPS = void 0;
+        this.d8S = 0;
+        this.m8S = 0;
+        this.g8S = EMovePhase.None;
+        this.v8S = !1;
+        this.y8S = !1;
+        this.S8S = !1;
+        this.M8S = void 0;
         this.G2e = EDangoBrawlMontageState.Idle
     }
     Suo()
@@ -293,7 +293,7 @@ this.G2e], ["hasVictoryMontage", e]), e) && (this.G2e = EDangoBrawlMontageState.
     }
     JLv(t)
     {
-        this.YLv !== t && (void 0 !== this.YLv && (this.YLv.OnMontageEnded.Remove(this.zLv); this.YLv.OnMontageBlendingOut.Remove(this.zPS)), t.OnMontageEnded.Add(this.zLv), t.OnMontageBlendingOut.Add(this.zPS); this.YLv = t)
+        this.YLv !== t && (void 0 !== this.YLv && (this.YLv.OnMontageEnded.Remove(this.zLv); this.YLv.OnMontageBlendingOut.Remove(this.E8S)), t.OnMontageEnded.Add(this.zLv), t.OnMontageBlendingOut.Add(this.E8S); this.YLv = t)
     }
     Jx0(t)
     {
@@ -301,17 +301,17 @@ this.G2e], ["hasVictoryMontage", e]), e) && (this.G2e = EDangoBrawlMontageState.
             for (var [a, e] of this.F$)
                 if (e === t) return a
     }
-    JPS(t, a, e)
+    I8S(t, a, e)
     {
-        if (!this.KPS && this.YPS !== t)
-            if (this.XPS)
+        if (!this.v8S && this.M8S !== t)
+            if (this.S8S)
             {
-                if (a === EDangoBrawlMontageState.AttackStart) return this.YPS = t;
+                if (a === EDangoBrawlMontageState.AttackStart) return this.M8S = t;
                 this.PlayMontage(EDangoBrawlMontageState.AttackEnd), !0;
-                if (a === EDangoBrawlMontageState.AttackEnd || a === EDangoBrawlMontageState.AttackLoop) return this.YPS = t;
-                this.ibS(), !0
+                if (a === EDangoBrawlMontageState.AttackEnd || a === EDangoBrawlMontageState.AttackLoop) return this.M8S = t;
+                this.L8S(), !0
             }
-        else if (!e && a === EDangoBrawlMontageState.AttackStart) return this.YPS = t;
+        else if (!e && a === EDangoBrawlMontageState.AttackStart) return this.M8S = t;
         this.PlayMontage(EDangoBrawlMontageState.AttackLoop), !0;
         return !1
     }

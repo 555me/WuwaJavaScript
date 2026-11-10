@@ -70,8 +70,8 @@ class MapConfig extends ConfigBase_1.ConfigBase
             this.Qy1 = new Map;
             this.o41 = new Map;
             this.n41 = [];
-            this.Jhy = new Map;
-            this.Zhy = new Map;
+            this.o_y = new Map;
+            this.n_y = new Map;
             this.fIC = new Set
         }
         OnInit()
@@ -131,8 +131,8 @@ class MapConfig extends ConfigBase_1.ConfigBase
             this.Qy1.clear();
             this.o41.clear();
             this.n41.length = 0;
-            this.Jhy.clear();
-            this.Zhy.clear();
+            this.o_y.clear();
+            this.n_y.clear();
             this.fIC.clear(), !0
         }
         SYa()
@@ -171,8 +171,8 @@ class MapConfig extends ConfigBase_1.ConfigBase
                     this.o41.set(i.Id, i);
                     this.n41.push(i);
                     var r = new Set;
-                    for (const t of i.Area) this.Jhy.has(t) || this.Jhy.set(t, i.Id), r.add(t);
-                    this.Zhy.set(i.Id, r)
+                    for (const t of i.Area) this.o_y.has(t) || this.o_y.set(t, i.Id), r.add(t);
+                    this.n_y.set(i.Id, r)
                 }
         }
         CIC()
@@ -370,12 +370,12 @@ class MapConfig extends ConfigBase_1.ConfigBase
                             }
                             GetSubMapConfigByAreaId(e)
                             {
-                                e = this.Jhy.get(e);
+                                e = this.o_y.get(e);
                                 if (void 0 !== e) return this.o41.get(e)
                             }
                             IsAreaInSubMap(e, r)
                             {
-                                return this.Zhy.get(e)?.has(r) ?? !1
+                                return this.n_y.get(e)?.has(r) ?? !1
                             }
                             GetCustomMarkConfig(e)
                             {

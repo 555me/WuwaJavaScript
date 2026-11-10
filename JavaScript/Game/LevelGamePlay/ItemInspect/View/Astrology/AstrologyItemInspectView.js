@@ -107,11 +107,11 @@ class AstrologyItemInspectView extends ItemInspectViewBase_1.ItemInspectViewBase
         this.uzu = [];
         this.Ead = [];
         this.czu = !1;
-        this.bUy = void 0;
-        this.PUy = !1;
-        this.DUy = !1;
-        this.AUy = 0;
-        this.UUy = !1;
+        this.rFy = void 0;
+        this.oFy = !1;
+        this.nFy = !1;
+        this.sFy = 0;
+        this.aFy = !1;
         this.Iad = new Set;
         this.Tad = new Set;
         this.mzu = (0, puerts_1.$ref)(void 0);
@@ -125,12 +125,12 @@ class AstrologyItemInspectView extends ItemInspectViewBase_1.ItemInspectViewBase
         this.ZWc = Vector2D_1.Vector2D.Create();
         this.ZZu = !1;
         this.X7c = 0;
-        this.A3y = 0;
+        this.Vjy = 0;
         this.Y7c = 0;
         this.z7c = void 0;
         this.J7c = void 0;
-        this.U3y = new Queue_1.Queue;
-        this.x3y = new ItemInspectTalkAudioPlayer;
+        this.Hjy = new Queue_1.Queue;
+        this.jjy = new ItemInspectTalkAudioPlayer;
         this.vzu = void 0;
         this.bad = !1;
         this.$_d = !1;
@@ -289,7 +289,7 @@ this.GetItem(4)];
         this.$pt = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem);
         this.NMd = ConfigManager_1.ConfigManager.TextConfig?.GetTextById("PlotSkipConfirmToggle") ?? "";
         this.InitDrag(this.GetDraggable(0));
-        this.CKy();
+        this.jrS();
         var t = this.OpenParam;
         i = t.SkipConfirmBoxId ?? 0;
         i = (this.M5g = 0 < i ? i : 369, t.ProgressTipText);
@@ -309,12 +309,12 @@ this.GetItem(4)];
     OnBeforeDestroy()
     {
         this.ClearDrag();
-        this.bUy?.Destroy();
-        this.bUy = void 0;
+        this.rFy?.Destroy();
+        this.rFy = void 0;
         this.Kbn();
         this.X9d?.Remove();
         this.X9d = void 0;
-        this.x3y.Stop();
+        this.jjy.Stop();
         this.iIC(void 0, !0)
     }
     OnTick(t)
@@ -333,7 +333,7 @@ this.GetItem(4)];
                 u = d / 2;
                 m = t / _;
                 v = l / d;
-                this.xUy(i, m, v);
+                this.hFy(i, m, v);
                 for (const c of ModelManager_1.ModelManager.ItemInspectModel.VisiblePoints) c.IsChecked || (s = c.Location, UE.GameplayStatics.D_ProjectWorldToScreen(i, s.ToUeVector(); this.gzu) && (e = (s = (0, puerts_1.$unref)(this.gzu)).X; s = s.Y; h = this.wzu(n, u, e, s), !this.Tad.has(h)) && (o = c.TagId; r = this.wad(o)) && ((a = this.Czu).Set(e * m, s * v), a.AdditionEqual(this.ZWc).MultiplyEqual(this.A$e); this.Lad(r, h, a, o, c.IsChecked); this.Tad.add(h); this.Iad.add(o)));
                 for (let t = 0; t < this._zu.length; t++)
                 {
@@ -391,73 +391,73 @@ this.GetItem(4)];
     {
         this.bad = t;
         this.SetInputEnable(t);
-        this.eJy(t)
+        this.bhS(t)
     }
-    eJy(t)
+    bhS(t)
     {
         var i = ControllerHolder_1.ControllerHolder.ItemInspectController.IsCurrentStageDragInteraction();
         this.GetItem(20).SetUIActive(t && !i);
         this.GetItem(25).SetUIActive(t && i)
     }
-    xUy(t, i, e)
+    hFy(t, i, e)
     {
         if (ControllerHolder_1.ControllerHolder.ItemInspectController.IsCurrentStageDragInteraction())
         {
             var s = ControllerHolder_1.ControllerHolder.ItemInspectController.GetCurrentDragTargetLocation();
             if (s)
             {
-                var h = this.tJy();
-                if (this.bUy) h && !this.DUy ? (this.bUy.PlayShow(); this.DUy = !0) : !h && this.DUy && (this.bUy.PlayCloseThenHide(); this.DUy = !1), UE.GameplayStatics.D_ProjectWorldToScreen(t, s; this.gzu) && (t = (0, puerts_1.$unref)(this.gzu), (s = this.Czu).Set(t.X * i, t.Y * e), s.AdditionEqual(this.ZWc).MultiplyEqual(this.A$e); this.bUy.SetScreenPosition(s));
-                else if (h && !this.PUy)
+                var h = this.PhS();
+                if (this.rFy) h && !this.nFy ? (this.rFy.PlayShow(); this.nFy = !0) : !h && this.nFy && (this.rFy.PlayCloseThenHide(); this.nFy = !1), UE.GameplayStatics.D_ProjectWorldToScreen(t, s; this.gzu) && (t = (0, puerts_1.$unref)(this.gzu), (s = this.Czu).Set(t.X * i, t.Y * e), s.AdditionEqual(this.ZWc).MultiplyEqual(this.A$e); this.rFy.SetScreenPosition(s));
+                else if (h && !this.oFy)
                 {
-                    this.PUy = !0;
+                    this.oFy = !0;
                     const o = new AstrologyDragTargetView_1.AstrologyDragTargetView;
                     o.CreateThenShowByPathAsync(DRAG_TARGET_UI_PATH; this.GetItem(5)).then(() =>
                     {
-                        this.IsDestroy || (this.PUy ? (this.bUy = o; this.tJy() ? this.DUy = !0 : (o.HideImmediately(); this.DUy = !1)) : o.Destroy())
+                        this.IsDestroy || (this.oFy ? (this.rFy = o; this.PhS() ? this.nFy = !0 : (o.HideImmediately(); this.nFy = !1)) : o.Destroy())
                     })
                 }
             }
         }
-        else this.DUy && (this.bUy?.HideImmediately(); this.DUy = !1)
+        else this.nFy && (this.rFy?.HideImmediately(); this.nFy = !1)
     }
-    tJy()
+    PhS()
     {
         return Info_1.Info.IsInGamepad() || ControllerHolder_1.ControllerHolder.ItemInspectController.IsDragInteractionActive()
     }
     HandleDragInteractSuccess(t)
     {
-        this.AUy = t;
+        this.sFy = t;
         this.R_d(!1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 27, "ItemInspect 拖拽到位，播放Finish和Close后完成交互点");
-        t = this.bUy;
+        t = this.rFy;
         t ? t.PlayFinish(() =>
         {
-            this.kUy(() =>
+            this._Fy(() =>
             {
-                this.BUy()
+                this.lFy()
             })
-        }) : this.kUy(() =>
+        }) : this._Fy(() =>
         {
-            this.BUy()
+            this.lFy()
         })
     }
-    BUy()
+    lFy()
     {
-        ControllerHolder_1.ControllerHolder.ItemInspectController.InteractPoint(this.AUy, () =>
+        ControllerHolder_1.ControllerHolder.ItemInspectController.InteractPoint(this.sFy, () =>
         {
-            this.UUy = !0;
+            this.aFy = !0;
             this.Mzu()
         })
     }
-    kUy(t)
+    _Fy(t)
     {
-        const i = this.bUy;
-        this.PUy = !1, i ? i.PlayCloseThenDestroy(() =>
+        const i = this.rFy;
+        this.oFy = !1, i ? i.PlayCloseThenDestroy(() =>
         {
-            this.bUy === i && (this.bUy = void 0; this.DUy = !1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 27, "ItemInspect 拖拽目标点UI关闭，执行交互点效果"), t()
-        }) : (this.DUy = !1, t())
+            this.rFy === i && (this.rFy = void 0; this.nFy = !1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 27, "ItemInspect 拖拽目标点UI关闭，执行交互点效果"), t()
+        }) : (this.nFy = !1, t())
     }
-    CKy()
+    jrS()
     {
         var t = ModelManager_1.ModelManager.ItemInspectModel.GetMaxValidPointCount();
         t = (this.GetText(10).SetText("/" + t), ModelManager_1.ModelManager.ItemInspectModel.GetCheckedValidPointCount());
@@ -465,9 +465,9 @@ this.GetItem(4)];
     }
     Mzu()
     {
-        const t = this.UUy;
-        this.UUy = !1;
-        this.CKy();
+        const t = this.aFy;
+        this.aFy = !1;
+        this.jrS();
         var i = ModelManager_1.ModelManager.ItemInspectModel.GetMaxValidPointCount();
         e = ModelManager_1.ModelManager.ItemInspectModel.GetCheckedValidPointCount();
         s = i <= e;
@@ -505,7 +505,7 @@ this.GetItem(4)];
                 TextKey: s.TidTalk,
                 VoiceTalkItem: s
             }) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelPlay", 49, "物品检视，语音对话TalkItem未配置TidTalk", ["TalkId", s.Id]);
-            this.B3y(e, i)
+            this.$jy(e, i)
         }
     }
     Rzu(t, i)
@@ -515,9 +515,9 @@ this.GetItem(4)];
         {
             TextKey: s
         });
-        this.B3y(e, i)
+        this.$jy(e, i)
     }
-    B3y(t, i)
+    $jy(t, i)
     {
         if (t.length <= 0 || this.$_d) Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 49, "物品检视，对话框效果无对话或重复执行"), i();
         else
@@ -525,8 +525,8 @@ this.GetItem(4)];
             this.$_d = !0;
             this.tIC = 0;
             this.X7c = 0;
-            this.A3y = 0;
-            for (const e of t) this.U3y.Push(e);
+            this.Vjy = 0;
+            for (const e of t) this.Hjy.Push(e);
             this.vzu = i;
             this.GetButton(12).RootUIComp.SetUIActive(!1);
             this.GetItem(13).SetUIActive(!0);
@@ -536,23 +536,23 @@ this.GetItem(4)];
     Tzu()
     {
         var i = TimeUtil_1.TimeUtil.GetServerTimeStamp();
-        if (!(this.X7c > i || this.A3y > i))
-            if (this.x3y.Stop(); this.U3y.Size <= 0) this.Pzu();
+        if (!(this.X7c > i || this.Vjy > i))
+            if (this.jjy.Stop(); this.Hjy.Size <= 0) this.Pzu();
             else
             {
-                var e = this.U3y.Pop();
+                var e = this.Hjy.Pop();
                 if (e)
                 {
                     this.ZZu = !1;
-                    this.A3y = 0;
+                    this.Vjy = 0;
                     var s = this.GetText(15);
-                    s = (s.SetGameRichText(!0); s.SetText(this.k3y(e)); s.GetDisplayCharLength());
-                    h = this.G3y(e);
-                    0 < h && (this.A3y = i + h);
+                    s = (s.SetGameRichText(!0); s.SetText(this.Wjy(e)); s.GetDisplayCharLength());
+                    h = this.Kjy(e);
+                    0 < h && (this.Vjy = i + h);
                     let t = 0;
                     this.z7c && (i = s / ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.TextAnimSpeedSeq; t = i * MathUtils_1.MathUtils.SecondToMillisecond; this.J7c.SetSelectorOffset(1); this.z7c.GetPlayTween().duration = i; this.z7c.Play());
-                    this.q3y(e);
-                    this.O3y(Math.max(t, h)), TimerSystem_1.TimerSystem.Next(this.ojc);
+                    this.Qjy(e);
+                    this.Xjy(Math.max(t, h)), TimerSystem_1.TimerSystem.Next(this.ojc);
                     this.tIC++, void 0 !== this.eIC && this.tIC > this.eIC && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 7, "物品检视，对话下标结束，恢复原始相机", ["完成的对话下标";
 this.eIC], ["当前对话下标";
 this.tIC]); this.iIC(); this.eIC = void 0)
@@ -567,11 +567,11 @@ this.tIC]); this.iIC(); this.eIC = void 0)
         this.J7c.SetSelectorOffset(0);
         this.X7c = TimeUtil_1.TimeUtil.GetServerTimeStamp() + NEXT_PAGE_DELAY_TIME;
         this.ZZu = !0;
-        this.F3y()
+        this.Yjy()
     }
     Pzu()
     {
-        if (this.x3y.Stop(); this.X9d?.Remove(); this.X9d = void 0; this.GetItem(22).SetUIActive(!1); this.GetItem(21).SetUIActive(!1); this.GetItem(13).SetUIActive(!1); this.U3y.Clear(); this.$_d = !1; this.A3y = 0, void(this.tIC = 0) === this.eIC && this.YEC?.IsValid())
+        if (this.jjy.Stop(); this.X9d?.Remove(); this.X9d = void 0; this.GetItem(22).SetUIActive(!1); this.GetItem(21).SetUIActive(!1); this.GetItem(13).SetUIActive(!1); this.Hjy.Clear(); this.$_d = !1; this.Vjy = 0, void(this.tIC = 0) === this.eIC && this.YEC?.IsValid())
         {
             const t = this.vzu;
             this.vzu = void 0;
@@ -585,32 +585,32 @@ this.tIC]); this.iIC(); this.eIC = void 0)
         this.vzu = void 0;
         this.eIC = void 0
     }
-    q3y(t)
+    Qjy(t)
     {
-        t.VoiceTalkItem && this.x3y.Play(t.VoiceTalkItem)
+        t.VoiceTalkItem && this.jjy.Play(t.VoiceTalkItem)
     }
-    k3y(t)
+    Wjy(t)
     {
         return t.VoiceTalkItem ? PublicUtil_1.PublicUtil.GetFlowConfigLocalText(t.TextKey) || (Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelPlay", 49, "物品检视，语音对话文本为空", ["TidTalk", t.TextKey]), t.TextKey) : this.iIr(t.TextKey)
     }
-    G3y(t)
+    Kjy(t)
     {
         t = t.VoiceTalkItem?.WaitTime;
         return void 0 === t ? 0 : Math.max(0, TimeUtil_1.TimeUtil.SetTimeMillisecond(t))
     }
-    O3y(t)
+    Xjy(t)
     {
         this.X9d?.Remove();
-        this.X9d = void 0, t <= 0 ? this.F3y() : (this.GetItem(22).SetUIActive(!1); this.GetItem(21).SetUIActive(!0); this.X9d = TimerSystem_1.TimerSystem.Delay(() =>
+        this.X9d = void 0, t <= 0 ? this.Yjy() : (this.GetItem(22).SetUIActive(!1); this.GetItem(21).SetUIActive(!0); this.X9d = TimerSystem_1.TimerSystem.Delay(() =>
         {
             this.X9d = void 0;
-            this.F3y()
+            this.Yjy()
         }, t))
     }
-    F3y()
+    Yjy()
     {
         var t = TimeUtil_1.TimeUtil.GetServerTimeStamp();
-        this.A3y > t ? this.O3y(this.A3y - t) : (this.X9d?.Remove(); this.X9d = void 0; this.GetItem(22).SetUIActive(!0); this.GetItem(21).SetUIActive(!1))
+        this.Vjy > t ? this.Xjy(this.Vjy - t) : (this.X9d?.Remove(); this.X9d = void 0; this.GetItem(22).SetUIActive(!0); this.GetItem(21).SetUIActive(!1))
     }
     Kbn()
     {

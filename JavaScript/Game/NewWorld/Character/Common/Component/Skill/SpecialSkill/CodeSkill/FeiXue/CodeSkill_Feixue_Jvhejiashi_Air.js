@@ -20,75 +20,75 @@ class CodeSkill_Feixue_Jvhejiashi_Air extends CodeSkillBase_1.CodeSkillBase
     constructor()
     {
         super(...arguments);
-        this.eJv = void 0;
-        this.Bzv = !1;
-        this.rzv = !1;
-        this.cJv = !1;
-        this.dJv = !1;
+        this.hJv = void 0;
+        this.Hzv = !1;
+        this.uzv = !1;
+        this.yJv = !1;
+        this.SJv = !1;
         this.iun = Vector_1.Vector.Create();
-        this.tJv = CodeSkill_Feixue_Jvhejiashi_Air.iJv();
-        this.rJv = new UE.SSkillBehaviorAction;
-        this.Gzv = () =>
+        this.lJv = CodeSkill_Feixue_Jvhejiashi_Air._Jv();
+        this.uJv = new UE.SSkillBehaviorAction;
+        this.$zv = () =>
         {
-            this.Bzv = !0;
-            this.qzv()
+            this.Hzv = !0;
+            this.Wzv()
         }
     }
     OnBegin(i)
     {
-        this.oJv();
-        this.qzv();
-        this.Bzv = !1;
-        this.rzv = !1;
-        this.cJv = !1;
-        this.Entity.GetComponent(230)?.RemoveBuff(AIR_JVHE_BUFF_ID, 1, "CodeSkill_Feixue_Jvhejiashi_Air.RemoveBuffById"), ControllerHolder_1.ControllerHolder.BlackboardController.SetIntValueByEntity(this.Entity.Id, JVHE_STAGE_BLACKBOARD_KEY, 0);
-        this.nJv() && this.sJv(i);
-        this.aJv(i)
+        this.cJv();
+        this.Wzv();
+        this.Hzv = !1;
+        this.uzv = !1;
+        this.yJv = !1;
+        this.Entity.GetComponent(232)?.RemoveBuff(AIR_JVHE_BUFF_ID, 1, "CodeSkill_Feixue_Jvhejiashi_Air.RemoveBuffById"), ControllerHolder_1.ControllerHolder.BlackboardController.SetIntValueByEntity(this.Entity.Id, JVHE_STAGE_BLACKBOARD_KEY, 0);
+        this.dJv() && this.mJv(i);
+        this.gJv(i)
     }
     OnTick(i, t)
     {
         var e;
-        this.cJv && this.Bzv && !this.rzv && (e = this.Entity.GetComponent(225)) && !e.HasAllTag([40422668, -1867662364]) && (this.rzv = !0, e.HasAnyTag([-1898186757])) && this.EndSelf(t)
+        this.yJv && this.Hzv && !this.uzv && (e = this.Entity.GetComponent(227)) && !e.HasAllTag([40422668, -1867662364]) && (this.uzv = !0, e.HasAnyTag([-1898186757])) && this.EndSelf(t)
     }
     OnEnd(i)
     {
-        this.cJv = !1;
-        this.oJv();
-        this.qzv()
+        this.yJv = !1;
+        this.cJv();
+        this.Wzv()
     }
-    aJv(i)
+    gJv(i)
     {
-        this.cJv = !0;
+        this.yJv = !0;
         this.SkillComp.PlaySkillMontage(STANCE_MONTAGE_INDEX, "", 0, () =>
         {
             this.EndSelf(i)
         }, () =>
         {
             this.EndSelf(i)
-        }) ? (this.hJv(i); this.Ozv()) : this.EndSelf(i)
+        }) ? (this.fJv(i); this.Kzv()) : this.EndSelf(i)
     }
-    nJv()
+    dJv()
     {
-        return !(this.lJv() < FORWARD_INPUT_THRESHOLD || !this.SkillComp.SkillTarget?.Valid) && this._Jv() <= MAX_TARGET_DISTANCE
+        return !(this.CJv() < FORWARD_INPUT_THRESHOLD || !this.SkillComp.SkillTarget?.Valid) && this.pJv() <= MAX_TARGET_DISTANCE
     }
-    lJv()
+    CJv()
     {
-        var i = this.Entity.GetComponent(70);
+        var i = this.Entity.GetComponent(71);
         return i ? (i.GetMoveVector(this.iun); this.iun.X) : 0
     }
-    _Jv()
+    pJv()
     {
         var i = this.Entity.GetComponent(3);
         t = this.SkillComp.SkillTarget?.Entity?.GetComponent(1);
         return i && t ? Vector_1.Vector.Dist(i.ActorLocationProxy, t.ActorLocationProxy) : Number.MAX_VALUE
     }
-    sJv(i)
+    mJv(i)
     {
         var t;
         e = this.Entity.GetComponent(3);
-        e && (i = this.uJv(i); t = SkillBehaviorAction_1.SkillBehaviorAction.CalculateLocation(this.tJv, i); e.SetActorLocation(t, "CodeSkill_Feixue_Jvhejiashi_Air.LocationAction", !1); t = SkillBehaviorAction_1.SkillBehaviorAction.CalculateRotation(this.rJv, i); e.SetActorRotation(t, "CodeSkill_Feixue_Jvhejiashi_Air.RotationAction", !1))
+        e && (i = this.vJv(i); t = SkillBehaviorAction_1.SkillBehaviorAction.CalculateLocation(this.lJv, i); e.SetActorLocation(t, "CodeSkill_Feixue_Jvhejiashi_Air.LocationAction", !1); t = SkillBehaviorAction_1.SkillBehaviorAction.CalculateRotation(this.uJv, i); e.SetActorRotation(t, "CodeSkill_Feixue_Jvhejiashi_Air.RotationAction", !1))
     }
-    uJv(i)
+    vJv(i)
     {
         return {
             Entity: this.Entity,
@@ -96,29 +96,29 @@ class CodeSkill_Feixue_Jvhejiashi_Air extends CodeSkillBase_1.CodeSkillBase
             Skill: i
         }
     }
-    hJv(e)
+    fJv(e)
     {
-        var i = this.Entity.GetComponent(225);
-        this.eJv = i?.ListenForTagAddOrRemove(-1388400236, (i, t) =>
+        var i = this.Entity.GetComponent(227);
+        this.hJv = i?.ListenForTagAddOrRemove(-1388400236, (i, t) =>
         {
             t && this.EndSelf(e)
         })
     }
-    oJv()
+    cJv()
     {
-        this.eJv?.EndTask();
-        this.eJv = void 0
+        this.hJv?.EndTask();
+        this.hJv = void 0
     }
-    Ozv()
+    Kzv()
     {
         var i = this.Entity.GetComponent(19);
-        i && !this.dJv && (i.AddGameplayEventListener(1386273071; this.Gzv); this.dJv = !0)
+        i && !this.SJv && (i.AddGameplayEventListener(1386273071; this.$zv); this.SJv = !0)
     }
-    qzv()
+    Wzv()
     {
-        this.dJv && (this.dJv = !1; this.Entity.GetComponent(19)?.RemoveGameplayEventListener(1386273071; this.Gzv))
+        this.SJv && (this.SJv = !1; this.Entity.GetComponent(19)?.RemoveGameplayEventListener(1386273071; this.$zv))
     }
-    static iJv()
+    static _Jv()
     {
         var i = new UE.SSkillBehaviorAction;
         return i.LocationType = 0;

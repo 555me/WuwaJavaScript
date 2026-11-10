@@ -92,7 +92,7 @@ class UrlPrefixSelector
                     a.DownloadedSize = bigIntZero;
                     a.Speed = 0, UrlPrefixSelector.mSr.push(a)
                 }
-                UrlPrefixSelector._Hy(UrlPrefixSelector.mSr)
+                UrlPrefixSelector.yZy(UrlPrefixSelector.mSr)
             }
             UrlPrefixSelector.pSr = e || INLINE_SPEED_RATIO;
             UrlPrefixSelector.vSr = t || INLINE_PRICE_RATIO
@@ -105,33 +105,33 @@ class UrlPrefixSelector
             r.RemainDownloadTime = e;
             r.EvalPoint = 0;
             r.IsEvaluated = !1;
-            1 < UrlPrefixSelector.mSr.length && UrlPrefixSelector._Hy(UrlPrefixSelector.mSr)
+            1 < UrlPrefixSelector.mSr.length && UrlPrefixSelector.yZy(UrlPrefixSelector.mSr)
         }
         static Evaluated(e, r)
         {
-            UrlPrefixSelector.QMS = CdnScoreFormula_1.CLIENT_BUILTIN_CDN_SCORE_FORMULA_NAME, UrlPrefixSelector.XMS.clear();
+            UrlPrefixSelector.U2S = CdnScoreFormula_1.CLIENT_BUILTIN_CDN_SCORE_FORMULA_NAME, UrlPrefixSelector.x2S.clear();
             var t = BaseConfigController_1.BaseConfigController.GetCdnScoreCfg();
             o = (0, CdnScoreFormula_1.selectCdnScoreFormula)(t);
             i = o.Formula;
             let n = o.Reason;
             a = !1;
-            if (i && (void 0 !== (o = UrlPrefixSelector.YMS(i, e, r)) ? (n = o, LauncherLog_1.LauncherLog.Info("CDN评分公式执行失败，回退客户端默认公式", ["error", o])) : (UrlPrefixSelector.QMS = i.Name; a = !0)), UrlPrefixSelector.zMS(t?.UsedCandidate, n, a, e, r, a ? i?.Order : "desc"), 1 < UrlPrefixSelector.mSr.length && UrlPrefixSelector.mSr.sort((e, r) => r.EvalPoint - e.EvalPoint || e.OriginOrder - r.OriginOrder), UrlPrefixSelector.mSr && 0 < UrlPrefixSelector.mSr.length)
+            if (i && (void 0 !== (o = UrlPrefixSelector.B2S(i, e, r)) ? (n = o, LauncherLog_1.LauncherLog.Info("CDN评分公式执行失败，回退客户端默认公式", ["error", o])) : (UrlPrefixSelector.U2S = i.Name; a = !0)), UrlPrefixSelector.k2S(t?.UsedCandidate, n, a, e, r, a ? i?.Order : "desc"), 1 < UrlPrefixSelector.mSr.length && UrlPrefixSelector.mSr.sort((e, r) => r.EvalPoint - e.EvalPoint || e.OriginOrder - r.OriginOrder), UrlPrefixSelector.mSr && 0 < UrlPrefixSelector.mSr.length)
                 for (const l of UrlPrefixSelector.mSr) LauncherLog_1.LauncherLog.Info("整体完成评估", ["prefix", l.Address], ["size", l.DownloadedSize], ["speed", l.Speed], ["price", l.Price], ["originOrder", l.OriginOrder], ["raw";
 UrlPrefixSelector.GetLastRawValue(l.Address)], ["point", l.EvalPoint])
         }
-        static zMS(e, r, t, o, i, n)
+        static k2S(e, r, t, o, i, n)
         {
-            LauncherLog_1.LauncherLog.Info("CDN评分公式选择结果", ["source", t ? "cdn_config" : "client_builtin"], ["selected", UrlPrefixSelector.QMS], ["used", e], ["reason", r], ["remainSize", o], ["fileCount", i], ["order", n]);
+            LauncherLog_1.LauncherLog.Info("CDN评分公式选择结果", ["source", t ? "cdn_config" : "client_builtin"], ["selected", UrlPrefixSelector.U2S], ["used", e], ["reason", r], ["remainSize", o], ["fileCount", i], ["order", n]);
             t = new HotPatchLogReport_1.HotPatchLog;
             t.s_step_id = "cdn_score_cfg_select";
             o = {
-                Selected: UrlPrefixSelector.QMS,
+                Selected: UrlPrefixSelector.U2S,
                 Reason: r,
                 Used: e
             };
             t.s_step_result = LauncherSerialize_1.LauncherJson.Stringify(o), HotPatchLogReport_1.HotPatchLogReport.Report(t)
         }
-        static YMS(e, r, t)
+        static B2S(e, r, t)
         {
             var o = UrlPrefixSelector.mSr;
             if (o && !(o.length <= 0))
@@ -159,20 +159,20 @@ UrlPrefixSelector.GetLastRawValue(l.Address)], ["point", l.EvalPoint])
                 const d = "asc" === e.Order ? 1 : -1;
                 n.sort((e, r) => (e.Value - r.Value) * d || e.Info.OriginOrder - r.Info.OriginOrder);
                 var l = n.length;
-                for (let e = 0; e < l; e++) n[e].Info.EvalPoint = l - e, UrlPrefixSelector.XMS.set(n[e].Info.Address, n[e].Value)
+                for (let e = 0; e < l; e++) n[e].Info.EvalPoint = l - e, UrlPrefixSelector.x2S.set(n[e].Info.Address, n[e].Value)
             }
         }
         static GetLastFormulaName()
         {
-            return UrlPrefixSelector.QMS
+            return UrlPrefixSelector.U2S
         }
         static GetLastRawValue(e)
         {
-            return UrlPrefixSelector.XMS.get(e)
+            return UrlPrefixSelector.x2S.get(e)
         }
         static GetPrimaryPrefixList()
         {
-            return UrlPrefixSelector._Hy(UrlPrefixSelector.mSr), UrlPrefixSelector.mSr
+            return UrlPrefixSelector.yZy(UrlPrefixSelector.mSr), UrlPrefixSelector.mSr
         }
         static GetAllPrefixList(e = !1)
         {
@@ -185,31 +185,31 @@ UrlPrefixSelector.GetLastRawValue(l.Address)], ["point", l.EvalPoint])
         {
             return r * UrlPrefixSelector.pSr - e * UrlPrefixSelector.vSr
         }
-        static uHy()
+        static SZy()
         {
             var e = BaseConfigController_1.BaseConfigController.GetCdnEvalCfg();
             if (e) return UE.KuroLauncherLibrary.GetNetworkConnectionType() === NetworkDefine_1.ENetworkType.Cell ? e.Cellular : e.Broadband
         }
         static IsEvalShuffle()
         {
-            return UrlPrefixSelector.uHy()?.Shuffle ?? !0
+            return UrlPrefixSelector.SZy()?.Shuffle ?? !0
         }
         static GetEvalTime()
         {
-            var e = UrlPrefixSelector.uHy()?.EvalTime;
+            var e = UrlPrefixSelector.SZy()?.EvalTime;
             return void 0 !== e && 0 < e ? e : TEST_TIME
         }
         static GetSkipEvalSizeMb()
         {
-            var e = UrlPrefixSelector.uHy()?.SkipSize;
+            var e = UrlPrefixSelector.SZy()?.SkipSize;
             return void 0 !== e && 0 < e ? e : 0
         }
-        static _Hy(e)
+        static yZy(e)
         {
             UrlPrefixSelector.IsEvalShuffle() ? (0, ProcedureUtil_1.randomArray)(e) : 1 < e.length && e.sort((e, r) => e.OriginOrder - r.OriginOrder)
         }
-    }(exports.UrlPrefixSelector = UrlPrefixSelector).QMS = CdnScoreFormula_1.CLIENT_BUILTIN_CDN_SCORE_FORMULA_NAME;
-    UrlPrefixSelector.XMS = new Map;
+    }(exports.UrlPrefixSelector = UrlPrefixSelector).U2S = CdnScoreFormula_1.CLIENT_BUILTIN_CDN_SCORE_FORMULA_NAME;
+    UrlPrefixSelector.x2S = new Map;
     class RequestFileInfo
     {
         constructor()

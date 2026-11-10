@@ -30,26 +30,26 @@ let CharacterMontageComponent = CharacterMontageComponent_1 = class CharacterMon
     }
     OnStart()
     {
-        return this.AnimationComponent = this.Entity.CheckGetComponent(195), !!super.OnStart()
+        return this.AnimationComponent = this.Entity.CheckGetComponent(196), !!super.OnStart()
     }
     GetMainAnimInstance()
     {
-        return this.AnimationComponent.MainAnimInstance
+        return this.AnimationComponent.GetAnimInstance()
     }
     AddMontage(e, t, o)
     {
         if (this.$Rc)
         {
-            this.MorphComponent = this.MorphComponent ?? this.Entity.GetComponent(321);
+            this.MorphComponent = this.MorphComponent ?? this.Entity.GetComponent(323);
             var r = this.MorphComponent;
             if (r)
             {
                 var n = r.GetMontagePathMorphType(o);
                 if (0 !== n) return r.AddMorphMontagePath(o, n), t ? (r.AddMontage(e, t, o), void UE.KuroStaticLibrary.SetMontageANIndex(t)) : void(Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 68, "添加的多形态蒙太奇不存在", ["Name", e]));
-                if (CharacterMontageComponent_1.aLM(o))
+                if (CharacterMontageComponent_1.c$M(o))
                 {
                     n = this.MontagePathMapByName.get(e);
-                    if (void 0 !== n && !CharacterMontageComponent_1.aLM(n)) return
+                    if (void 0 !== n && !CharacterMontageComponent_1.c$M(n)) return
                 }
             }
         }
@@ -85,7 +85,7 @@ let CharacterMontageComponent = CharacterMontageComponent_1 = class CharacterMon
     {
         this.$Rc = e
     }
-    static aLM(e)
+    static c$M(e)
     {
         return e.includes("/BaseAnim/")
     }

@@ -33,8 +33,8 @@ class RoleDevelopProjectPhantomPanel extends RoleDevelopProjectBasePanel_1.RoleD
                 RoleId: this.Data.GetId(),
                 IsFromRoleDev: !0,
                 SuccessCallBack: this.eRm,
-                GetSelectedPlanIdCallBack: this.dDy,
-                GetSelectedFirstVisionMonsterIdCallBack: this.Zty
+                GetSelectedPlanIdCallBack: this.OGy,
+                GetSelectedFirstVisionMonsterIdCallBack: this.Cry
             }, UiManager_1.UiManager.OpenView("VisionNewRecommendView", e), ControllerHolder_1.ControllerHolder.RoleController.LogRoleDevelopClick(this.Data.GetId(), 3, 17))
         };
         this.tad = () =>
@@ -50,8 +50,8 @@ class RoleDevelopProjectPhantomPanel extends RoleDevelopProjectBasePanel_1.RoleD
             this.bVp(!0);
             ModelManager_1.ModelManager.RoleDevelopModel.DevTargetRoleId === e && ControllerHolder_1.ControllerHolder.RoleController.RequestUpdateDevelopTarget(e, 2, t, i)
         };
-        this.dDy = e => this.SelectPlanId;
-        this.Zty = e => this.SelectFirstVisionMonsterId
+        this.OGy = e => this.SelectPlanId;
+        this.Cry = e => this.SelectFirstVisionMonsterId
     }
     OnRegisterComponent()
     {

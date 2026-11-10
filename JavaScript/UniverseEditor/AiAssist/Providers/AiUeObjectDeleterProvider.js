@@ -9,16 +9,16 @@ class AiUeObjectDeleterProvider
 {
     constructor(e)
     {
-        this.HnS = e?.DestroyEntityActor ?? (e =>
+        this.qgS = e?.DestroyEntityActor ?? (e =>
         {
-            this.jnS(e)
+            this.FgS(e)
         })
     }
     DestroyEntityActor(e)
     {
-        this.HnS(e)
+        this.qgS(e)
     }
-    jnS(e)
+    FgS(e)
     {
         (0, EditorLevelDataManager_1.isCurrentLevelRegistered)() && EditorLevelDataManager_1.EditorLevelDataManager.Instance.DestroyEntityActor(e)
     }

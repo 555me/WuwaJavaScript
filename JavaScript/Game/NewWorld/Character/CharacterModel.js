@@ -193,7 +193,7 @@ class CharacterModel extends ModelBase_1.ModelBase
     }
     ExitSkillSelfCenteredMode()
     {
-        var e = Global_1.Global.BaseCharacter?.GetEntityNoBlueprint()?.GetComponent(44);
+        var e = Global_1.Global.BaseCharacter?.GetEntityNoBlueprint()?.GetComponent(45);
         e?.Valid && e.BeginSkillAsync(SELF_CENTERED_SKILL_ID), ControllerHolder_1.ControllerHolder.CharacterController.ExitSelfCenteredMode(5)
     }
     ExitSelfCenteredMode(e)
@@ -204,7 +204,7 @@ class CharacterModel extends ModelBase_1.ModelBase
     ExitAllSelfCenteredMode()
     {
         var e;
-        this.IsSelfCenteredModeEnabled(5) && (e = Global_1.Global.BaseCharacter?.GetEntityNoBlueprint()?.GetComponent(44))?.Valid && e.BeginSkillAsync(SELF_CENTERED_SKILL_ID);
+        this.IsSelfCenteredModeEnabled(5) && (e = Global_1.Global.BaseCharacter?.GetEntityNoBlueprint()?.GetComponent(45))?.Valid && e.BeginSkillAsync(SELF_CENTERED_SKILL_ID);
         for (const t of this.Ruu) this.Tuu[t] = !1;
         this.buu[t] = 1;
         this.hRu[t] = 0;
@@ -244,11 +244,11 @@ class CharacterModel extends ModelBase_1.ModelBase
         i = this.wuu(e);
         return !(this.SEu === e && MathUtils_1.MathUtils.IsNearlyEqual(this.ZLc, i) || (t = this.SEu; this.SEu = e; this.ZLc = i; this.V8c = 1 / i, UE.GameplayStatics.SetGlobalTimeDilation(GlobalData_1.GlobalData.GameInstance, i), Time_1.Time.SetInverseSelfCenteredTimeDilation(this.V8c), Time_1.Time.SetFlowTimeDilation(this.V8c), ControllerHolder_1.ControllerHolder.FormationDataController.SetTimeDilation(this.InverseSelfCenteredTimeDilation), UE.LGUIManagerActor.GetSequencerManager(GlobalData_1.GlobalData.World)?.SetGlobalPlayRate(this.InverseSelfCenteredTimeDilation), UE.LTweenActor.GetLTweenInstance(GlobalData_1.GlobalData.World)?.SetGlobalPlayRate(this.InverseSelfCenteredTimeDilation), MathUtils_1.MathUtils.IsNearlyEqual(this.ZLc, 1) ? (AudioSystem_1.AudioSystem.SetState("level_2_5_time_slow", "none"), AudioSystem_1.AudioSystem.PostEvent("disable_monster_effect_2_5_time_slow"); this.HTu(!1), TimerSystem_1.TimerSystem.Next(() =>
         {
-            var e = Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity?.GetComponent(225);
+            var e = Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity?.GetComponent(227);
             e = e?.Valid && e.HasTag(1528726395);
             MathUtils_1.MathUtils.IsNearlyEqual(this.ZLc, 1) && !e ? UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.MotionBlur.TargetFPS -1") : UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.MotionBlur.TargetFPS 1200")
         }), EffectSystem_1.EffectSystem.EnableNiagaraDownSampling(), RenderUtil_1.RenderUtil.UnsetNeedRenderKuroToonDepth()) : (AudioSystem_1.AudioSystem.SetState("level_2_5_time_slow", "enable"), AudioSystem_1.AudioSystem.PostEvent("enable_monster_effect_2_5_time_slow"); this.HTu(!0), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.MotionBlur.TargetFPS 1200"), EffectSystem_1.EffectSystem.DisableNiagaraDownSampling(), RenderUtil_1.RenderUtil.SetNeedRenderKuroToonDepth()); this.w2u(); this.rNf(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 58, "SelfCentered Change.", ["timeDilation", i], ["SelfCenteredMode";
-this.SEu]), 5 !== t && 5 === this.SEu ? this.yTu() : 5 === t && this.STu(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSwitchSelfCenteredMode; this.SEu, i), (t = Protocol_1.Aki.Protocol.kpu.create()).A6n = i; t.o5n = 1 !== i; t.n5n = this.lRu(e) * TimeUtil_1.TimeUtil.InverseMillisecond, Net_1.Net.Send(28835, t), 0))
+this.SEu]), 5 !== t && 5 === this.SEu ? this.yTu() : 5 === t && this.STu(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSwitchSelfCenteredMode; this.SEu, i), (t = Protocol_1.Aki.Protocol.kpu.create()).A6n = i; t.o5n = 1 !== i; t.n5n = this.lRu(e) * TimeUtil_1.TimeUtil.InverseMillisecond, Net_1.Net.Send(19838, t), 0))
     }
     yTu()
     {
@@ -264,7 +264,7 @@ this.SEu]), 5 !== t && 5 === this.SEu ? this.yTu() : 5 === t && this.STu(), Even
     }
     static oNf(e, t)
     {
-        t?.Valid && (t = t.Entity.GetComponent(327))?.Valid && t.SetSelfCenterTimeDilation(e)
+        t?.Valid && (t = t.Entity.GetComponent(329))?.Valid && t.SetSelfCenterTimeDilation(e)
     }
     w2u()
     {

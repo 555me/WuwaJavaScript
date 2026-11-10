@@ -48,7 +48,7 @@ let GongduolaInputComponent = class GongduolaInputComponent extends VehicleInput
     {
         this.UpdateMoveCache();
         this.InputAdjusted(this.TmpVector1);
-        this.ActorComp.SetInputDirect(this.TmpVector1);
+        this.ActorComp.SetInputDirect(this.TmpVector1, !1, 1);
         this.SetInputFacingFromInputDirect()
     }
     SetInputFacingFromInputDirect(t = !0)
@@ -78,12 +78,12 @@ let GongduolaInputComponent = class GongduolaInputComponent extends VehicleInput
     }
     ExecuteSprint(t)
     {
-        this.Entity.GetComponent(269)?.TryEnterSprint()
+        this.Entity.GetComponent(271)?.TryEnterSprint()
     }
     ExecuteSkill(t)
     {
         t = t.IntValue;
-        210012 === t ? PhotographController_1.PhotographController.PhotographFastScreenShot() : t === SKILL_ID_RIDER_SHARING && (this.Entity.GetComponent(269)?.CheckIfCanRiderSharing() ? this.Entity.GetComponent(257)?.IsMoving ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("ShipTogetherViewCanNotOpenWhenMoving") : UiManager_1.UiManager.OpenView("ShipTogetherView") : ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Text_GongDuoLaCarpoolingForbid_Text"))
+        210012 === t ? PhotographController_1.PhotographController.PhotographFastScreenShot() : t === SKILL_ID_RIDER_SHARING && (this.Entity.GetComponent(271)?.CheckIfCanRiderSharing() ? this.Entity.GetComponent(259)?.IsMoving ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("ShipTogetherViewCanNotOpenWhenMoving") : UiManager_1.UiManager.OpenView("ShipTogetherView") : ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Text_GongDuoLaCarpoolingForbid_Text"))
     }
     AddBlockEvents()
     {
@@ -109,6 +109,6 @@ let GongduolaInputComponent = class GongduolaInputComponent extends VehicleInput
         this.PassengerInputForbidTagArray.push(-1183036739)
     }
 };
-GongduolaInputComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(270)], GongduolaInputComponent);
+GongduolaInputComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(272)], GongduolaInputComponent);
 exports.GongduolaInputComponent = GongduolaInputComponent;
 //# sourceMappingURL=GongduolaInputComponent.js.map

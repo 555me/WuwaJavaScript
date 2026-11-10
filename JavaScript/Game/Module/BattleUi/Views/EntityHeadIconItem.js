@@ -20,7 +20,7 @@ class EntityHeadIconItem extends UiPanelBase_1.UiPanelBase
     {
         this.EntityId = e;
         this.EntityHandle = ModelManager_1.ModelManager.CharacterModel?.GetHandle(e);
-        this.PawnHeadInfoComponent = this.EntityHandle?.Entity?.GetComponent(90)
+        this.PawnHeadInfoComponent = this.EntityHandle?.Entity?.GetComponent(91)
     }
     Update()
     {

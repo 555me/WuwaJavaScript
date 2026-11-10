@@ -49,7 +49,7 @@ class DangoBrawlRollbackController
     constructor(e)
     {
         this.Pe = void 0;
-        this.dbS = new Map;
+        this.q8S = new Map;
         this.Pe = e
     }
     Start()
@@ -64,25 +64,25 @@ class DangoBrawlRollbackController
     }
     ResolveServerZone(e)
     {
-        e = this.dbS.get(e);
+        e = this.q8S.get(e);
         return void 0 === e ? EItemZone.None : e.SourceKind === DangoBrawlDefine_1.EDragSourceKind.Bench ? EItemZone.Bench : EItemZone.Bag
     }
     static DeriveOpKind(e, o)
     {
         return e === EItemZone.Bench && o === EItemZone.Bag ? DangoBrawlDefine_1.EBagOpKind.BenchToBag : e === EItemZone.Bag && o === EItemZone.Bag ? DangoBrawlDefine_1.EBagOpKind.BagToBag : e === EItemZone.Bag && o === EItemZone.Bench ? DangoBrawlDefine_1.EBagOpKind.BagToBench : e === EItemZone.Bench && o === EItemZone.Bench ? DangoBrawlDefine_1.EBagOpKind.BenchToBench : e === EItemZone.None && o === EItemZone.Bag ? DangoBrawlDefine_1.EBagOpKind.BenchToBag : e === EItemZone.None && o === EItemZone.Bench ? DangoBrawlDefine_1.EBagOpKind.BagToBench : DangoBrawlDefine_1.EBagOpKind.BagToBag
     }
-    mbS(e, o, r)
+    F8S(e, o, r)
     {
-        this.dbS.set(e, Object.assign(new DangoBrawlInterface_1.ItemSucAnchor,
+        this.q8S.set(e, Object.assign(new DangoBrawlInterface_1.ItemSucAnchor,
         {
             SourceKind: DangoBrawlDefine_1.EDragSourceKind.Bag,
             BagPos: [o, r]
         }))
     }
-    gbS(e)
+    N8S(e)
     {
         var o = this.Pe.BenchData?.GetItem(e);
-        this.dbS.set(e, Object.assign(new DangoBrawlInterface_1.ItemSucAnchor,
+        this.q8S.set(e, Object.assign(new DangoBrawlInterface_1.ItemSucAnchor,
         {
             SourceKind: DangoBrawlDefine_1.EDragSourceKind.Bench,
             BenchPos: o?.MyDropLguiPos
@@ -90,14 +90,14 @@ class DangoBrawlRollbackController
     }
     RebuildFromServerData()
     {
-        this.dbS.clear();
+        this.q8S.clear();
         var e = this.Pe.BagpackData;
         o = this.Pe.BenchData;
         if (void 0 !== e)
-            for (const r of e.GetItemList()) this.mbS(r.MyUid, r.MyLeftTopPos, r.MyRotation);
+            for (const r of e.GetItemList()) this.F8S(r.MyUid, r.MyLeftTopPos, r.MyRotation);
         if (void 0 !== o)
-            for (const t of o.GetItemList()) this.gbS(t.MyUid);
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoBrawl", 109, `[ServerAnchor] 全量重建锚点表：${this.dbS.size} 项`)
+            for (const t of o.GetItemList()) this.N8S(t.MyUid);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoBrawl", 109, `[ServerAnchor] 全量重建锚点表：${this.q8S.size} 项`)
     }
     RestoreToServerAnchor(e)
     {
@@ -109,7 +109,7 @@ class DangoBrawlRollbackController
             var a, n, i;
             l = new Set;
             s = [];
-            for (const _ of e) _ <= 0 || l.has(_) || (l.add(_); a = r.GetItem(_); n = t.GetItem(_), (n = a?.MyConfigId ?? n?.MyConfigId ?? 0) <= 0 ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("DangoBrawl", 109, `[ServerAnchor] uid=${_} 两区数据均无，跳过锚点还原`) : (i = this.dbS.get(_), s.push(Object.assign(new AnchorRestoreEntry,
+            for (const _ of e) _ <= 0 || l.has(_) || (l.add(_); a = r.GetItem(_); n = t.GetItem(_), (n = a?.MyConfigId ?? n?.MyConfigId ?? 0) <= 0 ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("DangoBrawl", 109, `[ServerAnchor] uid=${_} 两区数据均无，跳过锚点还原`) : (i = this.q8S.get(_), s.push(Object.assign(new AnchorRestoreEntry,
             {
                 Uid: _,
                 ConfigId: n,
@@ -121,7 +121,7 @@ class DangoBrawlRollbackController
             {
                 for (const f of s) t.DelItemDataFromMap(f.Uid), r.RemoveItemData(f.Uid, !1);
                 let e = !1;
-                for (const v of DangoBrawlRollbackController.fbS(s))
+                for (const v of DangoBrawlRollbackController.V8S(s))
                 {
                     if (void 0 !== v.Anchor?.BagPos)
                     {
@@ -152,7 +152,7 @@ class DangoBrawlRollbackController
     {
         this.RestoreToServerAnchor(e), o.Adapter.Cancel(o.Visual, o.LastSucAnchor), ModelManager_1.ModelManager.DangoBrawlModel?.GetTouchController()?.ReleaseHoldingSourceView(o.SourceView)
     }
-    static fbS(e)
+    static V8S(e)
     {
         var o = [];
         for (const r of e) ConfigManager_1.ConfigManager.DangoBrawlConfig.GetItemConfigTypeById(r.ConfigId) === DangoBrawlDefine_1.EDangoBrawlItemType.Bag && o.push(r);
@@ -173,7 +173,7 @@ class DangoBrawlRollbackController
         t = this.Pe.BenchData;
         if (void 0 !== r && void 0 !== t)
         {
-            var a = DangoBrawlRollbackController.CbS(e.Items);
+            var a = DangoBrawlRollbackController.H8S(e.Items);
             n = [];
             for (let e = 0; e < a.length; e++)
             {
@@ -181,7 +181,7 @@ class DangoBrawlRollbackController
                 s = a[e];
                 n[e] = EItemZone.None, void 0 === s.Item || (i = s.Item.MyUid) <= 0 || (n[e] = this.ResolveZone(i); s.RestoreTo === DangoBrawlDefine_1.ERestoreZone.Bench ? (r.RemoveItemData(i, !1), t.DelItemDataFromMap(i)) : (l = r.GetItem(i) ?? s.Item, t.DelItemDataFromMap(i), r.RemoveItemData(i, !1); l.MyLeftTopPos = s.Pos; l.MyRotation = s.Rot; s.Item = l))
             }
-            for (const D of a) void 0 === D.Item || D.Item.MyUid <= 0 || (D.RestoreTo === DangoBrawlDefine_1.ERestoreZone.Bench ? DangoBrawlRollbackController.pbS(t, D) : DangoBrawlRollbackController.vbS(r, D, o));
+            for (const D of a) void 0 === D.Item || D.Item.MyUid <= 0 || (D.RestoreTo === DangoBrawlDefine_1.ERestoreZone.Bench ? DangoBrawlRollbackController.j8S(t, D) : DangoBrawlRollbackController.$8S(r, D, o));
             for (let e = 0; e < a.length; e++)
             {
                 var g = a[e];
@@ -195,16 +195,16 @@ class DangoBrawlRollbackController
         for (const r of e) this.RestoreSnapshot(r);
         o.Adapter.Cancel(o.Visual, o.LastSucAnchor), ModelManager_1.ModelManager.DangoBrawlModel?.GetTouchController()?.ReleaseHoldingSourceView(o.SourceView)
     }
-    static vbS(e, o, r)
+    static $8S(e, o, r)
     {
         e.AddItemData(o.Item, !1) || (r.FailedUids.push(o.Item.MyUid), Log_1.Log.CheckWarn() && Log_1.Log.Warn("DangoBrawl", 109, `[RollbackController] uid=${o.Item.MyUid} 还原回背包失败（格子被占/越界），pos=[${o.Pos.RowIndex},${o.Pos.ColIndex}]`))
     }
-    static pbS(e, o)
+    static j8S(e, o)
     {
         var r = DangoBrawlServerData_1.DangoBrawlBenchServerData.MakeData(o.Item.MyUid, o.Item.MyConfigId);
         e.AddItemDataToMap(r, o.BenchDropPos)
     }
-    static CbS(e)
+    static H8S(e)
     {
         var o = [];
         for (const r of e) r.Item?.MyTemplateType === DangoBrawlDefine_1.EDangoBrawlTemplateType.Bag && o.push(r);
@@ -229,17 +229,17 @@ class DangoBrawlRollbackController
                 n = (void 0 !== n && s.add(n), a.DraggingUid);
                 void 0 !== n && s.add(n);
                 let e = 0;
-                for (const g of r.GetItemList()) e += this.ybS(g.MyUid, g, EItemZone.Bag, i, l, s, o);
-                for (const D of t.GetItemList()) e += this.ybS(D.MyUid, D, EItemZone.Bench, l, i, s, o);
-                0 < (e = (e += this.SbS(EItemZone.Bag, i, s, o)) + this.SbS(EItemZone.Bench, l, s, o)) && Log_1.Log.CheckWarn() && Log_1.Log.Warn("DangoBrawl", 109, `[RollbackController] 对账修正 ${e} 处（${o}）`)
+                for (const g of r.GetItemList()) e += this.W8S(g.MyUid, g, EItemZone.Bag, i, l, s, o);
+                for (const D of t.GetItemList()) e += this.W8S(D.MyUid, D, EItemZone.Bench, l, i, s, o);
+                0 < (e = (e += this.K8S(EItemZone.Bag, i, s, o)) + this.K8S(EItemZone.Bench, l, s, o)) && Log_1.Log.CheckWarn() && Log_1.Log.Warn("DangoBrawl", 109, `[RollbackController] 对账修正 ${e} 处（${o}）`)
             }
         }
     }
-    ybS(e, o, r, t, a, n, i)
+    W8S(e, o, r, t, a, n, i)
     {
         return n.has(e) || t.TryRefreshPanel(e) ? 0 : (void 0 !== (n = a.DetachPanel(e)) ? (t.AcceptPanel(n, o, !1), Log_1.Log.CheckWarn() && Log_1.Log.Warn("DangoBrawl", 109, `[RollbackController] uid=${e} panel 区域错位，已迁回 ${r}（${i}）`)) : (t.FallbackAddItemPanel(e, !1), Log_1.Log.CheckWarn() && Log_1.Log.Warn("DangoBrawl", 109, `[RollbackController] uid=${e} panel 缺失，已按数据重建于 ${r}（${i}）`)), 1)
     }
-    SbS(e, o, r, t)
+    K8S(e, o, r, t)
     {
         var a = [];
         o.CollectPanelUids(a);

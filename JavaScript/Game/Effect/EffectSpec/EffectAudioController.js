@@ -176,8 +176,41 @@ class EffectAudioController extends ControllerBase_1.ControllerBase
     }
     static OnStopEffectAudio(o, t; e = !0)
     {
-        var r;
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 43, "[EffectAudioCtrl] Stop", ["EffectUid", o], ["Context", t]), EffectAudioController.$gC.has(o) ? this.WgC(o) : EffectAudioController.L2c.has(o) ? (EffectAudioController.L2c.delete(o), EffectAudioController.w2c.delete(o), Log_1.Log.CheckWarn() && Log_1.Log.Warn("Audio", 43, "[EffectAudioCtrl] Audio还在待处理列表中就Stop了", ["EffectUid", o])) : EffectAudioController.MQe.has(o) ? (t = EffectAudioController.MQe.get(o), e && t.Callback && t.Callback(); e = t.ActorUid, EffectAudioController.I2c.has(e) ? (r = EffectAudioController.I2c.get(e)).EffectModel?.IsValid() ? (r.EffectUidList.delete(o); this.KgC(t, r), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 43, "[EffectAudioCtrl][维护AudioMap] - DeleteAudioItem", ["ActorUid", e], ["EffectUid", o], ["AudioEvent", r.EffectModel.GetAudioEvent()], ["AudioCount", EffectAudioController.MQe.size - 1]); 0 === r.EffectUidList.size && ((t = r.EffectModel.GetAudioEvent()) && EffectAudioController.K6.has(t) && EffectAudioController.K6.delete(t), EffectAudioController.gTt(r), EffectAudioController.R2c(r, r.Priority), EffectAudioController.I2c.delete(e)), EffectAudioController.MQe.delete(o)) : Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 43, "[EffectAudioCtrl] EffectModel无效", ["ActorUid", e], ["EffectUid", o]) : Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 43, "[EffectAudioCtrl] ActorInfoMap没有指定ActorUid", ["ActorUid", e], ["EffectUid", o])) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 43, "[EffectAudioCtrl] AudioInfoMap中不存在指定的Uid", ["EffectUid", o])
+        var r, f;
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 43, "[EffectAudioCtrl] Stop", ["EffectUid", o], ["Context", t]);
+        t === EffectAudioController.HiddenFlagPauseContext ? EffectAudioController.d$M(o) : t === EffectAudioController.HiddenFlagResumeContext ? EffectAudioController.m$M(o) : (t = EffectAudioController.g$M.has(o), EffectAudioController.g$M.delete(o), EffectAudioController.$gC.has(o) ? this.WgC(o, t) : EffectAudioController.L2c.has(o) ? (EffectAudioController.L2c.delete(o), EffectAudioController.w2c.delete(o), Log_1.Log.CheckWarn() && Log_1.Log.Warn("Audio", 43, "[EffectAudioCtrl] Audio还在待处理列表中就Stop了", ["EffectUid", o])) : EffectAudioController.MQe.has(o) ? (f = EffectAudioController.MQe.get(o), e && f.Callback && f.Callback(); e = f.ActorUid, EffectAudioController.I2c.has(e) ? (r = EffectAudioController.I2c.get(e)).EffectModel?.IsValid() ? (r.EffectUidList.delete(o), t || this.KgC(f, r), 0 < r.EffectUidList.size && EffectAudioController.f$M(r), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 43, "[EffectAudioCtrl][维护AudioMap] - DeleteAudioItem", ["ActorUid", e], ["EffectUid", o], ["AudioEvent", r.EffectModel.GetAudioEvent()], ["AudioCount", EffectAudioController.MQe.size - 1]); 0 === r.EffectUidList.size && ((f = r.EffectModel.GetAudioEvent()) && EffectAudioController.K6.has(f) && EffectAudioController.K6.delete(f), EffectAudioController.gTt(r, t), EffectAudioController.R2c(r, r.Priority), EffectAudioController.I2c.delete(e)), EffectAudioController.MQe.delete(o)) : Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 43, "[EffectAudioCtrl] EffectModel无效", ["ActorUid", e], ["EffectUid", o]) : Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 43, "[EffectAudioCtrl] ActorInfoMap没有指定ActorUid", ["ActorUid", e], ["EffectUid", o])) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 43, "[EffectAudioCtrl] AudioInfoMap中不存在指定的Uid", ["EffectUid", o]))
+    }
+    static f$M(t)
+    {
+        if (t?.AudioHandle)
+        {
+            let o = !1;
+            for (const e of t.EffectUidList)
+                if (!EffectAudioController.g$M.has(e))
+                {
+                    o = !0;
+                    break
+                } AudioSystem_1.AudioSystem.ExecuteAction(t.AudioHandle, o ? 2 : 1,
+            {
+                TransitionDuration: 0
+            })
+        }
+    }
+    static d$M(o)
+    {
+        var t;
+        EffectAudioController.g$M.has(o) || (EffectAudioController.g$M.add(o), (t = EffectAudioController.$gC.get(o))?.AudioHandle ? AudioSystem_1.AudioSystem.ExecuteAction(t.AudioHandle, 1,
+        {
+            TransitionDuration: 0
+        }) : (t = EffectAudioController.MQe.get(o)) && EffectAudioController.f$M(EffectAudioController.I2c.get(t.ActorUid)))
+    }
+    static m$M(o)
+    {
+        var t;
+        EffectAudioController.g$M.delete(o) && ((t = EffectAudioController.$gC.get(o))?.AudioHandle ? AudioSystem_1.AudioSystem.ExecuteAction(t.AudioHandle, 2,
+        {
+            TransitionDuration: 0
+        }) : (t = EffectAudioController.MQe.get(o)) && EffectAudioController.f$M(EffectAudioController.I2c.get(t.ActorUid)))
     }
     static CheckInSpecialInstanceDungeon()
     {
@@ -216,7 +249,7 @@ class EffectAudioController extends ControllerBase_1.ControllerBase
     static P2c(o, t)
     {
         var e, r, f;
-        EffectAudioController.w2c.has(o) ? (e = EffectAudioController.w2c.get(o)).EffectModel.IsAudioEventValid() ? EffectAudioController.U2c >= SPAWN_ACTOR_COUNT && EffectAudioController.k2c(e.EffectModel, e.Priority) ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 43, "[EffectAudioCtrl] 本帧SpawnActor数量超额度,下一帧处理", ["EffectUid", o]) : (EffectAudioController.x2c.push(o); r = EffectAudioController.O2c(e.EffectModel, e.Priority); t.ActorUid = r, EffectAudioController.I2c.has(r) ? ((f = EffectAudioController.I2c.get(r)).EffectUidList.add(o), EffectAudioController.MQe.set(o, t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 43, "[EffectAudioCtrl][维护AudioMap] ---- AddAudioItem", ["ActorUid", r], ["EffectUid", o], ["AudioEvent", f.EffectModel.GetAudioEvent()], ["AudioCount", EffectAudioController.MQe.size])) : Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 43, "[EffectAudioCtrl] 未能正常获取指定ActorInfo", ["ActorUid", r], ["EffectUid", o], ["AudioEvent", e.EffectModel.GetAudioEvent()])) : EffectAudioController.x2c.push(o) : Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 43, "[EffectAudioCtrl] PendingEffectModelMap不含指定UID", ["EffectUid", o])
+        EffectAudioController.w2c.has(o) ? (e = EffectAudioController.w2c.get(o)).EffectModel.IsAudioEventValid() ? EffectAudioController.U2c >= SPAWN_ACTOR_COUNT && EffectAudioController.k2c(e.EffectModel, e.Priority) ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 43, "[EffectAudioCtrl] 本帧SpawnActor数量超额度,下一帧处理", ["EffectUid", o]) : (EffectAudioController.x2c.push(o); r = EffectAudioController.O2c(e.EffectModel, e.Priority); t.ActorUid = r, EffectAudioController.I2c.has(r) ? ((f = EffectAudioController.I2c.get(r)).EffectUidList.add(o), EffectAudioController.MQe.set(o, t), EffectAudioController.f$M(f), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 43, "[EffectAudioCtrl][维护AudioMap] ---- AddAudioItem", ["ActorUid", r], ["EffectUid", o], ["AudioEvent", f.EffectModel.GetAudioEvent()], ["AudioCount", EffectAudioController.MQe.size])) : Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 43, "[EffectAudioCtrl] 未能正常获取指定ActorInfo", ["ActorUid", r], ["EffectUid", o], ["AudioEvent", e.EffectModel.GetAudioEvent()])) : EffectAudioController.x2c.push(o) : Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 43, "[EffectAudioCtrl] PendingEffectModelMap不含指定UID", ["EffectUid", o])
     }
     static k2c(o, t)
     {
@@ -309,24 +342,24 @@ o.GetAudioEvent()], ["EffectActor", r.Actor?.GetName()], ["Priority", e], ["Acto
             AkComponent: f
         }), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 43, "[EffectAudioCtrl][Audio事件] ---------- PostEvent FromEffectModel", ["Uid", r], ["AudioHandle", l], ["AudioEvent", i], ["EffectModel", t?.GetName()], ["EffectActor", o?.GetName()]), r
     }
-    static WgC(o)
+    static WgC(o; t = !1)
     {
-        var t, e, r, f;
-        i = EffectAudioController.$gC.get(o);
-        i && (t = i.AudioHandle; e = i.AkComponent; i = i.EffectModel, t && !i?.KeepAlive && AudioSystem_1.AudioSystem.ExecuteAction(t, 0,
+        var e, r, f, i;
+        l = EffectAudioController.$gC.get(o);
+        l && (e = l.AudioHandle; r = l.AkComponent; l = l.EffectModel, !e || l?.KeepAlive && !t || AudioSystem_1.AudioSystem.ExecuteAction(e, 0,
         {
-            TransitionDuration: i?.FadeOutTime,
-            TransitionFadeCurve: i?.FadeOutCurve
-        }); r = i?.TrailingAudioEvent?.GetName(); f = i?.TrailingAudioEvent, r && f?.IsValid() && e && (f = new UE.TransformDouble(e.D_K2_GetComponentLocation()), AudioSystem_1.AudioSystem.PostEvent(r, f), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Audio", 43, "[EffectAudioCtrl][Audio事件] ---------- PostEvent TrailingAudioEvent", ["Uid", o], ["AudioHandle", t], ["AudioEvent", r], ["EffectModel", i?.GetName()], ["Location";
-f.GetLocation()]), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 43, "[EffectAudioCtrl][Audio事件] ---------- StopEvent FromEffectModel", ["Uid", o], ["AudioHandle", t], ["EffectModel", i?.GetName()]), EffectAudioController.$gC.delete(o))
+            TransitionDuration: t ? 0 : l?.FadeOutTime,
+            TransitionFadeCurve: l?.FadeOutCurve
+        }); f = l?.TrailingAudioEvent?.GetName(); i = l?.TrailingAudioEvent, !t && f && i?.IsValid() && r && (t = new UE.TransformDouble(r.D_K2_GetComponentLocation()), AudioSystem_1.AudioSystem.PostEvent(f, t), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Audio", 43, "[EffectAudioCtrl][Audio事件] ---------- PostEvent TrailingAudioEvent", ["Uid", o], ["AudioHandle", e], ["AudioEvent", f], ["EffectModel", l?.GetName()], ["Location";
+t.GetLocation()]), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 43, "[EffectAudioCtrl][Audio事件] ---------- StopEvent FromEffectModel", ["Uid", o], ["AudioHandle", e], ["EffectModel", l?.GetName()]), EffectAudioController.$gC.delete(o))
     }
-    static gTt(o)
+    static gTt(o; t = !1)
     {
-        var t;
-        0 !== o.AudioHandle && (o.EffectModel instanceof EffectModelInfo ? (t = o.EffectModel).Model?.KeepAlive || (AudioSystem_1.AudioSystem.ExecuteAction(o.AudioHandle, 0,
+        var e;
+        0 !== o.AudioHandle && (o.EffectModel instanceof EffectModelInfo ? (e = o.EffectModel).Model?.KeepAlive && !t || (AudioSystem_1.AudioSystem.ExecuteAction(o.AudioHandle, 0,
         {
-            TransitionDuration: t.Model?.FadeOutTime,
-            TransitionFadeCurve: t.Model?.FadeOutCurve
+            TransitionDuration: t ? 0 : e.Model?.FadeOutTime,
+            TransitionFadeCurve: e.Model?.FadeOutCurve
         }); o.AudioHandle = 0) : (AudioSystem_1.AudioSystem.ExecuteAction(o.AudioHandle, 0); o.AudioHandle = 0), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Audio", 43, "[EffectAudioCtrl][Audio事件] ---------- StopEvent", ["ActorUid", o.ActorUid], ["AudioHandle", o.AudioHandle], ["EffectModel", o.EffectModel?.GetName()], ["EffectActor", o.Actor?.GetName()])
     }
     static KgC(t, e)
@@ -362,7 +395,9 @@ f.GetLocation()]), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 43, "[Effe
                 return o.toString()
         }
     }
-}(exports.EffectAudioController = EffectAudioController).IsTickEvenPausedInternal = !0;
+}(exports.EffectAudioController = EffectAudioController).HiddenFlagPauseContext = "HiddenFlagPause";
+EffectAudioController.HiddenFlagResumeContext = "HiddenFlagResume", EffectAudioController.g$M = new Set;
+EffectAudioController.IsTickEvenPausedInternal = !0;
 EffectAudioController.F2c = 0;
 EffectAudioController.b2c = 0;
 EffectAudioController.mie = 0;

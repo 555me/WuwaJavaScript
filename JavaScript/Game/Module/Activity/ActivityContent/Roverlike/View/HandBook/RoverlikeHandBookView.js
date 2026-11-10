@@ -41,7 +41,7 @@ class RoverlikeHandBookView extends UiViewBase_1.UiViewBase
         };
         this.wNe = e =>
         {
-            e === this.CNe?.Id && this.Y9y()
+            e === this.CNe?.Id && this.rZy()
         };
         this.TIc = () =>
         {
@@ -65,7 +65,7 @@ class RoverlikeHandBookView extends UiViewBase_1.UiViewBase
         var e = this.OpenParam;
         e && (this.rmo = e);
         this.qvt(), await this.RIc();
-        this.Y9y()
+        this.rZy()
     }
     OnRemoveEventListener()
     {
@@ -93,11 +93,11 @@ class RoverlikeHandBookView extends UiViewBase_1.UiViewBase
                 break
             } this.Ivt.SelectToggleByIndex(t, !0)
     }
-    Y9y()
+    rZy()
     {
-        for (let e = 0; e < this.yvt.length; e++) this.Ivt.GetTabItemByIndex(e)?.SetRedDotState(this.z9y(this.yvt[e].ChildViewName))
+        for (let e = 0; e < this.yvt.length; e++) this.Ivt.GetTabItemByIndex(e)?.SetRedDotState(this.oZy(this.yvt[e].ChildViewName))
     }
-    z9y(e)
+    oZy(e)
     {
         var t = this.CNe;
         return !!t && "RoverlikeOutsideBlessTabView" === e && 0 < t.GetNewUnlockedBlessIds().size

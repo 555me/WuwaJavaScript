@@ -49,8 +49,8 @@ class TsTaskPatrolWithEvents extends TsTaskAbortImmediatelyBase_1.default
         if (i)
         {
             var t = i.CharAiDesignComp.Entity;
-            if (this.PerformComp = t.GetComponent(52); this.PerformComp)
-                if (t.GetComponent(54)) switch (this.Version)
+            if (this.PerformComp = t.GetComponent(53); this.PerformComp)
+                if (t.GetComponent(55)) switch (this.Version)
                 {
                     case 0:
                         this.ExecuteWithVersion0(t);
@@ -83,7 +83,7 @@ e.GetClass().GetName()]);
     }
     ExecuteWithVersion0(r)
     {
-        const i = r.GetComponent(54);
+        const i = r.GetComponent(55);
         var e = {
             SplineId: this.TsSplineId,
             Context: "PatrolWithEvents",
@@ -114,7 +114,7 @@ this.TsRandomDistanceMax] : void 0,
     {
         if (!this.TryResumeSplineActions(i))
         {
-            const t = i.GetComponent(54);
+            const t = i.GetComponent(55);
             var e = {
                 SplineId: this.TsSplineId,
                 Context: "PatrolWithEvents",
@@ -146,7 +146,7 @@ this.TsRandomDistanceMax] : void 0,
     TryResumeSplineActions(e)
     {
         var r, i;
-        t = e.GetComponent(54);
+        t = e.GetComponent(55);
         return !!t.HasPatrolRecord(this.TsSplineId) && (r = t.GetLastPointRawIndex(), 0 !== (i = ControllerHolder_1.ControllerHolder.BlackboardController.GetIntValueByEntity(e.Id, BehaviorTreeDefines_1.BehaviorTreeDefines.BehaviorTreePatrolActionIndexName) ?? 0)) && i < ((t = t.GetPointActions(r))?.length ?? 0) && (ControllerHolder_1.ControllerHolder.BlackboardController.SetStringValueByEntity(e.Id, BehaviorTreeDefines_1.BehaviorTreeDefines.BehaviorTreePatrolStateName, BehaviorTreeDefines_1.BehaviorTreeDefines.GetPatrolActionStateName(this.TsSplineId, r, !0)), ControllerHolder_1.ControllerHolder.BlackboardController.SetIntValueByEntity(e.Id, BehaviorTreeDefines_1.BehaviorTreeDefines.BehaviorTreePatrolActionIndexName, i + 1), ControllerHolder_1.ControllerHolder.BlackboardController.SetIntValueByEntity(e.Id, BehaviorTreeDefines_1.BehaviorTreeDefines.BehaviorTreePatrolActionTypeName, CommonBtRuntimeHelper_1.CommonBtRuntimeHelper.GetCommonActionNodeId(t[i].Name) ?? -1), !0)
     }
 }

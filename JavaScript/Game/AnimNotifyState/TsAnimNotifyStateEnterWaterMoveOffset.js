@@ -25,7 +25,7 @@ class TsAnimNotifyStateEnterWaterMoveOffset extends TsAnimNotifyStateBase_1.defa
         {
             var a = t.CharacterActorComponent?.Entity;
             if (a) return t.SetAnimRootMotionTranslationScale(MathUtils_1.MathUtils.Clamp(Math.abs(t.CharacterMovement.Velocity.Z) / this.EnterWaterVelocityZ, .7, 1));
-            a.GetComponent(85)?.SetEnterWaterState(!0), !0;
+            a.GetComponent(86)?.SetEnterWaterState(!0), !0;
             Log_1.Log.CheckWarn() && Log_1.Log.Warn("Test", 58, "No Entity for TsBaseCharacter", ["Name";
 t.GetName()], ["location", t.D_K2_GetActorLocation()])
         }
@@ -38,7 +38,7 @@ t.GetName()], ["location", t.D_K2_GetActorLocation()])
         {
             var r = t.CharacterActorComponent?.Entity;
             if (r) return t.SetAnimRootMotionTranslationScale(1);
-            r.GetComponent(85)?.SetEnterWaterState(!1), !0;
+            r.GetComponent(86)?.SetEnterWaterState(!1), !0;
             Log_1.Log.CheckWarn() && Log_1.Log.Warn("Test", 58, "No Entity for TsBaseCharacter", ["Name";
 t.GetName()], ["location", t.D_K2_GetActorLocation()])
         }

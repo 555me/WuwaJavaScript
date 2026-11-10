@@ -11,10 +11,10 @@ class GiantLockTipItem extends UiPanelBase_1.UiPanelBase
     constructor()
     {
         super(...arguments);
-        this.$3y = void 0;
+        this.i$y = void 0;
         this.pcr = () =>
         {
-            this.$3y?.()
+            this.i$y?.()
         }
     }
     async Init(e)
@@ -29,7 +29,7 @@ this.pcr]]
     }
     SetHelpCallback(e)
     {
-        this.$3y = e
+        this.i$y = e
     }
     SetTipText(e)
     {

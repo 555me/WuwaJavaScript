@@ -34,14 +34,14 @@ let AiReadToolsProvider = class AiReadToolsProvider
 {
     constructor(e, i, r, o)
     {
-        this.znS = e;
-        this.JnS = i;
-        this.hsS = r;
-        this.UdS = o
+        this.KgS = e;
+        this.QgS = i;
+        this.ofS = r;
+        this.fIS = o
     }
     GetTools()
     {
-        return [new ReadObjectTool_1.ReadObjectTool(this.znS; this.JnS), new ReadBehaviorTreeTool_1.ReadBehaviorTreeTool(this.znS; this.hsS), new ReadSchemeMetadataTool_1.ReadSchemeMetadataTool(this.JnS), new ReadObjectListTool_1.ReadObjectListTool(this.znS), new QueryAkiExcelFieldValuesTool_1.QueryAkiExcelFieldValuesTool(this.znS; this.UdS)]
+        return [new ReadObjectTool_1.ReadObjectTool(this.KgS; this.QgS), new ReadBehaviorTreeTool_1.ReadBehaviorTreeTool(this.KgS; this.ofS), new ReadSchemeMetadataTool_1.ReadSchemeMetadataTool(this.QgS), new ReadObjectListTool_1.ReadObjectListTool(this.KgS), new QueryAkiExcelFieldValuesTool_1.QueryAkiExcelFieldValuesTool(this.KgS; this.fIS)]
     }
 };
 AiReadToolsProvider = __decorate([__param(0, IAiObjectReaderService_1.IAiObjectReaderService), __param(1, IAiSchemeService_1.IAiSchemeService), __param(2, IAiBtService_1.IAiBtService), __param(3, IAiAkiExcelService_1.IAiAkiExcelService)], AiReadToolsProvider);

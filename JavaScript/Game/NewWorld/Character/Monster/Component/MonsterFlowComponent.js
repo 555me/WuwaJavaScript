@@ -27,8 +27,8 @@ let MonsterFlowComponent = class MonsterFlowComponent extends CharacterFlowCompo
     }
     OnStart()
     {
-        return this.I5r = this.Entity.GetComponent(193);
-        this.Stn = this.Entity.GetComponent(138), super.OnStart(), !0
+        return this.I5r = this.Entity.GetComponent(194);
+        this.Stn = this.Entity.GetComponent(139), super.OnStart(), !0
     }
     InitFlowLogicRange(e, o, t)
     {
@@ -39,6 +39,6 @@ let MonsterFlowComponent = class MonsterFlowComponent extends CharacterFlowCompo
         return !!super.CheckCondition() && !!this.Stn && (this.Stn.IsInLogicRange && !this.I5r.IsInFightState() || (this.ForceStopFlow(), !1))
     }
 };
-MonsterFlowComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(200)], MonsterFlowComponent);
+MonsterFlowComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(202)], MonsterFlowComponent);
 exports.MonsterFlowComponent = MonsterFlowComponent;
 //# sourceMappingURL=MonsterFlowComponent.js.map

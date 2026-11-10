@@ -19,12 +19,12 @@ class PhotoCameraView extends UiTickViewBase_1.UiTickViewBase
     constructor()
     {
         super(...arguments);
-        this.u_y = 0;
-        this.c_y = 0;
-        this.d_y = 0;
+        this.Xcy = 0;
+        this.edy = 0;
+        this.tdy = 0;
         this.bzt = !1;
-        this.m_y = 0;
-        this.g_y = 0;
+        this.idy = 0;
+        this.rdy = 0;
         this.Igt = () =>
         {
             InputDistributeController_1.InputDistributeController.InputAxis(InputMappingsDefine_1.axisMappings.PhotoMoveUp, MOVE_AXIS_VALUE)
@@ -33,7 +33,7 @@ class PhotoCameraView extends UiTickViewBase_1.UiTickViewBase
         {
             InputDistributeController_1.InputDistributeController.InputAxis(InputMappingsDefine_1.axisMappings.PhotoMoveUp, -MOVE_AXIS_VALUE)
         };
-        this.C_y = () =>
+        this.ody = () =>
         {
             InputDistributeController_1.InputDistributeController.InputAxis(InputMappingsDefine_1.axisMappings.PhotoMoveUp, 0)
         };
@@ -45,7 +45,7 @@ class PhotoCameraView extends UiTickViewBase_1.UiTickViewBase
         {
             InputDistributeController_1.InputDistributeController.InputAxis(InputMappingsDefine_1.axisMappings.PhotoMoveRight, -MOVE_AXIS_VALUE)
         };
-        this.p_y = () =>
+        this.ndy = () =>
         {
             InputDistributeController_1.InputDistributeController.InputAxis(InputMappingsDefine_1.axisMappings.PhotoMoveRight, 0)
         };
@@ -57,25 +57,25 @@ class PhotoCameraView extends UiTickViewBase_1.UiTickViewBase
         {
             InputDistributeController_1.InputDistributeController.InputAxis(InputMappingsDefine_1.axisMappings.PhotoMoveForward, -MOVE_AXIS_VALUE)
         };
-        this.v_y = () =>
+        this.sdy = () =>
         {
             InputDistributeController_1.InputDistributeController.InputAxis(InputMappingsDefine_1.axisMappings.PhotoMoveForward, 0)
         };
         this.qQi = () =>
         {
-            this.u_y = FOV_AXIS_VALUE
+            this.Xcy = FOV_AXIS_VALUE
         };
         this.kQi = () =>
         {
-            this.u_y = -FOV_AXIS_VALUE
+            this.Xcy = -FOV_AXIS_VALUE
         };
-        this.y_y = () =>
+        this.ady = () =>
         {
-            this.u_y = 0, InputDistributeController_1.InputDistributeController.InputAxis(InputMappingsDefine_1.axisMappings.PhotoFov, 0)
+            this.Xcy = 0, InputDistributeController_1.InputDistributeController.InputAxis(InputMappingsDefine_1.axisMappings.PhotoFov, 0)
         };
-        this.S_y = t =>
+        this.hdy = t =>
         {
-            var i = this.M_y();
+            var i = this.ldy();
             i && (i.VirtualCamera.Fov = t)
         };
         this.O8i = (t, i) =>
@@ -112,42 +112,42 @@ class PhotoCameraView extends UiTickViewBase_1.UiTickViewBase
         };
         this.Pgt = t =>
         {
-            t && (this.bzt = !0; this.m_y = t.pointerPosition.X; this.g_y = t.pointerPosition.Y)
+            t && (this.bzt = !0; this.idy = t.pointerPosition.X; this.rdy = t.pointerPosition.Y)
         };
         this.bQi = t =>
         {
-            t && this.bzt && (t = t.pointerPosition; this.c_y += -(t.Y - this.g_y) * DRAG_ROTATE_RATE; this.d_y += -(this.m_y - t.X) * DRAG_ROTATE_RATE; this.m_y = t.X; this.g_y = t.Y)
+            t && this.bzt && (t = t.pointerPosition; this.edy += -(t.Y - this.rdy) * DRAG_ROTATE_RATE; this.tdy += -(this.idy - t.X) * DRAG_ROTATE_RATE; this.idy = t.X; this.rdy = t.Y)
         };
         this.xgt = () =>
         {
             this.bzt = !1
         };
-        this.E_y = () =>
+        this._dy = () =>
         {
-            this.I_y();
-            this.T_y(this.M_y()?.CurrentMode)
+            this.udy();
+            this.cdy(this.ldy()?.CurrentMode)
         };
         this.QQi = () =>
         {
             this.CloseMe()
         };
-        this.R_y = t =>
+        this.ddy = t =>
         {
-            1 !== t ? this.T_y(this.M_y()?.CurrentMode) : (this.T_y(0); this.M_y()?.SwitchMode(0))
+            1 !== t ? this.cdy(this.ldy()?.CurrentMode) : (this.cdy(0); this.ldy()?.SwitchMode(0))
         };
-        this.w_y = t =>
+        this.mdy = t =>
         {
-            1 !== t ? this.T_y(this.M_y()?.CurrentMode) : (this.T_y(1); this.M_y()?.SwitchMode(1))
+            1 !== t ? this.cdy(this.ldy()?.CurrentMode) : (this.cdy(1); this.ldy()?.SwitchMode(1))
         };
-        this.L_y = t =>
+        this.gdy = t =>
         {
-            1 !== t ? this.T_y(this.M_y()?.CurrentMode) : (this.T_y(2); this.M_y()?.SwitchMode(2))
+            1 !== t ? this.cdy(this.ldy()?.CurrentMode) : (this.cdy(2); this.ldy()?.SwitchMode(2))
         };
-        this.b_y = t =>
+        this.fdy = t =>
         {
             t = 1 === t ? 3 : 0;
-            this.T_y(t);
-            this.M_y()?.SwitchMode(t)
+            this.cdy(t);
+            this.ldy()?.SwitchMode(t)
         }
     }
     OnRegisterComponent()
@@ -155,20 +155,20 @@ class PhotoCameraView extends UiTickViewBase_1.UiTickViewBase
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIButtonComponent], [2, UE.UIButtonComponent], [3, UE.UIButtonComponent], [4, UE.UIButtonComponent], [5, UE.UIButtonComponent], [6, UE.UISprite], [7, UE.UIButtonComponent], [8, UE.UIButtonComponent], [9, UE.UIButtonComponent], [10, UE.UISliderComponent], [11, UE.UIItem], [12, UE.UIItem], [13, UE.UIDraggableComponent], [14, UE.UIButtonComponent], [15, UE.UIItem], [16, UE.UIItem], [17, UE.UIItem], [18, UE.UIButtonComponent], [19, UE.UIItem], [20, UE.UIItem], [21, UE.UIButtonComponent], [22, UE.UIButtonComponent], [24, UE.UIItem], [25, UE.UIItem], [26, UE.UIDraggableComponent], [27, UE.UIExtendToggle], [28, UE.UIButtonComponent], [29, UE.UIExtendToggle], [30, UE.UIExtendToggle], [31, UE.UIExtendToggle]];
         this.BtnBindInfo = [[9;
 this.QQi], [29;
-this.R_y], [30;
-this.w_y], [31;
-this.L_y], [27;
-this.b_y]]
+this.ddy], [30;
+this.mdy], [31;
+this.gdy], [27;
+this.fdy]]
     }
     OnStart()
     {
         ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent.EnterPhotoCamera(0), PhotographController_1.PhotographController.CloseBlackScreen();
-        this.M_y()?.SetModeChangedCallback(this.E_y);
-        this.T_y(0)
+        this.ldy()?.SetModeChangedCallback(this._dy);
+        this.cdy(0)
     }
     OnBeforeDestroy()
     {
-        this.M_y()?.SetModeChangedCallback(void 0), ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent.ExitPhotoCamera()
+        this.ldy()?.SetModeChangedCallback(void 0), ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent.ExitPhotoCamera()
     }
     OnAddEventListener()
     {
@@ -182,7 +182,7 @@ this.b_y]]
         h = this.GetButton(5);
         o = this.GetSlider(10);
         u = this.GetDraggable(13);
-        t.OnPointDownCallBack.Bind(this.Igt), t.OnPointUpCallBack.Bind(this.C_y), t.OnPointCancelCallBack.Bind(this.C_y), i.OnPointDownCallBack.Bind(this.Sgt), i.OnPointUpCallBack.Bind(this.C_y), i.OnPointCancelCallBack.Bind(this.C_y), s.OnPointDownCallBack.Bind(this.Lgt), s.OnPointUpCallBack.Bind(this.p_y), s.OnPointCancelCallBack.Bind(this.p_y), e.OnPointDownCallBack.Bind(this.Rgt), e.OnPointUpCallBack.Bind(this.p_y), e.OnPointCancelCallBack.Bind(this.p_y), n.OnPointDownCallBack.Bind(this.UBp), n.OnPointUpCallBack.Bind(this.v_y), n.OnPointCancelCallBack.Bind(this.v_y), r.OnPointDownCallBack.Bind(this.xBp), r.OnPointUpCallBack.Bind(this.v_y), r.OnPointCancelCallBack.Bind(this.v_y), p.OnPointDownCallBack.Bind(this.qQi), p.OnPointUpCallBack.Bind(this.y_y), p.OnPointCancelCallBack.Bind(this.y_y), h.OnPointDownCallBack.Bind(this.kQi), h.OnPointUpCallBack.Bind(this.y_y), h.OnPointCancelCallBack.Bind(this.y_y), o.OnValueChangeCb.Bind(this.S_y), InputDistributeController_1.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiIncrease; this.O8i), InputDistributeController_1.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiReduce; this.k8i), InputDistributeController_1.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiMoveForward; this.vWi), InputDistributeController_1.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiMoveRight; this.MWi), InputDistributeController_1.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiLookUp; this.q8i), InputDistributeController_1.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiTurn; this.G8i), InputDistributeController_1.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiLookInOut; this.lYp), InputDistributeController_1.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiCamRotate; this.tIv), u.OnPointerBeginDragCallBack.Bind(this.Pgt), u.OnPointerDownCallBack.Bind(this.Pgt), u.OnPointerDragCallBack.Bind(this.bQi), u.OnPointerEndDragCallBack.Bind(this.xgt), u.OnPointerUpCallBack.Bind(this.xgt)
+        t.OnPointDownCallBack.Bind(this.Igt), t.OnPointUpCallBack.Bind(this.ody), t.OnPointCancelCallBack.Bind(this.ody), i.OnPointDownCallBack.Bind(this.Sgt), i.OnPointUpCallBack.Bind(this.ody), i.OnPointCancelCallBack.Bind(this.ody), s.OnPointDownCallBack.Bind(this.Lgt), s.OnPointUpCallBack.Bind(this.ndy), s.OnPointCancelCallBack.Bind(this.ndy), e.OnPointDownCallBack.Bind(this.Rgt), e.OnPointUpCallBack.Bind(this.ndy), e.OnPointCancelCallBack.Bind(this.ndy), n.OnPointDownCallBack.Bind(this.UBp), n.OnPointUpCallBack.Bind(this.sdy), n.OnPointCancelCallBack.Bind(this.sdy), r.OnPointDownCallBack.Bind(this.xBp), r.OnPointUpCallBack.Bind(this.sdy), r.OnPointCancelCallBack.Bind(this.sdy), p.OnPointDownCallBack.Bind(this.qQi), p.OnPointUpCallBack.Bind(this.ady), p.OnPointCancelCallBack.Bind(this.ady), h.OnPointDownCallBack.Bind(this.kQi), h.OnPointUpCallBack.Bind(this.ady), h.OnPointCancelCallBack.Bind(this.ady), o.OnValueChangeCb.Bind(this.hdy), InputDistributeController_1.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiIncrease; this.O8i), InputDistributeController_1.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiReduce; this.k8i), InputDistributeController_1.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiMoveForward; this.vWi), InputDistributeController_1.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiMoveRight; this.MWi), InputDistributeController_1.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiLookUp; this.q8i), InputDistributeController_1.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiTurn; this.G8i), InputDistributeController_1.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiLookInOut; this.lYp), InputDistributeController_1.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiCamRotate; this.tIv), u.OnPointerBeginDragCallBack.Bind(this.Pgt), u.OnPointerDownCallBack.Bind(this.Pgt), u.OnPointerDragCallBack.Bind(this.bQi), u.OnPointerEndDragCallBack.Bind(this.xgt), u.OnPointerUpCallBack.Bind(this.xgt)
     }
     OnRemoveEventListener()
     {
@@ -205,36 +205,36 @@ this.b_y]]
         this.GetSlider(10).OnValueChangeCb.Unbind(), InputDistributeController_1.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.UiIncrease; this.O8i), InputDistributeController_1.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.UiReduce; this.k8i), InputDistributeController_1.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.UiMoveForward; this.vWi), InputDistributeController_1.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.UiMoveRight; this.MWi), InputDistributeController_1.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.UiLookUp; this.q8i), InputDistributeController_1.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.UiTurn; this.G8i), InputDistributeController_1.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.UiLookInOut; this.lYp), InputDistributeController_1.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.UiCamRotate; this.tIv);
         var t = this.GetDraggable(13);
         t.OnPointerBeginDragCallBack.Unbind(), t.OnPointerDownCallBack.Unbind(), t.OnPointerDragCallBack.Unbind(), t.OnPointerEndDragCallBack.Unbind(), t.OnPointerUpCallBack.Unbind();
-        this.P_y()
+        this.Cdy()
     }
     OnTick(t)
     {
-        0 !== this.u_y && InputDistributeController_1.InputDistributeController.InputAxis(InputMappingsDefine_1.axisMappings.PhotoFov; this.u_y);
-        0 === this.c_y && 0 === this.d_y || (InputDistributeController_1.InputDistributeController.InputAxis(InputMappingsDefine_1.axisMappings.PhotoPitch; this.c_y), InputDistributeController_1.InputDistributeController.InputAxis(InputMappingsDefine_1.axisMappings.PhotoYaw; this.d_y); this.c_y = 0; this.d_y = 0)
+        0 !== this.Xcy && InputDistributeController_1.InputDistributeController.InputAxis(InputMappingsDefine_1.axisMappings.PhotoFov; this.Xcy);
+        0 === this.edy && 0 === this.tdy || (InputDistributeController_1.InputDistributeController.InputAxis(InputMappingsDefine_1.axisMappings.PhotoPitch; this.edy), InputDistributeController_1.InputDistributeController.InputAxis(InputMappingsDefine_1.axisMappings.PhotoYaw; this.tdy); this.edy = 0; this.tdy = 0)
     }
-    P_y()
+    Cdy()
     {
-        this.u_y = 0;
-        this.c_y = 0;
-        this.d_y = 0, InputDistributeController_1.InputDistributeController.InputAxis(InputMappingsDefine_1.axisMappings.PhotoMoveForward, 0), InputDistributeController_1.InputDistributeController.InputAxis(InputMappingsDefine_1.axisMappings.PhotoMoveRight, 0), InputDistributeController_1.InputDistributeController.InputAxis(InputMappingsDefine_1.axisMappings.PhotoMoveUp, 0), InputDistributeController_1.InputDistributeController.InputAxis(InputMappingsDefine_1.axisMappings.PhotoFov, 0)
+        this.Xcy = 0;
+        this.edy = 0;
+        this.tdy = 0, InputDistributeController_1.InputDistributeController.InputAxis(InputMappingsDefine_1.axisMappings.PhotoMoveForward, 0), InputDistributeController_1.InputDistributeController.InputAxis(InputMappingsDefine_1.axisMappings.PhotoMoveRight, 0), InputDistributeController_1.InputDistributeController.InputAxis(InputMappingsDefine_1.axisMappings.PhotoMoveUp, 0), InputDistributeController_1.InputDistributeController.InputAxis(InputMappingsDefine_1.axisMappings.PhotoFov, 0)
     }
-    M_y()
+    ldy()
     {
         return ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera?.LogicComponent?.CameraSpecialGameplayController.GetCurrentGameplay()
     }
-    I_y()
+    udy()
     {
         var t;
-        i = this.M_y();
+        i = this.ldy();
         s = i?.CurrentConfig;
         s && ((t = this.GetSlider(10)).SetMinValue(s.CommonConfig.FovRange.X, !1, !1); t.SetMaxValue(s.CommonConfig.FovRange.Y, !1, !1); t.SetValue(i.VirtualCamera.Fov, !1))
     }
-    T_y(t)
+    cdy(t)
     {
         var i, s;
-        void 0 !== t && (i = 0 === t || 3 === t; this.GetExtendToggle(29)?.SetToggleState(this.A_y(i), !1); this.GetExtendToggle(30)?.SetToggleState(this.A_y(1 === t), !1); this.GetExtendToggle(31)?.SetToggleState(this.A_y(2 === t), !1), (s = this.GetExtendToggle(27))?.SetToggleState(this.A_y(3 === t), !1), s?.RootUIComp.SetUIActive(i))
+        void 0 !== t && (i = 0 === t || 3 === t; this.GetExtendToggle(29)?.SetToggleState(this.pdy(i), !1); this.GetExtendToggle(30)?.SetToggleState(this.pdy(1 === t), !1); this.GetExtendToggle(31)?.SetToggleState(this.pdy(2 === t), !1), (s = this.GetExtendToggle(27))?.SetToggleState(this.pdy(3 === t), !1), s?.RootUIComp.SetUIActive(i))
     }
-    A_y(t)
+    pdy(t)
     {
         return t ? 1 : 0
     }

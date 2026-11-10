@@ -55,60 +55,60 @@ class LevelEventOpenSimpleGameplay extends LevelGeneralBase_1.LevelEventBase
     {
         this.Wpo = e
     }
-    ExecuteNew(e, i)
+    ExecuteNew(e, t)
     {
-        var t = e;
-        if (t)
+        var i = e;
+        if (i)
         {
-            var r = i;
+            var r = t;
             if (r)
             {
-                this.Context = i;
-                e = SimpleGameplayHandler_1.SimpleGameplayHandlerRegistry.Open.Get(t.GameplayConfig.Type);
-                if (e) e.Open(t.GameplayConfig, t, this);
-                else switch (t.GameplayConfig.Type)
+                this.Context = t;
+                e = SimpleGameplayHandler_1.SimpleGameplayHandlerRegistry.Open.Get(i.GameplayConfig.Type);
+                if (e) e.Open(i.GameplayConfig, i, this);
+                else switch (i.GameplayConfig.Type)
                 {
                     case "Cipher":
                         TsInteractionUtils_1.TsInteractionUtils.RegisterOpenViewName("CipherView");
-                        this.jDe(t.GameplayConfig.CipherId);
+                        this.jDe(i.GameplayConfig.CipherId);
                         break;
                     case "SignalBreak":
-                        TsInteractionUtils_1.TsInteractionUtils.RegisterOpenViewName("SignalDecodeView"), UiManager_1.UiManager.OpenView("SignalDecodeView", t.GameplayConfig.SignalBreakId);
+                        TsInteractionUtils_1.TsInteractionUtils.RegisterOpenViewName("SignalDecodeView"), UiManager_1.UiManager.OpenView("SignalDecodeView", i.GameplayConfig.SignalBreakId);
                         break;
                     case "SundialPuzzle":
                         TsInteractionUtils_1.TsInteractionUtils.RegisterOpenViewName("SundialControlView"), UiManager_1.UiManager.OpenView("SundialControlView");
                         break;
                     case "SignalDevice":
-                        this.VDe = t.FinishSendSelfEvent;
+                        this.VDe = i.FinishSendSelfEvent;
                         var n = EntitySystem_1.EntitySystem.Get(r.EntityId);
-                        this.Wpo = n.GetComponent(0).GetCreatureDataId(), TsInteractionUtils_1.TsInteractionUtils.RegisterOpenViewName("SignalDeviceView"), SignalDeviceController_1.SignalDeviceController.OpenGameplay(t.GameplayConfig.Config; this.FinishCallback);
+                        this.Wpo = n.GetComponent(0).GetCreatureDataId(), TsInteractionUtils_1.TsInteractionUtils.RegisterOpenViewName("SignalDeviceView"), SignalDeviceController_1.SignalDeviceController.OpenGameplay(i.GameplayConfig.Config; this.FinishCallback);
                         break;
                     case "SignalDevice2":
-                        this.VDe = t.FinishSendSelfEvent;
+                        this.VDe = i.FinishSendSelfEvent;
                         n = EntitySystem_1.EntitySystem.Get(r.EntityId);
-                        this.Wpo = n.GetComponent(0).GetCreatureDataId(), TsInteractionUtils_1.TsInteractionUtils.RegisterOpenViewName("SignalDeviceChasingMoonView"), SignalDeviceController_1.SignalDeviceController.OpenGameplayChasingMoon(t.GameplayConfig.Config; this.FinishCallback);
+                        this.Wpo = n.GetComponent(0).GetCreatureDataId(), TsInteractionUtils_1.TsInteractionUtils.RegisterOpenViewName("SignalDeviceChasingMoonView"), SignalDeviceController_1.SignalDeviceController.OpenGameplayChasingMoon(i.GameplayConfig.Config; this.FinishCallback);
                         break;
                     case "MorseCode":
-                        TsInteractionUtils_1.TsInteractionUtils.RegisterOpenViewName("SignalDecodeView"), ControllerHolder_1.ControllerHolder.SignalDecodeController.Open(t.GameplayConfig.MorseCodeId);
+                        TsInteractionUtils_1.TsInteractionUtils.RegisterOpenViewName("SignalDecodeView"), ControllerHolder_1.ControllerHolder.SignalDecodeController.Open(i.GameplayConfig.MorseCodeId);
                         break;
                     case "RenjuChess":
-                        ControllerHolder_1.ControllerHolder.LevelPickInteractController.EnterPickInteractModel(t.GameplayConfig);
+                        ControllerHolder_1.ControllerHolder.LevelPickInteractController.EnterPickInteractModel(i.GameplayConfig);
                         break;
                     case "LifePoint":
                         var n = {
-                            Config: t.GameplayConfig,
+                            Config: i.GameplayConfig,
                             EntityId: r.EntityId,
                             Callback: this.FinishCallback
                         };
-                        o = (this.VDe = t.FinishSendSelfEvent, EntitySystem_1.EntitySystem.Get(r.EntityId));
+                        o = (this.VDe = i.FinishSendSelfEvent, EntitySystem_1.EntitySystem.Get(r.EntityId));
                         this.Wpo = o.GetComponent(0).GetCreatureDataId(), TsInteractionUtils_1.TsInteractionUtils.RegisterOpenViewName("LifePointView"), UiManager_1.UiManager.OpenView("LifePointView", n);
                         break;
                     case "BrokenRock":
-                        6 !== i.Type ? Log_1.Log.CheckError() && Log_1.Log.Error("Event", 30, "大个布偶坚固岩石玩法开启失败：只能由行为中打开") : (this.VDe = t.FinishSendSelfEvent, TsInteractionUtils_1.TsInteractionUtils.RegisterOpenViewName("BigStuffedDollView"), ControllerHolder_1.ControllerHolder.BigStuffedDollController.Open(t.GameplayConfig.Id, i.TreeConfigId; this.FinishCallback));
+                        6 !== t.Type ? Log_1.Log.CheckError() && Log_1.Log.Error("Event", 30, "大个布偶坚固岩石玩法开启失败：只能由行为中打开") : (this.VDe = i.FinishSendSelfEvent, TsInteractionUtils_1.TsInteractionUtils.RegisterOpenViewName("BigStuffedDollView"), ControllerHolder_1.ControllerHolder.BigStuffedDollController.Open(i.GameplayConfig.Id, t.TreeConfigId; this.FinishCallback));
                         break;
                     case "FishingRoulette":
-                        this.VDe = t.FinishSendSelfEvent;
-                        o = EntitySystem_1.EntitySystem.Get(r.EntityId);
+                        this.VDe = i.FinishSendSelfEvent;
+                        var o = EntitySystem_1.EntitySystem.Get(r.EntityId);
                         this.Wpo = o.GetComponent(0).GetCreatureDataId(), FishingQteController_1.FishingQteController.OpenGameplay(o; e =>
                         {
                             e && TsInteractionUtils_1.TsInteractionUtils.RegisterOpenViewName("FishingQteView")
@@ -119,23 +119,23 @@ class LevelEventOpenSimpleGameplay extends LevelGeneralBase_1.LevelEventBase
                         break;
                     case "Reigns":
                         TsInteractionUtils_1.TsInteractionUtils.RegisterOpenViewName("KingShipMainView");
-                        n = KingShipUtil_1.KingShipUtil.GetKingShipOpenData(t.GameplayConfig.ReignsId);
+                        n = KingShipUtil_1.KingShipUtil.GetKingShipOpenData(i.GameplayConfig.ReignsId);
                         UiManager_1.UiManager.OpenView("KingShipLoadingView", n);
                         break;
                     case "TuningStand":
-                        this.VDe = t.FinishSendSelfEvent;
+                        this.VDe = i.FinishSendSelfEvent;
                         o = EntitySystem_1.EntitySystem.Get(r.EntityId);
                         n = (this.Wpo = o.GetComponent(0).GetCreatureDataId(), TsInteractionUtils_1.TsInteractionUtils.RegisterOpenViewName("TuningStandView"),
                         {
-                            Config: t.GameplayConfig,
+                            Config: i.GameplayConfig,
                             Cb: this.FinishCallback
                         });
                         UiManager_1.UiManager.OpenView("TuningStandView", n);
                         break;
                     case "ItemInspection":
-                        this.VDe = t.FinishSendSelfEvent;
+                        this.VDe = i.FinishSendSelfEvent;
                         o = EntitySystem_1.EntitySystem.Get(r.EntityId);
-                        this.Wpo = o.GetComponent(0).GetCreatureDataId(), ControllerHolder_1.ControllerHolder.ItemInspectController.OpenItemInspect(t.GameplayConfig; e =>
+                        this.Wpo = o.GetComponent(0).GetCreatureDataId(), ControllerHolder_1.ControllerHolder.ItemInspectController.OpenItemInspect(i.GameplayConfig; e =>
                         {
                             TsInteractionUtils_1.TsInteractionUtils.RegisterOpenViewName(e)
                         }; e =>
@@ -146,90 +146,102 @@ class LevelEventOpenSimpleGameplay extends LevelGeneralBase_1.LevelEventBase
                     case "SceneInspection":
                         TsInteractionUtils_1.TsInteractionUtils.RegisterOpenViewName("CheckInteractionView");
                         n = {
-                            Config: t.GameplayConfig,
-                            Context: LevelGeneralContextDefine_1.GeneralContext.Copy(i)
+                            Config: i.GameplayConfig,
+                            Context: LevelGeneralContextDefine_1.GeneralContext.Copy(t)
                         };
                         UiManager_1.UiManager.OpenView("CheckInteractionView", n);
                         break;
                     case "TraceTracing":
-                        this.VDe = t.FinishSendSelfEvent;
+                        this.VDe = i.FinishSendSelfEvent;
                         o = EntitySystem_1.EntitySystem.Get(r.EntityId);
-                        this.Wpo = o.GetComponent(0).GetCreatureDataId(), TsInteractionUtils_1.TsInteractionUtils.RegisterOpenViewName("SeekTraceView"), ControllerHolder_1.ControllerHolder.SeekTraceController.OpenSeekTrace(t.GameplayConfig, r.EntityId; e =>
+                        this.Wpo = o.GetComponent(0).GetCreatureDataId(), TsInteractionUtils_1.TsInteractionUtils.RegisterOpenViewName("SeekTraceView"), ControllerHolder_1.ControllerHolder.SeekTraceController.OpenSeekTrace(i.GameplayConfig, r.EntityId; e =>
                         {
                             e && this.FinishCallback()
                         });
                         break;
                     case "DaemonHack":
                     {
-                        this.VDe = t.FinishSendSelfEvent;
-                        this.z4f = t.FailSendSelfEvent;
+                        this.VDe = i.FinishSendSelfEvent;
+                        this.z4f = i.FailSendSelfEvent;
                         n = EntitySystem_1.EntitySystem.Get(r.EntityId);
                         n && (this.Wpo = n.GetComponent(0).GetCreatureDataId()), TsInteractionUtils_1.TsInteractionUtils.RegisterOpenViewName("GolemHackingGameView");
-                        const l = ActivityControllerHolder_1.ActivityControllerHolder.GolemHackingController.OpenGameplayView(t.GameplayConfig.Ids; e =>
+                        const l = ActivityControllerHolder_1.ActivityControllerHolder.GolemHackingController.OpenGameplayView(i.GameplayConfig.Ids; e =>
                         {
                             e && (this.FinishCallback(), ActivityControllerHolder_1.ActivityControllerHolder.GolemHackingController.OnUiGameplayFinish(l))
-                        }, t.GameplayConfig.FinishOnClose ?? !1);
+                        }, i.GameplayConfig.FinishOnClose ?? !1);
                         break
                     }
                     case "FindSunSpirit":
-                        this.VDe = t.FinishSendSelfEvent;
-                        this.z4f = t.FailSendSelfEvent;
+                        this.VDe = i.FinishSendSelfEvent;
+                        this.z4f = i.FailSendSelfEvent;
                         o = EntitySystem_1.EntitySystem.Get(r.EntityId).GetComponent(0);
-                        this.Wpo = o.GetCreatureDataId(), TsInteractionUtils_1.TsInteractionUtils.RegisterOpenViewName("FindSunSpiritView"), FindSunSpiritController_1.FindSunSpiritController.StartFindSunSpirit(t.GameplayConfig; this.FinishWithResultCallback; o.GetPbDataId());
+                        this.Wpo = o.GetCreatureDataId(), TsInteractionUtils_1.TsInteractionUtils.RegisterOpenViewName("FindSunSpiritView"), FindSunSpiritController_1.FindSunSpiritController.StartFindSunSpirit(i.GameplayConfig; this.FinishWithResultCallback; o.GetPbDataId());
                         break;
                     case "ProjectorPuzzle":
-                        this.VDe = t.FinishSendSelfEvent;
-                        this.z4f = t.FailSendSelfEvent;
+                        this.VDe = i.FinishSendSelfEvent;
+                        this.z4f = i.FailSendSelfEvent;
                         n = EntitySystem_1.EntitySystem.Get(r.EntityId);
                         this.Wpo = n.GetComponent(0).GetCreatureDataId(), TsInteractionUtils_1.TsInteractionUtils.RegisterOpenViewName("ProjectorPuzzleView"), ProjectorPuzzleController_1.ProjectorPuzzleController.StartProjectorPuzzle(r.EntityId; this.FinishWithResultCallback);
                         break;
                     case "DollGrab":
-                        this.VDe = t.FinishSendSelfEvent;
-                        this.z4f = t.FailSendSelfEvent;
+                        this.VDe = i.FinishSendSelfEvent;
+                        this.z4f = i.FailSendSelfEvent;
                         o = EntitySystem_1.EntitySystem.Get(r.EntityId);
-                        this.Wpo = o.GetComponent(0).GetCreatureDataId(), DollGrabMachineController_1.DollGrabMachineController.StartDollGrabMachine(t.GameplayConfig);
+                        this.Wpo = o.GetComponent(0).GetCreatureDataId(), DollGrabMachineController_1.DollGrabMachineController.StartDollGrabMachine(i.GameplayConfig);
                         break;
                     case "ProjectionMachine":
-                        this.VDe = t.FinishSendSelfEvent;
-                        this.z4f = t.FailSendSelfEvent;
+                        this.VDe = i.FinishSendSelfEvent;
+                        this.z4f = i.FailSendSelfEvent;
                         n = EntitySystem_1.EntitySystem.Get(r.EntityId).GetComponent(0);
                         o = (this.Wpo = n.GetCreatureDataId(); n.GetPbDataId());
-                        n = t.GameplayConfig;
+                        n = i.GameplayConfig;
                         TsInteractionUtils_1.TsInteractionUtils.RegisterOpenViewName("ProjectionPhotoView"), ProjectionPhotoController_1.ProjectionPhotoController.StartProjectionPhotoGameplay(this.Wpo, o, n; this.FinishWithResultCallback);
                         break;
                     case "DollGrabShowcase":
-                        this.VDe = t.FinishSendSelfEvent;
-                        this.z4f = t.FailSendSelfEvent;
+                        this.VDe = i.FinishSendSelfEvent;
+                        this.z4f = i.FailSendSelfEvent;
                         o = EntitySystem_1.EntitySystem.Get(r.EntityId);
-                        this.Wpo = o.GetComponent(0).GetCreatureDataId(), DollGrabShowcaseController_1.DollGrabShowcaseController.StartDollGrabShowcaseView(t.GameplayConfig);
+                        this.Wpo = o.GetComponent(0).GetCreatureDataId(), DollGrabShowcaseController_1.DollGrabShowcaseController.StartDollGrabShowcaseView(i.GameplayConfig);
                         break;
                     case "WuWaGo":
-                        this.VDe = t.FinishSendSelfEvent;
-                        this.z4f = t.FailSendSelfEvent;
+                        this.VDe = i.FinishSendSelfEvent;
+                        this.z4f = i.FailSendSelfEvent;
                         n = EntitySystem_1.EntitySystem.Get(r.EntityId);
-                        this.Wpo = n.GetComponent(0).GetCreatureDataId(), ControllerHolder_1.ControllerHolder.WuWaGoController.StartGameplay(t.GameplayConfig.LevelCenterId; this.FinishWithResultCallback);
+                        this.Wpo = n.GetComponent(0).GetCreatureDataId(), ControllerHolder_1.ControllerHolder.WuWaGoController.StartGameplay(i.GameplayConfig.LevelCenterId; this.FinishWithResultCallback);
                         break;
                     case "SheriffReasoning":
-                        TsInteractionUtils_1.TsInteractionUtils.RegisterOpenViewName("SheriffMainView"), ActivityControllerHolder_1.ActivityControllerHolder.SheriffController.OpenAnalysisClueView(t.GameplayConfig.Id);
+                        TsInteractionUtils_1.TsInteractionUtils.RegisterOpenViewName("SheriffMainView"), ActivityControllerHolder_1.ActivityControllerHolder.SheriffController.OpenAnalysisClueView(i.GameplayConfig.Id);
                         break;
                     case "WriteLetter":
-                        ControllerHolder_1.ControllerHolder.WriteLetterController.OpenWriteLetter(t.GameplayConfig);
+                        ControllerHolder_1.ControllerHolder.WriteLetterController.OpenWriteLetter(i.GameplayConfig);
                         break;
                     case "QteHourglass":
                         o = {
-                            Config: t.GameplayConfig,
+                            Config: i.GameplayConfig,
                             AutoStartQte: !1
                         };
                         UiManager_1.UiManager.OpenView("QteHourglassView", o);
                         break;
                     case "InstrumentQte":
-                        n = MusicalInstrumentQteConfigById_1.configMusicalInstrumentQteConfigById.GetConfig(t.GameplayConfig.Id);
+                        n = MusicalInstrumentQteConfigById_1.configMusicalInstrumentQteConfigById.GetConfig(i.GameplayConfig.Id);
                         if (!n) return void(Log_1.Log.CheckError() && Log_1.Log.Error("MusicalInstrument", 88, "乐器Qte:获取乐器Qte配置失败"));
                         ControllerHolder_1.ControllerHolder.MusicalInstrumentController.Enter(
                         {
                             Type: n.InstrumentType,
                             QteId: n.Id
-                        })
+                        });
+                        break;
+                    case "PlayPiano":
+                    {
+                        let e = void 0;
+                        if (1 === r.Type ? e = EntitySystem_1.EntitySystem.Get(r.EntityId) : 5 === r.Type && (o = r; e = EntitySystem_1.EntitySystem.Get(o.TriggerEntityId)), !e) return void(Log_1.Log.CheckError() && Log_1.Log.Error("Event", 94, "钢琴玩法开启失败：找不到实体"));
+                        n = e.GetComponent(0);
+                        o = i.GameplayConfig;
+                        this.Wpo = n.GetCreatureDataId();
+                        this.VDe = i.FinishSendSelfEvent;
+                        this.z4f = i.FailSendSelfEvent, ControllerHolder_1.ControllerHolder.PianoGameplayController.StartPianoGameplay(n.GetPbDataId(), o; this.FinishWithResultCallback);
+                        break
+                    }
                 }
             }
             else Log_1.Log.CheckError() && Log_1.Log.Error("Event", 30, "上下文不合法")

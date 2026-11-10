@@ -72,7 +72,7 @@ class WuWaGoGameplayEntityBase extends WuWaGoBaseUnit_1.WuWaGoBaseUnit
     }
     get SceneItemMoveComponent()
     {
-        return this.EntityHandle?.Entity?.GetComponent(145)
+        return this.EntityHandle?.Entity?.GetComponent(146)
     }
     SetStandGridId(t)
     {
@@ -117,7 +117,7 @@ class WuWaGoGameplayEntityBase extends WuWaGoBaseUnit_1.WuWaGoBaseUnit
     SwitchSceneItemStateByGameplayEntityState(t; e = !0; i = !1)
     {
         var s = this.EntityHandle?.Entity;
-        a = s?.GetComponent(222);
+        a = s?.GetComponent(224);
         s = s?.GetComponent(0);
         a && s && (t = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(t), void 0 !== (s = (t = GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(t)) ? s.GetModelConfig().场景交互物状态列表.Get(t) : void 0)) && a.SwitchToState(s, e, i)
     }

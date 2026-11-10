@@ -24,52 +24,52 @@ let PlayerSceneInteractComponent = class PlayerSceneInteractComponent extends En
     constructor()
     {
         super(...arguments);
-        this.pmy = void 0;
-        this.KWy = void 0;
-        this.QWy = new Set;
-        this.XWy = e =>
+        this.cCy = void 0;
+        this.yrS = void 0;
+        this.SrS = new Set;
+        this.MrS = e =>
         {
-            this.QWy.delete(e)
+            this.SrS.delete(e)
         }
     }
     SetBestInteractPoint(e)
     {
-        this.KWy = e
+        this.yrS = e
     }
     GetBestInteractPoint()
     {
-        return this.KWy
+        return this.yrS
     }
     AddInteractingPoint(e)
     {
         e = SceneInteractPointManager_1.SceneInteractPointManager.GetPointId(e);
-        if (void 0 !== e) return this.QWy.add(e), e
+        if (void 0 !== e) return this.SrS.add(e), e
     }
     RemoveInteractingPoint(e)
     {
-        this.QWy.delete(e)
+        this.SrS.delete(e)
     }
     IsInteractingPoint(e)
     {
         e = SceneInteractPointManager_1.SceneInteractPointManager.GetPointId(e);
-        return void 0 !== e && this.QWy.has(e)
+        return void 0 !== e && this.SrS.has(e)
     }
     OnStart()
     {
-        return this.Entity.GetComponent(0)?.GetPlayerId() === ModelManager_1.ModelManager.PlayerInfoModel.GetId() && (this.pmy = new LevelEntityAbilityContainer_1.LevelEntityAbilityContainer(this.Entity); this.pmy.AddAbility(14); this.pmy.AddAbility(15); this.pmy.AddAbility(16), SceneInteractPointManager_1.SceneInteractPointManager.AddPointRemovedListener(this.XWy)), !0
+        return this.Entity.GetComponent(0)?.GetPlayerId() === ModelManager_1.ModelManager.PlayerInfoModel.GetId() && (this.cCy = new LevelEntityAbilityContainer_1.LevelEntityAbilityContainer(this.Entity); this.cCy.AddAbility(14); this.cCy.AddAbility(15); this.cCy.AddAbility(16), SceneInteractPointManager_1.SceneInteractPointManager.AddPointRemovedListener(this.MrS)), !0
     }
     OnTick(e)
     {
-        this.pmy?.Tick(e)
+        this.cCy?.Tick(e)
     }
     OnEnd()
     {
-        return this.Entity.GetComponent(0)?.GetPlayerId() === ModelManager_1.ModelManager.PlayerInfoModel.GetId() && SceneInteractPointManager_1.SceneInteractPointManager.RemovePointRemovedListener(this.XWy);
-        this.KWy = void 0;
-        this.QWy.clear();
-        this.pmy?.Destroy(), !(this.pmy = void 0)
+        return this.Entity.GetComponent(0)?.GetPlayerId() === ModelManager_1.ModelManager.PlayerInfoModel.GetId() && SceneInteractPointManager_1.SceneInteractPointManager.RemovePointRemovedListener(this.MrS);
+        this.yrS = void 0;
+        this.SrS.clear();
+        this.cCy?.Destroy(), !(this.cCy = void 0)
     }
 };
-PlayerSceneInteractComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(113)], PlayerSceneInteractComponent);
+PlayerSceneInteractComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(114)], PlayerSceneInteractComponent);
 exports.PlayerSceneInteractComponent = PlayerSceneInteractComponent;
 //# sourceMappingURL=PlayerSceneInteractComponent.js.map

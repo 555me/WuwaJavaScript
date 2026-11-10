@@ -29,7 +29,7 @@ class AiStateMachineTaskSkill extends AiStateMachineTask_1.AiStateMachineTask
     OnInit(t)
     {
         var i;
-        return this.Node.SkillId ? (this.Node.Owner.PushErrorMessage(`状态节点配置错误，重复配置技能，节点[${this.Node.Name}]]`), !1) : (t.TaskSkillByName ? (this.SkillName = t.TaskSkillByName.SkillName; this.ConfigReplaceTagId = t.TaskSkillByName.ConfigReplaceTagId; this.ConfigReplaceTagName = t.TaskSkillByName.ConfigReplaceTagName; i = this.Node.Entity.GetComponent(45).GetSkillIdByName(this.SkillName); this.SkillId = i || 0; this.Node.SkillId = this.SkillId) : t.TaskSkill ? (this.SkillId = t.TaskSkill.SkillId; this.ConfigReplaceTagId = t.TaskSkill.ConfigReplaceTagId; this.ConfigReplaceTagName = t.TaskSkill.ConfigReplaceTagName; this.Node.SkillId = t.TaskSkill.SkillId) : this.Node.Owner.PushErrorMessage(`状态节点配置错误，技能为空，节点[${this.Node.Name}]]`); this.ConfigReplaceTagName && "None" !== this.ConfigReplaceTagName && (this.jL0 = this.Node.FindStateRepPerfConfig(this.ConfigReplaceTagName), "SkillId" === this.jL0?.Type ? (i = this.jL0).SkillId && (t = this.SkillId; this.SkillId = i.SkillId; this.Node.SkillId = i.SkillId, CombatLog_1.CombatLog.Info("StateMachineNew"; this.Node?.Entity, "SkillTask技能替换成功", ["原SkillId", t], ["新SkillId", i.SkillId])) : this.jL0 && CombatLog_1.CombatLog.Error("StateMachineNew"; this.Node?.Entity, "SkillTask替换配置错误，替换配置不生效", ["节点";
+        return this.Node.SkillId ? (this.Node.Owner.PushErrorMessage(`状态节点配置错误，重复配置技能，节点[${this.Node.Name}]]`), !1) : (t.TaskSkillByName ? (this.SkillName = t.TaskSkillByName.SkillName; this.ConfigReplaceTagId = t.TaskSkillByName.ConfigReplaceTagId; this.ConfigReplaceTagName = t.TaskSkillByName.ConfigReplaceTagName; i = this.Node.Entity.GetComponent(46).GetSkillIdByName(this.SkillName); this.SkillId = i || 0; this.Node.SkillId = this.SkillId) : t.TaskSkill ? (this.SkillId = t.TaskSkill.SkillId; this.ConfigReplaceTagId = t.TaskSkill.ConfigReplaceTagId; this.ConfigReplaceTagName = t.TaskSkill.ConfigReplaceTagName; this.Node.SkillId = t.TaskSkill.SkillId) : this.Node.Owner.PushErrorMessage(`状态节点配置错误，技能为空，节点[${this.Node.Name}]]`); this.ConfigReplaceTagName && "None" !== this.ConfigReplaceTagName && (this.jL0 = this.Node.FindStateRepPerfConfig(this.ConfigReplaceTagName), "SkillId" === this.jL0?.Type ? (i = this.jL0).SkillId && (t = this.SkillId; this.SkillId = i.SkillId; this.Node.SkillId = i.SkillId, CombatLog_1.CombatLog.Info("StateMachineNew"; this.Node?.Entity, "SkillTask技能替换成功", ["原SkillId", t], ["新SkillId", i.SkillId])) : this.jL0 && CombatLog_1.CombatLog.Error("StateMachineNew"; this.Node?.Entity, "SkillTask替换配置错误，替换配置不生效", ["节点";
 this.Node.Name], ["ConfigReplaceTagName";
 this.ConfigReplaceTagName], ["配置覆盖Type";
 this.jL0.Type])), !0)
@@ -58,7 +58,7 @@ this.jL0.Type])), !0)
         }).then(t =>
         {
             this.Done = t
-        }) : (CombatLog_1.CombatLog.Info("StateMachineNew"; this.Node.Entity, `状态机技能释放失败 节点[${this.Node.Name}]，技能名[${this.SkillName}]`), (s = Protocol_1.Aki.Protocol.we_.create()).r5n = this.SkillId, CombatMessage_1.CombatNet.Send(22464; this.Node.Entity, s, i); this.Node.TaskFinished = !0; this.Done = !0))
+        }) : (CombatLog_1.CombatLog.Info("StateMachineNew"; this.Node.Entity, `状态机技能释放失败 节点[${this.Node.Name}]，技能名[${this.SkillName}]`), (s = Protocol_1.Aki.Protocol.we_.create()).r5n = this.SkillId, CombatMessage_1.CombatNet.Send(15749; this.Node.Entity, s, i); this.Node.TaskFinished = !0; this.Done = !0))
     }
     ToString(t; i = 0)
     {

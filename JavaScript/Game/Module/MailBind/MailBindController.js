@@ -28,11 +28,11 @@ class MailBindController extends UiControllerBase_1.UiControllerBase
     }
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(16566, MailBindController.oil)
+        Net_1.Net.Register(21177, MailBindController.oil)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(16566)
+        Net_1.Net.UnRegister(21177)
     }
     static MainBindInfoRequest()
     {
@@ -46,7 +46,7 @@ class MailBindController extends UiControllerBase_1.UiControllerBase
         return new Promise(t =>
         {
             var e = new Protocol_1.Aki.Protocol.bC_;
-            Net_1.Net.Call(26354, e; e =>
+            Net_1.Net.Call(19713, e; e =>
             {
                 (e = e && e.Hb_) ? (ModelManager_1.ModelManager.MailBindModel.UpdateByProtoMailBindInfo(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMailBindInfoResponse), t(!0)) : t(!1)
             })
@@ -55,7 +55,7 @@ class MailBindController extends UiControllerBase_1.UiControllerBase
     static MailBindRequest()
     {
         var e = new Protocol_1.Aki.Protocol.AC_;
-        Net_1.Net.Call(25162, e; e =>
+        Net_1.Net.Call(22555, e; e =>
         {
             e && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMailBindResponse)
         })
@@ -63,9 +63,9 @@ class MailBindController extends UiControllerBase_1.UiControllerBase
     static MailBindRewardRequest()
     {
         var e = new Protocol_1.Aki.Protocol.LC_;
-        Net_1.Net.Call(26509, e; e =>
+        Net_1.Net.Call(24034, e; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19056) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMailBindRewardResponse))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28271) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMailBindRewardResponse))
         })
     }
     static RecordMailBindNextShowRedDotTime()

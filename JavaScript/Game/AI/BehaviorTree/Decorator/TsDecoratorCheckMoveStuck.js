@@ -62,7 +62,7 @@ class TsDecoratorCheckMoveStuck extends UE.BTDecorator_BlueprintBase
             if (!(r <= 0))
             {
                 var s = e.ActorVelocityProxy;
-                a = e.Entity.GetComponent(117)?.MoveState;
+                a = e.Entity.GetComponent(118)?.MoveState;
                 a = void 0 !== a && this.RealGroundStates.has(a);
                 h = r * MathUtils_1.MathUtils.MillisecondToSecond;
                 s = a ? GravityUtils_1.GravityUtils.GetPlanarSizeSquared2dForActor(e, s) : s.SizeSquared();

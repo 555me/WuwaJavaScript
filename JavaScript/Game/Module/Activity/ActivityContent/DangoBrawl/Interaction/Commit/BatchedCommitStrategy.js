@@ -21,7 +21,7 @@ class BatchedCommitStrategy
         this.f6 = new Map;
         this.Pe = e
     }
-    static get abS()
+    static get U8S()
     {
         return ModelManager_1.ModelManager.DangoBrawlModel?.GetRollbackController()
     }
@@ -36,7 +36,7 @@ class BatchedCommitStrategy
     }
     Stop()
     {
-        this.x7o && (this.hbS(void 0); this.x7o = !1)
+        this.x7o && (this.B8S(void 0); this.x7o = !1)
     }
     async Commit(e, r, o, a)
     {
@@ -44,21 +44,21 @@ class BatchedCommitStrategy
         switch (o.Kind)
         {
             case DangoBrawlDefine_1.EDragTargetKind.Bench:
-                return this.cQv(e, r, o, a);
+                return this.VQv(e, r, o, a);
             case DangoBrawlDefine_1.EDragTargetKind.Bag:
-                return this.uQv(e, r, o, a);
+                return this.NQv(e, r, o, a);
             default:
                 return Promise.resolve(DangoBrawlDefine_1.EPlaceResult.Reject)
         }
     }
-    async cQv(e, r, o, a)
+    async VQv(e, r, o, a)
     {
-        return r.Source === DangoBrawlDefine_1.EDragSourceKind.Bench ? await e.Commit(r, o, a) ? DangoBrawlDefine_1.EPlaceResult.Success : DangoBrawlDefine_1.EPlaceResult.Reject : void 0 === e.ApplyLocal(r, o, a) ? DangoBrawlDefine_1.EPlaceResult.Reject : (this.vay(e, r, o), DangoBrawlDefine_1.EPlaceResult.Success)
+        return r.Source === DangoBrawlDefine_1.EDragSourceKind.Bench ? await e.Commit(r, o, a) ? DangoBrawlDefine_1.EPlaceResult.Success : DangoBrawlDefine_1.EPlaceResult.Reject : void 0 === e.ApplyLocal(r, o, a) ? DangoBrawlDefine_1.EPlaceResult.Reject : (this.Ily(e, r, o), DangoBrawlDefine_1.EPlaceResult.Success)
     }
-    async uQv(e, r, o, a)
+    async NQv(e, r, o, a)
     {
-        var t = this.PQv(r, o);
-        return t !== DangoBrawlDefine_1.EPlaceResult.Success ? Promise.resolve(t) : void 0 === e.ApplyLocal(r, o, a) ? Promise.resolve(DangoBrawlDefine_1.EPlaceResult.Reject) : (this.vay(e, r, o), Promise.resolve(DangoBrawlDefine_1.EPlaceResult.Success))
+        var t = this.sXv(r, o);
+        return t !== DangoBrawlDefine_1.EPlaceResult.Success ? Promise.resolve(t) : void 0 === e.ApplyLocal(r, o, a) ? Promise.resolve(DangoBrawlDefine_1.EPlaceResult.Reject) : (this.Ily(e, r, o), Promise.resolve(DangoBrawlDefine_1.EPlaceResult.Success))
     }
     async CommitBestEffort(e, r, o, a)
     {
@@ -66,24 +66,24 @@ class BatchedCommitStrategy
         switch (o.Kind)
         {
             case DangoBrawlDefine_1.EDragTargetKind.Bench:
-                return this.cQv(e, r, o, a);
+                return this.VQv(e, r, o, a);
             case DangoBrawlDefine_1.EDragTargetKind.Bag:
-                return this.lbS(e, r, o, a);
+                return this.x8S(e, r, o, a);
             default:
                 return Promise.resolve(DangoBrawlDefine_1.EPlaceResult.Reject)
         }
     }
-    async lbS(e, r, o, a)
+    async x8S(e, r, o, a)
     {
-        var t = this._bS(r, o);
+        var t = this.k8S(r, o);
         if (t !== DangoBrawlDefine_1.EPlaceResult.Success) return Promise.resolve(t);
         if (!(e instanceof BagSourceAdapter_1.BagSourceAdapter)) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("DangoBrawl", 109, "[CommitToBagBestEffort] adapter 不是 BagSourceAdapter，降级为常规落地");
-        this.uQv(e, r, o, a);
+        this.NQv(e, r, o, a);
         t = e.ApplyLocalBagToBagBestEffort(r, o, a);
         if (void 0 === t) return Promise.resolve(DangoBrawlDefine_1.EPlaceResult.Reject);
         var [, a] = t;
         for (const i of a) this.EnqueueBagToBench(i);
-        return this.vay(e, r, o), Promise.resolve(DangoBrawlDefine_1.EPlaceResult.Success)
+        return this.Ily(e, r, o), Promise.resolve(DangoBrawlDefine_1.EPlaceResult.Success)
     }
     async Flush(e = void 0)
     {
@@ -99,14 +99,14 @@ class BatchedCommitStrategy
         for (const n of o)
             for (const l of n.BuildOp()) t.push(l);
         for (const s of t) a.add(s.gz0);
-        return !!await r.RequestBagOperate([...t]) || (0 < a.size && BatchedCommitStrategy.abS?.RestoreToServerAnchor([...a]), Log_1.Log.CheckWarn() && Log_1.Log.Warn("DangoBrawl", 109, "[Flush] RequestBagOperate 失败，涉事道具已还原至服务器锚点"), BatchedCommitStrategy.abS?.Audit("flush-failed"), !1)
+        return !!await r.RequestBagOperate([...t]) || (0 < a.size && BatchedCommitStrategy.U8S?.RestoreToServerAnchor([...a]), Log_1.Log.CheckWarn() && Log_1.Log.Warn("DangoBrawl", 109, "[Flush] RequestBagOperate 失败，涉事道具已还原至服务器锚点"), BatchedCommitStrategy.U8S?.Audit("flush-failed"), !1)
     }
-    hbS(e)
+    B8S(e)
     {
         var r = new Set(this.f6.keys());
         if (void 0 !== e)
             for (const o of e) r.add(o.gz0);
-        0 < r.size && BatchedCommitStrategy.abS?.RestoreToServerAnchor([...r]);
+        0 < r.size && BatchedCommitStrategy.U8S?.RestoreToServerAnchor([...r]);
         this.f6.clear()
     }
     DropPending(e)
@@ -115,23 +115,23 @@ class BatchedCommitStrategy
     }
     EnqueueBagToBench(e)
     {
-        this.ubS(e)
+        this.G8S(e)
     }
-    vay(e, r, o)
+    Ily(e, r, o)
     {
-        this.ubS(r.SourceUid)
+        this.G8S(r.SourceUid)
     }
-    ubS(e)
+    G8S(e)
     {
         this.f6.set(e, Object.assign(new PendingOp,
         {
             SourceUid: e,
-            BuildOp: () => this.cbS(e)
+            BuildOp: () => this.O8S(e)
         }))
     }
-    cbS(e)
+    O8S(e)
     {
-        var r = BatchedCommitStrategy.abS;
+        var r = BatchedCommitStrategy.U8S;
         o = r?.ResolveServerZone(e) ?? DangoBrawlRollbackController_1.EItemZone.None;
         switch (r?.ResolveZone(e) ?? DangoBrawlRollbackController_1.EItemZone.None)
         {
@@ -145,12 +145,12 @@ class BatchedCommitStrategy
                 return Log_1.Log.CheckWarn() && Log_1.Log.Warn("DangoBrawl", 109, `[BatchedCommit] uid=${e} 终态不在两区，跳过 op 构建（serverZone=${o}）`), []
         }
     }
-    PQv(e, r)
+    sXv(e, r)
     {
         var o = this.Pe.BagpackData;
         return void 0 === o || void 0 === r.Bag ? DangoBrawlDefine_1.EPlaceResult.Reject : DangoBrawlPlaceUtil_1.DangoBrawlPlaceUtil.EvaluatePrimaryMode(o, e, r.Bag.LeftTopPos, r.Bag.Rotate) === DangoBrawlPlaceUtil_1.EDangoBrawlPlaceMode.Direct ? DangoBrawlDefine_1.EPlaceResult.Success : DangoBrawlDefine_1.EPlaceResult.Holding
     }
-    _bS(e, r)
+    k8S(e, r)
     {
         var o = this.Pe.BagpackData;
         return void 0 === o || void 0 === r.Bag ? DangoBrawlDefine_1.EPlaceResult.Reject : DangoBrawlPlaceUtil_1.DangoBrawlPlaceUtil.EvaluatePrimaryMode(o, e, r.Bag.LeftTopPos, r.Bag.Rotate) !== DangoBrawlPlaceUtil_1.EDangoBrawlPlaceMode.Cannot ? DangoBrawlDefine_1.EPlaceResult.Success : DangoBrawlDefine_1.EPlaceResult.Holding

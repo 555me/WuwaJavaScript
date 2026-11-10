@@ -50,42 +50,46 @@ class FormationDataProvider
             IsMultiContext: l,
             IsThirdPartyVisible: ControllerHolder_1.ControllerHolder.KuroSdkController.NeedShowThirdPartyId() && l,
             SkillBranch: this.kqv(e, r, o),
-            WeeklyRogue: this.Ciy(e),
-            TowerCost: this.piy(e)
+            WeeklyRogue: this.vsy(e),
+            TowerCost: this.ysy(e)
         }
     }
-    Yqv(e, r, a)
+    Yqv(r, e, a)
     {
-        e = ModelManager_1.ModelManager.FormationModel.GetFormationData(e)?.GetRoleDataByPosition(r);
-        if (!e) return this.Bqv();
-        var l = e.PlayerId;
+        r = ModelManager_1.ModelManager.FormationModel.GetFormationData(r)?.GetRoleDataByPosition(e);
+        if (!r) return this.Bqv();
+        var l = r.PlayerId;
         o = ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance();
         n = ModelManager_1.ModelManager.CreatureModel?.GetScenePlayerData(l);
         if (o && !n) return this.Bqv();
-        var o = ModelManager_1.ModelManager.OnlineModel?.GetWorldTeamPlayerFightInfo(l);
+        o = ModelManager_1.ModelManager.OnlineModel?.GetWorldTeamPlayerFightInfo(l);
         n = ModelManager_1.ModelManager.OnlineModel?.GetCurrentTeamListById(l);
-        i = n?.PlayerNumber ?? 1;
-        let t = o?.Name ?? "";
-        "" !== t && (t = n?.GetRawName() ?? t);
+        if (n && (r.OnlineIndex = n.PlayerNumber), o)
+        {
+            let e = o.Name ?? "";
+            "" !== e && (e = n?.GetRawName() ?? e);
+            r.PlayerName = e;
+            r.ThirdPartyOnlineId = o.ThirdPartyOnlineName ?? ""
+        }
         n = ModelManager_1.ModelManager.GameModeModel?.IsMulti ?? !1;
         return {
-            ConfigId: e.ConfigId,
-            SkinId: e.RoleSkinId,
-            Level: e.Level,
-            Name: t,
-            OnlineIndex: i,
+            ConfigId: r.ConfigId,
+            SkinId: r.RoleSkinId,
+            Level: r.Level,
+            Name: r.PlayerName ?? "",
+            OnlineIndex: r.OnlineIndex ?? 1,
             PlayerId: l,
-            ThirdPartyOnlineId: o?.ThirdPartyOnlineName ?? "",
+            ThirdPartyOnlineId: r.ThirdPartyOnlineId ?? "",
             CanUseSpecialTrialRole: !1,
             IsDead: !1,
             IsTrialRole: !1,
             IsSelf: l === a,
             IsMultiContext: n,
             IsThirdPartyVisible: ControllerHolder_1.ControllerHolder.KuroSdkController.NeedShowThirdPartyId() && n,
-            SkillBranch: this.kqv(e.ConfigId, r, l),
-            WeeklyRogue: this.Ciy(e.ConfigId),
-            TowerCost: this.piy(e.ConfigId),
-            Equip: e.Equip
+            SkillBranch: this.kqv(r.ConfigId, e, l),
+            WeeklyRogue: this.vsy(r.ConfigId),
+            TowerCost: this.ysy(r.ConfigId),
+            Equip: r.Equip
         }
     }
     Bqv()
@@ -106,13 +110,13 @@ class FormationDataProvider
             IsThirdPartyVisible: !1
         }
     }
-    Ciy(e)
+    vsy(e)
     {
         if (ModelManager_1.ModelManager.WeeklyRogueModel.IsWeeklyRogueOpen()) return {
             IsRecommendRole: ModelManager_1.ModelManager.WeeklyRogueModel.CheckIsRecommendRole(e)
         }
     }
-    piy(e)
+    ysy(e)
     {
         var r = ModelManager_1.ModelManager.TowerModel;
         if (r.IsOpenFloorFormation()) return {

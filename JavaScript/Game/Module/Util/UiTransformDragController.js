@@ -16,44 +16,44 @@ class UiTransformDragController
     {
         this.Zgt = void 0;
         this.Kti = void 0;
-        this._iM = void 0;
-        this.uiM = 0;
-        this.ciM = 0;
-        this.feM = void 0;
+        this.xpM = void 0;
+        this.kpM = 0;
+        this.GpM = 0;
+        this.NCM = void 0;
         this.MinScale = DEFAULT_MIN_SCALE;
         this.MaxScale = DEFAULT_MAX_SCALE;
-        this.diM = void 0;
-        this.miM = !1;
-        this.giM = void 0;
-        this.fiM = void 0;
-        this.CiM = 0;
-        this.piM = 0;
-        this.viM = 0;
-        this.yiM = new UE.Vector;
+        this.OpM = void 0;
+        this.qpM = !1;
+        this.FpM = void 0;
+        this.NpM = void 0;
+        this.VpM = 0;
+        this.HpM = 0;
+        this.jpM = 0;
+        this.$pM = new UE.Vector;
         this.mlm = 0;
         this.X1t = 1;
         this.cY = !0;
         this.Pgt = t =>
         {
-            this.cY && t && this.Kti && (t = this.SiM(t.GetWorldPointInPlane()); this.giM = this.Kti.RelativeLocation.op_Subtraction(t))
+            this.cY && t && this.Kti && (t = this.WpM(t.GetWorldPointInPlane()); this.FpM = this.Kti.RelativeLocation.op_Subtraction(t))
         };
         this.Agt = t =>
         {
-            this.cY && t && this.Kti && this.giM && (t = this.SiM(t.GetWorldPointInPlane()).op_Addition(this.giM); t = this.t0t(new UE.VectorDouble(t)); this.Kti.SetUIRelativeLocation(new UE.Vector(t.X, t.Y, t.Z)))
+            this.cY && t && this.Kti && this.FpM && (t = this.WpM(t.GetWorldPointInPlane()).op_Addition(this.FpM); t = this.t0t(new UE.VectorDouble(t)); this.Kti.SetUIRelativeLocation(new UE.Vector(t.X, t.Y, t.Z)))
         };
         this.Kgo = t =>
         {
-            this.giM = void 0
+            this.FpM = void 0
         };
-        this.MiM = t =>
+        this.KpM = t =>
         {
             var i, s;
-            return this.cY && t && this.Kti && (i = this.Kti.GetOwner().D_K2_GetActorLocation(); s = t.GetWorldPointInPlane(); this.yiM = t.worldNormal; this.fiM = new UE.Vector(s.X - i.X, s.Y - i.Y, s.Z - i.Z); this.CiM = MathUtils_1.MathUtils.VectorDistance(i, s); this.piM = this.X1t; this.viM = this.mlm), !0
+            return this.cY && t && this.Kti && (i = this.Kti.GetOwner().D_K2_GetActorLocation(); s = t.GetWorldPointInPlane(); this.$pM = t.worldNormal; this.NpM = new UE.Vector(s.X - i.X, s.Y - i.Y, s.Z - i.Z); this.VpM = MathUtils_1.MathUtils.VectorDistance(i, s); this.HpM = this.X1t; this.jpM = this.mlm), !0
         };
-        this.EiM = t =>
+        this.QpM = t =>
         {
             var i, s;
-            return this.cY && t && this.Kti && this.fiM && !(this.CiM <= MathCommon_1.MathCommon.SmallNumber) && (i = this.Kti.GetOwner().D_K2_GetActorLocation(); t = t.GetWorldPointInPlane(); s = MathUtils_1.MathUtils.VectorDistance(i, t); this.IiM(MathCommon_1.MathCommon.Clamp(this.piM * s / this.CiM; this.MinScale; this.MaxScale)); this.miM) && (s = new UE.Vector(t.X - i.X, t.Y - i.Y, t.Z - i.Z); t = MathUtils_1.MathUtils.SignedAngleOnPlaneDeg(this.fiM, s; this.yiM); this.mlm = this.viM + t; this.Kti.SetUIRelativeRotation(Rotator_1.Rotator.Create(0; this.mlm, 0).ToUeRotator())), !0
+            return this.cY && t && this.Kti && this.NpM && !(this.VpM <= MathCommon_1.MathCommon.SmallNumber) && (i = this.Kti.GetOwner().D_K2_GetActorLocation(); t = t.GetWorldPointInPlane(); s = MathUtils_1.MathUtils.VectorDistance(i, t); this.XpM(MathCommon_1.MathCommon.Clamp(this.HpM * s / this.VpM; this.MinScale; this.MaxScale)); this.qpM) && (s = new UE.Vector(t.X - i.X, t.Y - i.Y, t.Z - i.Z); t = MathUtils_1.MathUtils.SignedAngleOnPlaneDeg(this.NpM, s; this.$pM); this.mlm = this.jpM + t; this.Kti.SetUIRelativeRotation(Rotator_1.Rotator.Create(0; this.mlm, 0).ToUeRotator())), !0
         }
     }
     get IsEnabled()
@@ -64,30 +64,30 @@ class UiTransformDragController
     {
         this.Zgt = t;
         this.Kti = t.GetRootComponent();
-        this.feM = i
+        this.NCM = i
     }
     SetScaleItem(t)
     {
-        this._iM = t;
+        this.xpM = t;
         this.RefreshScaleBaseSize()
     }
     RefreshScaleBaseSize()
     {
-        var t = this.TiM;
-        t && (this.uiM = t.Width; this.ciM = t.Height; this.X1t = 1)
+        var t = this.YpM;
+        t && (this.kpM = t.Width; this.GpM = t.Height; this.X1t = 1)
     }
-    get TiM()
+    get YpM()
     {
-        return this._iM ?? this.Kti
+        return this.xpM ?? this.Kti
     }
-    IiM(t)
+    XpM(t)
     {
-        var i = this.TiM;
-        !i || this.uiM <= 0 || this.ciM <= 0 || (this.X1t = t; i.SetWidth(this.uiM * this.X1t); i.SetHeight(this.ciM * this.X1t))
+        var i = this.YpM;
+        !i || this.kpM <= 0 || this.GpM <= 0 || (this.X1t = t; i.SetWidth(this.kpM * this.X1t); i.SetHeight(this.GpM * this.X1t))
     }
     SetBoundActor(t)
     {
-        this.feM = t
+        this.NCM = t
     }
     SetScaleRange(t, i)
     {
@@ -101,19 +101,19 @@ class UiTransformDragController
     }
     BindTransformButton(t, i)
     {
-        this.diM = t;
-        this.miM = i, t.OnPointerBeginDragCallBack.Bind(this.MiM), t.OnPointerDragCallBack.Bind(this.EiM)
+        this.OpM = t;
+        this.qpM = i, t.OnPointerBeginDragCallBack.Bind(this.KpM), t.OnPointerDragCallBack.Bind(this.QpM)
     }
     SetEnabled(t)
     {
         this.cY = t;
         this.Zgt?.SetEnable(t);
         this.Kti?.SetRaycastTarget(t);
-        this.diM?.SetSelfInteractive(t), t || (this.giM = void 0; this.fiM = void 0)
+        this.OpM?.SetSelfInteractive(t), t || (this.FpM = void 0; this.NpM = void 0)
     }
     ChangeScaleByDelta(t)
     {
-        this.TiM && 0 !== t && this.IiM(MathCommon_1.MathCommon.Clamp(this.X1t + t; this.MinScale; this.MaxScale))
+        this.YpM && 0 !== t && this.XpM(MathCommon_1.MathCommon.Clamp(this.X1t + t; this.MinScale; this.MaxScale))
     }
     MoveByDelta(t, i)
     {
@@ -123,10 +123,10 @@ class UiTransformDragController
     Mirror()
     {
         var t;
-        i = this.TiM;
+        i = this.YpM;
         i && ((t = i.RelativeScale3D).X = -t.X; i.SetUIItemScale(t))
     }
-    SiM(t)
+    WpM(t)
     {
         var i = this.Kti.GetParentAsUIItem();
         return i ? i.K2_GetComponentToWorld().InverseTransformPosition(t) : t
@@ -134,23 +134,23 @@ class UiTransformDragController
     t0t(t)
     {
         var i, s, h, e, o;
-        r = this.TiM;
-        return this.Kti && r && this.feM && (i = this.Kti.GetPivot(); h = (o = this.feM.GetUIItem()).Width / 2; o = o.Height / 2; e = r.Width; r = r.Height; s = -h + e * i.X; h = h - e * (1 - i.X); e = -o + r * i.Y; o = o - r * (1 - i.Y); t.X = MathCommon_1.MathCommon.Clamp(t.X, s, h); t.Y = MathCommon_1.MathCommon.Clamp(t.Y, e, o)), t
+        r = this.YpM;
+        return this.Kti && r && this.NCM && (i = this.Kti.GetPivot(); h = (o = this.NCM.GetUIItem()).Width / 2; o = o.Height / 2; e = r.Width; r = r.Height; s = -h + e * i.X; h = h - e * (1 - i.X); e = -o + r * i.Y; o = o - r * (1 - i.Y); t.X = MathCommon_1.MathCommon.Clamp(t.X, s, h); t.Y = MathCommon_1.MathCommon.Clamp(t.Y, e, o)), t
     }
     Dispose()
     {
         this.Zgt && (this.Zgt.OnPointerBeginDragCallBack.Unbind(); this.Zgt.OnPointerDragCallBack.Unbind(); this.Zgt.OnPointerEndDragCallBack.Unbind());
-        this.diM && (this.diM.OnPointerBeginDragCallBack.Unbind(); this.diM.OnPointerDragCallBack.Unbind());
+        this.OpM && (this.OpM.OnPointerBeginDragCallBack.Unbind(); this.OpM.OnPointerDragCallBack.Unbind());
         this.Zgt = void 0;
         this.Kti = void 0;
-        this._iM = void 0;
-        this.uiM = 0;
-        this.ciM = 0;
+        this.xpM = void 0;
+        this.kpM = 0;
+        this.GpM = 0;
         this.X1t = 1;
-        this.feM = void 0;
-        this.diM = void 0;
-        this.giM = void 0;
-        this.fiM = void 0
+        this.NCM = void 0;
+        this.OpM = void 0;
+        this.FpM = void 0;
+        this.NpM = void 0
     }
 }
 exports.UiTransformDragController = UiTransformDragController;

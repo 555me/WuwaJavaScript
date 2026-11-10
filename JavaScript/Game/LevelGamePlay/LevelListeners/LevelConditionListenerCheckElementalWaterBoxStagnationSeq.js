@@ -15,14 +15,14 @@ class LevelConditionListenerCheckElementalWaterBoxStagnationSeq extends LevelLis
     constructor()
     {
         super(...arguments);
-        this.phS = void 0;
+        this.b0S = void 0;
         this.kHa = void 0;
-        this.vhS = void 0;
-        this.yhS = void 0;
+        this.P0S = void 0;
+        this.A0S = void 0;
         this.vDr = () =>
         {
-            this.fhS();
-            this.ChS()
+            this.L0S();
+            this.w0S()
         };
         this.p71 = (t, i) =>
         {
@@ -31,58 +31,58 @@ class LevelConditionListenerCheckElementalWaterBoxStagnationSeq extends LevelLis
     }
     OnListen(t, i, e)
     {
-        this.yhS = t.EntityId;
-        this.OPM() || this.EhS()
+        this.A0S = t.EntityId;
+        this.izM() || this.x0S()
     }
     OnUnListen()
     {
-        this.fhS();
-        this.ThS();
-        this.IhS();
-        this.yhS = void 0
+        this.L0S();
+        this.k0S();
+        this.B0S();
+        this.A0S = void 0
     }
-    OPM()
+    izM()
     {
-        var t = this.yhS;
-        return void 0 !== t && !!(t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t))?.IsInit && (this.phS = t; this.ShS(), !0)
+        var t = this.A0S;
+        return void 0 !== t && !!(t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t))?.IsInit && (this.b0S = t; this.D0S(), !0)
     }
-    EhS()
+    x0S()
     {
-        var t = this.yhS;
-        void 0 !== t && (this.IhS(); this.kHa = WaitEntityTask_1.WaitEntityTask.CreateWithPbDataId("LevelConditionListenerCheckElementalWaterBoxStagnationSeq", t; t =>
+        var t = this.A0S;
+        void 0 !== t && (this.B0S(); this.kHa = WaitEntityTask_1.WaitEntityTask.CreateWithPbDataId("LevelConditionListenerCheckElementalWaterBoxStagnationSeq", t; t =>
         {
-            this.kHa = void 0, !1 !== t && this.OPM() ? this.Callback?.() : this.ChS()
+            this.kHa = void 0, !1 !== t && this.izM() ? this.Callback?.() : this.w0S()
         }, -1, !1, !0))
     }
-    ChS()
+    w0S()
     {
-        this.ThS();
-        this.vhS = TimerSystem_1.TimerSystem.Next(() =>
+        this.k0S();
+        this.P0S = TimerSystem_1.TimerSystem.Next(() =>
         {
-            this.vhS = void 0;
-            this.OPM() ? this.Callback?.() : this.EhS()
+            this.P0S = void 0;
+            this.izM() ? this.Callback?.() : this.x0S()
         })
     }
-    ThS()
+    k0S()
     {
-        void 0 !== this.vhS && (TimerSystem_1.TimerSystem.Remove(this.vhS); this.vhS = void 0)
+        void 0 !== this.P0S && (TimerSystem_1.TimerSystem.Remove(this.P0S); this.P0S = void 0)
     }
-    IhS()
+    B0S()
     {
         this.kHa && this.kHa.Cancel();
         this.kHa = void 0
     }
-    ShS()
+    D0S()
     {
         var t, i;
-        e = this.phS;
-        e && (i = e.Entity)?.Valid && (t = -181361844, (i = i.GetComponent(225)) && !i.HasTagAddOrRemoveListener(t; this.p71) && i.AddTagAddOrRemoveListener(t; this.p71), EventSystem_1.EventSystem.HasWithTarget(e, EventDefine_1.EEventName.RemoveEntity; this.vDr) || EventSystem_1.EventSystem.AddWithTarget(e, EventDefine_1.EEventName.RemoveEntity; this.vDr))
+        e = this.b0S;
+        e && (i = e.Entity)?.Valid && (t = -181361844, (i = i.GetComponent(227)) && !i.HasTagAddOrRemoveListener(t; this.p71) && i.AddTagAddOrRemoveListener(t; this.p71), EventSystem_1.EventSystem.HasWithTarget(e, EventDefine_1.EEventName.RemoveEntity; this.vDr) || EventSystem_1.EventSystem.AddWithTarget(e, EventDefine_1.EEventName.RemoveEntity; this.vDr))
     }
-    fhS()
+    L0S()
     {
         var t;
-        i = this.phS;
-        i && ((t = i.Entity)?.Valid && t.GetComponent(225)?.RemoveTagAddOrRemoveListener(-181361844; this.p71), EventSystem_1.EventSystem.RemoveWithTarget(i, EventDefine_1.EEventName.RemoveEntity; this.vDr); this.phS = void 0)
+        i = this.b0S;
+        i && ((t = i.Entity)?.Valid && t.GetComponent(227)?.RemoveTagAddOrRemoveListener(-181361844; this.p71), EventSystem_1.EventSystem.RemoveWithTarget(i, EventDefine_1.EEventName.RemoveEntity; this.vDr); this.b0S = void 0)
     }
 }
 exports.LevelConditionListenerCheckElementalWaterBoxStagnationSeq = LevelConditionListenerCheckElementalWaterBoxStagnationSeq;

@@ -11,7 +11,7 @@ class LevelConditionCheckElementalWaterBoxStagnationSeq extends LevelGeneralBase
     CheckNew(e, a)
     {
         var n;
-        return !!(e && (n = ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(e.EntityId)?.Entity)?.Valid && n.GetComponent(225)?.HasTag(-181361844) && (n = n.GetComponent(181))) && n.IsSequencePlayBetweenMarks(e.StartMark, e.EndMark)
+        return !!(e && (n = ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(e.EntityId)?.Entity)?.Valid && n.GetComponent(227)?.HasTag(-181361844) && (n = n.GetComponent(182))) && n.IsSequencePlayBetweenMarks(e.StartMark, e.EndMark)
     }
 }
 exports.LevelConditionCheckElementalWaterBoxStagnationSeq = LevelConditionCheckElementalWaterBoxStagnationSeq;

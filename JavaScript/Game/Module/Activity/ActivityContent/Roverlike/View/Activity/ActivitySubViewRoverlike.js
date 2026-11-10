@@ -57,7 +57,7 @@ this.QuestRewardBtn.CreateThenShowByActorAsync(this.GetItem(1).GetOwner()), 0 < 
     OnBeforeShow()
     {
         this.OnRefreshView();
-        this.MrS();
+        this._dS();
         this.QuestRewardBtn?.BindRedDot();
         this.ShopRewardBtn?.BindRedDot(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.wNe)
     }
@@ -74,13 +74,13 @@ this.QuestRewardBtn.CreateThenShowByActorAsync(this.GetItem(1).GetOwner()), 0 < 
         this.CommonInfoPanel?.SetFunctionRedDotVisible(this.mGC());
         this.ZDo()
     }
-    MrS()
+    _dS()
     {
         var e = 1 === ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender();
-        this.ErS(this.GetSpine(3), e);
-        this.ErS(this.GetSpine(4), !e)
+        this.udS(this.GetSpine(3), e);
+        this.udS(this.GetSpine(4), !e)
     }
-    ErS(e, i)
+    udS(e, i)
     {
         e && (e.GetOwner().GetComponentByClass(UE.UIItem.StaticClass()).SetUIActive(i), i) && e.SetAnimation(0, "idle", !0)
     }

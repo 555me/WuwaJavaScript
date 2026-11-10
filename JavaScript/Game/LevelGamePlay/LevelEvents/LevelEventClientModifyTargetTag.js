@@ -23,7 +23,7 @@ class LevelEventClientModifyTargetTag extends LevelGeneralBase_1.LevelEventBase
                 r = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity
         }
         if (!r?.Valid || !r.Entity?.Valid) return !1;
-        var l = r.Entity.CheckGetComponent(225);
+        var l = r.Entity.CheckGetComponent(227);
         if (!l) return !1;
         if (a.IsAddTag)
             for (const i of a.PerformanceTag)

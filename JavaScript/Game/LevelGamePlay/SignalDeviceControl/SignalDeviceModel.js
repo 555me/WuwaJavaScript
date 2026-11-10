@@ -112,7 +112,7 @@ class SignalDeviceModel extends ModelBase_1.ModelBase
         {
             var t = Protocol_1.Aki.Protocol.wJn.create();
             t.a5n = "0";
-            t.h5n = Protocol_1.Aki.Protocol.h3s.Proto_SignalDevice, Net_1.Net.Call(20564, t; t =>
+            t.h5n = Protocol_1.Aki.Protocol.h3s.Proto_SignalDevice, Net_1.Net.Call(24744, t; t =>
             {
                 t.BEs === Protocol_1.Aki.Protocol.Q4n.KRs && (this.gPe(), SignalDeviceController_1.SignalDeviceController.CallFinishCallback())
             })

@@ -18,7 +18,7 @@ class VisionRecommendBranchFetterItem extends GridProxyAbstract_1.GridProxyAbstr
     {
         super(...arguments);
         this.OnSelectedCallback = void 0;
-        this.EYS = void 0;
+        this.QdM = void 0;
         this._BC = void 0;
         this.dFe = 0;
         this.Pe = void 0;
@@ -42,7 +42,7 @@ this.N8e]]
     {
         this._BC = new RecommendSkillBranchItem_1.RecommendSkillBranchItem, await this._BC.CreateByActorAsync(this.GetItem(2).GetOwner());
         this._BC.SetUiActive(!0);
-        this.EYS = new VisionEquipmentRecommendItem_1.VisionRecommendFetterItem, await this.EYS.CreateThenShowByActorAsync(this.GetExtendToggle(0).GetOwner())
+        this.QdM = new VisionEquipmentRecommendItem_1.VisionRecommendFetterItem, await this.QdM.CreateThenShowByActorAsync(this.GetExtendToggle(0).GetOwner())
     }
     OnStart()
     {
@@ -53,10 +53,10 @@ this.N8e]]
     Refresh(e, t, i)
     {
         this.Pe = e;
-        this.EYS.Refresh(e, t, i);
-        this.IYS()
+        this.QdM.Refresh(e, t, i);
+        this.XdM()
     }
-    IYS()
+    XdM()
     {
         var e = PhantomRecommendByRoleId_1.configPhantomRecommendByRoleId.GetConfig(this.dFe);
         t = 1 <= (e?.PhantomPlanParamId.length ?? 0) && ModelManager_1.ModelManager.RoleModel.IsRoleHasBranch(this.dFe);

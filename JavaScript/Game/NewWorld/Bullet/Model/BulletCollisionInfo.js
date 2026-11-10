@@ -82,8 +82,8 @@ class BulletCollisionInfo
         this.IgnoreChannels = new Set;
         this.IgnoreQueries = new Set;
         this.DamageId = 0;
-        this.hXv = new Map;
-        this.lXv = !1;
+        this.pQv = new Map;
+        this.vQv = !1;
         this.BeHitEffect = FNameUtil_1.FNameUtil.NONE;
         this.WeaknessBeHitEffect = FNameUtil_1.FNameUtil.NONE
     }
@@ -93,16 +93,16 @@ class BulletCollisionInfo
     }
     RecordPreResolvedDamageId(t, i)
     {
-        this.hXv.set(t, i)
+        this.pQv.set(t, i)
     }
     SetDamageIdByOriginal(t)
     {
-        var i = this.hXv.get(t);
-        void 0 !== i ? (this.DamageId = i; this.lXv = !0) : (this.DamageId = t; this.lXv = !1)
+        var i = this.pQv.get(t);
+        void 0 !== i ? (this.DamageId = i; this.vQv = !0) : (this.DamageId = t; this.vQv = !1)
     }
     get IsCurrentDamageIdPreResolved()
     {
-        return this.lXv
+        return this.vQv
     }
     AddHitActorData(t, i)
     {
@@ -189,8 +189,8 @@ class BulletCollisionInfo
         this.IgnoreChannels.clear();
         this.IgnoreQueries.clear();
         this.DamageId = 0;
-        this.hXv.clear();
-        this.lXv = !1
+        this.pQv.clear();
+        this.vQv = !1
     }
 }
 exports.BulletCollisionInfo = BulletCollisionInfo;

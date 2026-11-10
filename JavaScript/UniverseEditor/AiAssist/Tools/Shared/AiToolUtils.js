@@ -3,9 +3,9 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-exports.resolveSchemeLevelId = exports.hasNewValidationErrors = exports.validateObjectAfterChange = exports.fixObjectByUid = exports.checkObjectByUid = exports.inferToolContext = exports.getPrimaryContextObject = exports.clampNumber = exports.parseOptionalNumber = exports.buildTransform = exports.parseVector = exports.isObject = void 0;
-const EditorObject_1 = require("../../../Common/Operation/EditorObject");
-Entity_1 = require("../../../Common/Operation/Entity");
+exports.resolveSchemeLevelId = exports.hasNewValidationErrors = exports.getValidationErrors = exports.validateObjectAfterChange = exports.fixObjectByUid = exports.checkObjectByUid = exports.inferToolContext = exports.getPrimaryContextObject = exports.clampNumber = exports.parseOptionalBoolean = exports.parseOptionalNumber = exports.buildTransform = exports.parseVector = exports.isObject = void 0;
+const EditorObjectUid_1 = require("../../../Common/Operation/EditorObjectUid");
+EntityUid_1 = require("../../../Common/Operation/EntityUid");
 
 function isObject(e)
 {
@@ -16,28 +16,28 @@ function parseVector(e)
 {
     if (isObject(e))
     {
-        var t = e.X ?? e.x;
-        r = e.Y ?? e.y;
+        var r = e.X ?? e.x;
+        t = e.Y ?? e.y;
         e = e.Z ?? e.z;
-        if (void 0 !== t || void 0 !== r || void 0 !== e) return {
-            X: Number(t ?? 0),
-            Y: Number(r ?? 0),
+        if (void 0 !== r || void 0 !== t || void 0 !== e) return {
+            X: Number(r ?? 0),
+            Y: Number(t ?? 0),
             Z: Number(e ?? 0)
         }
     }
 }
 
-function buildTransform(e, t, r)
+function buildTransform(e, r, t)
 {
     var e = parseVector(e);
-    if (e) return t = parseVector(t);
-    r = parseVector(r);
+    if (e) return r = parseVector(r);
+    t = parseVector(t);
     e = {
         Pos: e
-    }, t && (e.Rot = t), r && (e.Scale = r), e
+    }, r && (e.Rot = r), t && (e.Scale = t), e
 }
 
-function parseOptionalNumber(e, t)
+function parseOptionalNumber(e, r)
 {
     return void 0 === e ?
     {} : (e = Number(e), Number.isFinite(e) ?
@@ -51,15 +51,41 @@ function parseOptionalNumber(e, t)
             Error:
             {
                 Code: "INVALID_PARAMETERS",
-                Message: t + " 必须为数字"
+                Message: r + " 必须为数字"
             }
         }
     })
 }
 
-function clampNumber(e, t, r, o)
+function parseOptionalBoolean(e, r)
 {
-    return "number" != typeof e || !Number.isFinite(e) || (e = Math.trunc(e)) < r ? t : o < e ? o : e
+    return void 0 === e ?
+    {} : "boolean" == typeof e ?
+    {
+        Value: e
+    } : "true" === e ?
+    {
+        Value: !0
+    } : "false" === e ?
+    {
+        Value: !1
+    } :
+    {
+        Error:
+        {
+            Success: !1,
+            Error:
+            {
+                Code: "INVALID_PARAMETERS",
+                Message: r + " 必须为布尔值"
+            }
+        }
+    }
+}
+
+function clampNumber(e, r, t, o)
+{
+    return "number" != typeof e || !Number.isFinite(e) || (e = Math.trunc(e)) < t ? r : o < e ? o : e
 }
 
 function getPrimaryContextObject(e)
@@ -67,23 +93,23 @@ function getPrimaryContextObject(e)
     return e.PrimaryObject
 }
 
-function resolveLevelContext(e, t)
+function resolveLevelContext(e, r)
 {
-    t = t?.GetCurrentLevelId();
-    return void 0 !== e && void 0 !== t && e !== t ?
+    r = r?.GetCurrentLevelId();
+    return void 0 !== e && void 0 !== r && e !== r ?
     {
         Type: "conflict",
         PrimaryLevelId: e,
-        EditorLevelId: t
+        EditorLevelId: r
     } : void 0 !== e ?
     {
         Type: "resolved",
         LevelId: e,
         Source: "primary"
-    } : void 0 !== t ?
+    } : void 0 !== r ?
     {
         Type: "resolved",
-        LevelId: t,
+        LevelId: r,
         Source: "editor"
     } :
     {
@@ -91,11 +117,11 @@ function resolveLevelContext(e, t)
     }
 }
 
-function inferToolContext(e, t, r)
+function inferToolContext(e, r, t)
 {
     e = getPrimaryContextObject(e);
     if (!e) return {
-        Level: resolveLevelContext(void 0, r)
+        Level: resolveLevelContext(void 0, t)
     };
     var o, i;
     n = {
@@ -106,39 +132,39 @@ function inferToolContext(e, t, r)
             Type: "none"
         }
     };
-    let c = void 0;
-    return "Entity" === e.ObjectType ? (c = (0, EditorObject_1.getLevelIdByObjUid)(e.Uid), (o = t.GetObjectData(e.Uid)) && (n.BlueprintType = o.BlueprintType, (i = t.GetEntityTemplateByBpType(o.BlueprintType)) && (n.TemplateId = i.Id; n.TemplateName = i.Name), o.Transform?.Pos && (n.ReferencePos = o.Transform.Pos), o.EdTransientData?.EdFolderPath) && (n.FolderPath = o.EdTransientData.EdFolderPath)) : "LevelPlay" === e.ObjectType ? c = (0, EditorObject_1.getLevelIdByObjUid)(e.Uid) : "EntityTemplate" === e.ObjectType && (i = t.GetEntityTemplateByBpType((0, EditorObject_1.getIdByUid)(e.Uid))) && (n.TemplateId = i.Id; n.TemplateName = i.Name; n.BlueprintType = i.BlueprintType);
-    n.Level = resolveLevelContext(c, r), n
+    let s = void 0;
+    return "Entity" === e.ObjectType ? (s = (0, EditorObjectUid_1.getLevelIdByObjUid)(e.Uid), (o = r.GetObjectData(e.Uid)) && (n.BlueprintType = o.BlueprintType, (i = r.GetEntityTemplateByBpType(o.BlueprintType)) && (n.TemplateId = i.Id; n.TemplateName = i.Name), o.Transform?.Pos && (n.ReferencePos = o.Transform.Pos), o.EdTransientData?.EdFolderPath) && (n.FolderPath = o.EdTransientData.EdFolderPath)) : "LevelPlay" === e.ObjectType ? s = (0, EditorObjectUid_1.getLevelIdByObjUid)(e.Uid) : "EntityTemplate" === e.ObjectType && (i = r.GetEntityTemplateByBpType((0, EditorObjectUid_1.getIdByUid)(e.Uid))) && (n.TemplateId = i.Id; n.TemplateName = i.Name; n.BlueprintType = i.BlueprintType);
+    n.Level = resolveLevelContext(s, t), n
 }
 
-function checkObjectByUid(e, t, r, o)
+function checkObjectByUid(e, r, t, o)
 {
-    return "Entity" === t ? o.Check(
+    return "Entity" === r ? o.Check(
     {
         SchemeType: "Entity",
-        Value: r,
-        LevelId: (0, Entity_1.getLevelIdByEntityUid)(e),
+        Value: t,
+        LevelId: (0, EntityUid_1.getLevelIdByEntityUid)(e),
         ObjectUid: e
     }) : o.Check(
     {
-        SchemeType: t,
-        Value: r,
+        SchemeType: r,
+        Value: t,
         ObjectUid: e
     })
 }
 
-function fixObjectByUid(e, t, r, o)
+function fixObjectByUid(e, r, t, o)
 {
-    return "Entity" === t ? o.Fix(
+    return "Entity" === r ? o.Fix(
     {
         SchemeType: "Entity",
-        Value: r,
-        LevelId: (0, Entity_1.getLevelIdByEntityUid)(e),
+        Value: t,
+        LevelId: (0, EntityUid_1.getLevelIdByEntityUid)(e),
         ObjectUid: e
     }) : o.Fix(
     {
-        SchemeType: t,
-        Value: r,
+        SchemeType: r,
+        Value: t,
         ObjectUid: e
     })
 }
@@ -146,16 +172,17 @@ exports.isObject = isObject;
 exports.parseVector = parseVector;
 exports.buildTransform = buildTransform;
 exports.parseOptionalNumber = parseOptionalNumber;
+exports.parseOptionalBoolean = parseOptionalBoolean;
 exports.clampNumber = clampNumber;
 exports.getPrimaryContextObject = getPrimaryContextObject;
 exports.inferToolContext = inferToolContext;
 exports.checkObjectByUid = checkObjectByUid;
 exports.fixObjectByUid = fixObjectByUid;
-const validateObjectAfterChange = (e, t, r) =>
+const validateObjectAfterChange = (e, r, t) =>
 {
-    var o = t.GetObjectData(e);
-    t = t.GetSchemeType(e);
-    if (o && t) return checkObjectByUid(e, t, o, r);
+    var o = r.GetObjectData(e);
+    r = r.GetSchemeType(e);
+    if (o && r) return checkObjectByUid(e, r, o, t);
     throw new Error(`对象 ${e} 不存在`)
 };
 
@@ -164,26 +191,38 @@ function validationItemKey(e)
     return JSON.stringify([e.Type, e.Description, e.FieldPath, e.FilePath])
 }
 
-function hasNewValidationErrors(e, t)
+function getValidationErrors(e)
 {
-    var r;
+    e = e.Items.filter(e => "error" === e.Level);
+    return {
+        Result: "error",
+        ErrorCount: e.length,
+        WarningCount: 0,
+        Items: e
+    }
+}
+
+function hasNewValidationErrors(e, r)
+{
+    var t;
     o = new Map;
-    for (const c of e.Items) "error" === c.Level && (r = validationItemKey(c), o.set(r, (o.get(r) ?? 0) + 1));
-    for (const s of t.Items)
-        if ("error" === s.Level)
+    for (const s of e.Items) "error" === s.Level && (t = validationItemKey(s), o.set(t, (o.get(t) ?? 0) + 1));
+    for (const a of r.Items)
+        if ("error" === a.Level)
         {
-            var i = validationItemKey(s);
+            var i = validationItemKey(a);
             n = o.get(i) ?? 0;
             if (0 === n) return !0;
             o.set(i, n - 1)
         } return !1
 }
 
-function resolveSchemeLevelId(e, t)
+function resolveSchemeLevelId(e, r)
 {
-    if ("Entity" === t) return (0, Entity_1.getLevelIdByEntityUid)(e)
+    if ("Entity" === r) return (0, EntityUid_1.getLevelIdByEntityUid)(e)
 }
 exports.validateObjectAfterChange = validateObjectAfterChange;
+exports.getValidationErrors = getValidationErrors;
 exports.hasNewValidationErrors = hasNewValidationErrors;
 exports.resolveSchemeLevelId = resolveSchemeLevelId;
 //# sourceMappingURL=AiToolUtils.js.map

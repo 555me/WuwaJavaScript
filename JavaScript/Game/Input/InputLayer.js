@@ -31,10 +31,10 @@ class InputLayer
     HandleHold(e, t)
     {}
     DispatchPressEvent(e, t)
-    {}
+    {
+        return !1
+    }
     DispatchReleaseEvent(e, t)
-    {}
-    CheckBlockDispatchEvent(e)
     {
         return !1
     }
@@ -52,11 +52,15 @@ class InputLayer
     }
     DispatchPressEventEx(e, t; r = 0)
     {
-        this.DispatchPressEvent(e, t)
+        return this.DispatchPressEvent(e, t)
     }
     DispatchReleaseEventEx(e, t; r = 0)
     {
-        this.DispatchReleaseEvent(e, t)
+        return this.DispatchReleaseEvent(e, t)
+    }
+    IsCheckHoldConfigTime(e)
+    {
+        return !0
     }
 }(exports.InputLayer = InputLayer).IsTestMode = !1;
 InputLayer.SwallowCommand = void 0;

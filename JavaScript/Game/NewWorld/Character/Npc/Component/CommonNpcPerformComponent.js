@@ -192,8 +192,8 @@ this.Entity.GetComponent(0).GetPbDataId()]), !1) : !this.IsInPlot && !this.cin |
         this.IsBaseRoleNpc = t.SpecialNpcPerformConfig?.Type === IComponent_1.ESpecialNpcType.BaseRoleNpc;
         var e = this.Entity.GetComponent(0);
         return this.Mne = e.GetPbDataId();
-        this.Y8e = this.Entity.GetComponent(135);
-        this.Lie = this.Entity.GetComponent(216);
+        this.Y8e = this.Entity.GetComponent(136);
+        this.Lie = this.Entity.GetComponent(218);
         this.Lo = t, !0
     }
     OnStart()
@@ -206,7 +206,7 @@ this.Entity.GetComponent(0).GetPbDataId()]), !1) : !this.IsInPlot && !this.cin |
         this.SightController = new NpcSightController_1.NpcSightController(this.Entity);
         this.InterestEventController = new NpcInterestEventController_1.NpcInterestEventController(this.Entity);
         this.ExpressionController = new NpcFacialExpressionController_1.NpcFacialExpressionController(this.Entity.Id);
-        this.oin && (this.InitStateMachine(); this.qTy(); this.Owner.IsA(UE.BP_BaseNPC_C.StaticClass()) && ((t = this.Owner).CanPlayerImpact = this.Lo.IsShowStrike; t.CanLookAtPlayer = this.Lo.IsStare; this.KBr = t.CanLookAtPlayer; this.Lo.NpcHitShow ? t.CanPlayerAttack = !0 : t.CanPlayerAttack = !1; this.oin) && (this.Lo.IsShowStrike || this.Lo.NpcHitShow) && t.HitCollision.OnComponentBeginOverlap.Add(this.rin); this.jBr = this.Entity.GetComponent(136); this.jBr && this.jBr.SetSightRange(DEFAULT_SIGHT_RANGE); this.Ore(); this.zLn = this.Entity.GetComponent(54); this.rzr = this.Entity.GetComponent(138)), !0
+        this.oin && (this.InitStateMachine(); this.$Dy(); this.Owner.IsA(UE.BP_BaseNPC_C.StaticClass()) && ((t = this.Owner).CanPlayerImpact = this.Lo.IsShowStrike; t.CanLookAtPlayer = this.Lo.IsStare; this.KBr = t.CanLookAtPlayer; this.Lo.NpcHitShow ? t.CanPlayerAttack = !0 : t.CanPlayerAttack = !1; this.oin) && (this.Lo.IsShowStrike || this.Lo.NpcHitShow) && t.HitCollision.OnComponentBeginOverlap.Add(this.rin); this.jBr = this.Entity.GetComponent(137); this.jBr && this.jBr.SetSightRange(DEFAULT_SIGHT_RANGE); this.Ore(); this.zLn = this.Entity.GetComponent(55); this.rzr = this.Entity.GetComponent(139)), !0
     }
     OnActivate()
     {
@@ -260,7 +260,7 @@ this.Entity.GetComponent(0).GetPbDataId()]), !1) : !this.IsInPlot && !this.cin |
     }
     Cin()
     {
-        this.IdleState.NpcMoveComp = this.Entity.GetComponent(50);
+        this.IdleState.NpcMoveComp = this.Entity.GetComponent(51);
         this.UnderAttackState.SetDefaultDirect(this.ActorComp.ActorForwardProxy)
     }
     OnMonsterNearby()
@@ -275,12 +275,12 @@ this.Entity.GetComponent(0).GetPbDataId()]), !1) : !this.IsInPlot && !this.cin |
             e.Init(this.Lo.NpcMonsterClosePerform.Range);
             e.OnEnterSensoryRange = t => this.OnMonsterNearby();
             e.OnExitSensoryRange = t => !(!e.CheckInRange() && 7 === this.StateMachine.CurrentState) || this.StateMachine.Switch(1);
-            this.Ztn = this.Entity.GetComponent(137).AddSensoryInfo(e)
+            this.Ztn = this.Entity.GetComponent(138).AddSensoryInfo(e)
         }
     }
     fin()
     {
-        0 <= this.Ztn && (this.Entity.GetComponent(137).RemoveSensoryInfo(this.Ztn); this.Ztn = -1)
+        0 <= this.Ztn && (this.Entity.GetComponent(138).RemoveSensoryInfo(this.Ztn); this.Ztn = -1)
     }
     OnPlayerAttack()
     {
@@ -390,7 +390,7 @@ this.SystemUiState.SystemUiViewName]);
                     for (const h of i)
                     {
                         var r = s.GetEntityByPbDataId(h);
-                        r?.Valid && (r = r.Entity.GetComponent(207))?.Valid && r.SetUiOpenPerformance(t, e)
+                        r?.Valid && (r = r.Entity.GetComponent(209))?.Valid && r.SetUiOpenPerformance(t, e)
                     }
                 }
             }
@@ -414,7 +414,7 @@ this.SystemUiState.SystemUiViewName]);
     }
     nin()
     {
-        var t = Global_1.Global.BaseCharacter.CharacterActorComponent.Entity.GetComponent(225);
+        var t = Global_1.Global.BaseCharacter.CharacterActorComponent.Entity.GetComponent(227);
         return !!t && (t.HasTag(1408042260) || t.HasTag(64219164) || t.HasTag(1733479717))
     }
     Ein()
@@ -465,18 +465,18 @@ this.CollisionDirection])
     }
     ResumeAi(t)
     {
-        2 === this._in ? this.Entity.GetComponent(81).Resume(t) : 1 === this._in && this.Entity.GetComponent(53).EnableAi(t);
+        2 === this._in ? this.Entity.GetComponent(82).Resume(t) : 1 === this._in && this.Entity.GetComponent(54).EnableAi(t);
         this.cin = !1
     }
     PauseAi(t)
     {
-        2 === this._in ? this.Entity.GetComponent(81).Pause(t) : 1 === this._in && this.Entity.GetComponent(53).DisableAi(t);
+        2 === this._in ? this.Entity.GetComponent(82).Pause(t) : 1 === this._in && this.Entity.GetComponent(54).DisableAi(t);
         this.cin = !0
     }
     InitAiControllerType()
     {
-        var t = this.Entity.GetComponent(53);
-        e = this.Entity.GetComponent(81);
+        var t = this.Entity.GetComponent(54);
+        e = this.Entity.GetComponent(82);
         t && e?.IsNeedPlan ? this._in = BehaviorTreeDefines_1.BehaviorTreeDefines.CanUseLevelAiBehaviorTree(this.Entity) ? 1 : 2 : t ? this._in = 1 : e && (this._in = 2)
     }
     OnNpcInPlot(t)
@@ -502,7 +502,7 @@ this.CollisionDirection])
         var t = this.Entity.GetComponent(0)?.GetPbEntityInitData();
         t && (t = (0, IComponent_1.getComponent)(t.ComponentsData, "EntityVisibleComponent")) && t.UseHolographicEffect && this.MaterialController.LoadAndSetHolographicEffect()
     }
-    qTy()
+    $Dy()
     {
         if (this.EnterVehiclePerformMap.clear(); this.LeaveVehiclePerformMap.clear(); this.Lo?.ShowOnRideInVehicle && 0 < this.Lo.ShowOnRideInVehicle.length)
             for (const i of this.Lo.ShowOnRideInVehicle)
@@ -530,6 +530,6 @@ this.CollisionDirection])
         this.xwm !== t && ((this.xwm = t) ? (this.SightTarget(Global_1.Global.BaseCharacter.CharacterActorComponent, 2), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole; this.OnChangeRole)) : (e && this.SightTarget(void 0, 2), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole; this.OnChangeRole)))
     }
 };
-CommonNpcPerformComponent = CommonNpcPerformComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(207)], CommonNpcPerformComponent);
+CommonNpcPerformComponent = CommonNpcPerformComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(209)], CommonNpcPerformComponent);
 exports.CommonNpcPerformComponent = CommonNpcPerformComponent;
 //# sourceMappingURL=CommonNpcPerformComponent.js.map

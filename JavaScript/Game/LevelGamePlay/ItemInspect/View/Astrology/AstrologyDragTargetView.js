@@ -15,35 +15,35 @@ class AstrologyDragTargetView extends UiPanelBase_1.UiPanelBase
     {
         super(...arguments);
         this.$pt = void 0;
-        this.yUy = !1;
-        this.SUy = !1;
-        this.Yzy = !1;
-        this.MUy = void 0;
+        this.QOy = !1;
+        this.XOy = !1;
+        this.ThS = !1;
+        this.YOy = void 0;
         this.Byu = void 0;
-        this.EUy = void 0;
-        this.IUy = void 0;
-        this.zzy = void 0;
+        this.zOy = void 0;
+        this.JOy = void 0;
+        this.RhS = void 0;
         this._cr = i =>
         {
-            "Finish" === i ? this.TUy() : "Close" === i && (this.SUy ? this.RUy() : this.Yzy && this.Twp())
+            "Finish" === i ? this.ZOy() : "Close" === i && (this.XOy ? this.eFy() : this.ThS && this.Twp())
         };
-        this.TUy = () =>
+        this.ZOy = () =>
         {
-            this.wUy();
-            var i = this.MUy;
-            this.MUy = void 0, i?.()
+            this.tFy();
+            var i = this.YOy;
+            this.YOy = void 0, i?.()
         };
-        this.RUy = () =>
+        this.eFy = () =>
         {
-            this.LUy();
+            this.iFy();
             var i = this.Byu;
             this.Byu = void 0;
             this.IsDestroy || this.Destroy(), i?.()
         };
         this.Twp = () =>
         {
-            this.Jzy();
-            this.Yzy = !1;
+            this.LhS();
+            this.ThS = !1;
             this.SetUiActive(!1)
         }
     }
@@ -54,15 +54,15 @@ class AstrologyDragTargetView extends UiPanelBase_1.UiPanelBase
     }
     OnBeforeShow()
     {
-        this.yUy = !1;
+        this.QOy = !1;
         this.$pt?.PlaySequencePurely("Start")
     }
     OnBeforeDestroy()
     {
-        this.wUy();
-        this.LUy();
-        this.Jzy();
-        this.MUy = void 0;
+        this.tFy();
+        this.iFy();
+        this.LhS();
+        this.YOy = void 0;
         this.Byu = void 0;
         this.$pt?.Clear();
         this.$pt = void 0
@@ -73,44 +73,44 @@ class AstrologyDragTargetView extends UiPanelBase_1.UiPanelBase
     }
     PlayShow()
     {
-        this.SUy || this.IsDestroy || (this.Zzy(); this.SetUiActive(!0); this.$pt?.PlaySequencePurely("Start"))
+        this.XOy || this.IsDestroy || (this.whS(); this.SetUiActive(!0); this.$pt?.PlaySequencePurely("Start"))
     }
     PlayCloseThenHide()
     {
-        this.Yzy || this.SUy || this.IsDestroy || (this.Yzy = !0; this.$pt?.PlaySequencePurely("Close"); this.zzy = TimerSystem_1.TimerSystem.Delay(this.Twp, CLOSE_ANIM_FALLBACK_MS))
+        this.ThS || this.XOy || this.IsDestroy || (this.ThS = !0; this.$pt?.PlaySequencePurely("Close"); this.RhS = TimerSystem_1.TimerSystem.Delay(this.Twp, CLOSE_ANIM_FALLBACK_MS))
     }
     HideImmediately()
     {
-        this.Zzy();
+        this.whS();
         this.SetUiActive(!1)
     }
     PlayFinish(i)
     {
-        this.yUy || (this.yUy = !0; this.MUy = i; this.$pt?.PlaySequencePurely("Finish"), i && (this.EUy = TimerSystem_1.TimerSystem.Delay(this.TUy, FINISH_ANIM_FALLBACK_MS)))
+        this.QOy || (this.QOy = !0; this.YOy = i; this.$pt?.PlaySequencePurely("Finish"), i && (this.zOy = TimerSystem_1.TimerSystem.Delay(this.ZOy, FINISH_ANIM_FALLBACK_MS)))
     }
     PlayCloseThenDestroy(i)
     {
-        this.SUy || this.IsDestroy || (this.SUy = !0; this.Byu = i; this.wUy(); this.MUy = void 0; this.Zzy(); this.$pt?.PlaySequencePurely("Close"); this.IUy = TimerSystem_1.TimerSystem.Delay(this.RUy, CLOSE_ANIM_FALLBACK_MS))
+        this.XOy || this.IsDestroy || (this.XOy = !0; this.Byu = i; this.tFy(); this.YOy = void 0; this.whS(); this.$pt?.PlaySequencePurely("Close"); this.JOy = TimerSystem_1.TimerSystem.Delay(this.eFy, CLOSE_ANIM_FALLBACK_MS))
     }
-    Zzy()
+    whS()
     {
-        this.Jzy();
-        this.Yzy = !1
+        this.LhS();
+        this.ThS = !1
     }
-    wUy()
+    tFy()
     {
-        this.EUy?.Remove();
-        this.EUy = void 0
+        this.zOy?.Remove();
+        this.zOy = void 0
     }
-    LUy()
+    iFy()
     {
-        this.IUy?.Remove();
-        this.IUy = void 0
+        this.JOy?.Remove();
+        this.JOy = void 0
     }
-    Jzy()
+    LhS()
     {
-        this.zzy?.Remove();
-        this.zzy = void 0
+        this.RhS?.Remove();
+        this.RhS = void 0
     }
 }
 exports.AstrologyDragTargetView = AstrologyDragTargetView;

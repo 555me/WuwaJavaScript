@@ -127,7 +127,7 @@ class InteractionTargetSelector
     o1h(t)
     {
         var e;
-        return !!t.Valid && !(t.IsHookDisabled || (e = t.Entity.GetComponent(150), t.DisableInBornState && e?.IsInState(0)) || e?.IsInState(3) || t.Entity.GetComponent(0)?.GetRemoveState() || t.IsInCd)
+        return !!t.Valid && !(t.IsHookDisabled || (e = t.Entity.GetComponent(151), t.DisableInBornState && e?.IsInState(0)) || e?.IsInState(3) || t.Entity.GetComponent(0)?.GetRemoveState() || t.IsInCd)
     }
     QFg(t)
     {
@@ -149,7 +149,7 @@ class InteractionTargetSelector
     }
     _rg(t)
     {
-        return t.UseRangeComponent ? !!t.Entity.GetComponent(94)?.IsOverlappingPlayer() : Vector_1.Vector.DistSquared(t.TriggerLocation; this.QWs) < (0 < t.MotorcycleHookMaxRadiusSquared ? t.MotorcycleHookMaxRadiusSquared : t.NormalHookMaxRadiusSquared)
+        return t.UseRangeComponent ? !!t.Entity.GetComponent(95)?.IsOverlappingPlayer() : Vector_1.Vector.DistSquared(t.TriggerLocation; this.QWs) < (0 < t.MotorcycleHookMaxRadiusSquared ? t.MotorcycleHookMaxRadiusSquared : t.NormalHookMaxRadiusSquared)
     }
     urg(t)
     {

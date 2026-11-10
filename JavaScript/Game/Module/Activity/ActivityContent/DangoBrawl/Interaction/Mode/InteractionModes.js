@@ -20,9 +20,9 @@ class NormalInteractionMode
 {
     constructor(e)
     {
-        this.Cay = void 0;
-        this.PbS = !1;
-        this.Cay = new ImmediateCommitStrategy_1.ImmediateCommitStrategy(e)
+        this.Mly = void 0;
+        this.t7S = !1;
+        this.Mly = new ImmediateCommitStrategy_1.ImmediateCommitStrategy(e)
     }
     get Kind()
     {
@@ -30,11 +30,11 @@ class NormalInteractionMode
     }
     get IsActive()
     {
-        return this.PbS
+        return this.t7S
     }
     get CommitStrategy()
     {
-        return this.Cay
+        return this.Mly
     }
     AllowInteract(e)
     {
@@ -46,11 +46,11 @@ class NormalInteractionMode
     }
     TryEnter()
     {
-        return this.PbS = !0
+        return this.t7S = !0
     }
     async TryExit()
     {
-        return this.PbS = !1, Promise.resolve(!0)
+        return this.t7S = !1, Promise.resolve(!0)
     }
     Discard()
     {}
@@ -63,12 +63,12 @@ class LayerInteractionMode
     constructor(e, t, r)
     {
         this.Pe = void 0;
-        this.bbS = void 0;
-        this.lhy = void 0;
-        this.PbS = !1;
+        this.i7S = void 0;
+        this._1y = void 0;
+        this.t7S = !1;
         this.Pe = e;
-        this.lhy = t;
-        this.bbS = new BatchedCommitStrategy_1.BatchedCommitStrategy(e)
+        this._1y = t;
+        this.i7S = new BatchedCommitStrategy_1.BatchedCommitStrategy(e)
     }
     get Kind()
     {
@@ -76,21 +76,21 @@ class LayerInteractionMode
     }
     get IsActive()
     {
-        return this.PbS
+        return this.t7S
     }
     get CommitStrategy()
     {
-        return this.bbS
+        return this.i7S
     }
     AllowInteract(e)
     {
-        return !this.IsActive || this.Lay(e)
+        return !this.IsActive || this.Uly(e)
     }
     AllowBuyShopSlot()
     {
         return !1
     }
-    Lay(e)
+    Uly(e)
     {
         return ConfigManager_1.ConfigManager.DangoBrawlConfig.GetItemConfigTypeById(e) === DangoBrawlDefine_1.EDangoBrawlItemType.Bag
     }
@@ -98,10 +98,10 @@ class LayerInteractionMode
     {
         if (!this.IsActive)
         {
-            if (this.lhy.IsBlocking()) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("DangoBrawl", 109, "[LayerInteractionMode] TryEnter 拒绝：请先处理选中道具"), !1;
+            if (this._1y.IsBlocking()) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("DangoBrawl", 109, "[LayerInteractionMode] TryEnter 拒绝：请先处理选中道具"), !1;
             if (ActivityControllerHolder_1.ActivityControllerHolder.ActivityDangoBrawlController.IsBagOperatePending) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("DangoBrawl", 109, "[协议闸门] 拒绝进入分层：上一发背包操作未回包"), !1;
-            this.PbS = !0;
-            this.bbS.Start(), ModelManager_1.ModelManager.DangoBrawlModel?.GetDataController()?.SetViewLayerMode(!0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlLayerModeChanged, !0)
+            this.t7S = !0;
+            this.i7S.Start(), ModelManager_1.ModelManager.DangoBrawlModel?.GetDataController()?.SetViewLayerMode(!0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlLayerModeChanged, !0)
         }
         return !0
     }
@@ -109,36 +109,36 @@ class LayerInteractionMode
     {
         if (this.IsActive)
         {
-            if (this.lhy.IsHolding()) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("DangoBrawl", 109, "[LayerInteractionMode] TryExit 拒绝：有道具放不下"), !1;
-            if (this.lhy.IsSticky()) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("DangoBrawl", 109, "[LayerInteractionMode] TryExit 拒绝：请先放下吸附物品"), !1;
-            var e = this.DbS([]);
-            if (!this.bbS.IsEmpty() || 0 < e.length)
+            if (this._1y.IsHolding()) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("DangoBrawl", 109, "[LayerInteractionMode] TryExit 拒绝：有道具放不下"), !1;
+            if (this._1y.IsSticky()) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("DangoBrawl", 109, "[LayerInteractionMode] TryExit 拒绝：请先放下吸附物品"), !1;
+            var e = this.r7S([]);
+            if (!this.i7S.IsEmpty() || 0 < e.length)
             {
-                if (!await this.bbS.Flush(e)) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("DangoBrawl", 109, "[LayerInteractionMode] TryExit 首次 Flush 失败：退出失败，请重试"), !1;
-                for (let e = 0; !this.bbS.IsEmpty(); e++)
+                if (!await this.i7S.Flush(e)) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("DangoBrawl", 109, "[LayerInteractionMode] TryExit 首次 Flush 失败：退出失败，请重试"), !1;
+                for (let e = 0; !this.i7S.IsEmpty(); e++)
                 {
                     if (3 <= e)
                     {
                         Log_1.Log.CheckWarn() && Log_1.Log.Warn("DangoBrawl", 109, "[LayerInteractionMode] 退出补发超过 3 轮仍有新操作，剩余按服务器锚点回滚");
                         break
                     }
-                    if (!await this.bbS.Flush()) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("DangoBrawl", 109, "[LayerInteractionMode] TryExit 补发 Flush 失败：退出失败，请重试"), !1
+                    if (!await this.i7S.Flush()) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("DangoBrawl", 109, "[LayerInteractionMode] TryExit 补发 Flush 失败：退出失败，请重试"), !1
                 }
             }
-            this.PbS = !1, ModelManager_1.ModelManager.DangoBrawlModel?.GetDataController()?.SetViewLayerMode(!1);
-            this.bbS.Stop(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlLayerModeChanged, !1)
+            this.t7S = !1, ModelManager_1.ModelManager.DangoBrawlModel?.GetDataController()?.SetViewLayerMode(!1);
+            this.i7S.Stop(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlLayerModeChanged, !1)
         }
         return !0
     }
     Discard()
     {
-        this.PbS && (this.PbS = !1, ModelManager_1.ModelManager.DangoBrawlModel?.GetDataController()?.SetViewLayerMode(!1); this.bbS.Stop(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlLayerModeChanged, !1))
+        this.t7S && (this.t7S = !1, ModelManager_1.ModelManager.DangoBrawlModel?.GetDataController()?.SetViewLayerMode(!1); this.i7S.Stop(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlLayerModeChanged, !1))
     }
     EnqueueBagToBench(e)
     {
-        this.bbS.EnqueueBagToBench(e)
+        this.i7S.EnqueueBagToBench(e)
     }
-    DbS(e)
+    r7S(e)
     {
         var t = this.Pe.BagpackData;
         r = this.Pe.BenchData;
@@ -165,7 +165,7 @@ class LayerInteractionMode
         var l = [];
         for (const f of o)
         {
-            this.bbS.DropPending(f.MyUid);
+            this.i7S.DropPending(f.MyUid);
             var _ = DangoBrawlServerData_1.DangoBrawlBenchServerData.MakeData(f.MyUid, f.MyConfigId);
             _ = (t.RemoveItemData(f.MyUid), r.AddItemDataToMap(_), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlBagOperated, DangoBrawlDefine_1.EBagOpKind.BagToBench, f.MyUid), Protocol_1.Aki.Protocol.Sev.create());
             _.gz0 = f.MyUid;

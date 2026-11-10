@@ -9,6 +9,7 @@ Time_1 = require("../../../../../../Core/Common/Time");
 Protocol_1 = require("../../../../../../Core/Define/Net/Protocol");
 QueryTypeDefine_1 = require("../../../../../../Core/Define/QueryTypeDefine");
 EntitySystem_1 = require("../../../../../../Core/Entity/EntitySystem");
+TickSystem_1 = require("../../../../../../Core/Tick/TickSystem");
 Quat_1 = require("../../../../../../Core/Utils/Math/Quat");
 Rotator_1 = require("../../../../../../Core/Utils/Math/Rotator");
 Vector_1 = require("../../../../../../Core/Utils/Math/Vector");
@@ -112,49 +113,49 @@ class TsMoveBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     }
     static SetHiddenMovementMode(t, e)
     {
-        EntitySystem_1.EntitySystem.GetComponent(t, 50)?.SetHiddenMovementMode(e)
+        EntitySystem_1.EntitySystem.GetComponent(t, 51)?.SetHiddenMovementMode(e)
     }
     static CanResponseInput(t)
     {
-        return EntitySystem_1.EntitySystem.GetComponent(t, 50)?.CanResponseInput() ?? !1
+        return EntitySystem_1.EntitySystem.GetComponent(t, 51)?.CanResponseInput() ?? !1
     }
     static CanJumpPress(t)
     {
-        return EntitySystem_1.EntitySystem.GetComponent(t, 50)?.CanJumpPress() ?? !1
+        return EntitySystem_1.EntitySystem.GetComponent(t, 51)?.CanJumpPress() ?? !1
     }
     static CanWalkPress(t)
     {
-        return EntitySystem_1.EntitySystem.GetComponent(t, 50)?.CanWalkPress() ?? !1
+        return EntitySystem_1.EntitySystem.GetComponent(t, 51)?.CanWalkPress() ?? !1
     }
     static GetHeightAboveGround(t, e)
     {
-        var i = EntitySystem_1.EntitySystem.GetComponent(t, 50);
-        return i ? i.GetHeightAboveGround(Math.max(500, e)) : EntitySystem_1.EntitySystem.GetComponent(t, 257)?.GetHeightAboveGround(Math.max(500, e)) ?? e
+        var i = EntitySystem_1.EntitySystem.GetComponent(t, 51);
+        return i ? i.GetHeightAboveGround(Math.max(500, e)) : EntitySystem_1.EntitySystem.GetComponent(t, 259)?.GetHeightAboveGround(Math.max(500, e)) ?? e
     }
     static GetAcceleration(t)
     {
-        return EntitySystem_1.EntitySystem.GetComponent(t, 50)?.Acceleration.ToUeVectorOld()
+        return EntitySystem_1.EntitySystem.GetComponent(t, 51)?.Acceleration.ToUeVectorOld()
     }
     static GetAimYawRate(t)
     {
-        return EntitySystem_1.EntitySystem.GetComponent(t, 50)?.AimYawRate
+        return EntitySystem_1.EntitySystem.GetComponent(t, 51)?.AimYawRate
     }
     static GetMovementData(t)
     {
-        return EntitySystem_1.EntitySystem.GetComponent(t, 50)?.MovementData
+        return EntitySystem_1.EntitySystem.GetComponent(t, 51)?.MovementData
     }
     static SmoothCharacterRotation(t, e, i, n)
     {
-        EntitySystem_1.EntitySystem.GetComponent(t, 50)?.SmoothCharacterRotation(e, i, Time_1.Time.DeltaTimeSeconds, !1, n)
+        EntitySystem_1.EntitySystem.GetComponent(t, 51)?.SmoothCharacterRotation(e, i, Time_1.Time.DeltaTimeSeconds, !1, n)
     }
     static HasMoveInput(t)
     {
-        return EntitySystem_1.EntitySystem.GetComponent(t, 50)?.HasMoveInput ?? !1
+        return EntitySystem_1.EntitySystem.GetComponent(t, 51)?.HasMoveInput ?? !1
     }
     static HasMoveInputOrTickIntervalAndModelBuffer(t)
     {
         var e;
-        return !!EntitySystem_1.EntitySystem.GetComponent(t, 50)?.HasMoveInput || !(!(e = EntitySystem_1.EntitySystem.Get(t)) || e.GetTickInterval() <= 1) && (EntitySystem_1.EntitySystem.GetComponent(t, 195)?.HasLocationModelBuffer() ?? !1)
+        return !!EntitySystem_1.EntitySystem.GetComponent(t, 51)?.HasMoveInput || !(!(e = EntitySystem_1.EntitySystem.Get(t)) || e.GetTickInterval() <= 1) && (EntitySystem_1.EntitySystem.GetComponent(t, 196)?.HasLocationModelBuffer() ?? !1)
     }
     static HasRotatorInput(t)
     {
@@ -163,36 +164,36 @@ class TsMoveBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     }
     static IsMoving(t)
     {
-        return EntitySystem_1.EntitySystem.GetComponent(t, 50)?.IsMoving ?? !1
+        return EntitySystem_1.EntitySystem.GetComponent(t, 51)?.IsMoving ?? !1
     }
     static IsJump(t)
     {
-        return EntitySystem_1.EntitySystem.GetComponent(t, 50)?.IsJump ?? !1
+        return EntitySystem_1.EntitySystem.GetComponent(t, 51)?.IsJump ?? !1
     }
     static GetSpeed(t)
     {
-        return EntitySystem_1.EntitySystem.GetComponent(t, 50)?.Speed
+        return EntitySystem_1.EntitySystem.GetComponent(t, 51)?.Speed
     }
     static GetGroundedTime(t)
     {
-        return EntitySystem_1.EntitySystem.GetComponent(t, 50)?.GroundedTimeUe
+        return EntitySystem_1.EntitySystem.GetComponent(t, 51)?.GroundedTimeUe
     }
     static IsFallingIntoWater(t)
     {
-        return EntitySystem_1.EntitySystem.GetComponent(t, 50)?.IsFallingIntoWater ?? !1
+        return EntitySystem_1.EntitySystem.GetComponent(t, 51)?.IsFallingIntoWater ?? !1
     }
     static SetForceSpeed(t, e)
     {
-        var i = EntitySystem_1.EntitySystem.GetComponent(t, 50);
-        i ? i.SetForceSpeed(e) : EntitySystem_1.EntitySystem.GetComponent(t, 257)?.SetForceSpeed(e)
+        var i = EntitySystem_1.EntitySystem.GetComponent(t, 51);
+        i ? i.SetForceSpeed(e) : EntitySystem_1.EntitySystem.GetComponent(t, 259)?.SetForceSpeed(e)
     }
     static SetAddMove(t, e, i, n, r)
     {
-        EntitySystem_1.EntitySystem.GetComponent(t, 50)?.SetAddMoveWithMesh(e, i, n, r)
+        EntitySystem_1.EntitySystem.GetComponent(t, 51)?.SetAddMoveWithMesh(e, i, n, r)
     }
     static StopAddMove(t, e)
     {
-        EntitySystem_1.EntitySystem.GetComponent(t, 50)?.StopAddMoveWithMesh(e)
+        EntitySystem_1.EntitySystem.GetComponent(t, 51)?.StopAddMoveWithMesh(e)
     }
     static FixActorLocation(t, e, i)
     {
@@ -209,27 +210,27 @@ class TsMoveBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     }
     static StopAllAddMove(t)
     {
-        EntitySystem_1.EntitySystem.GetComponent(t, 50)?.StopAllAddMove()
+        EntitySystem_1.EntitySystem.GetComponent(t, 51)?.StopAllAddMove()
     }
     static SetAddMoveWorld(t, e, i, n, r)
     {
-        EntitySystem_1.EntitySystem.GetComponent(t, 50)?.SetAddMoveWorldWithMesh(e, i, n, r)
+        EntitySystem_1.EntitySystem.GetComponent(t, 51)?.SetAddMoveWorldWithMesh(e, i, n, r)
     }
     static SetAddMoveWorldSpeed(t, e, i)
     {
-        EntitySystem_1.EntitySystem.GetComponent(t, 50)?.SetAddMoveWorldSpeedWithMesh(e, i)
+        EntitySystem_1.EntitySystem.GetComponent(t, 51)?.SetAddMoveWorldSpeedWithMesh(e, i)
     }
     static SetAddMoveOffset(t, e)
     {
-        EntitySystem_1.EntitySystem.GetComponent(t, 50)?.SetAddMoveOffset(e)
+        EntitySystem_1.EntitySystem.GetComponent(t, 51)?.SetAddMoveOffset(e)
     }
     static SetAddMoveRotation(t, e)
     {
-        EntitySystem_1.EntitySystem.GetComponent(t, 50)?.SetAddMoveRotation(e)
+        EntitySystem_1.EntitySystem.GetComponent(t, 51)?.SetAddMoveRotation(e)
     }
     static SetEnterWaterState(t, e)
     {
-        EntitySystem_1.EntitySystem.GetComponent(t, 85)?.SetEnterWaterState(e)
+        EntitySystem_1.EntitySystem.GetComponent(t, 86)?.SetEnterWaterState(e)
     }
     static GetClimbState(t)
     {
@@ -285,15 +286,15 @@ class TsMoveBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     }
     static GetSwimLocation(t)
     {
-        return EntitySystem_1.EntitySystem.GetComponent(t, 85)?.GetSwimLocation()
+        return EntitySystem_1.EntitySystem.GetComponent(t, 86)?.GetSwimLocation()
     }
     static GetWaterLocation(t)
     {
-        return EntitySystem_1.EntitySystem.GetComponent(t, 85)?.GetWaterLocation()
+        return EntitySystem_1.EntitySystem.GetComponent(t, 86)?.GetWaterLocation()
     }
     static GetWaterVolume(t)
     {
-        return EntitySystem_1.EntitySystem.GetComponent(t, 85)?.GetWaterVolume() ?? !1
+        return EntitySystem_1.EntitySystem.GetComponent(t, 86)?.GetWaterVolume() ?? !1
     }
     static GetClimbOnWallAngle(t)
     {
@@ -301,27 +302,27 @@ class TsMoveBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     }
     static SetUseDebugMovementSetting(t, e)
     {
-        EntitySystem_1.EntitySystem.GetComponent(t, 50)?.SetUseDebugMovementSetting(e)
+        EntitySystem_1.EntitySystem.GetComponent(t, 51)?.SetUseDebugMovementSetting(e)
     }
     static SetDebugMovementSetting(t, e)
     {
-        EntitySystem_1.EntitySystem.GetComponent(t, 50)?.SetDebugMovementSetting(e)
+        EntitySystem_1.EntitySystem.GetComponent(t, 51)?.SetDebugMovementSetting(e)
     }
     static SetLockedRotation(t, e)
     {
-        EntitySystem_1.EntitySystem.GetComponent(t, 50)?.SetLockedRotation(e)
+        EntitySystem_1.EntitySystem.GetComponent(t, 51)?.SetLockedRotation(e)
     }
     static GetLockedRotation(t)
     {
-        return EntitySystem_1.EntitySystem.GetComponent(t, 50)?.LockedRotation ?? !1
+        return EntitySystem_1.EntitySystem.GetComponent(t, 51)?.LockedRotation ?? !1
     }
     static SetFallingHorizontalMaxSpeed(t, e)
     {
-        EntitySystem_1.EntitySystem.GetComponent(t, 50)?.SetFallingHorizontalMaxSpeed(e)
+        EntitySystem_1.EntitySystem.GetComponent(t, 51)?.SetFallingHorizontalMaxSpeed(e)
     }
     static ClearFallingHorizontalMaxSpeed(t)
     {
-        EntitySystem_1.EntitySystem.GetComponent(t, 50)?.ClearFallingHorizontalMaxSpeed()
+        EntitySystem_1.EntitySystem.GetComponent(t, 51)?.ClearFallingHorizontalMaxSpeed()
     }
     static DetectClimbWithDirect(t, e, i)
     {
@@ -331,11 +332,11 @@ class TsMoveBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     {
         var n;
         r = EntitySystem_1.EntitySystem.GetComponent(t, 3);
-        r && e instanceof TsBaseCharacter_1.default && ((n = EntitySystem_1.EntitySystem.GetComponent(t, 195)) && n.MontageManager.StopMontage(
+        r && e instanceof TsBaseCharacter_1.default && ((n = EntitySystem_1.EntitySystem.GetComponent(t, 196)) && n.MontageManager.StopMontage(
         {
             Method: 0,
             BlendOutTime: 0
-        }); n = r.ActorLocationProxy; r = e.CharacterActorComponent.ActorLocationProxy; e = MathUtils_1.MathUtils.CommonTempVector, r.Subtraction(n, e); r = MathUtils_1.MathUtils.CommonTempRotator; n = EntitySystem_1.EntitySystem.GetComponent(t, 50), e.ToOrientationRotator(r), n?.SmoothCharacterRotation(r, i, Time_1.Time.DeltaTimeSeconds, !1))
+        }); n = r.ActorLocationProxy; r = e.CharacterActorComponent.ActorLocationProxy; e = MathUtils_1.MathUtils.CommonTempVector, r.Subtraction(n, e); r = MathUtils_1.MathUtils.CommonTempRotator; n = EntitySystem_1.EntitySystem.GetComponent(t, 51), e.ToOrientationRotator(r), n?.SmoothCharacterRotation(r, i, Time_1.Time.DeltaTimeSeconds, !1))
     }
     static GetMonsterMoveDirection(t)
     {
@@ -345,123 +346,123 @@ class TsMoveBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     static GetRoleBody(t)
     {
         t = EntitySystem_1.EntitySystem.GetComponent(t, 3);
-        return t && t.CreatureData?.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Player ? t.CreatureData.GetRoleConfig().RoleBody : ""
+        return t && t.CreatureData?.GetEntityType() === Protocol_1.Aki.Protocol.kks.zAS ? t.CreatureData.GetRoleConfig().RoleBody : ""
     }
     static GetRacingRightSpeed(t)
     {
-        return EntitySystem_1.EntitySystem.GetComponent(t, 124)?.LastRightSpeed ?? 0
+        return EntitySystem_1.EntitySystem.GetComponent(t, 125)?.LastRightSpeed ?? 0
     }
     static SetPendulumData(t, e, i, n, r, o, s, a, m, y, c, _)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 79);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 80);
         t?.Valid && t.SetPendulumData(e, i, n, r, o, s, a, m, y, c, _)
     }
     static Reset(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 79);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 80);
         t?.Valid && t.Reset()
     }
     static SetGrabPoint(t, e)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 79);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 80);
         t?.Valid && (t.GrabPoint = e)
     }
     static GetGrabPoint(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 79);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 80);
         return t?.Valid ? t.GrabPoint : new UE.VectorDouble
     }
     static SetHooked(t, e)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 79);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 80);
         t?.Valid && (t.Hooked = e)
     }
     static GetHooked(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 79);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 80);
         return !!t?.Valid && t.Hooked
     }
     static SetSocketName(t, e)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 79);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 80);
         t?.Valid && (t.SocketName = e)
     }
     static SetRopeForce(t, e)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 79);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 80);
         t?.Valid && (t.RopeForce = e)
     }
     static GetRopeForce(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 79);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 80);
         return t?.Valid ? t.RopeForce : 0
     }
     static SetDistanceRopeToActor(t, e)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 79);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 80);
         t?.Valid && (t.DistanceRopeToActor = e)
     }
     static GetDistanceRopeToActor(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 79);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 80);
         return t?.Valid ? t.DistanceRopeToActor : 0
     }
     static SetAirControl(t, e)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 79);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 80);
         t?.Valid && (t.AirControl = e)
     }
     static GetAirControl(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 79);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 80);
         return t?.Valid ? t.AirControl : 0
     }
     static SetUpLength(t, e)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 79);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 80);
         t?.Valid && (t.UpLength = e)
     }
     static SetCanMoveFromInput(t, e)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 50);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 51);
         t?.Valid && (t.CanMoveFromInput = e)
     }
     static UpdateAnimInfoMove(t, e)
     {
         var i, n;
-        r = EntitySystem_1.EntitySystem.GetComponent(t, 195);
-        r?.Valid && (e = e; r = r.AnimLogicParamsSetter, (i = EntitySystem_1.EntitySystem.GetComponent(t, 3))?.Valid && (n = i.InputDirectProxy, r.InputDirect.Equals(n) || (r.InputDirect.DeepCopy(n); e.InputDirectRef = n.ToUeVectorOld()); n = i.InputRotatorProxy, r.InputRotator.Equals(n) || (r.InputRotator.DeepCopy(n); e.InputRotatorRef = n.ToUeRotator())), (i = EntitySystem_1.EntitySystem.GetComponent(t, 50))?.Valid && (n = i.Acceleration, r.Acceleration.Equals(n) || (r.Acceleration.DeepCopy(n); e.AccelerationRef = n.ToUeVectorOld()); n = i.IsMoving, r.IsMoving !== n && (r.IsMoving = n; e.IsMovingRef = n); n = i.HasMoveInput, r.HasMoveInput !== n && (r.HasMoveInput = n; e.HasMoveInputRef = n); n = i.Speed, r.Speed !== n && (r.Speed = n; e.SpeedRef = n); n = i.IsJump, r.IsJump !== n && (r.IsJump = n; e.IsJumpRef = n); n = i.GroundedTimeUe, r.GroundedTime !== n && (r.GroundedTime = n; e.GroundedTimeRef = n); n = i.IsFallingIntoWater, r.IsFallingIntoWater !== n && (r.IsFallingIntoWater = n; e.IsFallingIntoWaterRef = n); n = i.JumpUpRate, r.JumpUpRate !== n) && (r.JumpUpRate = n; e.JumpUpRateRef = n), (i = EntitySystem_1.EntitySystem.GetComponent(t, 38))?.Valid && (n = i.GetTsClimbInfo(), r.ClimbInfo.Equals(n) || (r.ClimbInfo.DeepCopy(n); e.ClimbInfoRef = i.GetClimbInfo()); n = i.GetTsClimbState(), r.ClimbState.Equals(n) || (r.ClimbState.DeepCopy(n); e.ClimbStateRef = i.GetClimbState()); n = i.GetClimbRadius(), r.ClimbRadius !== n && (r.ClimbRadius = n; e.ClimbRadiusRef = n); n = i.GetOnWallAngle(), r.ClimbOnWallAngle !== n) && (r.ClimbOnWallAngle = n; e.ClimbOnWallAngleRef = n), (i = EntitySystem_1.EntitySystem.GetComponent(t, 85))?.Valid && (n = i.SprintSwimOffset, r.SprintSwimOffset !== n && (r.SprintSwimOffset = n; e.SprintSwimOffsetRef = n); n = i.SprintSwimOffsetLerpSpeed, r.SprintSwimOffsetLerpSpeed !== n) && (r.SprintSwimOffsetLerpSpeed = n; e.SprintSwimOffsetLerpSpeedRef = n), (i = EntitySystem_1.EntitySystem.GetComponent(t, 39))?.Valid) && (n = i.SlideForward, r.SlideForward.Equals(n) || (r.SlideForward.DeepCopy(n); e.SlideForwardRef = n.ToUeVectorOld()); t = i.SlideSwitchThisFrame, r.SlideSwitchThisFrame !== t && (r.SlideSwitchThisFrame = t; e.SlideSwitchThisFrameRef = t); n = i.StandMode, r.SlideStandMode !== n) && (r.SlideStandMode = n; e.SlideStandModeRef = n)
+        r = EntitySystem_1.EntitySystem.GetComponent(t, 196);
+        r?.Valid && (e = e; r = r.AnimLogicParamsSetter, (i = EntitySystem_1.EntitySystem.GetComponent(t, 3))?.Valid && (n = i.InputDirectProxy, r.InputDirect.Equals(n) || (r.InputDirect.DeepCopy(n); e.InputDirectRef = n.ToUeVectorOld()); n = i.InputRotatorProxy, r.InputRotator.Equals(n) || (r.InputRotator.DeepCopy(n); e.InputRotatorRef = n.ToUeRotator())), (i = EntitySystem_1.EntitySystem.GetComponent(t, 51))?.Valid && (n = i.Acceleration, r.Acceleration.Equals(n) || (r.Acceleration.DeepCopy(n); e.AccelerationRef = n.ToUeVectorOld()); n = i.IsMoving, r.IsMoving !== n && (r.IsMoving = n; e.IsMovingRef = n); n = i.HasMoveInput, r.HasMoveInput !== n && (r.HasMoveInput = n; e.HasMoveInputRef = n); n = i.Speed, r.Speed !== n && (r.Speed = n; e.SpeedRef = n); n = i.IsJump, r.IsJump !== n && (r.IsJump = n; e.IsJumpRef = n); n = i.GroundedTimeUe, r.GroundedTime !== n && (r.GroundedTime = n; e.GroundedTimeRef = n); n = i.IsFallingIntoWater, r.IsFallingIntoWater !== n && (r.IsFallingIntoWater = n; e.IsFallingIntoWaterRef = n); n = i.JumpUpRate, r.JumpUpRate !== n) && (r.JumpUpRate = n; e.JumpUpRateRef = n), (i = EntitySystem_1.EntitySystem.GetComponent(t, 38))?.Valid && (n = i.GetTsClimbInfo(), r.ClimbInfo.Equals(n) || (r.ClimbInfo.DeepCopy(n); e.ClimbInfoRef = i.GetClimbInfo()); n = i.GetTsClimbState(), r.ClimbState.Equals(n) || (r.ClimbState.DeepCopy(n); e.ClimbStateRef = i.GetClimbState()); n = i.GetClimbRadius(), r.ClimbRadius !== n && (r.ClimbRadius = n; e.ClimbRadiusRef = n); n = i.GetOnWallAngle(), r.ClimbOnWallAngle !== n) && (r.ClimbOnWallAngle = n; e.ClimbOnWallAngleRef = n), (i = EntitySystem_1.EntitySystem.GetComponent(t, 86))?.Valid && (n = i.SprintSwimOffset, r.SprintSwimOffset !== n && (r.SprintSwimOffset = n; e.SprintSwimOffsetRef = n); n = i.SprintSwimOffsetLerpSpeed, r.SprintSwimOffsetLerpSpeed !== n) && (r.SprintSwimOffsetLerpSpeed = n; e.SprintSwimOffsetLerpSpeedRef = n), (i = EntitySystem_1.EntitySystem.GetComponent(t, 39))?.Valid) && (n = i.SlideForward, r.SlideForward.Equals(n) || (r.SlideForward.DeepCopy(n); e.SlideForwardRef = n.ToUeVectorOld()); t = i.SlideSwitchThisFrame, r.SlideSwitchThisFrame !== t && (r.SlideSwitchThisFrame = t; e.SlideSwitchThisFrameRef = t); n = i.StandMode, r.SlideStandMode !== n) && (r.SlideStandMode = n; e.SlideStandModeRef = n)
     }
     static UpdateAnimInfoMoveMonster(t, e)
     {
         var i;
-        n = EntitySystem_1.EntitySystem.GetComponent(t, 195);
-        n?.Valid && (e = e; n = n.AnimLogicParamsSetter, (i = EntitySystem_1.EntitySystem.GetComponent(t, 3))?.Valid && (i = i.InputDirectProxy, n.InputDirect.Equals(i) || (n.InputDirect.DeepCopy(i); e.InputDirectRef = i.ToUeVectorOld())), (i = EntitySystem_1.EntitySystem.GetComponent(t, 50))?.Valid) && (t = i.IsMoving, n.IsMoving !== t && (n.IsMoving = t; e.IsMovingRef = t); t = i.HasMoveInput, n.HasMoveInput !== t) && (n.HasMoveInput = t; e.HasMoveInputRef = t)
+        n = EntitySystem_1.EntitySystem.GetComponent(t, 196);
+        n?.Valid && (e = e; n = n.AnimLogicParamsSetter, (i = EntitySystem_1.EntitySystem.GetComponent(t, 3))?.Valid && (i = i.InputDirectProxy, n.InputDirect.Equals(i) || (n.InputDirect.DeepCopy(i); e.InputDirectRef = i.ToUeVectorOld())), (i = EntitySystem_1.EntitySystem.GetComponent(t, 51))?.Valid) && (t = i.IsMoving, n.IsMoving !== t && (n.IsMoving = t; e.IsMovingRef = t); t = i.HasMoveInput, n.HasMoveInput !== t) && (n.HasMoveInput = t; e.HasMoveInputRef = t)
     }
     static UpdateAnimInfoMoveRoleNpc(t, e)
     {
         var i, n;
-        r = EntitySystem_1.EntitySystem.GetComponent(t, 195);
-        r?.Valid && (e = e; r = r.AnimLogicParamsSetter, (i = EntitySystem_1.EntitySystem.GetComponent(t, 3))?.Valid && (i = i.InputDirectProxy, r.InputDirect.Equals(i) || (r.InputDirect.DeepCopy(i); e.InputDirectRef = i.ToUeVectorOld())), (i = EntitySystem_1.EntitySystem.GetComponent(t, 50))?.Valid && (n = i.Acceleration, r.Acceleration.Equals(n) || (r.Acceleration.DeepCopy(n); e.AccelerationRef = n.ToUeVectorOld()); n = i.IsMoving, r.IsMoving !== n && (r.IsMoving = n; e.IsMovingRef = n); n = i.HasMoveInput, r.HasMoveInput !== n && (r.HasMoveInput = n; e.HasMoveInputRef = n); n = i.Speed, r.Speed !== n && (r.Speed = n; e.SpeedRef = n); n = i.IsRegionMoveMode, r.IsRegionMoveMode !== n) && (r.IsRegionMoveMode = n; e.IsRegionMoveModeRef = n), (i = EntitySystem_1.EntitySystem.GetComponent(t, 250))?.Valid) && (n = i.IsDriver, r.IsDriver !== n && (r.IsDriver = n; e.IsDriver = n); t = i.IsOnVehicle, r.IsOnVehicle !== t && (r.IsOnVehicle = t; e.IsOnVehicle = t); n = i.IsOnVehicleWithOther, r.IsOnVehicleWithOther !== n && (r.IsOnVehicleWithOther = n; e.IsOnVehicleWithOther = n); t = i.VehicleTypeInt, r.VehicleType !== t) && (r.VehicleType = t; e.VehicleType = t)
+        r = EntitySystem_1.EntitySystem.GetComponent(t, 196);
+        r?.Valid && (e = e; r = r.AnimLogicParamsSetter, (i = EntitySystem_1.EntitySystem.GetComponent(t, 3))?.Valid && (i = i.InputDirectProxy, r.InputDirect.Equals(i) || (r.InputDirect.DeepCopy(i); e.InputDirectRef = i.ToUeVectorOld())), (i = EntitySystem_1.EntitySystem.GetComponent(t, 51))?.Valid && (n = i.Acceleration, r.Acceleration.Equals(n) || (r.Acceleration.DeepCopy(n); e.AccelerationRef = n.ToUeVectorOld()); n = i.IsMoving, r.IsMoving !== n && (r.IsMoving = n; e.IsMovingRef = n); n = i.HasMoveInput, r.HasMoveInput !== n && (r.HasMoveInput = n; e.HasMoveInputRef = n); n = i.Speed, r.Speed !== n && (r.Speed = n; e.SpeedRef = n); n = i.IsRegionMoveMode, r.IsRegionMoveMode !== n) && (r.IsRegionMoveMode = n; e.IsRegionMoveModeRef = n), (i = EntitySystem_1.EntitySystem.GetComponent(t, 252))?.Valid) && (n = i.IsDriver, r.IsDriver !== n && (r.IsDriver = n; e.IsDriver = n); t = i.IsOnVehicle, r.IsOnVehicle !== t && (r.IsOnVehicle = t; e.IsOnVehicle = t); n = i.IsOnVehicleWithOther, r.IsOnVehicleWithOther !== n && (r.IsOnVehicleWithOther = n; e.IsOnVehicleWithOther = n); t = i.VehicleTypeInt, r.VehicleType !== t) && (r.VehicleType = t; e.VehicleType = t)
     }
     static TurnOnAutomaticFlightMode(t, e)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 70);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 71);
         t?.Valid && t.TurnOnAutomaticFlightMode(e)
     }
     static TurnOffAutomaticFlightMode(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 70);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 71);
         t?.Valid && t.TurnOffAutomaticFlightMode()
     }
     static TurnOnCameraDrivenAutoFlightMode(t, e)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 70);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 71);
         t?.Valid && t.TurnOnCameraDrivenAutoFlightMode(e)
     }
     static TurnOffCameraDrivenAutoFlightMode(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 70);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 71);
         t?.Valid && t.TurnOffCameraDrivenAutoFlightMode()
     }
     static get WaterTrace()
@@ -492,7 +493,7 @@ class TsMoveBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
             r = TsMoveBlueprintFunctionLibrary.GroundTrace;
             if (r.WorldContextObject = t.Actor, t.ActorUpProxy.Multiply(-t.ScaledHalfHeight - 2, tmpVector), tmpVector.AdditionEqual(t.ActorLocationProxy), TraceElementCommon_1.TraceElementCommon.SetStartLocation(r, t.ActorLocationProxy), TraceElementCommon_1.TraceElementCommon.SetEndLocation(r, tmpVector), TraceElementCommon_1.TraceElementCommon.LineTrace(r, "SimpleSwim_Ground")) return Vector_1.Vector.ZeroVectorDouble
         }
-        i = t.Entity.GetComponent(50), tmpVector.FromUeVector(n);
+        i = t.Entity.GetComponent(51), tmpVector.FromUeVector(n);
         r = GravityUtils_1.GravityUtils.GetZnInGravityForActor(t, tmpVector);
         let s = r;
         i?.Valid ? s += i.CharacterMovement.GetGravityZ() * e * (1 - o * CharacterSwimComponent_1.SWIMMING_BUOYANCY) : s += 1960 * e * (1 - o * CharacterSwimComponent_1.SWIMMING_BUOYANCY);
@@ -511,7 +512,7 @@ class TsMoveBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     static EnterKite(t)
     {
         var e = EntitySystem_1.EntitySystem.GetComponent(t, 43);
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 111);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 112);
         return !(!e?.Valid || !t?.Valid) && e.EnterKite(t.GetCurrentTarget())
     }
     static LerpVelocityBlend(t, e, i)
@@ -535,7 +536,7 @@ class TsMoveBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     }
     static MoveCharacter(t, e, i, n)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 196);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 197);
         if (t?.ActorComp)
         {
             MathUtils_1.MathUtils.CommonTempVector.DeepCopy(e), MathUtils_1.MathUtils.CommonTempVector.SubtractionEqual(t.ActorComp.ActorLocationProxy);
@@ -548,31 +549,31 @@ class TsMoveBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     }
     static StartAssistedWalk(t)
     {
-        EntitySystem_1.EntitySystem.GetComponent(t, 50)?.MoveController.StartAssistedWalk()
+        EntitySystem_1.EntitySystem.GetComponent(t, 51)?.MoveController.StartAssistedWalk()
     }
     static EnterAssistedWalkIdle(t)
     {
-        EntitySystem_1.EntitySystem.GetComponent(t, 50)?.MoveController.EnterAssistedWalkIdle()
+        EntitySystem_1.EntitySystem.GetComponent(t, 51)?.MoveController.EnterAssistedWalkIdle()
     }
     static EnterAssistedWalking(t)
     {
-        EntitySystem_1.EntitySystem.GetComponent(t, 50)?.MoveController.EnterAssistedWalking()
+        EntitySystem_1.EntitySystem.GetComponent(t, 51)?.MoveController.EnterAssistedWalking()
     }
     static LeftAssistedWalking(t)
     {
-        EntitySystem_1.EntitySystem.GetComponent(t, 50)?.MoveController.LeftAssistedWalking()
+        EntitySystem_1.EntitySystem.GetComponent(t, 51)?.MoveController.LeftAssistedWalking()
     }
     static LeftStartSwing(t)
     {
-        EntitySystem_1.EntitySystem.GetComponent(t, 341)?.LeftStartSwing()
+        EntitySystem_1.EntitySystem.GetComponent(t, 343)?.LeftStartSwing()
     }
     static LeftLoopSwing(t)
     {
-        EntitySystem_1.EntitySystem.GetComponent(t, 341)?.LeftLoopSwing()
+        EntitySystem_1.EntitySystem.GetComponent(t, 343)?.LeftLoopSwing()
     }
     static LeftEndSwing(t)
     {
-        EntitySystem_1.EntitySystem.GetComponent(t, 341)?.LeftEndSwing()
+        EntitySystem_1.EntitySystem.GetComponent(t, 343)?.LeftEndSwing()
     }
     static ResetClimbConfig(t, e)
     {
@@ -580,13 +581,29 @@ class TsMoveBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     }
     static EnableGoThrough(t, e)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 50);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 51);
         t?.CharacterMovement && (t.CharacterMovement.GoThroughLower = !0, 0 <= e) && (t.CharacterMovement.GoThroughPriority = e)
     }
     static DisableGoThrough(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 50);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 51);
         t?.CharacterMovement && (t.CharacterMovement.GoThroughLower = !1, t.ResetHitPriorityAndGoThrough())
+    }
+    static AnimTurnStart(t)
+    {
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Entity", 58, "[原地转身]开始", ["EntityId", t]);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 51);
+        t?.Valid && t.StartCacheRootMotionRotationSpeedBlend()
+    }
+    static AnimTurnFinish(t, e)
+    {
+        var i = EntitySystem_1.EntitySystem.GetComponent(t, 51);
+        i?.Valid && ((i.RootMotionAfterTickId !== TickSystem_1.TickSystem.InvalidId || e) && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Entity", 58, "[原地转身]结束", ["EntityId", t], ["isGoingMove", e]), i.FinishCacheRootMotionRotationSpeedBlend(e))
+    }
+    static GetCustomMovementFlowerFlying(t)
+    {
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 44);
+        if (t?.Valid) return t.FlowerFlyingExtension
     }
 }
 TsMoveBlueprintFunctionLibrary.WaterTraceInternal = void 0;

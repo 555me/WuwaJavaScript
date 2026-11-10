@@ -9,53 +9,53 @@ class PhotoCameraComponentBase
     constructor()
     {
         this.Host = void 0;
-        this.l1y = !1;
-        this._1y = !1;
-        this.u1y = !1
+        this.luy = !1;
+        this._uy = !1;
+        this.uuy = !1
     }
     get IsInited()
     {
-        return this.l1y
+        return this.luy
     }
     get IsActive()
     {
-        return this._1y
+        return this._uy
     }
     get IsDestroyed()
     {
-        return this.u1y
+        return this.uuy
     }
     Init(t)
     {
-        this.u1y || this.l1y || (this.Host = t; this.l1y = !0; this.OnInit())
+        this.uuy || this.luy || (this.Host = t; this.luy = !0; this.OnInit())
     }
     Activate()
     {
-        !this.l1y || this._1y || this.u1y || (this._1y = !0; this.OnActivate())
+        !this.luy || this._uy || this.uuy || (this._uy = !0; this.OnActivate())
     }
     Deactivate()
     {
-        this._1y && (this._1y = !1; this.OnDeactivate())
+        this._uy && (this._uy = !1; this.OnDeactivate())
     }
     Tick(t)
     {
-        this._1y && this.OnTick(t)
+        this._uy && this.OnTick(t)
     }
     ModeChangeStart(t, s)
     {
-        this._1y && this.OnModeChangeStart(t, s)
+        this._uy && this.OnModeChangeStart(t, s)
     }
     ModeChangeFinish(t, s)
     {
-        this._1y && this.OnModeChangeFinish(t, s)
+        this._uy && this.OnModeChangeFinish(t, s)
     }
     CharacterChanged(t)
     {
-        this._1y && this.OnCharacterChanged(t)
+        this._uy && this.OnCharacterChanged(t)
     }
     Destroy()
     {
-        this.u1y || (this._1y && this.Deactivate(); this.u1y = !0; this.OnDestroy(); this.Host = void 0)
+        this.uuy || (this._uy && this.Deactivate(); this.uuy = !0; this.OnDestroy(); this.Host = void 0)
     }
     OnInit()
     {}

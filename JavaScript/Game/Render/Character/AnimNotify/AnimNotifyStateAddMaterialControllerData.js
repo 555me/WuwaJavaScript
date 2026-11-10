@@ -101,13 +101,13 @@ class AnimNotifyStateAddMaterialControllerData extends TsAnimNotifyStateBase_1.d
     {
         if (e instanceof TsBaseCharacter_1.default)
         {
-            const r = e.CharacterActorComponent?.Entity?.GetComponent(225);
+            const r = e.CharacterActorComponent?.Entity?.GetComponent(227);
             return r ? TsAnimNotifyUtils_1.TsAnimNotifyUtils.CheckTags(this.NeedAnyTag; this.PlayNeedTags; e => r.HasTag(e)) : !0
         }
         if (!this.TagCheckWithOwner) return !0;
         let t = 0;
         if (e.IsA(UE.TsEffectActor_C.StaticClass()) ? t = e.OwnerEntityId : e.IsA(UE.EffectSystemActor.StaticClass()) && (t = e.GetOwnerEntityId()); 0 === t) return !0;
-        const r = ModelManager_1.ModelManager.CreatureModel?.GetEntityById(t)?.Entity?.GetComponent(225);
+        const r = ModelManager_1.ModelManager.CreatureModel?.GetEntityById(t)?.Entity?.GetComponent(227);
         return !r || TsAnimNotifyUtils_1.TsAnimNotifyUtils.CheckTags(this.NeedAnyTag; this.PlayNeedTags; e => r.HasTag(e))
     }
 }

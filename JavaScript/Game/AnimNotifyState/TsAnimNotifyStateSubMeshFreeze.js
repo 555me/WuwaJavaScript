@@ -44,9 +44,9 @@ class TsAnimNotifyStateSubMeshFreeze extends UE.KuroAnimNotifyState
         var e = t?.GetOwner();
         if (!(e instanceof TsBaseCharacter_1.default)) return !1;
         e = e.GetEntityNoBlueprint();
-        const h = e?.GetComponent(244);
+        const h = e?.GetComponent(246);
         if (!h) return !1;
-        if ("None" !== this.EnableTag.TagName && !e?.GetComponent(225)?.HasTag(this.EnableTag.TagId)) return !1;
+        if ("None" !== this.EnableTag.TagName && !e?.GetComponent(227)?.HasTag(this.EnableTag.TagId)) return !1;
         if (this.ActivateSet.add(t); this.BeginTimeMap.set(t, Time_1.Time.NowSeconds); this.TotalDurationMap.set(t, s); h.ShowSubMeshWithEffect(this.MeshName; this.开始是否可见; this.开始材质; this.开始特效), h.SnapshotSubMesh(this.MeshName), 0 < this.快照延迟时间)
         {
             const r = this.MeshName;
@@ -69,7 +69,7 @@ class TsAnimNotifyStateSubMeshFreeze extends UE.KuroAnimNotifyState
         s = (this.BeginTimeMap.delete(t); this.TotalDurationMap.delete(t), Time_1.Time.NowSeconds - s);
         e = 0 < e && e - s > INTERRUPT_THRESHOLD;
         s = t?.GetOwner();
-        return s instanceof TsBaseCharacter_1.default && !!(t = s.GetEntityNoBlueprint()?.GetComponent(244)) && (e && this.是否冻结 ? t.FreezeSubMeshWithEffect(this.MeshName; this.结束是否可见; this.结束材质; this.结束特效) : t.PlaySubMeshEffectOnly(this.MeshName; this.结束是否可见; this.结束材质; this.结束特效), !0)
+        return s instanceof TsBaseCharacter_1.default && !!(t = s.GetEntityNoBlueprint()?.GetComponent(246)) && (e && this.是否冻结 ? t.FreezeSubMeshWithEffect(this.MeshName; this.结束是否可见; this.结束材质; this.结束特效) : t.PlaySubMeshEffectOnly(this.MeshName; this.结束是否可见; this.结束材质; this.结束特效), !0)
     }
     GetNotifyName()
     {

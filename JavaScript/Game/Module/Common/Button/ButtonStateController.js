@@ -41,9 +41,9 @@ class ButtonStateController extends ControllerBase_1.ControllerBase
     static RequestBtnState()
     {
         var e;
-        !this.snm || Time_1.Time.ServerTimeStamp - this.QQs <= CHECKGAP || (this.QQs = Time_1.Time.ServerTimeStamp, Log_1.Log.CheckInfo() && Log_1.Log.Info("HomeBtn", 88, "向服务器请求按钮状态"), (e = new Protocol_1.Aki.Protocol.vrm).jom = [...this.snm.keys()], Net_1.Net.Call(26588, e; e =>
+        !this.snm || Time_1.Time.ServerTimeStamp - this.QQs <= CHECKGAP || (this.QQs = Time_1.Time.ServerTimeStamp, Log_1.Log.CheckInfo() && Log_1.Log.Info("HomeBtn", 88, "向服务器请求按钮状态"), (e = new Protocol_1.Aki.Protocol.vrm).jom = [...this.snm.keys()], Net_1.Net.Call(18232, e; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19953) : e.j7n.forEach(e =>
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25924) : e.j7n.forEach(e =>
             {
                 Log_1.Log.CheckInfo() && Log_1.Log.Info("HomeBtn", 88, "服务器下发按钮状态", ["Type", e.h5n], ["Enable", e.tWn]);
                 var t = this.snm?.get(e.h5n);

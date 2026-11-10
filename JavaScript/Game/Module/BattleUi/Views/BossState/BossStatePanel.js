@@ -184,12 +184,12 @@ class BossStatePanel extends BattleChildViewPanel_1.BattleChildViewPanel
             if (this.hnC.includes(t) && this.hnC.includes(e)) return !0;
             var i = EntitySystem_1.EntitySystem.Get(t)?.GetComponent(0);
             s = EntitySystem_1.EntitySystem.Get(e)?.GetComponent(0);
-            if (i && s && (this.xBy(i, s) || this.BBy(i, s))) return this.hnC.push(t, e), !0;
+            if (i && s && (this.G3y(i, s) || this.q3y(i, s))) return this.hnC.push(t, e), !0;
             this.hnC.length = 0
         }
         return !1
     }
-    xBy(t, e)
+    G3y(t, e)
     {
         var i = t.GetPbDataId();
         s = e.GetPbDataId();
@@ -197,7 +197,7 @@ class BossStatePanel extends BattleChildViewPanel_1.BattleChildViewPanel
         e = e.GetMonsterComponent()?.BossViewConfig?.BossStateViewStyle;
         return "DoubleView" === t?.Type && t.BindMonsterEntityId === s || "DoubleView" === e?.Type && e.BindMonsterEntityId === i
     }
-    BBy(t, e)
+    q3y(t, e)
     {
         return !!(0 < (t.GetSummonerId() ?? 0) && e.CustomServerEntityIds.includes(t.GetCreatureDataId())) || !!(0 < (e.GetSummonerId() ?? 0) && t.CustomServerEntityIds.includes(e.GetCreatureDataId()))
     }

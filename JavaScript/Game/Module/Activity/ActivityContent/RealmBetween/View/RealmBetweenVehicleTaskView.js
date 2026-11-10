@@ -29,7 +29,7 @@ class RealmBetweenVehicleTaskView extends UiViewBase_1.UiViewBase
         this.OOe = void 0;
         this.fVl = -1;
         this.QHm = void 0;
-        this._ly = void 0;
+        this.v_y = void 0;
         this.Bl0 = () =>
         {
             var t = this.b4c.GetAllMotorTabData()[this.fVl];
@@ -83,9 +83,9 @@ class RealmBetweenVehicleTaskView extends UiViewBase_1.UiViewBase
         {
             this.CloseMe()
         });
-        this._ly = new ActivityButtonItem_1.ActivityButtonItem;
-        this._ly.SetFunction(this.syd), t.push(this._ly.CreateThenShowByActorAsync(this.GetItem(8).GetOwner())), await Promise.all(t);
-        this._ly.SetRedDotVisible(!1)
+        this.v_y = new ActivityButtonItem_1.ActivityButtonItem;
+        this.v_y.SetFunction(this.syd), t.push(this.v_y.CreateThenShowByActorAsync(this.GetItem(8).GetOwner())), await Promise.all(t);
+        this.v_y.SetRedDotVisible(!1)
     }
     OnStart()
     {

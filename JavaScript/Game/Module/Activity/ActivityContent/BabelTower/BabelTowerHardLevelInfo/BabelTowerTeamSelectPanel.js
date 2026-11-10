@@ -18,14 +18,14 @@ class BabelTowerTeamSelectPanel extends UiPanelBase_1.UiPanelBase
         this.cY0 = void 0;
         this.Ia_ = [];
         this.dY0 = void 0;
-        this.zYv = -1;
+        this.ozv = -1;
         this.Grf = () =>
         {
             var e = new BabelTowerPreTeamItem_1.BabelTowerPreTeamItem;
             return e.OnClickCallback = (e, i) =>
             {
-                this.zYv = i;
-                this.JYv();
+                this.ozv = i;
+                this.nzv();
                 this.OnTeamSelect?.(e)
             }, e
         }
@@ -42,20 +42,20 @@ class BabelTowerTeamSelectPanel extends UiPanelBase_1.UiPanelBase
     }
     RefreshTeamList()
     {
-        this.zYv = -1;
+        this.ozv = -1;
         this.Ia_ = ModelManager_1.ModelManager.BabelTowerModel.GetPresetTeamList();
         this.cY0?.RefreshByData(this.Ia_, () =>
         {
-            this.JYv()
+            this.nzv()
         }, !0);
         this.dY0?.SetUIActive(this.Ia_.length <= 0)
     }
-    JYv()
+    nzv()
     {
         var e = this.cY0?.GetScrollItemList();
         e && e.forEach((e, i) =>
         {
-            i = i === this.zYv;
+            i = i === this.ozv;
             e.ForceSetSelected(i)
         })
     }

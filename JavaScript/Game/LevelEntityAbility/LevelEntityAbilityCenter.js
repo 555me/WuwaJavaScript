@@ -27,14 +27,14 @@ class LevelEntityAbilityCenter
 {
     static Init()
     {
-        this.G_y()
+        this.Ady()
     }
     static Clear()
     {
-        this.q_y.clear();
-        this.O_y.clear()
+        this.Udy.clear();
+        this.xdy.clear()
     }
-    static G_y()
+    static Ady()
     {
         var e = LevelEntityAbilityCenter.pUr;
         e(0, PlayerElementalFieldAbility_1.PlayerElementalFieldAbility,
@@ -94,7 +94,7 @@ class LevelEntityAbilityCenter
             NeedTickActivate: !0
         })
     }
-    static F_y(e)
+    static Bdy(e)
     {
         if (e && 0 !== e.length)
         {
@@ -108,35 +108,35 @@ class LevelEntityAbilityCenter
             return Array.from(l)
         }
     }
-    static N_y(e, l)
+    static kdy(e, l)
     {
-        let t = this.O_y.get(e);
-        t || (t = new Set; this.O_y.set(e, t)), t.add(l)
+        let t = this.xdy.get(e);
+        t || (t = new Set; this.xdy.set(e, t)), t.add(l)
     }
     static CreateAbility(e)
     {
         var l;
-        t = this.q_y.get(e);
+        t = this.Udy.get(e);
         if (t) return l = t.Config, new t.Creator(e, l.TickPhase, l.TickOrder, l.NeedTickActivate);
         Log_1.Log.CheckError() && Log_1.Log.Error("Capability", 49, "LevelEntityAbility 未注册，无法创建", ["type", e])
     }
     static GetConfig(e)
     {
-        return this.q_y.get(e)?.Config
+        return this.Udy.get(e)?.Config
     }
     static GetAbilitiesByBlockTag(e)
     {
-        return this.O_y.get(e)
+        return this.xdy.get(e)
     }
-}(exports.LevelEntityAbilityCenter = LevelEntityAbilityCenter).q_y = new Map;
-LevelEntityAbilityCenter.O_y = new Map;
+}(exports.LevelEntityAbilityCenter = LevelEntityAbilityCenter).Udy = new Map;
+LevelEntityAbilityCenter.xdy = new Map;
 LevelEntityAbilityCenter.pUr = (e, l; t = void 0) =>
 {
-    if (!LevelEntityAbilityCenter.q_y.has(e))
+    if (!LevelEntityAbilityCenter.Udy.has(e))
         if (t)
         {
-            var i = LevelEntityAbilityCenter.F_y(t.BlockedTags);
-            if (t.BlockedTags = i, LevelEntityAbilityCenter.q_y.set(e,
+            var i = LevelEntityAbilityCenter.Bdy(t.BlockedTags);
+            if (t.BlockedTags = i, LevelEntityAbilityCenter.Udy.set(e,
                 {
                     Creator: l,
                     Config:
@@ -148,9 +148,9 @@ LevelEntityAbilityCenter.pUr = (e, l; t = void 0) =>
                         BlockedTags: t.BlockedTags
                     }
                 }), i)
-                for (const a of i) LevelEntityAbilityCenter.N_y(a, e)
+                for (const a of i) LevelEntityAbilityCenter.kdy(a, e)
         }
-    else LevelEntityAbilityCenter.q_y.set(e,
+    else LevelEntityAbilityCenter.Udy.set(e,
     {
         Creator: l,
         Config:

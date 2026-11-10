@@ -50,7 +50,7 @@ class QuestTreeChapterView extends UiTickViewBase_1.UiTickViewBase
         this.pWd = 0;
         this.tdm = !1;
         this.idm = !1;
-        this.CTM = void 0;
+        this.e6M = void 0;
         this.A2t = e =>
         {
             var t = this.GetSlider(4);
@@ -193,14 +193,14 @@ this.ZNd]]
         this.GetScrollViewWithScrollbar(5).OnPointerBeginDragCallBack.Unbind();
         this.GetDraggable(15).OnPointerScrollCallBack.Unbind(), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindTouches([TouchFingerDefine_1.EFingerIndex.One, TouchFingerDefine_1.EFingerIndex.Two]; this.Eqt);
         this.idm = !1;
-        this.CTM = void 0
+        this.e6M = void 0
     }
     OnTick(e)
     {
         this.qEm(e);
         this.OEm(e);
         this.GEm(e);
-        this.pTM()
+        this.t6M()
     }
     qEm(e)
     {
@@ -216,9 +216,9 @@ this.ZNd]]
         var t;
         this.tdm ? this.tdm = !1 : this.idm && ((t = this.GetScrollViewWithScrollbar(5)).SetHorizontal(!0); t.SetVertical(!0))
     }
-    pTM()
+    t6M()
     {
-        this.CTM && ModelManager_1.ModelManager.GuideModel.HasFocusGuideGroupOnView(this.Info.Name) ? ModelManager_1.ModelManager.QuestTreeModel.ViewModelChapter.LocateToNode(this.CTM, !1) : this.CTM = void 0
+        this.e6M && ModelManager_1.ModelManager.GuideModel.HasFocusGuideGroupOnView(this.Info.Name) ? ModelManager_1.ModelManager.QuestTreeModel.ViewModelChapter.LocateToNode(this.e6M, !1) : this.e6M = void 0
     }
     async RefreshByData(e)
     {
@@ -246,7 +246,7 @@ this.ZNd]]
                 e = ModelManager_1.ModelManager.QuestTreeModel.GetNodeDataFromNodeId(t);
                 if (e && e.ChapterId === this.Pe.Id)
                 {
-                    this.CTM = e, ModelManager_1.ModelManager.QuestTreeModel.ViewModelChapter.SetShouldLocateToDefaultNode(!1), ModelManager_1.ModelManager.QuestTreeModel.ViewModelChapter.LocateToNode(e, !1);
+                    this.e6M = e, ModelManager_1.ModelManager.QuestTreeModel.ViewModelChapter.SetShouldLocateToDefaultNode(!1), ModelManager_1.ModelManager.QuestTreeModel.ViewModelChapter.LocateToNode(e, !1);
                     e = this.Pe.GetMainNodeList().findIndex(e => e.Id === t);
                     if (!(e < 0))
                     {

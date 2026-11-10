@@ -50,7 +50,7 @@ class TsTaskTeleportToBlackboard extends TsTaskAbortImmediatelyBase_1.default
             {
                 if (this.TsTeleportEffectBuffId)
                 {
-                    var r = t.CharAiDesignComp.Entity?.GetComponent(246);
+                    var r = t.CharAiDesignComp.Entity?.GetComponent(248);
                     for (const o of this.TsTeleportEffectBuffId) r?.AddCue(o,
                     {
                         Instant: !0

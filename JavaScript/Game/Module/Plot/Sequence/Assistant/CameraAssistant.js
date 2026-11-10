@@ -33,7 +33,9 @@ class CameraAssistant extends SeqBaseAssistant_1.SeqBaseAssistant
         this.dYs = void 0;
         this.CYs = void 0;
         this.pYi = new Map;
-        this.mZm = void 0
+        this.AwM = Vector_1.Vector.Create();
+        this.mZm = void 0;
+        this.UwM = void 0
     }
     PreAllPlay()
     {
@@ -64,23 +66,25 @@ class CameraAssistant extends SeqBaseAssistant_1.SeqBaseAssistant
     {
         if (this.Model.IsViewTargetControl)
         {
-            var r;
-            t = UE.NewArray(UE.Actor);
-            o = ModelManager_1.ModelManager.CameraModel.MainModel;
-            a = o.SequenceCamera.DisplayComponent.CineCamera;
-            let e = 0 !== this.Model.SubSeqIndex ? a.D_GetTransform() : o.CameraTransform;
-            (this.Model.SequenceData.相机过渡时间 <= 0 || 0 !== this.Model.SubSeqIndex) && a.ResetSeqCineCamSetting(), t.Add(a);
-            this.Model.CurLevelSeqActor.SetBindingByTag(SequenceDefine_1.CAMERA_TAG, t, !1, !0);
-            this.Model.SequenceData.混入到相机首帧 && 0 === this.Model.SubSeqIndex && (o = Transform_1.Transform.Create(); t = (0, puerts_1.$ref)(o.ToUeTransformOld()); r = this.Model.CurLevelSeqActor.GetSequence(), UE.KuroSequenceRuntimeFunctionLibrary.GetFrameTransformByTag(r, SequenceDefine_1.CAMERA_TAG, UE.KuroSequenceRuntimeFunctionLibrary.GetPlaybackStart(r), t) ? (o.FromUeTransform((0, puerts_1.$unref)(t)); e = o.ToUeTransform(); this.Model.RelativeTransform && (r = Transform_1.Transform.Create(), o.ComposeTransforms(this.Model.RelativeTransform, r); e = r.ToUeTransform())) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 75, "未能获取到Sequence起始帧的相机Transform，无法启用起始帧过渡")), a.D_K2_SetActorTransform(e, !1, void 0, !0);
-            this.mZm?.IsValid() && ((t = UE.NewArray(UE.Actor)).Add(this.mZm); this.Model.CurLevelSeqActor.SetBindingByTag(SequenceDefine_1.SeqStreamingSourceProxy_TAG, t, !1, !0))
+            var r = UE.NewArray(UE.Actor);
+            t = ModelManager_1.ModelManager.CameraModel.MainModel.SequenceCamera.DisplayComponent.CineCamera;
+            o = this.Model.CurLevelSeqActor;
+            a = (ModelManager_1.ModelManager.CameraModel.MainModel.SequenceCamera.RegisterLevelSequenceActor(o); this.UwM = o; this.Model.SequenceData.相机过渡时间);
+            (a <= 0 || 0 !== this.Model.SubSeqIndex) && t.ResetSeqCineCamSetting(), r.Add(t);
+            o.SetBindingByTag(SequenceDefine_1.CAMERA_TAG, r, !1, !0);
+            let e = ModelManager_1.ModelManager.CameraModel.MainModel.CameraTransform;
+            this.Model.SequenceData.混入到相机首帧 && 0 === this.Model.SubSeqIndex && (a = Transform_1.Transform.Create(); t = (0, puerts_1.$ref)(a.ToUeTransformOld()); o = this.Model.CurLevelSeqActor.GetSequence(), UE.KuroSequenceRuntimeFunctionLibrary.GetFrameTransformByTag(o, SequenceDefine_1.CAMERA_TAG, UE.KuroSequenceRuntimeFunctionLibrary.GetPlaybackStart(o), t) ? (a.FromUeTransform((0, puerts_1.$unref)(t)); e = a.ToUeTransform(); this.Model.RelativeTransform && (r = Transform_1.Transform.Create(), a.ComposeTransforms(this.Model.RelativeTransform, r); e = r.ToUeTransform())) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 75, "未能获取到Sequence起始帧的相机Transform，无法启用起始帧过渡")), CameraController_1.CameraController.MainModel.SequenceCamera.DisplayComponent.CineCamera.D_K2_SetActorTransform(e, !1, void 0, !0);
+            this.mZm?.IsValid() && ((o = UE.NewArray(UE.Actor)).Add(this.mZm); this.Model.CurLevelSeqActor.SetBindingByTag(SequenceDefine_1.SeqStreamingSourceProxy_TAG, o, !1, !0))
         }
     }
     EachStop()
-    {}
+    {
+        this.UwM && (ModelManager_1.ModelManager.CameraModel?.MainModel.SequenceCamera?.UnregisterLevelSequenceActor(this.UwM); this.UwM = void 0)
+    }
     AllStop()
     {
         var e, r, t;
-        !this.Model.IsViewTargetControl || this.Model.IsSeamless && ControllerHolder_1.ControllerHolder.FlowController.CollectSeamlessFinalize(2) || (this.Model.Config.KeepCamera ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "剧情Seq结束时相机状态: KeepCamera"); this.aio = !1; this.Model.EnablingUiBlend && (ControllerHolder_1.ControllerHolder.MovieModeController.ExitMovieMode(
+        this.EachStop(), !this.Model.IsViewTargetControl || this.Model.IsSeamless && ControllerHolder_1.ControllerHolder.FlowController.CollectSeamlessFinalize(2) || (this.Model.Config.KeepCamera ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "剧情Seq结束时相机状态: KeepCamera"); this.aio = !1; this.Model.EnablingUiBlend && (ControllerHolder_1.ControllerHolder.MovieModeController.ExitMovieMode(
         {
             BlendTime: 0
         }); this.Model.EnablingUiBlend = !1), (t = ModelManager_1.ModelManager.CameraModel).MainModel.SaveSeqCamera(), (t = t.MainModel.GetSavedSeqCameraThings()) || Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 59, "读取Sequence相机信息时，信息不存在"), (e = UiCameraManager_1.UiCameraManager.Get()).SetWorldLocation(t.CameraLocation); e.SetWorldRotation(t.CameraRotation), (r = e.GetUiCameraComponent(UiCameraPostEffectComponent_1.UiCameraPostEffectComponent)).SetCameraAperture(t.CurrentAperture); r.SetCameraFocalDistance(t.FocusSettings.ManualFocusDistance); r.SetCameraFieldOfView(t.FieldOfView), CameraController_1.CameraController.ExitCameraMode(1), e.Enter()) : (ModelManager_1.ModelManager.CameraModel.MainModel.SequenceCamera.DisplayComponent.CineCamera.LookatTrackingSettings.bEnableLookAtTracking = !1; this.Model.Config.ResetCamera ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "剧情Seq结束时相机状态: ResetCamera"), CameraBlueprintFunctionLibrary_1.default.ResetFightCameraPitchAndArmLength()) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "剧情Seq结束时相机状态: 继承seq相机"), (r = CameraController_1.CameraController.MainModel.SequenceCamera.DisplayComponent.CineCamera.K2_GetActorRotation()).Roll = 0, CameraController_1.CameraController.MainModel.FightCamera.LogicComponent.SetRotation(r)); t = this.Model.SequenceData.CameraBlendOutTime; this.aio = !1; 0 === t && ControllerHolder_1.ControllerHolder.SequenceController.DisableMotionBlurAwhile(); this.Model.EnablingUiBlend && (ControllerHolder_1.ControllerHolder.MovieModeController.ExitMovieMode(
@@ -94,7 +98,7 @@ class CameraAssistant extends SeqBaseAssistant_1.SeqBaseAssistant
     }
     End()
     {
-        if (CameraAssistant.CRS(); this.Model.IsViewTargetControl)
+        if (CameraAssistant.F4S(); this.Model.IsViewTargetControl)
         {
             var e, r;
             CameraController_1.CameraController.MainModel.FightCamera.LogicComponent.ExitCameraGuideAtOnce();
@@ -112,9 +116,9 @@ class CameraAssistant extends SeqBaseAssistant_1.SeqBaseAssistant
     UpdateFollowSequencePlayerCameraAnchor()
     {
         var e = 3 === this.Model.State && !0 === this.Model.PlayOptions?.FollowSequencePlayer ? this.Model.SeqMainCharacter : void 0;
-        !e?.IsValid() || (e = e.D_K2_GetActorLocation()).X === this.Model.HidePos.X && e.Y === this.Model.HidePos.Y && e.Z === this.Model.HidePos.Z ? CameraAssistant.CRS() : CameraController_1.CameraController.MainModel.FightCamera?.LogicComponent?.SetOverrideLocation(Vector_1.Vector.Create(e))
+        !e?.IsValid() || (e = e.D_K2_GetActorLocation()).X === this.Model.HidePos.X && e.Y === this.Model.HidePos.Y && e.Z === this.Model.HidePos.Z ? CameraAssistant.F4S() : (this.AwM.FromUeVector(e), CameraController_1.CameraController.MainModel.FightCamera?.LogicComponent?.SetOverrideLocation(this.AwM))
     }
-    static CRS()
+    static F4S()
     {
         CameraController_1.CameraController.MainModel.FightCamera?.LogicComponent?.ClearOverrideLocation()
     }

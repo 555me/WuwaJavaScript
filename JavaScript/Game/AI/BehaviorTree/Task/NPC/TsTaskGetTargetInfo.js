@@ -46,7 +46,7 @@ class TsTaskGetTargetInfo extends TsTaskAbortImmediatelyBase_1.default
                 e = EntitySystem_1.EntitySystem.Get(e);
                 t = e.GetComponent(3)
             }
-            t ? (e = t.ActorLocation, ControllerHolder_1.ControllerHolder.BlackboardController.SetVectorValueByGlobal(this.TsPositionKey, e.X, e.Y, e.Z), (e = t.Entity.GetComponent(190)) && (e = e.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_Life), ControllerHolder_1.ControllerHolder.BlackboardController.SetIntValueByWorld(this.TsHpKey, e)); this.FinishExecute(!0)) : this.FinishExecute(!1)
+            t ? (e = t.ActorLocation, ControllerHolder_1.ControllerHolder.BlackboardController.SetVectorValueByGlobal(this.TsPositionKey, e.X, e.Y, e.Z), (e = t.Entity.GetComponent(191)) && (e = e.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_Life), ControllerHolder_1.ControllerHolder.BlackboardController.SetIntValueByWorld(this.TsHpKey, e)); this.FinishExecute(!0)) : this.FinishExecute(!1)
         }
         else this.FinishExecute(!1)
     }

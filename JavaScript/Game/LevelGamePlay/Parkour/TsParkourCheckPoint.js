@@ -89,7 +89,7 @@ this.CheckPointIndex]), !StringUtils_1.StringUtils.IsEmpty(this.CheckTag))
                 t = Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity;
                 if (t)
                 {
-                    t = t.GetComponent(225);
+                    t = t.GetComponent(227);
                     if (t && !t.HasTag(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(this.CheckTag))) return
                 }
             }

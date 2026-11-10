@@ -79,11 +79,11 @@ class SurvivorsActivityController extends ActivityControllerBase_1.ActivityContr
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(23073; this.Skd), Net_1.Net.Register(24480; this.lOd), Net_1.Net.Register(20450; this._Od), Net_1.Net.Register(20550; this.hVd)
+        Net_1.Net.Register(25363; this.Skd), Net_1.Net.Register(26512; this.lOd), Net_1.Net.Register(17917; this._Od), Net_1.Net.Register(26156; this.hVd)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(23073), Net_1.Net.UnRegister(24480), Net_1.Net.UnRegister(20450), Net_1.Net.UnRegister(20550)
+        Net_1.Net.UnRegister(25363), Net_1.Net.UnRegister(26512), Net_1.Net.UnRegister(17917), Net_1.Net.UnRegister(26156)
     }
     OnAddEvents()
     {
@@ -96,10 +96,10 @@ class SurvivorsActivityController extends ActivityControllerBase_1.ActivityContr
     static RequestGetRewardTask(o)
     {
         var e = new Protocol_1.Aki.Protocol.uDd;
-        e.Pb_ = o, Net_1.Net.Call(29160, e; e =>
+        e.Pb_ = o, Net_1.Net.Call(25147, e; e =>
         {
             if (e)
-                if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21229);
+                if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24955);
                 else
                 {
                     var r = ModelManager_1.ModelManager.SurvivorsRogueModel.ActivityData;
@@ -114,10 +114,10 @@ class SurvivorsActivityController extends ActivityControllerBase_1.ActivityContr
     static RequestGetRewardScore(o)
     {
         var e = new Protocol_1.Aki.Protocol.dDd;
-        e.Pb_ = o, Net_1.Net.Call(18039, e; e =>
+        e.Pb_ = o, Net_1.Net.Call(19499, e; e =>
         {
             if (e)
-                if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18111);
+                if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23924);
                 else
                 {
                     var r = ModelManager_1.ModelManager.SurvivorsRogueModel.ActivityData;
@@ -132,10 +132,10 @@ class SurvivorsActivityController extends ActivityControllerBase_1.ActivityContr
     static SurvivorsTalentLevelUpRequest(t, o)
     {
         var e = new Protocol_1.Aki.Protocol.gDd;
-        e.r5n = t, Net_1.Net.Call(29153, e; e =>
+        e.r5n = t, Net_1.Net.Call(24431, e; e =>
         {
             var r;
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23041) : (r = ModelManager_1.ModelManager.SurvivorsRogueModel.ActivityData) && (r.RefreshTalentTreeNode(t, e.F6n), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SurvivorsRogueTalentNodeUpdate, t), o()))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23700) : (r = ModelManager_1.ModelManager.SurvivorsRogueModel.ActivityData) && (r.RefreshTalentTreeNode(t, e.F6n), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SurvivorsRogueTalentNodeUpdate, t), o()))
         })
     }
     static CheckIsActivityClose()

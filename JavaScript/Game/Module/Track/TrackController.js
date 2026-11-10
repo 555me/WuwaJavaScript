@@ -42,6 +42,10 @@ class TrackController extends ControllerBase_1.ControllerBase
     {
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SetInteractSpotOccupied, e, r, t)
     }
+    static RefreshNearbyTrackMark(e)
+    {
+        e && (TrackController.EndTrack(3, e.Id), TrackController.gRo(e))
+    }
     static Ahf()
     {
         var e, r;
@@ -53,12 +57,12 @@ exports.TrackController = TrackController, (_a = TrackController).gRo = r =>
 {
     if (r)
     {
-        var t = r.GetComponent(178);
+        var t = r.GetComponent(179);
         if (t?.Valid && "Compass" !== t.TrackConfigType)
         {
             var n = r.GetComponent(1).CreatureData.GetPbEntityInitData();
             a = (0, IComponent_1.getComponent)(n.ComponentsData, "InteractComponent");
-            e = r.GetComponent(216);
+            e = r.GetComponent(218);
             if (!e || !e.HasTag(1196894179))
             {
                 let e = 3;

@@ -14,15 +14,15 @@ class LetterBlackScreenSuppressor
     constructor()
     {
         this.CWv = !1;
-        this.Bry = IAction_1.EFadeInScreenShowType.Black
+        this.rny = IAction_1.EFadeInScreenShowType.Black
     }
     Suppress()
     {
-        this.CWv || LevelLoadingController_1.LevelLoadingController.CheckIsOpen(3) && (this.CWv = !0; this.Bry = BlackScreenFadeController_1.BlackScreenFadeController.GetScreenColorType() ?? IAction_1.EFadeInScreenShowType.Black; Global_1.Global.CharacterCameraManager.FadeAmount = 0, LevelLoadingController_1.LevelLoadingController.CloseLoading(0))
+        this.CWv || LevelLoadingController_1.LevelLoadingController.CheckIsOpen(3) && (this.CWv = !0; this.rny = BlackScreenFadeController_1.BlackScreenFadeController.GetScreenColorType() ?? IAction_1.EFadeInScreenShowType.Black; Global_1.Global.CharacterCameraManager.FadeAmount = 0, LevelLoadingController_1.LevelLoadingController.CloseLoading(0))
     }
     async Restore()
     {
-        this.CWv && (this.CWv = !1, await LevelLoadingController_1.LevelLoadingController.WaitOpenLoading(0, 3, void 0, FADE_IN_DURATION_SEC; this.Bry, !1, !1))
+        this.CWv && (this.CWv = !1, await LevelLoadingController_1.LevelLoadingController.WaitOpenLoading(0, 3, void 0, FADE_IN_DURATION_SEC; this.rny, !1, !1))
     }
 }
 exports.LetterBlackScreenSuppressor = LetterBlackScreenSuppressor;

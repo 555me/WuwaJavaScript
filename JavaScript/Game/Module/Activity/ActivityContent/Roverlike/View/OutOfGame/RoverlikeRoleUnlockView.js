@@ -32,14 +32,14 @@ this.lPe]]
     OnStart()
     {
         this.nAl = this.pDe?.OnClosed;
-        this.fby(this.pDe?.BlessRoleId ?? 0)
+        this.Mky(this.pDe?.BlessRoleId ?? 0)
     }
     OnBeforeDestroy()
     {
         var e = this.nAl;
         this.nAl = void 0, e?.()
     }
-    fby(e)
+    Mky(e)
     {
         e = ConfigManager_1.ConfigManager.RoverlikeConfig?.GetBlessRoleConfig(e);
         e && (this.SetTextureShowUntilLoaded(e.UnlockStand; this.GetTexture(2)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), e.BlessRoleName), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), e.SkillDesc))

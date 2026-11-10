@@ -32,6 +32,7 @@ exports.levelPlayTypeToNumber = {
     EntityManage: 13,
     LogicControl: 14,
     BlackSwordChallenge: 15,
-    MonsterSettlement: 16
+    MonsterSettlement: 16,
+    DynamicLevelPlay: 17
 };
 //# sourceMappingURL=LevelPlayDefine.js.map

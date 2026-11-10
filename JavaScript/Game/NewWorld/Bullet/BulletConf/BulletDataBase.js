@@ -55,6 +55,7 @@ class BulletDataBase
         this.L6o = void 0;
         this.Huc = void 0;
         this.D6o = void 0;
+        this.l$M = void 0;
         this.R6o = void 0;
         this.Ptc = void 0;
         this.U6o = void 0;
@@ -322,6 +323,11 @@ class BulletDataBase
     {
         return void 0 === this.D6o && (this.D6o = this.Pe.贴地探测距离);
         this.D6o
+    }
+    get StickGroundAngleLimit()
+    {
+        return void 0 === this.l$M && (this.l$M = this.Pe.贴地角度限制);
+        this.l$M
     }
     get HitCountPerVictim()
     {

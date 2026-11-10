@@ -28,18 +28,18 @@ class SquadAttributeSnapshot
 {
     constructor(t, e)
     {
-        this.C_S = [];
-        this.p_S = [];
-        this.C_S = t.slice();
-        this.p_S = e.slice()
+        this.AyS = [];
+        this.DyS = [];
+        this.AyS = t.slice();
+        this.DyS = e.slice()
     }
     GetBaseValue(t)
     {
-        return this.C_S[t]
+        return this.AyS[t]
     }
     GetCurrentValue(t)
     {
-        return this.p_S[t]
+        return this.DyS[t]
     }
 }
 exports.SquadAttributeSnapshot = SquadAttributeSnapshot;
@@ -49,9 +49,9 @@ let SquadPropComponent = SquadPropComponent_1 = class SquadPropComponent extends
     {
         super(...arguments);
         this.PlayerId = 0;
-        this.C_S = new Array(SquadAttributeTypes_1.SQUAD_ATTRIBUTE_ID_MAX);
-        this.p_S = new Array(SquadAttributeTypes_1.SQUAD_ATTRIBUTE_ID_MAX);
-        this.v_S = new Array(SquadAttributeTypes_1.SQUAD_ATTRIBUTE_ID_MAX);
+        this.AyS = new Array(SquadAttributeTypes_1.SQUAD_ATTRIBUTE_ID_MAX);
+        this.DyS = new Array(SquadAttributeTypes_1.SQUAD_ATTRIBUTE_ID_MAX);
+        this.UyS = new Array(SquadAttributeTypes_1.SQUAD_ATTRIBUTE_ID_MAX);
         this.CurrentValueListenerMap = new Map;
         this.AnyCurrentValueListenerSet = new Set
     }
@@ -66,9 +66,9 @@ let SquadPropComponent = SquadPropComponent_1 = class SquadPropComponent extends
     OnCreate()
     {
         for (let t = 0; t < SquadAttributeTypes_1.SQUAD_ATTRIBUTE_ID_MAX;
-            ++t) this.C_S[t] = 0;
-        this.p_S[t] = 0;
-        this.v_S[t] = new Map;
+            ++t) this.AyS[t] = 0;
+        this.DyS[t] = 0;
+        this.UyS[t] = new Map;
         return !0
     }
     OnInitData()
@@ -87,13 +87,13 @@ let SquadPropComponent = SquadPropComponent_1 = class SquadPropComponent extends
     }
     OnClear()
     {
-        return this.C_S.fill(0);
-        this.p_S.fill(0);
-        this.v_S.fill(void 0), !0
+        return this.AyS.fill(0);
+        this.DyS.fill(0);
+        this.UyS.fill(void 0), !0
     }
     Koa()
     {
-        var t = this.Entity.CheckGetComponent(0)?.ComponentDataMap.get("OiS")?.OiS;
+        var t = this.Entity.CheckGetComponent(0)?.ComponentDataMap.get("ScS")?.ScS;
         t?.GSs && this.ApplyAttributes(t.GSs)
     }
     ApplyAttributes(t)
@@ -106,12 +106,12 @@ let SquadPropComponent = SquadPropComponent_1 = class SquadPropComponent extends
     }
     static SquadPropChangedNotify(t, e)
     {
-        t = t?.GetComponent(390);
+        t = t?.GetComponent(392);
         t && e.GSs && t.ApplyAttributes(e.GSs)
     }
     SyncValueFromServer(t, e, r)
     {
-        t <= SquadAttributeTypes_1.ESquadAttributeType.Proto_ESquadAttributeType_None || t >= SquadAttributeTypes_1.SQUAD_ATTRIBUTE_ID_MAX || this.IsLocalAttribute(t) || (this.C_S[t] !== e && (this.C_S[t] = e); e = this.p_S[t]; this.p_S[t] = r; this.DispatchCurrentValueEvent(t, r, e), void 0 !== (r = SquadAttributeTypes_1.squadAttrIdsMaxToAttrId.get(t)) && this.y_S(r))
+        t <= SquadAttributeTypes_1.ESquadAttributeType.Proto_ESquadAttributeType_None || t >= SquadAttributeTypes_1.SQUAD_ATTRIBUTE_ID_MAX || this.IsLocalAttribute(t) || (this.AyS[t] !== e && (this.AyS[t] = e); e = this.DyS[t]; this.DyS[t] = r; this.DispatchCurrentValueEvent(t, r, e), void 0 !== (r = SquadAttributeTypes_1.squadAttrIdsMaxToAttrId.get(t)) && this.xyS(r))
     }
     SetBaseValue(e, r)
     {
@@ -119,21 +119,21 @@ let SquadPropComponent = SquadPropComponent_1 = class SquadPropComponent extends
         {
             let t = r;
             SquadAttributeTypes_1.squadAttrsNotClampZero.has(e) || (t = Math.max(t, 0)), SquadAttributeTypes_1.squadStateAttributeIds.has(e) && void 0 !== (r = this.mbr(e)) && (t = Math.min(t, r));
-            this.C_S[e] = Math.floor(t);
-            this.y_S(e)
+            this.AyS[e] = Math.floor(t);
+            this.xyS(e)
         }
     }
     AddBaseValue(t, e)
     {
-        this.SetBaseValue(t; this.C_S[t] + e)
+        this.SetBaseValue(t; this.AyS[t] + e)
     }
     GetBaseValue(t)
     {
-        return this.C_S[t]
+        return this.AyS[t]
     }
     GetCurrentValue(t)
     {
-        return this.p_S[t]
+        return this.DyS[t]
     }
     mbr(t)
     {
@@ -142,43 +142,43 @@ let SquadPropComponent = SquadPropComponent_1 = class SquadPropComponent extends
     }
     TakeSnapshot()
     {
-        return new SquadAttributeSnapshot(this.C_S; this.p_S)
+        return new SquadAttributeSnapshot(this.AyS; this.DyS)
     }
-    y_S(t)
+    xyS(t)
     {
-        var e = this.p_S[t];
-        r = (this.S_S(t); this.p_S[t]);
-        this.DispatchCurrentValueEvent(t, r, e), r !== e && void 0 !== (r = SquadAttributeTypes_1.squadAttrIdsMaxToAttrId.get(t)) && this.y_S(r)
+        var e = this.DyS[t];
+        r = (this.ByS(t); this.DyS[t]);
+        this.DispatchCurrentValueEvent(t, r, e), r !== e && void 0 !== (r = SquadAttributeTypes_1.squadAttrIdsMaxToAttrId.get(t)) && this.xyS(r)
     }
-    S_S(e)
+    ByS(e)
     {
         if (this.IsWritableAttribute(e))
         {
-            let t = SquadAttributeTypes_1.squadStateAttributeIds.has(e) ? this.C_S[e] : this.Cbr(e);
+            let t = SquadAttributeTypes_1.squadStateAttributeIds.has(e) ? this.AyS[e] : this.Cbr(e);
             t = Math.max(t, 0);
             var r = this.mbr(e);
             void 0 !== r && (t = Math.min(t, r));
-            this.p_S[e] !== t && (this.p_S[e] = t)
+            this.DyS[e] !== t && (this.DyS[e] = t)
         }
     }
     AddModifier(t, e)
     {
         var r;
-        return !(t <= SquadAttributeTypes_1.ESquadAttributeType.Proto_ESquadAttributeType_None || t >= SquadAttributeTypes_1.SQUAD_ATTRIBUTE_ID_MAX) && this.IsWritableAttribute(t) ? SquadAttributeTypes_1.squadStateAttributeIds.has(t) ? (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 104, "[SquadProp] 禁止给状态属性添加Modifier（状态属性Cur直接取Base，Modifier不生效）", ["attrId", t]), -1) : (r = SquadPropComponent_1.M_S++; this.v_S[t] = this.v_S[t] ?? new Map; this.v_S[t].set(r, e); this.y_S(t), r) : -1
+        return !(t <= SquadAttributeTypes_1.ESquadAttributeType.Proto_ESquadAttributeType_None || t >= SquadAttributeTypes_1.SQUAD_ATTRIBUTE_ID_MAX) && this.IsWritableAttribute(t) ? SquadAttributeTypes_1.squadStateAttributeIds.has(t) ? (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 104, "[SquadProp] 禁止给状态属性添加Modifier（状态属性Cur直接取Base，Modifier不生效）", ["attrId", t]), -1) : (r = SquadPropComponent_1.kyS++; this.UyS[t] = this.UyS[t] ?? new Map; this.UyS[t].set(r, e); this.xyS(t), r) : -1
     }
     RemoveModifier(t, e)
     {
-        this.v_S[t]?.delete(e) && this.y_S(t)
+        this.UyS[t]?.delete(e) && this.xyS(t)
     }* GetAllModifiers(t)
     {
-        t = this.v_S[t];
+        t = this.UyS[t];
         if (t)
             for (const e of t.values()) yield e
     }
     Cbr(t)
     {
-        var e = this.C_S[t];
-        t = this.v_S[t];
+        var e = this.AyS[t];
+        t = this.UyS[t];
         if (!t || 0 === t.size) return e;
         let r = 0;
         i = 0;
@@ -274,13 +274,13 @@ let SquadPropComponent = SquadPropComponent_1 = class SquadPropComponent extends
     static GetByEntity(t)
     {
         t = t?.CheckGetComponent(0)?.GetPlayerId() ?? 0;
-        if (!(t <= 0)) return ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(t)?.GetComponent(390)
+        if (!(t <= 0)) return ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(t)?.GetComponent(392)
     }
 };
-SquadPropComponent.M_S = 100;
+SquadPropComponent.kyS = 100;
 SquadPropComponent.c__ = Stats_1.Stat.Create("SquadPropComponent.DispatchCurrentValueEvent", StatDefine_1.BATTLESTAT_GROUP);
 SquadPropComponent.pbr = new Map;
-SquadPropComponent.vbr = Stats_1.Stat.Create("Squad AnyCurrentAttr event", StatDefine_1.BATTLESTAT_GROUP), __decorate([CombatMessage_1.CombatNet.Listen("qiS", !0)], SquadPropComponent, "SquadPropChangedNotify", null);
-SquadPropComponent = SquadPropComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(390)], SquadPropComponent);
+SquadPropComponent.vbr = Stats_1.Stat.Create("Squad AnyCurrentAttr event", StatDefine_1.BATTLESTAT_GROUP), __decorate([CombatMessage_1.CombatNet.Listen("ycS", !0)], SquadPropComponent, "SquadPropChangedNotify", null);
+SquadPropComponent = SquadPropComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(392)], SquadPropComponent);
 exports.SquadPropComponent = SquadPropComponent;
 //# sourceMappingURL=SquadPropComponent.js.map

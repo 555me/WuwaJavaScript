@@ -17,11 +17,11 @@ class DangoBrawlRewardItem extends GridProxyAbstract_1.GridProxyAbstract
         super(...arguments);
         this.X0g = void 0;
         this.T8e = void 0;
-        this.OyS = !1;
+        this.SBS = !1;
         this.rOe = () =>
         {
             var e = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid;
-            return e.ShowReceivedCallBack = e => this.OyS, e
+            return e.ShowReceivedCallBack = e => this.SBS, e
         };
         this.FVc = () => this.X0g?.()
     }
@@ -43,7 +43,7 @@ this.FVc]]
     {
         var i, t, r;
         s = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetRewardConfigById(e.ConfigId);
-        s && (i = 1 === e.Status; t = 2 === e.Status; r = 0 === e.Status; this.OyS = t, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), s.Title); this.GetText(1).SetText(e.Current + "/" + e.Target); this.T8e?.RefreshByData(ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(s.DropId)); this.T8e?.LateScrollToLeft(0); this.GetText(4)?.SetUIActive(i); this.GetButton(5)?.RootUIComp.SetUIActive(r); this.GetItem(6)?.SetUIActive(r); this.GetItem(7)?.SetUIActive(t))
+        s && (i = 1 === e.Status; t = 2 === e.Status; r = 0 === e.Status; this.SBS = t, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), s.Title); this.GetText(1).SetText(e.Current + "/" + e.Target); this.T8e?.RefreshByData(ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(s.DropId)); this.T8e?.LateScrollToLeft(0); this.GetText(4)?.SetUIActive(i); this.GetButton(5)?.RootUIComp.SetUIActive(r); this.GetItem(6)?.SetUIActive(r); this.GetItem(7)?.SetUIActive(t))
     }
 }
 exports.DangoBrawlRewardItem = DangoBrawlRewardItem;

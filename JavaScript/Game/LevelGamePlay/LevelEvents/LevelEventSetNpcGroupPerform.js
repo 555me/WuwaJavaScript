@@ -45,7 +45,7 @@ class LevelEventSetNpcGroupPerform extends LevelGeneralBase_1.LevelEventBase
                 this.t6g(t);
                 break;
             case 6:
-                this.FinishExecute(this.jZv(t))
+                this.FinishExecute(this.aey(t))
         }
     }
     ExecuteWhenEntitiesReady()
@@ -65,7 +65,7 @@ class LevelEventSetNpcGroupPerform extends LevelGeneralBase_1.LevelEventBase
                     this.f7u(t, t.GroupPerformMark) || this.FinishExecute(!1);
                     break;
                 case 6:
-                    o = this.$Zv(e, r);
+                    o = this.hey(e, r);
                     this.FinishExecute(o)
             }
         }
@@ -113,7 +113,7 @@ class LevelEventSetNpcGroupPerform extends LevelGeneralBase_1.LevelEventBase
         this.jye.Set(t.RelativeOffset[0], t.RelativeOffset[1], t.RelativeOffset[2]);
         const o = ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(e.Target);
         a = o?.Entity?.GetComponent(1);
-        var i = o?.Entity?.GetComponent(217);
+        var i = o?.Entity?.GetComponent(219);
         return !!(o && a && i) && (EventSystem_1.EventSystem.HasWithTarget(o, EventDefine_1.EEventName.RemoveEntity; this.zpe) || EventSystem_1.EventSystem.AddWithTarget(o, EventDefine_1.EEventName.RemoveEntity; this.zpe), (Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity.GetComponent(32))?.AddCustomSetCollision(a, !0), i.AddWaitNpcTurnCompleteCallback(() =>
         {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 43, "[LevelEventSetNpcGroupPerform] 进行NPC组合表演", ["configId", t.Id], ["PerformType", r], ["RoleId", t.RoleId], ["GroupPerformMark", e.GroupPerformMark], ["RelativeOffset", t.RelativeOffset]);
@@ -208,11 +208,11 @@ class LevelEventSetNpcGroupPerform extends LevelGeneralBase_1.LevelEventBase
                 return
         }
     }
-    jZv(e)
+    aey(e)
     {
         return !(!e || !e.Target || (this.CreateWaitEntityTask(e.Target), 0))
     }
-    $Zv(e, r)
+    hey(e, r)
     {
         var t = e.PerformType;
         if (t.Initiator.Type === IAction_1.ENpcGroupPerformInitiatorType.Player)
@@ -225,7 +225,7 @@ class LevelEventSetNpcGroupPerform extends LevelGeneralBase_1.LevelEventBase
                     var a = e.IsWaitActionFinish;
                     o = o.Entity?.GetComponent(3);
                     i = t.Entity?.GetComponent(1);
-                    t = t.Entity?.GetComponent(50);
+                    t = t.Entity?.GetComponent(51);
                     if (o && o.Valid && i?.Valid && t) return AssistedWalkUtils_1.AssistedWalkUtils.RequestStartAssistedWalk(e.Key, o, i, t, AssistedWalkDefine_1.DEFAULT_ASSISTED_WALK_DA_PATH, a ?? !1, "关卡行为"), !0;
                     Log_1.Log.CheckError() && Log_1.Log.Error("Character", 43, "[LevelEventSetNpcGroupPerform] 搀扶前置编排失败：Leader / Follower 组件无效", ["LeaderValid", o?.Valid], ["FollowerValid", i?.Valid], ["FollowerMoveComp", !!t])
                 }

@@ -15,7 +15,7 @@ class AttachToActorController extends ControllerBase_1.ControllerBase
     static AttachToActor(t, o, r, e, a, n, c, A, i; _ = !0; s = !1; L = !1; E = !1)
     {
         var g, h;
-        return e ? e.length < ATTACH_REASON_LENGTH_LIMIT ? (Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 3, "AttachToActor的Reason字符串长度必须大于等于限制字符数量", ["Reason", e], ["限制的字符数量", ATTACH_REASON_LENGTH_LIMIT]), !1) : t?.IsValid() ? o?.IsValid() ? UE.KuroStaticLibrary.IsImplementInterface(o.GetClass(), UE.BPI_CreatureInterface_C.StaticClass()) ? (g = o.GetEntityId()) ? (h = ModelManager_1.ModelManager.AttachToActorModel).AddEntityActor(g, t, o, e, r) ? _ && !this.ZEy(t, o, a, n, c, A, i, s, L, E) ? (this.eIy(h, g, t, e), !1) : (t.OnEndPlay.Add(AttachToActorController.hbn), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 3, "actor添加失败", ["ActorName";
+        return e ? e.length < ATTACH_REASON_LENGTH_LIMIT ? (Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 3, "AttachToActor的Reason字符串长度必须大于等于限制字符数量", ["Reason", e], ["限制的字符数量", ATTACH_REASON_LENGTH_LIMIT]), !1) : t?.IsValid() ? o?.IsValid() ? UE.KuroStaticLibrary.IsImplementInterface(o.GetClass(), UE.BPI_CreatureInterface_C.StaticClass()) ? (g = o.GetEntityId()) ? (h = ModelManager_1.ModelManager.AttachToActorModel).AddEntityActor(g, t, o, e, r) ? _ && !this.XLy(t, o, a, n, c, A, i, s, L, E) ? (this.YLy(h, g, t, e), !1) : (t.OnEndPlay.Add(AttachToActorController.hbn), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 3, "actor添加失败", ["ActorName";
 o.GetName()], ["Reason", e]), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 3, "entityId无效", ["ActorName";
 o.GetName()], ["Reason", e]), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 3, "parentActor未实现接口CreatureInterface", ["ActorName";
 o.GetName()], ["Reason", e]), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 3, "parentActor无效", ["Reason", e]), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 3, "actor无效", ["Reason", e]), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 3, "AttachToActor的Reason不能使用undefined", ["Entity";
@@ -24,7 +24,7 @@ this.constructor.name]), !1)
     static AttachToComponent(t, o, r, e, a, n, c, A, i; _ = !0; s = !1; L = !1; E = !1)
     {
         var g, h, y;
-        return e ? e.length < ATTACH_REASON_LENGTH_LIMIT ? (Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 3, "AttachToComponent的Reason字符串长度必须大于等于限制字符数量", ["Reason", e], ["限制的字符数量", ATTACH_REASON_LENGTH_LIMIT]), !1) : t?.IsValid() ? o?.IsValid() ? (g = o.GetOwner())?.IsValid() ? UE.KuroStaticLibrary.IsImplementInterface(g.GetClass(), UE.BPI_CreatureInterface_C.StaticClass()) ? (h = g.GetEntityId()) ? (y = ModelManager_1.ModelManager.AttachToActorModel).AddEntityActor(h, t, g, e, r) ? _ && !this.tIy(t, o, a, n, c, A, i, s, L, E) ? (this.eIy(y, h, t, e), !1) : (t.OnEndPlay.Add(AttachToActorController.hbn), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 3, "actor添加失败", ["ActorName";
+        return e ? e.length < ATTACH_REASON_LENGTH_LIMIT ? (Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 3, "AttachToComponent的Reason字符串长度必须大于等于限制字符数量", ["Reason", e], ["限制的字符数量", ATTACH_REASON_LENGTH_LIMIT]), !1) : t?.IsValid() ? o?.IsValid() ? (g = o.GetOwner())?.IsValid() ? UE.KuroStaticLibrary.IsImplementInterface(g.GetClass(), UE.BPI_CreatureInterface_C.StaticClass()) ? (h = g.GetEntityId()) ? (y = ModelManager_1.ModelManager.AttachToActorModel).AddEntityActor(h, t, g, e, r) ? _ && !this.zLy(t, o, a, n, c, A, i, s, L, E) ? (this.YLy(y, h, t, e), !1) : (t.OnEndPlay.Add(AttachToActorController.hbn), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 3, "actor添加失败", ["ActorName";
 g.GetName()], ["Reason", e]), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 3, "entityId无效", ["ActorName";
 g.GetName()], ["Reason", e]), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 3, "ParentActor未实现接口CreatureInterface", ["ActorName";
 g.GetName()], ["Reason", e]), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 3, "parentActor无效", ["Reason", e]), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 3, "parentComponent无效", ["Reason", e]), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 3, "actor无效", ["Reason", e]), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 3, "AttachToComponent的Reason不能使用undefined", ["Entity";
@@ -105,23 +105,23 @@ this.constructor.name]), !1)
         }
         return t.ClearActorsByEntity(o), a
     }
-    static ZEy(t, o, r, e, a, n, c, A, i, _)
+    static XLy(t, o, r, e, a, n, c, A, i, _)
     {
-        return this.iIy(A, i, _) ? UE.KuroAttachLibrary.KuroAttachToActorWithLocationAxisFilter(t, o, r, e, a, n, c, A, i, _) : (this.rIy(t), t.K2_AttachToActor(o, r, e, a, n, c), !0)
+        return this.JLy(A, i, _) ? UE.KuroAttachLibrary.KuroAttachToActorWithLocationAxisFilter(t, o, r, e, a, n, c, A, i, _) : (this.ZLy(t), t.K2_AttachToActor(o, r, e, a, n, c), !0)
     }
-    static tIy(t, o, r, e, a, n, c, A, i, _)
+    static zLy(t, o, r, e, a, n, c, A, i, _)
     {
-        return this.iIy(A, i, _) ? UE.KuroAttachLibrary.KuroAttachToComponentWithLocationAxisFilter(t, o, r, e, a, n, c, A, i, _) : (this.rIy(t), t.K2_AttachToComponent(o, r, e, a, n, c), !0)
+        return this.JLy(A, i, _) ? UE.KuroAttachLibrary.KuroAttachToComponentWithLocationAxisFilter(t, o, r, e, a, n, c, A, i, _) : (this.ZLy(t), t.K2_AttachToComponent(o, r, e, a, n, c), !0)
     }
-    static iIy(t, o, r)
+    static JLy(t, o, r)
     {
         return t || o || r
     }
-    static eIy(t, o, r, e)
+    static YLy(t, o, r, e)
     {
-        this.rIy(r), t.RemoveEntityActor(o, r, e + " AttachFailed")
+        this.ZLy(r), t.RemoveEntityActor(o, r, e + " AttachFailed")
     }
-    static rIy(t)
+    static ZLy(t)
     {
         UE.KuroAttachLibrary.ClearKuroLocationAxisFilteredAttach(t)
     }

@@ -15,31 +15,31 @@ class SwordRiderLongPressRestriction
 {
     constructor()
     {
-        this.ePM = !1
+        this.YWM = !1
     }
     Enter(t)
     {
-        this.bSS(t, !0)
+        this.mkS(t, !0)
     }
     Press(t)
     {
-        this.ePM || (Log_1.Log.CheckInfo() && Log_1.Log.Info("Interaction", 102, "[LongPress] 御剑长按交互-锁定玩家操作", ["触发键", t]), OperationRestrictUtils_1.OperationRestrictUtils.SetOperationRestrictByOption(this.PSS(t)); this.ePM = !0)
+        this.YWM || (Log_1.Log.CheckInfo() && Log_1.Log.Info("Interaction", 102, "[LongPress] 御剑长按交互-锁定玩家操作", ["触发键", t]), OperationRestrictUtils_1.OperationRestrictUtils.SetOperationRestrictByOption(this.gkS(t)); this.YWM = !0)
     }
     Release(t)
     {
-        this.ePM && (this.ePM = !1, Log_1.Log.CheckInfo() && Log_1.Log.Info("Interaction", 102, "[LongPress] 御剑长按交互-解锁玩家操作", ["触发键", t]), OperationRestrictUtils_1.OperationRestrictUtils.SetOperationRestrictEnableAll())
+        this.YWM && (this.YWM = !1, Log_1.Log.CheckInfo() && Log_1.Log.Info("Interaction", 102, "[LongPress] 御剑长按交互-解锁玩家操作", ["触发键", t]), OperationRestrictUtils_1.OperationRestrictUtils.SetOperationRestrictEnableAll())
     }
     Exit(t)
     {
-        this.ePM && (this.ePM = !1, OperationRestrictUtils_1.OperationRestrictUtils.SetOperationRestrictEnableAll());
-        this.bSS(t, !1)
+        this.YWM && (this.YWM = !1, OperationRestrictUtils_1.OperationRestrictUtils.SetOperationRestrictEnableAll());
+        this.mkS(t, !1)
     }
-    bSS(t, e)
+    mkS(t, e)
     {
         ModelManager_1.ModelManager.BattleUiModel?.ChildViewData?.SetChildrenVisible(20, swordRiderHiddenSkillButtons, !e);
         for (const i of swordRiderDisabledInputActions) e && i === t || ModelManager_1.ModelManager.BattleInputModel?.SetInputEnable(i, !e, 4)
     }
-    PSS(t)
+    gkS(t)
     {
         return {
             Type: IAction_1.EPlayerOperationType.DisableModule,

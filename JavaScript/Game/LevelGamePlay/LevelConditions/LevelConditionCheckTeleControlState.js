@@ -15,7 +15,7 @@ class LevelConditionCheckTeleControlState extends LevelGeneralBase_1.LevelCondit
         var n = e;
         e = void 0;
         if (!(e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(n.EntityId))?.Valid) return !1;
-        e = e.Entity.GetComponent(174);
+        e = e.Entity.GetComponent(175);
         if (!e) return !1;
         let o = !1;
         switch (e.GetState())

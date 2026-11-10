@@ -28,59 +28,59 @@ class PhotoEnvironmentPanel extends PhotoDetailPanelBase_1.PhotoDetailPanelBase
     constructor()
     {
         super(...arguments);
-        this.EzS = void 0;
-        this.fJS = void 0;
-        this.CJS = void 0;
-        this.pJS = void 0;
-        this.vJS = void 0;
-        this.yJS = void 0;
-        this.SJS = void 0;
-        this.MJS = [];
-        this.EJS = [];
-        this.IJS = [];
+        this.QmM = void 0;
+        this.NgM = void 0;
+        this.VgM = void 0;
+        this.HgM = void 0;
+        this.jgM = void 0;
+        this.$gM = void 0;
+        this.WgM = void 0;
+        this.KgM = [];
+        this.QgM = [];
+        this.XgM = [];
         this.lBv = !1;
         this.fUf = () =>
         {
             this.lBv && (this.lBv = !1; this.GetScrollViewWithScrollbar(1)?.ScrollToEnd())
         };
-        this.TJS = t =>
+        this.YgM = t =>
         {
-            t < 0 || t >= this.MJS.length || (this.fJS?.SelectGridProxy(t); t = this.MJS[t]; this.ViewModel.CurrentWeatherId = t.WeatherId; this.wJS()?.SelectWeather(t.WeatherId, t.IsDefault))
+            t < 0 || t >= this.KgM.length || (this.NgM?.SelectGridProxy(t); t = this.KgM[t]; this.ViewModel.CurrentWeatherId = t.WeatherId; this.JgM()?.SelectWeather(t.WeatherId, t.IsDefault))
         };
-        this.RJS = t =>
+        this.zgM = t =>
         {
             var e, i;
-            t < 0 || t >= this.EJS.length || (this.CJS?.SelectGridProxy(t); e = (t = this.EJS[t]).IsDefault; this.GetItem(5)?.SetUIActive(!e); i = this.wJS()?.SelectWind(t.Id, t.Direction, t.DefaultStrength, e) ?? t.DefaultStrength; this.ViewModel.CurrentWindId = t.Id; this.ViewModel.CurrentWindStrength = e ? 0 : Math.trunc(i), e) || (this.yJS?.SetStrength(i, t.DefaultStrength); this.lBv = !0)
+            t < 0 || t >= this.QgM.length || (this.VgM?.SelectGridProxy(t); e = (t = this.QgM[t]).IsDefault; this.GetItem(5)?.SetUIActive(!e); i = this.JgM()?.SelectWind(t.Id, t.Direction, t.DefaultStrength, e) ?? t.DefaultStrength; this.ViewModel.CurrentWindId = t.Id; this.ViewModel.CurrentWindStrength = e ? 0 : Math.trunc(i), e) || (this.$gM?.SetStrength(i, t.DefaultStrength); this.lBv = !0)
         };
-        this.LJS = t =>
+        this.ZgM = t =>
         {
-            this.wJS()?.SetWindStrength(Math.trunc(t));
+            this.JgM()?.SetWindStrength(Math.trunc(t));
             this.ViewModel.CurrentWindStrength = Math.trunc(t)
         };
-        this.PJS = t =>
+        this.efM = t =>
         {
-            this.wJS()?.SetAtmosphereStrength(Math.trunc(t));
+            this.JgM()?.SetAtmosphereStrength(Math.trunc(t));
             this.ViewModel.CurrentAtmosphereStrength = Math.trunc(t)
         };
-        this.bJS = t =>
+        this.tfM = t =>
         {
             var e, i;
-            t < 0 || t >= this.IJS.length || (this.pJS?.SelectGridProxy(t); e = (t = this.IJS[t]).IsDefault; this.GetItem(15)?.SetUIActive(e); this.GetItem(14)?.SetUIActive(!e); i = this.wJS()?.SelectAtmosphere(t.Id, t.EffectType, t.DefaultStrength, e) ?? t.DefaultStrength; this.ViewModel.CurrentAtmosphereId = t.Id; this.ViewModel.CurrentAtmosphereStrength = e ? 0 : Math.trunc(i), e) || this.SJS?.SetStrength(i, t.DefaultStrength)
+            t < 0 || t >= this.XgM.length || (this.HgM?.SelectGridProxy(t); e = (t = this.XgM[t]).IsDefault; this.GetItem(15)?.SetUIActive(e); this.GetItem(14)?.SetUIActive(!e); i = this.JgM()?.SelectAtmosphere(t.Id, t.EffectType, t.DefaultStrength, e) ?? t.DefaultStrength; this.ViewModel.CurrentAtmosphereId = t.Id; this.ViewModel.CurrentAtmosphereStrength = e ? 0 : Math.trunc(i), e) || this.WgM?.SetStrength(i, t.DefaultStrength)
         };
-        this.DJS = () =>
+        this.ifM = () =>
         {
             var t = new PhotoWeatherItem_1.PhotoWeatherItem;
-            return t.OnWeatherClick = this.TJS, t
+            return t.OnWeatherClick = this.YgM, t
         };
-        this.AJS = () =>
+        this.rfM = () =>
         {
             var t = new PhotoWindItem_1.PhotoWindItem;
-            return t.OnWindClick = this.RJS, t
+            return t.OnWindClick = this.zgM, t
         };
-        this.UJS = () =>
+        this.ofM = () =>
         {
             var t = new PhotoAtmosphereItem_1.PhotoAtmosphereItem;
-            return t.OnAtmosphereClick = this.bJS, t
+            return t.OnAtmosphereClick = this.tfM, t
         }
     }
     OnRegisterComponent()
@@ -97,33 +97,33 @@ class PhotoEnvironmentPanel extends PhotoDetailPanelBase_1.PhotoDetailPanelBase
     }
     async OnBeforeStartAsync()
     {
-        this.EzS = new PhotoSubTabPanel_1.PhotoSubTabPanel;
-        this.EzS.OnSubTabClick = t =>
+        this.QmM = new PhotoSubTabPanel_1.PhotoSubTabPanel;
+        this.QmM.OnSubTabClick = t =>
         {
-            this.NzS(t)
+            this.cgM(t)
         };
-        this.fJS = new GenericLayout_1.GenericLayout(this.GetGridLayout(3); this.DJS);
-        this.CJS = new GenericLayout_1.GenericLayout(this.GetGridLayout(4); this.AJS);
-        this.pJS = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(7); this.GetItem(8).GetOwner(); this.UJS);
-        this.vJS = new PhotoTimeSetItem_1.PhotoTimeSetItem;
-        this.yJS = new PhotoEnvStrengthItem_1.PhotoEnvStrengthItem;
-        this.SJS = new PhotoEnvStrengthItem_1.PhotoEnvStrengthItem;
-        this.yJS.OnStrengthChanged = this.LJS;
-        this.SJS.OnStrengthChanged = this.PJS, await Promise.all([this.EzS.CreateThenShowByActorAsync(this.GetItem(0).GetOwner());
-this.vJS.CreateThenShowByActorAsync(this.GetItem(2).GetOwner());
-this.yJS.CreateThenShowByActorAsync(this.GetItem(5).GetOwner());
-this.SJS.CreateThenShowByActorAsync(this.GetItem(9).GetOwner())]);
-        this.GetScrollViewWithScrollbar(1)?.OnLateUpdate.Bind(this.fUf), await this.VzS()
+        this.NgM = new GenericLayout_1.GenericLayout(this.GetGridLayout(3); this.ifM);
+        this.VgM = new GenericLayout_1.GenericLayout(this.GetGridLayout(4); this.rfM);
+        this.HgM = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(7); this.GetItem(8).GetOwner(); this.ofM);
+        this.jgM = new PhotoTimeSetItem_1.PhotoTimeSetItem;
+        this.$gM = new PhotoEnvStrengthItem_1.PhotoEnvStrengthItem;
+        this.WgM = new PhotoEnvStrengthItem_1.PhotoEnvStrengthItem;
+        this.$gM.OnStrengthChanged = this.ZgM;
+        this.WgM.OnStrengthChanged = this.efM, await Promise.all([this.QmM.CreateThenShowByActorAsync(this.GetItem(0).GetOwner());
+this.jgM.CreateThenShowByActorAsync(this.GetItem(2).GetOwner());
+this.$gM.CreateThenShowByActorAsync(this.GetItem(5).GetOwner());
+this.WgM.CreateThenShowByActorAsync(this.GetItem(9).GetOwner())]);
+        this.GetScrollViewWithScrollbar(1)?.OnLateUpdate.Bind(this.fUf), await this.dgM()
     }
     RefreshDetail()
     {
-        this.vJS?.Refresh()
+        this.jgM?.Refresh()
     }
     OnBeforeDestroy()
     {
         this.GetScrollViewWithScrollbar(1)?.OnLateUpdate.Unbind(), super.OnBeforeDestroy()
     }
-    async VzS()
+    async dgM()
     {
         var t = [];
         e = ConfigManager_1.ConfigManager.PhotographConfig.GetPhotoTabConfigByType(4);
@@ -133,30 +133,30 @@ this.SJS.CreateThenShowByActorAsync(this.GetItem(9).GetOwner())]);
                 var i = ConfigManager_1.ConfigManager.PhotographConfig.GetPhotoSubTabConfigById(h);
                 i && t.push(i)
             }
-        await this.EzS.RefreshByDataAsync(t, !0), 0 < t.length && this.NzS(t[0], !1)
+        await this.QmM.RefreshByDataAsync(t, !0), 0 < t.length && this.cgM(t[0], !1)
     }
-    BJS(t)
+    nfM(t)
     {
         t = 1 === t;
         this.GetScrollViewWithScrollbar(1)?.RootUIComp.SetUIActive(t);
-        this.GetItem(6)?.SetUIActive(!t), t ? (this.xJS(); this.kJS()) : this.GJS()
+        this.GetItem(6)?.SetUIActive(!t), t ? (this.sfM(); this.afM()) : this.hfM()
     }
-    async xJS()
+    async sfM()
     {
-        0 === this.MJS.length && (this.MJS = this.OJS()), await this.fJS.RefreshByDataAsync(this.MJS, !0);
-        this.qJS()
+        0 === this.KgM.length && (this.KgM = this.lfM()), await this.NgM.RefreshByDataAsync(this.KgM, !0);
+        this._fM()
     }
-    qJS()
+    _fM()
     {
-        if (0 !== this.MJS.length)
+        if (0 !== this.KgM.length)
         {
-            const e = this.wJS()?.GetCurrentWeatherId() ?? 0;
-            let t = 0 < e ? this.MJS.findIndex(t => t.WeatherId === e) : -1;
-            t < 0 && (t = this.MJS.findIndex(t => t.IsDefault));
-            this.fJS?.SelectGridProxy(0 <= t ? t : 0)
+            const e = this.JgM()?.GetCurrentWeatherId() ?? 0;
+            let t = 0 < e ? this.KgM.findIndex(t => t.WeatherId === e) : -1;
+            t < 0 && (t = this.KgM.findIndex(t => t.IsDefault));
+            this.NgM?.SelectGridProxy(0 <= t ? t : 0)
         }
     }
-    OJS()
+    lfM()
     {
         var t = [new PhotoWeatherData_1.PhotoWeatherData];
         e = ModelManager_1.ModelManager.AreaModel.AreaInfo;
@@ -172,47 +172,47 @@ this.SJS.CreateThenShowByActorAsync(this.GetItem(9).GetOwner())]);
         }
         return t
     }
-    async kJS()
+    async afM()
     {
-        this.EJS = [...PhotoWindDirectionAll_1.configPhotoWindDirectionAll.GetConfigList() ?? []];
-        this.EJS.sort((t, e) => t.Id - e.Id), await this.CJS.RefreshByDataAsync(this.EJS, !0);
-        this.FJS()
+        this.QgM = [...PhotoWindDirectionAll_1.configPhotoWindDirectionAll.GetConfigList() ?? []];
+        this.QgM.sort((t, e) => t.Id - e.Id), await this.VgM.RefreshByDataAsync(this.QgM, !0);
+        this.ufM()
     }
-    FJS()
+    ufM()
     {
-        if (0 !== this.EJS.length)
+        if (0 !== this.QgM.length)
         {
-            const e = this.wJS()?.GetCurrentWindId() ?? 0;
-            let t = 0 < e ? this.EJS.findIndex(t => t.Id === e) : -1;
-            t < 0 && (t = this.EJS.findIndex(t => t.IsDefault));
-            this.RJS(0 <= t ? t : 0)
+            const e = this.JgM()?.GetCurrentWindId() ?? 0;
+            let t = 0 < e ? this.QgM.findIndex(t => t.Id === e) : -1;
+            t < 0 && (t = this.QgM.findIndex(t => t.IsDefault));
+            this.zgM(0 <= t ? t : 0)
         }
     }
-    wJS()
+    JgM()
     {
         return PhotographController_1.PhotographController.GetPhotoCameraComponent(8)
     }
-    async GJS()
+    async hfM()
     {
-        this.IJS = [...PhotoAtmosphereAll_1.configPhotoAtmosphereAll.GetConfigList() ?? []];
-        this.IJS.sort((t, e) => t.Id - e.Id), await this.pJS.RefreshByDataAsync(this.IJS, !1, !0);
-        this.NJS()
+        this.XgM = [...PhotoAtmosphereAll_1.configPhotoAtmosphereAll.GetConfigList() ?? []];
+        this.XgM.sort((t, e) => t.Id - e.Id), await this.HgM.RefreshByDataAsync(this.XgM, !1, !0);
+        this.cfM()
     }
-    NJS()
+    cfM()
     {
-        if (0 !== this.IJS.length)
+        if (0 !== this.XgM.length)
         {
-            const e = this.wJS()?.GetCurrentAtmosphereId() ?? 0;
-            let t = 0 < e ? this.IJS.findIndex(t => t.Id === e) : -1;
-            t < 0 && (t = this.IJS.findIndex(t => t.IsDefault));
-            this.bJS(0 <= t ? t : 0)
+            const e = this.JgM()?.GetCurrentAtmosphereId() ?? 0;
+            let t = 0 < e ? this.XgM.findIndex(t => t.Id === e) : -1;
+            t < 0 && (t = this.XgM.findIndex(t => t.IsDefault));
+            this.tfM(0 <= t ? t : 0)
         }
     }
-    NzS(t; e = !0)
+    cgM(t; e = !0)
     {
-        this.EzS?.SelectByKey(t.Id);
+        this.QmM?.SelectByKey(t.Id);
         this.SetSubTabId(t.Id, e);
-        this.BJS(t.Type)
+        this.nfM(t.Type)
     }
 }
 exports.PhotoEnvironmentPanel = PhotoEnvironmentPanel;

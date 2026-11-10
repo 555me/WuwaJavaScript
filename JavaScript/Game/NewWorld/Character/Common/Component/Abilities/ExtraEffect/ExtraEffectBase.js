@@ -13,7 +13,7 @@ Macro_1 = require("../../../../../../../Core/Preprocessor/Macro");
 RandomSystem_1 = require("../../../../../../../Core/Random/RandomSystem");
 GameplayTagUtils_1 = require("../../../../../../../Core/Utils/GameplayTagUtils");
 ModelManager_1 = require("../../../../../../Manager/ModelManager");
-PhantomUtil_1 = require("../../../../../../Module/Phantom/PhantomUtil");
+SummonedEntityUtil_1 = require("../../../../../../Module/Phantom/SummonedEntityUtil");
 CombatLog_1 = require("../../../../../../Utils/CombatLog");
 CampUtils_1 = require("../../../Blueprint/Utils/CampUtils");
 ActiveBuffConfigs_1 = require("../Buff/ActiveBuffConfigs");
@@ -40,7 +40,7 @@ class BuffEffectBase
     }
     get InstigatorBuffComponent()
     {
-        return this.InstigatorEntity?.Entity?.CheckGetComponent(192)
+        return this.InstigatorEntity?.Entity?.CheckGetComponent(193)
     }
     get OpponentEntity()
     {
@@ -48,7 +48,7 @@ class BuffEffectBase
     }
     get OpponentBuffComponent()
     {
-        return this.OpponentEntity?.CheckGetComponent(192)
+        return this.OpponentEntity?.CheckGetComponent(193)
     }
     get OwnerEntity()
     {
@@ -72,13 +72,13 @@ class BuffEffectBase
     }
     IsPlayerBuff()
     {
-        return (0, RegisterComponent_1.isComponentInstance)(this.OwnerBuffComponent, 219)
+        return (0, RegisterComponent_1.isComponentInstance)(this.OwnerBuffComponent, 221)
     }
     InitParameters(t)
     {}
-    OnBuffStackOverflow(t, e, r, s)
+    OnBuffStackOverflow(t, e, r, i)
     {
-        this.DoBuffStackOverflow(e, r, s)
+        this.DoBuffStackOverflow(e, r, i)
     }
     DoBuffStackOverflow(t, e, r)
     {}
@@ -135,17 +135,17 @@ class BuffEffectBase
                 return e.DamageTypes.includes(r.DamageType ?? -1);
             case 17:
             {
-                const i = r.DamageSubTypes ?? [];
+                const s = r.DamageSubTypes ?? [];
                 switch (e.IncludeType)
                 {
                     case 1:
-                        return e.DamageSubTypes.every(t => i.includes(t));
+                        return e.DamageSubTypes.every(t => s.includes(t));
                     case 3:
-                        return e.DamageSubTypes.every(t => !i.includes(t));
+                        return e.DamageSubTypes.every(t => !s.includes(t));
                     case 2:
-                        return e.DamageSubTypes.some(t => !i.includes(t));
+                        return e.DamageSubTypes.some(t => !s.includes(t));
                     default:
-                        return e.DamageSubTypes.some(t => i.includes(t))
+                        return e.DamageSubTypes.some(t => s.includes(t))
                 }
             }
             case 13:
@@ -155,7 +155,7 @@ class BuffEffectBase
                 t = this.eXo(e.RequireTargetType);
                 return (t && t.GetBuffTotalStackById(e.BuffId) >= e.MinStack && t.GetBuffTotalStackById(e.BuffId) <= e.MaxStack) ?? !1;
             case 15:
-                return (PhantomUtil_1.PhantomUtil.GetSummonedEntity(this.eXo(e.RequireTargetType).GetEntity(), e.SummonType, e.SummonIndex)?.Entity?.CheckGetComponent(225))?.HasAnyTag(e.RequireTagContainer) === e.IsExist;
+                return ((0, SummonedEntityUtil_1.getSummonedEntity)(this.eXo(e.RequireTargetType).GetEntity(), e.SummonType, e.SummonIndex)?.Entity?.CheckGetComponent(227))?.HasAnyTag(e.RequireTagContainer) === e.IsExist;
             case 16:
                 return e.CalculationTypes.includes(r.CalculateType ?? -1);
             case 18:
@@ -167,8 +167,8 @@ class BuffEffectBase
                 return e.ChangeWeaknessType === r.ChangeWeaknessType;
             case 21:
                 var t = this.eXo(e.RequireTargetType1)?.GetEntity()?.GetComponent(0)?.GetEntityCamp();
-                s = this.eXo(e.RequireTargetType2)?.GetEntity()?.GetComponent(0)?.GetEntityCamp();
-                return e.Relationship === CampUtils_1.CampUtils.GetCampRelationship(t, s);
+                i = this.eXo(e.RequireTargetType2)?.GetEntity()?.GetComponent(0)?.GetEntityCamp();
+                return e.Relationship === CampUtils_1.CampUtils.GetCampRelationship(t, i);
             default:
                 return !0
         }
@@ -191,15 +191,15 @@ class BuffEffectBase
 }
 class BuffEffect extends(exports.BuffEffectBase = BuffEffectBase)
 {
-    constructor(t, e, r, s, i)
+    constructor(t, e, r, i, s)
     {
         super(r);
         this.ActiveHandleId = t;
         this.Index = e;
         this.Timeout = 0;
         this.ExecuteContext = void 0;
-        r = (this.OwnerBuffComponent = s).GetBuffByHandle(t);
-        r && (this.Level = r.Level; this.ServerId = r.ServerId; this.BuffId = r.Id, i) && (this.InstigatorEntityId = i.Entity.Id)
+        r = (this.OwnerBuffComponent = i).GetBuffByHandle(t);
+        r && (this.Level = r.Level; this.ServerId = r.ServerId; this.BuffId = r.Id, s) && (this.InstigatorEntityId = s.Entity.Id)
     }
     get RemainCd()
     {
@@ -217,9 +217,9 @@ class BuffEffect extends(exports.BuffEffectBase = BuffEffectBase)
     {
         return this.OwnerBuffComponent.GetPendingBuffByHandle(this.ActiveHandleId)
     }
-    static Create(t, e, r, s, i, n)
+    static Create(t, e, r, i, s, n)
     {
-        t = new this(t, e, r, s, i);
+        t = new this(t, e, r, i, s);
         return n && t.InitParameters(n), t
     }
     OnCreated()

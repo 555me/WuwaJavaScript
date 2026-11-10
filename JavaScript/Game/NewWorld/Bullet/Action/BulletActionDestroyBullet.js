@@ -29,7 +29,7 @@ class BulletActionDestroyBullet extends BulletActionBase_1.BulletActionBase
         for ([e, l] of t.HitTimeScaleEntityMap.entries())
         {
             var i = ModelManager_1.ModelManager.CharacterModel?.GetHandle(e);
-            i?.Valid && i.Entity.GetComponent(139)?.RemoveTimeScale(l)
+            i?.Valid && i.Entity.GetComponent(140)?.RemoveTimeScale(l)
         }
         t.HitTimeScaleEntityMap.clear();
         for (const s of t.LastArrayHitActorData) s.IsValidHit && BulletCollisionUtil_1.BulletCollisionUtil.EntityLeave(this.BulletInfo, s)

@@ -160,9 +160,9 @@ class ServerNotifyAssistant extends ControllerAssistantBase_1.ControllerAssistan
                         UiManager_1.UiManager.OpenView("MotorRaceSettlementView", r);
                         break;
                     case Protocol_1.Aki.Protocol.tw_.Proto_GiantSystem:
-                        var r = t.gAy;
+                        var r = t.Nqy;
                         r ? (r = {
-                            EcoType: r.PMy,
+                            EcoType: r.uby,
                             IncId: t.w5n
                         }, UiManager_1.UiManager.OpenView("GiantSystemCollectView", r)) : Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 19, "ActionOpenSystemBoardNotify:打开巨人交付界面时，服务端下发参数为空")
                 }
@@ -173,11 +173,11 @@ class ServerNotifyAssistant extends ControllerAssistantBase_1.ControllerAssistan
     {}
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(18896; this.X$t), Net_1.Net.Register(27949; this.$$t), Net_1.Net.Register(20398; this.Y$t), Net_1.Net.Register(29964; this.J$t), Net_1.Net.Register(29608; this.z$t), Net_1.Net.Register(20660; this.Z$t), Net_1.Net.Register(27231; this.eYt), Net_1.Net.Register(28030; this.iYt), Net_1.Net.Register(17997; this.oYt), Net_1.Net.Register(27985; this.rYt), Net_1.Net.Register(27847; this.nYt), Net_1.Net.Register(16961; this.sYt), Net_1.Net.Register(28172; this.uMa), Net_1.Net.Register(15053; this.Ahl)
+        Net_1.Net.Register(23007; this.X$t), Net_1.Net.Register(21488; this.$$t), Net_1.Net.Register(22070; this.Y$t), Net_1.Net.Register(18266; this.J$t), Net_1.Net.Register(26088; this.z$t), Net_1.Net.Register(26092; this.Z$t), Net_1.Net.Register(29172; this.eYt), Net_1.Net.Register(27863; this.iYt), Net_1.Net.Register(25834; this.oYt), Net_1.Net.Register(16786; this.rYt), Net_1.Net.Register(28831; this.nYt), Net_1.Net.Register(20792; this.sYt), Net_1.Net.Register(21125; this.uMa), Net_1.Net.Register(27925; this.Ahl)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(18896), Net_1.Net.UnRegister(27949), Net_1.Net.UnRegister(20398), Net_1.Net.UnRegister(29964), Net_1.Net.UnRegister(20660), Net_1.Net.UnRegister(27231), Net_1.Net.UnRegister(28030), Net_1.Net.UnRegister(17997), Net_1.Net.UnRegister(27985), Net_1.Net.UnRegister(27847), Net_1.Net.UnRegister(16961), Net_1.Net.UnRegister(28172), Net_1.Net.UnRegister(15053)
+        Net_1.Net.UnRegister(23007), Net_1.Net.UnRegister(21488), Net_1.Net.UnRegister(22070), Net_1.Net.UnRegister(18266), Net_1.Net.UnRegister(26092), Net_1.Net.UnRegister(29172), Net_1.Net.UnRegister(27863), Net_1.Net.UnRegister(25834), Net_1.Net.UnRegister(16786), Net_1.Net.UnRegister(28831), Net_1.Net.UnRegister(20792), Net_1.Net.UnRegister(21125), Net_1.Net.UnRegister(27925)
     }
     OpenSystemBoardResultRequest(e, o)
     {
@@ -188,9 +188,9 @@ class ServerNotifyAssistant extends ControllerAssistantBase_1.ControllerAssistan
             j7n: e,
             w5n: o
         });
-        Net_1.Net.Call(20900, r; e =>
+        Net_1.Net.Call(24936, r; e =>
         {
-            e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 17436, void 0, !1)
+            e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 23490, void 0, !1)
         })
     }
 }

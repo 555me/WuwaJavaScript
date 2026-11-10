@@ -60,6 +60,10 @@ class ElementInfo
     {
         return this.elementchangetexture()
     }
+    get ElementChangeColor()
+    {
+        return this.elementchangecolor()
+    }
     get ElementEffectColor()
     {
         return this.elementeffectcolor()
@@ -119,6 +123,22 @@ class ElementInfo
     get AudioEvent()
     {
         return this.audioevent()
+    }
+    get ItemTexture()
+    {
+        return this.itemtexture()
+    }
+    get ElementChangeLineColor()
+    {
+        return this.elementchangelinecolor()
+    }
+    get ElementChangeMainLineColor()
+    {
+        return this.elementchangemainlinecolor()
+    }
+    get ElementChangeIconBgColor()
+    {
+        return this.elementchangeiconbgcolor()
     }
     __init(t, e)
     {
@@ -200,93 +220,123 @@ class ElementInfo
         e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    elementeffectcolor(t)
+    elementchangecolor(t)
     {
         var e = this.J7.__offset(this.z7, 28);
         e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    elementcolor(t)
+    elementeffectcolor(t)
     {
         var e = this.J7.__offset(this.z7, 30);
         e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    skilltreeeffectcolor(t)
+    elementcolor(t)
     {
         var e = this.J7.__offset(this.z7, 32);
         e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    skilltreeiconcolor(t)
+    skilltreeeffectcolor(t)
     {
         var e = this.J7.__offset(this.z7, 34);
         e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    skilltreelinecolor(t)
+    skilltreeiconcolor(t)
     {
         var e = this.J7.__offset(this.z7, 36);
         e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    effect(t)
+    skilltreelinecolor(t)
     {
         var e = this.J7.__offset(this.z7, 38);
         e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    effecttexturepath(t)
+    effect(t)
     {
         var e = this.J7.__offset(this.z7, 40);
         e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    gachaelementbgspritepath(t)
+    effecttexturepath(t)
     {
         var e = this.J7.__offset(this.z7, 42);
         e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    gachaspritepath(t)
+    gachaelementbgspritepath(t)
     {
         var e = this.J7.__offset(this.z7, 44);
         e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    ultimateskillcolor(t)
+    gachaspritepath(t)
     {
         var e = this.J7.__offset(this.z7, 46);
         e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    skilleffectcolor(t)
+    ultimateskillcolor(t)
     {
         var e = this.J7.__offset(this.z7, 48);
         e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    skillbuttoneffectpath(t)
+    skilleffectcolor(t)
     {
         var e = this.J7.__offset(this.z7, 50);
         e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    elementballeffectpath(t)
+    skillbuttoneffectpath(t)
     {
         var e = this.J7.__offset(this.z7, 52);
         e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    spriteicon1(t)
+    elementballeffectpath(t)
     {
         var e = this.J7.__offset(this.z7, 54);
         e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    audioevent(t)
+    spriteicon1(t)
     {
         var e = this.J7.__offset(this.z7, 56);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+    }
+    audioevent(t)
+    {
+        var e = this.J7.__offset(this.z7, 58);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+    }
+    itemtexture(t)
+    {
+        var e = this.J7.__offset(this.z7, 60);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+    }
+    elementchangelinecolor(t)
+    {
+        var e = this.J7.__offset(this.z7, 62);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+    }
+    elementchangemainlinecolor(t)
+    {
+        var e = this.J7.__offset(this.z7, 64);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+    }
+    elementchangeiconbgcolor(t)
+    {
+        var e = this.J7.__offset(this.z7, 66);
         e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }

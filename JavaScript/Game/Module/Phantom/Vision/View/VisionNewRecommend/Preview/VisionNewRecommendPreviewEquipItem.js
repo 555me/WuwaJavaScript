@@ -47,7 +47,7 @@ class PhantomItem extends UiPanelBase_1.UiPanelBase
         super(...arguments);
         this.$8i = void 0;
         this.bxt = void 0;
-        this.gty = () =>
+        this.Uiy = () =>
         {
             var e, t;
             this.$8i && (e = this.$8i.PhantomId, void 0 !== (t = this.$8i.UniqueId) && 0 < t ? ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemUid(t, e) : ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(e))
@@ -57,7 +57,7 @@ class PhantomItem extends UiPanelBase_1.UiPanelBase
     {
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UISprite], [2, UE.UITexture], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UISprite], [6, UE.UITexture], [7, UE.UIText], [8, UE.UIButtonComponent], [9, UE.UIText]];
         this.BtnBindInfo = [[8;
-this.gty]]
+this.Uiy]]
     }
     async OnBeforeStartAsync()
     {

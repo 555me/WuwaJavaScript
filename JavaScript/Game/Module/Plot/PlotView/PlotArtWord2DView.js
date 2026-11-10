@@ -21,14 +21,14 @@ class PlotArtWord2dView extends UiViewBase_1.UiViewBase
     constructor()
     {
         super(...arguments);
-        this.LrS = [];
+        this.gdS = [];
         this.b2t = void 0;
-        this.wrS = "";
-        this.brS = [];
+        this.fdS = "";
+        this.CdS = [];
         this.xuC = [];
-        this.PrS = -1;
-        this.JvM = !0;
-        this.ZvM = () =>
+        this.pdS = -1;
+        this.xqM = !0;
+        this.kqM = () =>
         {
             this.J9d()
         }
@@ -41,28 +41,28 @@ class PlotArtWord2dView extends UiViewBase_1.UiViewBase
     {
         var e;
         t = this.OpenParam;
-        t?.SequenceName ? (e = (await this.DrS(t.SequenceName))?.MovieScene) ? (this.wrS = t.SequenceName; this.ArS(e), await this.UrS(e)) : Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 75, "[PlotArtWord2dView]Sequence资产加载失败", ["sequenceName", t.SequenceName]) : Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 75, "[PlotArtWord2dView]打开参数未指定SequenceName")
+        t?.SequenceName ? (e = (await this.vdS(t.SequenceName))?.MovieScene) ? (this.fdS = t.SequenceName; this.ydS(e), await this.SdS(e)) : Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 75, "[PlotArtWord2dView]Sequence资产加载失败", ["sequenceName", t.SequenceName]) : Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 75, "[PlotArtWord2dView]打开参数未指定SequenceName")
     }
     OnStart()
     {
-        if (this.wrS)
+        if (this.fdS)
         {
-            var e = this.RootActor?.GetSequencePlayContextOfKey(this.wrS);
+            var e = this.RootActor?.GetSequencePlayContextOfKey(this.fdS);
             if (e)
-                if (e.bIsAsync = !1, e.ExecutePlay(); this.b2t = this.RootActor?.GetSequencePlayerByKey(this.wrS); this.b2t)
+                if (e.bIsAsync = !1, e.ExecutePlay(); this.b2t = this.RootActor?.GetSequencePlayerByKey(this.fdS); this.b2t)
                 {
                     var t = UE.NewArray(UE.Actor);
-                    for (const i of this.brS) t.Add(i.TextActor);
+                    for (const i of this.CdS) t.Add(i.TextActor);
                     this.b2t.SetBinding(i.BindingId, t), t.Empty();
-                    0 < this.brS.length && this.b2t.SequencePlayer?.SetPlaybackPosition(new UE.MovieSceneSequencePlaybackParams(new UE.FrameTime, 0, "", 0, 0)), 0 < this.xuC.length && (this.PrS = 0; this.xrS(this.PrS))
+                    0 < this.CdS.length && this.b2t.SequencePlayer?.SetPlaybackPosition(new UE.MovieSceneSequencePlaybackParams(new UE.FrameTime, 0, "", 0, 0)), 0 < this.xuC.length && (this.pdS = 0; this.MdS(this.pdS))
                 }
             else Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 75, "[PlotArtWord2dView]Sequence播放器分配失败", ["sequenceName";
-this.wrS]);
+this.fdS]);
             else Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 75, "[PlotArtWord2dView]界面上找不到指定Sequence", ["sequenceName";
-this.wrS])
+this.fdS])
         }
     }
-    async DrS(e)
+    async vdS(e)
     {
         if (this.RootActor) return new Promise(t =>
         {
@@ -75,20 +75,20 @@ this.wrS])
     }
     OnAddEventListener()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OpenView; this.ZvM), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView; this.ZvM);
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OpenView; this.kqM), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView; this.kqM);
         this.J9d()
     }
     OnRemoveEventListener()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OpenView; this.ZvM), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView; this.ZvM)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OpenView; this.kqM), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView; this.kqM)
     }
     OnBeforeDestroy()
     {
         this.b2t?.SequencePlayer?.Stop();
-        this.LrS.length = 0;
-        this.brS.length = 0
+        this.gdS.length = 0;
+        this.CdS.length = 0
     }
-    eyM()
+    GqM()
     {
         var e = UiModel_1.UiModel.GetTopView(UiLayerType_1.ELayerType.Normal);
         return !(e && !UiModel_1.UiModel.CanShowPlotViewWhiteList.has(e.Info.Name)) && 0 === UiModel_1.UiModel.PopList.length
@@ -96,15 +96,15 @@ this.wrS])
     J9d()
     {
         var e;
-        t = this.eyM();
-        t !== this.JvM && (e = this.GetItem(0)) && (this.JvM = t; e.SetUIActive(t))
+        t = this.GqM();
+        t !== this.xqM && (e = this.GetItem(0)) && (this.xqM = t; e.SetUIActive(t))
     }
     SwitchToNextMark()
     {
-        this.PrS + 1 >= this.xuC.length ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 75, "[PlotArtWord2dView]已在最后一个循环段, 忽略切换标记信号", ["curIndex";
-this.PrS]) : (this.PrS++; this.xrS(this.PrS))
+        this.pdS + 1 >= this.xuC.length ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 75, "[PlotArtWord2dView]已在最后一个循环段, 忽略切换标记信号", ["curIndex";
+this.pdS]) : (this.pdS++; this.MdS(this.pdS))
     }
-    ArS(e)
+    ydS(e)
     {
         var t = e.MarkedFrames;
         i = [];
@@ -125,7 +125,7 @@ this.PrS]) : (this.PrS++; this.xrS(this.PrS))
             EndLabel: i[e + 1].Label
         })
     }
-    async UrS(e)
+    async SdS(e)
     {
         var t = this.GetItem(0);
         i = this.GetItem(1);
@@ -141,12 +141,12 @@ this.PrS]) : (this.PrS++; this.xrS(this.PrS))
             }
             var n = e.BindingGroups;
             e = FloatingSubtitleLanguageDiffPreprocessor_1.FloatingSubtitleLanguageDiffPreprocessor.GetLayoutTag();
-            a = this.FhM(n, FloatingSubtitleLanguageDiffPreprocessor_1.FLOATING_SUBTITLE_VERTICAL_TAG);
-            l = this.FhM(n, FloatingSubtitleLanguageDiffPreprocessor_1.FLOATING_SUBTITLE_HORIZONTAL_TAG);
+            a = this.aTM(n, FloatingSubtitleLanguageDiffPreprocessor_1.FLOATING_SUBTITLE_VERTICAL_TAG);
+            l = this.aTM(n, FloatingSubtitleLanguageDiffPreprocessor_1.FLOATING_SUBTITLE_HORIZONTAL_TAG);
             for (const f of a) l.has(f) && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 75, "[PlotArtWord2dView]同一绑定同时配置VT和HR标签", ["bindingGuid", f]);
             var _ = e === FloatingSubtitleLanguageDiffPreprocessor_1.FLOATING_SUBTITLE_VERTICAL_TAG ? a : l;
             g = new Set([...a, ...l]);
-            const c = FloatingSubtitleLanguageUtil_1.FloatingSubtitleLanguageUtil.GetScaleMap(this.wrS);
+            const c = FloatingSubtitleLanguageUtil_1.FloatingSubtitleLanguageUtil.GetScaleMap(this.fdS);
             var h = [];
             u = n.GetMaxIndex();
             for (let e = 0; e < u; e++)
@@ -169,12 +169,12 @@ this.PrS]) : (this.PrS++; this.xrS(this.PrS))
                                     {
                                         L = LguiUtil_1.LguiUtil.CopyItem(i, t).GetOwner();
                                         const U = new PlotArtWord2DTextPanel_1.PlotArtWord2dTextPanel;
-                                        this.LrS.push(U), h.push(U.CreateThenShowByActorAsync(L).then(() =>
+                                        this.gdS.push(U), h.push(U.CreateThenShowByActorAsync(L).then(() =>
                                         {
                                             U.SetTextKey(P), U.ApplyLanguageScale(c.get(P) ?? 1), U.ApplySpaceMark();
                                             U.SetTextAlpha(0);
                                             var e = U.GetTextActor();
-                                            e ? this.brS.push(
+                                            e ? this.CdS.push(
                                             {
                                                 BindingId: S,
                                                 TextActor: e
@@ -188,7 +188,7 @@ this.PrS]) : (this.PrS++; this.xrS(this.PrS))
                 } h.length <= 0 ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 75, "[PlotArtWord2dView]Sequence上没有任何有效BindingTag") : await Promise.all(h)
         }
     }
-    FhM(e, t)
+    aTM(e, t)
     {
         var i = new Set;
         r = e.Get(new UE.FName(t));
@@ -200,7 +200,7 @@ this.PrS]) : (this.PrS++; this.xrS(this.PrS))
             }
         return i
     }
-    xrS(e)
+    MdS(e)
     {
         var e = this.xuC[e];
         t = this.b2t?.SequencePlayer;

@@ -52,7 +52,7 @@ class FreezeOnSightController extends ControllerBase_1.ControllerBase
                     {
                         var E;
                         a = s.Entity;
-                        a && (E = a.GetComponent(0)) && E.GetTemplateId() === FREEZE_ON_SIGHT_MONSTER_TEMPLATE_ID && a.GetComponent(225)?.HasTag(1996802261) && (E = a.GetComponent(3)) && (a = Vector_1.Vector.Create(E.ActorLocationProxy), (a = Vector_1.Vector.Distance(i, a)) < e) && (e = a, (t = this.IsBlock(E, o)) || (_ = this.ELp(o, E)))
+                        a && (E = a.GetComponent(0)) && E.GetTemplateId() === FREEZE_ON_SIGHT_MONSTER_TEMPLATE_ID && a.GetComponent(227)?.HasTag(1996802261) && (E = a.GetComponent(3)) && (a = Vector_1.Vector.Create(E.ActorLocationProxy), (a = Vector_1.Vector.Distance(i, a)) < e) && (e = a, (t = this.IsBlock(E, o)) || (_ = this.ELp(o, E)))
                     }
                     var r = this.FQd(e);
                     n = this.FQd(this.cka);
@@ -72,7 +72,7 @@ class FreezeOnSightController extends ControllerBase_1.ControllerBase
     {
         var i;
         E = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Entity;
-        E && (E = E.GetComponent(230); i = this.WHp ?? MAX_DISTANCE_ADD_BUFF, e && r < i ? E?.HasBuff(SCENE_EFFECT_BUFF_ID) || (Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 32, "[FreezeOnSightController] 发现目标"), E?.AddBuff(SCENE_EFFECT_BUFF_ID,
+        E && (E = E.GetComponent(232); i = this.WHp ?? MAX_DISTANCE_ADD_BUFF, e && r < i ? E?.HasBuff(SCENE_EFFECT_BUFF_ID) || (Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 32, "[FreezeOnSightController] 发现目标"), E?.AddBuff(SCENE_EFFECT_BUFF_ID,
         {
             InstigatorId: E.CreatureDataId,
             Reason: "ActorAssistant.ControlBindingEntity"

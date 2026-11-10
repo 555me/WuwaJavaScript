@@ -171,7 +171,7 @@ this.Xuc]]
                 const i = ModelManager_1.ModelManager.GravityFlipModel.CurGravityFlipType;
                 var t = Protocol_1.Aki.Protocol.MY_.create();
                 t.bY_ = MathUtils_1.MathUtils.NumberToLong(e);
-                t.LY_ = i, Net_1.Net.Call(16440, t; e =>
+                t.LY_ = i, Net_1.Net.Call(24889, t; e =>
                 {
                     switch (e.Q4n)
                     {
@@ -183,7 +183,7 @@ this.Xuc]]
                             ControllerHolder_1.ControllerHolder.GravityFlipController.CancelWaitTeleport();
                             break;
                         default:
-                            ControllerHolder_1.ControllerHolder.GravityFlipController.CancelWaitTeleport(), ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18432)
+                            ControllerHolder_1.ControllerHolder.GravityFlipController.CancelWaitTeleport(), ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24551)
                     }
                     ModelManager_1.ModelManager.GravityFlipModel.GravityFlipComp.SetGravityDirection(i), i !== e.RY_ && (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotNetworkEnd; this.hWe); ModelManager_1.ModelManager.GravityFlipModel.CacheCorrectDirection = e.RY_)
                 })

@@ -48,7 +48,7 @@ class GearTrapController extends GameplayEntityControllerBase_1.GameplayEntityCo
     OnCreate()
     {
         return !!super.OnCreate() && (this.ResetActorToEntityConfigInitialTransform(); this.Pk0(); this.DN0(); this.Zp0(); this.Jp0.HasMoveDirection() || Log_1.Log.CheckWarn() && Log_1.Log.Warn("WuWaGo", 19, "齿轮未配置初始移动方向", ["entityId";
-this.Entity.Id]); this._30(); this.Jp0.SetState("关卡.Common.状态.激活"); this.GIy(!1), !0)
+this.Entity.Id]); this._30(); this.Jp0.SetState("关卡.Common.状态.激活"); this.hPy(!1), !0)
     }
     OnDestroy()
     {
@@ -56,11 +56,11 @@ this.Entity.Id]); this._30(); this.Jp0.SetState("关卡.Common.状态.激活"); 
         this.Ik0?.UnregisterMoveParticipant(this.Tk0);
         this.Ik0 = void 0;
         this.t00();
-        this.GIy(!0)
+        this.hPy(!0)
     }
-    GIy(r)
+    hPy(r)
     {
-        var t = this.Jp0.EntityHandle?.Entity?.GetComponent(222)?.GetActorInSceneInteraction("StaticMesh");
+        var t = this.Jp0.EntityHandle?.Entity?.GetComponent(224)?.GetActorInSceneInteraction("StaticMesh");
         t?.IsValid() && t.SetActorEnableCollision(r)
     }
     OnRollbackRestore()

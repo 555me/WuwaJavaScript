@@ -89,7 +89,7 @@ let SceneItemWindPipelineComponent = SceneItemWindPipelineComponent_1 = class Sc
     }
     OnStart()
     {
-        this.Hte = this.Entity.GetComponent(222);
+        this.Hte = this.Entity.GetComponent(224);
         var e = this.Hte.CreatureData.GetPbEntityInitData();
         return void 0 === e ? (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 32, "[SceneItemWindPipelineComponent]找不到entityData", ["PbDataId";
 this.Hte.CreatureData.GetPbDataId()]), !1) : void 0 === (e = (0, IComponent_1.getComponent)(e.ComponentsData, "SplineComponent")) || e.Option.Type !== IComponent_1.ESplineType.AirPassage ? (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 32, "[SceneItemWindPipelineComponent]获取不到正确的Spline数据", ["PbDataId";
@@ -166,6 +166,6 @@ this.Hte.CreatureData.GetPbDataId()]), !1) : (this.SplineData = e.Option; this.Z
         return 0 === e || e === this.Ygl.length - 1
     }
 };
-SceneItemWindPipelineComponent = SceneItemWindPipelineComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(301)], SceneItemWindPipelineComponent);
+SceneItemWindPipelineComponent = SceneItemWindPipelineComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(303)], SceneItemWindPipelineComponent);
 exports.SceneItemWindPipelineComponent = SceneItemWindPipelineComponent;
 //# sourceMappingURL=SceneItemWindPipelineComponent.js.map

@@ -109,7 +109,11 @@ exports.getTipsByNodeType = getTipsByNodeType,
     function (e)
     {
         e.Batch = "Batch";
-        e.MaxBatch = "MaxBatch"
+        e.MaxBatch = "MaxBatch";
+        e.IsLastFloor = "IsLastFloor";
+        e.CurrentFloorId = "CurrentFloorId";
+        e.IsMainRoleDead = "IsMainRoleDead";
+        e.IsChallengeTimeExhausted = "IsChallengeTimeExhausted"
     }(ERoleTowerSystemVarType = exports.ERoleTowerSystemVarType || (exports.ERoleTowerSystemVarType = {})),
     function (e)
     {
@@ -445,7 +449,7 @@ exports.skillGenreCnMap = {
     [ESkillCategory.Accumulating]: "蓄力攻击",
     [ESkillCategory.ESkill]: "E技能",
     [ESkillCategory.RSkill]: "大招",
-    [ESkillCategory.QteSkill]: "QTE",
+    [ESkillCategory.QteSkill]: "QTE（变奏）",
     [ESkillCategory.CounterAttack]: "完美闪避反击",
     [ESkillCategory.GroundDodge]: "地面闪避",
     [ESkillCategory.ExtremeDodge]: "完美闪避",
@@ -453,9 +457,9 @@ exports.skillGenreCnMap = {
     [ESkillCategory.BattleVision]: "召唤幻象",
     [ESkillCategory.ExploreTool]: "探索技能",
     [ESkillCategory.AirDodge]: "空中闪避",
-    [ESkillCategory.SwitchSkill]: "退场技",
+    [ESkillCategory.SwitchSkill]: "退场技（延奏）",
     [ESkillCategory.NoneCategory]: "无类别",
-    [ESkillCategory.BreakWeakSkill]: "破弱技能"
+    [ESkillCategory.BreakWeakSkill]: "破弱技能（处决/谐度破坏）"
 };
 exports.skillTypeCnMap = {
     NormalSkill: "角色通用技能",
@@ -580,6 +584,10 @@ exports.questFailedConfigs = {
     TidGiveUpText:
     {},
     EdTidGiveUpText:
+    {},
+    TidGiveUpConfirmText:
+    {},
+    EdTidGiveUpConfirmText:
     {},
     IsTransferFailure:
     {},

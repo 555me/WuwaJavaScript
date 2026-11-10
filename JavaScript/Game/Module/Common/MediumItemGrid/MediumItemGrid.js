@@ -80,7 +80,7 @@ class MediumItemGrid extends ItemGridBase_1.ItemGridBase
         super(...arguments);
         this.rwt = 0;
         this.nwt = 0;
-        this.AXS = "";
+        this.rdM = "";
         this.swt = void 0;
         this.awt = void 0;
         this.hwt = void 0;
@@ -131,8 +131,8 @@ class MediumItemGrid extends ItemGridBase_1.ItemGridBase
     {
         this.ClearVisibleComponent();
         this.ClearComponentList();
-        this.UXS(PhantomStackUtil_1.PhantomStackUtil.NormalGridBgResourceId);
-        this.BXS(!1);
+        this.odM(PhantomStackUtil_1.PhantomStackUtil.NormalGridBgResourceId);
+        this.ndM(!1);
         1 === e.Type && this._wt(e);
         6 === e.Type && this.xV_(e);
         4 === e.Type && this.uwt(e);
@@ -414,14 +414,14 @@ class MediumItemGrid extends ItemGridBase_1.ItemGridBase
     SetPhantomStackDisplay(e)
     {
         var i;
-        e ? (i = !e.CanStack && !e.AlwaysShowSelected; this.UXS(i ? PhantomStackUtil_1.PhantomStackUtil.EchoGridBgResourceId : PhantomStackUtil_1.PhantomStackUtil.NormalGridBgResourceId); this.BXS(!i), i || (i = PhantomStackUtil_1.PhantomStackUtil.GetStackBottomText(e.StackCount, e.SelectedCount, e.AlwaysShowSelected); this.SetBottomTextVisible(!0); this.SetBottomText(i))) : (this.UXS(PhantomStackUtil_1.PhantomStackUtil.NormalGridBgResourceId); this.BXS(!1))
+        e ? (i = !e.CanStack && !e.AlwaysShowSelected; this.odM(i ? PhantomStackUtil_1.PhantomStackUtil.EchoGridBgResourceId : PhantomStackUtil_1.PhantomStackUtil.NormalGridBgResourceId); this.ndM(!i), i || (i = PhantomStackUtil_1.PhantomStackUtil.GetStackBottomText(e.StackCount, e.SelectedCount, e.AlwaysShowSelected); this.SetBottomTextVisible(!0); this.SetBottomText(i))) : (this.odM(PhantomStackUtil_1.PhantomStackUtil.NormalGridBgResourceId); this.ndM(!1))
     }
-    UXS(e)
+    odM(e)
     {
         var i, t;
-        this.AXS !== e && (i = this.GetSprite(3)) && (t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e), StringUtils_1.StringUtils.IsEmpty(t) || (this.SetSpriteByPath(t, i, !1); this.AXS = e))
+        this.rdM !== e && (i = this.GetSprite(3)) && (t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e), StringUtils_1.StringUtils.IsEmpty(t) || (this.SetSpriteByPath(t, i, !1); this.rdM = e))
     }
-    BXS(e)
+    ndM(e)
     {
         this.GetItem(11)?.SetUIActive(e)
     }

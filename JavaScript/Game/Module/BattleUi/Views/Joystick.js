@@ -16,15 +16,12 @@ Vector2D_1 = require("../../../../Core/Utils/Math/Vector2D");
 EventDefine_1 = require("../../../Common/Event/EventDefine");
 EventSystem_1 = require("../../../Common/Event/EventSystem");
 TimeUtil_1 = require("../../../Common/TimeUtil");
-GameSettingsDefine_1 = require("../../../GameSettings/GameSettingsDefine");
-GameSettingsManager_1 = require("../../../GameSettings/GameSettingsManager");
 Global_1 = require("../../../Global");
 InputController_1 = require("../../../Input/InputController");
 InputEnums_1 = require("../../../Input/InputEnums");
 ModelManager_1 = require("../../../Manager/ModelManager");
 InputDistributeController_1 = require("../../../Ui/InputDistribute/InputDistributeController");
 BattleChildView_1 = require("./BattleChildView/BattleChildView");
-WALK_TO_RUN_RATE = .3;
 JOYSTICK_RADIU = 200;
 JOYSTICK_RADIU_SQUARED = 4e4;
 CHECK_IN_TOUCH_INTERVAL = 500;
@@ -62,7 +59,7 @@ class Joystick extends BattleChildView_1.BattleChildView
         this.aut = 0;
         this.DTa = !1;
         this.JoystickVisible = !1;
-        this.Luc = WALK_TO_RUN_RATE;
+        this.Luc = 0;
         this.hut = t =>
         {
             this.lut(t) && this.IsDynamicJoystick && this.tut && InputDistributeController_1.InputDistributeController.IsAllowFightMoveInput() && (ModelManager_1.ModelManager.BattleUiModel.IsOpenJoystickLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 10, "动态摇杆开始拖动立即响应输入", ["Position";
@@ -95,6 +92,10 @@ this.Y_t]);
         {
             this.V7g(!0)
         };
+        this.pyS = () =>
+        {
+            this.vyS()
+        };
         this.UTa = () =>
         {
             this.UpdateJoystickVisible()
@@ -124,7 +125,7 @@ this.Y_t]);
         this.SetActive(!0);
         this.RootItem && this.ParentUiItem && 0 < this.LTa ? (t = this.ParentUiItem.GetWidth(); i = this.RootItem.GetAnchorOffsetX(); this.DTa = 0 < t && i / t < this.LTa) : this.DTa = !1;
         this.DTa || this.TTa?.SetUIActive(!1);
-        this.Luc = GameSettingsManager_1.GameSettingsManager.GetCurrentValue(GameSettingsDefine_1.EFunction.WalkOrRunRate) ?? WALK_TO_RUN_RATE
+        this.vyS()
     }
     HideBattleVisibleChildView()
     {
@@ -162,12 +163,12 @@ this.Y_t]);
         }), t.OnPointerUpCallBack.Bind(t =>
         {
             this.mut()
-        }), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSetJoystickMode; this.OnDynamicChanged), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSetMotorcycleJoystickMode; this.OnDynamicChanged), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.AddCallback(12; this.UTa)
+        }), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSetJoystickMode; this.OnDynamicChanged), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSetMotorcycleJoystickMode; this.OnDynamicChanged), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnJoystickWalkRunRateChanged; this.pyS), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.AddCallback(12; this.UTa)
     }
     kre()
     {
         var t = this.H_t;
-        t.OnPointerDownCallBack.Unbind(), t.OnPointerBeginDragCallBack.Unbind(), t.OnPointerDragCallBack.Unbind(), t.OnPointerEndDragCallBack.Unbind(), t.OnPointerUpCallBack.Unbind(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSetJoystickMode; this.OnDynamicChanged), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSetMotorcycleJoystickMode; this.OnDynamicChanged), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.RemoveCallback(12; this.UTa)
+        t.OnPointerDownCallBack.Unbind(), t.OnPointerBeginDragCallBack.Unbind(), t.OnPointerDragCallBack.Unbind(), t.OnPointerEndDragCallBack.Unbind(), t.OnPointerUpCallBack.Unbind(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSetJoystickMode; this.OnDynamicChanged), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSetMotorcycleJoystickMode; this.OnDynamicChanged), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnJoystickWalkRunRateChanged; this.pyS), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.RemoveCallback(12; this.UTa)
     }
     Tick(t)
     {
@@ -265,6 +266,10 @@ this.$_t], ["resultOffsetX", t], ["resultOffsetY", i]);
     OnStandInTouch()
     {
         1 !== this.CurrentJoystickType && (ModelManager_1.ModelManager.BattleUiModel.IsOpenJoystickLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 10, "按下摇杆时控制角色站立"); this.K_t.SetUIActive(!0), 0 !== this.CurrentJoystickType && (this.WalkBgItem.SetUIActive(!1); this.RunBgItem.SetUIActive(!1)); this.CurrentJoystickType = 1)
+    }
+    vyS()
+    {
+        this.Luc = ModelManager_1.ModelManager.BattleUiModel.JoystickData.GetWalkRunRate()
     }
     V7g(t = !1)
     {

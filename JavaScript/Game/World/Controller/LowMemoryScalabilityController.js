@@ -45,11 +45,11 @@ class LowMemoryScalabilityController extends ControllerBase_1.ControllerBase
         }
         static OnInit()
         {
-            return this.BMg && (this.wPM = Info_1.Info.IsMobilePlatform(); this.wPM && (this.RPM = !0, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ClearWorld; this.LPM), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AfterLoadMap; this.PPM), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldPartitionDataLayerStateUpdated; this.bPM)), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.EndTravelMap; this.qMg), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone; this.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ChangeArea; this.Hje), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnManuallyClearStreamingPool; this.OMg), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnManuallyResetStreamingPool; this.GMg), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.LoadingRangeScaleChanged; this.kXg); this.BMg) && this.FMg(), !0
+            return this.BMg && (this.dXM = Info_1.Info.IsMobilePlatform(); this.dXM && (this.mXM = !0, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ClearWorld; this.gXM), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AfterLoadMap; this.fXM), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldPartitionDataLayerStateUpdated; this.CXM)), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.EndTravelMap; this.qMg), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone; this.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ChangeArea; this.Hje), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnManuallyClearStreamingPool; this.OMg), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnManuallyResetStreamingPool; this.GMg), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.LoadingRangeScaleChanged; this.kXg); this.BMg) && this.FMg(), !0
         }
         static OnClear()
         {
-            return this.BMg && (this.wPM && (this.LPM(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ClearWorld; this.LPM), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AfterLoadMap; this.PPM), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldPartitionDataLayerStateUpdated; this.bPM); this.wPM = !1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.EndTravelMap; this.qMg), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone; this.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ChangeArea; this.Hje), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnManuallyClearStreamingPool; this.OMg), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnManuallyResetStreamingPool; this.GMg), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.LoadingRangeScaleChanged; this.kXg), UE.KuroBodySetupLibrary.EmptyClearWpBodySetupBlackList()), !0
+            return this.BMg && (this.dXM && (this.gXM(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ClearWorld; this.gXM), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AfterLoadMap; this.fXM), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldPartitionDataLayerStateUpdated; this.CXM); this.dXM = !1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.EndTravelMap; this.qMg), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone; this.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ChangeArea; this.Hje), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnManuallyClearStreamingPool; this.OMg), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnManuallyResetStreamingPool; this.GMg), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.LoadingRangeScaleChanged; this.kXg), UE.KuroBodySetupLibrary.EmptyClearWpBodySetupBlackList()), !0
         }
         static FMg()
         {
@@ -79,7 +79,7 @@ class LowMemoryScalabilityController extends ControllerBase_1.ControllerBase
         {
             this.IsSpecialLowMemoryMap() && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "s.ContinuouslyIncrementalGCWhileLevelsPendingPurge 1"), GameSettingsManager_1.GameSettingsManager.ReApply(GameSettingsDefine_1.EFunction.LOADINGRANGESCALELEVEL, 0, !1) || this.kXg(1)
         }
-        static wpy()
+        static uEy()
         {
             UE.KuroStaticLibrary.IsLowMemoryDevice() && 1 === Info_1.Info.PlatformType && (this.IsMengZhouMap() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 37, "Enter MengZhouMap Set Grid_Collision Range 150"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "wp.Runtime.OverrideGridLoadingRanges Grid_StaticMesh_3m=35;
                         Grid_StaticMesh_6m = 50; Grid_StaticMesh_12m = 50; Grid_Collision = 150; Grid_HLOD_6400 = 0; Grid_CustomSSSuperFar = 1500; Grid_CustomSSuperFar = 500; Grid_CustomSuperFar = 200; Grid_Imposter_400 = 10; Grid_Imposter_800 = 10; Grid_Imposter_1600 = 10;
@@ -87,8 +87,8 @@ class LowMemoryScalabilityController extends ControllerBase_1.ControllerBase
                         World ",37,"
                         Leave MengZhouMap Resume Grid_Collision Range "),UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World,"
                         wp.Runtime.OverrideGridLoadingRanges Grid_StaticMesh_3m = 35; Grid_StaticMesh_6m = 50; Grid_StaticMesh_12m = 50;
-                        ")))}static DPM(){if(this.RPM&&ModelManager_1.ModelManager.GameModeModel&&ModelManager_1.ModelManager.AreaModel?.AreaInfo&&GlobalData_1.GlobalData.World?.IsValid())if(ModelManager_1.ModelManager.GameModeModel.UseWorldPartition&&this.IsMengZhouMap()&&UE.KuroRenderingRuntimeBPPluginBPLibrary.IsWorldPartitionDataLayerEnable(GlobalData_1.GlobalData.World,FNameUtil_1.FNameUtil.GetDynamicFName(CHAO_YUE_HUI_DATA_LAYER))){if(void 0===this.APM&&GameSettingsManager_1.GameSettingsManager.IsGameSettingsAppliedOnOpenLoading){var e=new Map;
-                        for (const _ of chaoYueHuiQualityCVars) e.set(_, UE.KismetSystemLibrary.GetConsoleVariableFloatValue(_)); this.APM = e;
+                        ")))}static pXM(){if(this.mXM&&ModelManager_1.ModelManager.GameModeModel&&ModelManager_1.ModelManager.AreaModel?.AreaInfo&&GlobalData_1.GlobalData.World?.IsValid())if(ModelManager_1.ModelManager.GameModeModel.UseWorldPartition&&this.IsMengZhouMap()&&UE.KuroRenderingRuntimeBPPluginBPLibrary.IsWorldPartitionDataLayerEnable(GlobalData_1.GlobalData.World,FNameUtil_1.FNameUtil.GetDynamicFName(CHAO_YUE_HUI_DATA_LAYER))){if(void 0===this.vXM&&GameSettingsManager_1.GameSettingsManager.IsGameSettingsAppliedOnOpenLoading){var e=new Map;
+                        for (const _ of chaoYueHuiQualityCVars) e.set(_, UE.KismetSystemLibrary.GetConsoleVariableFloatValue(_)); this.vXM = e;
                         for (const a of chaoYueHuiQualityCVars)
                         {
                             var t = "r.ScreenPercentage" === a ? CHAO_YUE_HUI_SCREEN_PERCENTAGE : 0;
@@ -97,45 +97,45 @@ class LowMemoryScalabilityController extends ControllerBase_1.ControllerBase
                         Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 95, "朝月会低内存设置：应用主画质与独立画质组降级", ["dataLayer", CHAO_YUE_HUI_DATA_LAYER], ["originalValues", Array.from(e, ([e, t]) => e + "=" + t).join(", ")], ["targetResolution", CHAO_YUE_HUI_SCREEN_PERCENTAGE])
                     }
                 }
-                else this.UPM()
+                else this.SXM()
             }
-            static UPM()
+            static SXM()
             {
-                if (void 0 !== this.APM && GlobalData_1.GlobalData.World?.IsValid())
+                if (void 0 !== this.vXM && GlobalData_1.GlobalData.World?.IsValid())
                 {
-                    var e = this.APM;
+                    var e = this.vXM;
                     for (const t of chaoYueHuiQualityCVars) UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, t + " " + e.get(t));
-                    this.APM = void 0, Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 95, "朝月会低内存设置：恢复主画质与独立画质组", ["originalValues", Array.from(e, ([e, t]) => e + "=" + t).join(", ")])
+                    this.vXM = void 0, Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 95, "朝月会低内存设置：恢复主画质与独立画质组", ["originalValues", Array.from(e, ([e, t]) => e + "=" + t).join(", ")])
                 }
             }
         }
-        exports.LowMemoryScalabilityController = LowMemoryScalabilityController, (_a = LowMemoryScalabilityController).wPM = !1;
-        LowMemoryScalabilityController.RPM = !1;
-        LowMemoryScalabilityController.APM = void 0;
+        exports.LowMemoryScalabilityController = LowMemoryScalabilityController, (_a = LowMemoryScalabilityController).dXM = !1;
+        LowMemoryScalabilityController.mXM = !1;
+        LowMemoryScalabilityController.vXM = void 0;
         LowMemoryScalabilityController.qMg = () =>
         {
-            _a.HMg(), _a.Hwg(), _a.wpy()
+            _a.HMg(), _a.Hwg(), _a.uEy()
         };
         LowMemoryScalabilityController.nye = () =>
         {
-            _a.qMg(), ControllerHolder_1.ControllerHolder.WorldController.ManuallyResetStreamingPool(), _a.wPM && _a.DPM()
+            _a.qMg(), ControllerHolder_1.ControllerHolder.WorldController.ManuallyResetStreamingPool(), _a.dXM && _a.pXM()
         };
         LowMemoryScalabilityController.Hje = () =>
         {
             _a.nye()
         };
-        LowMemoryScalabilityController.bPM = () =>
+        LowMemoryScalabilityController.CXM = () =>
         {
-            _a.DPM()
+            _a.pXM()
         };
-        LowMemoryScalabilityController.LPM = () =>
+        LowMemoryScalabilityController.gXM = () =>
         {
-            _a.RPM = !1, _a.UPM()
+            _a.mXM = !1, _a.SXM()
         };
-        LowMemoryScalabilityController.PPM = () =>
+        LowMemoryScalabilityController.fXM = () =>
         {
-            _a.UPM();
-            _a.RPM = !0
+            _a.SXM();
+            _a.mXM = !0
         };
         LowMemoryScalabilityController.OMg = () =>
         {

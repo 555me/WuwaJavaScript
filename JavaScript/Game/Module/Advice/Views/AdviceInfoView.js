@@ -108,11 +108,11 @@ this.MHe]]
     {
         var e;
         t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
-        t.Valid && (e = t.Entity.GetComponent(225); this.p7e = e.HasTag(1996802261); this.N7e(); this.p7e ? this.CloseMe() : this.O7e(t))
+        t.Valid && (e = t.Entity.GetComponent(227); this.p7e = e.HasTag(1996802261); this.N7e(); this.p7e ? this.CloseMe() : this.O7e(t))
     }
     O7e(e)
     {
-        e = e.Entity.GetComponent(225);
+        e = e.Entity.GetComponent(227);
         this.f7e = e.ListenForTagAddOrRemove(1996802261; this.v7e)
     }
     N7e()

@@ -30,10 +30,13 @@ class PanoramicInputLayer extends InputLayer_1.InputLayer
     {
         if (e === InputEnums_1.EInputAction.锁定目标) return PanoramicInputLayer.GetSwallowCommand()
     }
-    CheckBlockDispatchEvent(e)
+    DispatchPressEvent(e, n)
     {
-        let n = !1;
-        return e === InputEnums_1.EInputAction.锁定目标 && (n = !0), Log_1.Log.CheckInfo() && Log_1.Log.Info("Panoramic", 46, "[环视] 忽略DispatchEvent事件", ["action", e]), n
+        return e === InputEnums_1.EInputAction.锁定目标 && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Panoramic", 68, "[环视] 忽略DispatchPressEvent事件", ["action", e]), !0)
+    }
+    DispatchReleaseEvent(e, n)
+    {
+        return e === InputEnums_1.EInputAction.锁定目标 && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Panoramic", 68, "[环视] 忽略DispatchReleaseEvent事件", ["action", e]), !0)
     }
 }
 exports.PanoramicInputLayer = PanoramicInputLayer;

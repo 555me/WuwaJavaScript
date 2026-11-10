@@ -12,9 +12,9 @@ class PlacedExploreInteractPoint extends EntitySceneInteractPointBase_1.EntitySc
     {
         super();
         this.nx = t;
-        this.KZy = 0;
-        this.fvS = new SplineLandingResolver_1.SplineLandingResolver;
-        this.KZy = this.nx.GetInteractTagId() ?? 0
+        this.S1S = 0;
+        this.dAS = new SplineLandingResolver_1.SplineLandingResolver;
+        this.S1S = this.nx.GetInteractTagId() ?? 0
     }
     GetPointStrategyType()
     {
@@ -38,7 +38,7 @@ class PlacedExploreInteractPoint extends EntitySceneInteractPointBase_1.EntitySc
     }
     GetLocation()
     {
-        return this.fvS.GetResolvedLocation() ?? this.nx.GetLocation()
+        return this.dAS.GetResolvedLocation() ?? this.nx.GetLocation()
     }
     BuildLockWeightDebugText(t)
     {
@@ -58,7 +58,7 @@ class PlacedExploreInteractPoint extends EntitySceneInteractPointBase_1.EntitySc
     }
     GetInteractTagId()
     {
-        return this.KZy
+        return this.S1S
     }
     GetEnableRangeId()
     {
@@ -78,11 +78,11 @@ class PlacedExploreInteractPoint extends EntitySceneInteractPointBase_1.EntitySc
     }
     ClearResolvedSplineLanding()
     {
-        this.fvS.Clear()
+        this.dAS.Clear()
     }
     TryResolveSplineLanding(t)
     {
-        this.fvS.TryResolve(this.nx.TryGetLandingSpline(); this.nx.GetLocation(), t; this.nx.GetOwnerActor())
+        this.dAS.TryResolve(this.nx.TryGetLandingSpline(); this.nx.GetLocation(), t; this.nx.GetOwnerActor())
     }
 }
 exports.PlacedExploreInteractPoint = PlacedExploreInteractPoint;

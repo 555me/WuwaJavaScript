@@ -17,10 +17,10 @@ class TowerVariationShareView extends UiPanelBase_1.UiPanelBase
     constructor()
     {
         super(...arguments);
-        this.Pfy = void 0;
-        this.Afy = void 0;
-        this.Dfy = void 0;
-        this.Ufy = () => new TowerVariationShareTeamItem_1.TowerVariationShareTeamItem
+        this.lvy = void 0;
+        this._vy = void 0;
+        this.uvy = void 0;
+        this.cvy = () => new TowerVariationShareTeamItem_1.TowerVariationShareTeamItem
     }
     OnRegisterComponent()
     {
@@ -28,8 +28,8 @@ class TowerVariationShareView extends UiPanelBase_1.UiPanelBase
     }
     async OnBeforeStartAsync()
     {
-        this.Pfy = new TowerVariationShareTeamItem_1.TowerVariationShareTeamItem, await this.Pfy.CreateThenShowByActorAsync(this.GetItem(5).GetOwner());
-        this.Afy = new TowerVariationShareTeamItem_1.TowerVariationShareTeamItem, await this.Afy.CreateThenShowByActorAsync(this.GetItem(7).GetOwner())
+        this.lvy = new TowerVariationShareTeamItem_1.TowerVariationShareTeamItem, await this.lvy.CreateThenShowByActorAsync(this.GetItem(5).GetOwner());
+        this._vy = new TowerVariationShareTeamItem_1.TowerVariationShareTeamItem, await this._vy.CreateThenShowByActorAsync(this.GetItem(7).GetOwner())
     }
     OnStart()
     {
@@ -40,20 +40,20 @@ class TowerVariationShareView extends UiPanelBase_1.UiPanelBase
         a = ConfigManager_1.ConfigManager.TowerClimbConfig.GetTowerInfo(e[0]);
         i = ModelManager_1.ModelManager.TowerModel.GetAreaStars(a.Difficulty, a.AreaNum);
         i = (this.GetText(4).SetText(i.toString()), ModelManager_1.ModelManager.TowerModel.GetDifficultyAreaAllFloor(a.Difficulty, a.AreaNum));
-        a = (this.Pfy.Refresh(i[i.length - 1], !0, 0), ConfigManager_1.ConfigManager.TowerClimbConfig.GetTowerInfo(e[2]));
+        a = (this.lvy.Refresh(i[i.length - 1], !0, 0), ConfigManager_1.ConfigManager.TowerClimbConfig.GetTowerInfo(e[2]));
         i = ModelManager_1.ModelManager.TowerModel.GetAreaStars(a.Difficulty, a.AreaNum);
         i = (this.GetText(6).SetText(i.toString()), ModelManager_1.ModelManager.TowerModel.GetDifficultyAreaAllFloor(a.Difficulty, a.AreaNum));
-        a = (this.Afy.Refresh(i[i.length - 1], !0, 0), ConfigManager_1.ConfigManager.TowerClimbConfig.GetTowerInfo(e[1]));
+        a = (this._vy.Refresh(i[i.length - 1], !0, 0), ConfigManager_1.ConfigManager.TowerClimbConfig.GetTowerInfo(e[1]));
         i = ModelManager_1.ModelManager.TowerModel.GetAreaStars(a.Difficulty, a.AreaNum);
-        e = (this.GetText(8).SetText(i.toString()); this.Dfy = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(9); this.Ufy), ModelManager_1.ModelManager.TowerModel.GetDifficultyAreaAllFloor(a.Difficulty, a.AreaNum));
-        this.Dfy.RefreshByData(e);
+        e = (this.GetText(8).SetText(i.toString()); this.uvy = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(9); this.cvy), ModelManager_1.ModelManager.TowerModel.GetDifficultyAreaAllFloor(a.Difficulty, a.AreaNum));
+        this.uvy.RefreshByData(e);
         let r = !0;
         for (const t of e)
             if (0 < ModelManager_1.ModelManager.TowerModel.GetFloorFormation(t).length)
             {
                 r = !1;
                 break
-            } this.Dfy.GetRootUiItem().SetUIActive(!r);
+            } this.uvy.GetRootUiItem().SetUIActive(!r);
         this.GetItem(11).SetUIActive(r)
     }
 }

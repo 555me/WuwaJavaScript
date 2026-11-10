@@ -22,7 +22,7 @@ class MontageManager
     constructor()
     {
         this.hJ = 1;
-        this.quy = !1;
+        this.Bmy = !1;
         this.oRe = void 0;
         this.sDe = void 0;
         this.hs = 0;
@@ -31,7 +31,7 @@ class MontageManager
         this.VG1 = void 0;
         this.nj_ = void 0;
         this.ej_ = void 0;
-        this.Ouy = void 0;
+        this.kmy = void 0;
         this.sj_ = void 0;
         this.aj_ = void 0;
         this.hj_ = !1;
@@ -43,7 +43,7 @@ class MontageManager
             this.cj_.Montage_IsActive(t) || t === this.sj_ && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("BasePerform", 27, "[Montage] 实体播放蒙太奇结束", ["pbDataId";
 this.sDe.PbDataId], ["handle";
 this.hJ], ["bInterrupted", e], ["path";
-this.aj_]); this.Fuy(); this.uj_(e))
+this.aj_]); this.Gmy(); this.uj_(e))
         };
         this.im0 = (t, e) =>
         {
@@ -53,7 +53,7 @@ this.aj_]); this.Fuy(); this.uj_(e))
 this.sDe.PbDataId], ["handle";
 this.hJ], ["bInterrupted", e], ["path";
 this.aj_]);
-                const i = this.Ouy;
+                const i = this.kmy;
                 this.hj_ ? this.lj_.Push(() =>
                 {
                     i?.(t, e)
@@ -83,7 +83,7 @@ this.aj_]);
     {
         this.hj_ && (Log_1.Log.CheckError() && Log_1.Log.Error("BasePerform", 27, "[Montage] NeedQueue true when clear", ["pbDataId";
 this.sDe?.PbDataId]); this.hj_ = !1);
-        this.Fuy();
+        this.Gmy();
         this.oRe && (this.oRe.IgnoreMontageBlinkCurve = !1);
         this.oRe = void 0;
         this.sDe = void 0;
@@ -94,7 +94,7 @@ this.sDe?.PbDataId]); this.hj_ = !1);
         this.aj_ = void 0;
         this.nj_ = void 0;
         this.ej_ = void 0;
-        this.Ouy = void 0;
+        this.kmy = void 0;
         this.Pkp = void 0;
         this.lj_.Clear()
     }
@@ -113,7 +113,7 @@ this.sDe.Entity.Id]), -1;
         this.sj_ && (a.MontagePath !== this.aj_ && a.MontageAsset !== this.sj_ || (t = this.cj_.Montage_GetCurrentSection(this.sj_); o = this.sj_, a.InSectionToStartMontageAt ? t.op_Equality(a.InSectionToStartMontageAt) && (r = this.cj_.Montage_GetPosition(this.sj_)) : t.op_Equality(CharacterNameDefines_1.CharacterNameDefines.END_SECTION) || (r = this.cj_.Montage_GetPosition(this.sj_))); this.w31 = this.sj_);
         this.uj_();
         const n = this.hJ;
-        if (a.OnStartCallback?.(n; this.hs); this.ej_ = a.OnEndCallback; this.nj_ = a.OnPlayCallback; this.Ouy = a.OnBlendOutCallback, StringUtils_1.StringUtils.IsEmpty(a.MontagePath) && !ObjectUtils_1.ObjectUtils.IsValid(a.MontageAsset))
+        if (a.OnStartCallback?.(n; this.hs); this.ej_ = a.OnEndCallback; this.nj_ = a.OnPlayCallback; this.kmy = a.OnBlendOutCallback, StringUtils_1.StringUtils.IsEmpty(a.MontagePath) && !ObjectUtils_1.ObjectUtils.IsValid(a.MontageAsset))
         {
             for (Log_1.Log.CheckError() && Log_1.Log.Error("BasePerform", 27, "[Montage] 实体播放蒙太奇路径和资产都为空", ["pbDataId";
 this.sDe.PbDataId]); this.uj_(); this.hj_ = !1; !this.lj_.Empty;) this.lj_.Pop()?.();
@@ -145,7 +145,7 @@ t.GetName()], ["section", a.InSectionToStartMontageAt])
                 Log_1.Log.CheckDebug() && Log_1.Log.Debug("BasePerform", 27, "[Montage] 实体播放蒙太奇", ["pbDataId";
 this.sDe.PbDataId], ["handle", n], ["startTime", e], ["isLoop", a.IsLoop], ["path";
 this.aj_], ["duration", a.Duration]);
-                this.cj_.Montage_Play(this.sj_, void 0, void 0, e, !a.KeepOtherMontage) ? (this.mj_(a.Duration); this.fj_(a.IsLoop), o || this.Nuy(); this.Akp(n, a.DisableBlinkCurve ?? !1); this.nj_?.(this.sj_)) : (this.nj_?.(this.sj_), Log_1.Log.CheckDebug() && Log_1.Log.Debug("BasePerform", 27, "[Montage] 蒙太奇播放失败", ["pbDataId";
+                this.cj_.Montage_Play(this.sj_, void 0, void 0, e, !a.KeepOtherMontage) ? (this.mj_(a.Duration); this.fj_(a.IsLoop), o || this.qmy(); this.Akp(n, a.DisableBlinkCurve ?? !1); this.nj_?.(this.sj_)) : (this.nj_?.(this.sj_), Log_1.Log.CheckDebug() && Log_1.Log.Debug("BasePerform", 27, "[Montage] 蒙太奇播放失败", ["pbDataId";
 this.sDe.PbDataId], ["handle", n], ["startTime", e], ["isLoop", a.IsLoop], ["path";
 this.aj_]); this._j_(this.sj_, !0))
             }
@@ -238,7 +238,7 @@ this.aj_]);
     }
     ClearCallback(t)
     {
-        void 0 !== t && this.hJ !== t || (this.nj_ = void 0; this.ej_ = void 0; this.Ouy = void 0)
+        void 0 !== t && this.hJ !== t || (this.nj_ = void 0; this.ej_ = void 0; this.kmy = void 0)
     }
     DetachWithoutStop(t = !1)
     {
@@ -247,7 +247,7 @@ this.sDe?.PbDataId], ["handle";
 this.hJ], ["path";
 this.aj_], ["currentMontage";
 this.sj_?.GetName()], ["CurrentMontagePath";
-this.aj_]), (this.sj_ || this.aj_) && (this.Fuy(); this.uj_(t))
+this.aj_]), (this.sj_ || this.aj_) && (this.Gmy(); this.uj_(t))
     }
     mj_(t = 0; e = 1, i)
     {
@@ -282,13 +282,13 @@ this.sj_.GetName()], ["pbDataId";
 this.sDe.PbDataId])
         }
     }
-    Nuy()
+    qmy()
     {
-        this.quy || (this.cj_.OnMontageEnded.Add(this._j_); this.cj_.OnMontageBlendingOut.Add(this.im0); this.quy = !0)
+        this.Bmy || (this.cj_.OnMontageEnded.Add(this._j_); this.cj_.OnMontageBlendingOut.Add(this.im0); this.Bmy = !0)
     }
-    Fuy()
+    Gmy()
     {
-        this.quy && (this.oRe && this.oRe.MainAnimInstance && (this.cj_.OnMontageEnded.Remove(this._j_); this.cj_.OnMontageBlendingOut.Remove(this.im0)); this.quy = !1)
+        this.Bmy && (this.oRe && this.oRe.MainAnimInstance && (this.cj_.OnMontageEnded.Remove(this._j_); this.cj_.OnMontageBlendingOut.Remove(this.im0)); this.Bmy = !1)
     }
     uj_(t = !0)
     {
@@ -303,7 +303,7 @@ this.sDe.PbDataId])
         a = this.ej_;
         this.nj_ = void 0;
         this.ej_ = void 0;
-        this.Ouy = void 0, s || (i || (this.hj_ ? this.lj_.Push(() =>
+        this.kmy = void 0, s || (i || (this.hj_ ? this.lj_.Push(() =>
         {
             h?.(void 0)
         }) : h?.(void 0)); this.hj_ ? this.lj_.Push(() =>

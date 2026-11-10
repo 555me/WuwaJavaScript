@@ -84,7 +84,7 @@ this.BlackBoard.CreatureDataId], ["重叠载具", e]); this.BlackBoard.SwitchSta
     d2f()
     {
         var t = this.BlackBoard.RoadNetworkNavigationComponent.Entity;
-        t && t.Valid && (t = t.GetComponent(149)) && (t = t.GetAudioControlConfig()) && "Traffic" === t.Type && (this.BlackBoard.HornAudio = (0, AudioSystem_1.parseAudioEventPath)(t.HornAudio); this.BlackBoard.BrakingAudio = (0, AudioSystem_1.parseAudioEventPath)(t.BrakingAudio); this.BlackBoard.BrakingShortAudio = (0, AudioSystem_1.parseAudioEventPath)(t.BrakingShortAudio); this.BlackBoard.EngineAudio = (0, AudioSystem_1.parseAudioEventPath)(t.EngineAudio))
+        t && t.Valid && (t = t.GetComponent(150)) && (t = t.GetAudioControlConfig()) && "Traffic" === t.Type && (this.BlackBoard.HornAudio = (0, AudioSystem_1.parseAudioEventPath)(t.HornAudio); this.BlackBoard.BrakingAudio = (0, AudioSystem_1.parseAudioEventPath)(t.BrakingAudio); this.BlackBoard.BrakingShortAudio = (0, AudioSystem_1.parseAudioEventPath)(t.BrakingShortAudio); this.BlackBoard.EngineAudio = (0, AudioSystem_1.parseAudioEventPath)(t.EngineAudio))
     }
     ZNm(t)
     {

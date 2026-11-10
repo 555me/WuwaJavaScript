@@ -11,11 +11,11 @@ class PhotoSnapshotController extends ControllerBase_1.ControllerBase
 {
     static GetSessionSnapshot(t)
     {
-        return this.HtM.get(t)
+        return this.mpM.get(t)
     }
     static SetSessionSnapshot(t, o)
     {
-        this.HtM.set(t, o)
+        this.mpM.set(t, o)
     }
     static GetOrCreateSessionSnapshot(t)
     {
@@ -24,11 +24,11 @@ class PhotoSnapshotController extends ControllerBase_1.ControllerBase
     }
     static ClearSession()
     {
-        this.HtM.clear(), Log_1.Log.CheckInfo() && Log_1.Log.Info("PhotoCamera", 72, "相机快照:拍照界面缓存已清空")
+        this.mpM.clear(), Log_1.Log.CheckInfo() && Log_1.Log.Info("PhotoCamera", 72, "相机快照:拍照界面缓存已清空")
     }
     static OnClear()
     {
-        return this.HtM.clear(), !0
+        return this.mpM.clear(), !0
     }
-}(exports.PhotoSnapshotController = PhotoSnapshotController).HtM = new Map;
+}(exports.PhotoSnapshotController = PhotoSnapshotController).mpM = new Map;
 //# sourceMappingURL=PhotoSnapshotController.js.map

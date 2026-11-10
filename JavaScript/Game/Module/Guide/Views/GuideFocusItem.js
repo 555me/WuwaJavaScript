@@ -44,9 +44,9 @@ class GuideFocusItem extends UiPanelBase_1.UiPanelBase
         this.Iwm = new UE.Vector2D(0, 0);
         this.Twm = new UE.Vector(0, 0, 0);
         this.eXg = !1;
-        this.lvy = void 0;
-        this._vy = new UE.Vector2D(0, 0);
-        this.uvy = !1;
+        this.IIy = void 0;
+        this.TIy = new UE.Vector2D(0, 0);
+        this.RIy = !1;
         this.Fr = () =>
         {
             GuideFocusItem.IsOpenLog && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "OnButtonClick enter");
@@ -180,15 +180,15 @@ this.Fr]]
     }
     OnBeforeShow()
     {
-        this.Owner?.Config?.UseMask ? (ControllerHolder_1.ControllerHolder.GuideController.CheckHasNewTagInHookNameForShow(this.Owner.Config) ? (this.lvy = this.wzt, UiNavigationNewController_1.UiNavigationNewController.SetNavigationFocusForGuide(this.wzt)) : (this.lvy = this.xzt, UiNavigationNewController_1.UiNavigationNewController.SetNavigationFocusForGuide(this.xzt)), UiNavigationGlobalData_1.UiNavigationGlobalData.AddBlockListenerFocusTag("GuideFocus")) : ObjectUtils_1.ObjectUtils.IsValid(this.Nzt) && this.Nzt?.FocusListenerDelegate.Bind(() =>
+        this.Owner?.Config?.UseMask ? (ControllerHolder_1.ControllerHolder.GuideController.CheckHasNewTagInHookNameForShow(this.Owner.Config) ? (this.IIy = this.wzt, UiNavigationNewController_1.UiNavigationNewController.SetNavigationFocusForGuide(this.wzt)) : (this.IIy = this.xzt, UiNavigationNewController_1.UiNavigationNewController.SetNavigationFocusForGuide(this.xzt)), UiNavigationGlobalData_1.UiNavigationGlobalData.AddBlockListenerFocusTag("GuideFocus")) : ObjectUtils_1.ObjectUtils.IsValid(this.Nzt) && this.Nzt?.FocusListenerDelegate.Bind(() =>
         {
             this.kzt()
         })
     }
     OnAfterHide()
     {
-        this.lvy = void 0;
-        this.uvy = !1;
+        this.IIy = void 0;
+        this.RIy = !1;
         this.Owner?.Config?.UseMask ? (UiNavigationGlobalData_1.UiNavigationGlobalData.DeleteBlockListenerFocusTag("GuideFocus"), UiNavigationNewController_1.UiNavigationNewController.ResetNavigationFocusForGuide()) : ObjectUtils_1.ObjectUtils.IsValid(this.Nzt) && this.Nzt.FocusListenerDelegate.Unbind()
     }
     OnAfterShow()
@@ -214,25 +214,25 @@ this.Fr]]
     }
     OnTick(e)
     {
-        this.IsShowOrShowing && this.RootItem?.IsValid() && this.xzt?.IsValid() && (this.ApplyButtonFollow(); this.ApplyBgFollow(); this.cvy(); this.Pzt?.OnTick(e))
+        this.IsShowOrShowing && this.RootItem?.IsValid() && this.xzt?.IsValid() && (this.ApplyButtonFollow(); this.ApplyBgFollow(); this.wIy(); this.Pzt?.OnTick(e))
     }
-    cvy()
+    wIy()
     {
         if (Info_1.Info.IsInGamepad())
         {
-            var e = this.lvy;
+            var e = this.IIy;
             if (e?.IsValid())
             {
                 var t = e.GetPositionInViewportWithPivot(!0, new UE.Vector2D(.5, .5));
-                if (this.uvy)
+                if (this.RIy)
                 {
-                    var i = Math.abs(t.X - this._vy.X);
-                    o = Math.abs(t.Y - this._vy.Y);
+                    var i = Math.abs(t.X - this.TIy.X);
+                    o = Math.abs(t.Y - this.TIy.Y);
                     if (i < GUIDE_CURSOR_FOLLOW_THRESHOLD && o < GUIDE_CURSOR_FOLLOW_THRESHOLD) return
                 }
-                this._vy.X = t.X;
-                this._vy.Y = t.Y;
-                this.uvy = !0, UiNavigationNewController_1.UiNavigationNewController.RefreshNavigationMousePositionForGuide(e)
+                this.TIy.X = t.X;
+                this.TIy.Y = t.Y;
+                this.RIy = !0, UiNavigationNewController_1.UiNavigationNewController.RefreshNavigationMousePositionForGuide(e)
             }
         }
     }

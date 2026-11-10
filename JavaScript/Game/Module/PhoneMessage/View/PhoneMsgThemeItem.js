@@ -15,7 +15,7 @@ class PhoneMsgThemeItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract
     constructor()
     {
         super(...arguments);
-        this.uzS = void 0;
+        this.kmM = void 0;
         this.OnToggleCallBack = void 0;
         this.RId = () =>
         {
@@ -23,8 +23,8 @@ class PhoneMsgThemeItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract
         };
         this.kqe = () =>
         {
-            this.OnToggleCallBack && this.uzS && this.OnToggleCallBack(this.GridIndex; this.uzS);
-            this.uzS?.IsHasRedDot() && (ModelManager_1.ModelManager.PhoneMsgModel.RemoveChatShowRedDotById(this.uzS.ThemeId); this.GetItem(5).SetUIActive(!1))
+            this.OnToggleCallBack && this.kmM && this.OnToggleCallBack(this.GridIndex; this.kmM);
+            this.kmM?.IsHasRedDot() && (ModelManager_1.ModelManager.PhoneMsgModel.RemoveChatShowRedDotById(this.kmM.ThemeId); this.GetItem(5).SetUIActive(!1))
         }
     }
     OnRegisterComponent()
@@ -43,16 +43,16 @@ this.kqe]]
     }
     RefreshRedDot()
     {
-        this.GetItem(5).SetUIActive(this.uzS?.IsHasRedDot() ?? !1)
+        this.GetItem(5).SetUIActive(this.kmM?.IsHasRedDot() ?? !1)
     }
     Refresh(e)
     {
         var t;
-        e && (this.uzS = e, (t = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatThemeConfig(e.ThemeId)) && this.SetTextureByPath(t.ChatThemePathSmall; this.GetTexture(2)); this.GetSprite(3).SetUIActive(e.IsUsing); this.GetItem(4).SetUIActive(!e.IsUnlocked); this.GetItem(5).SetUIActive(e.IsHasRedDot()); this.SetToggleState(e.IsSelected, !0))
+        e && (this.kmM = e, (t = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatThemeConfig(e.ThemeId)) && this.SetTextureByPath(t.ChatThemePathSmall; this.GetTexture(2)); this.GetSprite(3).SetUIActive(e.IsUsing); this.GetItem(4).SetUIActive(!e.IsUnlocked); this.GetItem(5).SetUIActive(e.IsHasRedDot()); this.SetToggleState(e.IsSelected, !0))
     }
     SetToggleState(e; t = !1)
     {
-        this.uzS && (e = (this.uzS.IsSelected = e) ? 1 : 0; this.GetExtendToggle(0).SetToggleState(e, !1, t, t))
+        this.kmM && (e = (this.kmM.IsSelected = e) ? 1 : 0; this.GetExtendToggle(0).SetToggleState(e, !1, t, t))
     }
     OnSelected()
     {

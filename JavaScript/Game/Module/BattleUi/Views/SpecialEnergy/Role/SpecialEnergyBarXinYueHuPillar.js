@@ -76,58 +76,58 @@ class SpecialEnergyBarXinYueHuPillar
 {
     constructor()
     {
-        this.DyS = [];
-        this.UyS = [];
+        this.CBS = [];
+        this.pBS = [];
         this.j3 = void 0;
-        this.xyS = 0;
-        this.ByS = 0;
-        this.t_M = void 0;
+        this.vBS = 0;
+        this.yBS = 0;
+        this.DLM = void 0;
         this.q7e = i =>
         {
-            this.xyS >= this.UyS.length || (this.xyS >= this.ByS && this.UyS[this.xyS].PlayStart(); this.xyS++)
+            this.vBS >= this.pBS.length || (this.vBS >= this.yBS && this.pBS[this.vBS].PlayStart(); this.vBS++)
         }
     }
     async InitAsync(t, e, i)
     {
-        this.t_M = i;
-        this.t_M.SetUIActive(!1);
+        this.DLM = i;
+        this.DLM.SetUIActive(!1);
         var s = e.GetParentAsUIItem();
-        this.DyS.push(e);
+        this.CBS.push(e);
         for (let i = 0; i < t - 1; i++)
         {
             var h = LguiUtil_1.LguiUtil.DuplicateActor(e.GetOwner(), s).GetComponentByClass(UE.UIItem.StaticClass());
-            this.DyS.push(h)
+            this.CBS.push(h)
         }
-        this.DyS.reverse();
+        this.CBS.reverse();
         var r = [];
-        for (let i = 0; i < t; i++) this.UyS.push(new SpecialEnergyBarXinYueHuPillarItem);
-        for (let i = 0; i < t; i++) r.push(this.UyS[i].CreateThenShowByActorAsync(this.DyS[i].GetOwner()));
+        for (let i = 0; i < t; i++) this.pBS.push(new SpecialEnergyBarXinYueHuPillarItem);
+        for (let i = 0; i < t; i++) r.push(this.pBS[i].CreateThenShowByActorAsync(this.CBS[i].GetOwner()));
         await Promise.all(r)
     }
     Destroy()
     {
         this.cG();
-        for (const i of this.UyS) i.Destroy();
-        this.UyS.length = 0;
-        this.DyS.length = 0;
-        this.t_M = void 0
+        for (const i of this.pBS) i.Destroy();
+        this.pBS.length = 0;
+        this.CBS.length = 0;
+        this.DLM = void 0
     }
     InitByBarPercent(i)
     {
         this.cG();
-        this.t_M?.SetUIActive(i <= 0);
+        this.DLM?.SetUIActive(i <= 0);
         var t = Math.floor((1 - i) * PILLAR_NUM);
-        if (0 < (this.ByS = t))
+        if (0 < (this.yBS = t))
         {
-            for (let i = 0; i < t; i++) this.UyS[i].InitByState(!0);
-            for (let i = t; i < this.UyS.length; i++) this.UyS[i].InitByState(!1)
+            for (let i = 0; i < t; i++) this.pBS[i].InitByState(!0);
+            for (let i = t; i < this.pBS.length; i++) this.pBS[i].InitByState(!1)
         }
         else
         {
-            for (const e of this.UyS) e.Reset();
-            this.UyS[0].PlayStart();
-            this.xyS = 1;
-            this.j3 = TimerSystem_1.TimerSystem.Loop(this.q7e, TIMER_INTERVAL; this.UyS.length - t - 1)
+            for (const e of this.pBS) e.Reset();
+            this.pBS[0].PlayStart();
+            this.vBS = 1;
+            this.j3 = TimerSystem_1.TimerSystem.Loop(this.q7e, TIMER_INTERVAL; this.pBS.length - t - 1)
         }
     }
     cG()
@@ -138,14 +138,14 @@ class SpecialEnergyBarXinYueHuPillar
     OnBarPercentChanged(i)
     {
         var t = Math.floor((1 - i) * PILLAR_NUM);
-        if (t !== this.ByS)
+        if (t !== this.yBS)
         {
-            if (t > this.ByS)
-                for (let i = this.ByS; i < t; i++) this.UyS[i].PlayFull();
+            if (t > this.yBS)
+                for (let i = this.yBS; i < t; i++) this.pBS[i].PlayFull();
             else
-                for (let i = t; i < this.ByS; i++) this.UyS[i].PlayStart();
-            this.ByS = t;
-            this.t_M?.SetUIActive(i <= 0)
+                for (let i = t; i < this.yBS; i++) this.pBS[i].PlayStart();
+            this.yBS = t;
+            this.DLM?.SetUIActive(i <= 0)
         }
     }
 }

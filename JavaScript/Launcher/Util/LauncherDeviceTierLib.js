@@ -61,8 +61,8 @@ class LauncherDeviceTierLib
     static GetCommandLineTier()
     {
         var e, r;
-        return null === this.lMS && (this.lMS = ETier.None; e = UE.KismetSystemLibrary.GetCommandLine(); e = /(?:^|\s)-krqlv=(\S+)/i.exec(e)) && ((r = LabelToTier(e[1].toUpperCase())) !== ETier.None ? this.lMS = r : LauncherLog_1.LauncherLog.Warn("GetCommandLineTier-无法识别的档位参数", ["krqlv", e[1]]));
-        this.lMS
+        return null === this.QkS && (this.QkS = ETier.None; e = UE.KismetSystemLibrary.GetCommandLine(); e = /(?:^|\s)-krqlv=(\S+)/i.exec(e)) && ((r = LabelToTier(e[1].toUpperCase())) !== ETier.None ? this.QkS = r : LauncherLog_1.LauncherLog.Warn("GetCommandLineTier-无法识别的档位参数", ["krqlv", e[1]]));
+        this.QkS
     }
     static GetActiveTier()
     {
@@ -80,7 +80,7 @@ r === ETier.None ? "默认HD" : "命令行"]), e) : (r = LauncherStorageLib_1.La
     }
     static GetDeviceSupportTiers()
     {
-        switch (this.ZvS())
+        switch (this.axS())
         {
             case 0:
             case 5:
@@ -91,7 +91,7 @@ r === ETier.None ? "默认HD" : "命令行"]), e) : (r = LauncherStorageLib_1.La
     }
     static GetRecommendedTier()
     {
-        switch (this.ZvS())
+        switch (this.axS())
         {
             case 0:
             case 1:
@@ -116,19 +116,19 @@ r === ETier.None ? "默认HD" : "命令行"]), e) : (r = LauncherStorageLib_1.La
                 return ETier.None
         }
     }
-    static ZvS()
+    static axS()
     {
         var e = cpp_1.KuroApplication.IniPlatformName();
-        return "IOS" === e ? this.eyS() : "Android" === e ? this.tyS() : "Windows" === e ? this.iyS() : 16
+        return "IOS" === e ? this.hxS() : "Android" === e ? this.lxS() : "Windows" === e ? this._xS() : 16
     }
-    static eyS()
+    static hxS()
     {
         var e = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetDeviceProfileDeviceScore();
         let r = 1;
         return e < IOS_LOWEST_SCORE ? r = 0 : e > IOS_MIDDLE_SCORE_MIN && e < IOS_MIDDLE_SCORE_MAX ? r = 2 : e >= IOS_HIGH_SCORE && e < IOS_VERY_HIGH_SCORE ? r = 3 : e >= IOS_VERY_HIGH_SCORE && (r = 4);
         r = UE.KuroStaticLibrary.IsLowMemoryDevice() ? 0 : r
     }
-    static tyS()
+    static lxS()
     {
         switch (UE.KuroRenderingRuntimeBPPluginBPLibrary.GetDeviceProfileBaseProfileName())
         {
@@ -146,7 +146,7 @@ r === ETier.None ? "默认HD" : "命令行"]), e) : (r = LauncherStorageLib_1.La
                 return 6
         }
     }
-    static iyS()
+    static _xS()
     {
         switch (UE.KuroRenderingRuntimeBPPluginBPLibrary.GetDeviceProfileBaseProfileName())
         {
@@ -168,5 +168,5 @@ r === ETier.None ? "默认HD" : "命令行"]), e) : (r = LauncherStorageLib_1.La
                 return 12
         }
     }
-}(exports.LauncherDeviceTierLib = LauncherDeviceTierLib).lMS = null;
+}(exports.LauncherDeviceTierLib = LauncherDeviceTierLib).QkS = null;
 //# sourceMappingURL=LauncherDeviceTierLib.js.map

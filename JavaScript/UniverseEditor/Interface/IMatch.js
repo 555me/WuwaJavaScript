@@ -63,7 +63,8 @@ exports.controlMatchConfig = {
     function (e)
     {
         e.Player = "Player";
-        e.Phantom = "Phantom"
+        e.Phantom = "Phantom";
+        e.AssistCharacter = "AssistCharacter"
     }(EMatchRoleType = exports.EMatchRoleType || (exports.EMatchRoleType = {})),
     function (e)
     {

@@ -21,9 +21,9 @@ class VehicleInputLayer extends InputLayer_1.InputLayer
         this.Aia = void 0;
         this.xBu = void 0
     }
-    GeS(t)
+    s_S(t)
     {
-        var s = t.GetComponent(255);
+        var s = t.GetComponent(257);
         return s?.VehicleOwner?.InputComponentClass ?
         {
             InputClassPath: s.VehicleOwner.InputComponentClass.AssetPathName?.toString(),
@@ -37,7 +37,7 @@ class VehicleInputLayer extends InputLayer_1.InputLayer
     Init(t)
     {
         const s = t.Entity;
-        e = this.GeS(s);
+        e = this.s_S(s);
         e && (this.ResetBpInputComp(); this.Aia || ResourceSystem_1.ResourceSystem.LoadAsync(e.InputClassPath, UE.Class; t =>
         {
             e.Owner?.IsValid() ? (this.Aia = e.Owner.AddComponentByClass(t, !1, MathUtils_1.MathUtils.DefaultTransform, !1); this.Aia?.IsValid() ? (this.Aia.OwnerActor = e.Owner; this.xBu = this.Aia) : (Log_1.Log.CheckError() && Log_1.Log.Error("Input", 73, "[VehicleInputLayer] 添加InputComponent失败", ["EntityId", s.Id], ["InputClassPath", e.InputClassPath]); this.Aia = void 0)) : Log_1.Log.CheckError() && Log_1.Log.Error("Input", 73, "[VehicleInputLayer] 异步加载完资源后Owner无效", ["EntityId", s.Id])
@@ -154,7 +154,8 @@ class VehicleInputLayer extends InputLayer_1.InputLayer
     }
     DispatchPressEvent(t, s)
     {
-        if (this.Aia) switch (t)
+        if (!this.Aia) return !1;
+        switch (t)
         {
             case InputEnums_1.EInputAction.跳跃:
                 this.Aia.跳跃按下事件(s), EventSystem_1.EventSystem.EmitWithTarget(this, EventDefine_1.EEventName.VehicleInputLayerPress, t);
@@ -198,10 +199,12 @@ class VehicleInputLayer extends InputLayer_1.InputLayer
             case InputEnums_1.EInputAction.瞄准:
                 this.Aia.瞄准按下事件(s)
         }
+        return !0
     }
     DispatchReleaseEvent(t, s)
     {
-        if (this.Aia) switch (t)
+        if (!this.Aia) return !1;
+        switch (t)
         {
             case InputEnums_1.EInputAction.跳跃:
                 this.Aia.跳跃抬起事件(s), EventSystem_1.EventSystem.EmitWithTarget(this, EventDefine_1.EEventName.VehicleInputLayerRelease, t);
@@ -245,6 +248,7 @@ class VehicleInputLayer extends InputLayer_1.InputLayer
             case InputEnums_1.EInputAction.瞄准:
                 this.Aia.瞄准抬起事件(s)
         }
+        return !0
     }
     GetBpInputComp()
     {

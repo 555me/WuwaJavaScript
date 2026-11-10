@@ -35,7 +35,7 @@ class FollowShooterInputLayer extends InputLayer_1.InputLayer
             this.Aia = s.AddComponentByClass(t, !1, MathUtils_1.MathUtils.DefaultTransform, !1);
             this.Aia.OwnerActor = s
         });
-        var e = t.GetComponent(225);
+        var e = t.GetComponent(227);
         if (e)
             for (var [i, n] of blockInputTagToActionMap)
             {

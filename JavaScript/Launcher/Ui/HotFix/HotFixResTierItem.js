@@ -11,14 +11,14 @@ class HotFixResTierItem extends LaunchComponentsAction_1.LaunchComponentsAction
     constructor()
     {
         super(...arguments);
-        this.hHy = 0;
+        this.fZy = 0;
         this.Zqe = void 0
     }
     OnStart()
     {
         this.GetExtendToggle(0)?.OnStateChange.Add(t =>
         {
-            1 === t && this.Zqe?.(this.hHy; this.GetExtendToggle(0))
+            1 === t && this.Zqe?.(this.fZy; this.GetExtendToggle(0))
         })
     }
     OnBeforeDestroy()
@@ -27,7 +27,7 @@ class HotFixResTierItem extends LaunchComponentsAction_1.LaunchComponentsAction
     }
     RefreshItem(t)
     {
-        this.hHy = t;
+        this.fZy = t;
         this.SetText(HotFixManager_1.HotFixManager.GetResourceQualityTierTextId(t))
     }
     SetText(t, ...e)

@@ -227,7 +227,7 @@ class CameraInputController extends CameraControllerBase_1.CameraControllerBase
                     this.gUa = !1;
                     this.fUa = !1;
                     var e = this.Camera.CurrentCamera.ArmRotation;
-                    let [t, i] = h.Entity.GetComponent(70).GetCameraInput();
+                    let [t, i] = h.Entity.GetComponent(71).GetCameraInput();
                     this.Nlh() ? (t *= this.GamepadInputRate, i *= this.GamepadInputRate) : Info_1.Info.IsInKeyBoard() ? (t *= ModelManager_1.ModelManager.CharacterModel.SelfCenteredTimeDilation, i *= ModelManager_1.ModelManager.CharacterModel.SelfCenteredTimeDilation, t /= DEFAULT_FPS, i /= DEFAULT_FPS) : this.eut() && (t *= DEFAULT_DPI * this.qOn, i *= DEFAULT_DPI * this.GOn);
                     var h = this.CameraModel;
                     h = (this.IsAiming ? (t *= h.CameraAimingYawSensitivityInputModifier, i *= h.CameraAimingPitchSensitivityInputModifier) : (t *= h.CameraBaseYawSensitivityInputModifier, i *= h.CameraBasePitchSensitivityInputModifier), Math.sqrt(t * t + i * i));
@@ -249,7 +249,7 @@ class CameraInputController extends CameraControllerBase_1.CameraControllerBase
     oue(t)
     {
         var i = this.Camera.CharacterEntityHandle;
-        i && i.IsInit && (!this.N_e.Active || 0 < this.F_e.size || this.Camera.IsModifiedArmLength || this.Camera.IsModifiedZoomModifier || (i = -i.Entity.GetComponent(70).GetZoomInput() * t) && (t = i * (Info_1.Info.IsInGamepad() ? this.GamePadZoomSpeed : this.ZoomSpeed) / (this.Camera.DesiredCamera.MaxArmLength - this.Camera.DesiredCamera.MinArmLength); this.aue(this.Camera.DesiredCamera.ZoomModifier + t); this.Camera.IsModifiedArmLength = !0))
+        i && i.IsInit && (!this.N_e.Active || 0 < this.F_e.size || this.Camera.IsModifiedArmLength || this.Camera.IsModifiedZoomModifier || (i = -i.Entity.GetComponent(71).GetZoomInput() * t) && (t = i * (Info_1.Info.IsInGamepad() ? this.GamePadZoomSpeed : this.ZoomSpeed) / (this.Camera.DesiredCamera.MaxArmLength - this.Camera.DesiredCamera.MinArmLength); this.aue(this.Camera.DesiredCamera.ZoomModifier + t); this.Camera.IsModifiedArmLength = !0))
     }
     rue()
     {
@@ -324,7 +324,7 @@ this.Camera.CameraConfigController.GetCameraConfigTagsContent()]);
                             var _ = l.Entity.GetComponent(3);
                             if (_ && 2 === CampUtils_1.CampUtils.GetCampRelationship(o, _.Actor.Camp) && CameraUtility_1.CameraUtility.TargetCanBeSelect(_))
                                 for (var [, n] of _.AimParts) this.ega(n, s, e);
-                            _ = l.Entity.GetComponent(172);
+                            _ = l.Entity.GetComponent(173);
                             if (_)
                                 for (const M of _.AimParts) this.ega(M, s, e)
                         } this.tue.sort((t, i) => t[0] - i[0]);

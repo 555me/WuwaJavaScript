@@ -45,13 +45,13 @@ class AiBehaviorTreeConfig extends ConfigBase_1.ConfigBase
             {
                 var i = AiBehaviorTreeById_1.configAiBehaviorTreeById.GetConfig(e);
                 if (!i) return;
-                this.sPd.set(e, AiBehaviorTreeConfig.wvS(i))
+                this.sPd.set(e, AiBehaviorTreeConfig.kUS(i))
             }
         }
         else this.ver();
         return this.sPd.get(e)
     }
-    static wvS(e)
+    static kUS(e)
     {
         var i = new RawAiBehaviorTreeConfigData;
         return i.Id = e.Id;

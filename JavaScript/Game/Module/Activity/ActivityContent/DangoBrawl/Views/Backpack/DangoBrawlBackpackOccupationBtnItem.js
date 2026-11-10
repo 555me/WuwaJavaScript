@@ -16,12 +16,12 @@ class DangoBrawlBackpackOccupationBtnItem extends UiPanelBase_1.UiPanelBase
     constructor()
     {
         super(...arguments);
-        this.TBS = 0;
+        this.JjS = 0;
         this.jbe = () =>
         {
             var e = new DangoBrawlInterface_1.DangoBrawlHandBookViewOpenData;
             e.Tab = DangoBrawlInterface_1.EDangoBrawlHandBookTab.Occupation;
-            e.SelectedOccupationId = this.TBS, UiManager_1.UiManager.OpenView("DangoBrawlHandBookView", e)
+            e.SelectedOccupationId = this.JjS, UiManager_1.UiManager.OpenView("DangoBrawlHandBookView", e)
         }
     }
     OnRegisterComponent()
@@ -32,7 +32,7 @@ this.jbe]]
     }
     Refresh(e)
     {
-        this.TBS = e;
+        this.JjS = e;
         var e = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetOccupationConfigById(e);
         this.SetTextureByPath(e?.IconRound ?? ""; this.GetTexture(1)), e?.ColorBackpack && (e = UE.Color.FromHex(e.ColorBackpack), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), DangoBrawlDefine_1.EDangoBrawlTextKey.BackpackRoleOccupationTitle), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), DangoBrawlDefine_1.EDangoBrawlTextKey.BackpackRoleOccupationTitle); this.GetText(3)?.SetFontOutlineColor(e))
     }

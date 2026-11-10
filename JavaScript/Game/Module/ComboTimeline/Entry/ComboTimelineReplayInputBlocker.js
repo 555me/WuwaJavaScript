@@ -9,16 +9,16 @@ class ComboTimelineReplayInputBlocker
 {
     constructor()
     {
-        this.OAy = void 0
+        this.uOy = void 0
     }
     Enable(t)
     {
         var o;
-        0 !== t && (o = InputController_1.InputController.CreateInputLayer(100)) && (InputController_1.InputController.AddInputLayer(t, o); this.OAy = o), InputController_1.InputController.SetMoveControlEnabled(!1, !1, !1, !1)
+        0 !== t && (o = InputController_1.InputController.CreateInputLayer(100)) && (InputController_1.InputController.AddInputLayer(t, o); this.uOy = o), InputController_1.InputController.SetMoveControlEnabled(!1, !1, !1, !1)
     }
     Disable()
     {
-        this.OAy && (InputController_1.InputController.RemoveInputLayer(this.OAy); this.OAy.Clear(); this.OAy = void 0), InputController_1.InputController.SetMoveControlEnabled(!0, !0, !0, !0)
+        this.uOy && (InputController_1.InputController.RemoveInputLayer(this.uOy); this.uOy.Clear(); this.uOy = void 0), InputController_1.InputController.SetMoveControlEnabled(!0, !0, !0, !0)
     }
 }
 exports.ComboTimelineReplayInputBlocker = ComboTimelineReplayInputBlocker;

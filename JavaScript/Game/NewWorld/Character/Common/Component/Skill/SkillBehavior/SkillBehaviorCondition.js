@@ -99,13 +99,13 @@ class SkillBehaviorCondition
     }
     static dZo(t, i)
     {
-        i = i.Entity.GetComponent(225);
+        i = i.Entity.GetComponent(227);
         i = t.AnyTag ? i.HasAnyTag(GameplayTagUtils_1.GameplayTagUtils.ConvertFromUeContainer(t.TagToCheck)) : i.HasAllTag(GameplayTagUtils_1.GameplayTagUtils.ConvertFromUeContainer(t.TagToCheck));
         return t.Reverse ? !i : i
     }
     static CZo(t, i)
     {
-        var i = i.Entity.GetComponent(190);
+        var i = i.Entity.GetComponent(191);
         e = i.GetCurrentValue(t.AttributeId1);
         i = 0 < t.AttributeId2 ? i.GetCurrentValue(t.AttributeId2) : 0;
         e = (0, SkillBehaviorMisc_1.compare)(t.ComparisonLogic, e, t.Value + i * t.AttributeRate * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND, t.RangeL, t.RangeR);
@@ -113,7 +113,7 @@ class SkillBehaviorCondition
     }
     static $Bd(t, i)
     {
-        i = i.Entity.GetComponent(196).GetHeightAboveGround();
+        i = i.Entity.GetComponent(197).GetHeightAboveGround();
         i = (0, SkillBehaviorMisc_1.compare)(t.ComparisonLogic, i, t.Value, t.RangeL, t.RangeR);
         return t.Reverse ? !i : i
     }

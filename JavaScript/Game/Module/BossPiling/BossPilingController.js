@@ -87,11 +87,11 @@ class BossPilingController extends ActivityControllerBase_1.ActivityControllerBa
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(19428; this.z3C), Net_1.Net.Register(15085; this.J3C), Net_1.Net.Register(23086; this.Z3C), Net_1.Net.Register(21250; this.e4C), Net_1.Net.Register(29797; this.Fnp)
+        Net_1.Net.Register(29397; this.z3C), Net_1.Net.Register(15347; this.J3C), Net_1.Net.Register(19869; this.Z3C), Net_1.Net.Register(25811; this.e4C), Net_1.Net.Register(15232; this.Fnp)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(19428), Net_1.Net.UnRegister(15085), Net_1.Net.UnRegister(23086), Net_1.Net.UnRegister(21250), Net_1.Net.UnRegister(29797)
+        Net_1.Net.UnRegister(29397), Net_1.Net.UnRegister(15347), Net_1.Net.UnRegister(19869), Net_1.Net.UnRegister(25811), Net_1.Net.UnRegister(15232)
     }
     f4u(e)
     {
@@ -111,8 +111,8 @@ class BossPilingController extends ActivityControllerBase_1.ActivityControllerBa
         if (0 !== t.length)
         {
             var r = new Protocol_1.Aki.Protocol.RkC;
-            i = (r.w6n = i.Id; r.kkC = t, await Net_1.Net.CallAsync(17008, r));
-            if (ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(i, 25013)) return !1;
+            i = (r.w6n = i.Id; r.kkC = t, await Net_1.Net.CallAsync(21613, r));
+            if (ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(i, 26058)) return !1;
             for (const o of e) o.Status === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskFinish && (o.Status = Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskTaken);
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnBossPilingReward)
         }
@@ -138,8 +138,8 @@ class BossPilingController extends ActivityControllerBase_1.ActivityControllerBa
     async RequestBossPilingSettle()
     {
         var e = new Protocol_1.Aki.Protocol.GWC;
-        e = await Net_1.Net.CallAsync(17839, e);
-        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 26669)
+        e = await Net_1.Net.CallAsync(19863, e);
+        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 17879)
     }
     OpenPauseView()
     {

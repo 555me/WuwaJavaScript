@@ -9,8 +9,8 @@ class ReadActiveContextTool
 {
     constructor(e, t)
     {
-        this.znS = e;
-        this.ZnS = t;
+        this.KgS = e;
+        this.XgS = t;
         this.Definition = {
             Name: "read_active_context",
             Description: "一次性返回当前工具上下文 primary 对象的关键信息和可用于 create_entity 的默认推断值；若 primary 是 Entity，返回 LevelId / TemplateId / BlueprintType / 当前 Pos / 大纲文件夹；若 primary 是 LevelPlay，仅返回 LevelId；若 primary 是 EntityTemplate，返回 TemplateId / BlueprintType；其它类型只回显 Uid；若工具上下文没有 primary，则回退返回当前 UE 编辑器打开关卡的 LevelId。",
@@ -30,7 +30,7 @@ class ReadActiveContextTool
     }
     Execute(e, t)
     {
-        var i = (0, AiToolUtils_1.inferToolContext)(t; this.znS; this.ZnS);
+        var i = (0, AiToolUtils_1.inferToolContext)(t; this.KgS; this.XgS);
         t = (0, AiToolUtils_1.getPrimaryContextObject)(t);
         return t ?
         {
@@ -41,8 +41,8 @@ class ReadActiveContextTool
                 {
                     Uid: t.Uid,
                     ObjectType: t.ObjectType,
-                    DisplayName: this.znS.GetDisplayName(t.Uid),
-                    FilePath: this.znS.GetFilePath(t.Uid)
+                    DisplayName: this.KgS.GetDisplayName(t.Uid),
+                    FilePath: this.KgS.GetFilePath(t.Uid)
                 },
                 Inferred:
                 {

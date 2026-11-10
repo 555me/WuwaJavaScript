@@ -23,7 +23,7 @@ class TsAnimNotifyVehicleBounce extends TsAnimNotifyBase_1.default
     K2_Notify(e, s)
     {
         var e = e.GetOwner();
-        return e instanceof TsBaseVehicle_1.default && !!(e = e.GetEntityNoBlueprint()?.GetComponent(287)) && (e.StartBounce(
+        return e instanceof TsBaseVehicle_1.default && !!(e = e.GetEntityNoBlueprint()?.GetComponent(289)) && (e.StartBounce(
         {
             Time: this.Time,
             Height: this.Height,

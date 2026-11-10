@@ -173,11 +173,11 @@ class RenderUtil
     }
     static BeginPSOSyncMode()
     {
-        GlobalData_1.GlobalData.World && (RenderUtil.a8y++, 1 < RenderUtil.a8y || (Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderUtil", 47, "Begin pso sync mode"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.PSO.CompilationMode 1"); 2 === Info_1.Info.PlatformType ? UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.OpenGL.ProgramBinarySyncCreate 1") : 3 === Info_1.Info.PlatformType && (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.DX11AsyncCompileShader 0"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.DX12PSOStreaming 0"))))
+        GlobalData_1.GlobalData.World && (RenderUtil.YXy++, 1 < RenderUtil.YXy || (Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderUtil", 47, "Begin pso sync mode"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.PSO.CompilationMode 1"); 2 === Info_1.Info.PlatformType ? UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.OpenGL.ProgramBinarySyncCreate 1") : 3 === Info_1.Info.PlatformType && (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.DX11AsyncCompileShader 0"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.DX12PSOStreaming 0"))))
     }
     static EndPSOSyncMode()
     {
-        RenderUtil.a8y <= 0 || (RenderUtil.a8y--, 0 < RenderUtil.a8y) || !GlobalData_1.GlobalData.World || (Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderUtil", 47, "End pso sync mode"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.PSO.CompilationMode 3"); 2 === Info_1.Info.PlatformType ? UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.OpenGL.ProgramBinarySyncCreate 0") : 3 === Info_1.Info.PlatformType && (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.DX11AsyncCompileShader 1"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.DX12PSOStreaming 1")))
+        RenderUtil.YXy <= 0 || (RenderUtil.YXy--, 0 < RenderUtil.YXy) || !GlobalData_1.GlobalData.World || (Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderUtil", 47, "End pso sync mode"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.PSO.CompilationMode 3"); 2 === Info_1.Info.PlatformType ? UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.OpenGL.ProgramBinarySyncCreate 0") : 3 === Info_1.Info.PlatformType && (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.DX11AsyncCompileShader 1"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.DX12PSOStreaming 1")))
     }
     static SetNeedRenderKuroToonDepth()
     {
@@ -187,5 +187,5 @@ class RenderUtil
     {
         UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.kuro.NeedRenderKuroToonDepth 0")
     }
-}(exports.RenderUtil = RenderUtil).a8y = 0;
+}(exports.RenderUtil = RenderUtil).YXy = 0;
 //# sourceMappingURL=RenderUtil.js.map

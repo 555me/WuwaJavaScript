@@ -39,7 +39,7 @@ class PhantomBattleFettersViewItem extends UiPanelBase_1.UiPanelBase
         this.SPe = void 0;
         this.i8i = 0;
         this.dFe = 0;
-        this.KPy = [];
+        this.vGy = [];
         this.o8i = 0;
         this.r8i = !1;
         this.fdv = !1;
@@ -71,10 +71,10 @@ class PhantomBattleFettersViewItem extends UiPanelBase_1.UiPanelBase
                 var s = new PhantomBattleItemView_1.PhantomFetterItemData;
                 s.PhantomFetterGroup = t[e];
                 s.RoleId = this.dFe;
-                s.RecommendGroupIds = this.KPy;
+                s.RecommendGroupIds = this.vGy;
                 this.t8i.push(s)
             }
-            this.pey();
+            this.qty();
             this.Esi();
             this.s8i(e)
         };
@@ -148,12 +148,12 @@ this.Mo_])
         t = (this.Mpt.SetFilterUniqueId(t); this.Mpt.UpdateData(this.Z6i, e; this.dFe); this.Mpt.GetUniqueIdByGroupId(this.Z6i));
         this.vpt.SetSortUniqueId(t)
     }
-    pey()
+    qty()
     {
-        if (this.t8i && 0 !== this.t8i.length && 0 !== this.KPy.length)
+        if (this.t8i && 0 !== this.t8i.length && 0 !== this.vGy.length)
         {
             const i = new Map;
-            this.KPy.forEach((e, t) =>
+            this.vGy.forEach((e, t) =>
             {
                 i.set(e, t)
             });
@@ -203,7 +203,7 @@ this.Mo_])
     }
     SetRecommendGroupIds(e)
     {
-        this.KPy = e
+        this.vGy = e
     }
     a8i(e)
     {

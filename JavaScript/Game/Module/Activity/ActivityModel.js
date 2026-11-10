@@ -202,12 +202,12 @@ class ActivityModel extends ModelBase_1.ModelBase
     {
         return ModelManager_1.ModelManager.FunctionModel.IsOpen(10053)
     }
-    L$y()
+    YtS()
     {
-        var t = this.b$y();
+        var t = this.ztS();
         return !!t && !t.IsAllSignRewardReceived()
     }
-    b$y()
+    ztS()
     {
         var t = this.GetActivitiesByType(Protocol_1.Aki.Protocol.uks.Proto_Sign);
         if (t?.length)
@@ -223,7 +223,7 @@ class ActivityModel extends ModelBase_1.ModelBase
     {
         if (t?.length)
         {
-            var e = this.L$y() ? ActivityCommonDefine_1.ACTIVITY_NEWBIE_FILTER_TAB_TYPE : ActivityCommonDefine_1.ACTIVITY_RECOMMEND_FILTER_TAB_TYPE;
+            var e = this.YtS() ? ActivityCommonDefine_1.ACTIVITY_NEWBIE_FILTER_TAB_TYPE : ActivityCommonDefine_1.ACTIVITY_RECOMMEND_FILTER_TAB_TYPE;
             e = this.usv(t, e);
             if (void 0 !== e) return e;
             for (const i of t)

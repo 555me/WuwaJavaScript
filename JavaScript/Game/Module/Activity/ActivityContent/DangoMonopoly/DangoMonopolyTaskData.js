@@ -57,7 +57,7 @@ class DangoMonopolyTaskData
     }
     GetTaskStateSort()
     {
-        return this.TaskState === Protocol_1.Aki.Protocol.IPc.Proto_Completed ? 0 : this.TaskState === Protocol_1.Aki.Protocol.IPc.Proto_NotCompleted ? 1 : 2
+        return this.TaskState === Protocol_1.Aki.Protocol.IPc.IDS ? 0 : this.TaskState === Protocol_1.Aki.Protocol.IPc.Proto_NotCompleted ? 1 : 2
     }
     GetSortResult(t)
     {
@@ -69,7 +69,7 @@ class DangoMonopolyTaskData
     }
     IsCanReceive()
     {
-        return this.TaskState === Protocol_1.Aki.Protocol.IPc.Proto_Completed
+        return this.TaskState === Protocol_1.Aki.Protocol.IPc.IDS
     }
     SetEndTime(t)
     {

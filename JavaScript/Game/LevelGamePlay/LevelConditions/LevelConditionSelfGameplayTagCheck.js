@@ -11,7 +11,7 @@ class LevelConditionSelfGameplayTagCheck extends LevelGeneralBase_1.LevelConditi
 {
     Check(e, a)
     {
-        return !(!e.LimitParams || !a) && !!(e = e.LimitParams.get("GamePlayTag")) && a instanceof TsBaseCharacter_1.default && (a.CharacterActorComponent?.Entity?.GetComponent(225)?.HasTag(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e)) ?? !1)
+        return !(!e.LimitParams || !a) && !!(e = e.LimitParams.get("GamePlayTag")) && a instanceof TsBaseCharacter_1.default && (a.CharacterActorComponent?.Entity?.GetComponent(227)?.HasTag(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e)) ?? !1)
     }
 }
 exports.LevelConditionSelfGameplayTagCheck = LevelConditionSelfGameplayTagCheck;

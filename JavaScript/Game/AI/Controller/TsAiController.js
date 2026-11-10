@@ -68,9 +68,9 @@ class TsAiController extends UE.KuroAIController
     {
         this.CharAiDesignComp = t;
         this.AiController = t.AiController;
-        this.CharBuffComp = t.Entity.GetComponent(192);
-        this.CharTagComp = t.Entity.GetComponent(225);
-        this.CharStateMachineComp = t.Entity.GetComponent(84)
+        this.CharBuffComp = t.Entity.GetComponent(193);
+        this.CharTagComp = t.Entity.GetComponent(227);
+        this.CharStateMachineComp = t.Entity.GetComponent(85)
     }
     DrawDebugLines(t)
     {
@@ -164,7 +164,7 @@ this.GetName()])
     }
     AicApplyBuffToTarget(t, e)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 230);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 232);
         t && this.CharBuffComp?.Valid && t.AddBuffFromAi(this.AiController.AiCombatMessageId, Number(e),
         {
             InstigatorId: this.CharBuffComp.CreatureDataId,
@@ -308,7 +308,7 @@ ${this.AiController.AiHateList.GetHatredMapDebugText()}
 等待切换主控：${this.AiController.IsWaitingSwitchControl()}
 感知：${this.AiController.AiPerception?.GetEnableAiSenseDebug()}
 怪物仇恨组： ${this.AiController.HatredGroupId}
-部位血量: ${this.CharBuffComp?.Entity?.GetComponent(77)?.GetDebugText()}
+部位血量: ${this.CharBuffComp?.Entity?.GetComponent(78)?.GetDebugText()}
 集群Id：${this.AiController.GetTeamLevelId()}
 阵营: ${this.GetEntity()?.GetComponent(0)?.GetEntityCamp()}
 `

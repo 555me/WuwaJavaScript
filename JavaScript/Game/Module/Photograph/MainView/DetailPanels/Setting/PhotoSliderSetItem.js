@@ -15,7 +15,7 @@ class PhotoSliderSetItem extends PhotographSetupBase_1.PhotographSetupBase
     constructor()
     {
         super(...arguments);
-        this.PZS = (t, e) =>
+        this.eCM = (t, e) =>
         {
             this.IsInCurrentMode && t === this.SetupValueType && this.Refresh()
         };
@@ -49,7 +49,7 @@ this.jtu]]
     }
     OnStart()
     {
-        this.GetSlider(1).OnValueChangeCb.Bind(this.pQi), ControllerHolder_1.ControllerHolder.PhotographController.OnPhotographOptionChanged.add(this.PZS)
+        this.GetSlider(1).OnValueChangeCb.Bind(this.pQi), ControllerHolder_1.ControllerHolder.PhotographController.OnPhotographOptionChanged.add(this.eCM)
     }
     Refresh()
     {
@@ -72,7 +72,7 @@ this.jtu]]
     }
     OnBeforeDestroy()
     {
-        this.GetSlider(1).OnValueChangeCb.Unbind(), ControllerHolder_1.ControllerHolder.PhotographController.OnPhotographOptionChanged.delete(this.PZS)
+        this.GetSlider(1).OnValueChangeCb.Unbind(), ControllerHolder_1.ControllerHolder.PhotographController.OnPhotographOptionChanged.delete(this.eCM)
     }
     SetSubItem(t)
     {

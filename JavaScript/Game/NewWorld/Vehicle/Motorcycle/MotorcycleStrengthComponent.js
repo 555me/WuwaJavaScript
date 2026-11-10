@@ -54,13 +54,13 @@ let MotorcycleStrengthComponent = class MotorcycleStrengthComponent extends Enti
     }
     OnStart()
     {
-        return this.TagComp = this.Entity.GetComponent(225), !!this.TagComp && (EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleDriverChange; this.cFm), !0)
+        return this.TagComp = this.Entity.GetComponent(227), !!this.TagComp && (EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleDriverChange; this.cFm), !0)
     }
     OnEnd()
     {
         return this.Lcv(), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleDriverChange; this.cFm), !0
     }
 };
-MotorcycleStrengthComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(283)], MotorcycleStrengthComponent);
+MotorcycleStrengthComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(285)], MotorcycleStrengthComponent);
 exports.MotorcycleStrengthComponent = MotorcycleStrengthComponent;
 //# sourceMappingURL=MotorcycleStrengthComponent.js.map

@@ -78,51 +78,51 @@ class NpcVehicleRiderController extends ControllerBase_1.ControllerBase
     {
         var e = ModelManager_1.ModelManager.CreatureModel.GetCreaturePbDataId(t.Id);
         e = ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(e);
-        this.yZv(e) && (e = this.SZv(e), ModelManager_1.ModelManager.NpcVehicleRiderModel.AddFreeVehicle(t.Id, e), NpcVehicleRiderController.Debug) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 106, "[NpcVehicleRiderController] 登记通用NPC载具", ["VehicleEntityId", t.Id])
+        this.GZv(e) && (e = this.qZv(e), ModelManager_1.ModelManager.NpcVehicleRiderModel.AddFreeVehicle(t.Id, e), NpcVehicleRiderController.Debug) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 106, "[NpcVehicleRiderController] 登记通用NPC载具", ["VehicleEntityId", t.Id])
     }
     static TryUnregisterNpcVehicle(t)
     {
         var e;
-        t && (e = 0 === (e = t.GetComponent(0)?.GetPbDataId() ?? 0) ? void 0 : ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(e), ModelManager_1.ModelManager.NpcVehicleRiderModel.RemoveVehicle(t.Id); this.yZv(e)) && NpcVehicleRiderController.Debug && Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 106, "[NpcVehicleRiderController] 移除通用NPC载具", ["VehicleEntityId", t.Id])
+        t && (e = 0 === (e = t.GetComponent(0)?.GetPbDataId() ?? 0) ? void 0 : ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(e), ModelManager_1.ModelManager.NpcVehicleRiderModel.RemoveVehicle(t.Id); this.GZv(e)) && NpcVehicleRiderController.Debug && Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 106, "[NpcVehicleRiderController] 移除通用NPC载具", ["VehicleEntityId", t.Id])
     }
-    static yZv(t)
+    static GZv(t)
     {
         t = (t?.ComponentsData ? (0, IComponent_1.getComponent)(t.ComponentsData, "BaseInfoComponent") : void 0)?.Category;
         return 3 === t?.NpcType && "WoodenOxenAndFlowingHorses" === t.VehicleType
     }
-    static SZv(t)
+    static qZv(t)
     {
         return t?.ComponentsData ? (0, IComponent_1.getComponent)(t.ComponentsData, "VehicleComponent")?.SeatCount ?? 0 : 0
     }
     static TryReserveVehicle(t, e)
     {
-        if (!this.MZv(t) || !e) return !1;
+        if (!this.OZv(t) || !e) return !1;
         var i = this.GetRidingVehicle(t);
         if (i === e)
         {
             const r = void 0 !== ModelManager_1.ModelManager.NpcVehicleRiderModel.GetRideSeat(t, e);
-            return r && this.pFy(t, e), r
+            return r && this.O7y(t, e), r
         }
         if (void 0 !== i) return Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 106, "[NpcVehicleRiderController] NPC已经存在载具目标，无法预占新载具", ["NpcEntityId", t], ["OldVehicleEntityId", i], ["NewVehicleEntityId", e]), !1;
         const r = void 0 !== ModelManager_1.ModelManager.NpcVehicleRiderModel.TryReserveVehicleSeat(t, e);
-        return r && this.pFy(t, e), r
+        return r && this.O7y(t, e), r
     }
-    static pFy(t, e)
+    static O7y(t, e)
     {
-        var i = this.vFy.get(t);
-        i && i.VehicleEntityId === e && 0 < i.Path.length || void 0 !== (i = this.yFy(t, e; this.SFy)) && this.MFy(t, e, i; this.SFy)
+        var i = this.F7y.get(t);
+        i && i.VehicleEntityId === e && 0 < i.Path.length || void 0 !== (i = this.N7y(t, e; this.V7y)) && this.H7y(t, e, i; this.V7y)
     }
     static ReleaseVehicle(t)
     {
-        return this.vFy.delete(t), void 0 !== ModelManager_1.ModelManager.NpcVehicleRiderModel.ReleaseVehicle(t)
+        return this.F7y.delete(t), void 0 !== ModelManager_1.ModelManager.NpcVehicleRiderModel.ReleaseVehicle(t)
     }
     static SetNpcVehicleRideState(t, e)
     {
-        return !(0 !== e && !this.MZv(t)) && ModelManager_1.ModelManager.NpcVehicleRiderModel.SetNpcVehicleRideState(t, e)
+        return !(0 !== e && !this.OZv(t)) && ModelManager_1.ModelManager.NpcVehicleRiderModel.SetNpcVehicleRideState(t, e)
     }
     static SetNpcTargetSplinePbDataId(t, e)
     {
-        return !(!this.MZv(t) || !e) && ModelManager_1.ModelManager.NpcVehicleRiderModel.SetNpcTargetSplinePbDataId(t, e)
+        return !(!this.OZv(t) || !e) && ModelManager_1.ModelManager.NpcVehicleRiderModel.SetNpcTargetSplinePbDataId(t, e)
     }
     static GetRidingVehicle(t)
     {
@@ -141,28 +141,28 @@ class NpcVehicleRiderController extends ControllerBase_1.ControllerBase
             i = i.GetComponent(3);
             if (i?.Valid)
             {
-                let t = NpcVehicleRiderController.wwy.get(e);
-                t || (t = new EnterVehicleStartTransform, NpcVehicleRiderController.wwy.set(e, t)), t.RootPos.FromUeVector(i.GetSocketLocation(CharacterNameDefines_1.CharacterNameDefines.ROOT));
+                let t = NpcVehicleRiderController.VUy.get(e);
+                t || (t = new EnterVehicleStartTransform, NpcVehicleRiderController.VUy.set(e, t)), t.RootPos.FromUeVector(i.GetSocketLocation(CharacterNameDefines_1.CharacterNameDefines.ROOT));
                 t.Yaw = i.ActorRotationProxy.Yaw
             }
         }
     }
     static GetEnterVehicleStartTransform(t)
     {
-        return NpcVehicleRiderController.wwy.get(t)
+        return NpcVehicleRiderController.VUy.get(t)
     }
     static ClearEnterVehicleStartTransform(t)
     {
-        NpcVehicleRiderController.wwy.delete(t)
+        NpcVehicleRiderController.VUy.delete(t)
     }
     static GetEnterVehicleMontageByCachedDirection(t)
     {
         var e = this.GetEnterVehicleDirection(t);
-        return void 0 === e ? "" : EntitySystem_1.EntitySystem.GetComponent(t, 207)?.EnterVehiclePerformMap.get(e)?.Montage ?? ""
+        return void 0 === e ? "" : EntitySystem_1.EntitySystem.GetComponent(t, 209)?.EnterVehiclePerformMap.get(e)?.Montage ?? ""
     }
     static GetRandomLeaveVehicleDirectionAndMontage(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 207);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 209);
         if (t && 0 !== t.LeaveVehiclePerformMap.size)
         {
             t = Array.from(t.LeaveVehiclePerformMap.values());
@@ -173,17 +173,17 @@ class NpcVehicleRiderController extends ControllerBase_1.ControllerBase
             }
         }
     }
-    static cIy(t)
+    static Oby(t)
     {
         return "Female" === EntitySystem_1.EntitySystem.GetComponent(t, 0)?.GetBaseInfo()?.Category?.GenderType
     }
-    static dIy(e, t, i, r)
+    static Fby(e, t, i, r)
     {
-        var o = EntitySystem_1.EntitySystem.GetComponent(t, 253);
-        const s = EntitySystem_1.EntitySystem.GetComponent(t, 52);
+        var o = EntitySystem_1.EntitySystem.GetComponent(t, 255);
+        const s = EntitySystem_1.EntitySystem.GetComponent(t, 53);
         if (o?.Valid && s?.Valid)
         {
-            t = this.cIy(e);
+            t = this.Oby(e);
             e = r ? o.GetEnterVehicleHorseMontage(i, t) : o.GetLeaveVehicleHorseMontage(i, t);
             if (e && !StringUtils_1.StringUtils.IsNothing(e.Montage))
             {
@@ -242,11 +242,11 @@ class NpcVehicleRiderController extends ControllerBase_1.ControllerBase
             e = e.CheckGetComponent(1);
             if (e)
             {
-                this.EZv.DeepCopy(e.ActorLocationProxy), ModelManager_1.ModelManager.NpcVehicleRiderModel.RefreshAllVehicleRuntimeInfo(), ModelManager_1.ModelManager.NpcVehicleRiderModel.GetCurrentFreeVehicleList(this.IZv);
-                for (const n of this.IZv)
+                this.FZv.DeepCopy(e.ActorLocationProxy), ModelManager_1.ModelManager.NpcVehicleRiderModel.RefreshAllVehicleRuntimeInfo(), ModelManager_1.ModelManager.NpcVehicleRiderModel.GetCurrentFreeVehicleList(this.NZv);
+                for (const n of this.NZv)
                 {
                     var s = EntitySystem_1.EntitySystem.Get(n);
-                    s?.Active && (s = s.CheckGetComponent(1)) && (this.TZv.DeepCopy(s.ActorLocationProxy), (s = Vector_1.Vector.DistSquared(this.EZv; this.TZv)) < o) && s <= i && this.RZv(t, n) && (o = s; r = n)
+                    s?.Active && (s = s.CheckGetComponent(1)) && (this.VZv.DeepCopy(s.ActorLocationProxy), (s = Vector_1.Vector.DistSquared(this.FZv; this.VZv)) < o) && s <= i && this.HZv(t, n) && (o = s; r = n)
                 }
                 return -1 !== r ? r : void 0
             }
@@ -254,12 +254,12 @@ class NpcVehicleRiderController extends ControllerBase_1.ControllerBase
     }
     static GetVehicleInteractionLocation(t, e, i)
     {
-        return !!this.GetVehicleEnterPath(t, e; this.EFy) && (i.DeepCopy(this.EFy[this.EFy.length - 1]), !0)
+        return !!this.GetVehicleEnterPath(t, e; this.j7y) && (i.DeepCopy(this.j7y[this.j7y.length - 1]), !0)
     }
     static GetVehicleEnterPath(t, e, i)
     {
         i.length = 0, BlackboardController_1.BlackboardController.SetIntValueByEntity(t, NpcVehicleRiderController.EnterVehicleDirectionBlackboardKey, -1);
-        var r = this.vFy.get(t);
+        var r = this.F7y.get(t);
         if (r && r.VehicleEntityId === e && 0 < r.Path.length)
         {
             for (const o of r.Path) i.push(Vector_1.Vector.Create(o));
@@ -267,7 +267,7 @@ class NpcVehicleRiderController extends ControllerBase_1.ControllerBase
         }
         else
         {
-            r = this.yFy(t, e, i);
+            r = this.N7y(t, e, i);
             if (void 0 === r) return !1;
             BlackboardController_1.BlackboardController.SetIntValueByEntity(t, NpcVehicleRiderController.EnterVehicleDirectionBlackboardKey, r)
         }
@@ -275,27 +275,27 @@ class NpcVehicleRiderController extends ControllerBase_1.ControllerBase
     }
     static GetVehicleEnterBoxDebugGeometry(t, e, i)
     {
-        t = this.TFy(t, e);
-        return !!t?.World && (i.Center.DeepCopy(this.DFy), i.Rotation.DeepCopy(this.j1g); i.ObstacleHalfLength = t.ObstacleHalfLength; i.ObstacleHalfWidth = t.ObstacleHalfWidth; i.WaypointHalfLength = t.WaypointHalfLength; i.WaypointHalfWidth = t.WaypointHalfWidth, !0)
+        t = this.W7y(t, e);
+        return !!t?.World && (i.Center.DeepCopy(this.J7y), i.Rotation.DeepCopy(this.j1g); i.ObstacleHalfLength = t.ObstacleHalfLength; i.ObstacleHalfWidth = t.ObstacleHalfWidth; i.WaypointHalfLength = t.WaypointHalfLength; i.WaypointHalfWidth = t.WaypointHalfWidth, !0)
     }
     static GetNpcRideFacingDirection(t, e, i)
     {
         var r = EntitySystem_1.EntitySystem.Get(t);
         e = EntitySystem_1.EntitySystem.Get(e);
-        return !!(r?.Active && e?.Active && (r = r.CheckGetComponent(1); e = e.CheckGetComponent(1), r) && e) && (!!this.IFy(t, e, i) || (e.ActorLocationProxy.Subtraction(r.ActorLocationProxy, i); this.DTS(e, i)))
+        return !!(r?.Active && e?.Active && (r = r.CheckGetComponent(1); e = e.CheckGetComponent(1), r) && e) && (!!this.$7y(t, e, i) || (e.ActorLocationProxy.Subtraction(r.ActorLocationProxy, i); this.S3S(e, i)))
     }
-    static IFy(t, e, i)
+    static $7y(t, e, i)
     {
         var r = this.GetEnterVehicleDirection(t);
         if (void 0 === r) return !1;
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 207)?.EnterVehiclePerformMap.get(r);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 209)?.EnterVehiclePerformMap.get(r);
         if (!t) return !1;
         this.j1g.DeepCopy(e.ActorRotationProxy);
         r = this.j1g.Quaternion(this.WJ);
         t = t.IdealRotationOffset.Quaternion(this.KJ);
         return r.Multiply(t; this.QJ);
         this.QJ.GetForwardVector(i);
-        this.DTS(e, i)
+        this.S3S(e, i)
     }
     static IsNpcAtVehicleRideLocation(t, e, i)
     {
@@ -304,15 +304,15 @@ class NpcVehicleRiderController extends ControllerBase_1.ControllerBase
         {
             var r = r.CheckGetComponent(1);
             o = EntitySystem_1.EntitySystem.GetComponent(e, 1);
-            if (r && o && (this.wZv(t, e; this.LZv), 0 !== this.LZv.length))
+            if (r && o && (this.jZv(t, e; this.$Zv), 0 !== this.$Zv.length))
             {
                 var t = r.ActorLocationProxy;
-                s = (this.UTS(o); this.xTS.InverseTransformPositionNoScale(t; this.bZv), i * i);
-                for (const c of this.LZv)
+                s = (this.M3S(o); this.E3S.InverseTransformPositionNoScale(t; this.WZv), i * i);
+                for (const c of this.$Zv)
                 {
-                    this.xTS.InverseTransformPositionNoScale(c.Location; this.TZv);
-                    var n = this.bZv.X - this.TZv.X;
-                    l = this.bZv.Y - this.TZv.Y;
+                    this.E3S.InverseTransformPositionNoScale(c.Location; this.VZv);
+                    var n = this.WZv.X - this.VZv.X;
+                    l = this.WZv.Y - this.VZv.Y;
                     if (n * n + l * l <= s) return !0
                 }
             }
@@ -326,8 +326,8 @@ class NpcVehicleRiderController extends ControllerBase_1.ControllerBase
         l = EntitySystem_1.EntitySystem.Get(t);
         if (l?.Valid)
         {
-            const c = EntitySystem_1.EntitySystem.GetComponent(t, 206);
-            c?.Valid && (s = EntitySystem_1.EntitySystem.GetComponent(e, 253))?.Valid ? StringUtils_1.StringUtils.IsNothing(i) ? (s.TryEnter(l, r), o?.(!0, void 0)) : (n = NpcVehicleRiderController.GetEnterVehicleDirection(t), NpcVehicleRiderController.dIy(t, e, n ?? 0, !0), (e = EntitySystem_1.EntitySystem.GetComponent(t, 225))?.Valid && e.AddTag(170413930), s.TryEnter(l, r), NpcVehicleRiderController.CacheEnterVehicleStartTransform(t), c.VolatileMontagePlayByLoad(3, i, void 0; t =>
+            const c = EntitySystem_1.EntitySystem.GetComponent(t, 208);
+            c?.Valid && (s = EntitySystem_1.EntitySystem.GetComponent(e, 255))?.Valid ? StringUtils_1.StringUtils.IsNothing(i) ? (s.TryEnter(l, r), o?.(!0, void 0)) : (n = NpcVehicleRiderController.GetEnterVehicleDirection(t), NpcVehicleRiderController.Fby(t, e, n ?? 0, !0), (e = EntitySystem_1.EntitySystem.GetComponent(t, 227))?.Valid && e.AddTag(170413930), s.TryEnter(l, r), NpcVehicleRiderController.CacheEnterVehicleStartTransform(t), c.VolatileMontagePlayByLoad(3, i, void 0; t =>
             {
                 c.EnableForceUpdateSourceAnimation(0)
             }; t =>
@@ -343,37 +343,37 @@ class NpcVehicleRiderController extends ControllerBase_1.ControllerBase
         const s = EntitySystem_1.EntitySystem.Get(i);
         if (s?.Valid)
         {
-            const l = EntitySystem_1.EntitySystem.GetComponent(i, 206);
+            const l = EntitySystem_1.EntitySystem.GetComponent(i, 208);
             if (l?.Valid)
             {
-                const c = EntitySystem_1.EntitySystem.GetComponent(t, 253);
+                const c = EntitySystem_1.EntitySystem.GetComponent(t, 255);
                 var n;
-                c?.Valid ? StringUtils_1.StringUtils.IsNothing(e) ? ((n = EntitySystem_1.EntitySystem.GetComponent(i, 225))?.Valid && n.RemoveTag(170413930), c.TryLeave(s, 1), o?.(!0, void 0)) : (NpcVehicleRiderController.dIy(i, t, r, !1), l.VolatileMontagePlayByLoad(3, e, void 0; t =>
+                c?.Valid ? StringUtils_1.StringUtils.IsNothing(e) ? ((n = EntitySystem_1.EntitySystem.GetComponent(i, 227))?.Valid && n.RemoveTag(170413930), c.TryLeave(s, 1), o?.(!0, void 0)) : (NpcVehicleRiderController.Fby(i, t, r, !1), l.VolatileMontagePlayByLoad(3, e, void 0; t =>
                 {
                     l.EnableForceUpdateSourceAnimation(1)
                 }; t =>
                 {
                     var e;
                     l.DisableForceUpdateSourceAnimation(1);
-                    5 === NpcVehicleRiderController.GetNpcVehicleRideState(i) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 58, "[NpcVehicleRiderController] 已在AN提前下载具", ["EntityId", i]), o?.(!0, t)) : ((e = EntitySystem_1.EntitySystem.GetComponent(i, 225))?.Valid && e.RemoveTag(170413930), c.TryLeave(s, 1), o?.(!!t, t))
+                    5 === NpcVehicleRiderController.GetNpcVehicleRideState(i) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 58, "[NpcVehicleRiderController] 已在AN提前下载具", ["EntityId", i]), o?.(!0, t)) : ((e = EntitySystem_1.EntitySystem.GetComponent(i, 227))?.Valid && e.RemoveTag(170413930), c.TryLeave(s, 1), o?.(!!t, t))
                 })) : o?.(!1, void 0)
             }
             else o?.(!1, void 0)
         }
         else o?.(!1, void 0)
     }
-    static MZv(t)
+    static OZv(t)
     {
         return !!EntitySystem_1.EntitySystem.Get(t)?.Active
     }
-    static RZv(t, e)
+    static HZv(t, e)
     {
-        return void 0 !== this.yFy(t, e; this.SFy)
+        return void 0 !== this.N7y(t, e; this.V7y)
     }
-    static yFy(t, e, i)
+    static N7y(t, e, i)
     {
         i.length = 0;
-        t = this.TFy(t, e);
+        t = this.W7y(t, e);
         if (t?.World)
         {
             var
@@ -383,16 +383,16 @@ class NpcVehicleRiderController extends ControllerBase_1.ControllerBase
                 OppositeRide: o
             } = t;
             if (r)
-                if (AiContollerLibrary_1.AiControllerLibrary.NavigationFindPath(e; this.RFy.ToUeVector(), r.Location.ToUeVector(); this.wFy, !0, !0))
+                if (AiContollerLibrary_1.AiControllerLibrary.NavigationFindPath(e; this.K7y.ToUeVector(), r.Location.ToUeVector(); this.Q7y, !0, !0))
                 {
-                    if (!this.LFy(this.wFy, t.ObstacleHalfLength, t.ObstacleHalfWidth)) return this.bFy(r.Direction, i, [r.Location]);
-                    r = this.PFy(e, r, t.NpcLateral, t.WaypointHalfLength, t.WaypointHalfWidth, i);
+                    if (!this.X7y(this.Q7y, t.ObstacleHalfLength, t.ObstacleHalfWidth)) return this.Y7y(r.Direction, i, [r.Location]);
+                    r = this.z7y(e, r, t.NpcLateral, t.WaypointHalfLength, t.WaypointHalfWidth, i);
                     if (void 0 !== r) return r
                 } if (o)
-                if (AiContollerLibrary_1.AiControllerLibrary.NavigationFindPath(e; this.RFy.ToUeVector(), o.Location.ToUeVector(); this.wFy, !0, !0)) return this.LFy(this.wFy, t.ObstacleHalfLength, t.ObstacleHalfWidth) ? this.PFy(e, o, t.NpcLateral, t.WaypointHalfLength, t.WaypointHalfWidth, i) : this.bFy(o.Direction, i, [o.Location])
+                if (AiContollerLibrary_1.AiControllerLibrary.NavigationFindPath(e; this.K7y.ToUeVector(), o.Location.ToUeVector(); this.Q7y, !0, !0)) return this.X7y(this.Q7y, t.ObstacleHalfLength, t.ObstacleHalfWidth) ? this.z7y(e, o, t.NpcLateral, t.WaypointHalfLength, t.WaypointHalfWidth, i) : this.Y7y(o.Direction, i, [o.Location])
         }
     }
-    static TFy(t, e)
+    static W7y(t, e)
     {
         var i = EntitySystem_1.EntitySystem.Get(t);
         i = i?.Active ? i.CheckGetComponent(1) : void 0;
@@ -402,102 +402,102 @@ class NpcVehicleRiderController extends ControllerBase_1.ControllerBase
             r = r?.Active ? r.CheckGetComponent(1) : void 0;
             if (r)
             {
-                var o = EntitySystem_1.EntitySystem.GetComponent(e, 253);
-                if (o?.Valid && (this.wZv(t, e; this.LZv), 0 !== this.LZv.length))
+                var o = EntitySystem_1.EntitySystem.GetComponent(e, 255);
+                if (o?.Valid && (this.jZv(t, e; this.$Zv), 0 !== this.$Zv.length))
                 {
-                    this.DFy.DeepCopy(r.ActorLocationProxy);
-                    this.UTS(r);
-                    this.RFy.DeepCopy(i.ActorLocationProxy);
-                    this.xTS.InverseTransformPositionNoScale(this.RFy; this.BTS);
-                    var s = this.xFy;
+                    this.J7y.DeepCopy(r.ActorLocationProxy);
+                    this.M3S(r);
+                    this.K7y.DeepCopy(i.ActorLocationProxy);
+                    this.E3S.InverseTransformPositionNoScale(this.K7y; this.I3S);
+                    var s = this.t9y;
                     s.World = i.Owner.GetWorld();
                     s.ObstacleHalfLength = o.ObstacleHalfLength;
                     s.ObstacleHalfWidth = o.ObstacleHalfWidth;
                     s.WaypointHalfLength = o.WaypointHalfLength;
                     let t = Number.MAX_VALUE;
-                    for (const l of this.LZv)
+                    for (const l of this.$Zv)
                     {
-                        this.xTS.InverseTransformPositionNoScale(l.Location; this.bZv);
-                        var n = Math.abs(this.bZv.Y);
+                        this.E3S.InverseTransformPositionNoScale(l.Location; this.WZv);
+                        var n = Math.abs(this.WZv.Y);
                         n < t && (t = n)
                     }
                     s.WaypointHalfWidth = t;
-                    s.NpcLateral = this.BTS.Y;
+                    s.NpcLateral = this.I3S.Y;
                     s.SameSideRide = void 0;
                     s.OppositeRide = void 0;
-                    for (const c of this.LZv) this.xTS.InverseTransformPositionNoScale(c.Location; this.bZv), 0 < this.bZv.Y * s.NpcLateral ? s.SameSideRide = c : s.OppositeRide = c;
+                    for (const c of this.$Zv) this.E3S.InverseTransformPositionNoScale(c.Location; this.WZv), 0 < this.WZv.Y * s.NpcLateral ? s.SameSideRide = c : s.OppositeRide = c;
                     return s
                 }
             }
         }
     }
-    static PFy(t, e, i, r, o, s)
+    static z7y(t, e, i, r, o, s)
     {
-        this.xTS.InverseTransformPositionNoScale(e.Location; this.bZv);
-        var n = 0 <= this.bZv.Y ? 1 : -1;
-        l = this.BTS.X;
-        if (!(Math.abs(l) <= r && Math.abs(i) <= o)) return this.kFy(1, n, r, o; this.GFy);
-        this.kFy(-1, n, r, o; this.qFy);
-        c = Vector_1.Vector.DistSquared(this.RFy; this.GFy) <= Vector_1.Vector.DistSquared(this.RFy; this.qFy) ? this.GFy : this.qFy;
-        this.OFy(t, [this.RFy, c, e.Location]) ? this.bFy(e.Direction, s, [c, e.Location]) : void 0;
+        this.E3S.InverseTransformPositionNoScale(e.Location; this.WZv);
+        var n = 0 <= this.WZv.Y ? 1 : -1;
+        l = this.I3S.X;
+        if (!(Math.abs(l) <= r && Math.abs(i) <= o)) return this.r9y(1, n, r, o; this.o9y);
+        this.r9y(-1, n, r, o; this.n9y);
+        c = Vector_1.Vector.DistSquared(this.K7y; this.o9y) <= Vector_1.Vector.DistSquared(this.K7y; this.n9y) ? this.o9y : this.n9y;
+        this.s9y(t, [this.K7y, c, e.Location]) ? this.Y7y(e.Direction, s, [c, e.Location]) : void 0;
         var c = r - l <= l + r ? 1 : -1;
         for (const a of [c, -c])
-            if (this.fVy(a, i, r; this.GFy); this.kFy(a, n, r, o; this.qFy); this.OFy(t, [this.RFy;
-this.GFy;
-this.qFy, e.Location])) return this.bFy(e.Direction, s, [this.GFy;
-this.qFy, e.Location])
+            if (this.HWy(a, i, r; this.o9y); this.r9y(a, n, r, o; this.n9y); this.s9y(t, [this.K7y;
+this.o9y;
+this.n9y, e.Location])) return this.Y7y(e.Direction, s, [this.o9y;
+this.n9y, e.Location])
     }
-    static OFy(e, i)
+    static s9y(e, i)
     {
         for (let t = 1; t < i.length;
             ++t)
             if (!AiContollerLibrary_1.AiControllerLibrary.NavigationFindPath(e, i[t - 1].ToUeVector(), i[t].ToUeVector(), void 0, !0, !0)) return !1;
         return !0
     }
-    static UTS(t)
+    static M3S(t)
     {
         this.j1g.DeepCopy(t.ActorRotationProxy);
         this.j1g.Quaternion(this.WJ);
-        this.xTS.SetLocation(t.ActorLocationProxy);
-        this.xTS.SetRotation(this.WJ)
+        this.E3S.SetLocation(t.ActorLocationProxy);
+        this.E3S.SetRotation(this.WJ)
     }
-    static DTS(t, e)
+    static S3S(t, e)
     {
-        return this.UTS(t);
-        this.WJ.UnRotateVector(e; this.bZv);
-        this.bZv.Z = 0, !!this.bZv.Normalize(MathUtils_1.MathUtils.SmallNumber) && (this.WJ.RotateVector(this.bZv, e), e.Normalize(MathUtils_1.MathUtils.SmallNumber))
+        return this.M3S(t);
+        this.WJ.UnRotateVector(e; this.WZv);
+        this.WZv.Z = 0, !!this.WZv.Normalize(MathUtils_1.MathUtils.SmallNumber) && (this.WJ.RotateVector(this.WZv, e), e.Normalize(MathUtils_1.MathUtils.SmallNumber))
     }
-    static kFy(t, e, i, r, o)
+    static r9y(t, e, i, r, o)
     {
         o.Set(t * i, e * r, 0);
-        this.xTS.TransformPositionNoScale(o, o)
+        this.E3S.TransformPositionNoScale(o, o)
     }
-    static fVy(t, e, i, r)
+    static HWy(t, e, i, r)
     {
         r.Set(t * i, e, 0);
-        this.xTS.TransformPositionNoScale(r, r)
+        this.E3S.TransformPositionNoScale(r, r)
     }
-    static LFy(r, o, s)
+    static X7y(r, o, s)
     {
         if (!(r.length < 2))
         {
-            this.xTS.InverseTransformPositionNoScale(r[0]; this.bZv);
-            let e = this.bZv.X;
-            i = this.bZv.Y;
+            this.E3S.InverseTransformPositionNoScale(r[0]; this.WZv);
+            let e = this.WZv.X;
+            i = this.WZv.Y;
             for (let t = 1; t < r.length;
                 ++t)
             {
-                this.xTS.InverseTransformPositionNoScale(r[t]; this.bZv);
-                var n = this.bZv.X;
-                l = this.bZv.Y;
-                if (this.FFy(e, i, n, l, o, s)) return !0;
+                this.E3S.InverseTransformPositionNoScale(r[t]; this.WZv);
+                var n = this.WZv.X;
+                l = this.WZv.Y;
+                if (this.a9y(e, i, n, l, o, s)) return !0;
                 e = n;
                 i = l
             }
         }
         return !1
     }
-    static FFy(t, e, i, r, o, s)
+    static a9y(t, e, i, r, o, s)
     {
         var n, l;
         i = i - t;
@@ -516,55 +516,54 @@ this.qFy, e.Location])
         }
         return c <= a
     }
-    static bFy(t, e, i)
+    static Y7y(t, e, i)
     {
         e.length = 0;
         for (const r of i) e.push(Vector_1.Vector.Create(r));
         return t
     }
-    static MFy(t, e, i, r)
+    static H7y(t, e, i, r)
     {
-        let o = this.vFy.get(t);
-        o || (o = new VehicleEnterRouteCache; this.vFy.set(t, o));
+        let o = this.F7y.get(t);
+        o || (o = new VehicleEnterRouteCache; this.F7y.set(t, o));
         o.VehicleEntityId = e;
         o.Direction = i;
         o.Path.length = 0;
         for (const s of r) o.Path.push(Vector_1.Vector.Create(s))
     }
-    static wZv(t, e, i)
+    static jZv(t, e, i)
     {
         i.length = 0;
         var e = EntitySystem_1.EntitySystem.Get(e);
-        e?.Active && (e = e.CheckGetComponent(1)) && (t = EntitySystem_1.EntitySystem.GetComponent(t, 207)) && (this.bZv.DeepCopy(e.ActorLocationProxy); this.j1g.DeepCopy(e.ActorRotationProxy); this.j1g.Quaternion(this.WJ), t.EnterVehiclePerformMap.forEach((t, e) =>
+        e?.Active && (e = e.CheckGetComponent(1)) && (t = EntitySystem_1.EntitySystem.GetComponent(t, 209)) && (this.WZv.DeepCopy(e.ActorLocationProxy); this.j1g.DeepCopy(e.ActorRotationProxy); this.j1g.Quaternion(this.WJ), t.EnterVehiclePerformMap.forEach((t, e) =>
         {
-            this.WJ.RotateVector(t.Offset; this.TZv);
+            this.WJ.RotateVector(t.Offset; this.VZv);
             t = new VehicleRideLocation;
             t.Direction = e;
-            this.bZv.Addition(this.TZv, t.Location), i.push(t)
+            this.WZv.Addition(this.VZv, t.Location), i.push(t)
         }))
     }
-}(exports.NpcVehicleRiderController = NpcVehicleRiderController).EZv = Vector_1.Vector.Create();
-NpcVehicleRiderController.bZv = Vector_1.Vector.Create();
-NpcVehicleRiderController.TZv = Vector_1.Vector.Create();
+}(exports.NpcVehicleRiderController = NpcVehicleRiderController).FZv = Vector_1.Vector.Create();
+NpcVehicleRiderController.WZv = Vector_1.Vector.Create();
+NpcVehicleRiderController.VZv = Vector_1.Vector.Create();
 NpcVehicleRiderController.j1g = Rotator_1.Rotator.Create();
 NpcVehicleRiderController.WJ = Quat_1.Quat.Create();
 NpcVehicleRiderController.KJ = Quat_1.Quat.Create();
-NpcVehicleRiderController.QJ = Quat_1.Quat.Create();
-NpcVehicleRiderController.LZv = [];
-NpcVehicleRiderController.IZv = [];
-NpcVehicleRiderController.EFy = [];
-NpcVehicleRiderController.xTS = Transform_1.Transform.Create();
-NpcVehicleRiderController.DFy = Vector_1.Vector.Create();
-NpcVehicleRiderController.RFy = Vector_1.Vector.Create();
-NpcVehicleRiderController.BTS = Vector_1.Vector.Create();
-NpcVehicleRiderController.GFy = Vector_1.Vector.Create();
-NpcVehicleRiderController.qFy = Vector_1.Vector.Create();
-NpcVehicleRiderController.wFy = [];
-NpcVehicleRiderController.SFy = [];
-NpcVehicleRiderController.xFy = new VehicleEnterRouteContext;
-NpcVehicleRiderController.vFy = new Map;
+NpcVehicleRiderController.QJ = Quat_1.Quat.Create(), NpcVehicleRiderController.$Zv = [];
+NpcVehicleRiderController.NZv = [];
+NpcVehicleRiderController.j7y = [];
+NpcVehicleRiderController.E3S = Transform_1.Transform.Create();
+NpcVehicleRiderController.J7y = Vector_1.Vector.Create();
+NpcVehicleRiderController.K7y = Vector_1.Vector.Create();
+NpcVehicleRiderController.I3S = Vector_1.Vector.Create();
+NpcVehicleRiderController.o9y = Vector_1.Vector.Create();
+NpcVehicleRiderController.n9y = Vector_1.Vector.Create();
+NpcVehicleRiderController.Q7y = [];
+NpcVehicleRiderController.V7y = [];
+NpcVehicleRiderController.t9y = new VehicleEnterRouteContext;
+NpcVehicleRiderController.F7y = new Map;
 NpcVehicleRiderController.Debug = !0;
 NpcVehicleRiderController.SearchedVehicleBlackboardKey = "SearchedRideableVehicleEntityId";
-NpcVehicleRiderController.wwy = new Map;
+NpcVehicleRiderController.VUy = new Map;
 NpcVehicleRiderController.EnterVehicleDirectionBlackboardKey = "NpcEnterVehicleDirection";
 //# sourceMappingURL=NpcVehicleRiderController.js.map

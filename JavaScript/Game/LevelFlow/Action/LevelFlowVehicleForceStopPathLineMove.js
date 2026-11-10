@@ -24,7 +24,7 @@ class LevelFlowVehicleForceStopPathLineMove extends LevelFlowActionBase_1.LevelF
     OnExecute()
     {
         var e = this.puc(this.E9; this.E0);
-        e ? e.GetComponent(125)?.ForceStopSplineMove() : Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 59, "目标实体不存在", ["Type";
+        e ? e.GetComponent(126)?.ForceStopSplineMove() : Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 59, "目标实体不存在", ["Type";
 this.E9], ["EntityId";
 this.E0]);
         this.FinishExecute(!0)
@@ -43,7 +43,7 @@ this.E0]);
     }
     guc()
     {
-        if (Global_1.Global.BaseCharacter) return Global_1.Global.BaseCharacter.CharacterActorComponent.Entity.GetComponent(250)?.VehicleEntity;
+        if (Global_1.Global.BaseCharacter) return Global_1.Global.BaseCharacter.CharacterActorComponent.Entity.GetComponent(252)?.VehicleEntity;
         Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 51, "获取玩家载具失败，找不到全局玩家角色")
     }
 }

@@ -59,17 +59,17 @@ class WorldLevelController extends UiControllerBase_1.UiControllerBase
     static SendWorldLevelDownRequest()
     {
         var e = Protocol_1.Aki.Protocol.q0s.create();
-        Net_1.Net.Call(16824, e; e =>
+        Net_1.Net.Call(17014, e; e =>
         {
-            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.WorldLevelModel.OriginWorldLevel = e.uSs; ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel = e.cSs; ModelManager_1.ModelManager.WorldLevelModel.LastChangeWorldLevelTimeStamp = e.uOs, ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(WorldLevelController.GetLocalText("WorldLevelAdjustTo", ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel.toString()))) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27079))
+            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.WorldLevelModel.OriginWorldLevel = e.uSs; ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel = e.cSs; ModelManager_1.ModelManager.WorldLevelModel.LastChangeWorldLevelTimeStamp = e.uOs, ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(WorldLevelController.GetLocalText("WorldLevelAdjustTo", ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel.toString()))) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28190))
         })
     }
     static SendWorldLevelRegainRequest()
     {
         var e = Protocol_1.Aki.Protocol.O0s.create();
-        Net_1.Net.Call(20287, e; e =>
+        Net_1.Net.Call(26635, e; e =>
         {
-            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.WorldLevelModel.OriginWorldLevel = e.uSs; ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel = e.cSs; ModelManager_1.ModelManager.WorldLevelModel.LastChangeWorldLevelTimeStamp = e.uOs, ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(WorldLevelController.GetLocalText("WorldLevelAdjustTo", ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel.toString()))) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22321))
+            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.WorldLevelModel.OriginWorldLevel = e.uSs; ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel = e.cSs; ModelManager_1.ModelManager.WorldLevelModel.LastChangeWorldLevelTimeStamp = e.uOs, ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(WorldLevelController.GetLocalText("WorldLevelAdjustTo", ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel.toString()))) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23479))
         })
     }
     static GetLocalText(e, t)
@@ -106,7 +106,7 @@ WorldLevelController.gxg = () =>
 };
 WorldLevelController.Cxg = () =>
 {
-    var e = Global_1.Global.BaseCharacter?.CharacterActorComponent.Entity.GetComponent(225)?.HasTag(1996802261);
+    var e = Global_1.Global.BaseCharacter?.CharacterActorComponent.Entity.GetComponent(227)?.HasTag(1996802261);
     EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.TsResponseWorldLevelChangeInFight, e ?? !1)
 };
 WorldLevelController.pxg = () =>

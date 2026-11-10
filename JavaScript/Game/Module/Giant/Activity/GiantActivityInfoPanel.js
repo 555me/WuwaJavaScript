@@ -16,7 +16,7 @@ class GiantActivityInfoPanel extends UiPanelBase_1.UiPanelBase
     {
         super();
         this.b4c = t;
-        this.WXy = i;
+        this.vsS = i;
         this.O_l = void 0;
         this.$$ = void 0;
         this.uFo = void 0;
@@ -58,7 +58,7 @@ this.F_l.CreateThenShowByActorAsync(this.GetItem(3).GetOwner())]);
     {
         var t = {
             UnlockBtnTextId: "GiantSystemEnterText",
-            UnlockBtnFunction: this.WXy
+            UnlockBtnFunction: this.vsS
         };
         this.F_l?.RefreshGeneralPerformance(t);
         this.F_l?.SetFunctionRedDotVisible(this.b4c.RedPointShowState)

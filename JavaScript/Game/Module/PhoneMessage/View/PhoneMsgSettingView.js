@@ -36,38 +36,38 @@ class PhoneMsgSettingView extends UiViewBase_1.UiViewBase
         this.g5C = void 0;
         this.Plf = [];
         this.Alf = [];
-        this.$YS = [];
-        this.WYS = [];
+        this.fmM = [];
+        this.CmM = [];
         this.OAf = 0;
         this.S7f = -1;
         this.GAf = 0;
         this.M7f = -1;
-        this.KYS = 0;
-        this.QYS = -1;
-        this.XYS = 0;
-        this.YYS = -1;
+        this.pmM = 0;
+        this.vmM = -1;
+        this.ymM = 0;
+        this.SmM = -1;
         this.f5C = void 0;
         this.MEf = void 0;
-        this.zYS = void 0;
+        this.MmM = void 0;
         this.XAt = () =>
         {
             this.MEf.OnNameChange();
-            this.zYS.RightChatItem.OnNameChange()
+            this.MmM.RightChatItem.OnNameChange()
         };
         this.BNe = () =>
         {
             var t = this.Plf.some(t => t.Data.IsHasRedDot());
             t = (this.GetItem(18).SetUIActive(t); this.Alf.some(t => t.Data.IsHasRedDot()));
-            t = (this.GetItem(19).SetUIActive(t); this.$YS.some(t => t.Data.IsHasRedDot()));
-            t = (this.GetItem(22).SetUIActive(t); this.WYS.some(t => t.Data.IsHasRedDot()));
+            t = (this.GetItem(19).SetUIActive(t); this.fmM.some(t => t.Data.IsHasRedDot()));
+            t = (this.GetItem(22).SetUIActive(t); this.CmM.some(t => t.Data.IsHasRedDot()));
             this.GetItem(23).SetUIActive(t)
         };
         this.uBf = () =>
         {
             this.Flf();
             this.Nlf();
-            this.JYS();
-            this.ZYS();
+            this.EmM();
+            this.ImM();
             this.klf(!0);
             this.C5C()
         };
@@ -75,8 +75,8 @@ class PhoneMsgSettingView extends UiViewBase_1.UiViewBase
         {
             this.Flf();
             this.Nlf();
-            this.ZYS();
-            this.JYS();
+            this.ImM();
+            this.EmM();
             this.klf(!1);
             this.C5C()
         };
@@ -88,11 +88,11 @@ class PhoneMsgSettingView extends UiViewBase_1.UiViewBase
         {
             1 !== this.hfm && this.dfm(1)
         };
-        this.ezS = () =>
+        this.TmM = () =>
         {
             2 !== this.hfm && this.dfm(2)
         };
-        this.tzS = () =>
+        this.RmM = () =>
         {
             3 !== this.hfm && this.dfm(3)
         };
@@ -137,51 +137,51 @@ class PhoneMsgSettingView extends UiViewBase_1.UiViewBase
                     this.Llf.RefreshByData(s);
                     break;
                 case 2:
-                    if (0 < this.$YS.length)
+                    if (0 < this.fmM.length)
                     {
-                        for (const o of this.$YS) o.Data.IsSelected = !1;
-                        if (t) this.$YS[0].Data.IsSelected = !0;
-                        this.QYS = 0;
+                        for (const o of this.fmM) o.Data.IsSelected = !1;
+                        if (t) this.fmM[0].Data.IsSelected = !0;
+                        this.vmM = 0;
                         else
-                            for (let t = 0; t < this.$YS.length; t++)
+                            for (let t = 0; t < this.fmM.length; t++)
                             {
-                                var h = this.$YS[t];
-                                if (h.GetThemeId() === this.KYS)
+                                var h = this.fmM[t];
+                                if (h.GetThemeId() === this.pmM)
                                 {
                                     h.Data.IsSelected = !0;
-                                    this.QYS = t;
+                                    this.vmM = t;
                                     break
                                 }
                             }
                     }
-                    s = new MultiTemplateScrollView_1.MultiTemplateScrollViewRefreshContext(this.$YS);
+                    s = new MultiTemplateScrollView_1.MultiTemplateScrollViewRefreshContext(this.fmM);
                     this.Llf.RefreshByData(s);
                     break;
                 case 3:
-                    if (0 < this.WYS.length)
+                    if (0 < this.CmM.length)
                     {
-                        for (const l of this.WYS) l.Data.IsSelected = !1;
-                        if (t) this.WYS[0].Data.IsSelected = !0;
-                        this.YYS = 0;
+                        for (const l of this.CmM) l.Data.IsSelected = !1;
+                        if (t) this.CmM[0].Data.IsSelected = !0;
+                        this.SmM = 0;
                         else
-                            for (let t = 0; t < this.WYS.length; t++)
+                            for (let t = 0; t < this.CmM.length; t++)
                             {
-                                var a = this.WYS[t];
-                                if (a.GetCharmId() === this.XYS)
+                                var a = this.CmM[t];
+                                if (a.GetCharmId() === this.ymM)
                                 {
                                     a.Data.IsSelected = !0;
-                                    this.YYS = t;
+                                    this.SmM = t;
                                     break
                                 }
                             }
                     }
-                    s = new MultiTemplateScrollView_1.MultiTemplateScrollViewRefreshContext(this.WYS);
+                    s = new MultiTemplateScrollView_1.MultiTemplateScrollViewRefreshContext(this.CmM);
                     this.Llf.RefreshByData(s)
             }
             this.f5C.RefreshSpeakerNameTextColor(this.GAf);
             this.MEf.RefreshSpeakerNameTextColor(this.GAf);
-            this.zYS.LeftChatItem.RefreshSpeakerNameTextColor(this.GAf);
-            this.zYS.RightChatItem.RefreshSpeakerNameTextColor(this.GAf)
+            this.MmM.LeftChatItem.RefreshSpeakerNameTextColor(this.GAf);
+            this.MmM.RightChatItem.RefreshSpeakerNameTextColor(this.GAf)
         };
         this.qlf = (t, i) =>
         {
@@ -217,39 +217,39 @@ class PhoneMsgSettingView extends UiViewBase_1.UiViewBase
             this.C5C();
             this.WNe()
         };
-        this.izS = (t, i) =>
+        this.wmM = (t, i) =>
         {
-            if (0 <= this.QYS)
+            if (0 <= this.vmM)
             {
-                var s = this.QYS;
-                this.$YS[s].Data.IsSelected = !1;
+                var s = this.vmM;
+                this.fmM[s].Data.IsSelected = !1;
                 const e = this.Llf.GetProxyByGridIndex(s);
                 e?.SetToggleState(!1)
             }
-            this.QYS = t;
-            this.KYS = i.ThemeId;
+            this.vmM = t;
+            this.pmM = i.ThemeId;
             i.IsSelected = !0;
             const e = this.Llf.GetProxyByGridIndex(t);
             e?.SetToggleState(!0);
             this.C5C();
-            this.rzS()
+            this.LmM()
         };
-        this.ozS = (t, i) =>
+        this.PmM = (t, i) =>
         {
-            if (0 <= this.YYS)
+            if (0 <= this.SmM)
             {
-                var s = this.YYS;
-                this.WYS[s].Data.IsSelected = !1;
+                var s = this.SmM;
+                this.CmM[s].Data.IsSelected = !1;
                 const e = this.Llf.GetProxyByGridIndex(s);
                 e?.SetToggleState(!1)
             }
-            this.YYS = t;
-            this.XYS = i.CharmId;
+            this.SmM = t;
+            this.ymM = i.CharmId;
             i.IsSelected = !0;
             const e = this.Llf.GetProxyByGridIndex(t);
             e?.SetToggleState(!0);
             this.C5C();
-            this.nzS()
+            this.bmM()
         };
         this.OnBtnConfirmClick = () =>
         {
@@ -269,12 +269,12 @@ class PhoneMsgSettingView extends UiViewBase_1.UiViewBase
                     this.Llf.GetProxyByGridIndex(this.M7f)?.HideRedDot();
                     break;
                 case 2:
-                    e = this.KYS, t.RemoveChatShowRedDotById(this.KYS);
-                    this.Llf.GetProxyByGridIndex(this.QYS)?.HideRedDot();
+                    e = this.pmM, t.RemoveChatShowRedDotById(this.pmM);
+                    this.Llf.GetProxyByGridIndex(this.vmM)?.HideRedDot();
                     break;
                 case 3:
-                    h = this.XYS, t.RemoveChatShowRedDotById(this.XYS);
-                    this.Llf.GetProxyByGridIndex(this.YYS)?.HideRedDot()
+                    h = this.ymM, t.RemoveChatShowRedDotById(this.ymM);
+                    this.Llf.GetProxyByGridIndex(this.SmM)?.HideRedDot()
             }
             switch (this.hfm)
             {
@@ -300,8 +300,8 @@ class PhoneMsgSettingView extends UiViewBase_1.UiViewBase
         this.BtnBindInfo = [[2;
 this.xlf], [3;
 this.Blf], [20;
-this.ezS], [21;
-this.tzS]]
+this.TmM], [21;
+this.RmM]]
     }
     async OnBeforeStartAsync()
     {
@@ -309,19 +309,19 @@ this.tzS]]
         this.f5C = new SettingPanelChatItem;
         this.MEf = new SettingPanelChatRightItem;
         this.Llf = new MultiTemplateScrollView_1.MultiTemplateScrollView(this.GetMultiTemplateScrollViewComponent(4));
-        this.zYS = new PhoneSystemTopic_1.PhoneSystemTopic;
+        this.MmM = new PhoneSystemTopic_1.PhoneSystemTopic;
         this.m8t = new ButtonItem_1.ButtonItem;
         this.g5C = new GetLinkBtn, await Promise.all([this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner());
 this.f5C.CreateThenShowByActorAsync(this.GetItem(17).GetOwner());
 this.MEf.CreateThenShowByActorAsync(this.GetItem(13).GetOwner());
 this.m8t.CreateThenShowByActorAsync(this.GetItem(8).GetOwner());
 this.g5C.CreateThenShowByActorAsync(this.GetItem(16).GetOwner());
-this.zYS.CreateByActorAsync(this.GetItem(25).GetOwner())]), HotKeyComponentUtil_1.HotKeyComponentUtil.SetupComponents(this.RootItem, "PhonePetInteractCallback", () => this.zYS.TriggerCharmInteract());
+this.MmM.CreateByActorAsync(this.GetItem(25).GetOwner())]), HotKeyComponentUtil_1.HotKeyComponentUtil.SetupComponents(this.RootItem, "PhonePetInteractCallback", () => this.MmM.TriggerCharmInteract());
         this.m8t.SetFunction(this.OnBtnConfirmClick);
         this.f5C.RefreshSpeakerNameTextColor(this.GAf);
-        this.zYS.LeftChatItem.RefreshSpeakerNameTextColor(this.GAf);
+        this.MmM.LeftChatItem.RefreshSpeakerNameTextColor(this.GAf);
         this.MEf.InitView();
-        this.zYS.RightChatItem.InitView();
+        this.MmM.RightChatItem.InitView();
         this.lqe.SetHelpBtnActive(!1);
         this.lqe.SetCloseCallBack(this.Jvt);
         this.GetExtendToggle(2).CanExecuteChange.Bind(() => 0 !== this.hfm);
@@ -329,10 +329,10 @@ this.zYS.CreateByActorAsync(this.GetItem(25).GetOwner())]), HotKeyComponentUtil_
         this.GetExtendToggle(20).CanExecuteChange.Bind(() => 2 !== this.hfm);
         this.GetExtendToggle(21).CanExecuteChange.Bind(() => 3 !== this.hfm);
         var t = ModelManager_1.ModelManager.PhoneMsgModel;
-        i = (this.OAf = t.CurrentUsingChatDialogId; this.GAf = t.CurrentUsingChatBgId; this.KYS = t.CurrentUsingChatThemeId; this.XYS = t.CurrentUsingChatCharmId; this.Flf(); this.Nlf(); this.ZYS(); this.JYS(), 0 < this.Plf.length && this.Llf.RefreshByData(new MultiTemplateScrollView_1.MultiTemplateScrollViewRefreshContext(this.Plf)); this.Kev());
-        i = (i || (this.$YS[0].Data.IsSelected = !0; this.QYS = 0; this.ezS()), ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatBgConfig(this.GAf));
-        i && (this.SetTextureByPath(i.ChatBgPathBig; this.GetTexture(10)); this.zYS.SetChatBg(i.ChatBgPathBig));
-        this.zYS.RefreshThemeId(t.CurrentUsingChatThemeId);
+        i = (this.OAf = t.CurrentUsingChatDialogId; this.GAf = t.CurrentUsingChatBgId; this.pmM = t.CurrentUsingChatThemeId; this.ymM = t.CurrentUsingChatCharmId; this.Flf(); this.Nlf(); this.ImM(); this.EmM(), 0 < this.Plf.length && this.Llf.RefreshByData(new MultiTemplateScrollView_1.MultiTemplateScrollViewRefreshContext(this.Plf)); this.Kev());
+        i = (i || (this.fmM[0].Data.IsSelected = !0; this.vmM = 0; this.TmM()), ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatBgConfig(this.GAf));
+        i && (this.SetTextureByPath(i.ChatBgPathBig; this.GetTexture(10)); this.MmM.SetChatBg(i.ChatBgPathBig));
+        this.MmM.RefreshThemeId(t.CurrentUsingChatThemeId);
         this.GetItem(7).SetUIActive(!1);
         this.GetItem(6).SetUIActive(!1);
         this.C5C()
@@ -357,13 +357,13 @@ this.zYS.CreateByActorAsync(this.GetItem(25).GetOwner())]), HotKeyComponentUtil_
             }
             if (ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatThemeConfig(i))
             {
-                t = this.$YS.findIndex(t => t.GetThemeId() === i);
-                if (0 <= t) return this.szS(t), !0
+                t = this.fmM.findIndex(t => t.GetThemeId() === i);
+                if (0 <= t) return this.DmM(t), !0
             }
             if (ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatCharmConfig(i))
             {
-                t = this.WYS.findIndex(t => t.GetCharmId() === i);
-                if (0 <= t) return this.azS(t), !0
+                t = this.CmM.findIndex(t => t.GetCharmId() === i);
+                if (0 <= t) return this.AmM(t), !0
             }
         }
         return !1
@@ -378,15 +378,15 @@ this.zYS.CreateByActorAsync(this.GetItem(25).GetOwner())]), HotKeyComponentUtil_
         1 !== this.hfm && this.Blf();
         this.zev(t)
     }
-    szS(t)
+    DmM(t)
     {
-        2 !== this.hfm && this.ezS();
-        this.hzS(t)
+        2 !== this.hfm && this.TmM();
+        this.UmM(t)
     }
-    azS(t)
+    AmM(t)
     {
-        3 !== this.hfm && this.tzS();
-        this.lzS(t)
+        3 !== this.hfm && this.RmM();
+        this.BmM(t)
     }
     Yev(t)
     {
@@ -396,13 +396,13 @@ this.zYS.CreateByActorAsync(this.GetItem(25).GetOwner())]), HotKeyComponentUtil_
     {
         t < 0 || t >= this.Alf.length || (0 <= this.M7f && this.M7f < this.Alf.length && (this.Alf[this.M7f].Data.IsSelected = !1; this.Llf.GetProxyByGridIndex(this.M7f)?.SetToggleState(!1)); this.M7f = t; this.GAf = this.Alf[t].GetBgId(); this.Alf[t].Data.IsSelected = !0; this.Llf.GetProxyByGridIndex(t)?.SetToggleState(!0); this.C5C(); this.WNe())
     }
-    hzS(t)
+    UmM(t)
     {
-        t < 0 || t >= this.$YS.length || (0 <= this.QYS && this.QYS < this.$YS.length && (this.$YS[this.QYS].Data.IsSelected = !1; this.Llf.GetProxyByGridIndex(this.QYS)?.SetToggleState(!1)); this.QYS = t; this.KYS = this.$YS[t].GetThemeId(); this.$YS[t].Data.IsSelected = !0; this.Llf.GetProxyByGridIndex(t)?.SetToggleState(!0); this.C5C(); this.rzS())
+        t < 0 || t >= this.fmM.length || (0 <= this.vmM && this.vmM < this.fmM.length && (this.fmM[this.vmM].Data.IsSelected = !1; this.Llf.GetProxyByGridIndex(this.vmM)?.SetToggleState(!1)); this.vmM = t; this.pmM = this.fmM[t].GetThemeId(); this.fmM[t].Data.IsSelected = !0; this.Llf.GetProxyByGridIndex(t)?.SetToggleState(!0); this.C5C(); this.LmM())
     }
-    lzS(t)
+    BmM(t)
     {
-        t < 0 || t >= this.WYS.length || (0 <= this.YYS && this.YYS < this.WYS.length && (this.WYS[this.YYS].Data.IsSelected = !1; this.Llf.GetProxyByGridIndex(this.YYS)?.SetToggleState(!1)); this.YYS = t; this.XYS = this.WYS[t].GetCharmId(); this.WYS[t].Data.IsSelected = !0; this.Llf.GetProxyByGridIndex(t)?.SetToggleState(!0); this.C5C(); this.nzS())
+        t < 0 || t >= this.CmM.length || (0 <= this.SmM && this.SmM < this.CmM.length && (this.CmM[this.SmM].Data.IsSelected = !1; this.Llf.GetProxyByGridIndex(this.SmM)?.SetToggleState(!1)); this.SmM = t; this.ymM = this.CmM[t].GetCharmId(); this.CmM[t].Data.IsSelected = !0; this.Llf.GetProxyByGridIndex(t)?.SetToggleState(!0); this.C5C(); this.bmM())
     }
     OnStart()
     {
@@ -412,8 +412,8 @@ this.zYS.CreateByActorAsync(this.GetItem(25).GetOwner())]), HotKeyComponentUtil_
     {
         this.Flf();
         this.Nlf();
-        this.ZYS();
-        this.JYS();
+        this.ImM();
+        this.EmM();
         this.klf(!1);
         this.C5C();
         this.BNe()
@@ -465,26 +465,26 @@ this.zYS.CreateByActorAsync(this.GetItem(25).GetOwner())]), HotKeyComponentUtil_
             case 2:
                 this.GetItem(24).SetUIActive(!1);
                 this.GetItem(25).SetUIActive(!0);
-                a = new MultiTemplateScrollView_1.MultiTemplateScrollViewRefreshContext(this.$YS);
+                a = new MultiTemplateScrollView_1.MultiTemplateScrollViewRefreshContext(this.fmM);
                 this.Llf.RefreshByData(a);
                 e.SetToggleState(1, !1);
                 this.hfm = 2;
                 i.SetToggleState(0, !1);
                 s.SetToggleState(0, !1);
                 h.SetToggleState(0, !1);
-                this.rzS();
+                this.LmM();
                 break;
             case 3:
                 this.GetItem(24).SetUIActive(!1);
                 this.GetItem(25).SetUIActive(!0);
-                a = new MultiTemplateScrollView_1.MultiTemplateScrollViewRefreshContext(this.WYS);
+                a = new MultiTemplateScrollView_1.MultiTemplateScrollViewRefreshContext(this.CmM);
                 this.Llf.RefreshByData(a);
                 h.SetToggleState(1, !1);
                 this.hfm = 3;
                 i.SetToggleState(0, !1);
                 s.SetToggleState(0, !1);
                 e.SetToggleState(0, !1);
-                this.nzS()
+                this.bmM()
         }
         this.C5C()
     }
@@ -530,9 +530,9 @@ this.zYS.CreateByActorAsync(this.GetItem(25).GetOwner())]), HotKeyComponentUtil_
             this.M7f = this.Alf.findIndex(t => t.GetBgId() === this.GAf)
         }
     }
-    ZYS()
+    ImM()
     {
-        this.$YS.length = 0;
+        this.fmM.length = 0;
         var t = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetAllChatThemeConfigList();
         if (t)
         {
@@ -541,18 +541,18 @@ this.zYS.CreateByActorAsync(this.GetItem(25).GetOwner())]), HotKeyComponentUtil_
             for (const a of t)
             {
                 var e = new PhoneSystemDefine_1.PhoneMsgThemeItemData;
-                h = (e.ThemeId = a.Id; e.IsUnlocked = ModelManager_1.ModelManager.PhoneMsgModel.IsChatThemeUnlocked(a.Id); e.IsUsing = ModelManager_1.ModelManager.PhoneMsgModel.CurrentUsingChatThemeId === a.Id; e.IsSelected = a.Id === this.KYS, new SettingViewLeftThemeItemData(e));
-                h.OnToggleCallBack = this.izS, (e.IsUsing ? this.$YS : e.IsUnlocked ? i : s).push(h)
+                h = (e.ThemeId = a.Id; e.IsUnlocked = ModelManager_1.ModelManager.PhoneMsgModel.IsChatThemeUnlocked(a.Id); e.IsUsing = ModelManager_1.ModelManager.PhoneMsgModel.CurrentUsingChatThemeId === a.Id; e.IsSelected = a.Id === this.pmM, new SettingViewLeftThemeItemData(e));
+                h.OnToggleCallBack = this.wmM, (e.IsUsing ? this.fmM : e.IsUnlocked ? i : s).push(h)
             }
             this.qig(i);
             this.qig(s);
-            this.$YS.push(...i, ...s);
-            this.QYS = this.$YS.findIndex(t => t.GetThemeId() === this.KYS)
+            this.fmM.push(...i, ...s);
+            this.vmM = this.fmM.findIndex(t => t.GetThemeId() === this.pmM)
         }
     }
-    JYS()
+    EmM()
     {
-        this.WYS.length = 0;
+        this.CmM.length = 0;
         var t = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetAllChatCharmConfigList();
         if (t)
         {
@@ -561,13 +561,13 @@ this.zYS.CreateByActorAsync(this.GetItem(25).GetOwner())]), HotKeyComponentUtil_
             for (const a of t)
             {
                 var e = new PhoneSystemDefine_1.PhoneMsgCharmItemData;
-                h = (e.CharmId = a.Id; e.IsUnlocked = ModelManager_1.ModelManager.PhoneMsgModel.IsChatCharmUnlocked(a.Id); e.IsUsing = ModelManager_1.ModelManager.PhoneMsgModel.CurrentUsingChatCharmId === a.Id; e.IsSelected = a.Id === this.XYS, new SettingViewLeftCharmItemData(e));
-                h.OnToggleCallBack = this.ozS, (e.IsUsing ? this.WYS : e.IsUnlocked ? i : s).push(h)
+                h = (e.CharmId = a.Id; e.IsUnlocked = ModelManager_1.ModelManager.PhoneMsgModel.IsChatCharmUnlocked(a.Id); e.IsUsing = ModelManager_1.ModelManager.PhoneMsgModel.CurrentUsingChatCharmId === a.Id; e.IsSelected = a.Id === this.ymM, new SettingViewLeftCharmItemData(e));
+                h.OnToggleCallBack = this.PmM, (e.IsUsing ? this.CmM : e.IsUnlocked ? i : s).push(h)
             }
             this.qig(i);
             this.qig(s);
-            this.WYS.push(...i, ...s);
-            this.YYS = this.WYS.findIndex(t => t.GetCharmId() === this.XYS)
+            this.CmM.push(...i, ...s);
+            this.SmM = this.CmM.findIndex(t => t.GetCharmId() === this.ymM)
         }
     }
     qig(t)
@@ -581,22 +581,22 @@ this.zYS.CreateByActorAsync(this.GetItem(25).GetOwner())]), HotKeyComponentUtil_
     Olf()
     {
         var t = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatDialogConfig(this.OAf);
-        t && (this.MEf.RefreshDialog(this.OAf); this.zYS.RightChatItem.RefreshDialog(this.OAf), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), t.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(11), t.Desc), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(12); t.GetWay))
+        t && (this.MEf.RefreshDialog(this.OAf); this.MmM.RightChatItem.RefreshDialog(this.OAf), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), t.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(11), t.Desc), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(12); t.GetWay))
     }
     WNe()
     {
         var t = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatBgConfig(this.GAf);
-        t && (this.SetTextureByPath(t.ChatBgPathBig; this.GetTexture(10)); this.zYS.SetChatBg(t.ChatBgPathBig), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), t.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(11), t.Desc), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(12); t.GetWay); this.f5C.RefreshSpeakerNameTextColor(this.GAf); this.MEf.RefreshSpeakerNameTextColor(this.GAf); this.zYS.LeftChatItem.RefreshSpeakerNameTextColor(this.GAf); this.zYS.RightChatItem.RefreshSpeakerNameTextColor(this.GAf))
+        t && (this.SetTextureByPath(t.ChatBgPathBig; this.GetTexture(10)); this.MmM.SetChatBg(t.ChatBgPathBig), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), t.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(11), t.Desc), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(12); t.GetWay); this.f5C.RefreshSpeakerNameTextColor(this.GAf); this.MEf.RefreshSpeakerNameTextColor(this.GAf); this.MmM.LeftChatItem.RefreshSpeakerNameTextColor(this.GAf); this.MmM.RightChatItem.RefreshSpeakerNameTextColor(this.GAf))
     }
-    rzS()
+    LmM()
     {
-        var t = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatThemeConfig(this.KYS);
-        t && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), t.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(11), t.Desc), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(12); t.GetWay); this.zYS.RefreshThemeId(this.KYS); t = ModelManager_1.ModelManager.PhoneMsgModel.IsDefaultTheme(this.KYS); this.GetTexture(26)?.SetUIActive(t); this.GetTexture(27)?.SetUIActive(!t))
+        var t = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatThemeConfig(this.pmM);
+        t && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), t.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(11), t.Desc), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(12); t.GetWay); this.MmM.RefreshThemeId(this.pmM); t = ModelManager_1.ModelManager.PhoneMsgModel.IsDefaultTheme(this.pmM); this.GetTexture(26)?.SetUIActive(t); this.GetTexture(27)?.SetUIActive(!t))
     }
-    nzS()
+    bmM()
     {
-        var t = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatCharmConfig(this.XYS);
-        t && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), t.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(11), t.Desc), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(12); t.GetWay); this.zYS.SetSpineByCharmId(this.XYS))
+        var t = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatCharmConfig(this.ymM);
+        t && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), t.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(11), t.Desc), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(12); t.GetWay); this.MmM.SetSpineByCharmId(this.ymM))
     }
     C5C()
     {
@@ -621,16 +621,16 @@ this.zYS.CreateByActorAsync(this.GetItem(25).GetOwner())]), HotKeyComponentUtil_
                 s = a.CurrentUsingChatBgId === this.GAf;
                 break;
             case 2:
-                t = a.IsChatThemeUnlocked(this.KYS);
-                e = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatThemeConfig(this.KYS);
-                i = t && a.CurrentUsingChatThemeId !== this.KYS;
-                s = a.CurrentUsingChatThemeId === this.KYS;
+                t = a.IsChatThemeUnlocked(this.pmM);
+                e = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatThemeConfig(this.pmM);
+                i = t && a.CurrentUsingChatThemeId !== this.pmM;
+                s = a.CurrentUsingChatThemeId === this.pmM;
                 break;
             case 3:
-                t = a.IsChatCharmUnlocked(this.XYS);
-                e = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatCharmConfig(this.XYS);
-                i = t && a.CurrentUsingChatCharmId !== this.XYS;
-                s = a.CurrentUsingChatCharmId === this.XYS
+                t = a.IsChatCharmUnlocked(this.ymM);
+                e = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatCharmConfig(this.ymM);
+                i = t && a.CurrentUsingChatCharmId !== this.ymM;
+                s = a.CurrentUsingChatCharmId === this.ymM
         }
         e && (h = e.ItemAccess && 0 < e.ItemAccess.length; this.GetItem(8).SetUIActive(!1); this.GetItem(15).SetUIActive(!1), t || !h ? (this.GetItem(8).SetUIActive(!0); this.m8t.SetEnableClick(i); this.m8t.SetLocalTextNew(s ? "Text_InUse_Text" : "ChatBubble_SettingUse")) : (this.GetItem(15).SetUIActive(!0); this.g5C.RefreshByGetWayId(e.ItemAccess[0])))
     }
@@ -697,11 +697,11 @@ class SettingPanelChatRightItem extends UiPanelBase_1.UiPanelBase
     {
         var i = new UiAsyncTask_1.UiAsyncTask("SettingPanelChatRightItem.TryLoadDynamicDialogNode", async () =>
         {
-            await this.Ohy(t)
+            await this.j1y(t)
         });
         this.RunAsyncTask(i)
     }
-    async Ohy(t)
+    async j1y(t)
     {
         var i = this.GetItem(21);
         t ? (this.tbp && this.tbp.IsValid() && (UE.LGUIBPLibrary.DestroyActorWithHierarchy(this.tbp, !0); this.tbp = void 0); i.SetUIActive(!0); this.tbp = await LguiUtil_1.LguiUtil.LoadPrefabByAsync(t, i); this.tbp && this.tbp.IsValid() && ((t = this.tbp.K2_GetComponentsByClass(UE.UIItem.StaticClass())) && 0 < t.Num() && (t = t.Get(0); this.ibp = new LevelSequencePlayer_1.LevelSequencePlayer(t)); this.ibp?.PlayLevelSequenceByName("Idle"))) : i.SetUIActive(!1)
@@ -754,11 +754,11 @@ this.kqe]]
     {
         var i = new UiAsyncTask_1.UiAsyncTask("PhoneMsgDialogItem.TryLoadDynamicDialogNode", async () =>
         {
-            await this.Ohy(t)
+            await this.j1y(t)
         });
         this.RunAsyncTask(i)
     }
-    async Ohy(t)
+    async j1y(t)
     {
         var i = this.GetItem(5);
         i.SetUIActive(!1), t && (this.tbp && this.tbp.IsValid() && (UE.LGUIBPLibrary.DestroyActorWithHierarchy(this.tbp, !0); this.tbp = void 0); i.SetUIActive(!0); this.tbp = await LguiUtil_1.LguiUtil.LoadPrefabByAsync(t, i); this.tbp) && this.tbp.IsValid() && ((t = this.tbp.K2_GetComponentsByClass(UE.UIItem.StaticClass())) && 0 < t.Num() && (i = t.Get(0); this.ibp = new LevelSequencePlayer_1.LevelSequencePlayer(i)); this.ibp?.PlayLevelSequenceByName("Idle"))
@@ -837,7 +837,7 @@ class PhoneMsgCharmItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract
     constructor()
     {
         super(...arguments);
-        this._zS = void 0;
+        this.xmM = void 0;
         this.OnToggleCallBack = void 0;
         this.RId = () =>
         {
@@ -845,12 +845,12 @@ class PhoneMsgCharmItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract
         };
         this.RefreshRedDot = () =>
         {
-            this.GetItem(5).SetUIActive(this._zS?.IsHasRedDot() ?? !1)
+            this.GetItem(5).SetUIActive(this.xmM?.IsHasRedDot() ?? !1)
         };
         this.kqe = () =>
         {
-            this.OnToggleCallBack && this._zS && this.OnToggleCallBack(this.GridIndex; this._zS);
-            this._zS?.IsHasRedDot() && (ModelManager_1.ModelManager.PhoneMsgModel.RemoveChatShowRedDotById(this._zS.CharmId); this.GetItem(5).SetUIActive(!1))
+            this.OnToggleCallBack && this.xmM && this.OnToggleCallBack(this.GridIndex; this.xmM);
+            this.xmM?.IsHasRedDot() && (ModelManager_1.ModelManager.PhoneMsgModel.RemoveChatShowRedDotById(this.xmM.CharmId); this.GetItem(5).SetUIActive(!1))
         }
     }
     OnRegisterComponent()
@@ -870,11 +870,11 @@ this.kqe]]
     Refresh(t)
     {
         var i;
-        t && (this._zS = t, (i = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatCharmConfig(t.CharmId)) && this.SetTextureByPath(i.ChatCharmPathSmall; this.GetTexture(2)); this.GetSprite(3).SetUIActive(t.IsUsing); this.GetItem(4).SetUIActive(!t.IsUnlocked); this.GetItem(5).SetUIActive(t.IsHasRedDot()); this.SetToggleState(t.IsSelected, !0))
+        t && (this.xmM = t, (i = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatCharmConfig(t.CharmId)) && this.SetTextureByPath(i.ChatCharmPathSmall; this.GetTexture(2)); this.GetSprite(3).SetUIActive(t.IsUsing); this.GetItem(4).SetUIActive(!t.IsUnlocked); this.GetItem(5).SetUIActive(t.IsHasRedDot()); this.SetToggleState(t.IsSelected, !0))
     }
     SetToggleState(t; i = !1)
     {
-        this._zS && (t = (this._zS.IsSelected = t) ? 1 : 0; this.GetExtendToggle(0).SetToggleState(t, !1, i, i))
+        this.xmM && (t = (this.xmM.IsSelected = t) ? 1 : 0; this.GetExtendToggle(0).SetToggleState(t, !1, i, i))
     }
     OnSelected()
     {

@@ -21,7 +21,7 @@ Protocol_1 = require("../../../../../Core/Define/Net/Protocol");
 EntityComponent_1 = require("../../../../../Core/Entity/EntityComponent");
 RegisterComponent_1 = require("../../../../../Core/Entity/RegisterComponent");
 FNameUtil_1 = require("../../../../../Core/Utils/FNameUtil");
-ENTITY_TYPE_VOLUME_CONTROLS = [[Protocol_1.Aki.Protocol.kks.Proto_Animal, "entity_type_volume_control_animal"], [Protocol_1.Aki.Protocol.kks.Proto_Custom, "entity_type_volume_control_custom_other"], [Protocol_1.Aki.Protocol.kks.Proto_Monster, "entity_type_volume_control_monster"], [Protocol_1.Aki.Protocol.kks.Proto_Npc, "entity_type_volume_control_npc"], [Protocol_1.Aki.Protocol.kks.Proto_Player, "entity_type_volume_control_player_role"], [Protocol_1.Aki.Protocol.kks.Proto_SceneItem, "entity_type_volume_control_scene_item"], [Protocol_1.Aki.Protocol.kks.Proto_Vision, "entity_type_volume_control_vision"], [Protocol_1.Aki.Protocol.kks.HI_, "entity_type_volume_control_vehicle"]];
+ENTITY_TYPE_VOLUME_CONTROLS = [[Protocol_1.Aki.Protocol.kks.Proto_Animal, "entity_type_volume_control_animal"], [Protocol_1.Aki.Protocol.kks.Proto_Custom, "entity_type_volume_control_custom_other"], [Protocol_1.Aki.Protocol.kks.Proto_Monster, "entity_type_volume_control_monster"], [Protocol_1.Aki.Protocol.kks.sDS, "entity_type_volume_control_npc"], [Protocol_1.Aki.Protocol.kks.zAS, "entity_type_volume_control_player_role"], [Protocol_1.Aki.Protocol.kks.Proto_SceneItem, "entity_type_volume_control_scene_item"], [Protocol_1.Aki.Protocol.kks.Proto_Vision, "entity_type_volume_control_vision"], [Protocol_1.Aki.Protocol.kks.HI_, "entity_type_volume_control_vehicle"]];
 let BaseAudioComponent = class BaseAudioComponent extends EntityComponent_1.EntityComponent
 {
     constructor()
@@ -63,7 +63,7 @@ let BaseAudioComponent = class BaseAudioComponent extends EntityComponent_1.Enti
                 {
                     this.OnAkComponentCreated()
                 }
-            }))?.IsValid() ? ((e = this.CreatureData?.GetEntityType()) !== Protocol_1.Aki.Protocol.kks.Proto_Npc && e !== Protocol_1.Aki.Protocol.kks.Proto_Monster && e !== Protocol_1.Aki.Protocol.kks.HI_ || (o.bEnableOcclusion = !0); this.Z3r(); this.AkComponentMap.set(t, o), o) : void 0
+            }))?.IsValid() ? ((e = this.CreatureData?.GetEntityType()) !== Protocol_1.Aki.Protocol.kks.sDS && e !== Protocol_1.Aki.Protocol.kks.Proto_Monster && e !== Protocol_1.Aki.Protocol.kks.HI_ || (o.bEnableOcclusion = !0); this.Z3r(); this.AkComponentMap.set(t, o), o) : void 0
         }
     }
     OnAkComponentCreated()
@@ -83,6 +83,6 @@ let BaseAudioComponent = class BaseAudioComponent extends EntityComponent_1.Enti
 e.GetName()], ["entityType", n])) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Audio", 56, "实体类型设置音量控制: 无法获取角色Actor")
     }
 };
-BaseAudioComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(308)], BaseAudioComponent);
+BaseAudioComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(310)], BaseAudioComponent);
 exports.BaseAudioComponent = BaseAudioComponent;
 //# sourceMappingURL=BaseAudioComponent.js.map

@@ -12,8 +12,8 @@ class ElementalFieldVolumeController extends ControllerBase_1.ControllerBase
 {
     static qFt()
     {
-        this.mNy.clear();
-        this.gNy = [];
+        this.rHy.clear();
+        this.oHy = [];
         this._Ma = -1
     }
     static OnLeaveLevel()
@@ -26,16 +26,16 @@ class ElementalFieldVolumeController extends ControllerBase_1.ControllerBase
     }
     static RegisterProvider(e, t)
     {
-        this.mNy.set(e, t);
+        this.rHy.set(e, t);
         this.MarkDirty()
     }
     static UnregisterProvider(e)
     {
-        this.mNy.delete(e) && this.MarkDirty()
+        this.rHy.delete(e) && this.MarkDirty()
     }
     static get ActiveVolumes()
     {
-        return ElementalFieldVolumeController.gNy
+        return ElementalFieldVolumeController.oHy
     }
     static MarkDirty()
     {
@@ -44,14 +44,14 @@ class ElementalFieldVolumeController extends ControllerBase_1.ControllerBase
     static IsLocationInAnyField(e, t)
     {
         this._$0();
-        for (const i of this.gNy)
+        for (const i of this.oHy)
             if ((void 0 === t || i.ElementalType === t) && i.Volume.ContainsPoint(e)) return !0;
         return !1
     }
     static IsSegmentInAnyField(e, t, i)
     {
         this._$0();
-        for (const r of this.gNy)
+        for (const r of this.oHy)
             if ((void 0 === i || r.ElementalType === i) && r.Volume.IntersectsSegment(e, t)) return !0;
         return !1
     }
@@ -59,7 +59,7 @@ class ElementalFieldVolumeController extends ControllerBase_1.ControllerBase
     {
         this._$0();
         var t = [];
-        for (const i of this.gNy) void 0 !== e && i.ElementalType !== e || t.push(i.Volume);
+        for (const i of this.oHy) void 0 !== e && i.ElementalType !== e || t.push(i.Volume);
         return t
     }
     static ComputeDynamicSampleStep(e, t)
@@ -73,15 +73,15 @@ class ElementalFieldVolumeController extends ControllerBase_1.ControllerBase
         if (!(0 <= this._Ma && t - this._Ma < ElementalCasketDefine_1.REFRESH_INTERVAL_MS))
         {
             this._Ma = t;
-            this.gNy = [];
-            for (const i of this.mNy.values()) i.IsEnabled() && (e = i.GetVolume()) && this.gNy.push(
+            this.oHy = [];
+            for (const i of this.rHy.values()) i.IsEnabled() && (e = i.GetVolume()) && this.oHy.push(
             {
                 ElementalType: i.GetElementalType(),
                 Volume: e
             })
         }
     }
-}(exports.ElementalFieldVolumeController = ElementalFieldVolumeController).mNy = new Map;
-ElementalFieldVolumeController.gNy = [];
+}(exports.ElementalFieldVolumeController = ElementalFieldVolumeController).rHy = new Map;
+ElementalFieldVolumeController.oHy = [];
 ElementalFieldVolumeController._Ma = -1;
 //# sourceMappingURL=ElementalFieldVolumeController.js.map

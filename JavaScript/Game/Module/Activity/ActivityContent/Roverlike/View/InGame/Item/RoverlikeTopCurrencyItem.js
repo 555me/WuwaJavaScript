@@ -19,7 +19,7 @@ class RoverlikeTopCurrencyItem extends UiPanelBase_1.UiPanelBase
         this.W3v = 0;
         this.v01 = 0;
         this.SPe = void 0;
-        this.nLy = e =>
+        this.hBy = e =>
         {
             "Up" === e && this.GetText(2)?.SetUIActive(!1)
         };
@@ -57,7 +57,7 @@ this.X3v]]
     OnStart()
     {
         this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem());
-        this.SPe.BindSequenceCloseEvent(this.nLy);
+        this.SPe.BindSequenceCloseEvent(this.hBy);
         this.InitCurrency()
     }
     InitCurrency()

@@ -9,7 +9,7 @@ class SequenceContext
 {
     constructor(e)
     {
-        this.$Gy = e;
+        this.i6y = e;
         this.KJ0 = !1
     }
     Stop()
@@ -23,7 +23,7 @@ class SequenceContext
     }
     Abort()
     {
-        this.$Gy.Abort()
+        this.i6y.Abort()
     }
 }
 exports.SequenceContext = SequenceContext;
@@ -31,23 +31,23 @@ class StepSequence
 {
     constructor()
     {
-        this.WGy = [];
-        this.KGy = void 0;
-        this.QGy = void 0
+        this.r6y = [];
+        this.o6y = void 0;
+        this.n6y = void 0
     }
     AddStep(e)
     {
-        return this.WGy.push(e), this
+        return this.r6y.push(e), this
     }
     SetOnAbort(e)
     {
-        return this.KGy = e, this
+        return this.o6y = e, this
     }
     SetFinally(e)
     {
-        return this.QGy = e, this
+        return this.n6y = e, this
     }
-    static async XGy(e, t)
+    static async s6y(e, t)
     {
         t = t.Promise;
         return t ? Promise.race([e.then(() => !1), t.then(() => !0)]) : (await e, !1)
@@ -57,12 +57,12 @@ class StepSequence
         var r = new SequenceContext(o);
         let n = !1;
         Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 40, "StepSequence:开始执行", ["步骤数";
-this.WGy.length]);
+this.r6y.length]);
         try
         {
-            for (let t = 0; t < this.WGy.length; t++)
+            for (let t = 0; t < this.r6y.length; t++)
             {
-                var S = this.WGy[t];
+                var S = this.r6y[t];
                 if (o.Aborted)
                 {
                     Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 40, "StepSequence:步前检测到打断,停止推进", ["步骤索引", t]);
@@ -73,7 +73,7 @@ this.WGy.length]);
                 let e = !1;
                 try
                 {
-                    e = await StepSequence.XGy(Promise.resolve(S(r)), o)
+                    e = await StepSequence.s6y(Promise.resolve(S(r)), o)
                 }
                 catch (e)
                 {
@@ -101,7 +101,7 @@ this.WGy.length]);
                 Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 40, "StepSequence:执行OnAbort收尾");
                 try
                 {
-                    this.KGy?.()
+                    this.o6y?.()
                 }
                 catch (e)
                 {
@@ -111,7 +111,7 @@ this.WGy.length]);
             Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 40, "StepSequence:执行Finally收尾");
             try
             {
-                this.QGy?.()
+                this.n6y?.()
             }
             catch (e)
             {

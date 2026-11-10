@@ -83,7 +83,7 @@ let PawnSensoryInfoComponent = class PawnSensoryInfoComponent extends EntityComp
     {
         var t = this.Entity.GetComponent(0);
         e = this.Entity?.GameBudgetManagedToken;
-        return t.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Player ? this.khn() : (this.Ghn && (this.DeletePerceptionEvent(this.Ghn); this.Ghn = void 0); this.Ghn = this.CreatePerceptionEvent(PERCEPTION_SEARCH_RANGE, e; this.khn)), !this.Nhn && 0 < this.whn && (this.Nhn = this.CreatePerceptionEvent(this.whn, e; this.Ohn; this.Fhn)), !0
+        return t.GetEntityType() === Protocol_1.Aki.Protocol.kks.zAS ? this.khn() : (this.Ghn && (this.DeletePerceptionEvent(this.Ghn); this.Ghn = void 0); this.Ghn = this.CreatePerceptionEvent(PERCEPTION_SEARCH_RANGE, e; this.khn)), !this.Nhn && 0 < this.whn && (this.Nhn = this.CreatePerceptionEvent(this.whn, e; this.Ohn; this.Fhn)), !0
     }
     SetLogicRange(t)
     {
@@ -124,6 +124,6 @@ LogicRangeInfo:
         this.Nhn && (t += cpp_1.FKuroPerceptionInterface.GetPlayerPerceptionDebugString(this.Nhn.EventToken)), t
     }
 };
-PawnSensoryInfoComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(138)], PawnSensoryInfoComponent);
+PawnSensoryInfoComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(139)], PawnSensoryInfoComponent);
 exports.PawnSensoryInfoComponent = PawnSensoryInfoComponent;
 //# sourceMappingURL=PawnSensoryInfoComponent.js.map

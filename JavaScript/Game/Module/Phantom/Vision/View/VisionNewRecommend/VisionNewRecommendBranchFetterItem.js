@@ -18,7 +18,7 @@ class VisionNewRecommendBranchFetterItem extends GridProxyAbstract_1.GridProxyAb
     constructor()
     {
         super(...arguments);
-        this.EYS = void 0;
+        this.QdM = void 0;
         this._BC = void 0;
         this.dFe = 0;
         this.Pe = void 0;
@@ -49,13 +49,13 @@ this.N8e]]
         var e = this.GetExtendToggle(0);
         e?.SetToggleState(0);
         e.bLockStateOnSelect = !0;
-        this.EYS = new VisionNewRecommendFetterItem_1.VisionNewRecommendFetterItem;
-        this.EYS.CreateThenShowByActor(this.GetExtendToggle(0).GetOwner())
+        this.QdM = new VisionNewRecommendFetterItem_1.VisionNewRecommendFetterItem;
+        this.QdM.CreateThenShowByActor(this.GetExtendToggle(0).GetOwner())
     }
     Refresh(e, t, i)
     {
         this.Pe = e;
-        this.EYS.Refresh(e, t, i);
+        this.QdM.Refresh(e, t, i);
         this.RefreshSkillBranchItem()
     }
     RefreshSkillBranchItem()

@@ -262,7 +262,7 @@ class SceneTeamModel extends ModelBase_1.ModelBase
             var e = s?.EntityHandle;
             t = this.YBi?.EntityHandle;
             r = (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnBeforeUpdateSceneTeam, e, t), e?.Entity);
-            if (r?.Valid && r.Active && r.GetComponent(225)?.HasAnyTag([-1384309247, -1388400236]) && (h = !1), s && s.CanControl()) e && e.Id === t?.Id ? this.YBi = s : (0 < s.GetGroupType() && ControllerHolder_1.ControllerHolder.SceneTeamController.SendSwitchRole(s); this.ChangeRole(s.GetCreatureDataId(),
+            if (r?.Valid && r.Active && r.GetComponent(227)?.HasAnyTag([-1384309247, -1388400236]) && (h = !1), s && s.CanControl()) e && e.Id === t?.Id ? this.YBi = s : (0 < s.GetGroupType() && ControllerHolder_1.ControllerHolder.SceneTeamController.SendSwitchRole(s); this.ChangeRole(s.GetCreatureDataId(),
             {
                 UseGoBattleSkill: n,
                 AllowRefreshTransform: h
@@ -276,7 +276,7 @@ class SceneTeamModel extends ModelBase_1.ModelBase
                         if (s?.IsDead())
                         {
                             const o = s.EntityHandle?.Entity;
-                            o && (o.DisableByKey(1, !0); o.GetComponent(105)?.SetTeamTag(2))
+                            o && (o.DisableByKey(1, !0); o.GetComponent(106)?.SetTeamTag(2))
                         }
                         return ControllerHolder_1.ControllerHolder.SceneTeamController.RequestChangeRole(i.GetCreatureDataId(),
                         {
@@ -301,7 +301,7 @@ this.$po.get(l)?.GetCurrentGroup()?.GetCurrentRole()])
     Bvl(e)
     {
         var t;
-        this.YBi && ((t = this.YBi.EntityHandle?.Entity) && Global_1.Global.BaseCharacter?.IsValid() ? e || (this.GetTeamPlayerData(ModelManager_1.ModelManager.CreatureModel.GetPlayerId())?.IsRoleOnStageWithoutControl(this.YBi.GetCreatureDataId()) || (t.DisableByKey(1, !0); t.GetComponent(105)?.SetTeamTag(2)); this.YBi = void 0) : this.YBi = void 0)
+        this.YBi && ((t = this.YBi.EntityHandle?.Entity) && Global_1.Global.BaseCharacter?.IsValid() ? e || (this.GetTeamPlayerData(ModelManager_1.ModelManager.CreatureModel.GetPlayerId())?.IsRoleOnStageWithoutControl(this.YBi.GetCreatureDataId()) || (t.DisableByKey(1, !0); t.GetComponent(106)?.SetTeamTag(2)); this.YBi = void 0) : this.YBi = void 0)
     }
     pHs()
     {
@@ -338,7 +338,7 @@ this.$po.get(l)?.GetCurrentGroup()?.GetCurrentRole()])
         if (ModelManager_1.ModelManager.GameModeModel.IsMulti)
         {
             e = e.Entity.GetComponent(0);
-            if (e.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Player)
+            if (e.GetEntityType() === Protocol_1.Aki.Protocol.kks.zAS)
             {
                 var t, r;
                 i = e.GetCreatureDataId();
@@ -360,7 +360,7 @@ this.$po.get(l)?.GetCurrentGroup()?.GetCurrentRole()])
         var t = e.Entity;
         r = t.GetComponent(0).GetCreatureDataId();
         this.bhl.delete(r);
-        e.Id === this.GetCurrentEntity?.Id && (this.LastEntityIsOnGround = t.GetComponent(117).PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Ground, ModelManager_1.ModelManager.GameModeModel.IsMulti || this.RefreshLastTransform(); this._Mm())
+        e.Id === this.GetCurrentEntity?.Id && (this.LastEntityIsOnGround = t.GetComponent(118).PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Ground, ModelManager_1.ModelManager.GameModeModel.IsMulti || this.RefreshLastTransform(); this._Mm())
     }
     _Mm()
     {
@@ -630,15 +630,15 @@ this.$po.get(l)?.GetCurrentGroup()?.GetCurrentRole()])
                     _._8n = WorldGlobal_1.WorldGlobal.ToTsRotator(n.GetRotation().Rotator());
                     _.rVn = !0;
                     _.W5n = ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
-                    _.zHn = Protocol_1.Aki.Protocol.kks.Proto_Player;
-                    _.ZHn = Protocol_1.Aki.Protocol.rLs.Proto_Character;
+                    _.zHn = Protocol_1.Aki.Protocol.kks.zAS;
+                    _.ZHn = Protocol_1.Aki.Protocol.rLs.JAS;
                     _.v9n = a[e - 1];
                     const d = ControllerHolder_1.ControllerHolder.CreatureController.CreateEntity(_, "InitializeOfflineSceneTeam");
                     _ = new SceneTeamData_1.SceneTeamRole;
                     _.CreatureDataId = h;
                     _.RoleId = l, f.push(_), ControllerHolder_1.ControllerHolder.CreatureController.LoadEntityAsync(d; e =>
                     {
-                        e && (t--, (e = d?.Entity) && (e.CheckGetComponent(105)?.SetTeamTag(2), e.DisableByKey(1, !0)); 0 === t) && (this.UpdateGroupData(m,
+                        e && (t--, (e = d?.Entity) && (e.CheckGetComponent(106)?.SetTeamTag(2), e.DisableByKey(1, !0)); 0 === t) && (this.UpdateGroupData(m,
                         {
                             GroupType: 1,
                             GroupRoleList: f,

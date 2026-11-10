@@ -71,13 +71,13 @@ class CameraGravityController extends CameraControllerBase_1.CameraControllerBas
         super(...arguments);
         this.EnableGravityLerp = 0;
         this.GravityLerpAngleVelocity = 0;
-        this.mXv = new CameraGravityLerpExecutor_1.CameraGravityLerpConfig;
-        this.gXv = void 0;
-        this.fXv = void 0;
-        this.CXv = new CameraGravity_1.CameraGravityDirectionConfig;
+        this.MXv = new CameraGravityLerpExecutor_1.CameraGravityLerpConfig;
+        this.EXv = void 0;
+        this.IXv = void 0;
+        this.TXv = new CameraGravity_1.CameraGravityDirectionConfig;
         this.ldv = void 0;
-        this.pRy = Vector_1.Vector.Create();
-        this.vRy = Vector_1.Vector.Create()
+        this.NAy = Vector_1.Vector.Create();
+        this.VAy = Vector_1.Vector.Create()
     }
     Name()
     {
@@ -91,64 +91,64 @@ class CameraGravityController extends CameraControllerBase_1.CameraControllerBas
     PostProcessConfig(r, t)
     {
         super.PostProcessConfig(r, t);
-        this.pXv()
+        this.RXv()
     }
     UpdateCustomEnableCondition()
     {
-        return !!this.fXv?.EnableUpdate()
+        return !!this.IXv?.EnableUpdate()
     }
     UpdateInternal(r)
     {
-        this.fXv?.Update(r);
-        this.fXv?.IsFinished && this.gXv && (this.gXv = void 0)
+        this.IXv?.Update(r);
+        this.IXv?.IsFinished && this.EXv && (this.EXv = void 0)
     }
     DrawCameraGravityDebugArrow(r, t)
     {
-        Macro_1.NOT_SHIPPING_ENVIRONMENT && CameraGravityLerpExecutor_1.BaseCameraGravityLerpExecutor.Debug && (this.pRy.DeepCopy(r); this.pRy.Normalize()) && (this.pRy.MultiplyEqual(CAMERA_GRAVITY_DEBUG_LINE_LENGTH); this.vRy.DeepCopy(this.Camera.PlayerLocation); this.vRy.AdditionEqual(this.pRy), UE.KismetSystemLibrary.D_DrawDebugArrow(GlobalData_1.GlobalData.World; this.Camera.PlayerLocation.ToUeVector(); this.vRy.ToUeVector(), CAMERA_GRAVITY_DEBUG_GRAVITY_FORWARD_ARROW_SIZE, t, 0, CAMERA_GRAVITY_DEBUG_LINE_SIZE))
+        Macro_1.NOT_SHIPPING_ENVIRONMENT && CameraGravityLerpExecutor_1.BaseCameraGravityLerpExecutor.Debug && (this.NAy.DeepCopy(r); this.NAy.Normalize()) && (this.NAy.MultiplyEqual(CAMERA_GRAVITY_DEBUG_LINE_LENGTH); this.VAy.DeepCopy(this.Camera.PlayerLocation); this.VAy.AdditionEqual(this.NAy), UE.KismetSystemLibrary.D_DrawDebugArrow(GlobalData_1.GlobalData.World; this.Camera.PlayerLocation.ToUeVector(); this.VAy.ToUeVector(), CAMERA_GRAVITY_DEBUG_GRAVITY_FORWARD_ARROW_SIZE, t, 0, CAMERA_GRAVITY_DEBUG_LINE_SIZE))
     }
     DrawCameraGravityDebugLine(r, t)
     {
-        Macro_1.NOT_SHIPPING_ENVIRONMENT && CameraGravityLerpExecutor_1.BaseCameraGravityLerpExecutor.Debug && (this.pRy.DeepCopy(r); this.pRy.Normalize()) && (this.pRy.MultiplyEqual(CAMERA_GRAVITY_DEBUG_LINE_LENGTH); this.vRy.DeepCopy(this.Camera.PlayerLocation); this.vRy.AdditionEqual(this.pRy), UE.KismetSystemLibrary.D_DrawDebugLine(GlobalData_1.GlobalData.World; this.Camera.PlayerLocation.ToUeVector(); this.vRy.ToUeVector(), t, 0, CAMERA_GRAVITY_DEBUG_LINE_SIZE))
+        Macro_1.NOT_SHIPPING_ENVIRONMENT && CameraGravityLerpExecutor_1.BaseCameraGravityLerpExecutor.Debug && (this.NAy.DeepCopy(r); this.NAy.Normalize()) && (this.NAy.MultiplyEqual(CAMERA_GRAVITY_DEBUG_LINE_LENGTH); this.VAy.DeepCopy(this.Camera.PlayerLocation); this.VAy.AdditionEqual(this.NAy), UE.KismetSystemLibrary.D_DrawDebugLine(GlobalData_1.GlobalData.World; this.Camera.PlayerLocation.ToUeVector(); this.VAy.ToUeVector(), t, 0, CAMERA_GRAVITY_DEBUG_LINE_SIZE))
     }
-    pXv()
+    RXv()
     {
-        this.mXv.LerpTime = 0;
-        this.mXv.LerpTimeCurve = void 0;
-        this.mXv.LerpAngleWhenFinish = !1;
+        this.MXv.LerpTime = 0;
+        this.MXv.LerpTimeCurve = void 0;
+        this.MXv.LerpAngleWhenFinish = !1;
         var r = Math.max(this.GravityLerpAngleVelocity, 0);
-        MathUtils_1.MathUtils.IsNearlyZero(this.EnableGravityLerp) ? (this.mXv.LerpMode = 0; this.mXv.LerpAngleVelocity = 0) : (this.mXv.LerpMode = 2; this.mXv.LerpAngleVelocity = r)
+        MathUtils_1.MathUtils.IsNearlyZero(this.EnableGravityLerp) ? (this.MXv.LerpMode = 0; this.MXv.LerpAngleVelocity = 0) : (this.MXv.LerpMode = 2; this.MXv.LerpAngleVelocity = r)
     }
-    vXv(r)
+    wXv(r)
     {
-        this.gXv || (this.gXv = new CameraGravityLerpExecutor_1.CameraGravityLerpConfig);
-        this.gXv.LerpMode = r.LerpMode;
-        this.gXv.LerpTime = r.LerpTime;
-        this.gXv.LerpTimeCurve = r.LerpTimeCurve;
-        this.gXv.LerpAngleVelocity = r.LerpAngleVelocity;
-        this.gXv.LerpAngleWhenFinish = r.LerpAngleWhenFinish
+        this.EXv || (this.EXv = new CameraGravityLerpExecutor_1.CameraGravityLerpConfig);
+        this.EXv.LerpMode = r.LerpMode;
+        this.EXv.LerpTime = r.LerpTime;
+        this.EXv.LerpTimeCurve = r.LerpTimeCurve;
+        this.EXv.LerpAngleVelocity = r.LerpAngleVelocity;
+        this.EXv.LerpAngleWhenFinish = r.LerpAngleWhenFinish
     }
-    yXv(r)
+    LXv(r)
     {
-        this.CXv.GravityMode = r.GravityMode;
-        this.CXv.TargetGravity.DeepCopy(r.TargetGravity);
-        this.SXv();
-        this.MXv()
+        this.TXv.GravityMode = r.GravityMode;
+        this.TXv.TargetGravity.DeepCopy(r.TargetGravity);
+        this.bXv();
+        this.PXv()
     }
-    SXv()
+    bXv()
     {
         var r = ECameraGravityMap[this.GetCurrentCameraGravityMode()];
-        r ? (this.ldv = new r; this.ldv.Init(this; this.CXv)) : Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 58, "[CameraGravity]未找到对应的GravityMode", ["config.GravityMode";
+        r ? (this.ldv = new r; this.ldv.Init(this; this.TXv)) : Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 58, "[CameraGravity]未找到对应的GravityMode", ["config.GravityMode";
 this.GetCurrentCameraGravityMode()])
     }
-    MXv()
+    PXv()
     {
-        var r = this.gXv || this.mXv;
+        var r = this.EXv || this.MXv;
         t = ECameraGravityLerpExecutorMap[r.LerpMode];
-        t ? (this.fXv = new t; this.fXv.Init(this, r)) : Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 58, "[CameraGravity]未找到对应的LerpMode", ["activeLerpConfig.LerpMode", r.LerpMode])
+        t ? (this.IXv = new t; this.IXv.Init(this, r)) : Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 58, "[CameraGravity]未找到对应的LerpMode", ["activeLerpConfig.LerpMode", r.LerpMode])
     }
     GetCurrentCameraGravityMode()
     {
-        return this.CXv.GravityMode
+        return this.TXv.GravityMode
     }
     GetGravityStartLerpVector()
     {
@@ -177,17 +177,17 @@ this.GetCurrentCameraGravityMode()])
     SetCameraGravityModeByUeConfig(r)
     {
         CameraGravityController.TempCameraGravityConfig.SetConfig(r);
-        this.vXv(CameraGravityController.TempCameraGravityConfig);
-        this.yXv(CameraGravityController.TempCameraGravityConfig)
+        this.wXv(CameraGravityController.TempCameraGravityConfig);
+        this.LXv(CameraGravityController.TempCameraGravityConfig)
     }
     SetCameraGravityModeByConfig(r)
     {
-        this.vXv(r);
-        this.yXv(r)
+        this.wXv(r);
+        this.LXv(r)
     }
     UpdateCharacterGravity()
     {
-        2 !== this.Camera.GravityMode || this.fXv && this.fXv.EnableUpdate() || (this.MXv(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 58, "[CameraGravity]CharGravityDirectChanged"))
+        2 !== this.Camera.GravityMode || this.IXv && this.IXv.EnableUpdate() || (this.PXv(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 58, "[CameraGravity]CharGravityDirectChanged"))
     }
     IsInNormalGravityMode()
     {

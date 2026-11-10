@@ -14,12 +14,12 @@ class PhotoToggleSetItem extends PhotographSetupBase_1.PhotographSetupBase
     constructor()
     {
         super(...arguments);
-        this.vZS = void 0;
+        this.jfM = void 0;
         this.sui = t =>
         {
-            this.SetupConfig && (this.YaM(1 == (t = 1 === t ? 1 : 0)), ControllerHolder_1.ControllerHolder.PhotographController.SetPhotographOption(this.SetupConfig.ValueType, t); this.AZS(t))
+            this.SetupConfig && (this.CIM(1 == (t = 1 === t ? 1 : 0)), ControllerHolder_1.ControllerHolder.PhotographController.SetPhotographOption(this.SetupConfig.ValueType, t); this.rCM(t))
         };
-        this.PZS = (t, e) =>
+        this.eCM = (t, e) =>
         {
             this.IsInCurrentMode && t === this.SetupValueType && (this.Refresh(); this.RefreshSubOption())
         }
@@ -32,14 +32,14 @@ this.sui]]
     }
     OnStart()
     {
-        ControllerHolder_1.ControllerHolder.PhotographController.OnPhotographOptionChanged.add(this.PZS)
+        ControllerHolder_1.ControllerHolder.PhotographController.OnPhotographOptionChanged.add(this.eCM)
     }
     Refresh()
     {
         var t;
-        this.SetupConfig && 0 === this.SetupConfig.Type && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0); this.SetupConfig.Name); t = 1 === (ModelManager_1.ModelManager.PhotographModel.GetPhotographOption(this.SetupValueType) ?? 0); this.GetExtendToggle(1)?.SetToggleStateForce(t ? 1 : 0); this.YaM(t))
+        this.SetupConfig && 0 === this.SetupConfig.Type && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0); this.SetupConfig.Name); t = 1 === (ModelManager_1.ModelManager.PhotographModel.GetPhotographOption(this.SetupValueType) ?? 0); this.GetExtendToggle(1)?.SetToggleStateForce(t ? 1 : 0); this.CIM(t))
     }
-    YaM(t)
+    CIM(t)
     {
         var e = 0 < (this.SetupConfig?.SubOptions.size ?? 0);
         this.GetItem(2)?.SetUIActive(t && e)
@@ -51,11 +51,11 @@ this.sui]]
     RefreshSubOption()
     {
         var t;
-        this.SetupConfig && (t = ModelManager_1.ModelManager.PhotographModel.GetPhotographOption(this.SetupValueType) ?? 0; this.AZS(t))
+        this.SetupConfig && (t = ModelManager_1.ModelManager.PhotographModel.GetPhotographOption(this.SetupValueType) ?? 0; this.rCM(t))
     }
-    AZS(t)
+    rCM(t)
     {
-        if (this.SetupConfig && this.vZS)
+        if (this.SetupConfig && this.jfM)
         {
             var e, r;
             i = [];
@@ -70,16 +70,16 @@ this.sui]]
                 }
             }
             var a = this.SetupConfig.SubOptionBanType;
-            this.vZS(i, s, a)
+            this.jfM(i, s, a)
         }
     }
     OnBeforeDestroy()
     {
-        ControllerHolder_1.ControllerHolder.PhotographController.OnPhotographOptionChanged.delete(this.PZS)
+        ControllerHolder_1.ControllerHolder.PhotographController.OnPhotographOptionChanged.delete(this.eCM)
     }
     BindRefreshSubOptions(t)
     {
-        this.vZS = t
+        this.jfM = t
     }
 }
 exports.PhotoToggleSetItem = PhotoToggleSetItem;

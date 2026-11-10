@@ -15,11 +15,11 @@ class RoverlikeOutsideEnhanceTabView extends RoverlikeOutsideTabViewBase_1.Rover
     {
         super(...arguments);
         this.Layout = RoverlikeOutsideTabViewBase_1.OUTSIDE_LAYOUT_COMPACT;
-        this.YQv = void 0
+        this.UQv = void 0
     }
     async CreateDetailCardAsync()
     {
-        this.YQv = new RoverlikeReinforcementCardItem_1.RoverlikeReinforcementCardItem, await this.YQv.CreateThenShowByActorAsync(this.GetSlotItem(12).GetOwner())
+        this.UQv = new RoverlikeReinforcementCardItem_1.RoverlikeReinforcementCardItem, await this.UQv.CreateThenShowByActorAsync(this.GetSlotItem(12).GetOwner())
     }
     GetDetailItemComponent()
     {
@@ -31,7 +31,7 @@ class RoverlikeOutsideEnhanceTabView extends RoverlikeOutsideTabViewBase_1.Rover
             ConfigId: e.ConfigId,
             AllowToggleInteract: !1
         };
-        this.YQv?.Refresh(e, !1, 0)
+        this.UQv?.Refresh(e, !1, 0)
     }
     BuildScrollDataList()
     {

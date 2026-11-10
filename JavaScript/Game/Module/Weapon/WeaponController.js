@@ -39,19 +39,19 @@ class WeaponController extends UiControllerBase_1.UiControllerBase
     }
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(28760; e =>
+        Net_1.Net.Register(25950; e =>
         {
             e && ModelManager_1.ModelManager.WeaponModel.WeaponRoleLoadEquip(e.Gxs)
-        }), Net_1.Net.Register(16817; e =>
+        }), Net_1.Net.Register(27672; e =>
         {
             var o = MathUtils_1.MathUtils.LongToNumber(e.F4n);
-            o = ModelManager_1.ModelManager.CreatureModel.GetEntity(o).Entity.GetComponent(89);
+            o = ModelManager_1.ModelManager.CreatureModel.GetEntity(o).Entity.GetComponent(90);
             o && o.OnEquipWeaponForRoleNotify(e)
         })
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(28760), Net_1.Net.UnRegister(16817)
+        Net_1.Net.UnRegister(25950), Net_1.Net.UnRegister(27672)
     }
     static SendPbWeaponLevelUpRequest(e, o)
     {
@@ -64,18 +64,18 @@ class WeaponController extends UiControllerBase_1.UiControllerBase
             r.w5n = n.IncId;
             r.L8n = n.ItemId, t.tHn.push(r)
         }
-        Net_1.Net.Call(28155, t; e =>
+        Net_1.Net.Call(19242, t; e =>
         {
-            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? ModelManager_1.ModelManager.WeaponModel.WeaponLevelUpResponse(e) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21842))
+            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? ModelManager_1.ModelManager.WeaponModel.WeaponLevelUpResponse(e) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 17061))
         })
     }
     static SendPbWeaponBreachRequest(t, r)
     {
         var e = Protocol_1.Aki.Protocol.A0s.create();
-        e.w5n = t, Net_1.Net.Call(17857, e; e =>
+        e.w5n = t, Net_1.Net.Call(16833, e; e =>
         {
             var o;
-            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? (o = e.ujn, ModelManager_1.ModelManager.WeaponModel.SetWeaponBreachData(t, o), r(o), UiManager_1.UiManager.OpenView("WeaponBreachSuccessView", t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WeaponBreakUp), (o = ModelManager_1.ModelManager.WeaponModel.GetWeaponDataByIncId(t))?.HasRole() && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WeaponRoleBreakUp; o.GetRoleId())) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24159))
+            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? (o = e.ujn, ModelManager_1.ModelManager.WeaponModel.SetWeaponBreachData(t, o), r(o), UiManager_1.UiManager.OpenView("WeaponBreachSuccessView", t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WeaponBreakUp), (o = ModelManager_1.ModelManager.WeaponModel.GetWeaponDataByIncId(t))?.HasRole() && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WeaponRoleBreakUp; o.GetRoleId())) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 26514))
         })
     }
     static SendPbResonUpRequest(o, e)
@@ -86,18 +86,18 @@ class WeaponController extends UiControllerBase_1.UiControllerBase
             t.w5n = o;
             t.cjn = e;
             const r = ModelManager_1.ModelManager.WeaponModel.GetWeaponDataByIncId(o).GetResonanceLevel();
-            Net_1.Net.Call(27212, t; e =>
+            Net_1.Net.Call(17476, t; e =>
             {
-                e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.WeaponModel.SetWeaponResonanceData(e.w5n, e.hOs), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WeaponResonanceSuccess, o, r)) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24490))
+                e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.WeaponModel.SetWeaponResonanceData(e.w5n, e.hOs), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WeaponResonanceSuccess, o, r)) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21310))
             })
         }
     }
     static SendPbEquipTakeOnRequest(e, o, t)
     {
         var r;
-        RoleController_1.RoleController.CheckCharacterInBattleTagAndShowTips(!0) || !e || e <= 0 || ((r = Protocol_1.Aki.Protocol.css.create()).R5n = Protocol_1.Aki.Protocol.v5s.create(); r.R5n.mjn = e; r.R5n.l8n = o; r.R5n.djn = t, Net_1.Net.Call(29592, r; e =>
+        RoleController_1.RoleController.CheckCharacterInBattleTagAndShowTips(!0) || !e || e <= 0 || ((r = Protocol_1.Aki.Protocol.css.create()).R5n = Protocol_1.Aki.Protocol.v5s.create(); r.R5n.mjn = e; r.R5n.l8n = o; r.R5n.djn = t, Net_1.Net.Call(21385, r; e =>
         {
-            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? ModelManager_1.ModelManager.WeaponModel.WeaponRoleLoadEquip(e.Gxs) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28184))
+            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? ModelManager_1.ModelManager.WeaponModel.WeaponRoleLoadEquip(e.Gxs) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29980))
         }))
     }
     static Qil(o, t, r, n, e, a, i; l = !1, _)

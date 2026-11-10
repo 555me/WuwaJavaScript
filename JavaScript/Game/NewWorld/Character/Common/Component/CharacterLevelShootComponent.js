@@ -54,7 +54,7 @@ let CharacterLevelShootComponent = CharacterLevelShootComponent_1 = class Charac
     OnInitData()
     {
         return this.Hte = this.Entity.GetComponent(3);
-        this.Lie = this.Entity.GetComponent(225);
+        this.Lie = this.Entity.GetComponent(227);
         this._9r = new Array;
         this.u9r = Vector_1.Vector.Create();
         this.c9r = Vector_1.Vector.Create();
@@ -139,7 +139,7 @@ let CharacterLevelShootComponent = CharacterLevelShootComponent_1 = class Charac
                     i = !0;
                     break
                 }
-                var a = n.Entity.GetComponent(180);
+                var a = n.Entity.GetComponent(181);
                 if (!a)
                 {
                     i = !0;
@@ -193,6 +193,6 @@ let CharacterLevelShootComponent = CharacterLevelShootComponent_1 = class Charac
 CharacterLevelShootComponent.I9r = Vector_1.Vector.ForwardVectorProxy;
 CharacterLevelShootComponent.Mz = new Array;
 CharacterLevelShootComponent.y9r = new Array;
-CharacterLevelShootComponent = CharacterLevelShootComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(71)], CharacterLevelShootComponent);
+CharacterLevelShootComponent = CharacterLevelShootComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(72)], CharacterLevelShootComponent);
 exports.CharacterLevelShootComponent = CharacterLevelShootComponent;
 //# sourceMappingURL=CharacterLevelShootComponent.js.map

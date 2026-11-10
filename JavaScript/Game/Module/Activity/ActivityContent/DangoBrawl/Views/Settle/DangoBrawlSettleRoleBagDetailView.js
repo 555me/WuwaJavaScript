@@ -18,27 +18,27 @@ class DangoBrawlSettleRoleBagDetailView extends UiViewBase_1.UiViewBase
     constructor(e)
     {
         super(e);
-        this.hVS = .8;
-        this.lVS = DangoBrawlDefine_1.DangoBrawlConst.GridSize * this.hVS;
+        this.BtM = .8;
+        this.xtM = DangoBrawlDefine_1.DangoBrawlConst.GridSize * this.BtM;
         this.HXl = void 0;
         this.X8u = void 0;
-        this.hNS = e =>
+        this.xJS = e =>
         {
             void 0 !== this.X8u && void 0 !== e.MyItemData && this.X8u.RefreshAndShow(Object.assign(new DangoBrawlInterface_1.DangoBrawlItemTipsData,
             {
                 ItemId: e.MyItemData.MyConfigId,
                 From: DangoBrawlDefine_1.EDangoBrawlItemTipsFrom.Fixed,
                 GridItem: e.GetRootItem(),
-                GridSize: this.lVS,
+                GridSize: this.xtM,
                 ShowCombine: !0,
                 OperationMode: DangoBrawlDefine_1.EDangoBrawlTipsOperationMode.Selected
             }))
         };
-        this.D4S = () =>
+        this.rtM = () =>
         {
             this.X8u?.SetTipsVisible(!1)
         };
-        this.PxS = e =>
+        this.iWS = e =>
         {
             UiManager_1.UiManager.OpenView("DangoBrawlCombineView", Object.assign(new DangoBrawlInterface_1.DangoBrawlCombineViewOpenData,
             {
@@ -53,7 +53,7 @@ class DangoBrawlSettleRoleBagDetailView extends UiViewBase_1.UiViewBase
         {
             this.CloseMe()
         };
-        this._VS = () =>
+        this.ktM = () =>
         {
             this.X8u?.SetTipsVisible(!1);
             this.HXl?.ClearItemSelected()
@@ -69,7 +69,7 @@ class DangoBrawlSettleRoleBagDetailView extends UiViewBase_1.UiViewBase
         this.BtnBindInfo = [[0;
 this.I5t], [1;
 this.I5t], [6;
-this._VS]]
+this.ktM]]
     }
     async OnBeforeStartAsync()
     {
@@ -77,10 +77,10 @@ this._VS]]
         this.HXl.SetEnableWeaponQualityFx(!0);
         this.X8u = new DangoBrawlItemTipsBase_1.DangoBrawlItemTipsBase;
         this.X8u.SetMaskAttach(this.GetButton(6));
-        this.X8u.OnCombineInfoClick = this.PxS;
+        this.X8u.OnCombineInfoClick = this.iWS;
         this.GetButton(6)?.RootUIComp.SetUIActive(!1);
-        this.HXl.OnItemClick = this.hNS;
-        this.HXl.OnItemDeselect = this.D4S, await Promise.all([this.HXl.CreateThenShowByActorAsync(this.GetItem(2).GetOwner());
+        this.HXl.OnItemClick = this.xJS;
+        this.HXl.OnItemDeselect = this.rtM, await Promise.all([this.HXl.CreateThenShowByActorAsync(this.GetItem(2).GetOwner());
 this.X8u.CreateThenShowByActorAsync(this.GetItem(7).GetOwner())]);
         this.X8u.SetTipsVisible(!1)
     }

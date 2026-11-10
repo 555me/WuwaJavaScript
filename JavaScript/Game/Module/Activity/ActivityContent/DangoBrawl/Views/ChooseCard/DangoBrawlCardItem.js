@@ -24,9 +24,9 @@ class DangoBrawlCardItem extends GridProxyAbstract_1.GridProxyAbstract
         this.uFe = void 0;
         this.ClickCardCallBack = void 0;
         this.ClickCardHyperlinkCallBack = void 0;
-        this.yqS = void 0;
+        this.KYS = void 0;
         this.$pt = void 0;
-        this.SqS = e =>
+        this.QYS = e =>
         {
             var i;
             e = Number.parseInt(e, 10);
@@ -49,7 +49,7 @@ this.ZW1]]
     }
     async OnBeforeStartAsync()
     {
-        this.yqS = new DangoBrawlCardRefreshBtn, await this.yqS.CreateThenShowByActorAsync(this.GetItem(4).GetOwner())
+        this.KYS = new DangoBrawlCardRefreshBtn, await this.KYS.CreateThenShowByActorAsync(this.GetItem(4).GetOwner())
     }
     OnStart()
     {
@@ -58,7 +58,7 @@ this.ZW1]]
     }
     OnBeforeDestroy()
     {
-        this.MqS();
+        this.XYS();
         this.jyr()
     }
     Lio()
@@ -79,14 +79,14 @@ this.ZW1]]
         t = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetShopEvtConfigById(i.CardId);
         if (void 0 !== t)
         {
-            this.EqS(t.HyperLinkType);
+            this.YYS(t.HyperLinkType);
             this.SetTextureByPath(t.Icon; this.GetTexture(1));
             this.SetTextureByPath(t.QualityBg; this.GetTexture(5));
             this.SetTextureByPath(t.QualityCircle; this.GetTexture(7)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), t.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), t.Desc);
-            this.yqS?.RefreshRemain(i.RemainRefreshCount);
-            this.yqS?.SetRefreshCallback(this.FcC);
+            this.KYS?.RefreshRemain(i.RemainRefreshCount);
+            this.KYS?.SetRefreshCallback(this.FcC);
             var r = 0 < i.RemainRefreshCount;
-            this.yqS?.SetInteractive(r);
+            this.KYS?.SetInteractive(r);
             let e = "";
             switch (t.Quality)
             {
@@ -101,12 +101,12 @@ this.ZW1]]
             this.GetItem(6)?.SetUIActive(DangoBrawlRecommendUtil_1.DangoBrawlRecommendUtil.IsEvtRecommended(i.CardId, r))
         }
     }
-    EqS(e)
+    YYS(e)
     {
         var i = this.GetText(3);
-        void 0 !== i && (this.MqS(); e === DangoBrawlDefine_1.EDangoBrawlShopEvtHyperLinkType.ItemTips ? (i.OnHyperLinkClickCallBack.Bind(this.SqS); i.SetRichText(!0); i.SetEnableHyperLinksHighlight(!0); i.bFilterHyperLinks = !1; i.HyperLinksHoverColor = UE.Color.FromHex(TermExplanationDefine_1.DEFAULT_HYPERLINK_HOVER_COLOR_HEX)) : ActivityControllerHolder_1.ActivityControllerHolder.ActivityDangoBrawlController.RegisterTermHyperlink(i))
+        void 0 !== i && (this.XYS(); e === DangoBrawlDefine_1.EDangoBrawlShopEvtHyperLinkType.ItemTips ? (i.OnHyperLinkClickCallBack.Bind(this.QYS); i.SetRichText(!0); i.SetEnableHyperLinksHighlight(!0); i.bFilterHyperLinks = !1; i.HyperLinksHoverColor = UE.Color.FromHex(TermExplanationDefine_1.DEFAULT_HYPERLINK_HOVER_COLOR_HEX)) : ActivityControllerHolder_1.ActivityControllerHolder.ActivityDangoBrawlController.RegisterTermHyperlink(i))
     }
-    MqS()
+    XYS()
     {
         var e = this.GetText(3);
         void 0 !== e && (ActivityControllerHolder_1.ActivityControllerHolder.ActivityDangoBrawlController.UnRegisterTermHyperlink(e), e.OnHyperLinkClickCallBack.Unbind())

@@ -190,12 +190,13 @@ r.GetName()], ["Reason", y])
         {
             if (!UE.KuroActorManager.IsPooledActor(r)) return UE.KuroActorManager.DestroyActor(r), ActorSystem.p6.Stop(), !1;
             var s = r.GetClass();
+            if (ActorSystem.Kml.has(r)) return c = ActorSystem.Kml.get(r), Log_1.Log.CheckWarn() && Log_1.Log.Warn("ActorSystem", 9, "Actor被重复入池！", ["ueClass";
+s.GetName()], ["OldReason", ActorSystem.pLe.get(c)], ["Reason", e]), ActorSystem.p6.Stop(), !1;
             if (!r.GetWorld() || !r.GetWorld().IsValid()) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("ActorSystem", 1, "World无效或者World发生改变", ["ueClass";
 s.GetName()], ["Reason", e]), UE.KuroActorManager.DestroyActor(r), ActorSystem.p6.Stop(), !1;
             var c = ActorSystem.m6(ActorSystem.v6, s, "ActorSystem.Put.");
             if (c?.Start(), !ActorPoolGuard_1.ActorPoolGuard.CleanActorBeforeEnPool(r, o)) return UE.KuroActorManager.DestroyActor(r), c?.Stop(), ActorSystem.p6.Stop(), !1;
-            if (r.OnDestroyed.Add(ActorSystem._Tn), r.OnEndPlay.Add(ActorSystem.hbn), ActorSystem.Kml.has(r)) return o = ActorSystem.Kml.get(r), Log_1.Log.CheckWarn() && Log_1.Log.Warn("ActorSystem", 9, "Actor被重复入池！", ["ueClass";
-s.GetName()], ["OldReason", o], ["Reason", e]), c?.Stop(), ActorSystem.p6.Stop(), !1;
+            r.OnDestroyed.Add(ActorSystem._Tn), r.OnEndPlay.Add(ActorSystem.hbn);
             var S;
             o = ++ActorSystem.iao;
             ActorSystem.pLe.set(o, e), ActorSystem.Kml.set(r, o);

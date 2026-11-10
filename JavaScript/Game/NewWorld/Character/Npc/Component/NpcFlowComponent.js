@@ -31,7 +31,7 @@ let NpcFlowComponent = class NpcFlowComponent extends CharacterFlowComponent_1.C
     }
     OnStart()
     {
-        return this.Stn = this.Entity.GetComponent(138), super.OnStart(), !0
+        return this.Stn = this.Entity.GetComponent(139), super.OnStart(), !0
     }
     InitFlowLogic(t)
     {
@@ -49,7 +49,7 @@ let NpcFlowComponent = class NpcFlowComponent extends CharacterFlowComponent_1.C
     {
         this.KYs = -1;
         this.yj_ = -1;
-        var e = this.Entity.GetComponent(52);
+        var e = this.Entity.GetComponent(53);
         return e && t?.includes("/") && (this.KYs = e.PlayPerformMontage(3,
         {
             MontagePath: t,
@@ -66,7 +66,7 @@ let NpcFlowComponent = class NpcFlowComponent extends CharacterFlowComponent_1.C
     Vtn()
     {
         var t;
-        this.ActorComp && this.ActorComp.SkeletalMesh && (t = this.Entity.GetComponent(52)) && (t.EnableAction(this.KYs, !1), t.StopPerformMontage(3,
+        this.ActorComp && this.ActorComp.SkeletalMesh && (t = this.Entity.GetComponent(53)) && (t.EnableAction(this.KYs, !1), t.StopPerformMontage(3,
         {
             Method: 0,
             BlendOutTime: STOP_MONTAGE_BLEND_OUT_TIME,
@@ -84,6 +84,6 @@ let NpcFlowComponent = class NpcFlowComponent extends CharacterFlowComponent_1.C
         return this.FlowData?.TimberId
     }
 };
-NpcFlowComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(204)], NpcFlowComponent);
+NpcFlowComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(206)], NpcFlowComponent);
 exports.NpcFlowComponent = NpcFlowComponent;
 //# sourceMappingURL=NpcFlowComponent.js.map

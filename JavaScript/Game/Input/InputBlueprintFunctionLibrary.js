@@ -39,7 +39,7 @@ class InputBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     }
     static GetCommandInterval(t; n = 1)
     {
-        return (Global_1.Global.BaseCharacter?.GetEntityNoBlueprint()?.GetComponent(70))?.GetCommandInterval(t) ?? n
+        return (Global_1.Global.BaseCharacter?.GetEntityNoBlueprint()?.GetComponent(71))?.GetCommandInterval(t) ?? n
     }
     static SetTimeDilation(t)
     {
@@ -62,7 +62,7 @@ class InputBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     static HasMoveAxisInput()
     {
         var t, n;
-        return !(1 !== Info_1.Info.OperationType || !ModelManager_1.ModelManager.BattleUiModel?.IsPressJoyStick) || !!((t = ModelManager_1.ModelManager.InputModel?.GetAxisValues()) && ((n = t.get(InputEnums_1.EInputAxis.MoveForward)) || (t = t.get(InputEnums_1.EInputAxis.MoveRight)) || 0 !== n && 0 !== t && (n = Global_1.Global.BaseCharacter?.GetEntityNoBlueprint()?.GetComponent(70)) && (n.QueryInputAxis(InputEnums_1.EInputAxis.MoveForward) || n.QueryInputAxis(InputEnums_1.EInputAxis.MoveRight))))
+        return !(1 !== Info_1.Info.OperationType || !ModelManager_1.ModelManager.BattleUiModel?.IsPressJoyStick) || !!((t = ModelManager_1.ModelManager.InputModel?.GetAxisValues()) && ((n = t.get(InputEnums_1.EInputAxis.MoveForward)) || (t = t.get(InputEnums_1.EInputAxis.MoveRight)) || 0 !== n && 0 !== t && (n = Global_1.Global.BaseCharacter?.GetEntityNoBlueprint()?.GetComponent(71)) && (n.QueryInputAxis(InputEnums_1.EInputAxis.MoveForward) || n.QueryInputAxis(InputEnums_1.EInputAxis.MoveRight))))
     }
     static HasRightMoveAxisInput()
     {

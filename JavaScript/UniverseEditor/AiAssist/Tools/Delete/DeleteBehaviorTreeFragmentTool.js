@@ -4,14 +4,14 @@ Object.defineProperty(exports, "__esModule",
     value: !0
 });
 exports.DeleteBehaviorTreeFragmentTool = void 0;
-const EditorObject_1 = require("../../../Common/Operation/EditorObject");
+const EditorObjectUid_1 = require("../../../Common/Operation/EditorObjectUid");
 BehaviorTreeFragmentManager_1 = require("../../../EditorCommon/BehaviorTreeFragmentManager");
 AiToolUtils_1 = require("../Shared/AiToolUtils");
 class DeleteBehaviorTreeFragmentTool
 {
     constructor(e, r)
     {
-        this.nsS = e;
+        this.tfS = e;
         this.Definition = {
             Name: "delete_behavior_tree_fragment",
             Description: "删除一个行为树片段（BehaviorTreeFragment）。优先使用 Uid，亦可显式传 FragmentId。",
@@ -39,7 +39,7 @@ class DeleteBehaviorTreeFragmentTool
                 Description: "删除结果 { Uid, FragmentId }"
             }
         };
-        this.SnS = r ?? BehaviorTreeFragmentManager_1.BehaviorTreeFragmentManager.Instance
+        this.CgS = r ?? BehaviorTreeFragmentManager_1.BehaviorTreeFragmentManager.Instance
     }
     Execute(e, r)
     {
@@ -65,7 +65,7 @@ class DeleteBehaviorTreeFragmentTool
                 Message: "需要提供 Uid 或 FragmentId"
             }
         };
-        if (!this.SnS.GetFragmentById(i)) return {
+        if (!this.CgS.GetFragmentById(i)) return {
             Success: !1,
             Error:
             {
@@ -75,7 +75,7 @@ class DeleteBehaviorTreeFragmentTool
         };
         try
         {
-            this.nsS.DeleteBehaviorTreeFragment(i)
+            this.tfS.DeleteBehaviorTreeFragment(i)
         }
         catch (e)
         {
@@ -88,7 +88,7 @@ class DeleteBehaviorTreeFragmentTool
                 }
             }
         }
-        e = t ?? (0, EditorObject_1.genBehaviorTreeFragmentUid)(i);
+        e = t ?? (0, EditorObjectUid_1.genBehaviorTreeFragmentUid)(i);
         return {
             Success: !0,
             Data:

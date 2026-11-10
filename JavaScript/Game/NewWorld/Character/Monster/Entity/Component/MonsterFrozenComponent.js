@@ -37,9 +37,9 @@ let MonsterFrozenComponent = class MonsterFrozenComponent extends BaseFrozenComp
         if (this.IsFrozenInternal !== e)
         {
             this.IsFrozenInternal = e;
-            var t = this.Entity.GetComponent(139);
+            var t = this.Entity.GetComponent(140);
             const n = this.Entity.GetComponent(23);
-            var o = this.Entity.GetComponent(225)?.TagContainer;
+            var o = this.Entity.GetComponent(227)?.TagContainer;
             e ? (this.FrozenHandle = this.FrozenHandle ?? t?.SetTimeScale(1 / 0, 0, void 0, 1 / 0, 6); this.FrozenCueHandle === GameplayCueController_1.INVALID_CUE_HANDLE && (this.FrozenCueHandle = n.AddCue(FROZEN_CUE_ID)), o && (o.AddExactTag(6, -752177221), o.AddExactTag(6, 1447214865))) : (void 0 !== this.FrozenHandle && (t?.RemoveTimeScale(this.FrozenHandle); this.FrozenHandle = void 0), n.RemoveCueByHandle(this.FrozenCueHandle); this.FrozenCueHandle = n.AddCue(CANCEL_FROZEN_CUE_ID,
             {
                 EndCallback: () =>
@@ -51,6 +51,6 @@ let MonsterFrozenComponent = class MonsterFrozenComponent extends BaseFrozenComp
         }
     }
 };
-MonsterFrozenComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(203)], MonsterFrozenComponent);
+MonsterFrozenComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(205)], MonsterFrozenComponent);
 exports.MonsterFrozenComponent = MonsterFrozenComponent;
 //# sourceMappingURL=MonsterFrozenComponent.js.map

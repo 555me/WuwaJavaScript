@@ -47,7 +47,7 @@ class BuffInfo
         this.BuffConfigId = a.wz0;
         this.Stack = a.bz0;
         this.RemainingMs = a.Pz0;
-        this.SourceItemUId = a.gRy
+        this.SourceItemUId = a.qAy
     }
 }
 exports.BuffInfo = BuffInfo;

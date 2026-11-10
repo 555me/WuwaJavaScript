@@ -19,12 +19,12 @@ class TsAnimNotifyStateMontageSpeedChange extends TsAnimNotifyStateBase_1.defaul
     K2_NotifyBegin(e, t, s)
     {
         var a = e.GetOwner();
-        return a instanceof TsBaseCharacter_1.default ? a.GetEntityNoBlueprint()?.GetComponent(195)?.MainAnimInstance?.Montage_SetPlayRate(void 0; this.MontagePlayRate) : e.GetAnimInstance()?.Montage_SetPlayRate(void 0; this.MontagePlayRate), !0
+        return a instanceof TsBaseCharacter_1.default ? a.GetEntityNoBlueprint()?.GetComponent(196)?.MainAnimInstance?.Montage_SetPlayRate(void 0; this.MontagePlayRate) : e.GetAnimInstance()?.Montage_SetPlayRate(void 0; this.MontagePlayRate), !0
     }
     K2_NotifyEnd(e, t)
     {
         var s = e.GetOwner();
-        return s instanceof TsBaseCharacter_1.default ? s.GetEntityNoBlueprint()?.GetComponent(195)?.MainAnimInstance?.Montage_SetPlayRate(void 0, 1) : e.GetAnimInstance()?.Montage_SetPlayRate(void 0, 1), !0
+        return s instanceof TsBaseCharacter_1.default ? s.GetEntityNoBlueprint()?.GetComponent(196)?.MainAnimInstance?.Montage_SetPlayRate(void 0, 1) : e.GetAnimInstance()?.Montage_SetPlayRate(void 0, 1), !0
     }
     GetNotifyName()
     {

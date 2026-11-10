@@ -82,6 +82,6 @@ this.Entity?.Id], ["BulletRowName", t?.BulletRowName]), BulletActorPool_1.Bullet
         this.ActorInternal.CustomTimeDilation = t
     }
 };
-BulletActorComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(187)], BulletActorComponent);
+BulletActorComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(188)], BulletActorComponent);
 exports.BulletActorComponent = BulletActorComponent;
 //# sourceMappingURL=BulletActorComponent.js.map

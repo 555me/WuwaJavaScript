@@ -126,9 +126,9 @@ let CharacterSplineClimbComponent = CharacterSplineClimbComponent_1 = class Char
     OnStart()
     {
         return this.Hte = this.Entity.CheckGetComponent(3);
-        this.oRe = this.Entity.CheckGetComponent(195);
-        this.Lie = this.Entity.CheckGetComponent(225);
-        this.Gce = this.Entity.CheckGetComponent(196);
+        this.oRe = this.Entity.CheckGetComponent(196);
+        this.Lie = this.Entity.CheckGetComponent(227);
+        this.Gce = this.Entity.CheckGetComponent(197);
         this.RWr = this.Entity.GetComponent(38);
         this.rRe = this.oRe?.MainAnimInstance, !0
     }
@@ -156,7 +156,7 @@ let CharacterSplineClimbComponent = CharacterSplineClimbComponent_1 = class Char
         });
         for (const s of this.OPt.Tags) this.Lie?.AddTag(s);
         this.Ore();
-        i = this.Entity?.GetComponent(44), i && i.StopAllSkills("开始样条跑墙"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ForceReleaseInput, "[CharacterSplineClimbComponent] 开始样条跑墙");
+        i = this.Entity?.GetComponent(45), i && i.StopAllSkills("开始样条跑墙"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ForceReleaseInput, "[CharacterSplineClimbComponent] 开始样条跑墙");
         this.D2d = e;
         this.k2d = !0, GlobalData_1.GlobalData.IsPlayInEditor && CharacterSplineClimbComponent_1.wX1();
         this.nz1() && this.Gce?.SetLockedRotation(!1);
@@ -171,7 +171,7 @@ this.Hte.ActorLocationProxy])) : this.ExitSplineClimb("无法投影")
     {
         this.kre();
         this.RWr && (this.RWr.Enable(this.kKd, "样条跑墙结束"); this.kKd = 0);
-        var s = this.Entity.GetComponent(193).PositionState;
+        var s = this.Entity.GetComponent(194).PositionState;
         e = !e || this.nz1() || !this.RWr;
         i = (i && e && (s === CharacterUnifiedStateTypes_1.ECharPositionState.Air || s === CharacterUnifiedStateTypes_1.ECharPositionState.Climb) && this.NV0(), i && s === CharacterUnifiedStateTypes_1.ECharPositionState.Climb);
         i && this.VV0(e || !this.RWr);
@@ -324,6 +324,6 @@ this.U2d?.DistanceInWallSpline], ["bChangeState", i], ["bToFall", e], ["hasClimb
     }
 };
 CharacterSplineClimbComponent.k2u = void 0;
-CharacterSplineClimbComponent = CharacterSplineClimbComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(342)], CharacterSplineClimbComponent);
+CharacterSplineClimbComponent = CharacterSplineClimbComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(344)], CharacterSplineClimbComponent);
 exports.CharacterSplineClimbComponent = CharacterSplineClimbComponent;
 //# sourceMappingURL=CharacterSplineClimbComponent.js.map

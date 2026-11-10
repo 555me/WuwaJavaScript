@@ -18,56 +18,56 @@ class PlayerElementalFieldBlockAbility extends LevelEntityAbilityBase_1.LevelEnt
     constructor()
     {
         super(...arguments);
-        this.dSy = void 0;
-        this.mSy = 0;
-        this.gSy = void 0;
-        this.uky = new Set;
-        this.CSy = void 0;
-        this.pSy = void 0;
-        this.cky = !1;
-        this.dky = (e, i, t, a, r, s) =>
+        this.kRy = void 0;
+        this.GRy = 0;
+        this.qRy = void 0;
+        this.c4y = new Set;
+        this.FRy = void 0;
+        this.NRy = void 0;
+        this.d4y = !1;
+        this.m4y = (e, i, t, a, r, s) =>
         {
-            ModelManager_1.ModelManager.ElementalCasketModel.FireElementalFieldBlockTarget.IsBlockTarget(t) && ModelManager_1.ModelManager.ElementalCasketModel && t?.IsValid() && (this.uky.add(t); this.ySy())
+            ModelManager_1.ModelManager.ElementalCasketModel.FireElementalFieldBlockTarget.IsBlockTarget(t) && ModelManager_1.ModelManager.ElementalCasketModel && t?.IsValid() && (this.c4y.add(t); this.HRy())
         };
-        this.mky = (e, i, t, a) =>
+        this.g4y = (e, i, t, a) =>
         {
-            ModelManager_1.ModelManager.ElementalCasketModel.FireElementalFieldBlockTarget.IsBlockTarget(t) && ModelManager_1.ModelManager.ElementalCasketModel && t?.IsValid() && (this.uky.delete(t); this.ySy())
+            ModelManager_1.ModelManager.ElementalCasketModel.FireElementalFieldBlockTarget.IsBlockTarget(t) && ModelManager_1.ModelManager.ElementalCasketModel && t?.IsValid() && (this.c4y.delete(t); this.HRy())
         }
     }
     OnActivated(e)
     {
-        this.uky.clear();
-        var i = this.MSy();
-        i?.IsValid() && (this.CSy = i; this.pSy = i.GetCollisionResponseToChannel(ModelManager_1.ModelManager.ElementalCasketModel.FireElementalFieldBlockTarget.TargetChannel), 1 !== this.CSy.GetCollisionResponseToChannel(ModelManager_1.ModelManager.ElementalCasketModel.FireElementalFieldBlockTarget.TargetChannel)) && (this.CSy.SetCollisionResponseToChannel(ModelManager_1.ModelManager.ElementalCasketModel.FireElementalFieldBlockTarget.TargetChannel, 1); this.TSy())
+        this.c4y.clear();
+        var i = this.$Ry();
+        i?.IsValid() && (this.FRy = i; this.NRy = i.GetCollisionResponseToChannel(ModelManager_1.ModelManager.ElementalCasketModel.FireElementalFieldBlockTarget.TargetChannel), 1 !== this.FRy.GetCollisionResponseToChannel(ModelManager_1.ModelManager.ElementalCasketModel.FireElementalFieldBlockTarget.TargetChannel)) && (this.FRy.SetCollisionResponseToChannel(ModelManager_1.ModelManager.ElementalCasketModel.FireElementalFieldBlockTarget.TargetChannel, 1); this.QRy())
     }
     OnDeactivated(e)
     {
-        this.ESy();
-        this.cky && (this.cky = !1, ModelManager_1.ModelManager.ElementalCasketModel.ReleaseFireFieldBlock());
-        this.mSy = 0;
-        this.uky.clear();
-        this.ISy()
+        this.WRy();
+        this.d4y && (this.d4y = !1, ModelManager_1.ModelManager.ElementalCasketModel.ReleaseFireFieldBlock());
+        this.GRy = 0;
+        this.c4y.clear();
+        this.KRy()
     }
     OnTick(e, i)
     {
-        this.gky();
-        this.TSy();
+        this.f4y();
+        this.QRy();
         var t = ModelManager_1.ModelManager.ElementalCasketModel.FireFieldBlockRequestCount;
-        a = this.MSy();
-        !a?.IsValid() || t === this.mSy && a === this.CSy || (a !== this.CSy && (this.ISy(); this.CSy = a; this.pSy = a.GetCollisionResponseToChannel(ModelManager_1.ModelManager.ElementalCasketModel.FireElementalFieldBlockTarget.TargetChannel)); this.mSy = t; this.ySy())
+        a = this.$Ry();
+        !a?.IsValid() || t === this.GRy && a === this.FRy || (a !== this.FRy && (this.KRy(); this.FRy = a; this.NRy = a.GetCollisionResponseToChannel(ModelManager_1.ModelManager.ElementalCasketModel.FireElementalFieldBlockTarget.TargetChannel)); this.GRy = t; this.HRy())
     }
-    gky()
+    f4y()
     {
         var e = ControllerHolder_1.ControllerHolder.ElementalCasketController.GetPlayerElementalCasketComponent();
-        e && ("关卡.Common.匣子元素.火" === e.FieldElementType ? e.FieldOpened !== this.cky && (this.cky = e.FieldOpened; this.cky ? ModelManager_1.ModelManager.ElementalCasketModel.RequestFireFieldBlock() : ModelManager_1.ModelManager.ElementalCasketModel.ReleaseFireFieldBlock()) : this.cky && (this.cky = !1, ModelManager_1.ModelManager.ElementalCasketModel.ReleaseFireFieldBlock()))
+        e && ("关卡.Common.匣子元素.火" === e.FieldElementType ? e.FieldOpened !== this.d4y && (this.d4y = e.FieldOpened; this.d4y ? ModelManager_1.ModelManager.ElementalCasketModel.RequestFireFieldBlock() : ModelManager_1.ModelManager.ElementalCasketModel.ReleaseFireFieldBlock()) : this.d4y && (this.d4y = !1, ModelManager_1.ModelManager.ElementalCasketModel.ReleaseFireFieldBlock()))
     }
-    ISy()
+    KRy()
     {
-        this.CSy?.IsValid() && void 0 !== this.pSy && this.CSy.SetCollisionResponseToChannel(ModelManager_1.ModelManager.ElementalCasketModel.FireElementalFieldBlockTarget.TargetChannel; this.pSy);
-        this.CSy = void 0;
-        this.pSy = void 0
+        this.FRy?.IsValid() && void 0 !== this.NRy && this.FRy.SetCollisionResponseToChannel(ModelManager_1.ModelManager.ElementalCasketModel.FireElementalFieldBlockTarget.TargetChannel; this.NRy);
+        this.FRy = void 0;
+        this.NRy = void 0
     }
-    MSy()
+    $Ry()
     {
         var e = (ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity)?.Entity?.GetComponent(3);
         if (e?.Valid && e.IsRoleAndCtrlByMe)
@@ -77,24 +77,24 @@ class PlayerElementalFieldBlockAbility extends LevelEntityAbilityBase_1.LevelEnt
             Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 73, "PlayerElementalFieldBlockAbility.SetResponse: Capsule is invalid")
         }
     }
-    TSy()
+    QRy()
     {
         var e, i;
-        t = this.MSy();
-        t?.IsValid() && this.dSy !== t && (this.ESy(); e = ModelManager_1.ModelManager.ElementalCasketModel; 0 === (i = t.GetCollisionResponseToChannel(e.FireElementalFieldBlockTarget.TargetChannel)) && (this.gSy = i; t.SetCollisionResponseToChannel(e.FireElementalFieldBlockTarget.TargetChannel, 1)), t.OnComponentBeginOverlap.Add(this.dky), t.OnComponentEndOverlap.Add(this.mky); this.dSy = t; this.RSy(t))
+        t = this.$Ry();
+        t?.IsValid() && this.kRy !== t && (this.WRy(); e = ModelManager_1.ModelManager.ElementalCasketModel; 0 === (i = t.GetCollisionResponseToChannel(e.FireElementalFieldBlockTarget.TargetChannel)) && (this.qRy = i; t.SetCollisionResponseToChannel(e.FireElementalFieldBlockTarget.TargetChannel, 1)), t.OnComponentBeginOverlap.Add(this.m4y), t.OnComponentEndOverlap.Add(this.g4y); this.kRy = t; this.XRy(t))
     }
-    ESy()
+    WRy()
     {
         var e = ModelManager_1.ModelManager.ElementalCasketModel;
-        i = this.dSy;
-        i?.IsValid() && (i.OnComponentBeginOverlap.Remove(this.dky), i.OnComponentEndOverlap.Remove(this.mky), void 0 !== this.gSy) && i.SetCollisionResponseToChannel(e.FireElementalFieldBlockTarget.TargetChannel; this.gSy);
-        this.dSy = void 0;
-        this.uky.clear();
-        this.gSy = void 0
+        i = this.kRy;
+        i?.IsValid() && (i.OnComponentBeginOverlap.Remove(this.m4y), i.OnComponentEndOverlap.Remove(this.g4y), void 0 !== this.qRy) && i.SetCollisionResponseToChannel(e.FireElementalFieldBlockTarget.TargetChannel; this.qRy);
+        this.kRy = void 0;
+        this.c4y.clear();
+        this.qRy = void 0
     }
-    RSy(e)
+    XRy(e)
     {
-        this.uky.clear();
+        this.c4y.clear();
         if (e.GetScaledCapsuleRadius())
         {
             var i = ModelManager_1.ModelManager.TraceElementModel;
@@ -110,25 +110,25 @@ class PlayerElementalFieldBlockAbility extends LevelEntityAbilityBase_1.LevelEnt
                     for (let e = 0; e < r; e++)
                     {
                         var s = a.Components.Get(e);
-                        s?.IsValid() && ModelManager_1.ModelManager.ElementalCasketModel.FireElementalFieldBlockTarget.IsBlockTarget(s) && this.uky.add(s)
+                        s?.IsValid() && ModelManager_1.ModelManager.ElementalCasketModel.FireElementalFieldBlockTarget.IsBlockTarget(s) && this.c4y.add(s)
                     }
                 }
                 i.ClearCacheData()
             }
         }
     }
-    ySy()
+    HRy()
     {
         var e = ModelManager_1.ModelManager.ElementalCasketModel;
-        i = 0 < this.mSy && 0 === this.uky.size;
-        this.wSy(e, i)
+        i = 0 < this.GRy && 0 === this.c4y.size;
+        this.YRy(e, i)
     }
-    wSy(e, i)
+    YRy(e, i)
     {
-        var t = this.MSy();
-        t?.IsValid() && (t.SetCollisionResponseToChannel(e.FireElementalFieldBlockTarget.TargetChannel, i ? 2 : 1), i || this.AMS())
+        var t = this.$Ry();
+        t?.IsValid() && (t.SetCollisionResponseToChannel(e.FireElementalFieldBlockTarget.TargetChannel, i ? 2 : 1), i || this.f2S())
     }
-    AMS()
+    f2S()
     {
         var e = (ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity)?.Entity?.GetComponent(3);
         e?.Valid && e.RefreshCurrentFloor()

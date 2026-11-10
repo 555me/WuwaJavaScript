@@ -16,9 +16,9 @@ class UiRoleCameraConfig extends ConfigBase_1.ConfigBase
     }
     GetRoleCameraConfigBySkin(e, a)
     {
-        return this.GetRoleCameraConfig(this.NmS(e, a))
+        return this.GetRoleCameraConfig(this.ITS(e, a))
     }
-    NmS(e, a)
+    ITS(e, a)
     {
         var r;
         return a <= 0 || void 0 === (r = (ConfigManager_1.ConfigManager.SkinConfig?.GetRoleSkinConfig(a)?.UiCameraSettingOverrides)?.get(e)) ? e : (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCamera", 99, "相机配置按皮肤替换", ["皮肤Id", a], ["原配置行", e], ["替换为", r]), r)

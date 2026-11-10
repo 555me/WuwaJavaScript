@@ -81,26 +81,26 @@ class KurotatoActivityController extends ActivityControllerBase_1.ActivityContro
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(18201; this.pTp), Net_1.Net.Register(19312; this.vTp), Net_1.Net.Register(19005; this.yTp), Net_1.Net.Register(18731; this.STp), Net_1.Net.Register(26283; this.nqp), Net_1.Net.Register(20647; this.sqp)
+        Net_1.Net.Register(16470; this.pTp), Net_1.Net.Register(17855; this.vTp), Net_1.Net.Register(17432; this.yTp), Net_1.Net.Register(20943; this.STp), Net_1.Net.Register(27726; this.nqp), Net_1.Net.Register(29083; this.sqp)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(18201), Net_1.Net.UnRegister(19312), Net_1.Net.UnRegister(19005), Net_1.Net.UnRegister(18731), Net_1.Net.UnRegister(26283), Net_1.Net.UnRegister(20647)
+        Net_1.Net.UnRegister(16470), Net_1.Net.UnRegister(17855), Net_1.Net.UnRegister(17432), Net_1.Net.UnRegister(20943), Net_1.Net.UnRegister(27726), Net_1.Net.UnRegister(29083)
     }
     RequestNormalReward(e)
     {
         var t = Protocol_1.Aki.Protocol._Ep.create();
-        t.B6n = e, Net_1.Net.Call(26341, t; t =>
+        t.B6n = e, Net_1.Net.Call(16881, t; t =>
         {
-            t && (t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 26068) : (t = this.GetActivityData()) && t?.SetNormalRewardReceived(e))
+            t && (t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 21172) : (t = this.GetActivityData()) && t?.SetNormalRewardReceived(e))
         })
     }
     RequestLimitTimeReward(e, i)
     {
         var t = Protocol_1.Aki.Protocol.dEp.create();
-        t.B6n = e, Net_1.Net.Call(29669, t; t =>
+        t.B6n = e, Net_1.Net.Call(19700, t; t =>
         {
-            t && (t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 18530); t = this.GetActivityData()) && (t?.SetLimitTimeRewardReceived(e), i?.())
+            t && (t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 20933); t = this.GetActivityData()) && (t?.SetLimitTimeRewardReceived(e), i?.())
         })
     }
     RequestScoreRewardReceive(e)
@@ -110,9 +110,9 @@ class KurotatoActivityController extends ActivityControllerBase_1.ActivityContro
         if (i)
         {
             const r = i.GetCanClaimedScoreRewardList();
-            t.B6n = r, Net_1.Net.Call(23998, t; t =>
+            t.B6n = r, Net_1.Net.Call(25395, t; t =>
             {
-                t && (t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 25285) : (i?.SetScoreRewardReceived(r), e?.()))
+                t && (t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 20122) : (i?.SetScoreRewardReceived(r), e?.()))
             })
         }
     }

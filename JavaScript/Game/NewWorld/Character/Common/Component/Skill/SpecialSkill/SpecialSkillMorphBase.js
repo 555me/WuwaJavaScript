@@ -84,14 +84,14 @@ class SpecialSkillMorphBase extends SpecialSkillBase_1.SpecialSkillBase
     {
         var t = this.SpecialSkillComponent.Entity;
         this.ActorComp = t.GetComponent(3);
-        this.AnimComp = t.GetComponent(49);
-        this.MorphComp = t.GetComponent(321);
-        this.SkillComp = t.GetComponent(44);
+        this.AnimComp = t.GetComponent(50);
+        this.MorphComp = t.GetComponent(323);
+        this.SkillComp = t.GetComponent(45);
         this.MontageComp = t.GetComponent(27);
-        this.BuffComp = t.GetComponent(230);
-        this.CueComp = t.GetComponent(246);
-        this.TagComp = t.GetComponent(225);
-        this.RoleQteComp = t.GetComponent(110);
+        this.BuffComp = t.GetComponent(232);
+        this.CueComp = t.GetComponent(248);
+        this.TagComp = t.GetComponent(227);
+        this.RoleQteComp = t.GetComponent(111);
         this.RegisterMorphEvents()
     }
     OnEnd()
@@ -196,13 +196,13 @@ class SpecialSkillMorphBase extends SpecialSkillBase_1.SpecialSkillBase
     {
         if (t.Entity?.Id === this.SpecialSkillComponent.Entity.Id && this.MorphComp?.IsMorphing())
         {
-            t = e?.Entity?.GetComponent(193)?.PositionState;
+            t = e?.Entity?.GetComponent(194)?.PositionState;
             if (t !== CharacterUnifiedStateTypes_1.ECharPositionState.Ground)
             {
                 t = SpecialSkillMorphBase.sfg(SpecialSkillMorphBase.ong; this.ChangeRoleResetMorphTagsConfigKey);
                 if (0 < t.length)
                 {
-                    var i = e?.Entity?.GetComponent(225);
+                    var i = e?.Entity?.GetComponent(227);
                     for (const s of t)
                         if (i?.HasTag(s)) return s
                 }

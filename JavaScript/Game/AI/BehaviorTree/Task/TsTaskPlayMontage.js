@@ -71,15 +71,15 @@ class TsTaskPlayMontage extends TsTaskAbortImmediatelyBase_1.default
 this.TreeAsset?.GetName()], ["TsMontage";
 this.TsMontage]), "" === this.TsMontage ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("BehaviorTree", 30, "播放蒙太奇未配置", ["ConfigID";
 this.Entity?.GetComponent(0)?.GetPbDataId()], ["BehaviorTree";
-this.TreeAsset.GetName()]); this.FinishExecute(!0)) : (this.InteractComponent = this.Entity.GetComponent(217); this.TsMaskInteract && this.InteractComponent && this.InteractComponent.SetInteractionState(!1, "TsTaskPlayMontage ReceiveExecuteAI"); this.Entity.GetComponent(52) ? this.PlayMontageByPerformComp() : this.PlayMontageByAnimComp())) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 30, "错误的Controller类型", ["Type";
+this.TreeAsset.GetName()]); this.FinishExecute(!0)) : (this.InteractComponent = this.Entity.GetComponent(219); this.TsMaskInteract && this.InteractComponent && this.InteractComponent.SetInteractionState(!1, "TsTaskPlayMontage ReceiveExecuteAI"); this.Entity.GetComponent(53) ? this.PlayMontageByPerformComp() : this.PlayMontageByAnimComp())) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 30, "错误的Controller类型", ["Type";
 t.GetClass().GetName()]); this.FinishExecute(!0))
     }
     OnAbort()
     {
         this.TsMaskInteract && this.InteractComponent && this.InteractComponent.SetInteractionState(!0, "TsTaskPlayMontage OnClear");
         this.InteractComponent = void 0;
-        var t = this.Entity?.GetComponent(52);
-        t ? t.VolatileMontageStopByLoad(3; this.PlayingMontageId; this.TsKeepMontageWhenEnd ? 1 : 0) : (this.Entity?.GetComponent(49))?.StopMontageByHandleId(
+        var t = this.Entity?.GetComponent(53);
+        t ? t.VolatileMontageStopByLoad(3; this.PlayingMontageId; this.TsKeepMontageWhenEnd ? 1 : 0) : (this.Entity?.GetComponent(50))?.StopMontageByHandleId(
         {
             HandleId: this.PlayingMontageId,
             Method: this.TsKeepMontageWhenEnd ? 1 : 0
@@ -92,7 +92,7 @@ t.GetClass().GetName()]); this.FinishExecute(!0))
     }
     PlayMontageByAnimComp()
     {
-        const r = this.Entity?.GetComponent(49);
+        const r = this.Entity?.GetComponent(50);
         r ? ResourceSystem_1.ResourceSystem.LoadAsync(this.TsMontage, UE.AnimMontage; i =>
         {
             if (i?.IsValid())
@@ -128,7 +128,7 @@ this.PlayingMontageId]);
     PlayMontageByPerformComp()
     {
         var t = ServerGmController_1.ServerGmController.AnimalDebug;
-        s = this.Entity.GetComponent(52);
+        s = this.Entity.GetComponent(53);
         i = {
             InitStateName: this.TsInitStateName,
             EndStateName: this.TsEndStateName
@@ -136,7 +136,7 @@ this.PlayingMontageId]);
         this.PlayMontageEmotionBubble();
         this.PlayingMontageId = s.VolatileMontagePlayByLoad(3; this.TsMontage, i; t =>
         {
-            (this.Entity?.GetComponent(207))?.ExpressionController?.ChangeFaceForExpression(t; this.TsExpressionId)
+            (this.Entity?.GetComponent(209))?.ExpressionController?.ChangeFaceForExpression(t; this.TsExpressionId)
         }, () =>
         {
             ServerGmController_1.ServerGmController.AnimalDebug && Log_1.Log.CheckInfo() && Log_1.Log.Info("AI", 6, "AnimalDebug PlayMontage3");
@@ -148,11 +148,11 @@ this.PlayingMontageId]);
     }
     PlayMontageEmotionBubble()
     {
-        (this.Entity?.GetComponent(353))?.PlayAnimalMontageEmotion(this.TsMontage)
+        (this.Entity?.GetComponent(355))?.PlayAnimalMontageEmotion(this.TsMontage)
     }
     StopMontageEmotionBubble()
     {
-        (this.Entity?.GetComponent(353))?.StopAnimalMontageEmotion(this.TsMontage)
+        (this.Entity?.GetComponent(355))?.StopAnimalMontageEmotion(this.TsMontage)
     }
 }
 exports.default = TsTaskPlayMontage;

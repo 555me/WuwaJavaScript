@@ -36,7 +36,8 @@ exports.INVALID_TRIGGER_HANDLE = exports.EExecuteType = exports.ETriggerEvent = 
         e[e.LeaveBattleTrigger = 27] = "LeaveBattleTrigger";
         e[e.ClearShowTargetTrigger = 28] = "ClearShowTargetTrigger";
         e[e.BuffStackInstigatorTrigger = 29] = "BuffStackInstigatorTrigger";
-        e[e.SquadAttributeChangeTrigger = 30] = "SquadAttributeChangeTrigger"
+        e[e.SquadAttributeChangeTrigger = 30] = "SquadAttributeChangeTrigger";
+        e[e.BuffStackMaxTrigger = 32] = "BuffStackMaxTrigger"
     }(ETriggerEvent = exports.ETriggerEvent || (exports.ETriggerEvent = {})),
     function (e)
     {

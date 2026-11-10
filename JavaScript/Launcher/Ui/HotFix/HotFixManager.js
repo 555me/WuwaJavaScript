@@ -11,8 +11,6 @@ LauncherConfigLib_1 = require("../../Define/LauncherConfigLib");
 LauncherSdk_1 = require("../../HotPatchKuroSdk/LauncherSdk");
 HotPatchLogReport_1 = require("../../HotPatchLogReport");
 LauncherHttp_1 = require("../../LauncherHttp");
-LauncherLogUpload_1 = require("../../LogUpload/LauncherLogUpload");
-LauncherUploadDefine_1 = require("../../LogUpload/LauncherUploadDefine");
 LauncherNoticeUtils_1 = require("../../Notice/LauncherNoticeUtils");
 Platform_1 = require("../../Platform/Platform");
 PlatformSdkManagerNew_1 = require("../../Platform/PlatformSdk/PlatformSdkManagerNew");
@@ -43,7 +41,7 @@ class HotFixManager
     constructor()
     {
         this.cyr = !1;
-        this.$mM = !1;
+        this.OUM = !1;
         this.IVg = !1;
         this.RefreshViewLoginStateBeforeLogin = () =>
         {
@@ -60,7 +58,7 @@ class HotFixManager
         };
         this.myr = () =>
         {
-            this.dyr.GetUploadLogToggleOn() && !this.$mM && (this.$mM = !0; this.C8y());
+            this.dyr.GetUploadLogToggleOn() && !this.OUM && (this.OUM = !0; this.TYy());
             this.dyr.SetConfirmationItemActive(!1)
         }
     }
@@ -217,8 +215,8 @@ this.FTf]); this.FTf()) : this.wDf?.ShowDialog(!0, "HotFixTipsTitle", "SubPackag
         var a = this.GetServerPort();
         r = this.LaunchSdkLoginServerIp;
         o = encodeURIComponent(t);
-        n = UE.KuroStaticLibrary.HashStringWithSHA1(i);
-        t = (LauncherLog_1.LauncherLog.Info("BuildSubPackageHttp", ["uId", e], ["userName", t], ["token", n]), UE.KuroSDKManager.GetBasicInfo()?.DeviceId);
+        s = UE.KuroStaticLibrary.HashStringWithSHA1(i);
+        t = (LauncherLog_1.LauncherLog.Info("BuildSubPackageHttp", ["uId", e], ["userName", t], ["token", s]), UE.KuroSDKManager.GetBasicInfo()?.DeviceId);
         return (r.startsWith("http") ? r : `http://${r}:` + a) + `/api/getResourcePackageInfo?loginType=1&userId=${e}&userName=${o}&token=${i}&deviceId=${t}&loginTraceId=` + LauncherSdk_1.LauncherSdk.Get().LauncherTraceId
     }
     static GetServerPort()
@@ -272,11 +270,11 @@ this.dyr]);
     {
         this.dyr.SetFreeSpaceTipsPopActive(e)
     }
-    async ShowDialog(t, i, a, r, o, n, ...s)
+    async ShowDialog(t, i, a, r, o, s, ...n)
     {
         if (LauncherNoticeUtils_1.LauncherNoticeUtils.CloseNotice(a), UE.KuroVariableFunctionLibrary.HasStringValue("back_to_game") && (UE.KuroAudioStatics.SetState("reconnect_auto_login", "not_in_auto_login"), UE.KuroVariableFunctionLibrary.RemoveStringValue("back_to_game"); e = (0, puerts_1.$ref)(void 0), UE.KuroVariableFunctionLibrary.GetObject("loading_widget", e)) && (UE.KuroVariableFunctionLibrary.RemoveObject("loading_widget"), (e = (0, puerts_1.$unref)(e))?.IsValid()) && e.RemoveFromParent(), Platform_1.Platform.IsCloudGameRunningHotPatch()) return "HotFixRestartToCompleteHotFix" === a ? AppUtil_1.AppUtil.QuitGameOnPatchSuccess(a) : AppUtil_1.AppUtil.QuitGame(a), !0;
         if (this.cyr) throw new Error("已经有对话框，处理打开状态了，不能有新的对话框覆盖之前的。");
-        var e = this.g8y(a);
+        var e = this.EYy(a);
         e && this.dyr.SetUploadLogToggleActive(!0);
         try
         {
@@ -284,16 +282,16 @@ this.dyr]);
             c = (h.s_step_id = "start_hotpatch_dialog",
             {
                 content: a,
-                args: s
+                args: n
             });
             h.s_step_result = LauncherSerialize_1.LauncherJson.Stringify(c), HotPatchLogReport_1.HotPatchLogReport.Report(h);
             this.cyr = !0;
             this.dyr.SetRepairButtonEnable(!0);
             let e = !1;
             this.dyr.SetConfirmationTitle(i);
-            this.dyr.SetConfirmationContent(a, ...s);
+            this.dyr.SetConfirmationContent(a, ...n);
             this.dyr.SetConfirmationCloseButtonActive(!0);
-            e = t ? Platform_1.Platform.IsXboxPlatform() && "HotFixQuit" === r ? (this.dyr.SetConfirmationMiddleButtonText(o), await this.pyr(!0)) : (this.dyr.SetConfirmationLeftButtonText(r); this.dyr.SetConfirmationRightButtonText(o), await this.fyr(!0)) : (this.dyr.SetConfirmationMiddleButtonText(n), await this.pyr(!0)), await this.WaitFrame();
+            e = t ? Platform_1.Platform.IsXboxPlatform() && "HotFixQuit" === r ? (this.dyr.SetConfirmationMiddleButtonText(o), await this.pyr(!0)) : (this.dyr.SetConfirmationLeftButtonText(r); this.dyr.SetConfirmationRightButtonText(o), await this.fyr(!0)) : (this.dyr.SetConfirmationMiddleButtonText(s), await this.pyr(!0)), await this.WaitFrame();
             var u = new HotPatchLogReport_1.HotPatchLog;
             _ = (u.s_step_id = "end_hotpatch_dialog",
             {
@@ -301,7 +299,7 @@ this.dyr]);
                 info:
                 {
                     content: a,
-                    args: s,
+                    args: n,
                     selectRet: e
                 }
             });
@@ -309,26 +307,24 @@ this.dyr]);
         }
         finally
         {
-            this.f8y(), e && this.dyr.SetUploadLogToggleActive(!1)
+            this.IYy(), e && this.dyr.SetUploadLogToggleActive(!1)
         }
     }
-    g8y(e)
+    EYy(e)
     {
         return errorDialogIds.has(e)
     }
-    f8y()
+    IYy()
     {
         this.cyr = !1;
-        this.$mM = !1;
+        this.OUM = !1;
         this.dyr.SetConfirmationItemActive(!1);
         this.dyr.SetRepairButtonEnable(!1)
     }
-    C8y()
+    TYy()
     {
-        LauncherLogUpload_1.LauncherLogUpload.SendLog(void 0,
-        {
-            Reason: LauncherUploadDefine_1.ELauncherLogUploadReason.ErrorPopup
-        })
+        var e = this.dyr.GetLogUploadProgressView();
+        e && (e.AutoStartUpload = !0; this.dyr.SetLogUploadProgressActive(!0))
     }
     ShowNoticeWindow(e)
     {
@@ -484,10 +480,10 @@ this.dyr]);
         var t = LauncherLanguageLib_1.LauncherLanguageLib.GetPackageAudioLanguage();
         i = LauncherLanguageLib_1.LauncherLanguageLib.GetAllLanguageDefines();
         a = new Set;
-        for (const n of i)
+        for (const s of i)
         {
             var r;
-            o = n.AudioCode;
+            o = s.AudioCode;
             a.has(o) || (a.add(o), o !== t && (r = LanguageUpdateManager_1.LanguageUpdateManager.GetUpdater(o)) && 2 === r.Status && (o = ResourceUpdateManager_1.ResourceDiffUpdaterManager.VoiceModule.GetLocalSizeByAudioCode(o), Number(o) <= 0 || (e += r.TotalDiskSize)))
         }
         return e
@@ -495,7 +491,7 @@ this.dyr]);
     static ClearSubPackage(e, t)
     {
         let i = t ? Number(this.GetCanCleanVideoSpace()) : 0;
-        for (const s of e) i += Number(this.GetSubPackageSpace(s));
+        for (const n of e) i += Number(this.GetSubPackageSpace(n));
         var a = [];
         r = new Set;
         for (const h of e)
@@ -509,9 +505,9 @@ this.dyr]);
             e = ResourceUpdateManager_1.ResourceDiffUpdaterManager.VideoModule.GetUnusedVideos(ResourceUpdateManager_1.ResourceDiffUpdaterManager.Context.finishedQuests);
             for (const u of e)
             {
-                var n = new HotPatchLogReport_1.MobileResCleanUpStateLogContentData;
-                n.Type = 2;
-                n.Id = u, a.push(n)
+                var s = new HotPatchLogReport_1.MobileResCleanUpStateLogContentData;
+                s.Type = 2;
+                s.Id = u, a.push(s)
             }
             ResourceUpdateManager_1.ResourceDiffUpdaterManager.VideoModule.DeleteByVideoIds(e)
         }

@@ -32,71 +32,71 @@ class DangoBrawlCombineView extends UiViewBase_1.UiViewBase
     {
         super(i);
         this.Wim = void 0;
-        this.s2S = 0;
-        this.a2S = 0;
-        this.h2S = !1;
-        this.l2S = !1;
-        this._2S = !0;
-        this.u2S = !0;
-        this.c2S = !1;
-        this.d2S = 0;
+        this.UKS = 0;
+        this.BKS = 0;
+        this.xKS = !1;
+        this.kKS = !1;
+        this.GKS = !0;
+        this.OKS = !0;
+        this.qKS = !1;
+        this.FKS = 0;
         this.xuo = 0;
         this.X8u = void 0;
-        this.m2S = void 0;
-        this.g2S = void 0;
-        this.f2S = void 0;
-        this.C2S = void 0;
-        this.p2S = void 0;
-        this.gCM = 1;
-        this.fCM = 3;
-        this.CCM = 304;
-        this.pCM = 720;
-        this.JpM = 10;
-        this.v2S = () =>
+        this.NKS = void 0;
+        this.VKS = void 0;
+        this.HKS = void 0;
+        this.jKS = void 0;
+        this.$KS = void 0;
+        this.S2M = 1;
+        this.M2M = 3;
+        this.E2M = 304;
+        this.I2M = 720;
+        this.eOM = 10;
+        this.WKS = () =>
         {
             this.CloseMe()
         };
-        this.wsy = i => 0 < i && i === this.xuo;
-        this.y2S = i =>
+        this.khy = i => 0 < i && i === this.xuo;
+        this.KKS = i =>
         {
-            this.h2S && i.CanCombine && this.S2S(i)
+            this.xKS && i.CanCombine && this.QKS(i)
         };
-        this.M2S = (i, t) =>
+        this.XKS = (i, t) =>
         {
-            i <= 0 || (this.UiViewSequence?.PlayOrReplaySequenceByName("Switch01"); this.xuo = i; this.E2S(); this.r8l(i); this.I2S(i); this.sRM(t))
+            i <= 0 || (this.UiViewSequence?.PlayOrReplaySequenceByName("Switch01"); this.xuo = i; this.YKS(); this.r8l(i); this.zKS(i); this.O9M(t))
         }
     }
     OnRegisterComponent()
     {
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIItem], [2, UE.UIItem], [4, UE.UIItem], [3, UE.UIItem]];
         this.BtnBindInfo = [[0;
-this.v2S]]
+this.WKS]]
     }
     async OnBeforeStartAsync()
     {
         var i = this.OpenParam;
-        i = (void 0 !== i && (this.Wim = ActivityControllerHolder_1.ActivityControllerHolder.ActivityDangoBrawlController.MyActivityData; this.s2S = i.FocusConfigId; this.h2S = i.AllowCombine; this.a2S = i.FocusUid; this.l2S = i.UseActData; this._2S = i.ShowIntoSelf; this.u2S = i.ShowSelfIntoOther; this.c2S = i.UseIntoSelfTitleQuick; this.d2S = this.s2S; this.xuo = this.s2S); this.T2S(), [this.R2S();
+        i = (void 0 !== i && (this.Wim = ActivityControllerHolder_1.ActivityControllerHolder.ActivityDangoBrawlController.MyActivityData; this.UKS = i.FocusConfigId; this.xKS = i.AllowCombine; this.BKS = i.FocusUid; this.kKS = i.UseActData; this.GKS = i.ShowIntoSelf; this.OKS = i.ShowSelfIntoOther; this.qKS = i.UseIntoSelfTitleQuick; this.FKS = this.UKS; this.xuo = this.UKS); this.JKS(), [this.ZKS();
 this.DDl()]);
-        0 < this.s2S && i.push(this.w2S(this.s2S)), await Promise.all(i)
+        0 < this.UKS && i.push(this.eQS(this.UKS)), await Promise.all(i)
     }
-    async w2S(i)
+    async eQS(i)
     {
         var t = this.GetItem(1);
         if (void 0 !== t)
         {
             const a = new DangoBrawlOutBackpackItemData_1.DangoBrawlOutBackpackItemData(i);
             var e = new(a.MyTemplateType === DangoBrawlDefine_1.EDangoBrawlTemplateType.Item ? DangoBrawlOutBackpackBagItem_1.DangoBrawlOutBackpackBagItem : DangoBrawlOutBackpackBag_1.DangoBrawlOutBackpackBag);
-            t = (e.BindExData(a, DangoBrawlDefine_1.DangoBrawlConst.GridSize, Vector2D_1.Vector2D.Create()); e.SetCanSelect(!1); e.SetAutoSetPosition(!1), await e.CreateThenShowByActorAsync(t.GetOwner()), e.RefreshView(); this.L2S(e, i), e instanceof DangoBrawlOutBackpackBagItem_1.DangoBrawlOutBackpackBagItem ? e : void 0);
+            t = (e.BindExData(a, DangoBrawlDefine_1.DangoBrawlConst.GridSize, Vector2D_1.Vector2D.Create()); e.SetCanSelect(!1); e.SetAutoSetPosition(!1), await e.CreateThenShowByActorAsync(t.GetOwner()), e.RefreshView(); this.tQS(e, i), e instanceof DangoBrawlOutBackpackBagItem_1.DangoBrawlOutBackpackBagItem ? e : void 0);
             t instanceof DangoBrawlOutBackpackBagItem_1.DangoBrawlOutBackpackBagItem && (t.ShowStarsDisplay(!0, !1); t.ShowBlurGridsDisplay(!0));
-            this.m2S = e
+            this.NKS = e
         }
     }
-    async I2S(i)
+    async zKS(i)
     {
         var t;
-        i <= 0 || (t = new DangoBrawlOutBackpackItemData_1.DangoBrawlOutBackpackItemData(i), void 0 === this.m2S || this.m2S.MyItemData?.MyTemplateType !== t.MyTemplateType ? (this.m2S?.Destroy(); this.m2S = void 0, await this.w2S(i)) : (this.m2S.BindExData(t, DangoBrawlDefine_1.DangoBrawlConst.GridSize, Vector2D_1.Vector2D.Create()); this.m2S.RefreshView(); this.L2S(this.m2S, i), (t = this.m2S instanceof DangoBrawlOutBackpackBagItem_1.DangoBrawlOutBackpackBagItem ? this.m2S : void 0) instanceof DangoBrawlOutBackpackBagItem_1.DangoBrawlOutBackpackBagItem && (t.ShowStarsDisplay(!0, !1); t.ShowBlurGridsDisplay(!0))))
+        i <= 0 || (t = new DangoBrawlOutBackpackItemData_1.DangoBrawlOutBackpackItemData(i), void 0 === this.NKS || this.NKS.MyItemData?.MyTemplateType !== t.MyTemplateType ? (this.NKS?.Destroy(); this.NKS = void 0, await this.eQS(i)) : (this.NKS.BindExData(t, DangoBrawlDefine_1.DangoBrawlConst.GridSize, Vector2D_1.Vector2D.Create()); this.NKS.RefreshView(); this.tQS(this.NKS, i), (t = this.NKS instanceof DangoBrawlOutBackpackBagItem_1.DangoBrawlOutBackpackBagItem ? this.NKS : void 0) instanceof DangoBrawlOutBackpackBagItem_1.DangoBrawlOutBackpackBagItem && (t.ShowStarsDisplay(!0, !1); t.ShowBlurGridsDisplay(!0))))
     }
-    L2S(i, t)
+    tQS(i, t)
     {
         t = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetDangoBrawlItemById(t)?.IconCombineScale ?? 1;
         i.GetRootItem()?.SetRelativeScale3D(new UE.Vector(t, t, t))
@@ -106,9 +106,9 @@ this.DDl()]);
         this.X8u = new DangoBrawlItemTipsBase_1.DangoBrawlItemTipsBase;
         this.X8u.OnCombineInfoClick = i =>
         {
-            this.P2S(i.ItemId)
+            this.iQS(i.ItemId)
         }, await this.X8u.CreateThenShowByActorAsync(this.GetItem(2).GetOwner());
-        this.s2S <= 0 ? this.X8u.SetUiActive(!1) : this.r8l(this.s2S)
+        this.UKS <= 0 ? this.X8u.SetUiActive(!1) : this.r8l(this.UKS)
     }
     r8l(i)
     {
@@ -116,70 +116,70 @@ this.DDl()]);
         {
             ItemId: i,
             From: DangoBrawlDefine_1.EDangoBrawlItemTipsFrom.Fixed,
-            ShowCombine: i !== this.s2S && DangoBrawlCombineUtil_1.DangoBrawlCombineUtil.HasCombineInfo(i),
+            ShowCombine: i !== this.UKS && DangoBrawlCombineUtil_1.DangoBrawlCombineUtil.HasCombineInfo(i),
             OperationMode: DangoBrawlDefine_1.EDangoBrawlTipsOperationMode.None
         }))
     }
-    P2S(i)
+    iQS(i)
     {
-        i <= 0 || i === this.s2S || (this.UiViewSequence?.PlayOrReplaySequenceByName("Switch02"); this.s2S = i; this.a2S = 0; this.xuo = i; this._2S = !0; this.u2S = !0; this.T2S(); this.UMM(); this.r8l(i); this.I2S(i))
+        i <= 0 || i === this.UKS || (this.UiViewSequence?.PlayOrReplaySequenceByName("Switch02"); this.UKS = i; this.BKS = 0; this.xuo = i; this.GKS = !0; this.OKS = !0; this.JKS(); this.b3M(); this.r8l(i); this.zKS(i))
     }
-    T2S()
+    JKS()
     {
         var i;
         t = [];
         e = [];
-        for (const o of this.D2S())(o.ResultItemId === this.s2S ? t : e).push(o);
-        t.sort(DangoBrawlCombineView.A2S), e.sort(DangoBrawlCombineView.A2S);
+        for (const o of this.oQS())(o.ResultItemId === this.UKS ? t : e).push(o);
+        t.sort(DangoBrawlCombineView.nQS), e.sort(DangoBrawlCombineView.nQS);
         let a = void 0;
         r = void 0;
-        this._2S && 0 < t.length && (i = this.c2S && this.s2S === this.d2S; a = Object.assign(new DangoBrawlInterface_1.DangoBrawlCombineViewTitleData,
+        this.GKS && 0 < t.length && (i = this.qKS && this.UKS === this.FKS; a = Object.assign(new DangoBrawlInterface_1.DangoBrawlCombineViewTitleData,
         {
             Title: i ? DangoBrawlDefine_1.EDangoBrawlTextKey.CombineIntoSelfTitleQuick : DangoBrawlDefine_1.EDangoBrawlTextKey.CombineIntoSelfTitle,
-            RowDataList: this.U2S(t),
-            LoopLimitNum: this.gCM,
-            LoopMaxHeight: this.CCM,
-            LoopItemInterval: this.JpM
+            RowDataList: this.sQS(t),
+            LoopLimitNum: this.S2M,
+            LoopMaxHeight: this.E2M,
+            LoopItemInterval: this.eOM
         }));
-        this.u2S && 0 < e.length && (r = Object.assign(new DangoBrawlInterface_1.DangoBrawlCombineViewTitleData,
+        this.OKS && 0 < e.length && (r = Object.assign(new DangoBrawlInterface_1.DangoBrawlCombineViewTitleData,
         {
             Title: DangoBrawlDefine_1.EDangoBrawlTextKey.CombineSelfIntoOtherTitle,
-            RowDataList: this.U2S(e),
-            LoopLimitNum: this.fCM,
-            LoopMaxHeight: this.pCM,
-            LoopItemInterval: this.JpM
+            RowDataList: this.sQS(e),
+            LoopLimitNum: this.M2M,
+            LoopMaxHeight: this.I2M,
+            LoopItemInterval: this.eOM
         }));
-        this.C2S = a;
-        this.p2S = r
+        this.jKS = a;
+        this.$KS = r
     }
-    U2S(i)
+    sQS(i)
     {
         return [...i.map(i => Object.assign(new DangoBrawlInterface_1.DangoBrawlCombineViewListItemData,
         {
             RowData: i,
-            AllowCombine: this.h2S
+            AllowCombine: this.xKS
         }))]
     }
-    D2S()
+    oQS()
     {
-        return this.s2S <= 0 ? [] : this.l2S && void 0 !== this.Wim ? this.B2S(this.s2S; this.a2S; this.Wim; this.h2S) : this.x2S(this.s2S)
+        return this.UKS <= 0 ? [] : this.kKS && void 0 !== this.Wim ? this.aQS(this.UKS; this.BKS; this.Wim; this.xKS) : this.hQS(this.UKS)
     }
-    B2S(i, t, e, a)
+    aQS(i, t, e, a)
     {
         var r = [];
         o = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetDangoBrawlAllCompose();
         if (void 0 !== o)
         {
-            var s = this.k2S(e);
+            var s = this.lQS(e);
             for (const h of o)
             {
                 var n = h.NeedItems;
-                0 === n.length || !n.includes(i) && h.ResultItemId !== i || ((n = this.G2S(h, n, t, s, a)).IsLock = DangoBrawlCombineUtil_1.DangoBrawlCombineUtil.IsBlockedByUniqueWeapon(e, n), r.push(n))
+                0 === n.length || !n.includes(i) && h.ResultItemId !== i || ((n = this._QS(h, n, t, s, a)).IsLock = DangoBrawlCombineUtil_1.DangoBrawlCombineUtil.IsBlockedByUniqueWeapon(e, n), r.push(n))
             }
         }
         return r
     }
-    x2S(i)
+    hQS(i)
     {
         var t = [];
         e = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetDangoBrawlAllCompose();
@@ -208,7 +208,7 @@ this.DDl()]);
             }
         return t
     }
-    k2S(i)
+    lQS(i)
     {
         var t = [];
         if (void 0 !== i.BagpackData)
@@ -224,7 +224,7 @@ this.DDl()]);
             }
         return t
     }
-    G2S(i, t, e, a, r)
+    _QS(i, t, e, a, r)
     {
         var o = new Set;
         s = [];
@@ -232,7 +232,7 @@ this.DDl()]);
         h = !1;
         for (const _ of t)
         {
-            var l = this.O2S(_, e, o, a);
+            var l = this.uQS(_, e, o, a);
             void 0 === l ? (n = !1, s.push(Object.assign(new DangoBrawlInterface_1.CombineItem,
             {
                 Uid: 0,
@@ -254,7 +254,7 @@ this.DDl()]);
             ResultQuality: ConfigManager_1.ConfigManager.DangoBrawlConfig.GetItemConfigById(i.ResultItemId)?.Quality ?? 0
         })
     }
-    O2S(i, t, e, a)
+    uQS(i, t, e, a)
     {
         if (0 < t)
             for (const r of a)
@@ -262,50 +262,50 @@ this.DDl()]);
         for (const o of a)
             if (o[1] === i && !e.has(o[0])) return o
     }
-    async R2S()
+    async ZKS()
     {
-        this.g2S = this.c8e();
-        this.f2S = this.c8e(), await Promise.all([this.g2S.CreateThenShowByActorAsync(this.GetItem(4).GetOwner());
-this.f2S.CreateThenShowByActorAsync(this.GetItem(3).GetOwner())]), await this.UMM()
+        this.VKS = this.c8e();
+        this.HKS = this.c8e(), await Promise.all([this.VKS.CreateThenShowByActorAsync(this.GetItem(4).GetOwner());
+this.HKS.CreateThenShowByActorAsync(this.GetItem(3).GetOwner())]), await this.b3M()
     }
     c8e()
     {
         var i = new DangoBrawlCombineViewTitleItem_1.DangoBrawlCombineViewTitleItem;
-        return i.OnCombineClick = this.y2S;
-        i.OnGridClick = this.M2S;
-        i.IsGridSelected = this.wsy, i
+        return i.OnCombineClick = this.KKS;
+        i.OnGridClick = this.XKS;
+        i.IsGridSelected = this.khy, i
     }
-    async UMM()
+    async b3M()
     {
-        await Promise.all([this.BMM(this.g2S; this.C2S);
-this.BMM(this.f2S; this.p2S)]);
-        this.xMM()
+        await Promise.all([this.D3M(this.VKS; this.jKS);
+this.D3M(this.HKS; this.$KS)]);
+        this.A3M()
     }
-    async BMM(i, t)
+    async D3M(i, t)
     {
         var e;
         void 0 !== i && (e = void 0 !== t && 0 < t.RowDataList.length; i.SetUiActive(e), e) && await i.RefreshAsync(t)
     }
-    xMM()
+    A3M()
     {
         var i;
-        !this.IsDestroyOrDestroying && Info_1.Info.IsInGamepad() && void 0 !== (i = this.kMM()) && UiNavigationNewController_1.UiNavigationNewController.SetNavigationFocusForView(i, !0, !0, !0)
+        !this.IsDestroyOrDestroying && Info_1.Info.IsInGamepad() && void 0 !== (i = this.U3M()) && UiNavigationNewController_1.UiNavigationNewController.SetNavigationFocusForView(i, !0, !0, !0)
     }
-    kMM()
+    U3M()
     {
-        if (void 0 !== this.C2S && 0 < this.C2S.RowDataList.length)
+        if (void 0 !== this.jKS && 0 < this.jKS.RowDataList.length)
         {
-            var i = this.g2S?.GetFirstNavigationItem();
+            var i = this.VKS?.GetFirstNavigationItem();
             if (void 0 !== i) return i
         }
-        if (void 0 !== this.p2S && 0 < this.p2S.RowDataList.length) return this.f2S?.GetFirstNavigationItem()
+        if (void 0 !== this.$KS && 0 < this.$KS.RowDataList.length) return this.HKS?.GetFirstNavigationItem()
     }
-    E2S()
+    YKS()
     {
-        this.g2S?.RefreshGridSelection();
-        this.f2S?.RefreshGridSelection()
+        this.VKS?.RefreshGridSelection();
+        this.HKS?.RefreshGridSelection()
     }
-    async S2S(i)
+    async QKS(i)
     {
         var [t, e] = DangoBrawlCombineUtil_1.DangoBrawlCombineUtil.ComputeComposeTarget(i; this.Wim?.BagpackData);
         a = i.SourceItems.map(i => i.Uid);
@@ -313,11 +313,11 @@ this.BMM(this.f2S; this.p2S)]);
         o = DangoBrawlCombineUtil_1.DangoBrawlCombineUtil.ResolveMainUid(i; this.Wim?.BagpackData);
         await ActivityControllerHolder_1.ActivityControllerHolder.ActivityDangoBrawlController.RequestShopCompose(o, a, r, i.ComposeId, i.ResultItemId, t, e) && this.CloseMe()
     }
-    sRM(i)
+    O9M(i)
     {
         void 0 !== i && i.IsValid() && Info_1.Info.IsInGamepad() && UiNavigationNewController_1.UiNavigationNewController.SetNavigationFocusForViewSameGroup(i)
     }
-}(exports.DangoBrawlCombineView = DangoBrawlCombineView).A2S = (i, t) =>
+}(exports.DangoBrawlCombineView = DangoBrawlCombineView).nQS = (i, t) =>
 {
     var e = i.SortTier - t.SortTier;
     return 0 != e || 0 != (e = t.ResultQuality - i.ResultQuality) ? e : i.ResultItemId - t.ResultItemId

@@ -17,7 +17,7 @@ class CommonConfig extends ConfigBase_1.ConfigBase
     constructor()
     {
         super(...arguments);
-        this.GMM = void 0
+        this.B3M = void 0
     }
     GetSelectablePropItemTickMaxTime()
     {
@@ -174,8 +174,8 @@ class CommonConfig extends ConfigBase_1.ConfigBase
     }
     GetUiModelEffectReflectionBlacklist()
     {
-        return this.GMM || (this.GMM = new Set(CommonParamById_1.configCommonParamById.GetStringArrayConfig("UiModelEffectReflectionBlacklist") ?? []));
-        this.GMM
+        return this.B3M || (this.B3M = new Set(CommonParamById_1.configCommonParamById.GetStringArrayConfig("UiModelEffectReflectionBlacklist") ?? []));
+        this.B3M
     }
     GetPanoramicUiDeferWhiteList()
     {

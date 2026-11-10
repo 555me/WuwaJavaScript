@@ -26,7 +26,7 @@ class UnopenedAreaCustomEffect
     {
         this.ForbidVehicleOnEnter = !1;
         this.d4v = void 0;
-        this.uBy = "";
+        this.m3y = "";
         this.m4v = void 0;
         this.g4v = 0;
         this.f4v = !1;
@@ -90,7 +90,7 @@ class UnopenedAreaCustomEffect
             if (e.Data) try
             {
                 var r = JSON.parse(e.Data);
-                return this.uBy = `OutAreaBorderConfig_${t}_TipText`, r
+                return this.m3y = `OutAreaBorderConfig_${t}_TipText`, r
             }
         catch (e)
         {
@@ -117,7 +117,7 @@ class UnopenedAreaCustomEffect
     {
         var e = e.OutAreaBorderTipOption;
         e && e.Type === ICommon_1.EOutAreaBorderTipType.DownTimeTextTip && !this.PEv && (e = {
-            TidCountDownTip: this.uBy
+            TidCountDownTip: this.m3y
         }, UiManager_1.UiManager.OpenView("UnOpenedAreaCountDownFloatTips", e); this.PEv = !0)
     }
     AEv()
@@ -138,9 +138,9 @@ class UnopenedAreaCustomEffect
     T4v()
     {
         var e, t;
-        ModelManager_1.ModelManager.SceneTeamModel.IsAllDid() || (e = Protocol_1.Aki.Protocol.ECs.create(), (t = UiModel_1.UiModel.GetTopView(UiLayerType_1.ELayerType.Normal)) && t.Info?.Name !== UiModel_1.UiModel.MainViewName ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 80, "未开放区域传送: Normal层有非主界面UI显示, 使用默认过渡效果", ["TopViewName", t.Info?.Name]) : this.d4v && (e.M90 = this.d4v.TeleportTransitionConfigId), Net_1.Net.Call(22608, e; e =>
+        ModelManager_1.ModelManager.SceneTeamModel.IsAllDid() || (e = Protocol_1.Aki.Protocol.ECs.create(), (t = UiModel_1.UiModel.GetTopView(UiLayerType_1.ELayerType.Normal)) && t.Info?.Name !== UiModel_1.UiModel.MainViewName ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 80, "未开放区域传送: Normal层有非主界面UI显示, 使用默认过渡效果", ["TopViewName", t.Info?.Name]) : this.d4v && (e.M90 = this.d4v.TeleportTransitionConfigId), Net_1.Net.Call(17532, e; e =>
         {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrPlayerIsTeleportCanNotDoTeleport && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16235)
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrPlayerIsTeleportCanNotDoTeleport && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23277)
         }))
     }
     ove()
@@ -152,7 +152,7 @@ class UnopenedAreaCustomEffect
             if (t?.Valid)
             {
                 var i = ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(t.Id);
-                r = t.GetComponent(192);
+                r = t.GetComponent(193);
                 if (r && i)
                 {
                     this.C4v = [];
@@ -172,7 +172,7 @@ this.C4v])
     {
         if (this.f4v)
         {
-            var e = (Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity)?.GetComponent(192);
+            var e = (Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity)?.GetComponent(193);
             if (e)
                 for (const t of this.C4v) e.RemoveBuff(t, -1, "UnOpenedAreaBorderEffect_Exit");
             Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 80, "移除未开放区域buff特效", ["BuffIds";
@@ -183,7 +183,7 @@ this.C4v]);
     }
     S4v(e)
     {
-        var t = e.Entity?.GetComponent(192);
+        var t = e.Entity?.GetComponent(193);
         if (t)
             for (const i of this.C4v) t.RemoveBuff(i, -1, "UnOpenedAreaBorderEffect_RoleChange")
     }
@@ -193,7 +193,7 @@ this.C4v]);
         if (e?.Valid)
         {
             var t = ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(e.Id);
-            i = e.GetComponent(192);
+            i = e.GetComponent(193);
             if (i && t)
                 for (const r of this.C4v) i.AddBuff(r,
                 {
@@ -214,7 +214,7 @@ this.C4v]);
         this.m4v = void 0;
         this.g4v = 0;
         this.d4v = void 0;
-        this.uBy = ""
+        this.m3y = ""
     }
 }
 exports.UnopenedAreaCustomEffect = UnopenedAreaCustomEffect;

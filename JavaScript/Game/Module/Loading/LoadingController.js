@@ -36,11 +36,11 @@ class LoadingController extends UiControllerBase_1.UiControllerBase
     }
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(113, LoadingController.Svi), Net_1.Net.Register(19359, LoadingController.oRM)
+        Net_1.Net.Register(113, LoadingController.Svi), Net_1.Net.Register(28553, LoadingController.k9M)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(113), Net_1.Net.UnRegister(19359)
+        Net_1.Net.UnRegister(113), Net_1.Net.UnRegister(28553)
     }
     static OnAddEvents()
     {
@@ -68,13 +68,13 @@ class LoadingController extends UiControllerBase_1.UiControllerBase
     {
         var e, o;
         a = ModelManager_1.ModelManager.SceneTeamModel.GetTeamEntities();
-        for (const n of a) n.Valid && (e = n.Entity.GetComponent(192)) && e.AddBuff(CharacterBuffIds_1.buffId.Invisible,
+        for (const n of a) n.Valid && (e = n.Entity.GetComponent(193)) && e.AddBuff(CharacterBuffIds_1.buffId.Invisible,
         {
             InstigatorId: e.CreatureDataId,
             Reason: "HandleRoleBuffChangeInLoading"
         });
         await NormalLoadingViewGlobalData_1.NormalLoadingViewGlobalData.FinishPromise?.Promise;
-        for (const i of a) i.Valid && (o = i.Entity.GetComponent(192)) && o.RemoveBuff(CharacterBuffIds_1.buffId.Invisible, -1, "HandleRoleBuffChangeInLoading")
+        for (const i of a) i.Valid && (o = i.Entity.GetComponent(193)) && o.RemoveBuff(CharacterBuffIds_1.buffId.Invisible, -1, "HandleRoleBuffChangeInLoading")
     }
     static async GameModeOpenLoading(e)
     {
@@ -152,7 +152,7 @@ class LoadingController extends UiControllerBase_1.UiControllerBase
     static async RequestLoadingConfigAsync()
     {
         var e = new Protocol_1.Aki.Protocol.oqc;
-        e = await Net_1.Net.CallAsync(24141, e, 3e3);
+        e = await Net_1.Net.CallAsync(15203, e, 3e3);
         return e ? (ModelManager_1.ModelManager.LoadingModel?.SetLoadingConfig(e.sqc), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Loading", 64, "RequestLoadingConfigAsync无有效返回"), !1)
     }
 }
@@ -160,11 +160,11 @@ exports.LoadingController = LoadingController, (_a = LoadingController).Svi = e 
 {
     EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnLoadingNetDataDone)
 };
-LoadingController.oRM = e =>
+LoadingController.k9M = e =>
 {
-    ModelManager_1.ModelManager.LoginModel.ServerUniverseEditorVersion = e.MMM;
+    ModelManager_1.ModelManager.LoginModel.ServerUniverseEditorVersion = e.zNM;
     var o = BaseConfigController_1.BaseConfigController.GetConfigVersion("UniverseEditorVersion");
-    LoginModel_1.LoginModel.IsConfigVersionMismatch(o, e.MMM) && Log_1.Log.CheckError() && Log_1.Log.Error("Login", 119, "客户端与服务端配置版本不一致", ["ClientUniverseEditor", o], ["ServerUniverseEditor", e.MMM])
+    LoginModel_1.LoginModel.IsConfigVersionMismatch(o, e.zNM) && Log_1.Log.CheckError() && Log_1.Log.Error("Login", 120, "客户端与服务端配置版本不一致", ["ClientUniverseEditor", o], ["ServerUniverseEditor", e.zNM])
 };
 LoadingController.nye = () =>
 {

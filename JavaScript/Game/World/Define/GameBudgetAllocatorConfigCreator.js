@@ -17,6 +17,7 @@ GameBudgetAllocatorConfigPcCreator_1 = require("./GameBudgetAllocatorConfigPcCre
 PRE_PLAYER_MOVE_TICK_PRIORITY = 3;
 PLAYER_ALWAYS_TICK_PRIORITY = 4;
 ALWAYS_TICK_PRIORITY = 5;
+SCREEN_DECAL_PRIORITY = 2;
 FIGHT_EFFECT_PRIPRITY = 7;
 Boss_PRIORITY = 8;
 ROLE_PRIORITY = 9;
@@ -163,6 +164,10 @@ class GameBudgetAllocatorConfigCreator
     {
         return this.Bpg
     }
+    static get TsScreenDecalActorConfig()
+    {
+        return this._$M
+    }
     static get TsSparseGridPhysicsInteractionActorConfig()
     {
         return this.kpg
@@ -205,6 +210,7 @@ class GameBudgetAllocatorConfigCreator
         this.xhm(t);
         this.Eaf(t);
         this.Xmg(t);
+        this.u$M(t);
         this.qpg(t)
     }
     static UpdateGroupConfigTickStrategy(t, e, i)
@@ -507,6 +513,17 @@ class GameBudgetAllocatorConfigCreator
         e.TickPriority = OTHER_PRIORITY;
         e.DisableActorTickStrategy = 0;
         this.Bpg = new GameBudgetAllocatorConfig_1.TsGameBudgetGroupConfigCache(e);
+        this.wvr(e, t)
+    }
+    static u$M(t)
+    {
+        var t = t.CreateScreenDecalActorConfig();
+        e = new UE.GameBudgetAllocatorGroupConfig;
+        e.GroupName = FNameUtil_1.FNameUtil.GetDynamicFName("BlueprintTick.ScreenDecalActor");
+        e.SignificanceGroup = 3;
+        e.TickPriority = SCREEN_DECAL_PRIORITY;
+        e.DisableActorTickStrategy = 0;
+        this._$M = new GameBudgetAllocatorConfig_1.TsGameBudgetGroupConfigCache(e);
         this.wvr(e, t)
     }
     static qpg(t)

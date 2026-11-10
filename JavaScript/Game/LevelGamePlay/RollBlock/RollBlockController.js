@@ -62,7 +62,7 @@ class RollBlockController extends ControllerBase_1.ControllerBase
     static EnterRollBlockGameplay(o; t = !1)
     {
         var l;
-        void 0 === this.GameplaySetting ? Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 32, "[EnterRollBlockGameplay] GameplaySetting未加载完成") : void 0 === (l = o.YVn?.w5n) ? Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 32, "[EnterRollBlockGameplay] IncId未定义") : this.Etm.has(l) ? Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 32, "[EnterRollBlockGameplay] IncId重复", ["IncId", l]) : void 0 === o.YVn ? Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 32, "[EnterRollBlockGameplay] Proto_Info未定义", ["IncId", l]) : (o = new RollBlockGameplayInfo(o.YVn); this.Itm && o.IsMainController ? Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 32, "[EnterRollBlockGameplay] IsMainController重复", ["IncId", l], ["GroupId", o.GroupId], ["Difficulty", o.Difficulty]) : void 0 === o.Forward || void 0 === o.Right ? Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 32, "[EnterRollBlockGameplay] Forward或Right未定义", ["IncId", l], ["Forward", o.Forward], ["Right", o.Right]) : (this.Itm = o.IsMainController; this.Itm ? (this.Ttm = l, t || (this.NCf = 0); this.FCf = 0; this.$7f = !1, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OpenView; this.IJt), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRollBlockDifficultyChanged, o.Difficulty)) : (EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnLeaveOnlineWorld; this.ExitOnOnlineModeChange) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLeaveOnlineWorld; this.ExitOnOnlineModeChange); this.k9g = l); 0 === this.Etm.size && EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AddEntity; this.Ecu); this.Etm.set(l, o), Log_1.Log.CheckInfo() && Log_1.Log.Info("RollBlock", 32, "[EnterRollBlockGameplay] EnterRollBlockGameplay成功", ["IncId", l], ["GroupId", o.GroupId], ["Difficulty", o.Difficulty], ["IsMainController", o.IsMainController], ["EntityIds", o.EntityIds], ["InitVisibleEntityIds", o.InitVisibleEntityIds]); t = ModelManager_1.ModelManager.CreatureModel.GetPlayerId(); t = ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(t)?.GetComponent(225), 0 !== o.CameraTag && t?.AddTag(o.CameraTag); o.InitState = "进入"; this.Rtm(l), !this.ydd && o.IsMainController && (UiManager_1.UiManager.OpenView("RollBlockView"), t?.AddTag(698343876)); this.ESm.clear(); this.MSm = void 0))
+        void 0 === this.GameplaySetting ? Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 32, "[EnterRollBlockGameplay] GameplaySetting未加载完成") : void 0 === (l = o.YVn?.w5n) ? Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 32, "[EnterRollBlockGameplay] IncId未定义") : this.Etm.has(l) ? Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 32, "[EnterRollBlockGameplay] IncId重复", ["IncId", l]) : void 0 === o.YVn ? Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 32, "[EnterRollBlockGameplay] Proto_Info未定义", ["IncId", l]) : (o = new RollBlockGameplayInfo(o.YVn); this.Itm && o.IsMainController ? Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 32, "[EnterRollBlockGameplay] IsMainController重复", ["IncId", l], ["GroupId", o.GroupId], ["Difficulty", o.Difficulty]) : void 0 === o.Forward || void 0 === o.Right ? Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 32, "[EnterRollBlockGameplay] Forward或Right未定义", ["IncId", l], ["Forward", o.Forward], ["Right", o.Right]) : (this.Itm = o.IsMainController; this.Itm ? (this.Ttm = l, t || (this.NCf = 0); this.FCf = 0; this.$7f = !1, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OpenView; this.IJt), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRollBlockDifficultyChanged, o.Difficulty)) : (EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnLeaveOnlineWorld; this.ExitOnOnlineModeChange) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLeaveOnlineWorld; this.ExitOnOnlineModeChange); this.k9g = l); 0 === this.Etm.size && EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AddEntity; this.Ecu); this.Etm.set(l, o), Log_1.Log.CheckInfo() && Log_1.Log.Info("RollBlock", 32, "[EnterRollBlockGameplay] EnterRollBlockGameplay成功", ["IncId", l], ["GroupId", o.GroupId], ["Difficulty", o.Difficulty], ["IsMainController", o.IsMainController], ["EntityIds", o.EntityIds], ["InitVisibleEntityIds", o.InitVisibleEntityIds]); t = ModelManager_1.ModelManager.CreatureModel.GetPlayerId(); t = ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(t)?.GetComponent(227), 0 !== o.CameraTag && t?.AddTag(o.CameraTag); o.InitState = "进入"; this.Rtm(l), !this.ydd && o.IsMainController && (UiManager_1.UiManager.OpenView("RollBlockView"), t?.AddTag(698343876)); this.ESm.clear(); this.MSm = void 0))
     }
     static ExitRollBlockGameplay(o; t = !1)
     {
@@ -73,7 +73,7 @@ class RollBlockController extends ControllerBase_1.ControllerBase
             this.Etm.delete(o);
             this.pYg.delete(o), l.IsMainController ? (this.Itm = !1; this.Ttm = void 0) : (EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnLeaveOnlineWorld; this.ExitOnOnlineModeChange) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLeaveOnlineWorld; this.ExitOnOnlineModeChange); this.k9g = void 0);
             var e = ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
-            e = ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(e)?.GetComponent(225);
+            e = ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(e)?.GetComponent(227);
             t = (0 !== l.CameraTag && e?.RemoveTag(l.CameraTag), !t && l.IsMainController && (UiManager_1.UiManager.CloseView("RollBlockView"), e?.RemoveTag(698343876)), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.CloseView; this.W7f) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView; this.W7f), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OpenView; this.IJt) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OpenView; this.IJt), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.AddEntity; this.Ecu) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AddEntity; this.Ecu); this.yQ1.get(o));
             if (void 0 !== t)
             {
@@ -100,12 +100,12 @@ class RollBlockController extends ControllerBase_1.ControllerBase
                 for (const c of e.EntityIds)
                 {
                     var i = ModelManager_1.ModelManager.CreatureModel.GetEntity(c)?.Entity;
-                    void 0 === i ? Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 32, "[UpdateCurRollBlockGameplayInfo] Entity不存在", ["IncId", t], ["EntityId", c]) : void 0 === i.GetComponent(225) ? Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 32, "[UpdateCurRollBlockGameplayInfo] BaseTagComponent不存在", ["IncId", t], ["EntityId", c]) : void 0 === (i = i.GetComponent(344)) ? Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 32, "[UpdateCurRollBlockGameplayInfo] rbBaseComponent不存在", ["IncId", t], ["EntityId", c]) : i.RegisterToGameplay(t)
+                    void 0 === i ? Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 32, "[UpdateCurRollBlockGameplayInfo] Entity不存在", ["IncId", t], ["EntityId", c]) : void 0 === i.GetComponent(227) ? Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 32, "[UpdateCurRollBlockGameplayInfo] BaseTagComponent不存在", ["IncId", t], ["EntityId", c]) : void 0 === (i = i.GetComponent(346)) ? Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 32, "[UpdateCurRollBlockGameplayInfo] rbBaseComponent不存在", ["IncId", t], ["EntityId", c]) : i.RegisterToGameplay(t)
                 }
                 for (const r of e.InitVisibleEntityIds)
                 {
                     var n = ModelManager_1.ModelManager.CreatureModel.GetEntity(r)?.Entity;
-                    void 0 === n ? Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 32, "[UpdateCurRollBlockGameplayInfo] Entity不存在", ["IncId", t], ["EntityId", r]) : void 0 === n.GetComponent(225) ? Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 32, "[UpdateCurRollBlockGameplayInfo] BaseTagComponent不存在", ["IncId", t], ["EntityId", r]) : void 0 === (n = n.GetComponent(344)) ? Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 32, "[UpdateCurRollBlockGameplayInfo] rbBaseComponent不存在", ["IncId", t], ["EntityId", r]) : n.RegisterToGameplay(t)
+                    void 0 === n ? Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 32, "[UpdateCurRollBlockGameplayInfo] Entity不存在", ["IncId", t], ["EntityId", r]) : void 0 === n.GetComponent(227) ? Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 32, "[UpdateCurRollBlockGameplayInfo] BaseTagComponent不存在", ["IncId", t], ["EntityId", r]) : void 0 === (n = n.GetComponent(346)) ? Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 32, "[UpdateCurRollBlockGameplayInfo] rbBaseComponent不存在", ["IncId", t], ["EntityId", r]) : n.RegisterToGameplay(t)
                 }
             }
         }
@@ -137,7 +137,7 @@ this.ESm])
     {
         var o;
         this.ydd || this.pct || (void 0 === (o = this.Etm.get(this.Ttm)) ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("RollBlock", 32, "[OnClickTip] IncId不存在", ["IncId";
-this.Ttm]) : 0 < o.HasTipActorNum ? Log_1.Log.CheckInfo() && Log_1.Log.Info("RollBlock", 32, "[OnClickTip] 已经有虚影方块") : (Log_1.Log.CheckInfo() && Log_1.Log.Info("RollBlock", 32, "[OnClickTip]"), (o = Protocol_1.Aki.Protocol.aRm.create()).w5n = this.Ttm; o.Sps = !0, Net_1.Net.Call(15024, o; o =>
+this.Ttm]) : 0 < o.HasTipActorNum ? Log_1.Log.CheckInfo() && Log_1.Log.Info("RollBlock", 32, "[OnClickTip] 已经有虚影方块") : (Log_1.Log.CheckInfo() && Log_1.Log.Info("RollBlock", 32, "[OnClickTip]"), (o = Protocol_1.Aki.Protocol.aRm.create()).w5n = this.Ttm; o.Sps = !0, Net_1.Net.Call(15560, o; o =>
         {
             if (this.pct = !1, void 0 !== o)
             {
@@ -180,7 +180,7 @@ this.Ttm]);
             {
                 let o = !1;
                 for (const l of t.RollBlockEntities) l.Valid && l.IsMainController && (o = !0);
-                o ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("RollBlock", 32, "[OnClickEsc]"), (t = Protocol_1.Aki.Protocol.nRm.create()).w5n = this.Ttm, Net_1.Net.Call(25320, t; o =>
+                o ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("RollBlock", 32, "[OnClickEsc]"), (t = Protocol_1.Aki.Protocol.nRm.create()).w5n = this.Ttm, Net_1.Net.Call(28361, t; o =>
                 {
                     this.pct = !1, void 0 !== o && (o.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs ? Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 32, "[OnClickEsc] Proto_RollBlockExitGamePlayRequest失败", ["errorCode", o.Cvs]) : Log_1.Log.CheckInfo() && Log_1.Log.Info("RollBlock", 32, "[OnClickEsc] Proto_RollBlockExitGamePlayRequest成功"))
                 }); this.pct = !0) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("RollBlock", 94, "[OnClickEsc] 没有主控制方块，拦截退出", ["IncId";
@@ -191,10 +191,10 @@ this.Ttm])
     static OnClickSwitch()
     {
         var o, t;
-        this.ydd || this.pct || (Log_1.Log.CheckInfo() && Log_1.Log.Info("RollBlock", 32, "[OnClickSwitch]"), (o = this.Etm.get(this.Ttm)?.MultiBlock) ? ((t = Protocol_1.Aki.Protocol.lRm.create()).w5n = this.Ttm, Net_1.Net.Call(16642, t; o =>
+        this.ydd || this.pct || (Log_1.Log.CheckInfo() && Log_1.Log.Info("RollBlock", 32, "[OnClickSwitch]"), (o = this.Etm.get(this.Ttm)?.MultiBlock) ? ((t = Protocol_1.Aki.Protocol.lRm.create()).w5n = this.Ttm, Net_1.Net.Call(17791, t; o =>
         {
             var t;
-            this.pct = !1, void 0 !== o && (o.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs ? Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 32, "[OnClickSwitch] Proto_RollBlockSwitchControlBlockRequest失败", ["errorCode", o.Cvs]) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("RollBlock", 32, "[OnClickSwitch] Proto_RollBlockSwitchControlBlockRequest成功"); t = MathUtils_1.MathUtils.LongToNumber(o.cRm), void 0 !== (t = ModelManager_1.ModelManager.CreatureModel.GetEntity(t)?.Entity?.GetComponent(344)) && (t.IsMainController = !1); t = MathUtils_1.MathUtils.LongToNumber(o.dRm), void 0 !== (o = ModelManager_1.ModelManager.CreatureModel.GetEntity(t)?.Entity?.GetComponent(344)) && (o.IsMainController = !0)))
+            this.pct = !1, void 0 !== o && (o.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs ? Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 32, "[OnClickSwitch] Proto_RollBlockSwitchControlBlockRequest失败", ["errorCode", o.Cvs]) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("RollBlock", 32, "[OnClickSwitch] Proto_RollBlockSwitchControlBlockRequest成功"); t = MathUtils_1.MathUtils.LongToNumber(o.cRm), void 0 !== (t = ModelManager_1.ModelManager.CreatureModel.GetEntity(t)?.Entity?.GetComponent(346)) && (t.IsMainController = !1); t = MathUtils_1.MathUtils.LongToNumber(o.dRm), void 0 !== (o = ModelManager_1.ModelManager.CreatureModel.GetEntity(t)?.Entity?.GetComponent(346)) && (o.IsMainController = !0)))
         }); this.pct = !0) : Log_1.Log.CheckInfo() && Log_1.Log.Info("RollBlock", 32, "[OnClickSwitch] 单方块玩法不支持切换控制方块", ["MultiBlock", o]))
     }
     static OnNotifyGameplayReset(o)
@@ -228,7 +228,7 @@ this.Btm]);
             l.Nfu = this.Btm;
             o.BWn = {
                 XDs: l
-            }, Net_1.Net.Call(25360, o; o =>
+            }, Net_1.Net.Call(19364, o; o =>
             {
                 this.pct = !1, void 0 !== o && (o.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs && (Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 32, "[OnClickMove] Proto_RollBlockInputRequest失败", ["errorCode", o.Cvs]); o = RollBlockDefind_1.RbGridDirection2Input.get(l.Nfu)) && o === this.MSm && this.SSm(o, 1), Log_1.Log.CheckInfo() && Log_1.Log.Info("RollBlock", 32, "[OnClickMove] Proto_RollBlockInputRequest成功"); this.FCf = 0; this.NCf++; o = this.Etm.get(this.Ttm); this.NCf > o.ShowTipsInputCount) && !o.ShowedTips && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ShowRollBlockTips); o.ShowedTips = !0)
             });
@@ -243,7 +243,7 @@ this.Btm]);
             for (const e of this.Etm.get(this.Ttm)?.RollBlockEntities ?? [])
                 if (e.IsMainController)
                 {
-                    var t = e.Entity.GetComponent(225);
+                    var t = e.Entity.GetComponent(227);
                     t?.RemoveTag(906967761), t?.AddTag(906967761);
                     break
                 } this.FCf >= this.GameplaySetting.ShowMistakeTipsCount && (o = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(this.GameplaySetting.RollBlockErrorTipKey), ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByItsType(9, void 0, void 0, [o]))
@@ -263,7 +263,7 @@ this.Ttm]);
     {
         var t, l, e;
         i = o.w5n;
-        void 0 === i ? Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 32, "[StartRollBlockMovement] IncId未定义") : (t = MathUtils_1.MathUtils.LongToNumber(o.F4n), void 0 === (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(t)?.Entity) ? Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 32, "[StartRollBlockMovement] Entity不存在", ["EntityId", t]) : void 0 === (l = e.GetComponent(345)) ? Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 32, "[StartRollBlockMovement] RollBlockItemComponent不存在", ["EntityId", t]) : void 0 === e.GetComponent(0)?.GetCreatureDataId() ? Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 32, "[StartRollBlockMovement] CreatureDataId不存在", ["EntityId", t]) : this.Etm.get(i)?.EntityIds.includes(t) || this.Etm.get(i)?.InitVisibleEntityIds.includes(t) ? (e = o.Y4n, l.ChangeMoveState(e), void 0 !== e?.NSm && (0, RollBlockDefind_1.isRbBlockIdleState)(e.NSm) && this.MSm && this.xtm()) : Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 32, "[StartRollBlockMovement] Entity不在EntityIds或者InitInvisibleEntityIds中", ["EntityId", t]))
+        void 0 === i ? Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 32, "[StartRollBlockMovement] IncId未定义") : (t = MathUtils_1.MathUtils.LongToNumber(o.F4n), void 0 === (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(t)?.Entity) ? Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 32, "[StartRollBlockMovement] Entity不存在", ["EntityId", t]) : void 0 === (l = e.GetComponent(347)) ? Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 32, "[StartRollBlockMovement] RollBlockItemComponent不存在", ["EntityId", t]) : void 0 === e.GetComponent(0)?.GetCreatureDataId() ? Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 32, "[StartRollBlockMovement] CreatureDataId不存在", ["EntityId", t]) : this.Etm.get(i)?.EntityIds.includes(t) || this.Etm.get(i)?.InitVisibleEntityIds.includes(t) ? (e = o.Y4n, l.ChangeMoveState(e), void 0 !== e?.NSm && (0, RollBlockDefind_1.isRbBlockIdleState)(e.NSm) && this.MSm && this.xtm()) : Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 32, "[StartRollBlockMovement] Entity不在EntityIds或者InitInvisibleEntityIds中", ["EntityId", t]))
     }
     static Rtm(t)
     {
@@ -301,11 +301,11 @@ this.Ttm]);
                     if (void 0 === c) Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 32, "[OnAllEntityCreated] Entity不存在", ["IncId", l], ["EntityId", n]);
                     else
                     {
-                        var e = c.GetComponent(222);
+                        var e = c.GetComponent(224);
                         if (void 0 === e) Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 32, "[OnAllEntityCreated] SceneItemActorComponent不存在", ["IncId", l], ["EntityId", n]);
                         else
                         {
-                            var i = c.GetComponent(225);
+                            var i = c.GetComponent(227);
                             if (void 0 === i) Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 32, "[OnAllEntityCreated] BaseTagComponent不存在", ["IncId", l], ["EntityId", n]);
                             else
                             {
@@ -349,10 +349,10 @@ this.Ttm]);
             {
                 var e = ModelManager_1.ModelManager.CreatureModel.GetEntity(r)?.Entity;
                 if (void 0 === e) Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 32, "[OnAllSceneItemLoadCompleted] Entity不存在", ["IncId", t], ["EntityId", r]);
-                else if (void 0 === e.GetComponent(225)) Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 32, "[OnAllSceneItemLoadCompleted] BaseTagComponent不存在", ["IncId", t], ["EntityId", r]);
+                else if (void 0 === e.GetComponent(227)) Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 32, "[OnAllSceneItemLoadCompleted] BaseTagComponent不存在", ["IncId", t], ["EntityId", r]);
                 else
                 {
-                    var i = e.GetComponent(344);
+                    var i = e.GetComponent(346);
                     if (void 0 === i) Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 32, "[OnAllSceneItemLoadCompleted] rbBaseComponent不存在", ["IncId", t], ["EntityId", r]);
                     else
                     {
@@ -395,7 +395,7 @@ this.jCf]);
             for (const n of this.$Cf)
             {
                 var t = n.Entity;
-                i = t.GetComponent(225);
+                i = t.GetComponent(227);
                 void 0 === i ? Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 32, "[StartRollBlockBirthEffect] BaseTagComponent不存在", ["IncId", o], ["EntityId", t.Id]) : i.RemoveTag(1090344258)
             }
             this.yyf = o;
@@ -457,7 +457,7 @@ this.Ttm]), -1) : o.TotalDifficulty
         const t = this.Etm.get(this.Ttm);
         var o;
         void 0 === t ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("RollBlock", 32, "[GetTotalDifficulty] IncId不存在", ["IncId";
-this.Ttm]) : ((o = Protocol_1.Aki.Protocol.PWf.create()).w5n = this.Ttm; t.InitState = "等待玩法准备完毕", Net_1.Net.Call(20611, o; o =>
+this.Ttm]) : ((o = Protocol_1.Aki.Protocol.PWf.create()).w5n = this.Ttm; t.InitState = "等待玩法准备完毕", Net_1.Net.Call(26018, o; o =>
         {
             void 0 !== o && (o.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs ? Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 94, "[GamePlayReadyRequest] Proto_RollBlockGamePlayReadyRequest失败", ["errorCode", o.Cvs]) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("RollBlock", 94, "[GamePlayReadyRequest] Proto_RollBlockGamePlayReadyRequest成功"); this.$7f ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RollBlock", 94, "[GamePlayReadyRequest] 引导中，等待引导结束再通知完成"); t.InitState = "等待引导组完成") : (t.InitState = "全部完成", EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RollBlockAllCompleted))))
         }))
@@ -475,7 +475,7 @@ this.Ttm]);
         var t;
         l = MathUtils_1.MathUtils.LongToNumber(o.F4n);
         e = ModelManager_1.ModelManager.CreatureModel.GetEntity(l);
-        e?.Valid ? o.C3s ? void 0 === (t = e.Entity?.GetComponent(347)) ? Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 94, "[UpdateRollBlockItem] rbItemComponent", ["EntityId", e?.Entity?.Id]) : t.UpdateRollBlockItem(o.C3s) : Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 94, "[UpdateRollBlockItem] 下发的组件信息不存在", ["EntityId", l]) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("RollBlock", 94, "[UpdateRollBlockItem] 下发的实体不存在", ["EntityId", l])
+        e?.Valid ? o.C3s ? void 0 === (t = e.Entity?.GetComponent(349)) ? Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 94, "[UpdateRollBlockItem] rbItemComponent", ["EntityId", e?.Entity?.Id]) : t.UpdateRollBlockItem(o.C3s) : Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 94, "[UpdateRollBlockItem] 下发的组件信息不存在", ["EntityId", l]) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("RollBlock", 94, "[UpdateRollBlockItem] 下发的实体不存在", ["EntityId", l])
     }
 }
 exports.RollBlockController = RollBlockController, (_a = RollBlockController).Etm = new Map;
@@ -497,7 +497,7 @@ RollBlockController.qHg = () =>
 {
     Log_1.Log.CheckInfo() && Log_1.Log.Info("RollBlock", 32, "[OnClickReset] 重置操作开始");
     var o = Protocol_1.Aki.Protocol.Vem.create();
-    o.w5n = _a.Ttm, Net_1.Net.Call(20443, o; o =>
+    o.w5n = _a.Ttm, Net_1.Net.Call(22610, o; o =>
     {
         void 0 !== o && (o.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("RollBlock", 32, "[OnClickReset] Proto_RollBlockResetGamePlayRequest失败", ["errorCode", o.Cvs]); _a.ydd = !1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRollBlockReseting, "失败")) : (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRollBlockReseting, "成功"), Log_1.Log.CheckInfo() && Log_1.Log.Info("RollBlock", 32, "[OnClickReset] Proto_RollBlockResetGamePlayRequest成功")))
     })
@@ -517,7 +517,7 @@ RollBlockController.QCf = () =>
         for (const i of t.EntityIds)
         {
             var o = ModelManager_1.ModelManager.CreatureModel.GetEntity(i)?.Entity;
-            void 0 === o ? Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 32, "[OnAllSceneItemLoadCompleted] Entity不存在", ["IncId", _a.Ttm], ["EntityId", i]) : void 0 === (o = o.GetComponent(344)) ? Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 32, "[OnAllSceneItemLoadCompleted] rbBaseComponent不存在", ["IncId", _a.Ttm], ["EntityId", i]) : o.OnActualShow()
+            void 0 === o ? Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 32, "[OnAllSceneItemLoadCompleted] Entity不存在", ["IncId", _a.Ttm], ["EntityId", i]) : void 0 === (o = o.GetComponent(346)) ? Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 32, "[OnAllSceneItemLoadCompleted] rbBaseComponent不存在", ["IncId", _a.Ttm], ["EntityId", i]) : o.OnActualShow()
         }
         Log_1.Log.CheckInfo() && Log_1.Log.Info("RollBlock", 32, "[SliceBirthEffect] 出生表现完成, 进行玩法准备通知"), _a.bYf()
     }
@@ -567,7 +567,7 @@ s.GetKey()])
         for (const _ of _a.$Cf)
         {
             var l = _.Entity;
-            e = l.GetComponent(225);
+            e = l.GetComponent(227);
             void 0 === e ? Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 32, "[StartRollBlockBirthEffect] BaseTagComponent不存在", ["IncId", _a.Ttm], ["EntityId", l.Id]) : e.RemoveTag(1090344258)
         }
     }
@@ -580,7 +580,7 @@ RollBlockController.Ecu = (o, t, l) =>
         for (var [i, n] of _a.Etm)
             if (n.EntityIds.includes(e) || n.InitVisibleEntityIds.includes(e))
             {
-                n = t?.Entity?.GetComponent(344);
+                n = t?.Entity?.GetComponent(346);
                 if (void 0 === n) return void(Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 32, "[OnEntityCreated] rbBaseComponent不存在", ["EntityId", t?.Entity?.Id]));
                 Log_1.Log.CheckInfo() && Log_1.Log.Info("RollBlock", 32, "[OnEntityCreated] 实体创建, 注册到IncId", ["EntityId", t?.CreatureDataId], ["IncId", i]), n.RegisterToGameplay(i), n instanceof RbBlockComponent_1.RbBlockComponent && !n.IsVisionBlock && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RollBlock", 94, "[OnEntityCreated] 监听主方块移除事件", ["EntityId", t?.CreatureDataId]), EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.RemoveEntity, _a.xkg))
             }

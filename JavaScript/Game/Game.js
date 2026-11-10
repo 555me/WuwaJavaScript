@@ -76,6 +76,7 @@ BulletController_1 = require("./NewWorld/Bullet/BulletController");
 FightLibrary_1 = require("./NewWorld/Character/Common/Blueprint/Utils/FightLibrary");
 UeMovementTickManageComponent_1 = require("./NewWorld/Common/Component/UeMovementTickManageComponent");
 UeSkeletalTickManageComponent_1 = require("./NewWorld/Common/Component/UeSkeletalTickManageComponent");
+UeTickManageDefine_1 = require("./NewWorld/Common/Component/UeTickManageDefine");
 VehiclePathMoveController_1 = require("./NewWorld/Vehicle/Controller/VehiclePathMoveController");
 RedDotSystem_1 = require("./RedDot/RedDotSystem");
 TickScoreController_1 = require("./TickScore/TickScoreController");
@@ -155,15 +156,15 @@ class Game
             e instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Game", 3, "[Game.LeaveLevel] 调用EventSystem.Emit(EEventName.ClearWorld)异常。", e, ["error", e.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Game", 3, "[Game.LeaveLevel] 调用EventSystem.Emit(EEventName.ClearWorld)异常。", ["error", e])
         }
     }
-    static Cve(a, ...e)
+    static Cve(r, ...e)
     {
         try
         {
-            a.Tick(...e)
+            r.Tick(...e)
         }
         catch (e)
         {
-            e instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Game", 20, "Error when execute", e, ["this type", a.constructor.name], ["error", e.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Game", 20, "Error when execute", ["this type", a.constructor.name], ["error", e])
+            e instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Game", 20, "Error when execute", e, ["this type", r.constructor.name], ["error", e.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Game", 20, "Error when execute", ["this type", r.constructor.name], ["error", e])
         }
     }
     static async rve()
@@ -241,15 +242,15 @@ Game.ora = async () =>
 };
 Game.TickPriority2 = e =>
 {
-    Core_1.Core.ForbiddenTickPriority || TickSystem_1.TickSystem.IsPaused || (PlotController_1.PlotController.TickPriority2(e), HoldingHandsController_1.HoldingHandsController.TickPriority2(e), UeSkeletalTickManageComponent_1.UeSkeletalTickController.EnabledNewSkelTickTiming && !UeMovementTickManageComponent_1.UeMovementTickController.MovementPredictMode && UeSkeletalTickManageComponent_1.UeSkeletalTickController.TickManagers(e * MathUtils_1.MathUtils.MillisecondToSecond), CombatMessageController_1.CombatMessageController.TickPriority1(e), VehiclePathMoveController_1.VehiclePathMoveController.TickPriority1(e), ComponentForceTickController_1.ComponentForceTickController.MoveTickPriority1(e))
+    Core_1.Core.ForbiddenTickPriority || TickSystem_1.TickSystem.IsPaused || (PlotController_1.PlotController.TickPriority2(e), HoldingHandsController_1.HoldingHandsController.TickPriority2(e), UeTickManageDefine_1.UeTickManageDefine.EnabledNewSkelTickTiming && !UeTickManageDefine_1.UeTickManageDefine.MovementPredictMode && UeSkeletalTickManageComponent_1.UeSkeletalTickController.TickManagersStep1(e * MathUtils_1.MathUtils.MillisecondToSecond), CombatMessageController_1.CombatMessageController.TickPriority1(e), VehiclePathMoveController_1.VehiclePathMoveController.TickPriority1(e), ComponentForceTickController_1.ComponentForceTickController.MoveTickPriority1(e))
 };
 Game.TickPriority1 = e =>
 {
-    Core_1.Core.ForbiddenTickPriority ? UeMovementTickManageComponent_1.UeMovementTickController.MovementPredictMode ? UeSkeletalTickManageComponent_1.UeSkeletalTickController.TickManagers(e * MathUtils_1.MathUtils.MillisecondToSecond) : UeSkeletalTickManageComponent_1.UeSkeletalTickController.TickManagersStep2() : (TickSystem_1.TickSystem.IsPaused || UeMovementTickManageComponent_1.UeMovementTickController.TickManagersPriority1(e), UeMovementTickManageComponent_1.UeMovementTickController.MovementPredictMode ? UeSkeletalTickManageComponent_1.UeSkeletalTickController.TickManagers(e * MathUtils_1.MathUtils.MillisecondToSecond) : UeSkeletalTickManageComponent_1.UeSkeletalTickController.TickManagersStep2(), TickSystem_1.TickSystem.SetTickFunctionCompletionCallbackInMainThread(0, 1))
+    Core_1.Core.ForbiddenTickPriority ? UeTickManageDefine_1.UeTickManageDefine.MovementPredictMode ? UeSkeletalTickManageComponent_1.UeSkeletalTickController.TickManagersStep1(e * MathUtils_1.MathUtils.MillisecondToSecond) : UeSkeletalTickManageComponent_1.UeSkeletalTickController.TickManagersStep2() : (TickSystem_1.TickSystem.IsPaused || UeMovementTickManageComponent_1.UeMovementTickController.TickManagersPriority1(e), UeTickManageDefine_1.UeTickManageDefine.MovementPredictMode ? UeSkeletalTickManageComponent_1.UeSkeletalTickController.TickManagersStep1(e * MathUtils_1.MathUtils.MillisecondToSecond) : UeSkeletalTickManageComponent_1.UeSkeletalTickController.TickManagersStep2(), TickSystem_1.TickSystem.SetTickFunctionCompletionCallbackInMainThread(0, 1))
 };
 Game.r6 = e =>
 {
-    Core_1.Core.ForbiddenTickPriority && !TickSystem_1.TickSystem.IsPaused && (VehiclePathMoveController_1.VehiclePathMoveController.TickPriority1(e), ComponentForceTickController_1.ComponentForceTickController.MoveTickPriority1(e)), TickSystem_1.TickSystem.IsPaused || UeSkeletalTickManageComponent_1.UeSkeletalTickController.EnabledNewSkelTickTiming || UeSkeletalTickManageComponent_1.UeSkeletalTickController.TickManagers(e * MathUtils_1.MathUtils.MillisecondToSecond), Game.gve.Start(), Game.Cve(UiManager_1.UiManager, e), Game.Cve(UiSceneManager_1.UiSceneManager), Game.Cve(UiCameraAnimationManager_1.UiCameraAnimationManager, e), Game.Cve(RedDotSystem_1.RedDotSystem, e), Game.gve.Stop(), ControllerManager_1.ControllerManager.Tick(e), Game.fve.Start(), Game.Cve(EffectSystem_1.EffectSystem, e), Game.fve.Stop(), Game.pve.Start(), Game.Cve(TimeUtil_1.TimeUtil, e), Game.pve.Stop(), Game.pve.Start(), Game.Cve(AudioController_1.AudioController, e), Game.pve.Stop(), Game.pve.Start(), Game.Cve(AudioSystem_1.AudioSystem, e), Game.pve.Stop(), "Android" === cpp_1.KuroApplication.IniPlatformNameIncludeEditor() && Game.Cve(SoPatchStatic_1.SoPatchStatic, e), TickSystem_1.TickSystem.IsPaused || (Game.vve.Start(), Game.Cve(TickScoreController_1.TickScoreController, e), Game.vve.Stop()), ResourceSystem_1.ResourceSystem.UpdateDelayCallback()
+    Core_1.Core.ForbiddenTickPriority && !TickSystem_1.TickSystem.IsPaused && (VehiclePathMoveController_1.VehiclePathMoveController.TickPriority1(e), ComponentForceTickController_1.ComponentForceTickController.MoveTickPriority1(e)), TickSystem_1.TickSystem.IsPaused || UeTickManageDefine_1.UeTickManageDefine.EnabledNewSkelTickTiming || UeSkeletalTickManageComponent_1.UeSkeletalTickController.TickManagersStep1(e * MathUtils_1.MathUtils.MillisecondToSecond), Game.gve.Start(), Game.Cve(UiManager_1.UiManager, e), Game.Cve(UiSceneManager_1.UiSceneManager), Game.Cve(UiCameraAnimationManager_1.UiCameraAnimationManager, e), Game.Cve(RedDotSystem_1.RedDotSystem, e), Game.gve.Stop(), ControllerManager_1.ControllerManager.Tick(e), Game.fve.Start(), Game.Cve(EffectSystem_1.EffectSystem, e), Game.fve.Stop(), Game.pve.Start(), Game.Cve(TimeUtil_1.TimeUtil, e), Game.pve.Stop(), Game.pve.Start(), Game.Cve(AudioController_1.AudioController, e), Game.pve.Stop(), Game.pve.Start(), Game.Cve(AudioSystem_1.AudioSystem, e), Game.pve.Stop(), "Android" === cpp_1.KuroApplication.IniPlatformNameIncludeEditor() && Game.Cve(SoPatchStatic_1.SoPatchStatic, e), TickSystem_1.TickSystem.IsPaused || (Game.vve.Start(), Game.Cve(TickScoreController_1.TickScoreController, e), Game.vve.Stop()), ResourceSystem_1.ResourceSystem.UpdateDelayCallback()
 };
 Game.AfterTickPriority1 = e =>
 {

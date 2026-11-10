@@ -4,14 +4,14 @@ Object.defineProperty(exports, "__esModule",
     value: !0
 });
 exports.DeleteEntityBundleTool = void 0;
-const EditorObject_1 = require("../../../Common/Operation/EditorObject");
+const EditorObjectUid_1 = require("../../../Common/Operation/EditorObjectUid");
 EntityBundleManager_1 = require("../../../EditorCommon/EntityBundleManager");
 AiToolUtils_1 = require("../Shared/AiToolUtils");
 class DeleteEntityBundleTool
 {
     constructor(e, t)
     {
-        this.nsS = e;
+        this.tfS = e;
         this.Definition = {
             Name: "delete_entity_bundle",
             Description: "删除一个实体包（EntityBundle / Prefab）。优先使用 Uid，亦可显式传 BundleId。",
@@ -39,7 +39,7 @@ class DeleteEntityBundleTool
                 Description: "删除结果 { Uid, BundleId }"
             }
         };
-        this.ynS = t ?? EntityBundleManager_1.EntityBundleManager.Instance
+        this.fgS = t ?? EntityBundleManager_1.EntityBundleManager.Instance
     }
     Execute(e, t)
     {
@@ -47,15 +47,15 @@ class DeleteEntityBundleTool
         let i = void 0;
         if (void 0 !== r)
         {
-            var o = r.split("_");
-            o = parseInt(o[1] ?? "", 10);
-            Number.isFinite(o) && (i = o)
+            var d = r.split("_");
+            d = parseInt(d[1] ?? "", 10);
+            Number.isFinite(d) && (i = d)
         }
         else
         {
-            o = (0, AiToolUtils_1.parseOptionalNumber)(e.BundleId, "BundleId");
-            if (o.Error) return o.Error;
-            i = o.Value
+            d = (0, AiToolUtils_1.parseOptionalNumber)(e.BundleId, "BundleId");
+            if (d.Error) return d.Error;
+            i = d.Value
         }
         if (void 0 === i) return {
             Success: !1,
@@ -65,7 +65,7 @@ class DeleteEntityBundleTool
                 Message: "需要提供 Uid 或 BundleId"
             }
         };
-        if (!this.ynS.GetBundle(i)) return {
+        if (!this.fgS.GetBundle(i)) return {
             Success: !1,
             Error:
             {
@@ -75,7 +75,7 @@ class DeleteEntityBundleTool
         };
         try
         {
-            this.nsS.DeleteEntityBundle(i)
+            this.tfS.DeleteEntityBundle(i)
         }
         catch (e)
         {
@@ -88,7 +88,7 @@ class DeleteEntityBundleTool
                 }
             }
         }
-        e = r ?? (0, EditorObject_1.genPrefabUid)(i);
+        e = r ?? (0, EditorObjectUid_1.genPrefabUid)(i);
         return {
             Success: !0,
             Data:

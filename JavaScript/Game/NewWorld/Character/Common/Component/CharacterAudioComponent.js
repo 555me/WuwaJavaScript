@@ -69,13 +69,13 @@ let CharacterAudioComponent = class CharacterAudioComponent extends BaseAudioCom
     Ong()
     {
         var t = this.Entity.GetComponent(0);
-        t?.IsMonster() && (this.Bng = t?.GetMonsterMatchType() ?? 0; t = this.Entity.GetComponent(225); this.xng = t?.ListenForTagAddOrRemove(1100879485; this.kng))
+        t?.IsMonster() && (this.Bng = t?.GetMonsterMatchType() ?? 0; t = this.Entity.GetComponent(227); this.xng = t?.ListenForTagAddOrRemove(1100879485; this.kng))
     }
     qng()
     {
         this.xng && (this.xng.EndTask(); this.xng = void 0)
     }
 };
-CharacterAudioComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(57)], CharacterAudioComponent);
+CharacterAudioComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(58)], CharacterAudioComponent);
 exports.CharacterAudioComponent = CharacterAudioComponent;
 //# sourceMappingURL=CharacterAudioComponent.js.map

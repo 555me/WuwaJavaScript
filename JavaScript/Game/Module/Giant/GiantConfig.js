@@ -51,7 +51,7 @@ class GiantConfig
     {
         GiantConfig.kKm = void 0
     }
-    static PDy(t)
+    static iqy(t)
     {
         if (void 0 !== t && !StringUtils_1.StringUtils.IsNothing(t)) return t
     }
@@ -65,7 +65,7 @@ class GiantConfig
     }
     static GetGiantBodyActorClassPath()
     {
-        return GiantConfig.PDy(GiantConfig.Setting?.GiantActorClass?.ToAssetPathName())
+        return GiantConfig.iqy(GiantConfig.Setting?.GiantActorClass?.ToAssetPathName())
     }
     static GetGiantBodyTransform()
     {
@@ -135,7 +135,7 @@ class GiantConfig
     {
         var i = ModelManager_1.ModelManager.GiantModel;
         e = ModelManager_1.ModelManager.InventoryModel;
-        if (i.GetEcoStatus(t) === Protocol_1.Aki.Protocol.jMy.Proto_MaxStableValue) return !1;
+        if (i.GetEcoStatus(t) === Protocol_1.Aki.Protocol.Tby.Proto_MaxStableValue) return !1;
         var n = i.GetStableValue(t);
         let a = n;
         for (const r of GiantConfig.GetEcoItemIds(t)) i.GetItemLocked(r) || (a += GiantConfig.GetItemStableValue(r) * e.GetItemCountByConfigId(r));
@@ -144,7 +144,7 @@ class GiantConfig
     static HasNewAccessForEco(t)
     {
         const i = ModelManager_1.ModelManager.GiantModel;
-        return i.GetEcoStatus(t) !== Protocol_1.Aki.Protocol.jMy.Proto_MaxStableValue && GiantConfig.GetEcoItemAccessList(t).some(t => i.HasNewAccess(t.Id))
+        return i.GetEcoStatus(t) !== Protocol_1.Aki.Protocol.Tby.Proto_MaxStableValue && GiantConfig.GetEcoItemAccessList(t).some(t => i.HasNewAccess(t.Id))
     }
     static HasReachedUninteractedNode()
     {
@@ -166,7 +166,7 @@ class GiantConfig
     static IsActivityAllFinished()
     {
         const i = ModelManager_1.ModelManager.GiantModel;
-        return void 0 !== i && !![Protocol_1.Aki.Protocol.VMy.Proto_Fire, Protocol_1.Aki.Protocol.VMy.Proto_Water, Protocol_1.Aki.Protocol.VMy.Proto_Wood].every(t => i.GetEcoStatus(t) === Protocol_1.Aki.Protocol.jMy.Proto_MaxStableValue) && GiantConfig.GetTotalNodes().every(t => t.DropId <= 0 || i.GetRewardGot(t.Id))
+        return void 0 !== i && !![Protocol_1.Aki.Protocol.Eby.Proto_Fire, Protocol_1.Aki.Protocol.Eby.Proto_Water, Protocol_1.Aki.Protocol.Eby.Proto_Wood].every(t => i.GetEcoStatus(t) === Protocol_1.Aki.Protocol.Tby.Proto_MaxStableValue) && GiantConfig.GetTotalNodes().every(t => t.DropId <= 0 || i.GetRewardGot(t.Id))
     }
     static GetEcoUnlockConditionGroupId(t)
     {
@@ -228,17 +228,17 @@ class GiantConfig
     }
     static GetNodeInitAttitudeText()
     {
-        var t = GiantConfig.IrS(GiantConfig.Setting?.TextKeyGiantTotalNodeAttitude0);
+        var t = GiantConfig.cdS(GiantConfig.Setting?.TextKeyGiantTotalNodeAttitude0);
         return StringUtils_1.StringUtils.IsEmpty(t) ? "" : GiantConfig.ResolveLocalTextOrKey(t)
     }
     static GetNodeInitAssistText()
     {
-        var t = GiantConfig.IrS(GiantConfig.Setting?.TextKeyGiantTotalNodeAssist0);
+        var t = GiantConfig.cdS(GiantConfig.Setting?.TextKeyGiantTotalNodeAssist0);
         return StringUtils_1.StringUtils.IsEmpty(t) ? "" : GiantConfig.ResolveLocalTextOrKey(t)
     }
     static GetNodeAttitudeTipsTextByStage(t)
     {
-        t = GiantConfig.IrS(GiantConfig.Setting?.TipsKeyGiantNodeAttitudeByStage?.Get(t));
+        t = GiantConfig.cdS(GiantConfig.Setting?.TipsKeyGiantNodeAttitudeByStage?.Get(t));
         return StringUtils_1.StringUtils.IsEmpty(t) ? "" : GiantConfig.ResolveLocalTextOrKey(t)
     }
     static GetTotalNodeGoals()
@@ -261,67 +261,67 @@ class GiantConfig
     {
         return MapMarkByMarkId_1.configMapMarkByMarkId.GetConfig(t)?.ObjectType ?? 0
     }
-    static KXy()
+    static ysS()
     {
         return GiantEntrustAll_1.configGiantEntrustAll.GetConfigList()?.[0]
     }
     static GetCommissionQuestId()
     {
-        return GiantConfig.KXy()?.QuestId ?? 0
+        return GiantConfig.ysS()?.QuestId ?? 0
     }
     static GetCommissionUnlockConditionGroupId()
     {
-        return GiantConfig.KXy()?.UnlockCondition ?? 0
+        return GiantConfig.ysS()?.UnlockCondition ?? 0
     }
     static GetCommissionRewardItemId()
     {
-        return GiantConfig.KXy()?.ItemId ?? 0
+        return GiantConfig.ysS()?.ItemId ?? 0
     }
     static GetCommissionRewardItemId2()
     {
-        return GiantConfig.KXy()?.ItemId2 ?? 0
+        return GiantConfig.ysS()?.ItemId2 ?? 0
     }
     static GetCommissionProgressText()
     {
         var t;
-        i = GiantConfig.KXy();
+        i = GiantConfig.ysS();
         return void 0 === i || StringUtils_1.StringUtils.IsEmpty(i.EntrustDesc) ? "" : (t = GiantConfig.ResolveLocalTextOrKey(i.EntrustDesc), StringUtils_1.StringUtils.Format(t, i.AddValue.toString()))
     }
-    static IrS(t)
+    static cdS(t)
     {
         return void 0 === t || (t = t.toString(), StringUtils_1.StringUtils.IsNothing(t)) || "None" === t ? "" : t
     }
     static GetTipsKeyPreMainlineWholeLock()
     {
-        return GiantConfig.IrS(GiantConfig.Setting?.TipsKeyPreMainlineWholeLock)
+        return GiantConfig.cdS(GiantConfig.Setting?.TipsKeyPreMainlineWholeLock)
     }
     static GetTipsKeyHighQualityLock()
     {
-        return GiantConfig.IrS(GiantConfig.Setting?.TipsKeyHighQualityLock)
+        return GiantConfig.cdS(GiantConfig.Setting?.TipsKeyHighQualityLock)
     }
     static GetTipsKeyNoDeliverableItem()
     {
-        return GiantConfig.IrS(GiantConfig.Setting?.TipsKeyNoDeliverableItem)
+        return GiantConfig.cdS(GiantConfig.Setting?.TipsKeyNoDeliverableItem)
     }
     static GetTipsKeyEcoMaxLevel()
     {
-        return GiantConfig.IrS(GiantConfig.Setting?.TipsKeyEcoMaxLevel)
+        return GiantConfig.cdS(GiantConfig.Setting?.TipsKeyEcoMaxLevel)
     }
     static GetTipsKeyNodeLockedInteract()
     {
-        return GiantConfig.IrS(GiantConfig.Setting?.TipsKeyNodeLockedInteract)
+        return GiantConfig.cdS(GiantConfig.Setting?.TipsKeyNodeLockedInteract)
     }
     static GetTipsKeyNodePendingActivate()
     {
-        return GiantConfig.IrS(GiantConfig.Setting?.TipsKeyNodePendingActivate)
+        return GiantConfig.cdS(GiantConfig.Setting?.TipsKeyNodePendingActivate)
     }
     static GetTextKeyRewardTitleUpgrade()
     {
-        return GiantConfig.IrS(GiantConfig.Setting?.TextKeyRewardTitleUpgrade)
+        return GiantConfig.cdS(GiantConfig.Setting?.TextKeyRewardTitleUpgrade)
     }
     static GetTextKeyRewardTitleOffering()
     {
-        return GiantConfig.IrS(GiantConfig.Setting?.TextKeyRewardTitleOffering)
+        return GiantConfig.cdS(GiantConfig.Setting?.TextKeyRewardTitleOffering)
     }
     static GetRewardTitleOfferingText(t)
     {
@@ -331,27 +331,27 @@ class GiantConfig
     }
     static GetTextKeyTraitTitleUpgrade()
     {
-        return GiantConfig.IrS(GiantConfig.Setting?.TextKeyTraitTitleUpgrade)
+        return GiantConfig.cdS(GiantConfig.Setting?.TextKeyTraitTitleUpgrade)
     }
     static GetTextKeyTraitTitleMax()
     {
-        return GiantConfig.IrS(GiantConfig.Setting?.TextKeyTraitTitleMax)
+        return GiantConfig.cdS(GiantConfig.Setting?.TextKeyTraitTitleMax)
     }
     static GetTextKeyGoBtnNormal()
     {
-        return GiantConfig.IrS(GiantConfig.Setting?.TextKeyGoBtnNormal)
+        return GiantConfig.cdS(GiantConfig.Setting?.TextKeyGoBtnNormal)
     }
     static GetTextKeyGoBtnActive()
     {
-        return GiantConfig.IrS(GiantConfig.Setting?.TextKeyGoBtnActive)
+        return GiantConfig.cdS(GiantConfig.Setting?.TextKeyGoBtnActive)
     }
     static GetTextKeyCollectAutoSelect()
     {
-        return GiantConfig.IrS(GiantConfig.Setting?.TextKeyCollectAutoSelect)
+        return GiantConfig.cdS(GiantConfig.Setting?.TextKeyCollectAutoSelect)
     }
     static GetTextKeyCollectClearSelect()
     {
-        return GiantConfig.IrS(GiantConfig.Setting?.TextKeyCollectClearSelect)
+        return GiantConfig.cdS(GiantConfig.Setting?.TextKeyCollectClearSelect)
     }
 }(exports.GiantConfig = GiantConfig).kKm = void 0;
 //# sourceMappingURL=GiantConfig.js.map

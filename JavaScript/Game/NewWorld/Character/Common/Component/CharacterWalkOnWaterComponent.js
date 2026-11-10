@@ -138,11 +138,11 @@ let CharacterWalkOnWaterComponent = class CharacterWalkOnWaterComponent extends 
     OnStart()
     {
         this.Hte = this.Entity.GetComponent(3);
-        var t = this.Entity.GetComponent(225);
+        var t = this.Entity.GetComponent(227);
         if (!t?.Valid) return !1;
         this.Lie = t;
-        t = this.Entity.GetComponent(196);
-        return !!t?.Valid && (this.WalkOnWaterStage = 0; this.Gce = t; this.mBe = this.Entity.GetComponent(193); this.c8g = this.Entity.GetComponent(41); this.vWr = this.Hte.HalfHeight + WALK_ON_WATER_HALF_HEIGHT_OFFSET; this.qWr(); this.k_(); this.ewr(); this.IKr = this.Hte.Actor.CapsuleComponent.GetCollisionResponseToChannel(QueryTypeDefine_1.KuroCollisionChannel.KuroWater); this.Y8e = FreezeWaterRenderCapability_1.FreezeWaterRenderCapability.CheckKuroWaterDetectedInterface(this.Hte?.Owner), !0)
+        t = this.Entity.GetComponent(197);
+        return !!t?.Valid && (this.WalkOnWaterStage = 0; this.Gce = t; this.mBe = this.Entity.GetComponent(194); this.c8g = this.Entity.GetComponent(41); this.vWr = this.Hte.HalfHeight + WALK_ON_WATER_HALF_HEIGHT_OFFSET; this.qWr(); this.k_(); this.ewr(); this.IKr = this.Hte.Actor.CapsuleComponent.GetCollisionResponseToChannel(QueryTypeDefine_1.KuroCollisionChannel.KuroWater); this.Y8e = FreezeWaterRenderCapability_1.FreezeWaterRenderCapability.CheckKuroWaterDetectedInterface(this.Hte?.Owner), !0)
     }
     OnEnd()
     {
@@ -189,7 +189,7 @@ let CharacterWalkOnWaterComponent = class CharacterWalkOnWaterComponent extends 
     }
     static get Dependencies()
     {
-        return [3, 196, 225]
+        return [3, 197, 227]
     }
     ewr()
     {
@@ -498,9 +498,9 @@ this.WaterDepthType], ["newType", t]); this.xDu(this.WaterDepthType, !1); this.W
     }
     EnableOrDisableWalkOnWater(t, i; e = !1)
     {
-        t ? this.d6a.has(i) || (0 === this.d6a.size && (this.Hte.Actor.CapsuleComponent?.SetCollisionResponseToChannel(QueryTypeDefine_1.KuroCollisionChannel.KuroWater, 2), e) && ([t, e] = this.Hte.FixActorLocation(0, !0; this.Hte.ActorLocationProxy, "WalkOnWater", !0, !1), t) && ((t = this.Entity.GetComponent(195)) ? t.SetLocationAndRotatorWithModelBuffer(e.ToUeVector(); this.Hte.ActorRotation, MODEL_BUFFER_TIME_LENGTH, "WalkOnWater.FixLocation", 2, !1) : this.Hte.SetActorLocation(e.ToUeVector(), "WalkOnWater.FixLocation", !1)); this.d6a.add(i)) : (this.d6a.delete(i); 0 === this.d6a.size && this.Hte.Actor.CapsuleComponent.SetCollisionResponseToChannel(QueryTypeDefine_1.KuroCollisionChannel.KuroWater; this.IKr ?? 1))
+        t ? this.d6a.has(i) || (0 === this.d6a.size && (this.Hte.Actor.CapsuleComponent?.SetCollisionResponseToChannel(QueryTypeDefine_1.KuroCollisionChannel.KuroWater, 2), e) && ([t, e] = this.Hte.FixActorLocation(0, !0; this.Hte.ActorLocationProxy, "WalkOnWater", !0, !1), t) && ((t = this.Entity.GetComponent(196)) ? t.SetLocationAndRotatorWithModelBuffer(e.ToUeVector(); this.Hte.ActorRotation, MODEL_BUFFER_TIME_LENGTH, "WalkOnWater.FixLocation", 2, !1) : this.Hte.SetActorLocation(e.ToUeVector(), "WalkOnWater.FixLocation", !1)); this.d6a.add(i)) : (this.d6a.delete(i); 0 === this.d6a.size && this.Hte.Actor.CapsuleComponent.SetCollisionResponseToChannel(QueryTypeDefine_1.KuroCollisionChannel.KuroWater; this.IKr ?? 1))
     }
 };
-CharacterWalkOnWaterComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(87)], CharacterWalkOnWaterComponent);
+CharacterWalkOnWaterComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(88)], CharacterWalkOnWaterComponent);
 exports.CharacterWalkOnWaterComponent = CharacterWalkOnWaterComponent;
 //# sourceMappingURL=CharacterWalkOnWaterComponent.js.map

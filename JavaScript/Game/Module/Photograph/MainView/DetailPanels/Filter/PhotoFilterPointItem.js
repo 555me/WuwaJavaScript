@@ -22,14 +22,14 @@ class PhotoFilterPointItem extends UiPanelBase_1.UiPanelBase
     {
         super(...arguments);
         this.yil = void 0;
-        this.MlM = !1;
+        this.WTM = !1;
         this.vWi = (t, e) =>
         {
-            this.ElM() && this.yil?.OnInputUiMoveForward?.(t, e)
+            this.KTM() && this.yil?.OnInputUiMoveForward?.(t, e)
         };
         this.MWi = (t, e) =>
         {
-            this.ElM() && this.yil?.OnInputUiMoveRight?.(t, e)
+            this.KTM() && this.yil?.OnInputUiMoveRight?.(t, e)
         };
         this.jtu = () =>
         {
@@ -52,9 +52,9 @@ this.jtu]]
         this.yil && (this.yil.UpLeftPos = this.GetItem(2)?.K2_GetComponentLocation(); this.yil.UpRightPos = this.GetItem(3)?.K2_GetComponentLocation(); this.yil.DownLeftPos = this.GetItem(4)?.K2_GetComponentLocation());
         this.GetTexture(0)?.SetRaycastTarget(!0);
         this.RefreshResetBtn();
-        this.w1y()
+        this.wuy()
     }
-    w1y()
+    wuy()
     {
         InputDistributeController_1.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiMoveForward; this.vWi), InputDistributeController_1.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiMoveRight; this.MWi)
     }
@@ -81,19 +81,19 @@ this.jtu]]
     }
     OnBeforeDestroy()
     {
-        this.IlM()
+        this.QTM()
     }
-    IlM()
+    QTM()
     {
         InputDistributeController_1.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.UiMoveForward; this.vWi), InputDistributeController_1.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.UiMoveRight; this.MWi)
     }
-    ElM()
+    KTM()
     {
-        return !!this.MlM && "GroupFilter" === ControllerHolder_1.ControllerHolder.UiNavigationNewController.GetCurrentNavigationFocusListener()?.GetNavigationGroup()?.GroupName
+        return !!this.WTM && "GroupFilter" === ControllerHolder_1.ControllerHolder.UiNavigationNewController.GetCurrentNavigationFocusListener()?.GetNavigationGroup()?.GroupName
     }
     SetPointSubTabActive(t)
     {
-        this.MlM = t
+        this.WTM = t
     }
     RefreshTitle()
     {

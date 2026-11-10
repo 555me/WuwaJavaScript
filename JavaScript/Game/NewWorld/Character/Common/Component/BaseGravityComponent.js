@@ -31,7 +31,7 @@ let BaseGravityComponent = class BaseGravityComponent extends EntityComponent_1.
     }
     OnStart()
     {
-        return this.MoveComp = this.Entity.GetComponent(50);
+        return this.MoveComp = this.Entity.GetComponent(51);
         this.MoveComp || Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 4, "[BaseGravityComponent] BaseMoveComponent not found");
         this.InitGravityDirect(), !0
     }
@@ -97,13 +97,13 @@ let BaseGravityComponent = class BaseGravityComponent extends EntityComponent_1.
     }
     WTv()
     {
-        var t = this.Entity.GetComponent(225);
+        var t = this.Entity.GetComponent(227);
         if (t)
             for (const e of FORBID_ROTATE_TAG_IDS)
                 if (t.HasTag(e)) return !0;
         return !1
     }
 };
-BaseGravityComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(51)], BaseGravityComponent);
+BaseGravityComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(52)], BaseGravityComponent);
 exports.BaseGravityComponent = BaseGravityComponent;
 //# sourceMappingURL=BaseGravityComponent.js.map

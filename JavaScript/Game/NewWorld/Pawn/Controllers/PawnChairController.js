@@ -19,7 +19,7 @@ class SubEntityInteractLogicController
         this.InteractComp = void 0;
         this.CreatureDataComp = t;
         this.Entity = t.Entity;
-        this.InteractComp = this.Entity.GetComponent(217)?.GetInteractController()
+        this.InteractComp = this.Entity.GetComponent(219)?.GetInteractController()
     }
     Possess(t; r = 0)
     {
@@ -107,17 +107,17 @@ this.mrr.CreatureData.GetPbDataId()]);
     }
     ResetCollision()
     {
-        this.Entity.GetComponent(222) && this.drr(!1)
+        this.Entity.GetComponent(224) && this.drr(!1)
     }
     IgnoreCollision()
     {
-        this.Entity.GetComponent(222) && this.drr(!0)
+        this.Entity.GetComponent(224) && this.drr(!0)
     }
     IsSceneInteractionLoadCompleted()
     {
         var t;
-        r = this.Entity.GetComponent(222);
-        return !(!r || !r.GetIsSceneInteractionLoadCompleted() || (t = this.CreatureDataComp.GetPbDataId(), (t = ModelManager_1.ModelManager.CreatureModel.GetOwnerEntity(t)) ? !(t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t))?.Valid || (this.mrr = t.Entity.GetComponent(222), !this.mrr) || !this.mrr.GetIsSceneInteractionLoadCompleted() : (this.mrr = r, 0)))
+        r = this.Entity.GetComponent(224);
+        return !(!r || !r.GetIsSceneInteractionLoadCompleted() || (t = this.CreatureDataComp.GetPbDataId(), (t = ModelManager_1.ModelManager.CreatureModel.GetOwnerEntity(t)) ? !(t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t))?.Valid || (this.mrr = t.Entity.GetComponent(224), !this.mrr) || !this.mrr.GetIsSceneInteractionLoadCompleted() : (this.mrr = r, 0)))
     }
 }
 exports.PawnChairController = PawnChairController;

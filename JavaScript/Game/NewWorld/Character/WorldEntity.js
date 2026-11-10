@@ -43,17 +43,17 @@ class WorldEntity extends Entity_1.Entity
                 return GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsAlwaysTickHotFixConfig
             }
             if (n.IsLowFrequencyUpdateStrategy()) return GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsStabilizeLowEntityGroupConfig;
-            var i = t.GetComponent(145);
-            l = t.GetComponent(313);
+            var i = t.GetComponent(146);
+            l = t.GetComponent(315);
             if (i && l) return GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsMoveSceneItemEntityConfig;
-            l = t.GetComponent(359);
+            l = t.GetComponent(361);
             if (i && l) return GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsMoveSceneItemEntityConfig;
             i = n.GetBaseInfo();
             i && void 0 !== i.Category.MonsterMatchType && (a = i?.Category.MonsterMatchType)
         }
         switch (r)
         {
-            case Protocol_1.Aki.Protocol.kks.Proto_Player:
+            case Protocol_1.Aki.Protocol.kks.zAS:
             case Protocol_1.Aki.Protocol.kks.Proto_PlayerEntity:
                 return GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsPlayerAlwaysTickConfig;
             case Protocol_1.Aki.Protocol.kks.Proto_Vision:
@@ -65,10 +65,10 @@ class WorldEntity extends Entity_1.Entity
                 if (t instanceof WorldEntity)
                 {
                     if (0 < o) return 652000002 === t.GetComponent(0).GetPbDataId() ? GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsBossEntityGroupConfig : GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsPlayerAlwaysTickConfig;
-                    if (t.GetComponent(243)) return GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsPlayerAlwaysTickConfig
+                    if (t.GetComponent(245)) return GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsPlayerAlwaysTickConfig
                 }
                 return 2 <= a ? GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsBossEntityGroupConfig : GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsCharacterEntityGroupConfig;
-            case Protocol_1.Aki.Protocol.kks.Proto_Npc:
+            case Protocol_1.Aki.Protocol.kks.sDS:
                 return 2 === e ? GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsCharacterEntityGroupConfig : 1 === e ? GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsSimpleNpcEntityGroupConfig : GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsNormalNpcEntityGroupConfig;
             case Protocol_1.Aki.Protocol.kks.Proto_Animal:
                 return GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsCharacterEntityGroupConfig;
@@ -79,7 +79,7 @@ class WorldEntity extends Entity_1.Entity
     static opC(t)
     {
         var r = t.GetComponent(0)?.GetTemplateId();
-        return 14750008 === r || 34900001 === r || 122900013 === r || 143000034 === r || 36000062 === r || 21750003 === r || 40750019 === r || 40850005 === r || !(!(r = t.GetComponent(93)) || !r.PullCollectionWithProgress)
+        return 14750008 === r || 34900001 === r || 122900013 === r || 143000034 === r || 36000062 === r || 21750003 === r || 40750019 === r || 40850005 === r || !(!(r = t.GetComponent(94)) || !r.PullCollectionWithProgress)
     }
     OnRespawn(t)
     {

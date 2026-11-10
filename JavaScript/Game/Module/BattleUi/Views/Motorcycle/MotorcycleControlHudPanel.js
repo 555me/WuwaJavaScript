@@ -233,7 +233,7 @@ e.Get(1).WheelSpeed.toFixed(2)], ["radius0", o.FrontWheelShape.Radius.toFixed(2)
     {
         var t = ModelManager_1.ModelManager.BattleUiModel.MotorcycleData;
         this.rtf = t.MotorcycleEntityHandle;
-        this.rtf?.Valid ? (this.Ggm = this.rtf.Entity.GetComponent(255); this.IbC(); t = this.rtf.Entity.GetComponent(225); this.MbC = t.ListenForTagAddOrRemove(-1809415382, (t, i) =>
+        this.rtf?.Valid ? (this.Ggm = this.rtf.Entity.GetComponent(257); this.IbC(); t = this.rtf.Entity.GetComponent(227); this.MbC = t.ListenForTagAddOrRemove(-1809415382, (t, i) =>
         {
             this.EbC = i;
             this.r3f?.SetSoarMode(i)

@@ -69,7 +69,7 @@ class DangoBrawlMainView extends UiViewBase_1.UiViewBase
         };
         this.x3v = () =>
         {
-            this.nQv.IsAllNormalLevelPassed() ? this.A3v(() =>
+            this.oQv.IsAllNormalLevelPassed() ? this.A3v(() =>
             {
                 UiManager_1.UiManager.OpenView("DangoBrawlLevelView", Object.assign(new DangoBrawlInterface_1.DangoBrawlLevelViewOpenData,
                 {
@@ -86,7 +86,7 @@ class DangoBrawlMainView extends UiViewBase_1.UiViewBase
     {
         return ActivityControllerHolder_1.ActivityControllerHolder.ActivityDangoBrawlController.MyActivityData
     }
-    get nQv()
+    get oQv()
     {
         return this.CNe.GetOutGameData()
     }
@@ -138,16 +138,16 @@ this.P3v.CreateThenShowByActorAsync(this.GetButton(10).GetOwner())]);
     B3v()
     {
         var t, i;
-        void 0 === this.CNe || (t = (i = this.nQv.GetLevelProgress(!0))[0] >= i[1]; this.GetText(2)?.SetText(i[0] + "/" + i[1]); i = this.nQv.GetLevelProgress(!1); this.GetButton(4)?.SetSelfInteractive(t); this.GetItem(7)?.SetUIActive(!t); this.GetText(5)?.SetText(i[0] + "/" + i[1]), t) || this.UiViewSequence?.PlaySequence("Lock")
+        void 0 === this.CNe || (t = (i = this.oQv.GetLevelProgress(!0))[0] >= i[1]; this.GetText(2)?.SetText(i[0] + "/" + i[1]); i = this.oQv.GetLevelProgress(!1); this.GetButton(4)?.SetSelfInteractive(t); this.GetItem(7)?.SetUIActive(!t); this.GetText(5)?.SetText(i[0] + "/" + i[1]), t) || this.UiViewSequence?.PlaySequence("Lock")
     }
     D3v()
     {
         var t;
-        void 0 !== this.CNe && (t = this.nQv.GetTaskProgress(); this.c3v?.SetProgressText(DangoBrawlDefine_1.EDangoBrawlTextKey.ActShopNumFormat; this.nQv.GetShopCoinCost()); this.b3v?.SetProgressText(t[0] + "/" + t[1]); this.P3v?.SetButtonState(); this.uXg?.SetButtonState())
+        void 0 !== this.CNe && (t = this.oQv.GetTaskProgress(); this.c3v?.SetProgressText(DangoBrawlDefine_1.EDangoBrawlTextKey.ActShopNumFormat; this.oQv.GetShopCoinCost()); this.b3v?.SetProgressText(t[0] + "/" + t[1]); this.P3v?.SetButtonState(); this.uXg?.SetButtonState())
     }
     Bs0()
     {
-        var t = this.nQv.HasSaveData();
+        var t = this.oQv.HasSaveData();
         this.lqe?.SetCaptionStateActive(!0);
         this.lqe?.SetCaptionStateTip(t ? "Kurotato_Has_Archive" : "Kurotato_Can_Archive");
         this.lqe?.SetCaptionChangeColor(t)
@@ -163,7 +163,7 @@ this.P3v.CreateThenShowByActorAsync(this.GetButton(10).GetOwner())]);
     }
     A3v(t)
     {
-        var i = this.nQv.GetSaveData();
+        var i = this.oQv.GetSaveData();
         if (void 0 !== i && 0 < i.LevelId)
         {
             const o = i.LevelId;
@@ -171,11 +171,11 @@ this.P3v.CreateThenShowByActorAsync(this.GetButton(10).GetOwner())]);
             var e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(538),
                 [r, n] = (e.IsEscViewTriggerCallBack = !1, e.FunctionMap.set(1, () =>
                 {
-                    this.nQv.SetIsEnterSave(!1), t()
+                    this.oQv.SetIsEnterSave(!1), t()
                 }), e.FunctionMap.set(2, () =>
                 {
-                    this.nQv.SetIsEnterSave(!0), ActivityControllerHolder_1.ActivityControllerHolder.ActivityDangoBrawlController.RequestEnterInstanceDungeon(o, !0, s)
-                }); this.nQv.GetLevelModeInfo(o));
+                    this.oQv.SetIsEnterSave(!0), ActivityControllerHolder_1.ActivityControllerHolder.ActivityDangoBrawlController.RequestEnterInstanceDungeon(o, !0, s)
+                }); this.oQv.GetLevelModeInfo(o));
             e.SetTextArgs(r, n.toString(), i.RoundNum.toString()), void ConfirmBoxController_1.ConfirmBoxController.ShowConfirmBoxNew(e)
         }
         else t()

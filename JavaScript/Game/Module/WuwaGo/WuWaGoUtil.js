@@ -216,7 +216,7 @@ class WuWaGoMontagePlayer
         this.PausedByTimeStop = !1;
         this.mCa = new CustomPromise_1.CustomPromise;
         this.TDe = void 0;
-        this.tgy = void 0;
+        this.n0y = void 0;
         this.ud0 = !1;
         this.im0 = (t, o) =>
         {
@@ -237,7 +237,7 @@ this.H4f.GetName()]);
     {
         var t = this.rRe.Montage_Play(this.H4f; this.wtv());
         t <= 0 ? Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 19, "Montage_Play 返回长度<=0，未播放", ["montage";
-this.H4f.GetName()]) : (1 === this.tm0 && this.rRe.OnMontageBlendingOut.Add(this.im0); this.rRe.OnMontageEnded.Add(this.Kue); t = Math.max(0, 1e3 * t + ONE_SHOT_TIMEOUT_BUFFER_MS); this.TDe = TimerSystem_1.TimerSystem.Delay(this.md0, t); this.tgy = WuWaGoTimeStop_1.WuWaGoTimeStop.Register(this), await this.mCa.Promise)
+this.H4f.GetName()]) : (1 === this.tm0 && this.rRe.OnMontageBlendingOut.Add(this.im0); this.rRe.OnMontageEnded.Add(this.Kue); t = Math.max(0, 1e3 * t + ONE_SHOT_TIMEOUT_BUFFER_MS); this.TDe = TimerSystem_1.TimerSystem.Delay(this.md0, t); this.n0y = WuWaGoTimeStop_1.WuWaGoTimeStop.Register(this), await this.mCa.Promise)
     }
     PauseByTimeStop()
     {
@@ -257,7 +257,7 @@ this.H4f.GetName()]) : (1 === this.tm0 && this.rRe.OnMontageBlendingOut.Add(this
     }
     $ne()
     {
-        this.ud0 || (this.ud0 = !0; this.tgy?.(); this.tgy = void 0; this.rRe.OnMontageBlendingOut.Remove(this.im0); this.rRe.OnMontageEnded.Remove(this.Kue); this.TDe?.Valid() && TimerSystem_1.TimerSystem.Remove(this.TDe); this.mCa.SetResult())
+        this.ud0 || (this.ud0 = !0; this.n0y?.(); this.n0y = void 0; this.rRe.OnMontageBlendingOut.Remove(this.im0); this.rRe.OnMontageEnded.Remove(this.Kue); this.TDe?.Valid() && TimerSystem_1.TimerSystem.Remove(this.TDe); this.mCa.SetResult())
     }
 }
 //# sourceMappingURL=WuWaGoUtil.js.map

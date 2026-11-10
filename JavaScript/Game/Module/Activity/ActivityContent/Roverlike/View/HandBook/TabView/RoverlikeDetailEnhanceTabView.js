@@ -21,16 +21,16 @@ class RoverlikeDetailEnhanceTabView extends UiTabViewBase_1.UiTabViewBase
     {
         super(...arguments);
         this._Uv = void 0;
-        this.y2y = void 0;
-        this.Usy = void 0;
-        this.xsy = void 0;
+        this.p5y = void 0;
+        this.Vhy = void 0;
+        this.Hhy = void 0;
         this.Scg = [];
         this.RNo = -1;
         this.xlh = (e, t) =>
         {
-            t !== this.RNo && this.Rsy(t)
+            t !== this.RNo && this.Bhy(t)
         };
-        this.wsy = (e, t) => t === this.RNo
+        this.khy = (e, t) => t === this.RNo
     }
     OnRegisterComponent()
     {
@@ -39,9 +39,9 @@ class RoverlikeDetailEnhanceTabView extends UiTabViewBase_1.UiTabViewBase
     async OnBeforeStartAsync()
     {
         var e = [];
-        e = (this.Usy = new RoverlikeReinforcementCardItem_1.RoverlikeReinforcementCardItem, e.push(this.Usy.CreateThenShowByActorAsync(this.GetItem(6).GetOwner())); this.xsy = new RoverlikePropCardItem_1.RoverlikePropCardItem, e.push(this.xsy.CreateThenShowByActorAsync(this.GetItem(5).GetOwner())), await Promise.all(e); this.GetMultiTemplateScrollViewComponent(0));
+        e = (this.Vhy = new RoverlikeReinforcementCardItem_1.RoverlikeReinforcementCardItem, e.push(this.Vhy.CreateThenShowByActorAsync(this.GetItem(6).GetOwner())); this.Hhy = new RoverlikePropCardItem_1.RoverlikePropCardItem, e.push(this.Hhy.CreateThenShowByActorAsync(this.GetItem(5).GetOwner())), await Promise.all(e); this.GetMultiTemplateScrollViewComponent(0));
         e = (this._Uv = new MultiTemplateScrollView_1.MultiTemplateScrollView(e); e.GetContent());
-        this.y2y = e?.GetComponentByClass(UE.UIInturnAnimController.StaticClass())
+        this.p5y = e?.GetComponentByClass(UE.UIInturnAnimController.StaticClass())
     }
     OnStart()
     {
@@ -54,7 +54,7 @@ class RoverlikeDetailEnhanceTabView extends UiTabViewBase_1.UiTabViewBase
     }
     OnBeforeDestroy()
     {
-        this.y2y = void 0
+        this.p5y = void 0
     }
     d4e()
     {
@@ -64,26 +64,26 @@ class RoverlikeDetailEnhanceTabView extends UiTabViewBase_1.UiTabViewBase
         t = ModelManager_1.ModelManager.RoverlikeModel.InstanceData?.GetItemList() ?? [];
         RoverlikeInstanceData_1.RoverlikeInstanceData.SortGainEntryList(e), RoverlikeInstanceData_1.RoverlikeInstanceData.SortGainEntryList(t);
         let i = -1;
-        if (this.Lsy("RoverRogue_SystemShow_Enhance"), 0 < e.length)
+        if (this.Ghy("RoverRogue_SystemShow_Enhance"), 0 < e.length)
             for (const o of e)
             {
-                var r = this.bsy(o);
+                var r = this.qhy(o);
                 i < 0 && (i = r)
             }
-        else this.Asy("RoverRogue_EnhanceNotGet");
-        if (this.Lsy("RoverRogue_SystemShow_Item"), 0 < t.length)
+        else this.Fhy("RoverRogue_EnhanceNotGet");
+        if (this.Ghy("RoverRogue_SystemShow_Item"), 0 < t.length)
             for (const a of t)
             {
-                var s = this.bsy(a);
+                var s = this.qhy(a);
                 i < 0 && (i = s)
             }
-        else this.Asy("RoverRogue_ItemNotGet");
+        else this.Fhy("RoverRogue_ItemNotGet");
         e = new MultiTemplateScrollView_1.MultiTemplateScrollViewRefreshContext(this.Scg);
         e.ScrollToGridIndex = 0;
         this._Uv.RefreshByData(e);
-        this.y2y?.Play("", -1, !0), 0 <= i ? this.Rsy(i) : this.Dsy()
+        this.p5y?.Play("", -1, !0), 0 <= i ? this.Bhy(i) : this.Nhy()
     }
-    Lsy(e)
+    Ghy(e)
     {
         var t = new RoverlikeCollectTitleItem_1.RoverlikeCollectTitleTemplateData;
         t.Data = {
@@ -91,16 +91,16 @@ class RoverlikeDetailEnhanceTabView extends UiTabViewBase_1.UiTabViewBase
         };
         this.Scg.push(t)
     }
-    bsy(e)
+    qhy(e)
     {
         var t = new RoverlikeEntryGridItem_1.RoverlikeEntryGridItemTemplateData;
         return t.Data = e;
         t.OnClickCb = this.xlh;
-        t.IsSelected = this.wsy;
+        t.IsSelected = this.khy;
         this.Scg.push(t);
         this.Scg.length - 1
     }
-    Asy(e)
+    Fhy(e)
     {
         var t = new RoverlikeCollectEmptyItem_1.RoverlikeCollectEmptyItemTemplateData;
         t.Data = {
@@ -108,7 +108,7 @@ class RoverlikeDetailEnhanceTabView extends UiTabViewBase_1.UiTabViewBase
         };
         this.Scg.push(t)
     }
-    Rsy(e)
+    Bhy(e)
     {
         var t = this.RNo;
         i = (this.RNo = e, 0 <= t && t !== e && this._Uv.RefreshProxyDirectly(t); this._Uv.RefreshProxyDirectly(e); this.Scg[e].Data);
@@ -124,13 +124,13 @@ class RoverlikeDetailEnhanceTabView extends UiTabViewBase_1.UiTabViewBase
             ConfigId: e.ConfigId,
             IncId: e.IncId,
             AllowToggleInteract: !1
-        }; this.Usy?.Refresh(t, !1, 0)) : (t = {
+        }; this.Vhy?.Refresh(t, !1, 0)) : (t = {
             ConfigId: e.ConfigId,
             IsInGame: !0,
             IncId: e.IncId
-        }; this.xsy?.Refresh(t, !1, 0))
+        }; this.Hhy?.Refresh(t, !1, 0))
     }
-    Dsy()
+    Nhy()
     {
         this.GetItem(6)?.SetUIActive(!1);
         this.GetItem(5)?.SetUIActive(!1);

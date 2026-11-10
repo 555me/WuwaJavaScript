@@ -30,8 +30,8 @@ class RoverlikeRoleSelectTitlePanel extends UiPanelBase_1.UiPanelBase
     constructor()
     {
         super(...arguments);
-        this.EBy = void 0;
-        this.IBy = void 0
+        this.R3y = void 0;
+        this.w3y = void 0
     }
     OnRegisterComponent()
     {
@@ -39,14 +39,14 @@ class RoverlikeRoleSelectTitlePanel extends UiPanelBase_1.UiPanelBase
     }
     async OnBeforeStartAsync()
     {
-        this.EBy = new RoverlikeRoleEelmentTagPanel;
-        this.IBy = new RoverlikeRoleEelmentTagPanel, await Promise.all([this.EBy.CreateThenShowByActorAsync(this.GetItem(3).GetOwner());
-this.IBy.CreateThenShowByActorAsync(this.GetItem(4).GetOwner())])
+        this.R3y = new RoverlikeRoleEelmentTagPanel;
+        this.w3y = new RoverlikeRoleEelmentTagPanel, await Promise.all([this.R3y.CreateThenShowByActorAsync(this.GetItem(3).GetOwner());
+this.w3y.CreateThenShowByActorAsync(this.GetItem(4).GetOwner())])
     }
     OnBeforeDestroy()
     {
-        this.EBy = void 0;
-        this.IBy = void 0
+        this.R3y = void 0;
+        this.w3y = void 0
     }
     RefreshElement(e, t)
     {
@@ -54,14 +54,14 @@ this.IBy.CreateThenShowByActorAsync(this.GetItem(4).GetOwner())])
         this.GetSprite(2)?.SetUIActive(!e);
         var i = this.GetText(0);
         i = (i && (t?.Element ? LguiUtil_1.LguiUtil.SetLocalTextNew(i, t.Element) : i.SetText(""); 1 === t.Id ? i.useChangeColor = !1 : i.useChangeColor = !0), t ? Array.from(t.Tag.entries()) : []);
-        t = e ? this.EBy : this.IBy;
-        s = e ? this.IBy : this.EBy;
-        this.TBy(t, i[0]);
-        this.TBy(s, i[1]);
+        t = e ? this.R3y : this.w3y;
+        s = e ? this.w3y : this.R3y;
+        this.L3y(t, i[0]);
+        this.L3y(s, i[1]);
         this.GetItem(3)?.SetUIActive(e);
         this.GetItem(4)?.SetUIActive(!e)
     }
-    TBy(e, t)
+    L3y(e, t)
     {
         e && (t ? (e.SetActive(!0), e.Refresh(t[0], t[1])) : e.SetActive(!1))
     }

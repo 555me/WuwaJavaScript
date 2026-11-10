@@ -70,7 +70,7 @@ class LoginOfficialView extends UiTickViewBase_1.UiTickViewBase
                 this.klv = !1
             }))
         };
-        this.P$y = !1;
+        this.piS = !1;
         this.HEi = () =>
         {
             this.klv || UiManager_1.UiManager.IsViewShow("MenuViewPopView") || this.qMi(!0)
@@ -281,7 +281,7 @@ this.OTf]); this.OTf || this.YOf(); this.qlv())
     OnTick(e)
     {
         var i, o;
-        this.Glv() !== this.P$y && this.qlv();
+        this.Glv() !== this.piS && this.qlv();
         this.OTf && (o = ModelManager_1.ModelManager.SubPackageDownLoadModel.GetSubPackageCurrentHaveDownLoadSpace(SubPackageDefine_1.KEY_SUBPACKAGE_ID); i = ModelManager_1.ModelManager.SubPackageDownLoadModel.GetSubPackageCurrentTotalSpace(SubPackageDefine_1.KEY_SUBPACKAGE_ID); o = Number(o) / Number(i); this.GetSprite(23).SetFillAmount(o); this.GetText(25).SetText(ModelManager_1.ModelManager.SubPackageDownLoadModel.ByteConverter(ModelManager_1.ModelManager.SubPackageDownLoadModel.GetSubPackageDownLoadSpeed()) + "/s"); this.GetText(26).SetText(ModelManager_1.ModelManager.SubPackageDownLoadModel.GetKeyPackageDownLoadingFileName()); this.GetText(24).SetText(Math.floor(100 * o) + "%"))
     }
     Glv()
@@ -295,7 +295,7 @@ this.OTf]); this.OTf || this.YOf(); this.qlv())
     {
         var e;
         i = this.GetButton(27);
-        i && (e = this.Glv(); this.P$y = e; i.SetSelfInteractive(e), i.RootUIComp.SetAlpha(e ? 1 : .5))
+        i && (e = this.Glv(); this.piS = e; i.SetSelfInteractive(e), i.RootUIComp.SetAlpha(e ? 1 : .5))
     }
     _Si()
     {

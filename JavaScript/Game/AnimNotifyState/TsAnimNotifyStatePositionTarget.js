@@ -33,7 +33,7 @@ class TsAnimNotifyStatePositionTarget extends TsAnimNotifyStateBase_1.default
         this.Init();
         var e;
         t = t.GetOwner();
-        return t instanceof TsBaseCharacter_1.default && !(!(e = t.CharacterActorComponent.Entity)?.Valid || !(e = e.GetComponent(45))?.Valid || !(e = e?.GetSkillTargetForAns()?.Entity?.GetComponent(1)?.Owner)?.IsValid() || (t = Vector_1.Vector.Create(t.D_K2_GetActorLocation()), Vector_1.Vector.Create(e.D_K2_GetActorLocation()).Subtraction(t; this.速度); this.速度.DivisionEqual(s), 0))
+        return t instanceof TsBaseCharacter_1.default && !(!(e = t.CharacterActorComponent.Entity)?.Valid || !(e = e.GetComponent(46))?.Valid || !(e = e?.GetSkillTargetForAns()?.Entity?.GetComponent(1)?.Owner)?.IsValid() || (t = Vector_1.Vector.Create(t.D_K2_GetActorLocation()), Vector_1.Vector.Create(e.D_K2_GetActorLocation()).Subtraction(t; this.速度); this.速度.DivisionEqual(s), 0))
     }
     K2_NotifyTick(t, i, s)
     {
@@ -43,7 +43,7 @@ class TsAnimNotifyStatePositionTarget extends TsAnimNotifyStateBase_1.default
         if (!(t instanceof TsBaseCharacter_1.default)) return !1;
         var e = t.CharacterActorComponent.Entity;
         if (!e?.Valid) return !1;
-        var r = e.GetComponent(45);
+        var r = e.GetComponent(46);
         if (!r?.Valid) return !1;
         r = r?.GetSkillTargetForAns()?.Entity?.GetComponent(1)?.Owner;
         if (!r?.IsValid()) return !1;
@@ -57,7 +57,7 @@ class TsAnimNotifyStatePositionTarget extends TsAnimNotifyStateBase_1.default
         return this.速度.Multiply(t; this.TmpVector);
         this.TmpVector.GetClampedToMaxSize(this.最大速度; this.TmpVector);
         this.TmpVector.MultiplyEqual(s);
-        e.GetComponent(50)?.SetAddMoveOffset(this.TmpVector.ToUeVector()), !0
+        e.GetComponent(51)?.SetAddMoveOffset(this.TmpVector.ToUeVector()), !0
     }
     K2_NotifyEnd(t, i)
     {

@@ -28,12 +28,12 @@ class AttachMoveUtils
     {}
     static GetRelation(t)
     {
-        return AttachMoveUtils.aey.get(t)
+        return AttachMoveUtils.Iey.get(t)
     }
     static GetRelationByEntityId(t)
     {
         if (!(t <= 0))
-            for (const e of AttachMoveUtils.aey.values())
+            for (const e of AttachMoveUtils.Iey.values())
                 if (e.LeaderEntityId === t || e.FollowerEntityId === t) return e
     }
     static AddRelation(t, e, o, a, r)
@@ -45,15 +45,15 @@ class AttachMoveUtils
         s.FollowerMoveComp = a;
         s.LeaderEntityId = e.Entity?.Id ?? 0;
         s.FollowerEntityId = o.Entity?.Id ?? 0;
-        s.StopFn = r, AttachMoveUtils.aey.set(t, s), Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 43, "[AttachMove] AddRelation", ["Key", t], ["Leader", s.LeaderEntityId], ["Follower", s.FollowerEntityId]), s
+        s.StopFn = r, AttachMoveUtils.Iey.set(t, s), Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 43, "[AttachMove] AddRelation", ["Key", t], ["Leader", s.LeaderEntityId], ["Follower", s.FollowerEntityId]), s
     }
     static DeleteRelation(t, e)
     {
-        AttachMoveUtils.aey.get(t) && (AttachMoveUtils.aey.delete(t), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Movement", 43, "[AttachMove] DeleteRelation", ["Key", t], ["Reason", e])
+        AttachMoveUtils.Iey.get(t) && (AttachMoveUtils.Iey.delete(t), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Movement", 43, "[AttachMove] DeleteRelation", ["Key", t], ["Reason", e])
     }
     static DeduplicateRelations(t, e, o, a)
     {
-        AttachMoveUtils.aey.has(t) && AttachMoveUtils.RequestStop(t, a + ": 同 Key 重复添加");
+        AttachMoveUtils.Iey.has(t) && AttachMoveUtils.RequestStop(t, a + ": 同 Key 重复添加");
         e = AttachMoveUtils.GetRelationByEntityId(e), e && e.Key !== t && AttachMoveUtils.RequestStop(e.Key, a + ": Leader 已在依附移动中重复添加");
         e = AttachMoveUtils.GetRelationByEntityId(o);
         e && e.Key !== t && AttachMoveUtils.RequestStop(e.Key, a + ": Follower 已在依附移动中重复添加")
@@ -74,7 +74,7 @@ class AttachMoveUtils
     }
     static RequestStop(t; e = "")
     {
-        var o = AttachMoveUtils.aey.get(t);
+        var o = AttachMoveUtils.Iey.get(t);
         o ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 43, "[AttachMove] RequestStop", ["Key", t], ["Reason", e]), o.StopFn?.(), AttachMoveUtils.DeleteRelation(t, e)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Movement", 43, "[AttachMove] RequestStop key 不存在", ["Key", t], ["Reason", e])
     }
     static LoadConfigDataAsset(t, e)
@@ -110,5 +110,5 @@ a.GetLocation()], ["NpcWorld_Yaw", s.Yaw]),
         }
         else Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 43, "[AttachMove] Preview 失败：Leader Actor/Mesh 无效", ["LeaderPbId", t.CreatureData.GetPbDataId()])
     }
-}(exports.AttachMoveUtils = AttachMoveUtils).aey = new Map;
+}(exports.AttachMoveUtils = AttachMoveUtils).Iey = new Map;
 //# sourceMappingURL=AttachMoveUtils.js.map

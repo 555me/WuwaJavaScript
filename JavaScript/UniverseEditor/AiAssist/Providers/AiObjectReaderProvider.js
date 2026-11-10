@@ -6,7 +6,6 @@ Object.defineProperty(exports, "__esModule",
 exports.AiObjectReaderProvider = void 0;
 const EditorObject_1 = require("../../Common/Operation/EditorObject");
 BehaviorTreeFragmentManager_1 = require("../../EditorCommon/BehaviorTreeFragmentManager");
-CommonBtManager_1 = require("../../EditorCommon/CommonBtManager");
 EditorObjectRelationManager_1 = require("../../EditorCommon/EditorObjectRelationManager");
 EntityBundleManager_1 = require("../../EditorCommon/EntityBundleManager");
 EntityTemplateManager_1 = require("../../EditorCommon/EntityTemplateManager");
@@ -18,14 +17,13 @@ class AiObjectReaderProvider
 {
     constructor(e)
     {
-        this.gnS = e?.QuestMgr ?? QuestManager_1.QuestManager.Instance;
-        this.fnS = e?.LevelPlayMgr ?? LevelPlayManager_1.LevelPlayManager.Instance;
-        this.CnS = e?.FlowListMgr ?? FlowListManager_1.FlowListManager.Instance;
-        this.pnS = e?.LdmHub ?? LevelDataManager_1.LevelDataManagerHub.Instance;
-        this.vnS = e?.TemplateMgr ?? EntityTemplateManager_1.EntityTemplateManager.Instance;
-        this.ynS = e?.BundleMgr ?? EntityBundleManager_1.EntityBundleManager.Instance;
-        this.SnS = e?.BtFragmentMgr ?? BehaviorTreeFragmentManager_1.BehaviorTreeFragmentManager.Instance;
-        this.InS = e?.CommonBtMgr ?? CommonBtManager_1.CommonBtManager.Instance
+        this.ugS = e?.QuestMgr ?? QuestManager_1.QuestManager.Instance;
+        this.cgS = e?.LevelPlayMgr ?? LevelPlayManager_1.LevelPlayManager.Instance;
+        this.dgS = e?.FlowListMgr ?? FlowListManager_1.FlowListManager.Instance;
+        this.mgS = e?.LdmHub ?? LevelDataManager_1.LevelDataManagerHub.Instance;
+        this.ggS = e?.TemplateMgr ?? EntityTemplateManager_1.EntityTemplateManager.Instance;
+        this.fgS = e?.BundleMgr ?? EntityBundleManager_1.EntityBundleManager.Instance;
+        this.CgS = e?.BtFragmentMgr ?? BehaviorTreeFragmentManager_1.BehaviorTreeFragmentManager.Instance
     }
     GetRelationData(e)
     {
@@ -33,32 +31,7 @@ class AiObjectReaderProvider
     }
     GetObjectData(e)
     {
-        switch ((0, EditorObject_1.getEditorObjTypeByUid)(e))
-        {
-            case "Entity":
-                return this.pnS.GetEntityDataByUid(e);
-            case "Quest":
-                return this.gnS.GetQuestByUid(e);
-            case "LevelPlay":
-                return this.fnS.GetLevelPlayByUid(e);
-            case "Flow":
-                return this.CnS.GetFlowByFlowUid(e);
-            case "FlowState":
-            {
-                const [t, r, a] = (0, EditorObject_1.getFlowStateIdByUid)(e);
-                return ((void 0 === t ? void 0 : this.CnS.GetById(t))?.Flows.find(e => e.Id === r))?.States.find(e => e.Id === a)
-            }
-            case "EntityTemplate":
-                return this.vnS.GetTemplateByUid(e);
-            case "Prefab":
-                return this.ynS.GetBundle(parseInt((0, EditorObject_1.getIdByUid)(e)));
-            case "BehaviorTreeFragment":
-                return this.SnS.GetFragmentById(parseInt((0, EditorObject_1.getIdByUid)(e)));
-            case "CommonBt":
-                return this.InS.GetCommonBtByUid(e);
-            case void 0:
-                return
-        }
+        return EditorObjectRelationManager_1.editorObjectRelationManager.GetEditorObjectDataByUid(e)
     }
     GetDisplayName(e)
     {
@@ -75,41 +48,41 @@ class AiObjectReaderProvider
     GetSchemeType(e)
     {
         e = (0, EditorObject_1.getEditorObjTypeByUid)(e);
-        if (e) return e
+        if (e) return "PrefabElement" === e ? "Entity" : e
     }
     ListObjects(e, t)
     {
         switch (e)
         {
             case "Entity":
-                return this.TnS(t);
+                return this.SgS(t);
             case "Quest":
-                return this.RnS();
+                return this.MgS();
             case "LevelPlay":
-                return this.LnS();
+                return this.EgS();
             case "Flow":
-                return this.wnS();
+                return this.IgS();
             case "EntityTemplate":
-                return this.bnS();
+                return this.TgS();
             case "Prefab":
-                return this.PnS();
+                return this.RgS();
             case "BehaviorTreeFragment":
-                return this.DnS();
+                return this.LgS();
             default:
                 return []
         }
     }
     GetEntityTemplateById(e)
     {
-        return this.vnS.GetTemplateById(e)
+        return this.ggS.GetTemplateById(e)
     }
     GetEntityTemplateByBpType(e)
     {
-        return this.vnS.GetTemplateByBpType(e)
+        return this.ggS.GetTemplateByBpType(e)
     }
     ListEntityTemplatesDetailed(e)
     {
-        var t = this.vnS.GetAllTemplate();
+        var t = this.ggS.GetAllTemplate();
         r = e ? e.toLowerCase() : void 0;
         a = [];
         for (const i of t) r && !i.Name.toLowerCase().includes(r) && !i.BlueprintType.toLowerCase().includes(r) || a.push(
@@ -121,12 +94,12 @@ class AiObjectReaderProvider
         });
         return a
     }
-    TnS(e)
+    SgS(e)
     {
         var t = [];
-        for (const i of void 0 !== e ? [e] : this.pnS.GetLevelIds())
+        for (const i of void 0 !== e ? [e] : this.mgS.GetLevelIds())
         {
-            var r = this.pnS.GetLevelDataManagerById(i);
+            var r = this.mgS.GetLevelDataManagerById(i);
             if (r)
                 for (var [a] of r.EntityRecordMap)
                 {
@@ -140,9 +113,9 @@ class AiObjectReaderProvider
         }
         return t
     }
-    RnS()
+    MgS()
     {
-        return this.gnS.Quests.map(e =>
+        return this.ugS.Quests.map(e =>
         {
             e = (0, EditorObject_1.genQuestUid)(e.Id);
             return {
@@ -151,21 +124,21 @@ class AiObjectReaderProvider
             }
         })
     }
-    LnS()
+    EgS()
     {
-        return this.fnS.LevelPlays.map(e =>
+        return this.cgS.LevelPlays.map(e =>
         {
-            e = (0, EditorObject_1.genLevelPlayUid)(e.LevelId, e.Id);
+            e = (0, EditorObject_1.genLevelPlayUidByObj)(e);
             return {
                 Uid: e,
                 DisplayName: EditorObjectRelationManager_1.editorObjectRelationManager.GetEditorObjDisplayName(e)
             }
         })
     }
-    wnS()
+    IgS()
     {
         var e = [];
-        for (const r of this.CnS.FlowListItems)
+        for (const r of this.dgS.FlowListItems)
             for (const a of r.FlowList.Flows)
             {
                 var t = (0, EditorObject_1.genFlowUid)(r.FlowList.Id, a.Id);
@@ -177,9 +150,9 @@ class AiObjectReaderProvider
             }
         return e
     }
-    bnS()
+    TgS()
     {
-        return this.vnS.GetAllTemplate().map(e =>
+        return this.ggS.GetAllTemplate().map(e =>
         {
             e = (0, EditorObject_1.genEntityTemplateUid)(e.BlueprintType);
             return {
@@ -188,9 +161,9 @@ class AiObjectReaderProvider
             }
         })
     }
-    PnS()
+    RgS()
     {
-        return this.ynS.GetAllBundle().map(e =>
+        return this.fgS.GetAllBundle().map(e =>
         {
             e = (0, EditorObject_1.genPrefabUid)(e.PrefabId);
             return {
@@ -199,9 +172,9 @@ class AiObjectReaderProvider
             }
         })
     }
-    DnS()
+    LgS()
     {
-        return this.SnS.FragmentItems.map(e =>
+        return this.CgS.FragmentItems.map(e =>
         {
             e = (0, EditorObject_1.genBehaviorTreeFragmentUid)(e.Fragment.Id);
             return {

@@ -119,7 +119,6 @@ class VideoResourceModule extends BaseResourceModule_1.BaseResourceModule
     }
     Delete(e)
     {
-        this.DegradeToMinPack();
         for (const t of e)
         {
             var o = VideoResUpdate_1.VideoResUpdate.VideoMap.get(t);

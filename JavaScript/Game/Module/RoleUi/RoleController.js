@@ -113,7 +113,7 @@ class RoleController extends UiControllerBase_1.UiControllerBase
     static CheckCharacterInBattleTag(e = !1)
     {
         var o = Global_1.Global.BaseCharacter;
-        return !(e && this.Tdp() || !o) && o.CharacterActorComponent.Entity.CheckGetComponent(225).HasTag(1996802261)
+        return !(e && this.Tdp() || !o) && o.CharacterActorComponent.Entity.CheckGetComponent(227).HasTag(1996802261)
     }
     static Tdp()
     {
@@ -202,43 +202,43 @@ class RoleController extends UiControllerBase_1.UiControllerBase
     }
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(18368; e =>
+        Net_1.Net.Register(23798; e =>
         {
             ModelManager_1.ModelManager.RoleModel.UpdateRoleInfoByServerData(e.Y7n)
-        }), Net_1.Net.Register(28533; e =>
+        }), Net_1.Net.Register(17579; e =>
         {
             ModelManager_1.ModelManager.RoleModel.RoleAttrUpdate(e.Q6n, e.bws, e.Bws)
-        }), Net_1.Net.Register(27050; e =>
+        }), Net_1.Net.Register(16014; e =>
         {
             var o = e.RUs.Q6n;
             ModelManager_1.ModelManager.RoleModel.UpdateRoleInfo(e.RUs), ModelManager_1.ModelManager.NewFlagModel.AddNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.RoleDataItem, o), ModelManager_1.ModelManager.NewFlagModel.AddNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.PersonalDataItem, o), ModelManager_1.ModelManager.PersonalModel.SetPersonalTipState(!0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RoleSelectionListUpdate), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActiveRole, o)
-        }), Net_1.Net.Register(27992; e =>
+        }), Net_1.Net.Register(26249; e =>
         {
             ModelManager_1.ModelManager.RoleModel.RoleLevelUp(e.Q6n, e.U8n, e.F6n)
-        }), Net_1.Net.Register(22856; e =>
+        }), Net_1.Net.Register(26928; e =>
         {
             void 0 !== e && ModelManager_1.ModelManager.RoleModel.RoleResonanceLockFinish(e)
-        }), Net_1.Net.Register(17396; e =>
+        }), Net_1.Net.Register(16361; e =>
         {
             void 0 !== e && ModelManager_1.ModelManager.RoleModel.RoleSkillLevelUp(e.Q6n, e.ixs)
-        }), Net_1.Net.Register(26144; e =>
+        }), Net_1.Net.Register(27785; e =>
         {
             e && ModelManager_1.ModelManager.RoleModel.RoleNameUpdate(e.Q6n, e.H8n)
-        }), Net_1.Net.Register(16081; e =>
+        }), Net_1.Net.Register(17675; e =>
         {
             !e.X41 || ModelManager_1.ModelManager.RoleModel.IsInRoleTrial || ModelManager_1.ModelManager.PlotModel.InSeamlessFormation || ModelManager_1.ModelManager.PlotModel.InDigitalScreen || !ModelManager_1.ModelManager.GameModeModel.WorldDone || ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("TrialRoleAdd"), ModelManager_1.ModelManager.TeleportModel.SetAllowTeleportByUi(e.xb_, "TrialRole"), ControllerHolder_1.ControllerHolder.InstanceDungeonController.UpdateTrialRoleDungeonWhiteList(e.Ub_), ModelManager_1.ModelManager.RoleModel.RoleTrialIdList.clear(), ModelManager_1.ModelManager.RoleModel.RoleTrialShowMap.clear();
-            for (const o of e.m$y) ModelManager_1.ModelManager.RoleModel.RoleTrialIdList.add(o.Q6n), ModelManager_1.ModelManager.RoleModel.RoleTrialShowMap.set(o.Q6n, o.mJc);
+            for (const o of e.QeS) ModelManager_1.ModelManager.RoleModel.RoleTrialIdList.add(o.Q6n), ModelManager_1.ModelManager.RoleModel.RoleTrialShowMap.set(o.Q6n, o.mJc);
             !ModelManager_1.ModelManager.RoleModel.IsInRoleTrial && 0 < ModelManager_1.ModelManager.RoleModel.RoleTrialIdList.size && (ModelManager_1.ModelManager.RoleModel.IsInRoleTrial = !0, Log_1.Log.CheckInfo()) && Log_1.Log.Info("Role", 10, "进入角色试用状态")
-        }), Net_1.Net.Register(29420; e =>
+        }), Net_1.Net.Register(16731; e =>
         {
             e.X41 && ModelManager_1.ModelManager.RoleModel.IsInRoleTrial && !ModelManager_1.ModelManager.PlotModel.InSeamlessFormation && !ModelManager_1.ModelManager.PlotModel.InDigitalScreen && ModelManager_1.ModelManager.GameModeModel.WorldDone && ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("TrialRoleDetach"), ModelManager_1.ModelManager.TeleportModel.SetAllowTeleportByUi(e.xb_, "TrialRole"), ControllerHolder_1.ControllerHolder.InstanceDungeonController.UpdateTrialRoleDungeonWhiteList(e.Ub_), ModelManager_1.ModelManager.RoleModel.RoleTrialIdList.clear();
             for (const o of e.C5n) ModelManager_1.ModelManager.RoleModel.RoleTrialIdList.add(o);
             for (const r of [...ModelManager_1.ModelManager.RoleModel.RoleTrialShowMap.keys()]) ModelManager_1.ModelManager.RoleModel.RoleTrialIdList.has(r) || ModelManager_1.ModelManager.RoleModel.RoleTrialShowMap.delete(r);
             ModelManager_1.ModelManager.RoleModel.IsInRoleTrial && ModelManager_1.ModelManager.RoleModel.RoleTrialIdList.size <= 0 && (ModelManager_1.ModelManager.RoleModel.IsInRoleTrial = !1, Log_1.Log.CheckInfo()) && Log_1.Log.Info("Role", 10, "角色试用状态结束")
-        }), Net_1.Net.Register(18129; e =>
+        }), Net_1.Net.Register(24848; e =>
         {
             e && ModelManager_1.ModelManager.RoleModel.UpdateRoleSkillNodeData(e.Q6n, e.dxs)
-        }), Net_1.Net.Register(19733; e =>
+        }), Net_1.Net.Register(29381; e =>
         {
             if (e)
             {
@@ -251,17 +251,17 @@ class RoleController extends UiControllerBase_1.UiControllerBase
                 }
                 ModelManager_1.ModelManager.RoleModel.UpdateRoleFavorCondition(o), ModelManager_1.ModelManager.RoleModel.UpdateRoleFavorData(e.JPs)
             }
-        }), Net_1.Net.Register(26927; e =>
+        }), Net_1.Net.Register(18931; e =>
         {
             e && ModelManager_1.ModelManager.RoleModel.UpdateRoleFavorDataSingle(e.ZPs)
-        }), Net_1.Net.Register(28482; e =>
+        }), Net_1.Net.Register(18293; e =>
         {
             e && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAddFavorItem, [
             {
                 IncId: 0,
                 ItemId: e.L8n
             }, e.m9n])
-        }), Net_1.Net.Register(29435; e =>
+        }), Net_1.Net.Register(25609; e =>
         {
             if (e)
             {
@@ -274,23 +274,23 @@ class RoleController extends UiControllerBase_1.UiControllerBase
                 }
                 ModelManager_1.ModelManager.RoleModel.UpdateRoleFavorCondition(o)
             }
-        }), Net_1.Net.Register(17127; e =>
+        }), Net_1.Net.Register(24807; e =>
         {
             e && ModelManager_1.ModelManager.RoleModel.UpdateRoleFavorNewCanUnLockId(e)
-        }), Net_1.Net.Register(23198; e =>
+        }), Net_1.Net.Register(18110; e =>
         {
             e && ModelManager_1.ModelManager.RoleModel.UpdateRoleFavorLevelAndExp(e)
-        }), Net_1.Net.Register(18513; this.IOd), Net_1.Net.Register(18250; e =>
+        }), Net_1.Net.Register(16509; this.IOd), Net_1.Net.Register(18911; e =>
         {
             for (const o of e.T5f) this.u9f(o.Q6n, o.b5f, !1)
-        }), Net_1.Net.Register(24298; e =>
+        }), Net_1.Net.Register(16265; e =>
         {
             for (const o of e.T5f) this.u9f(o.Q6n, o.b5f)
-        }), Net_1.Net.Register(24438; this.eVp), Net_1.Net.Register(25367; this.tVp), Net_1.Net.Register(27306; this.pFC), Net_1.Net.Register(22041; this.vFC), Net_1.Net.Register(19511; this.JXp), Net_1.Net.Register(21795; this.yFC)
+        }), Net_1.Net.Register(29070; this.eVp), Net_1.Net.Register(25103; this.tVp), Net_1.Net.Register(15327; this.pFC), Net_1.Net.Register(27985; this.vFC), Net_1.Net.Register(24410; this.JXp), Net_1.Net.Register(29379; this.yFC)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(18368), Net_1.Net.UnRegister(28533), Net_1.Net.UnRegister(27050), Net_1.Net.UnRegister(27992), Net_1.Net.UnRegister(22856), Net_1.Net.UnRegister(17396), Net_1.Net.UnRegister(26144), Net_1.Net.UnRegister(16081), Net_1.Net.UnRegister(29420), Net_1.Net.UnRegister(18129), Net_1.Net.UnRegister(19733), Net_1.Net.UnRegister(26927), Net_1.Net.UnRegister(28482), Net_1.Net.UnRegister(17127), Net_1.Net.UnRegister(23198), Net_1.Net.UnRegister(18513), Net_1.Net.UnRegister(18250), Net_1.Net.UnRegister(24298), Net_1.Net.UnRegister(27306), Net_1.Net.UnRegister(22041), Net_1.Net.UnRegister(19511), Net_1.Net.UnRegister(21795), Net_1.Net.UnRegister(24438), Net_1.Net.UnRegister(25367)
+        Net_1.Net.UnRegister(23798), Net_1.Net.UnRegister(17579), Net_1.Net.UnRegister(16014), Net_1.Net.UnRegister(26249), Net_1.Net.UnRegister(26928), Net_1.Net.UnRegister(16361), Net_1.Net.UnRegister(27785), Net_1.Net.UnRegister(17675), Net_1.Net.UnRegister(16731), Net_1.Net.UnRegister(24848), Net_1.Net.UnRegister(29381), Net_1.Net.UnRegister(18931), Net_1.Net.UnRegister(18293), Net_1.Net.UnRegister(24807), Net_1.Net.UnRegister(18110), Net_1.Net.UnRegister(16509), Net_1.Net.UnRegister(18911), Net_1.Net.UnRegister(16265), Net_1.Net.UnRegister(15327), Net_1.Net.UnRegister(27985), Net_1.Net.UnRegister(24410), Net_1.Net.UnRegister(29379), Net_1.Net.UnRegister(29070), Net_1.Net.UnRegister(25103)
     }
     static IsInRoleTrial()
     {
@@ -299,17 +299,17 @@ class RoleController extends UiControllerBase_1.UiControllerBase
     static SendPbUpLevelRoleRequest(e, o, r)
     {
         var t;
-        !o || o.length <= 0 || ((t = Protocol_1.Aki.Protocol.K_s.create()).Q6n = e; t.O9n = o, Net_1.Net.Call(15445, t; e =>
+        !o || o.length <= 0 || ((t = Protocol_1.Aki.Protocol.K_s.create()).Q6n = e; t.O9n = o, Net_1.Net.Call(17360, t; e =>
         {
-            e && (e.Cvs === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.RoleModel.RoleLevelUpReceiveItem(e._vs), ModelManager_1.ModelManager.RoleModel.RoleLevelUp(e.Q6n, e.U8n, e.F6n), r()) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 17222))
+            e && (e.Cvs === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.RoleModel.RoleLevelUpReceiveItem(e._vs), ModelManager_1.ModelManager.RoleModel.RoleLevelUp(e.Q6n, e.U8n, e.F6n), r()) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 24873))
         }))
     }
     static SendPbOverRoleRequest(e)
     {
         var o = Protocol_1.Aki.Protocol.X_s.create();
-        o.Q6n = e, Net_1.Net.Call(18138, o; e =>
+        o.Q6n = e, Net_1.Net.Call(17152, o; e =>
         {
-            e && (e.Cvs === Protocol_1.Aki.Protocol.Q4n.KRs ? ModelManager_1.ModelManager.RoleModel.RoleBreakUp(e.Q6n, e.txs) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 29016))
+            e && (e.Cvs === Protocol_1.Aki.Protocol.Q4n.KRs ? ModelManager_1.ModelManager.RoleModel.RoleBreakUp(e.Q6n, e.txs) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 25986))
         })
     }
     static SendPbUpLevelSkillRequest(o, r)
@@ -323,9 +323,9 @@ class RoleController extends UiControllerBase_1.UiControllerBase
                 t = (e.Q6n = o, ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillTreeNode(r));
                 e.r5n = t.SkillId;
                 const n = ModelManager_1.ModelManager.RoleModel.GetRoleSkillTreeNodeLevel(o, r);
-                Net_1.Net.Call(22382, e; e =>
+                Net_1.Net.Call(25868, e; e =>
                 {
-                    e && (e.Cvs === Protocol_1.Aki.Protocol.Q4n.KRs ? (this.ShowSkillTreeLevelUpSuccessView(r, n, o), ModelManager_1.ModelManager.RoleModel.RoleSkillLevelUp(e.Q6n, e.ixs), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SkillTreeNodeLevelUp, r)) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 17988))
+                    e && (e.Cvs === Protocol_1.Aki.Protocol.Q4n.KRs ? (this.ShowSkillTreeLevelUpSuccessView(r, n, o), ModelManager_1.ModelManager.RoleModel.RoleSkillLevelUp(e.Q6n, e.ixs), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SkillTreeNodeLevelUp, r)) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 26023))
                 })
             }
         }
@@ -339,9 +339,9 @@ class RoleController extends UiControllerBase_1.UiControllerBase
             e.r5n = n.SkillId;
             e.Ul1 = t;
             const l = ModelManager_1.ModelManager.RoleModel.GetRoleSkillTreeNodeLevel(o, r);
-            Net_1.Net.Call(29779, e; e =>
+            Net_1.Net.Call(29438, e; e =>
             {
-                e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? (this.ShowSkillTreeLevelUpSuccessView(r, l, o, t), e.J6n && ModelManager_1.ModelManager.RoleModel.UpdateRoleInfo(e.J6n), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SkillTreeNodeLevelUp, r)) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18822))
+                e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? (this.ShowSkillTreeLevelUpSuccessView(r, l, o, t), e.J6n && ModelManager_1.ModelManager.RoleModel.UpdateRoleInfo(e.J6n), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SkillTreeNodeLevelUp, r)) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24928))
             })
         }
     }
@@ -351,7 +351,7 @@ class RoleController extends UiControllerBase_1.UiControllerBase
         {
             const t = ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(e);
             var o;
-            t.IsTrialRole() || ((o = Protocol_1.Aki.Protocol.Ius.create()).Q6n = e, Net_1.Net.Call(15098, o; e =>
+            t.IsTrialRole() || ((o = Protocol_1.Aki.Protocol.Ius.create()).Q6n = e, Net_1.Net.Call(17339, o; e =>
             {
                 var o, r;
                 e && (e.G9n === Protocol_1.Aki.Protocol.Q4n.KRs ? (t.GetResonanceData().SetResonantChainGroupIndex(e.mxs); o = e.mxs - 1; r = {
@@ -365,7 +365,7 @@ class RoleController extends UiControllerBase_1.UiControllerBase
                     {
                         UiInteractLogReport_1.UiInteractLogReport.ReportSpaceKeyInteract(7)
                     }
-                }, RoleLevelUpSuccessController_1.RoleLevelUpSuccessController.OpenSuccessEffectView(r), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UpdateRoleResonanceDetailView)) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 29448))
+                }, RoleLevelUpSuccessController_1.RoleLevelUpSuccessController.OpenSuccessEffectView(r), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UpdateRoleResonanceDetailView)) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 21735))
             }))
         }
     }
@@ -391,26 +391,26 @@ class RoleController extends UiControllerBase_1.UiControllerBase
     static SendRoleActivateSkillRequest(o, r)
     {
         var e;
-        RoleController.CheckCharacterInBattleTagAndShowTips() || ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(o).IsTrialRole() || ((e = Protocol_1.Aki.Protocol.Sus.create()).Q6n = o; e.qHn = r, Net_1.Net.Call(20952, e; e =>
+        RoleController.CheckCharacterInBattleTagAndShowTips() || ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(o).IsTrialRole() || ((e = Protocol_1.Aki.Protocol.Sus.create()).Q6n = o; e.qHn = r, Net_1.Net.Call(17616, e; e =>
         {
-            e && (e.Cvs === Protocol_1.Aki.Protocol.Q4n.KRs ? (this.ShowSkillTreeLevelUpSuccessView(r, 0, o), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SkillTreeNodeActive, r)) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 17555))
+            e && (e.Cvs === Protocol_1.Aki.Protocol.Q4n.KRs ? (this.ShowSkillTreeLevelUpSuccessView(r, 0, o), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SkillTreeNodeActive, r)) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 17055))
         }))
     }
     static SendRoleFavorListRequest()
     {
         var e = Protocol_1.Aki.Protocol.Uts.create();
-        Net_1.Net.Call(28257, e; e =>
+        Net_1.Net.Call(22639, e; e =>
         {
-            e && (e.G9n === Protocol_1.Aki.Protocol.Q4n.KRs ? ModelManager_1.ModelManager.RoleModel.UpdateRoleFavorData(e.JPs) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 24905))
+            e && (e.G9n === Protocol_1.Aki.Protocol.Q4n.KRs ? ModelManager_1.ModelManager.RoleModel.UpdateRoleFavorData(e.JPs) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 28736))
         })
     }
     static async SendRoleFavorListRequestAsync()
     {
         var e = Protocol_1.Aki.Protocol.Uts.create();
         const o = new CustomPromise_1.CustomPromise;
-        Net_1.Net.Call(28257, e; e =>
+        Net_1.Net.Call(22639, e; e =>
         {
-            e && (e.G9n === Protocol_1.Aki.Protocol.Q4n.KRs ? ModelManager_1.ModelManager.RoleModel.UpdateRoleFavorData(e.JPs) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 24905));
+            e && (e.G9n === Protocol_1.Aki.Protocol.Q4n.KRs ? ModelManager_1.ModelManager.RoleModel.UpdateRoleFavorData(e.JPs) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 28736));
             o.SetResult()
         }, UiDefine_1.UI_REQUEST_TIMEOUT), await o.Promise
     }
@@ -419,10 +419,10 @@ class RoleController extends UiControllerBase_1.UiControllerBase
         var t = Protocol_1.Aki.Protocol.kts.create();
         t.H9n = e;
         t.Q6n = r;
-        t.F7n = o, Net_1.Net.Call(28764, t; e =>
+        t.F7n = o, Net_1.Net.Call(18650, t; e =>
         {
             var o;
-            e && (o = ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(e.Q6n).GetFavorData(); e.G9n === Protocol_1.Aki.Protocol.Q4n.KRs ? o.UpdateUnlockId(e.H9n, r, e.F7n) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 20728))
+            e && (o = ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(e.Q6n).GetFavorData(); e.G9n === Protocol_1.Aki.Protocol.Q4n.KRs ? o.UpdateUnlockId(e.H9n, r, e.F7n) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 21e3))
         })
     }
     static SendRoleActiveRequest(e)
@@ -558,7 +558,7 @@ class RoleController extends UiControllerBase_1.UiControllerBase
     static async RobotRolePropRequest(e)
     {
         var o = Protocol_1.Aki.Protocol.zfs.create();
-        e = (o.C5n = e, await Net_1.Net.CallAsync(22020, o));
+        e = (o.C5n = e, await Net_1.Net.CallAsync(29283, o));
         if (e)
             if (e.fMs === Protocol_1.Aki.Protocol.Q4n.KRs)
                 for (const t of e.exs)
@@ -568,25 +568,25 @@ class RoleController extends UiControllerBase_1.UiControllerBase
                     for (const l of t.Bws) r.SetRoleAddAttr(l.Z4n, l.e5n);
                     t.Qws && ModelManager_1.ModelManager.PhantomBattleModel.UpdateRoleEquipmentPropData(t.Qws)
                 }
-        else ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.fMs, 19787)
+        else ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.fMs, 16928)
     }
     static RoleSkinChangeRequest(o, r, t, n)
     {
         var e = Protocol_1.Aki.Protocol.Jg_.create();
         e.Q6n = o;
         e.Z7n = r;
-        e.wIl = t, Net_1.Net.Call(25393, e; e =>
+        e.wIl = t, Net_1.Net.Call(26398, e; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23541) : (t && (e = ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinData(r), ModelManager_1.ModelManager.WeaponSkinModel.UpdateWeaponSkinData(o; e.GetSuitWeaponSkinId())), ModelManager_1.ModelManager.RoleModel.UpdateRoleSkinInfo(o, r), ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("RoleSkinReplaceTip"), n(r, t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRoleSkinChange, o)))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27229) : (t && (e = ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinData(r), ModelManager_1.ModelManager.WeaponSkinModel.UpdateWeaponSkinData(o; e.GetSuitWeaponSkinId())), ModelManager_1.ModelManager.RoleModel.UpdateRoleSkinInfo(o, r), ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("RoleSkinReplaceTip"), n(r, t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRoleSkinChange, o)))
         })
     }
     static RoleOperateSelfBgmRequest(o, r, t)
     {
         var e = new Protocol_1.Aki.Protocol.qWc;
         e.Q6n = o;
-        e.Sps = r, Net_1.Net.Call(24710, e; e =>
+        e.Sps = r, Net_1.Net.Call(19564, e; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 26577) : (ModelManager_1.ModelManager.RoleModel.UpdateRoleBackgroundMusicEnabled(o, r), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRoleBackgroundMusicEnabledChanged, o, r), t?.()))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25411) : (ModelManager_1.ModelManager.RoleModel.UpdateRoleBackgroundMusicEnabled(o, r), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRoleBackgroundMusicEnabledChanged, o, r), t?.()))
         })
     }
     static u9f(e, o; r = !0)
@@ -597,9 +597,9 @@ class RoleController extends UiControllerBase_1.UiControllerBase
     {
         var e = Protocol_1.Aki.Protocol.M5f.create();
         e.Q6n = o;
-        e.b5f = r, Net_1.Net.Call(27456, e; e =>
+        e.b5f = r, Net_1.Net.Call(26316, e; e =>
         {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 15261) : (this.u9f(o, r, !0); e = ConfigManager_1.ConfigManager.RoleConfig.GetSkillBranchConfigById(r); e = new LguiUtil_1.TableTextArgNew(e.Name), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId(ConfigManager_1.ConfigManager.RoleConfig.GetSkillBranchSwitchSuccessKey(), e), ModelManager_1.ModelManager.RoleModel.IsInGamePlayRoleEdit && this.ModifyRoleSkillBranchInCurrentGamePlay(o, r, !1), ModelManager_1.ModelManager.InstanceDungeonModel.GetMatchTeamInfo() && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Formation", 96, "[玩法技能分支] [匹配] 切换分支后同步匹配协议", ["roleId", o], ["skillBranch", r]); e = ModelManager_1.ModelManager.BattleTeamModel.OwnRoleConfigIdList[0], ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.MatchChangeRoleRequest(e)))
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25832) : (this.u9f(o, r, !0); e = ConfigManager_1.ConfigManager.RoleConfig.GetSkillBranchConfigById(r); e = new LguiUtil_1.TableTextArgNew(e.Name), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId(ConfigManager_1.ConfigManager.RoleConfig.GetSkillBranchSwitchSuccessKey(), e), ModelManager_1.ModelManager.RoleModel.IsInGamePlayRoleEdit && this.ModifyRoleSkillBranchInCurrentGamePlay(o, r, !1), ModelManager_1.ModelManager.InstanceDungeonModel.GetMatchTeamInfo() && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Formation", 96, "[玩法技能分支] [匹配] 切换分支后同步匹配协议", ["roleId", o], ["skillBranch", r]); e = ModelManager_1.ModelManager.BattleTeamModel.OwnRoleConfigIdList[0], ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.MatchChangeRoleRequest(e)))
         })
     }
     static ModifyRoleSkillBranchInCurrentGamePlay(e, o; r = !0)
@@ -638,14 +638,14 @@ class RoleController extends UiControllerBase_1.UiControllerBase
         t = Protocol_1.Aki.Protocol.hDC.create();
         t.eI_ = e;
         t.fDC = o;
-        t.CDC = r, Net_1.Net.Call(27956, t; e =>
+        t.CDC = r, Net_1.Net.Call(16754, t; e =>
         {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19523) : (e = r ? RoleOrnamentDefine_1.ORNAMENT_DRESS_TIPS : RoleOrnamentDefine_1.ORNAMENT_UNDRESS_TIPS, ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId(e))
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23664) : (e = r ? RoleOrnamentDefine_1.ORNAMENT_DRESS_TIPS : RoleOrnamentDefine_1.ORNAMENT_UNDRESS_TIPS, ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId(e))
         })
     }
     static CheckCanWearOrnamentAndShowTip()
     {
-        var e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity.GetComponent(225);
+        var e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity.GetComponent(227);
         return e.HasTag(-1371021686) || e.HasTag(1996802261) ? (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Text_ForbiddenActionInFight_Text"), !1) : e.HasTag(-1504358738) ? (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Text_ForbiddenActionInSwimming_Text"), !1) : e.HasTag(504239013) ? (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Text_ForbiddenActionInClimbing_Text"), !1) : !e.HasTag(40422668) || (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Text_ForbiddenActionMidair_Text"), !1)
     }
     static OpenOrnamentPreviewView(e, o)
@@ -695,32 +695,32 @@ class RoleController extends UiControllerBase_1.UiControllerBase
     {
         var e;
         o = Protocol_1.Aki.Protocol.imd.create();
-        o = (o.K7n = ModelManager_1.ModelManager.RoleDevelopModel.Version, await Net_1.Net.CallAsync(17421, o));
-        if (o) return (e = o.Q4n) !== Protocol_1.Aki.Protocol.Q4n.KRs ? e === Protocol_1.Aki.Protocol.Q4n.Proto_ErrRoleDevConfigNoUpdate ? void 0 : void ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e, 15651) : void((e = o.Pb_) ? ModelManager_1.ModelManager.RoleDevelopModel.UpdateRoleDevConfig(e) : Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 99, "RoleDevelopConfig Proto_Configs为空", ["response", o]))
+        o = (o.K7n = ModelManager_1.ModelManager.RoleDevelopModel.Version, await Net_1.Net.CallAsync(29877, o));
+        if (o) return (e = o.Q4n) !== Protocol_1.Aki.Protocol.Q4n.KRs ? e === Protocol_1.Aki.Protocol.Q4n.Proto_ErrRoleDevConfigNoUpdate ? void 0 : void ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e, 23021) : void((e = o.Pb_) ? ModelManager_1.ModelManager.RoleDevelopModel.UpdateRoleDevConfig(e) : Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 99, "RoleDevelopConfig Proto_Configs为空", ["response", o]))
     }
     static RequestUpdateDevelopTarget(e, o, r, t)
     {
         var n = Protocol_1.Aki.Protocol.IFd.create();
         n.Q6n = e;
         n.IWn = o;
-        n.FXv = r ?? 0;
-        n.NXv = t ?? 0, Net_1.Net.Call(29361, n; e =>
+        n.JXv = r ?? 0;
+        n.ZXv = t ?? 0, Net_1.Net.Call(29614, n; e =>
         {
-            e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29361) : Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 89, "RoleUpdateDevelopTarget请求无响应", ["response", e])
+            e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29614) : Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 89, "RoleUpdateDevelopTarget请求无响应", ["response", e])
         })
     }
     static async RequestPlayerVoiceLanguage()
     {
         var e = new Protocol_1.Aki.Protocol.c9p;
-        e = await Net_1.Net.CallAsync(29926, e);
+        e = await Net_1.Net.CallAsync(22437, e);
         if (e.Q4n === RoleLangCustomDefine_1.ROLE_LANG_CUSTOM_NO_DATA_ERROR_CODE) await ModelManager_1.ModelManager.RoleLangCustomModel.UploadAllPlayerVoiceLanguage();
-        else if (ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 17604)) return !1;
+        else if (ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 27315)) return !1;
         return ModelManager_1.ModelManager.RoleLangCustomModel.GetServerVoiceData(e.C9p), !0
     }
     static async RequestPlayerRoleVoiceSet(e)
     {
         var o;
-        return 0 === e.length || ((o = new Protocol_1.Aki.Protocol.m9p).C9p = e; e = await Net_1.Net.CallAsync(20371, o), !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 15331))
+        return 0 === e.length || ((o = new Protocol_1.Aki.Protocol.m9p).C9p = e; e = await Net_1.Net.CallAsync(22391, o), !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 22358))
     }
     static OpenRoleDevelopView(e)
     {
@@ -823,14 +823,14 @@ RoleController.JXp = e =>
 {
     var o = MathUtils_1.MathUtils.LongToNumber(e.F4n);
     Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleOrnament", 99, "实体饰品变更", ["entityId", o], ["ornamentIds", e._DC?.uDC]);
-    o = (ModelManager_1.ModelManager.CreatureModel?.GetEntity(o))?.Entity?.GetComponent(354);
+    o = (ModelManager_1.ModelManager.CreatureModel?.GetEntity(o))?.Entity?.GetComponent(356);
     o && o.OnEntityDressOrnamentChangeNotify(e)
 };
 RoleController.eVp = e =>
 {
     Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 99, "共鸣者培养目标更新", ["RoleId", e.Q6n]);
-    ModelManager_1.ModelManager.RoleDevelopModel.SelectPlanId = e.FXv;
-    ModelManager_1.ModelManager.RoleDevelopModel.SelectFirstVisionMonsterId = e.NXv;
+    ModelManager_1.ModelManager.RoleDevelopModel.SelectPlanId = e.JXv;
+    ModelManager_1.ModelManager.RoleDevelopModel.SelectFirstVisionMonsterId = e.ZXv;
     var o;
     e = e.Q6n;
     r = ModelManager_1.ModelManager.RoleDevelopModel.DevTargetRoleId;

@@ -71,13 +71,13 @@ class AiHateList
                 r = s.Damage;
                 if (!this.Lie?.Valid || !this.Lie.HasTag(-893996770))
                 {
-                    var s = e.GetComponent(225);
+                    var s = e.GetComponent(227);
                     if (!s?.Valid || !s.HasTag(-1566015933))
                     {
                         let t = e.GetComponent(3);
                         if (!t)
                         {
-                            s = e.GetComponent(254);
+                            s = e.GetComponent(256);
                             if (!(t = s?.GetCurrentOrLastDriver()?.GetComponent(3))) return
                         }
                         2 === CampUtils_1.CampUtils.GetCampRelationship(this.Bte.CharActorComp.Actor.Camp, t.Actor.Camp) && ((s = this.Aie.get(e.Id)) ? s.HatredValue += Math.max(MIN_HATE, s.InDecreasing ? -r * this.vie.IncreaseRateWhenDecreasing : -r) : this.Pie(e.Id, Math.max(MIN_HATE, -r), 0, "Damage"))
@@ -137,7 +137,7 @@ class AiHateList
     {
         if (this.vie !== t)
         {
-            var e = this.Bte.CharActorComp.Entity.GetComponent(196);
+            var e = this.Bte.CharActorComp.Entity.GetComponent(197);
             if (e && ((s = this.Fie()) && ControllerHolder_1.ControllerHolder.BlackboardController.SetVectorValueByEntity(this.Bte.CharActorComp.Entity.Id, "CenterLocation", s.X, s.Y, s.Z); e.SetChain(t ? t.MaxMoveFromBorn : 0, s)); this.vie = t, Log_1.Log.CheckInfo() && Log_1.Log.Info("AI", 6, "AiHateInternal Changed", ["Actor";
 this.Bte.CharActorComp?.Actor.GetName()], ["Id", t?.Id]), t)
             {
@@ -156,7 +156,7 @@ this.Bte.CharActorComp?.Actor.GetName()], ["Reason", "SetAiHate"])
     }
     RefreshAbilityComp()
     {
-        this.Lie = this.Bte.CharAiDesignComp?.Entity?.GetComponent(225)
+        this.Lie = this.Bte.CharAiDesignComp?.Entity?.GetComponent(227)
     }
     GetHatredMap()
     {
@@ -369,9 +369,9 @@ this.Bte.CharActorComp?.Actor.GetName()], ["entityId", t], ["reason", e]), t)
     Qie(t, e)
     {
         if (!t?.Active) return 0;
-        var i = t.GetComponent(193);
+        var i = t.GetComponent(194);
         if (i?.Valid && !i.IsInGame) return 0;
-        i = t.GetComponent(225);
+        i = t.GetComponent(227);
         if (i)
         {
             if (this.Mie && i.HasTag(this.Mie)) return 1;

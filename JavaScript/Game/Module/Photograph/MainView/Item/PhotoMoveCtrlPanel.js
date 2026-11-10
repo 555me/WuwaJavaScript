@@ -17,7 +17,7 @@ class PhotoMoveCtrlPanel extends UiPanelBase_1.UiPanelBase
     {
         super(...arguments);
         this.yil = void 0;
-        this.NZS = void 0
+        this.cCM = void 0
     }
     OnRegisterComponent()
     {
@@ -26,64 +26,64 @@ class PhotoMoveCtrlPanel extends UiPanelBase_1.UiPanelBase
     async OnBeforeStartAsync()
     {
         var t = this.GetItem(7).GetOwner();
-        this.NZS = new PhotoJoystickPanel_1.PhotoJoystickPanel, await this.NZS.NewByRootActorAsync(t; this.RootItem);
-        this.NZS.SetEnable(!0)
+        this.cCM = new PhotoJoystickPanel_1.PhotoJoystickPanel, await this.cCM.NewByRootActorAsync(t; this.RootItem);
+        this.cCM.SetEnable(!0)
     }
     OnStart()
     {
-        this.VZS(4, InputMappingsDefine_1.axisMappings.PhotoMoveForward, MOVE_AXIS_VALUE);
-        this.VZS(5, InputMappingsDefine_1.axisMappings.PhotoMoveForward, -MOVE_AXIS_VALUE);
-        this.VZS(2, InputMappingsDefine_1.axisMappings.PhotoMoveRight, -MOVE_AXIS_VALUE);
-        this.VZS(3, InputMappingsDefine_1.axisMappings.PhotoMoveRight, MOVE_AXIS_VALUE);
-        this.VZS(0, InputMappingsDefine_1.axisMappings.PhotoMoveUp, MOVE_AXIS_VALUE);
-        this.VZS(1, InputMappingsDefine_1.axisMappings.PhotoMoveUp, -MOVE_AXIS_VALUE)
+        this.dCM(4, InputMappingsDefine_1.axisMappings.PhotoMoveForward, MOVE_AXIS_VALUE);
+        this.dCM(5, InputMappingsDefine_1.axisMappings.PhotoMoveForward, -MOVE_AXIS_VALUE);
+        this.dCM(2, InputMappingsDefine_1.axisMappings.PhotoMoveRight, -MOVE_AXIS_VALUE);
+        this.dCM(3, InputMappingsDefine_1.axisMappings.PhotoMoveRight, MOVE_AXIS_VALUE);
+        this.dCM(0, InputMappingsDefine_1.axisMappings.PhotoMoveUp, MOVE_AXIS_VALUE);
+        this.dCM(1, InputMappingsDefine_1.axisMappings.PhotoMoveUp, -MOVE_AXIS_VALUE)
     }
     TickJoystick(t)
     {
-        this.NZS?.Tick(t)
+        this.cCM?.Tick(t)
     }
     RefreshByMode(t)
     {
         t = PhotoCameraUtil_1.PhotoCameraUtil.IsModeAllowCharacterMove(t);
-        t ? (this.GetItem(6)?.SetUIActive(!0); this.NZS?.ShowBattleVisibleChildView()) : (this.NZS?.HideBattleVisibleChildView(); this.GetItem(6)?.SetUIActive(!1));
+        t ? (this.GetItem(6)?.SetUIActive(!0); this.cCM?.ShowBattleVisibleChildView()) : (this.cCM?.HideBattleVisibleChildView(); this.GetItem(6)?.SetUIActive(!1));
         this.GetItem(8)?.SetUIActive(!t)
     }
     OnBeforeDestroy()
     {
-        this.NZS = void 0;
-        this.HZS(4);
-        this.HZS(5);
-        this.HZS(2);
-        this.HZS(3);
-        this.HZS(0);
-        this.HZS(1);
+        this.cCM = void 0;
+        this.mCM(4);
+        this.mCM(5);
+        this.mCM(2);
+        this.mCM(3);
+        this.mCM(0);
+        this.mCM(1);
         this.yil.MoveForwardInputValue = 0;
         this.yil.MoveRightInputValue = 0;
         this.yil.MoveUpInputValue = 0
     }
-    VZS(t, i, e)
+    dCM(t, i, e)
     {
         t = this.GetButton(t);
         t && (t.OnPointDownCallBack.Bind(() =>
         {
-            this.jZS(i, e)
+            this.gCM(i, e)
         }), t.OnPointUpCallBack.Bind(() =>
         {
-            this.$ZS(i)
+            this.fCM(i)
         }), t.OnPointCancelCallBack.Bind(() =>
         {
-            this.$ZS(i)
+            this.fCM(i)
         }))
     }
-    jZS(t, i)
+    gCM(t, i)
     {
         t === InputMappingsDefine_1.axisMappings.PhotoMoveForward ? this.yil.MoveForwardInputValue = i : t === InputMappingsDefine_1.axisMappings.PhotoMoveRight ? this.yil.MoveRightInputValue = i : t === InputMappingsDefine_1.axisMappings.PhotoMoveUp && (this.yil.MoveUpInputValue = i)
     }
-    $ZS(t)
+    fCM(t)
     {
-        this.jZS(t, 0), InputDistributeController_1.InputDistributeController.InputAxis(t, 0)
+        this.gCM(t, 0), InputDistributeController_1.InputDistributeController.InputAxis(t, 0)
     }
-    HZS(t)
+    mCM(t)
     {
         t = this.GetButton(t);
         t && (t.OnPointDownCallBack.Unbind(), t.OnPointUpCallBack.Unbind(), t.OnPointCancelCallBack.Unbind())

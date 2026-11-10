@@ -297,7 +297,7 @@ this.Lto], ["ownerId", s]);
         this.Rjt ? this.Nto(new ViewHandle(t, e, i, s)) : this.Lto === t ? (void 0 !== s && (this.$Ov = s); this.RunWhenCurrentViewReady("UpdatePlotUiParam", () =>
         {
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UpdatePlotUiParam, e)
-        }), Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "[PlotView] 重复打开"); this.WaitOpenCallback(i); this.uxy()) : this.Lto ? this.vG0(t, e, i, s) : (this.Rjt = !0; this.Rto = !0; this.Lto = t; this.$Ov = s; this.WaitOpenCallback(i), Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "[PlotView] 打开", ["open", t]), ["PlotViewHUD", "PlotGiantSubtitleView", "ActivityGamePlayPlotView"].includes(t) ? UiManager_1.UiManager.OpenView(t, e) : UiManager_1.UiManager.OpenViewByPlot(t, e))
+        }), Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "[PlotView] 重复打开"); this.WaitOpenCallback(i); this.KFy()) : this.Lto ? this.vG0(t, e, i, s) : (this.Rjt = !0; this.Rto = !0; this.Lto = t; this.$Ov = s; this.WaitOpenCallback(i), Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "[PlotView] 打开", ["open", t]), ["PlotViewHUD", "PlotGiantSubtitleView", "ActivityGamePlayPlotView"].includes(t) ? UiManager_1.UiManager.OpenView(t, e) : UiManager_1.UiManager.OpenViewByPlot(t, e))
     }
     tpi(t)
     {
@@ -305,7 +305,7 @@ this.Lto], ["ownerId", s]);
 this.Lto], ["ownerId", t], ["currentOwnerId";
 this.$Ov]);
         this.WOv("ClosePlotView", t) ? this.Rjt ? this.Nto(new ViewHandle(void 0, void 0, void 0, t)) : this.Lto ? (this.Rjt = !0; this.Rto = !1; this.dG0(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "[PlotView] 关闭", ["close";
-this.Lto]), UiManager_1.UiManager.CloseView(this.Lto)) : this.uxy() : this.uxy()
+this.Lto]), UiManager_1.UiManager.CloseView(this.Lto)) : this.KFy() : this.KFy()
     }
     vG0(t, e, i, s)
     {
@@ -330,7 +330,7 @@ this._G0]); this.yG0(t, e))
         var t;
         this.Rjt = !1, 0 !== this.Ato.length && ((t = this.Ato.shift()).ViewName ? this.Ao(t.ViewName, t.Param, t.Callback, t.OwnerId) : this.tpi(t.OwnerId))
     }
-    uxy()
+    KFy()
     {
         this.Rjt || this.bto()
     }

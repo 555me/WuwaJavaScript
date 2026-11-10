@@ -32,7 +32,7 @@ class BulletLogicForceController extends BulletLogicController_1.BulletLogicCont
         this.E7o = Vector_1.Vector.Create();
         this.h7o = t;
         this.a7o = i.GetBulletInfo();
-        this.S7o = i.GetComponent(187);
+        this.S7o = i.GetComponent(188);
         this.y7o = new Map;
         this.I7o = new Map;
         this.NeedTick = !0;
@@ -66,25 +66,25 @@ class BulletLogicForceController extends BulletLogicController_1.BulletLogicCont
         if (this.g7o)
         {
             this.p7o || (t = this.v7o; this.v7o = this.M7o; this.M7o = t; this.v7o.clear());
-            for ([i] of this.a7o.CollisionInfo.CharacterEntityMap) !i || this.T7o && !i.GetComponent(225).HasAnyTag(e) || this.R7o(i)
+            for ([i] of this.a7o.CollisionInfo.CharacterEntityMap) !i || this.T7o && !i.GetComponent(227).HasAnyTag(e) || this.R7o(i)
         }
         else
             for (var [s] of this.a7o.CollisionInfo.CharacterEntityMap)
             {
-                var o = s.GetComponent(225);
+                var o = s.GetComponent(227);
                 !s || this.T7o && !o.HasAnyTag(e) || o.HasTag(1077681329) || this.U7o(s)
             }
     }
     U7o(t)
     {
         var i, e, s;
-        o = t.GetComponent(196);
-        !o?.Valid || o.CharacterWeight > this.h7o.LimitWeight || (s = t.GetComponent(1).ActorLocationProxy, (e = Vector_1.Vector.Dist(this.S7o.ActorLocationProxy, s)) > this.h7o.OuterRadius) || e < this.h7o.InnerRadius || this.h7o.OuterRadius <= 0 || (i = Math.max(MIN_WEIGHT, o.CharacterWeight) - WEIGHT_COEFFICIENT; e = Math.exp(-(e / this.h7o.OuterRadius * this.h7o.ForceDampingRatio * FORCE_DAMPING_RATIO)) * this.h7o.ForceBase * FORCE_RATIO / (i * i) * LENGTH_CONVERSION, (i = Vector_1.Vector.Create(this.S7o.ActorLocation)).SubtractionEqual(s); this.LogicController.ForceHorizontal && (i.Z = 0), i.Normalize(TOLERANCE), i.MultiplyEqual(e); s = this.y7o.get(t); s = o.SetAddMoveWorld(i.ToUeVector(), MOVE_TIME, void 0, s); this.y7o.set(t, s), 0 < this.KIa && (e = t.GetComponent(69)) && !e.IsImmuneTimeScaleEffect() && e.AddImmuneTimeScaleEffectTimer(this.KIa * CommonDefine_1.MILLIONSECOND_PER_SECOND))
+        o = t.GetComponent(197);
+        !o?.Valid || o.CharacterWeight > this.h7o.LimitWeight || (s = t.GetComponent(1).ActorLocationProxy, (e = Vector_1.Vector.Dist(this.S7o.ActorLocationProxy, s)) > this.h7o.OuterRadius) || e < this.h7o.InnerRadius || this.h7o.OuterRadius <= 0 || (i = Math.max(MIN_WEIGHT, o.CharacterWeight) - WEIGHT_COEFFICIENT; e = Math.exp(-(e / this.h7o.OuterRadius * this.h7o.ForceDampingRatio * FORCE_DAMPING_RATIO)) * this.h7o.ForceBase * FORCE_RATIO / (i * i) * LENGTH_CONVERSION, (i = Vector_1.Vector.Create(this.S7o.ActorLocation)).SubtractionEqual(s); this.LogicController.ForceHorizontal && (i.Z = 0), i.Normalize(TOLERANCE), i.MultiplyEqual(e); s = this.y7o.get(t); s = o.SetAddMoveWorld(i.ToUeVector(), MOVE_TIME, void 0, s); this.y7o.set(t, s), 0 < this.KIa && (e = t.GetComponent(70)) && !e.IsImmuneTimeScaleEffect() && e.AddImmuneTimeScaleEffectTimer(this.KIa * CommonDefine_1.MILLIONSECOND_PER_SECOND))
     }
     R7o(s)
     {
-        var o = s.GetComponent(193);
-        h = s.GetComponent(196);
+        var o = s.GetComponent(194);
+        h = s.GetComponent(197);
         if (o?.Valid && h?.Valid)
         {
             let i = CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_GLIDE;

@@ -50,7 +50,7 @@ this.ITl], t)
         e = "";
         var i = this.EntityHandle.Entity.GetComponent(36);
         s = this.EntityHandle.Entity.GetComponent(3);
-        return e = i && s?.IsAutonomousProxy ? (t = i.GetCurrentTarget(); i.GetCurrentTargetSocketName()) : (s = this.EntityHandle.Entity.GetComponent(45); t = s.SkillTarget, s.SkillTargetSocket),
+        return e = i && s?.IsAutonomousProxy ? (t = i.GetCurrentTarget(); i.GetCurrentTargetSocketName()) : (s = this.EntityHandle.Entity.GetComponent(46); t = s.SkillTarget, s.SkillTargetSocket),
         {
             Target: t,
             TargetSocket: e
@@ -58,7 +58,7 @@ this.ITl], t)
     }
     RXp()
     {
-        var t = this.EntityHandle.Entity.GetComponent(45);
+        var t = this.EntityHandle.Entity.GetComponent(46);
         return {
             Target: t.SkillTarget,
             TargetSocket: t.SkillTargetSocket

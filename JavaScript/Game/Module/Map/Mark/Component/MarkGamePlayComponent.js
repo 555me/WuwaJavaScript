@@ -20,8 +20,8 @@ class MarkGamePlayComponent extends MapComponent_1.MapComponent
         this.MarkType = 0;
         this.MapId = 0;
         this.Gravity = 0;
-        this.e_S = 0;
-        this.t_S = void 0
+        this.uyS = 0;
+        this.cyS = void 0
     }
     get ComponentType()
     {
@@ -38,8 +38,8 @@ class MarkGamePlayComponent extends MapComponent_1.MapComponent
     get IsFinish()
     {
         var e;
-        t = this.i_S();
-        return 0 === t || !(e = ModelManager_1.ModelManager.LevelPlayModel.GetLevelPlayConfig(t)) || 0 < (e.RewardConfig?.CompleteRewardIds?.length ?? 0) || 0 === this.r_S(t, e).length ? 2 === this.GamePlayState : this.IsAllRewardReceived
+        t = this.dyS();
+        return 0 === t || !(e = ModelManager_1.ModelManager.LevelPlayModel.GetLevelPlayConfig(t)) || 0 < (e.RewardConfig?.CompleteRewardIds?.length ?? 0) || 0 === this.myS(t, e).length ? 2 === this.GamePlayState : this.IsAllRewardReceived
     }
     get IsHide()
     {
@@ -76,17 +76,17 @@ class MarkGamePlayComponent extends MapComponent_1.MapComponent
         var e = this.ParentEntity.GetComponent(15)?.Config;
         if (e && (e instanceof MapMark_1.MapMark || e instanceof DynamicMapMark_1.DynamicMapMark)) return e.RelativeType
     }
-    i_S()
+    dyS()
     {
         var e = this.ParentEntity.GetComponent(15)?.Config;
         return !e || !(e instanceof MapMark_1.MapMark || e instanceof DynamicMapMark_1.DynamicMapMark) || 1 !== e.RelativeType ? 0 : e.RelativeId
     }
-    r_S(e, t)
+    myS(e, t)
     {
-        return void 0 !== this.t_S && this.e_S === e || (this.t_S = this.o_S(e, t); this.e_S = e);
-        this.t_S
+        return void 0 !== this.cyS && this.uyS === e || (this.cyS = this.gyS(e, t); this.uyS = e);
+        this.cyS
     }
-    o_S(t, e)
+    gyS(t, e)
     {
         var r = e.RewardConfig?.TreasureBoxIds?.flatMap(e => this.GetTreasureBoxRewardId(e) ?? []) ?? [];
         a = e.RewardConfig?.RewardNodeIds?.flatMap(e => this.GetNodeRewardId(t, e) ?? []) ?? [];
@@ -95,8 +95,8 @@ class MarkGamePlayComponent extends MapComponent_1.MapComponent
     get GameplayRewardIdList()
     {
         var e;
-        t = this.i_S();
-        return 0 !== t && (e = ModelManager_1.ModelManager.LevelPlayModel.GetLevelPlayConfig(t)) ? this.r_S(t, e) : []
+        t = this.dyS();
+        return 0 !== t && (e = ModelManager_1.ModelManager.LevelPlayModel.GetLevelPlayConfig(t)) ? this.myS(t, e) : []
     }
     GetNodeRewardId(e, t)
     {

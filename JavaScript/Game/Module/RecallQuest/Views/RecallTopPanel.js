@@ -18,18 +18,18 @@ class RecallTopPanel extends BattleVisibleChildView_1.BattleVisibleChildView
     constructor()
     {
         super(...arguments);
-        this.VRy = new Map;
+        this.mUy = new Map;
         this.I7t = new Map;
         this.Het = void 0;
-        this.HRy = void 0;
-        this.jRy = !1;
+        this.gUy = void 0;
+        this.fUy = !1;
         this.DSe = (e, t, i) =>
         {
             if (t === Protocol_1.Aki.Protocol.hTs.a3_)
             {
                 let e = !1;
                 t = ModelManager_1.ModelManager.RecallQuestModel.GetCurrentRecallFunctionIds();
-                (e = t.length !== this.HRy?.length ? !0 : e) && this.Svt()
+                (e = t.length !== this.gUy?.length ? !0 : e) && this.Svt()
             }
         }
     }
@@ -40,17 +40,17 @@ class RecallTopPanel extends BattleVisibleChildView_1.BattleVisibleChildView
     async InitializeAsync()
     {
         this.InitChildType(3);
-        this.VRy.clear();
-        this.VRy.set(10049, 1);
-        this.VRy.set(10018, 2);
-        this.Het = [], await Promise.all([this.$Ry(10019);
-this.$Ry(10049);
-this.$Ry(10018)])
+        this.mUy.clear();
+        this.mUy.set(10049, 1);
+        this.mUy.set(10018, 2);
+        this.Het = [], await Promise.all([this.CUy(10019);
+this.CUy(10049);
+this.CUy(10018)])
     }
-    async $Ry(e)
+    async CUy(e)
     {
         var t;
-        this.VRy.has(e) && (t = this.VRy.get(e); t = this.GetItem(t), await this.Vtt(t, void 0, e, !0, !1, 3))
+        this.mUy.has(e) && (t = this.mUy.get(e); t = this.GetItem(t), await this.Vtt(t, void 0, e, !0, !1, 3))
     }
     async Vtt(e; t = void 0; i = void 0; n = !1; o = !0; s = 3)
     {
@@ -80,11 +80,11 @@ this.$Ry(10018)])
     }
     Ore()
     {
-        this.jRy || (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnQuestStateChange; this.DSe); this.jRy = !0)
+        this.fUy || (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnQuestStateChange; this.DSe); this.fUy = !0)
     }
     kre()
     {
-        this.jRy && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnQuestStateChange; this.DSe); this.jRy = !1)
+        this.fUy && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnQuestStateChange; this.DSe); this.fUy = !1)
     }
     Svt()
     {
@@ -92,7 +92,7 @@ this.$Ry(10018)])
         {
             for (const i of this.Het) i.SetVisible(0, !1), i.HideBattleVisibleChildView();
             var e = ModelManager_1.ModelManager.RecallQuestModel.GetCurrentRecallFunctionIds();
-            if (this.HRy = e)
+            if (this.gUy = e)
                 for (const n of e)
                 {
                     var t = ConfigManager_1.ConfigManager.RecallQuestConfig.GetRecallFunctionConfig(n);

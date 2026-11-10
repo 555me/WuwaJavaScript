@@ -19,16 +19,16 @@ class PhoneSystemTopic extends UiPanelBase_1.UiPanelBase
         super(...arguments);
         this.LeftChatItem = void 0;
         this.RightChatItem = void 0;
-        this.yyM = void 0;
-        this.SyM = "";
-        this.bYS = void 0;
-        this.czS = void 0;
-        this.DYS = void 0;
-        this.BYS = "";
-        this.dzS = "";
-        this.xYS = "";
-        this.tSM = void 0;
-        this.nSM = void 0
+        this.ZqM = void 0;
+        this.eFM = "";
+        this.tmM = void 0;
+        this.GmM = void 0;
+        this.imM = void 0;
+        this.nmM = "";
+        this.OmM = "";
+        this.smM = "";
+        this.BFM = void 0;
+        this.OFM = void 0
     }
     OnRegisterComponent()
     {
@@ -51,43 +51,43 @@ this.RightChatItem.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())]);
     {
         var t;
         i = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatCharmConfig(e);
-        i && (t = this.GetItem(23)) && ((i = i.Spinepre) ? (t.SetUIActive(!0); this.SyM !== i ? (this.yyM?.Destroy(); this.yyM = new PhoneSystemCharm_1.PhoneSystemCharm; this.SyM = i; this.IyM(i, t, e)) : (this.yyM?.SetActive(!0); this.yyM?.Play(e))) : (t.SetUIActive(!1); this.yyM?.SetActive(!1)))
+        i && (t = this.GetItem(23)) && ((i = i.Spinepre) ? (t.SetUIActive(!0); this.eFM !== i ? (this.ZqM?.Destroy(); this.ZqM = new PhoneSystemCharm_1.PhoneSystemCharm; this.eFM = i; this.rFM(i, t, e)) : (this.ZqM?.SetActive(!0); this.ZqM?.Play(e))) : (t.SetUIActive(!1); this.ZqM?.SetActive(!1)))
     }
-    async IyM(e, t, i)
+    async rFM(e, t, i)
     {
-        await this.yyM.CreateThenShowByPathAsync(e, t);
-        this.yyM.Play(i), HotKeyComponentUtil_1.HotKeyComponentUtil.SetupComponents(this.RootItem, "PhonePetInteractCallback", () => this.yyM.TriggerInteract())
+        await this.ZqM.CreateThenShowByPathAsync(e, t);
+        this.ZqM.Play(i), HotKeyComponentUtil_1.HotKeyComponentUtil.SetupComponents(this.RootItem, "PhonePetInteractCallback", () => this.ZqM.TriggerInteract())
     }
     TriggerCharmInteract()
     {
-        this.yyM?.TriggerInteract()
+        this.ZqM?.TriggerInteract()
     }
     OnBeforeDestroy()
     {
-        this.yyM?.Destroy();
-        this.yyM = void 0;
-        this.tSM?.Clear();
-        this.tSM = void 0;
-        this.nSM?.Clear();
-        this.nSM = void 0
+        this.ZqM?.Destroy();
+        this.ZqM = void 0;
+        this.BFM?.Clear();
+        this.BFM = void 0;
+        this.OFM?.Clear();
+        this.OFM = void 0
     }
     RefreshThemeId(e)
     {
         var t, i, s, h;
         a = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatThemeConfig(e);
-        a && (this.CzS(e); s = a.TogChatItemATextcol[3]; h = a.TogChatItemATextcol[0]; t = a.TogChatItemBTextcol[3]; i = a.TogChatItemBTextcol[0], s && this.GetText(4).SetColor(UE.Color.FromHex(s)), h && this.GetText(7).SetColor(UE.Color.FromHex(h)), t && this.GetText(5).SetColor(UE.Color.FromHex(t)), i && this.GetText(6).SetColor(UE.Color.FromHex(i)), a.TxtTitle1 && this.GetText(3).SetColor(UE.Color.FromHex(a.TxtTitle1)), a.TxtTitle2 && this.GetText(8).SetColor(UE.Color.FromHex(a.TxtTitle2)); this.pzS(a.BgTitle1, a.PrefabTitle1, 9, 10, "Title1Prefab", "Title1PrefabPath"); this.pzS(a.BgTitle2, a.PrefabTitle2, 13, 14, "Title2Prefab", "Title2PrefabPath"); this.pzS(a.BgLeftChat, a.PrefabLeftChat, 11, 12, "LeftChatPrefab", "LeftChatPrefabPath"); s = this.GetSprite(24), a.BgDescri && s ? (this.SetSpriteByPath(a.BgName, s, !1), s?.SetUIActive(!0)) : s?.SetUIActive(!1); h = ModelManager_1.ModelManager.PhoneMsgModel.IsDefaultTheme(e); this.GetTexture(21)?.SetUIActive(h); this.GetTexture(22)?.SetUIActive(!h))
+        a && (this.VmM(e); s = a.TogChatItemATextcol[3]; h = a.TogChatItemATextcol[0]; t = a.TogChatItemBTextcol[3]; i = a.TogChatItemBTextcol[0], s && this.GetText(4).SetColor(UE.Color.FromHex(s)), h && this.GetText(7).SetColor(UE.Color.FromHex(h)), t && this.GetText(5).SetColor(UE.Color.FromHex(t)), i && this.GetText(6).SetColor(UE.Color.FromHex(i)), a.TxtTitle1 && this.GetText(3).SetColor(UE.Color.FromHex(a.TxtTitle1)), a.TxtTitle2 && this.GetText(8).SetColor(UE.Color.FromHex(a.TxtTitle2)); this.HmM(a.BgTitle1, a.PrefabTitle1, 9, 10, "Title1Prefab", "Title1PrefabPath"); this.HmM(a.BgTitle2, a.PrefabTitle2, 13, 14, "Title2Prefab", "Title2PrefabPath"); this.HmM(a.BgLeftChat, a.PrefabLeftChat, 11, 12, "LeftChatPrefab", "LeftChatPrefabPath"); s = this.GetSprite(24), a.BgDescri && s ? (this.SetSpriteByPath(a.BgName, s, !1), s?.SetUIActive(!0)) : s?.SetUIActive(!1); h = ModelManager_1.ModelManager.PhoneMsgModel.IsDefaultTheme(e); this.GetTexture(21)?.SetUIActive(h); this.GetTexture(22)?.SetUIActive(!h))
     }
-    pzS(e, t, i, s, h, a)
+    HmM(e, t, i, s, h, a)
     {
         i = this.GetTexture(i);
         s = this.GetItem(s);
-        e && i ? (this.SetTextureByPath(e, i), this[h]?.SetActive(!1)) : t && s && (this[a] !== t && (this[h]?.Destroy(); e = new UiPanelBase_1.UiPanelBase, this[h] = e; this.aSM(e, t, s, h), this[a] = t), this[h]?.SetActive(!0), i) && this.SetTextureByPath(ModelManager_1.ModelManager.PhoneMsgModel.GetEmptyTexturePath(), i)
+        e && i ? (this.SetTextureByPath(e, i), this[h]?.SetActive(!1)) : t && s && (this[a] !== t && (this[h]?.Destroy(); e = new UiPanelBase_1.UiPanelBase, this[h] = e; this.FFM(e, t, s, h), this[a] = t), this[h]?.SetActive(!0), i) && this.SetTextureByPath(ModelManager_1.ModelManager.PhoneMsgModel.GetEmptyTexturePath(), i)
     }
-    async aSM(e, t, i, s)
+    async FFM(e, t, i, s)
     {
-        await e.CreateThenShowByPathAsync(t, i), "LeftChatPrefab" !== s && (t = e.GetRootItem())?.IsValid() && ("Title1Prefab" === s ? (this.tSM?.Clear(); this.tSM = new LevelSequencePlayer_1.LevelSequencePlayer(t); this.tSM) : (this.nSM?.Clear(); this.nSM = new LevelSequencePlayer_1.LevelSequencePlayer(t); this.nSM)).PlayLevelSequenceByName("Idle")
+        await e.CreateThenShowByPathAsync(t, i), "LeftChatPrefab" !== s && (t = e.GetRootItem())?.IsValid() && ("Title1Prefab" === s ? (this.BFM?.Clear(); this.BFM = new LevelSequencePlayer_1.LevelSequencePlayer(t); this.BFM) : (this.OFM?.Clear(); this.OFM = new LevelSequencePlayer_1.LevelSequencePlayer(t); this.OFM)).PlayLevelSequenceByName("Idle")
     }
-    CzS(e)
+    VmM(e)
     {
         e = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatThemeConfig(e);
         if (e)

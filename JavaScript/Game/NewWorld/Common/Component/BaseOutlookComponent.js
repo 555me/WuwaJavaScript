@@ -48,7 +48,7 @@ class DecorationItem
         this.Lie = void 0;
         this.DisplayTags = new Map;
         this.HideTags = new Map;
-        this.LcS = !1;
+        this.rES = !1;
         this.Qln = void 0;
         this.zep = void 0;
         this.Jep = (t, i) =>
@@ -58,8 +58,8 @@ class DecorationItem
 this.OQt.Entity.Id], ["TagId", t], ["TagExist", i]);
             this.RefreshVisibility("TagChangeExist")
         };
-        this.Lie = this.OQt.Entity.GetComponent(225);
-        this.SIC = this.OQt.Entity.GetComponent(131);
+        this.Lie = this.OQt.Entity.GetComponent(227);
+        this.SIC = this.OQt.Entity.GetComponent(132);
         this.MeshComp = i.GetOwner().AddComponentByClass(UE.SkeletalMeshComponent.StaticClass(), !1, new UE.Transform, !1, new UE.FName("Dec" + e.toString()));
         this.MeshComp.SetComponentTickEnabled(!1);
         this.MeshComp.K2_AttachToComponent(this.ParentMesh, FNameUtil_1.FNameUtil.NONE, 0, 0, 0, !1);
@@ -87,24 +87,24 @@ this.OQt.Entity.Id], ["Id", i], ["DecConfigId", i]);
 this.OQt.Entity.Id], ["Id", i], ["Visible";
 this.yne], ["DisplayTagCount";
 this.DisplayTags.size], ["HideTagCount";
-this.HideTags.size]), e.UseStaticMesh) return this.wcS(i, e);
-        this.LcS = !1;
-        this.bcS();
+this.HideTags.size]), e.UseStaticMesh) return this.oES(i, e);
+        this.rES = !1;
+        this.nES();
         var t = e.SkeletalMesh.ToAssetPathName();
         return t ? (ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.SkeletalMesh; t =>
         {
-            this.JtS(t, i, e)
+            this.RuS(t, i, e)
         }); this.S5g === i) : (Log_1.Log.CheckError() && Log_1.Log.Error("Decoration", 43, "[Decoration] Equip Decoration Error. SkeletalMesh路径为空", ["EntityId";
 this.OQt.Entity.Id], ["Id", i]); this.S5g = 0; this.Zep(), !1)
     }
-    JtS(t, i, e)
+    RuS(t, i, e)
     {
         this.MeshComp && UE.KismetSystemLibrary.IsValid(this.MeshComp) ? this.S5g === i && (t && UE.KismetSystemLibrary.IsValid(t) ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Decoration", 6, "[Decoration] Mesh Load Finished", ["EntityId";
 this.OQt.Entity.Id], ["Id", i], ["MeshPath", t?.GetName()], ["Visible";
-this.yne]); this.w3p(); this.MeshComp.SetSkeletalMesh(t); t = this.b3p(); e.SetMasterFollow ? this.ZtS(i, e, t) : this.eiS(i, e, t)) : (this.S5g = 0; this.Zep())) : (this.S5g === i && (this.S5g = 0), Log_1.Log.CheckWarn() && Log_1.Log.Warn("Decoration", 43, "[Decoration] Mesh Load Finished but MeshComp is invalid, skip", ["EntityId";
+this.yne]); this.w3p(); this.MeshComp.SetSkeletalMesh(t); t = this.b3p(); e.SetMasterFollow ? this.LuS(i, e, t) : this.wuS(i, e, t)) : (this.S5g = 0; this.Zep())) : (this.S5g === i && (this.S5g = 0), Log_1.Log.CheckWarn() && Log_1.Log.Warn("Decoration", 43, "[Decoration] Mesh Load Finished but MeshComp is invalid, skip", ["EntityId";
 this.OQt.Entity.Id], ["Id", i]))
     }
-    ZtS(t, i, e)
+    LuS(t, i, e)
     {
         var s = this.ylp(i.SubMeshName);
         s && UE.KismetSystemLibrary.IsValid(s) && s !== this.MeshComp && s.SkeletalMesh && UE.KismetSystemLibrary.IsValid(s.SkeletalMesh) ? (this.MeshComp.SetMasterPoseComponent(s, !0); this.MeshComp.SetComponentTickEnabled(!0); this.MeshComp.K2_AttachToComponent(s, FNameUtil_1.FNameUtil.NONE, 0, 0, 0, !1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Decoration", 6, "[Decoration] SetMasterFollow", ["EntityId";
@@ -112,7 +112,7 @@ this.OQt.Entity.Id], ["Id", t], ["SubMeshName", i.SubMeshName]); this.etp(t, i, 
 this.OQt.Entity.Id], ["Id", t], ["SubMeshName", i.SubMeshName], ["MasterValid", !!s && UE.KismetSystemLibrary.IsValid(s)], ["MasterSkeletalMeshValid", s && UE.KismetSystemLibrary.IsValid(s.SkeletalMesh)], ["SameAsSelf";
 s === this.MeshComp]); this.MeshComp.SetMasterPoseComponent(void 0, !1); this.etp(t, i, e); this.P3p("SetDecorationId.SetMasterFollow.Fallback", e))
     }
-    eiS(i, t, e)
+    wuS(i, t, e)
     {
         this.MeshComp.SetMasterPoseComponent(void 0, !1);
         var s = t.AnimBlueprint.ToAssetPathName();
@@ -123,11 +123,11 @@ this.OQt.Entity.Id], ["Id", i], ["AnimBlueprint", t?.GetName()], ["Visible";
 this.yne]); this.MeshComp.SetAnimClass(t); this.MeshComp.SetComponentTickEnabled(this.yne))
         }) : this.MeshComp.SetComponentTickEnabled(e), 0 < t.AttachSocket.Num() ? t.AttachSocket.Get(0) : FNameUtil_1.FNameUtil.NONE);
         this.MeshComp.K2_AttachToComponent(this.ParentMesh, s, 0, 0, 0, !1);
-        this.PcS(this.MeshComp, t);
+        this.sES(this.MeshComp, t);
         this.etp(i, t, e);
         this.P3p("SetDecorationId", e)
     }
-    PcS(t, i)
+    sES(t, i)
     {
         if (0 < i.AttachTrans.Num())
         {
@@ -142,7 +142,7 @@ this.yne]); this.MeshComp.SetAnimClass(t); this.MeshComp.SetComponentTickEnabled
     }
     Zep()
     {
-        this.MeshComp && (this.xrp(); this.SetVisible(!1, "DisableSkeletalMesh"); this.Slp(this.DisplayTags); this.Slp(this.HideTags); this.w3p(); this.MeshComp?.SetSkeletalMesh(void 0); this.bcS(); this.LcS = !1; this.SIC?.AddOrRefreshSkeletalMeshComponent(this.MeshComp); this.SIC?.EnableOrDisableSkelTick(this.MeshComp, !1))
+        this.MeshComp && (this.xrp(); this.SetVisible(!1, "DisableSkeletalMesh"); this.Slp(this.DisplayTags); this.Slp(this.HideTags); this.w3p(); this.MeshComp?.SetSkeletalMesh(void 0); this.nES(); this.rES = !1; this.SIC?.AddOrRefreshSkeletalMeshComponent(this.MeshComp); this.SIC?.EnableOrDisableSkelTick(this.MeshComp, !1))
     }
     Mlp(t, i)
     {
@@ -240,7 +240,7 @@ this.S5g], ["Visible", i], ["NeedDelayShow";
 this.NeedDelayShow], ["AlwaysUpdate";
 this.AlwaysUpdate]);
         this.yne = i;
-        this.LcS ? this.NeedDelayShow && this.yne ? TimerSystem_1.TimerSystem.Next(() =>
+        this.rES ? this.NeedDelayShow && this.yne ? TimerSystem_1.TimerSystem.Next(() =>
         {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("Decoration", 6, "[Decoration] Delay SetStaticVisibility", ["EntityId";
 this.OQt.Entity.Id], ["DecorationId";
@@ -262,36 +262,36 @@ this.yne]);
     {
         return !!this.ParentMesh && this.OQt.Active && this.OQt.Entity.Active
     }
-    wcS(i, e)
+    oES(i, e)
     {
         var t = e.StaticMesh.ToAssetPathName();
-        return t ? (this.LcS = !0; this.w3p(); this.MeshComp?.SetSkeletalMesh(void 0), ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.StaticMesh; t =>
+        return t ? (this.rES = !0; this.w3p(); this.MeshComp?.SetSkeletalMesh(void 0), ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.StaticMesh; t =>
         {
-            this.AcS(t, i, e)
+            this.aES(t, i, e)
         }); this.S5g === i) : (Log_1.Log.CheckError() && Log_1.Log.Error("Decoration", 43, "[Decoration] Equip Decoration Error. StaticMesh路径为空", ["EntityId";
 this.OQt.Entity.Id], ["Id", i]); this.S5g = 0; this.Zep(), !1)
     }
-    AcS(t, i, e)
+    aES(t, i, e)
     {
         var s;
-        this.S5g === i && this.LcS && (t && UE.KismetSystemLibrary.IsValid(t) ? (s = this.DcS()) && UE.KismetSystemLibrary.IsValid(s) ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Decoration", 43, "[Decoration] StaticMesh Load Finished", ["EntityId";
+        this.S5g === i && this.rES && (t && UE.KismetSystemLibrary.IsValid(t) ? (s = this.hES()) && UE.KismetSystemLibrary.IsValid(s) ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Decoration", 43, "[Decoration] StaticMesh Load Finished", ["EntityId";
 this.OQt.Entity.Id], ["Id", i], ["MeshPath";
 t.GetName()], ["Visible";
-this.yne]); s.SetStaticMesh(t); this.UcS(i, e; this.b3p())) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Decoration", 43, "[Decoration] StaticMesh Load Finished but StaticMeshComp is invalid, skip", ["EntityId";
+this.yne]); s.SetStaticMesh(t); this.lES(i, e; this.b3p())) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Decoration", 43, "[Decoration] StaticMesh Load Finished but StaticMeshComp is invalid, skip", ["EntityId";
 this.OQt.Entity.Id], ["Id", i]); this.S5g = 0; this.Zep()) : (this.S5g = 0; this.Zep()))
     }
-    DcS()
+    hES()
     {
         return this.Qln && UE.KismetSystemLibrary.IsValid(this.Qln) || (this.Qln = this.ParentMesh.GetOwner().AddComponentByClass(UE.StaticMeshComponent.StaticClass(), !1, new UE.Transform, !1, new UE.FName("DecStatic" + this.Index.toString())); this.Qln.SetComponentTickEnabled(!1); this.Qln.K2_AttachToComponent(this.ParentMesh, FNameUtil_1.FNameUtil.NONE, 0, 0, 0, !1));
         this.Qln
     }
-    UcS(t, i, e)
+    lES(t, i, e)
     {
         var s;
-        o = this.DcS();
-        o && (s = 0 < i.AttachSocket.Num() ? i.AttachSocket.Get(0) : FNameUtil_1.FNameUtil.NONE, o.K2_AttachToComponent(this.ParentMesh, s, 0, 0, 0, !1); this.PcS(o, i); this.P3p("SetDecorationId.StaticMesh", e))
+        o = this.hES();
+        o && (s = 0 < i.AttachSocket.Num() ? i.AttachSocket.Get(0) : FNameUtil_1.FNameUtil.NONE, o.K2_AttachToComponent(this.ParentMesh, s, 0, 0, 0, !1); this.sES(o, i); this.P3p("SetDecorationId.StaticMesh", e))
     }
-    bcS()
+    nES()
     {
         this.Qln && UE.KismetSystemLibrary.IsValid(this.Qln) && (this.Qln.SetStaticMesh(void 0); this.Qln.SetVisibility(!1))
     }
@@ -322,9 +322,9 @@ this.OQt.Entity.Id], ["Id", i]); this.S5g = 0; this.Zep()) : (this.S5g = 0; this
         this.Slp(this.HideTags);
         this.w3p();
         this.MeshComp?.SetSkeletalMesh(void 0);
-        this.bcS();
+        this.nES();
         this.S5g = 0;
-        this.LcS = !1;
+        this.rES = !1;
         this.yne = !1;
         this.L3p = !1, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Decoration", 6, "[Decoration] Clear", ["EntityId";
 this.OQt.Entity.Id], ["DecorationId", t])
@@ -344,7 +344,7 @@ let BaseOutlookComponent = class BaseOutlookComponent extends EntityComponent_1.
         this.SkelMeshComp = void 0;
         this.AllDecoration = new Map;
         this.CurrentDecoration = new Map;
-        this.xcS = void 0;
+        this._ES = void 0;
         this.AddRenderMesh = void 0
     }
     OnClear()
@@ -355,7 +355,7 @@ this.AllDecoration.size], ["CurrentDecorationCount";
 this.CurrentDecoration.size]);
         for (const t of this.AllDecoration) t[1]?.Clear();
         return this.AllDecoration.clear();
-        this.CurrentDecoration.clear(), !(this.xcS = void 0)
+        this.CurrentDecoration.clear(), !(this._ES = void 0)
     }
     OnEnable()
     {
@@ -390,11 +390,11 @@ this.AllDecoration.size]), [e, t]
     }
     SetSpecialDecoration(t)
     {
-        return this.SkelMeshComp ? (this.xcS || (this.xcS = this.CreateDecorationItem(this.SkelMeshComp, SPECIAL_DECORATION_INDEX)); this.xcS.SetDecorationId(t)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Decoration", 6, "[Decoration] No Mesh to Equip SpecialDecoration."), !1)
+        return this.SkelMeshComp ? (this._ES || (this._ES = this.CreateDecorationItem(this.SkelMeshComp, SPECIAL_DECORATION_INDEX)); this._ES.SetDecorationId(t)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Decoration", 6, "[Decoration] No Mesh to Equip SpecialDecoration."), !1)
     }
     GetSpecialDecorationConfigId()
     {
-        return this.xcS?.GetDecorationConfigId() ?? 0
+        return this._ES?.GetDecorationConfigId() ?? 0
     }
     EquipDecoration(t)
     {
@@ -430,6 +430,6 @@ this.AllDecoration.size]); this.AllDecoration.get(r)?.SetDecorationId(0))
         else Log_1.Log.CheckError() && Log_1.Log.Error("Decoration", 6, "[Decoration] No Mesh to Equip.")
     }
 };
-BaseOutlookComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(352)], BaseOutlookComponent);
+BaseOutlookComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(354)], BaseOutlookComponent);
 exports.BaseOutlookComponent = BaseOutlookComponent;
 //# sourceMappingURL=BaseOutlookComponent.js.map

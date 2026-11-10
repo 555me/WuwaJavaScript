@@ -14,14 +14,14 @@ class DangobrawlOpenCombineTipsComponent extends DangobrawlHotKeyComponentBase_1
 {
     ShouldShow()
     {
-        var e = this.ahM();
+        var e = this.LIM();
         return void 0 === this.CurrentSelection && 0 < e && DangoBrawlCombineUtil_1.DangoBrawlCombineUtil.HasCombineInfo(e)
     }
     OnRelease(e)
     {
         var n, o;
         r = this.CurrentHovered;
-        void 0 === r || r.Id <= 0 || (n = this.ahM()) <= 0 || !DangoBrawlCombineUtil_1.DangoBrawlCombineUtil.HasCombineInfo(n) || (o = r.Source !== DangoBrawlDefine_1.EDragSourceKind.Shop, UiManager_1.UiManager.OpenView("DangoBrawlCombineView", Object.assign(new DangoBrawlInterface_1.DangoBrawlCombineViewOpenData,
+        void 0 === r || r.Id <= 0 || (n = this.LIM()) <= 0 || !DangoBrawlCombineUtil_1.DangoBrawlCombineUtil.HasCombineInfo(n) || (o = r.Source !== DangoBrawlDefine_1.EDragSourceKind.Shop, UiManager_1.UiManager.OpenView("DangoBrawlCombineView", Object.assign(new DangoBrawlInterface_1.DangoBrawlCombineViewOpenData,
         {
             FocusConfigId: n,
             AllowCombine: o,
@@ -31,7 +31,7 @@ class DangobrawlOpenCombineTipsComponent extends DangobrawlHotKeyComponentBase_1
             ShowSelfIntoOther: !0
         })))
     }
-    ahM()
+    LIM()
     {
         var e = this.CurrentHovered;
         n = ActivityControllerHolder_1.ActivityControllerHolder.ActivityDangoBrawlController?.MyActivityData;
@@ -43,12 +43,12 @@ class DangobrawlOpenCombineTipsComponent extends DangobrawlHotKeyComponentBase_1
             case DangoBrawlDefine_1.EDragSourceKind.Bench:
                 return n.BenchData?.GetItem(e.Id)?.MyConfigId ?? DangoBrawlDefine_1.DangoBrawlConst.UnvalidId;
             case DangoBrawlDefine_1.EDragSourceKind.Shop:
-                return this.hhM(e.Id);
+                return this.PIM(e.Id);
             default:
                 return DangoBrawlDefine_1.DangoBrawlConst.UnvalidId
         }
     }
-    hhM(e)
+    PIM(e)
     {
         var n = ActivityControllerHolder_1.ActivityControllerHolder.ActivityDangoBrawlController?.MyActivityData;
         return void 0 !== n && 0 <= (e = n.GetShopGoodsSlotIndex(e)) && e < n.ShopSlots.length ? n.ShopSlots[e].mOs?.v9n ?? DangoBrawlDefine_1.DangoBrawlConst.UnvalidId : DangoBrawlDefine_1.DangoBrawlConst.UnvalidId

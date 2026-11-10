@@ -20,7 +20,7 @@ class TsAnimNotifyAddTag extends TsAnimNotifyBase_1.default
     {
         var e = e.GetOwner();
         t = this.Tag?.TagId;
-        return e instanceof TsBaseCharacter_1.default && t && (e = e.CharacterActorComponent.Entity?.GetComponent(225)) && e.TagContainer.UpdateExactTag(4, t, 1), !0
+        return e instanceof TsBaseCharacter_1.default && t && (e = e.CharacterActorComponent.Entity?.GetComponent(227)) && e.TagContainer.UpdateExactTag(4, t, 1), !0
     }
     GetNotifyName()
     {

@@ -21,43 +21,43 @@ class PhotoLeftPanel extends UiPanelBase_1.UiPanelBase
         super(...arguments);
         this.yil = void 0;
         this.ruf = void 0;
-        this.UZS = void 0;
-        this.BZS = new Map;
-        this.qIM = new Set;
-        this.xZS = void 0;
-        this.TlM = !1;
-        this.hTM = !1;
-        this.lTM = 0;
+        this.oCM = void 0;
+        this.nCM = new Map;
+        this.HVM = new Set;
+        this.sCM = void 0;
+        this.XTM = !1;
+        this.E5M = !1;
+        this.I5M = 0;
         this.n81 = t =>
         {
-            if (!this.xZS)
+            if (!this.sCM)
                 for (const i of this.yil.OnDetailPanelOpened) i();
             this.ruf?.GetGenericLayout()?.SelectGridProxyByKey(t.Id);
             this.yil.SetTabId(t.Id);
-            this.kZS(t)
+            this.aCM(t)
         };
-        this.GZS = () =>
+        this.hCM = () =>
         {
             var t = new PhotoTabItem_1.PhotoTabItem;
             return t.OnTabClick = this.n81, t
         };
-        this.E_y = t =>
+        this._dy = t =>
         {
-            this.UZS?.RefreshByMode(t);
-            this.xZS?.RefreshLockState()
+            this.oCM?.RefreshByMode(t);
+            this.sCM?.RefreshLockState()
         };
-        this.OZS = t =>
+        this.lCM = t =>
         {
             this.GetItem(0)?.SetUIActive(!t)
         };
-        this.zJS = () =>
+        this.MfM = () =>
         {
-            if (!(!this.xZS || this.TlM && Info_1.Info.IsInGamepad()))
+            if (!(!this.sCM || this.XTM && Info_1.Info.IsInGamepad()))
             {
                 this.yil.SetLastTabId(this.yil.CurrentTabId);
                 this.yil.SetTabId(0);
                 this.ruf?.GetGenericLayout()?.DeselectCurrentGridProxy();
-                this.qZS();
+                this._CM();
                 for (const t of this.yil.OnDetailPanelClosed) t()
             }
         }
@@ -66,43 +66,43 @@ class PhotoLeftPanel extends UiPanelBase_1.UiPanelBase
     {
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIButtonComponent], [2, UE.UIScrollViewWithScrollbarComponent], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem]];
         this.BtnBindInfo = [[1;
-this.zJS]]
+this.MfM]]
     }
     async OnBeforeStartAsync()
     {
-        this.ruf = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(2); this.GZS);
+        this.ruf = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(2); this.hCM);
         var t = this.bE1();
-        i = (this.UZS = new PhotoMoveCtrlPanel_1.PhotoMoveCtrlPanel; this.UZS.SetViewModel(this.yil); this.UZS.CreateThenShowByActorAsync(this.GetItem(5).GetOwner()));
+        i = (this.oCM = new PhotoMoveCtrlPanel_1.PhotoMoveCtrlPanel; this.oCM.SetViewModel(this.yil); this.oCM.CreateThenShowByActorAsync(this.GetItem(5).GetOwner()));
         await Promise.all([t, i])
     }
     OnStart()
     {
-        this.yil.OnModeChanged.add(this.E_y);
-        this.yil.OnFilterDetailModeChanged.add(this.OZS);
-        this.UZS?.RefreshByMode(this.yil.CurrentMode);
-        this.hdM(!0)
+        this.yil.OnModeChanged.add(this._dy);
+        this.yil.OnFilterDetailModeChanged.add(this.lCM);
+        this.oCM?.RefreshByMode(this.yil.CurrentMode);
+        this.tAM(!0)
     }
     TickCurrentDetail(t)
     {
-        this.xZS?.OnTick(t);
-        this._TM()
+        this.sCM?.OnTick(t);
+        this.T5M()
     }
-    _TM()
+    T5M()
     {
-        this.lTM <= 0 || (this.lTM--, ControllerHolder_1.ControllerHolder.UiNavigationNewController.JumpNavigationGroupByTag("") && (this.lTM = 0))
+        this.I5M <= 0 || (this.I5M--, ControllerHolder_1.ControllerHolder.UiNavigationNewController.JumpNavigationGroupByTag("") && (this.I5M = 0))
     }
     TickMoveCtrl(t)
     {
-        this.UZS?.TickJoystick(t)
+        this.oCM?.TickJoystick(t)
     }
     SetStickerEditing(t)
     {
-        this.hdM(!t), t ? this.TlM = !0 : TimerSystem_1.GameplayTimerSystem.Next(() =>
+        this.tAM(!t), t ? this.XTM = !0 : TimerSystem_1.GameplayTimerSystem.Next(() =>
         {
-            this.TlM = !1
+            this.XTM = !1
         })
     }
-    hdM(t)
+    tAM(t)
     {
         this.GetItem(5)?.SetUIActive(t && Info_1.Info.IsInTouch())
     }
@@ -112,39 +112,39 @@ this.zJS]]
         i = ConfigManager_1.ConfigManager.PhotographConfig.GetAllPhotoTabConfig();
         i && (t.push(...i), t.sort((t, i) => t.SortId - i.SortId)), await this.ruf.RefreshByDataAsync(t)
     }
-    async kZS(t)
+    async aCM(t)
     {
         var i = t.Type;
-        e = this.BZS.get(i);
-        e ? this.FZS(e) : (e = PhotographDefine_1.PhotoTabDetailPanelMap.get(i)) && !this.qIM.has(i) && (this.qIM.add(i), (e = e()).SetViewModel(this.yil); e.SetTabId(t.Id), await e.CreateThenShowByResourceIdAsync(t.DetalPanelResId; this.GetItem(4)); this.qIM.delete(i); this.BZS.set(i, e); this.yil.CurrentTabId !== t.Id ? (this.hTM = !1, e.HideDetail()) : this.FZS(e))
+        e = this.nCM.get(i);
+        e ? this.uCM(e) : (e = PhotographDefine_1.PhotoTabDetailPanelMap.get(i)) && !this.HVM.has(i) && (this.HVM.add(i), (e = e()).SetViewModel(this.yil); e.SetTabId(t.Id), await e.CreateThenShowByResourceIdAsync(t.DetalPanelResId; this.GetItem(4)); this.HVM.delete(i); this.nCM.set(i, e); this.yil.CurrentTabId !== t.Id ? (this.E5M = !1, e.HideDetail()) : this.uCM(e))
     }
-    FZS(t)
+    uCM(t)
     {
-        this.xZS && this.xZS !== t && this.xZS.HideDetail(), (this.xZS = t).ShowDetail();
-        this.uTM()
+        this.sCM && this.sCM !== t && this.sCM.HideDetail(), (this.sCM = t).ShowDetail();
+        this.R5M()
     }
-    uTM()
+    R5M()
     {
-        this.hTM && (this.hTM = !1, ControllerHolder_1.ControllerHolder.UiNavigationNewController.JumpNavigationGroupByTag("") || (this.lTM = 30))
+        this.E5M && (this.E5M = !1, ControllerHolder_1.ControllerHolder.UiNavigationNewController.JumpNavigationGroupByTag("") || (this.I5M = 30))
     }
     OnBeforeDestroy()
     {
-        this.yil.OnModeChanged.delete(this.E_y);
-        this.yil.OnFilterDetailModeChanged.delete(this.OZS)
+        this.yil.OnModeChanged.delete(this._dy);
+        this.yil.OnFilterDetailModeChanged.delete(this.lCM)
     }
-    qZS()
+    _CM()
     {
-        this.hTM = !1;
-        this.lTM = 0;
-        this.xZS?.HideDetail();
-        this.xZS = void 0
+        this.E5M = !1;
+        this.I5M = 0;
+        this.sCM?.HideDetail();
+        this.sCM = void 0
     }
     OpenLastDetailPanel()
     {
         var t;
-        this.xZS ? (this.hTM = !0; this.uTM()) : (t = 0 < this.yil.LastTabId ? ConfigManager_1.ConfigManager.PhotographConfig.GetPhotoTabConfigById(this.yil.LastTabId) : this.wlM()) && (this.hTM = !0; this.n81(t))
+        this.sCM ? (this.E5M = !0; this.R5M()) : (t = 0 < this.yil.LastTabId ? ConfigManager_1.ConfigManager.PhotographConfig.GetPhotoTabConfigById(this.yil.LastTabId) : this.YTM()) && (this.E5M = !0; this.n81(t))
     }
-    wlM()
+    YTM()
     {
         var t = ConfigManager_1.ConfigManager.PhotographConfig.GetAllPhotoTabConfig();
         if (t && 0 !== t.length) return (t = [...t]).sort((t, i) => t.SortId - i.SortId), t[0]

@@ -120,6 +120,10 @@ class EffectSystem
     {
         (this.Ndc ? this.Vdc : this.jdc).SetEffectHidden(t, i, e, s)
     }
+    static SetEntityUltraSkillState(t, i)
+    {
+        this.Ndc && this.Vdc.SetEntityUltraSkillState(t, i)
+    }
     static StopEffectById(t, i, e, s)
     {
         return (this.Ndc ? this.Vdc : this.jdc).StopEffectById(t, i, e, s)

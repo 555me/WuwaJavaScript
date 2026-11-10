@@ -13,11 +13,11 @@ class MusicalInstrumentModel extends ModelBase_1.ModelBase
     constructor()
     {
         super(...arguments);
-        this.lay = new Map
+        this.Cly = new Map
     }
     get IsAnyInputRestricted()
     {
-        for (const e of this.lay.values())
+        for (const e of this.Cly.values())
             if (e.IsInputRestricted) return !0;
         return !1
     }
@@ -28,11 +28,11 @@ class MusicalInstrumentModel extends ModelBase_1.ModelBase
     pUr(e)
     {
         e.OnRegister();
-        this.lay.set(e.GetType(), e)
+        this.Cly.set(e.GetType(), e)
     }
     GetSubModel(e)
     {
-        return this.lay.get(e)
+        return this.Cly.get(e)
     }
     ParseQteData(e)
     {
@@ -53,9 +53,9 @@ class MusicalInstrumentModel extends ModelBase_1.ModelBase
     }
     OnClear()
     {
-        for (const e of this.lay.values()) e.OnClear();
+        for (const e of this.Cly.values()) e.OnClear();
         e.IsInputRestricted = !1;
-        return this.lay.clear(), !0
+        return this.Cly.clear(), !0
     }
 }
 exports.MusicalInstrumentModel = MusicalInstrumentModel;

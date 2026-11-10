@@ -60,7 +60,7 @@ class UniverseEditorMcpAdapter
     {
         return ActiveContextTracker_1.ActiveContextTracker.Instance.Start(), getToolRegistry().CreateContext(ActiveContextTracker_1.ActiveContextTracker.Instance.GetLastActive()?.PrimaryUid)
     }
-    CallTool(e, r)
+    async CallTool(e, r)
     {
         var t = getToolRegistry();
         const
@@ -86,7 +86,7 @@ class UniverseEditorMcpAdapter
             Code: "INVALID_ARGS",
             Message: "字段 'Parameters' 必须是已解析的对象（不接受 JSON 字符串、数组或 null）。请把 JSON 字符串先解析成对象再传入。"
         }, !0);
-        e = t.Execute(
+        e = await t.Execute(
         {
             Context: r,
             ToolName: n,

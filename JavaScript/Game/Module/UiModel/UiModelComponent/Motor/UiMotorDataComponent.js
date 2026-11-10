@@ -28,24 +28,24 @@ let UiMotorDataComponent = class UiMotorDataComponent extends UiModelComponentBa
         this.JGi = 0;
         this.aTl = 0;
         this.dWg = "";
-        this.rKv = 0;
-        this.oKv = 0
+        this.hKv = 0;
+        this.lKv = 0
     }
     NextLoadSeq()
     {
-        return ++this.rKv
+        return ++this.hKv
     }
     GetLoadSeq()
     {
-        return this.rKv
+        return this.hKv
     }
     SetRequestedFrameId(t)
     {
-        this.oKv = t
+        this.lKv = t
     }
     GetRequestedFrameId()
     {
-        return this.oKv
+        return this.lKv
     }
     GetSkinId()
     {

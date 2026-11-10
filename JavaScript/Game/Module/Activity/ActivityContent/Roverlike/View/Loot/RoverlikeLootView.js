@@ -24,13 +24,13 @@ class RoverlikeLootView extends UiViewBase_1.UiViewBase
         super(...arguments);
         this.Caption = void 0;
         this.BtnConfirm = void 0;
-        this.QQv = void 0;
-        this.XQv = void 0;
-        this.dby = void 0;
-        this.Gsy = void 0;
+        this.DQv = void 0;
+        this.AQv = void 0;
+        this.vky = void 0;
+        this.Ety = void 0;
         this.e5v = void 0;
         this.dxv = void 0;
-        this.YQv = void 0;
+        this.UQv = void 0;
         this.mxv = [];
         this.gxv = void 0;
         this.fxv = !1;
@@ -43,13 +43,13 @@ class RoverlikeLootView extends UiViewBase_1.UiViewBase
         {
             var t = new RoverlikeLootItem_1.RoverlikeLootItem;
             return t.BindOnItemSelect(this.yxv);
-            t.GetHasRedDot = this.jPy, t
+            t.GetHasRedDot = this.Y2y, t
         };
-        this.jPy = t => !this.fxv && !0 === this.CNe?.IsLootNewUnlocked(t.ConfigId);
+        this.Y2y = t => !this.fxv && !0 === this.CNe?.IsLootNewUnlocked(t.ConfigId);
         this.yxv = t =>
         {
             var i, e;
-            this.gxv === t || (this.fxv || !0 !== this.CNe?.IsLootNewUnlocked(t.ConfigId) || (this.CNe.MarkLootNewUnlockedRead(t.ConfigId), 0 <= (i = this.mxv.indexOf(t)) && this.dxv?.RefreshGridProxy(i)); i = void 0 === this.gxv; this.gxv = t, 0 <= (e = this.mxv.indexOf(t)) && this.dxv.SelectGridProxy(e); this.Wjt(t); this.zQv(), i) || this.PlayOrReplaySequence("Switch")
+            this.gxv === t || (this.fxv || !0 !== this.CNe?.IsLootNewUnlocked(t.ConfigId) || (this.CNe.MarkLootNewUnlockedRead(t.ConfigId), 0 <= (i = this.mxv.indexOf(t)) && this.dxv?.RefreshGridProxy(i)); i = void 0 === this.gxv; this.gxv = t, 0 <= (e = this.mxv.indexOf(t)) && this.dxv.SelectGridProxy(e); this.Wjt(t); this.xQv(), i) || this.PlayOrReplaySequence("Switch")
         };
         this.p5t = () =>
         {
@@ -63,17 +63,17 @@ class RoverlikeLootView extends UiViewBase_1.UiViewBase
     }
     async OnBeforeStartAsync()
     {
-        this.YQv = new RoverlikeLootCardItem_1.RoverlikeLootCardItem;
-        this.Gsy = new RoverlikeLootElementIcon, await Promise.all([this.YQv.CreateThenShowByActorAsync(this.GetItem(3).GetOwner());
-this.Gsy.CreateThenShowByActorAsync(this.GetItem(7).GetOwner())])
+        this.UQv = new RoverlikeLootCardItem_1.RoverlikeLootCardItem;
+        this.Ety = new RoverlikeLootElementIcon, await Promise.all([this.UQv.CreateThenShowByActorAsync(this.GetItem(3).GetOwner());
+this.Ety.CreateThenShowByActorAsync(this.GetItem(7).GetOwner())])
     }
     OnStart()
     {
         this.Caption = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0));
-        this.QQv = this.GetItem(4);
-        this.BtnConfirm = new ButtonItem_1.ButtonItem(this.QQv);
-        this.XQv = this.GetItem(5);
-        this.dby = this.GetItem(6);
+        this.DQv = this.GetItem(4);
+        this.BtnConfirm = new ButtonItem_1.ButtonItem(this.DQv);
+        this.AQv = this.GetItem(5);
+        this.vky = this.GetItem(6);
         this.e5v = this.GetText(8);
         this.dxv = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(1); this.GetItem(2).GetOwner(); this.vxv);
         this.Txv();
@@ -84,7 +84,7 @@ this.Gsy.CreateThenShowByActorAsync(this.GetItem(7).GetOwner())])
         this.BtnConfirm.SetFunction(this.p5t);
         this.fxv || this.CNe?.MarkLootUnlockRedDotRead();
         this.Rxv();
-        this.zQv()
+        this.xQv()
     }
     OnBeforeDestroy()
     {
@@ -145,22 +145,22 @@ this.Gsy.CreateThenShowByActorAsync(this.GetItem(7).GetOwner())])
     }
     Wjt(t)
     {
-        this.YQv?.Refresh(t);
-        this.mby(t)
+        this.UQv?.Refresh(t);
+        this.yky(t)
     }
-    mby(t)
+    yky(t)
     {
         var t = ConfigManager_1.ConfigManager.RoverlikeConfig?.GetLootConfig(t.ConfigId);
         i = t?.ApplyRoleType ?? 0;
-        0 !== i ? (this.dby?.SetUIActive(!0); i = ConfigManager_1.ConfigManager.RoverlikeConfig?.GetRoleTypeConfig(i); this.Gsy?.Refresh(i?.ElementIcon ?? ""), LguiUtil_1.LguiUtil.SetLocalTextNew(this.e5v, t?.ApplyRoleTypeLockDesc ?? "")) : this.dby?.SetUIActive(!1)
+        0 !== i ? (this.vky?.SetUIActive(!0); i = ConfigManager_1.ConfigManager.RoverlikeConfig?.GetRoleTypeConfig(i); this.Ety?.Refresh(i?.ElementIcon ?? ""), LguiUtil_1.LguiUtil.SetLocalTextNew(this.e5v, t?.ApplyRoleTypeLockDesc ?? "")) : this.vky?.SetUIActive(!1)
     }
-    zQv()
+    xQv()
     {
         var t = this.gxv;
         i = !!t && t.Unlock && this.pxv.has(t.ConfigId);
         t = !!t && !i;
-        this.XQv?.SetUIActive(i);
-        this.QQv?.SetUIActive(t), t && this.BtnConfirm.SetEnableClick(this.Oye())
+        this.AQv?.SetUIActive(i);
+        this.DQv?.SetUIActive(t), t && this.BtnConfirm.SetEnableClick(this.Oye())
     }
     Oye()
     {

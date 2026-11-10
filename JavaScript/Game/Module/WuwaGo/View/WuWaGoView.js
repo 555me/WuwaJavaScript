@@ -60,7 +60,7 @@ class WuWaGoView extends UiTickViewBase_1.UiTickViewBase
             this.dav();
             this.mav()
         };
-        this.XTy = t =>
+        this.iAy = t =>
         {
             this.dav()
         };
@@ -74,17 +74,17 @@ class WuWaGoView extends UiTickViewBase_1.UiTickViewBase
             this.Xsv = t;
             this.dav();
             this.gav();
-            this.wdy();
-            this.YTy();
+            this.Wfy();
+            this.rAy();
             this.mav()
         };
-        this.KTy = (t, e) =>
+        this.eAy = (t, e) =>
         {
             this.gav();
-            this.YTy();
+            this.rAy();
             this.dav()
         };
-        this.Ldy = () =>
+        this.Kfy = () =>
         {
             ControllerHolder_1.ControllerHolder.WuWaGoController.RequestInterruptPlayTipCinematic()
         };
@@ -147,7 +147,7 @@ class WuWaGoView extends UiTickViewBase_1.UiTickViewBase
 this.jK0], [10;
 this.WK0], [12;
 this.KK0], [15;
-this.Ldy]]
+this.Kfy]]
     }
     async OnBeforeStartAsync()
     {
@@ -161,7 +161,7 @@ this.Ldy]]
         this.dav();
         this.mav();
         this.gav();
-        this.wdy();
+        this.Wfy();
         this.XK0();
         this.UiViewSequence?.AddSequenceStartEvent("Talk_In"; this.$jm)
     }
@@ -175,22 +175,22 @@ this.Ldy]]
     }
     OnAfterShow()
     {
-        ModelManager_1.ModelManager.BattleUiModel.ChildViewData.AddBattleUiCommonChildVisibleReason(3), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildVisible(8, 19, !1, !0, WuWaGoView.JJy), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActiveBattleView)
+        ModelManager_1.ModelManager.BattleUiModel.ChildViewData.AddBattleUiCommonChildVisibleReason(3), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildVisible(8, 19, !1, !0, WuWaGoView.RlS), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActiveBattleView)
     }
     OnAfterHide()
     {
-        ModelManager_1.ModelManager.BattleUiModel.ChildViewData.RemoveBattleUiCommonChildVisibleReason(3), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildVisible(8, 19, !0, !0, WuWaGoView.JJy)
+        ModelManager_1.ModelManager.BattleUiModel.ChildViewData.RemoveBattleUiCommonChildVisibleReason(3), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildVisible(8, 19, !0, !0, WuWaGoView.RlS)
     }
     OnAddEventListener()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerChange; this.lqt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnWuWaGoInteractionAvailable; this.AK0), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnWuWaGoPlayTipAvailable; this.DK0), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnWuWaGoMainControlInputAcceptingChanged; this.XTy), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnWuWaGoProgressUpdate; this.Hmp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnWuWaGoRollbackAvailable; this.BK0), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnWuWaGoCinematicPlayingChanged; this.fav), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnWuWaGoDamageBatchStateChanged; this.KTy);
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerChange; this.lqt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnWuWaGoInteractionAvailable; this.AK0), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnWuWaGoPlayTipAvailable; this.DK0), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnWuWaGoMainControlInputAcceptingChanged; this.iAy), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnWuWaGoProgressUpdate; this.Hmp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnWuWaGoRollbackAvailable; this.BK0), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnWuWaGoCinematicPlayingChanged; this.fav), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnWuWaGoDamageBatchStateChanged; this.eAy);
         this.bK0();
         this.gav();
-        this.YTy()
+        this.rAy()
     }
     OnRemoveEventListener()
     {
-        this.YK0(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerChange; this.lqt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnWuWaGoInteractionAvailable; this.AK0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnWuWaGoPlayTipAvailable; this.DK0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnWuWaGoMainControlInputAcceptingChanged; this.XTy), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnWuWaGoProgressUpdate; this.Hmp), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnWuWaGoRollbackAvailable; this.BK0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnWuWaGoCinematicPlayingChanged; this.fav), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnWuWaGoDamageBatchStateChanged; this.KTy)
+        this.YK0(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerChange; this.lqt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnWuWaGoInteractionAvailable; this.AK0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnWuWaGoPlayTipAvailable; this.DK0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnWuWaGoMainControlInputAcceptingChanged; this.iAy), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnWuWaGoProgressUpdate; this.Hmp), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnWuWaGoRollbackAvailable; this.BK0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnWuWaGoCinematicPlayingChanged; this.fav), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnWuWaGoDamageBatchStateChanged; this.eAy)
     }
     CPv(t)
     {
@@ -202,18 +202,18 @@ this.Ldy]]
     }
     gav()
     {
-        this.GetButton(10)?.SetSelfInteractive(!this.Xsv && !this.zTy() && this.cav)
+        this.GetButton(10)?.SetSelfInteractive(!this.Xsv && !this.oAy() && this.cav)
     }
-    zTy()
+    oAy()
     {
         return ControllerHolder_1.ControllerHolder.WuWaGoController.IsDamageBatchActive()
     }
-    YTy()
+    rAy()
     {
-        this.lqe?.SetCloseButtonInteractive(!this.Xsv && !this.zTy());
+        this.lqe?.SetCloseButtonInteractive(!this.Xsv && !this.oAy());
         this.lqe?.SetRightTopButtonsVisible(!this.Xsv)
     }
-    wdy()
+    Wfy()
     {
         this.GetButton(15)?.RootUIComp.SetUIActive(this.Xsv)
     }
@@ -382,7 +382,7 @@ this.PlaySequenceAsync("Talk_Out", !0)])
         }
     }
 }(exports.WuWaGoView = WuWaGoView).TPv = 500;
-WuWaGoView.JJy = 1;
+WuWaGoView.RlS = 1;
 WuWaGoView.IPv = .3;
 WuWaGoView.EPv = .15;
 //# sourceMappingURL=WuWaGoView.js.map

@@ -104,6 +104,26 @@ class DeviceRenderFeature
     {
         return this.loadingrangescale()
     }
+    get LoadingRangeScaleMax()
+    {
+        return this.loadingrangescalemax()
+    }
+    get PlannedLoadingRangeScale()
+    {
+        return this.plannedloadingrangescale()
+    }
+    get PlannedLoadingRangeScaleMax()
+    {
+        return this.plannedloadingrangescalemax()
+    }
+    get GrassCullDistance()
+    {
+        return this.grassculldistance()
+    }
+    get GrassCullDistanceMax()
+    {
+        return this.grassculldistancemax()
+    }
     get OtherCommand()
     {
         return this.othercommand()
@@ -230,11 +250,36 @@ class DeviceRenderFeature
     loadingrangescale()
     {
         var t = this.J7.__offset(this.z7, 48);
-        return t ? this.J7.readInt32(this.z7 + t) : 100
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    loadingrangescalemax()
+    {
+        var t = this.J7.__offset(this.z7, 50);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    plannedloadingrangescale()
+    {
+        var t = this.J7.__offset(this.z7, 52);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    plannedloadingrangescalemax()
+    {
+        var t = this.J7.__offset(this.z7, 54);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    grassculldistance()
+    {
+        var t = this.J7.__offset(this.z7, 56);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    grassculldistancemax()
+    {
+        var t = this.J7.__offset(this.z7, 58);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     othercommand(t)
     {
-        var i = this.J7.__offset(this.z7, 50);
+        var i = this.J7.__offset(this.z7, 60);
         i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }

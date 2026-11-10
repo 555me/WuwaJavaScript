@@ -32,7 +32,7 @@ class ExplosiveBarrelPathDrivenBehavior
         this.N8p = (e, t) =>
         {
             var i = Global_1.Global.BaseCharacter?.CharacterActorComponent?.Owner;
-            r = Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity.GetComponent(251)?.VehicleEntity?.GetComponent(255)?.Actor;
+            r = Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity.GetComponent(253)?.VehicleEntity?.GetComponent(257)?.Actor;
             e?.IsValid() && t?.IsValid() && t !== e && (t === i || t === r) && this.F8p?.RequestFinish(0)
         }
     }
@@ -58,7 +58,7 @@ t.GetClass()?.GetName()], ["BarrelRadius", a]), !1;
         this.hKe = i.AudioEvent ?? "";
         this.Rln = r;
         this.xqC = e.MoveComponent.GetDistanceAlongSpline(), t.OnActorBeginOverlap.Add(this.N8p);
-        this.Wcy(t), !0
+        this.sgy(t), !0
     }
     PrepareCollisionBeforeSpawn(e)
     {
@@ -82,7 +82,7 @@ t.GetClass()?.GetName()], ["BarrelRadius", a]), !1;
     }
     OnFinishing(e, t)
     {
-        this.Qcy();
+        this.agy();
         var i = e.Actor;
         i = i?.IsValid() ? i.D_GetTransform() : void 0;
         this.V8p(e, i);
@@ -94,18 +94,18 @@ t.GetClass()?.GetName()], ["BarrelRadius", a]), !1;
     }
     Cleanup(e)
     {
-        this.Qcy(), e.Actor?.IsValid() && e.Actor.OnActorBeginOverlap.Remove(this.N8p);
+        this.agy(), e.Actor?.IsValid() && e.Actor.OnActorBeginOverlap.Remove(this.N8p);
         this.O8p = "";
         this.hKe = "";
         this.Rln = void 0;
         this.xqC = 0;
         this.F8p = void 0
     }
-    Wcy(e)
+    sgy(e)
     {
         this.hKe && !this.EFc && e?.IsValid() && (this.EFc = AudioSystem_1.AudioSystem.PostEvent(this.hKe, e))
     }
-    Qcy()
+    agy()
     {
         this.EFc && (AudioSystem_1.AudioSystem.ExecuteAction(this.EFc, 0,
         {

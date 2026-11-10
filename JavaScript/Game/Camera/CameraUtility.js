@@ -42,12 +42,12 @@ class CameraUtility
             if (!(i = r.Entity.GetComponent(1)?.Owner)) return void e.Reset();
             s = r
         }
-        if (this.khe(s)) return (t = i).Mesh && a?.toString() ? void e.FromUeVector(t.Mesh.D_GetSocketLocation(a)) : void s.Entity.GetComponent(195).GetCameraPosition(e);
+        if (this.khe(s)) return (t = i).Mesh && a?.toString() ? void e.FromUeVector(t.Mesh.D_GetSocketLocation(a)) : void s.Entity.GetComponent(196).GetCameraPosition(e);
         s.Valid && e.DeepCopy(s.Entity.GetComponent(1).ActorLocationProxy)
     }
     static khe(t)
     {
-        return !!t?.Valid && ((t = t.Entity.GetComponent(0).GetEntityType()) === Protocol_1.Aki.Protocol.kks.Proto_Monster || t === Protocol_1.Aki.Protocol.kks.Proto_Npc || t === Protocol_1.Aki.Protocol.kks.Proto_Player || t === Protocol_1.Aki.Protocol.kks.Proto_Vision)
+        return !!t?.Valid && ((t = t.Entity.GetComponent(0).GetEntityType()) === Protocol_1.Aki.Protocol.kks.Proto_Monster || t === Protocol_1.Aki.Protocol.kks.sDS || t === Protocol_1.Aki.Protocol.kks.zAS || t === Protocol_1.Aki.Protocol.kks.Proto_Vision)
     }
     static GetRootTransform(t)
     {
@@ -55,7 +55,7 @@ class CameraUtility
     }
     static TargetCanBeSelect(t)
     {
-        return !(!t.Valid || !t.Active || (t = t.Entity.GetComponent(225)) && (t.HasTag(1008164187) || t.HasTag(-1243968098)))
+        return !(!t.Valid || !t.Active || (t = t.Entity.GetComponent(227)) && (t.HasTag(1008164187) || t.HasTag(-1243968098)))
     }
     static GetCameraTargetEntityHandle()
     {
@@ -105,7 +105,7 @@ class CameraUtility
         var t;
         a = CommonParamById_1.configCommonParamById.GetFloatConfig("InitialCameraPitch");
         e = ModelManager_1.ModelManager.CameraModel.MainModel.FightCamera?.LogicComponent;
-        return e?.Valid && e?.Character?.IsValid() && e?.Character?.CharacterActorComponent ? !(t = e.Character.CharacterActorComponent.Entity.GetComponent(225))?.Valid || t.HasTag(-648310348) ? (this.cie.Reset(); CameraUtility.SetPitchInGravity(this.cie, a; this.cie)) : e.IsInNormalGravityMode() ? (t = e.Character.CharacterActorComponent.ActorRotation.Euler(); this.cie.Pitch = a; this.cie.Yaw = t.Z; this.cie.Roll = t.X) : CameraUtility.SetPitchInGravity(e.Character.CharacterActorComponent.ActorRotationProxy, a; this.cie) : (this.cie.Pitch = a; this.cie.Yaw = 0; this.cie.Roll = 0);
+        return e?.Valid && e?.Character?.IsValid() && e?.Character?.CharacterActorComponent ? !(t = e.Character.CharacterActorComponent.Entity.GetComponent(227))?.Valid || t.HasTag(-648310348) ? (this.cie.Reset(); CameraUtility.SetPitchInGravity(this.cie, a; this.cie)) : e.IsInNormalGravityMode() ? (t = e.Character.CharacterActorComponent.ActorRotation.Euler(); this.cie.Pitch = a; this.cie.Yaw = t.Z; this.cie.Roll = t.X) : CameraUtility.SetPitchInGravity(e.Character.CharacterActorComponent.ActorRotationProxy, a; this.cie) : (this.cie.Pitch = a; this.cie.Yaw = 0; this.cie.Roll = 0);
         this.cie
     }
     static GetCameraDefaultFocusUeRotator()
@@ -129,7 +129,7 @@ class CameraUtility
             case 3:
                 return t.GetEntityNoBlueprint()?.GetComponent(0)?.IsMonster() ? (e = t.GetController()) instanceof TsAiController_1.default && !!(e = (e.AiController?.AiHateList?.GetCurrentTarget())?.Entity?.GetComponent(3))?.Valid && !!(e.Owner instanceof TsBaseCharacter_1.default && e.IsAutonomousProxy && e.Owner === Global_1.Global.BaseCharacter) : (Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 58, "SwitchSequenceCamera生效客户端类型`仇恨目标客户端`只允许在怪物身上调用"), !1);
             case 4:
-                return t.GetEntityNoBlueprint()?.GetComponent(0)?.IsMonster() ? !!(e = t.GetEntityNoBlueprint()?.GetComponent(45))?.Valid && e.SkillTarget === ModelManager_1.ModelManager.CharacterModel.GetHandle(Global_1.Global.BaseCharacter?.EntityId ?? 0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 58, "SwitchSequenceCamera生效客户端类型`技能目标客户端`只允许在怪物身上调用"), !1);
+                return t.GetEntityNoBlueprint()?.GetComponent(0)?.IsMonster() ? !!(e = t.GetEntityNoBlueprint()?.GetComponent(46))?.Valid && e.SkillTarget === ModelManager_1.ModelManager.CharacterModel.GetHandle(Global_1.Global.BaseCharacter?.EntityId ?? 0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 58, "SwitchSequenceCamera生效客户端类型`技能目标客户端`只允许在怪物身上调用"), !1);
             case 2:
                 return t.GetEntityNoBlueprint()?.GetComponent(0)?.IsMonster() ? !!(e = Global_1.Global.BaseCharacter?.GetEntityNoBlueprint()?.GetComponent(36))?.Valid && e.GetCurrentTarget() === ModelManager_1.ModelManager.CharacterModel.GetHandle(t.EntityId) : (Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 58, "SwitchSequenceCamera生效客户端类型`锁定目标客户端`只允许在怪物身上调用"), !1);
             default:
@@ -143,10 +143,10 @@ class CameraUtility
     static CheckFormationControlState(t; a = !1; e = !1)
     {
         if (!t?.Valid) return !1;
-        var r = t.Entity.GetComponent(243);
+        var r = t.Entity.GetComponent(245);
         if (r?.Valid) return r.IsAutonomousProxy;
         let i = void 0;
-        r = t.Entity.GetComponent(254);
+        r = t.Entity.GetComponent(256);
         if ((i = (r?.Valid && r.Driver?.Valid ? r.Driver : t.Entity).GetComponent(0))?.Valid)
         {
             r = i.IsVision() || i.IsMonster() ? ModelManager_1.ModelManager.CreatureModel.GetEntityId(i.GetSummonerId()) : i.Entity.Id;
@@ -169,7 +169,7 @@ class CameraUtility
             case 7:
                 return e.GetPlayerId() === ModelManager_1.ModelManager.PlayerInfoModel?.GetId() && (e.IsRole() || e.IsVision());
             case 9:
-                var r = t.Entity.GetComponent(254);
+                var r = t.Entity.GetComponent(256);
                 return r?.Valid && r.Driver?.Valid ? !!(r = r.Driver.GetComponent(0))?.Valid && r.GetPlayerId() === ModelManager_1.ModelManager.PlayerInfoModel?.GetId() && (r.IsRole() || r.IsVision()) : !1;
             case 11:
                 return e.IsConcomitantEntity ? (r = ModelManager_1.ModelManager.CreatureModel.GetEntityId(e.GetSummonerId()), !!(r = ModelManager_1.ModelManager.SceneTeamModel.GetTeamItem(r,
@@ -185,7 +185,7 @@ class CameraUtility
             case 13:
                 return e.IsMonster() ? (r = t.Entity.GetComponent(3).Owner?.GetController()) instanceof TsAiController_1.default && !!(r = (r.AiController?.AiHateList?.GetCurrentTarget())?.Entity?.GetComponent(3))?.Valid && !!(r.Owner instanceof TsBaseCharacter_1.default && r.IsAutonomousProxy && r.Owner === Global_1.Global.BaseCharacter) : !1;
             case 4:
-                return e.IsMonster() ? !!(r = t.Entity.GetComponent(45))?.Valid && r.SkillTarget === ModelManager_1.ModelManager.CharacterModel.GetHandle(Global_1.Global.BaseCharacter?.EntityId ?? 0) : !1;
+                return e.IsMonster() ? !!(r = t.Entity.GetComponent(46))?.Valid && r.SkillTarget === ModelManager_1.ModelManager.CharacterModel.GetHandle(Global_1.Global.BaseCharacter?.EntityId ?? 0) : !1;
             case 6:
             case 2:
                 return e.IsMonster() ? !(!(r = Global_1.Global.BaseCharacter?.GetEntityNoBlueprint()?.GetComponent(36))?.Valid || r.ShowTarget !== ModelManager_1.ModelManager.CharacterModel.GetHandle(t.Id)) : !1;
@@ -252,7 +252,7 @@ class CameraUtility
     }
     static Whe(t)
     {
-        var a = Global_1.Global.BaseCharacter.GetEntityNoBlueprint().GetComponent(225);
+        var a = Global_1.Global.BaseCharacter.GetEntityNoBlueprint().GetComponent(227);
         a = t.AnyTag ? a.HasAnyTag(GameplayTagUtils_1.GameplayTagUtils.ConvertFromUeContainer(t.TagToCheck)) : a.HasAllTag(GameplayTagUtils_1.GameplayTagUtils.ConvertFromUeContainer(t.TagToCheck));
         return t.Reverse ? !a : a
     }
@@ -260,7 +260,7 @@ class CameraUtility
     {
         let a = !1;
         var e = this.GetCameraLockOnTargetEntityHandle();
-        return e && (e = e.Entity.GetComponent(225); a = t.AnyTag ? e.HasAnyTag(GameplayTagUtils_1.GameplayTagUtils.ConvertFromUeContainer(t.TagToCheck)) : e.HasAllTag(GameplayTagUtils_1.GameplayTagUtils.ConvertFromUeContainer(t.TagToCheck))), t.Reverse ? !a : a
+        return e && (e = e.Entity.GetComponent(227); a = t.AnyTag ? e.HasAnyTag(GameplayTagUtils_1.GameplayTagUtils.ConvertFromUeContainer(t.TagToCheck)) : e.HasAllTag(GameplayTagUtils_1.GameplayTagUtils.ConvertFromUeContainer(t.TagToCheck))), t.Reverse ? !a : a
     }
     static Qhe(t)
     {
@@ -333,7 +333,7 @@ class CameraUtility
     static CharacterMovementBaseIsMoving()
     {
         var t = ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera?.LogicComponent?.Character?.BasedMovement?.MovementBase;
-        return !(!t || 2 !== t.Mobility || t.GetComponentVelocity().IsNearlyZero(MathUtils_1.MathUtils.KindaSmallNumber) && (!(t = ModelManager_1.ModelManager.SceneInteractionModel.GetEntityByBaseItem(t.GetOwner())?.Entity.GetComponent(156)) || !t.IsMovingOrTeleporting()))
+        return !(!t || 2 !== t.Mobility || t.GetComponentVelocity().IsNearlyZero(MathUtils_1.MathUtils.KindaSmallNumber) && (!(t = ModelManager_1.ModelManager.SceneInteractionModel.GetEntityByBaseItem(t.GetOwner())?.Entity.GetComponent(157)) || !t.IsMovingOrTeleporting()))
     }
     static SetCameraRotationWithString(t)
     {

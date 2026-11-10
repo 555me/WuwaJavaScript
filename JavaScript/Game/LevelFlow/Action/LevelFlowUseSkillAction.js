@@ -22,7 +22,7 @@ class LevelFlowUseSkillAction extends LevelFlowActionBase_1.LevelFlowActionBase
     }
     OnExecute()
     {
-        var e = EntitySystem_1.EntitySystem.GetComponent(this.E0, 44);
+        var e = EntitySystem_1.EntitySystem.GetComponent(this.E0, 45);
         e ? (e.BeginSkillAsync(this.wmo,
         {
             Reason: "LevelFlowUseSkillAction"

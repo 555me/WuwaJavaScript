@@ -22,7 +22,7 @@ class RoleDevelopProjectPhantomSuitItem extends GridProxyAbstract_1.GridProxyAbs
         this.Pe = void 0;
         this.UVp = void 0;
         this.AVp = void 0;
-        this.eiy = () =>
+        this.pry = () =>
         {
             var e = ModelManager_1.ModelManager.RoleModel.IsRoleOwned(this.Pe.DevelopRoleId);
             ControllerHolder_1.ControllerHolder.PhantomBattleController.OpenPhantomBattleFetterView(this.Pe.FetterGroupId; this.Pe.DevelopRoleId, e; this.Pe.VisionFetterRecommendInfo.BuildFetterList())
@@ -33,7 +33,7 @@ class RoleDevelopProjectPhantomSuitItem extends GridProxyAbstract_1.GridProxyAbs
     {
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIText], [2, UE.UIText], [3, UE.UIVerticalLayout], [4, UE.UIButtonComponent]];
         this.BtnBindInfo = [[4;
-this.eiy]]
+this.pry]]
     }
     async OnBeforeStartAsync()
     {

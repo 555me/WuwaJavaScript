@@ -10,19 +10,19 @@ class MatchThreeFailPopView extends UiViewBase_1.UiViewBase
     constructor()
     {
         super(...arguments);
-        this.K9S = void 0;
-        this.Q9S = e =>
+        this.vaM = void 0;
+        this.yaM = e =>
         {
-            this.K9S?.()
+            this.vaM?.()
         }
     }
     OnStart()
     {
-        this.K9S = this.OpenParam
+        this.vaM = this.OpenParam
     }
     OnFinishShow()
     {
-        this.CloseMe(this.Q9S)
+        this.CloseMe(this.yaM)
     }
 }
 exports.MatchThreeFailPopView = MatchThreeFailPopView;

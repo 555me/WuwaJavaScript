@@ -38,7 +38,7 @@ let DragActorPlayComponent = DragActorPlayComponent_1 = class DragActorPlayCompo
         this.R4p = void 0;
         this.Hi_ = void 0;
         this.Jzp = new Map;
-        this.qgy = new Map;
+        this.V0y = new Map;
         this.Mov = new Map;
         this.Eov = void 0;
         this.Iov = () => (this.Eov || (this.Eov = LevelGeneralContextDefine_1.EntityContext.Create(this.Entity.Id)); this.Eov);
@@ -51,7 +51,7 @@ this.R4p])
     }
     static get Dependencies()
     {
-        return [0, 181]
+        return [0, 182]
     }
     OnInitData(e)
     {
@@ -69,7 +69,7 @@ this.R4p])
     }
     OnInit()
     {
-        if (this.Hi_ = this.Entity.GetComponent(181), !this.Hi_) return !1;
+        if (this.Hi_ = this.Entity.GetComponent(182), !this.Hi_) return !1;
         for (const e of this.R0n.Configs) this.Hi_.RegisterCustomRefActor(e.DraggableActor);
         return !0
     }
@@ -90,8 +90,8 @@ this.R4p])
         this.Hi_ && this.Hi_.RemoveOnRefActorReadyCallback(this.Zzp);
         this.Hi_ = void 0;
         this.Rov();
-        for (var [, e] of this.qgy) ControllerHolder_1.ControllerHolder.SplineConstrainedDragController.OnDraggableUnregistered(e);
-        this.qgy.clear();
+        for (var [, e] of this.V0y) ControllerHolder_1.ControllerHolder.SplineConstrainedDragController.OnDraggableUnregistered(e);
+        this.V0y.clear();
         for (var [, t] of this.Jzp) t.Destroy();
         return this.Jzp.clear();
         this.EIe && ControllerHolder_1.ControllerHolder.SplineConstrainedDragController.ReleaseSelectionMaterialsByHolder(this.EIe.GetPbDataId()), !(this.Eov = void 0)
@@ -155,11 +155,11 @@ this.R4p])
             AkEvent: r.DragAkEvent ? (0, AudioSystem_1.parseAudioEventPath)(r.DragAkEvent) : void 0,
             DragHintType: r.DragHintType
         });
-        t = this.qgy.get(e);
+        t = this.V0y.get(e);
         t && ControllerHolder_1.ControllerHolder.SplineConstrainedDragController.OnDraggableUnregistered(t);
-        this.qgy.set(e, o), ControllerHolder_1.ControllerHolder.SplineConstrainedDragController.OnDraggableRegistered(o)
+        this.V0y.set(e, o), ControllerHolder_1.ControllerHolder.SplineConstrainedDragController.OnDraggableRegistered(o)
     }
 };
-DragActorPlayComponent = DragActorPlayComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(299)], DragActorPlayComponent);
+DragActorPlayComponent = DragActorPlayComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(301)], DragActorPlayComponent);
 exports.DragActorPlayComponent = DragActorPlayComponent;
 //# sourceMappingURL=DragActorPlayComponent.js.map

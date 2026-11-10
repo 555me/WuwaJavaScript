@@ -9,10 +9,10 @@ class BtUpdateNodeTool
 {
     constructor(e, t, s, o)
     {
-        this.znS = e;
-        this.asS = t;
-        this.hsS = s;
-        this.JnS = o;
+        this.KgS = e;
+        this.rfS = t;
+        this.ofS = s;
+        this.QgS = o;
         this.Definition = {
             Name: "bt_update_node",
             Description: "更新行为树节点属性",
@@ -51,8 +51,8 @@ class BtUpdateNodeTool
     {
         var s;
         o = String(e.Uid ?? "");
-        i = this.znS.GetObjectData(o);
-        return i?.Tree?.Root ? (s = this.asS.CreateSnapshot(o, "bt_update_node"), t.SnapshotStack.push(s); t = this.hsS.UpdateNode(i.Tree.Root, Number(e.NodeId), e.Updates ??
+        i = this.KgS.GetObjectData(o);
+        return i?.Tree?.Root ? (s = this.rfS.CreateSnapshot(o, "bt_update_node"), t.SnapshotStack.push(s); t = this.ofS.UpdateNode(i.Tree.Root, Number(e.NodeId), e.Updates ??
         {}); e = {
             ...i,
             Tree:
@@ -60,7 +60,7 @@ class BtUpdateNodeTool
                 ...i.Tree,
                 Root: t
             }
-        }; this.asS.SaveObject(e, o), "error" === (i = (0, AiToolUtils_1.validateObjectAfterChange)(o; this.znS; this.JnS)).Result ? (this.asS.RestoreSnapshot(s),
+        }; this.rfS.SaveObject(e, o), "error" === (i = (0, AiToolUtils_1.validateObjectAfterChange)(o; this.KgS; this.QgS)).Result ? (this.rfS.RestoreSnapshot(s),
         {
             Success: !1,
             Error:

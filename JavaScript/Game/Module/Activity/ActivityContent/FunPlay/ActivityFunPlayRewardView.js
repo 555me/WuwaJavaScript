@@ -20,7 +20,7 @@ class ActivityFunPlayRewardView extends UiPanelBase_1.UiPanelBase
     {
         super(...arguments);
         this.bOe = void 0;
-        this.NuS = () =>
+        this.QSS = () =>
         {
             this.Refresh()
         };
@@ -53,11 +53,11 @@ this.s3e]]
     }
     AddEventListener()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ActivityFunPlayInfoRefresh; this.NuS)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ActivityFunPlayInfoRefresh; this.QSS)
     }
     RemoveEventListener()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ActivityFunPlayInfoRefresh; this.NuS)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ActivityFunPlayInfoRefresh; this.QSS)
     }
     Refresh()
     {

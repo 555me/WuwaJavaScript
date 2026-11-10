@@ -33,8 +33,8 @@ class GiantBodyActor
     }
     static Destroy()
     {
-        GiantBodyActor.LDy();
-        GiantBodyActor.viS = void 0, GiantBodyActor.OC?.IsValid() && ActorSystem_1.ActorSystem.Put("GiantBodyActor.Destroy", GiantBodyActor.OC);
+        GiantBodyActor.eqy();
+        GiantBodyActor.KuS = void 0, GiantBodyActor.OC?.IsValid() && ActorSystem_1.ActorSystem.Put("GiantBodyActor.Destroy", GiantBodyActor.OC);
         GiantBodyActor.OC = void 0
     }
     static IsSpawned()
@@ -47,23 +47,23 @@ class GiantBodyActor
     }
     static SetCurrentIdleAnimKey(t)
     {
-        var o = GiantBodyActor.yiS();
+        var o = GiantBodyActor.QuS();
         void 0 !== o && (o.CurrentIdleType = FNameUtil_1.FNameUtil.GetDynamicFName(t))
     }
     static SetRestVariantIsA(t)
     {
-        var o = GiantBodyActor.yiS();
+        var o = GiantBodyActor.QuS();
         void 0 !== o && (o.RestVariantIsA = t)
     }
     static SetSightTargetDirect(t, o, i)
     {
         var r;
-        a = GiantBodyActor.yiS();
-        void 0 !== a && ((r = GiantBodyActor.SiS).X = t; r.Y = o; r.Z = i; a.SightTargetDirect = r)
+        a = GiantBodyActor.QuS();
+        void 0 !== a && ((r = GiantBodyActor.XuS).X = t; r.Y = o; r.Z = i; a.SightTargetDirect = r)
     }
     static SetSightPlayingSpecial(t)
     {
-        var o = GiantBodyActor.yiS();
+        var o = GiantBodyActor.QuS();
         void 0 !== o && (o.IsPlayingSpecial = t)
     }
     static async PlayMontage(t)
@@ -88,10 +88,10 @@ class GiantBodyActor
             IsHoldAtEnd: !1,
             BlendOut: Promise.resolve()
         };
-        GiantBodyActor.LDy();
+        GiantBodyActor.eqy();
         var r = !(GiantBodyActor.sj_ = i).bEnableAutoBlendOut;
         const a = new CustomPromise_1.CustomPromise;
-        return r || (GiantBodyActor.bDy = () =>
+        return r || (GiantBodyActor.tqy = () =>
         {
             a.SetResult(void 0)
         }, t.OnMontageBlendingOut.Add(GiantBodyActor.im0)), t.Montage_Play(i, 1),
@@ -106,17 +106,17 @@ class GiantBodyActor
         o = GiantBodyActor.sj_;
         void 0 !== t && void 0 !== o && t.Montage_Stop(.25, o)
     }
-    static LDy()
+    static eqy()
     {
         var t = GiantBodyActor.Suo();
         void 0 !== t && t.OnMontageBlendingOut.Remove(GiantBodyActor.im0);
         GiantBodyActor.sj_ = void 0;
-        GiantBodyActor.bDy = void 0
+        GiantBodyActor.tqy = void 0
     }
-    static yiS()
+    static QuS()
     {
-        var t = GiantBodyActor.viS;
-        return t?.IsValid() ? t : (t = GiantBodyActor.Suo())?.IsA(UE.ABP_GhostTitan_C.StaticClass()) ? (t = t; GiantBodyActor.viS = t) : void 0
+        var t = GiantBodyActor.KuS;
+        return t?.IsValid() ? t : (t = GiantBodyActor.Suo())?.IsA(UE.ABP_GhostTitan_C.StaticClass()) ? (t = t; GiantBodyActor.KuS = t) : void 0
     }
     static Suo()
     {
@@ -128,12 +128,12 @@ class GiantBodyActor
         if (t?.IsValid()) return t.GetComponentByClass(UE.SkeletalMeshComponent.StaticClass()) ?? void 0
     }
 }(exports.GiantBodyActor = GiantBodyActor).OC = void 0;
-GiantBodyActor.viS = void 0;
-GiantBodyActor.SiS = new UE.Vector(0, 0, 0);
+GiantBodyActor.KuS = void 0;
+GiantBodyActor.XuS = new UE.Vector(0, 0, 0);
 GiantBodyActor.sj_ = void 0;
-GiantBodyActor.bDy = void 0;
+GiantBodyActor.tqy = void 0;
 GiantBodyActor.im0 = (t, o) =>
 {
-    t === GiantBodyActor.sj_ && (t = GiantBodyActor.bDy, GiantBodyActor.LDy(), t?.())
+    t === GiantBodyActor.sj_ && (t = GiantBodyActor.tqy, GiantBodyActor.eqy(), t?.())
 };
 //# sourceMappingURL=GiantBodyActor.js.map

@@ -13,15 +13,15 @@ class LevelGoal
         this.TierIndex = 0;
         this.Current = 0;
         this.CondType = t;
-        this.I5S = s
+        this.YiM = s
     }
     get Target()
     {
-        return 0 < this.I5S.length ? this.I5S[this.TierIndex] : 0
+        return 0 < this.YiM.length ? this.YiM[this.TierIndex] : 0
     }
     get CanLowerDifficulty()
     {
-        return this.TierIndex + 1 < this.I5S.length
+        return this.TierIndex + 1 < this.YiM.length
     }
     LowerDifficulty()
     {

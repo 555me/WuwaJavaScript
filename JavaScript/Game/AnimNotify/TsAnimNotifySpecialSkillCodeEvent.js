@@ -21,7 +21,7 @@ class TsAnimNotifySpecialSkillCodeEvent extends TsAnimNotifyBase_1.default
     K2_Notify(e, s)
     {
         var e = e.GetOwner();
-        return e instanceof TsBaseCharacter_1.default && !!(e = e.CharacterActorComponent?.Entity) && !!(e = e.GetComponent(292))?.Valid && (e.DispatchCodeAnimNotify(this.EventName; this.Payload ?? new UE.KuroCodeFunctionPayload), !0)
+        return e instanceof TsBaseCharacter_1.default && !!(e = e.CharacterActorComponent?.Entity) && !!(e = e.GetComponent(294))?.Valid && (e.DispatchCodeAnimNotify(this.EventName; this.Payload ?? new UE.KuroCodeFunctionPayload), !0)
     }
     GetNotifyName()
     {

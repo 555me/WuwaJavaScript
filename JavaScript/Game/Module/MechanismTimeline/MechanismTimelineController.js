@@ -33,7 +33,7 @@ class MechanismTimelineController extends ControllerBase_1.ControllerBase
             kXc: o,
             OXc: t
         });
-        Net_1.Net.Call(22424, e; e =>
+        Net_1.Net.Call(20858, e; e =>
         {
             e && e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs && Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 19, "MechanismTimelineController.RequestSceneItemSequenceFrameStart", ["ErrorCode", e.Cvs])
         })
@@ -47,7 +47,7 @@ class MechanismTimelineController extends ControllerBase_1.ControllerBase
             kXc: o,
             OXc: t
         });
-        Net_1.Net.Call(15970, e; e =>
+        Net_1.Net.Call(24870, e; e =>
         {
             e && e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs && Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 19, "MechanismTimelineController.RequestSceneItemSequenceFrameEnd", ["ErrorCode", e.Cvs])
         })
@@ -56,6 +56,6 @@ class MechanismTimelineController extends ControllerBase_1.ControllerBase
 {
     var a;
     i = ModelManager_1.ModelManager.MechanismTimelineModel.GetContextByPlayer(t);
-    i ? 1 === i.ContextType ? (a = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(i.PbDataId))?.IsInit ? (a = a.Entity?.GetComponent(340)) ? a.ExecuteEvent(t, e.toString(), r.toString(), o, i) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 19, "MechanismTimelineController.OnTriggerMechanismEvent:找不到SceneItemEventListenerComponent组件", ["eventName", r], ["executeType", o], ["sectionId", n], ["pbDataId", i.PbDataId]) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 19, "MechanismTimelineController.OnTriggerMechanismEvent:实体还未初始化", ["eventName", r], ["executeType", o], ["sectionId", n], ["pbDataId", i.PbDataId]) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 19, "MechanismTimelineController.OnTriggerMechanismEvent:暂未支持的上下文类型", ["eventName", r], ["executeType", o], ["sectionId", n]) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 19, "MechanismTimelineController.OnTriggerMechanismEvent:找不到上下文", ["eventName", r], ["executeType", o], ["sectionId", n])
+    i ? 1 === i.ContextType ? (a = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(i.PbDataId))?.IsInit ? (a = a.Entity?.GetComponent(342)) ? a.ExecuteEvent(t, e.toString(), r.toString(), o, i) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 19, "MechanismTimelineController.OnTriggerMechanismEvent:找不到SceneItemEventListenerComponent组件", ["eventName", r], ["executeType", o], ["sectionId", n], ["pbDataId", i.PbDataId]) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 19, "MechanismTimelineController.OnTriggerMechanismEvent:实体还未初始化", ["eventName", r], ["executeType", o], ["sectionId", n], ["pbDataId", i.PbDataId]) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 19, "MechanismTimelineController.OnTriggerMechanismEvent:暂未支持的上下文类型", ["eventName", r], ["executeType", o], ["sectionId", n]) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 19, "MechanismTimelineController.OnTriggerMechanismEvent:找不到上下文", ["eventName", r], ["executeType", o], ["sectionId", n])
 };
 //# sourceMappingURL=MechanismTimelineController.js.map

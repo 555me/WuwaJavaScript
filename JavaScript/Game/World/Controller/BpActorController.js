@@ -115,8 +115,9 @@ e === EPendingStopReason.OutOfAOI ? "OutOfAOI" : "ManualControl"], ["IsMainPlaye
         s = (l.Group = 6; l.GameBudgetGroupName = FNameUtil_1.FNameUtil.GetDynamicFName("BlueprintTick.StaticPhysicsInteractionActor"), new UE.GameBudgetBlueprintGroupConfig);
         c = (s.Group = 8; s.GameBudgetGroupName = FNameUtil_1.FNameUtil.GetDynamicFName("BlueprintTick.HighPriorityPhysicsInteractionActor"), new UE.GameBudgetBlueprintGroupConfig);
         A = (c.Group = 9; c.GameBudgetGroupName = FNameUtil_1.FNameUtil.GetDynamicFName("BlueprintTick.SpecialBlueprintActor"), new UE.GameBudgetBlueprintGroupConfig);
-        return A.Group = 10;
-        A.GameBudgetGroupName = FNameUtil_1.FNameUtil.GetDynamicFName("BlueprintTick.SparseGridPhysicsInteractionActor"), t.Add(o), t.Add(r), t.Add(e), t.Add(i), t.Add(a), t.Add(l), t.Add(s), t.Add(c), t.Add(A), UE.KuroGameBudgetBlueprintDefine.Initialize(t), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SetEnvironmentInteraction, BpActorController.zag), !0
+        n = (A.Group = 11; A.GameBudgetGroupName = FNameUtil_1.FNameUtil.GetDynamicFName("BlueprintTick.ScreenDecalActor"), new UE.GameBudgetBlueprintGroupConfig);
+        return n.Group = 10;
+        n.GameBudgetGroupName = FNameUtil_1.FNameUtil.GetDynamicFName("BlueprintTick.SparseGridPhysicsInteractionActor"), t.Add(o), t.Add(r), t.Add(e), t.Add(i), t.Add(a), t.Add(l), t.Add(s), t.Add(c), t.Add(n), t.Add(A), UE.KuroGameBudgetBlueprintDefine.Initialize(t), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SetEnvironmentInteraction, BpActorController.zag), !0
     }
     static OnClear()
     {

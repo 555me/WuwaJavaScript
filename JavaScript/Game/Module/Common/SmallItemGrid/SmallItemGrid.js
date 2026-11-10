@@ -160,6 +160,7 @@ class SmallItemGrid extends ItemGridBase_1.ItemGridBase
         this.SetRedDotVisible(t.IsRedDotVisible);
         this.SetBirthdayEffect(h);
         this.vbt(t);
+        this.SetElement(t.ElementId);
         this.SetRoleDevelopStateTag(t.RoleDevelopStateTagType);
         this.SetStarReceivableVisible(m);
         this.SetOrnamentConflictVisible(d);
@@ -252,7 +253,7 @@ class SmallItemGrid extends ItemGridBase_1.ItemGridBase
         var e = t.ItemConfigId;
         i = (this.Data = t.Data; this.GetTexture(1));
         o = ConfigManager_1.ConfigManager.InventoryConfig?.GetItemDataTypeByConfigId(t.ItemConfigId);
-        t.IsIconHide ? i?.SetUIActive(!1) : t.IconPath ? this.SetTextureByPath(t.IconPath, i) : 13 === o ? this.eV1(e) : 17 === o ? this.Ehm(e) : 21 === o ? this.aCg(e) : this.UTt(e);
+        t.IsIconHide ? i?.SetUIActive(!1) : t.IconPath ? (this.SetTextureByPath(t.IconPath, i), i?.SetUIActive(!0)) : 13 === o ? this.eV1(e) : 17 === o ? this.Ehm(e) : 21 === o ? this.aCg(e) : this.UTt(e);
         this.SetIconSprite(t.SpriteIconPath);
         this.SetItemQuality(t);
         this.dal(t);

@@ -17,21 +17,21 @@ class PhotoTimeSetItem extends UiPanelBase_1.UiPanelBase
     constructor()
     {
         super(...arguments);
-        this.VJS = -1;
+        this.dfM = -1;
         this.j3 = void 0;
         this.pQi = e =>
         {
             e = Math.round(e);
             this.w11(e);
             this.j3?.Remove();
-            this.j3 = TimerSystem_1.RealTimeTimerSystem.Delay(this.HJS, APPLY_DELAY)
+            this.j3 = TimerSystem_1.RealTimeTimerSystem.Delay(this.mfM, APPLY_DELAY)
         };
-        this.HJS = () =>
+        this.mfM = () =>
         {
             this.j3 = void 0;
             var e = this.GetSlider(2);
             t = Math.round(e.Value);
-            e.SetValue(t, !1), t !== this.VJS && (this.VJS = t; this.w11(t); this.wJS()?.SetPhotoTime(t))
+            e.SetValue(t, !1), t !== this.dfM && (this.dfM = t; this.w11(t); this.JgM()?.SetPhotoTime(t))
         }
     }
     OnRegisterComponent()
@@ -53,13 +53,13 @@ class PhotoTimeSetItem extends UiPanelBase_1.UiPanelBase
     {
         this.j3?.Remove();
         this.j3 = void 0;
-        var e = this.wJS()?.GetPhotoTime() ?? TimeOfDayModel_1.TodDayTime.ConvertToHour(ModelManager_1.ModelManager.TimeOfDayModel.GameTime.Second);
+        var e = this.JgM()?.GetPhotoTime() ?? TimeOfDayModel_1.TodDayTime.ConvertToHour(ModelManager_1.ModelManager.TimeOfDayModel.GameTime.Second);
         e = Math.floor(e);
-        this.VJS = e;
+        this.dfM = e;
         this.w11(e);
         this.GetSlider(2)?.SetValue(e, !1)
     }
-    wJS()
+    JgM()
     {
         return PhotographController_1.PhotographController.GetPhotoCameraComponent(8)
     }

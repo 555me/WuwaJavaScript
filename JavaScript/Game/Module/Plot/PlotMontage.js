@@ -15,7 +15,7 @@ class PlotMontage
     StartPlayMontage(o)
     {
         var e, t;
-        o && o.ActionMontage.Path && "Empty" !== o.ActionMontage.Path && (e = 0 === o.EntityId ? ModelManager_1.ModelManager.PlotModel.CurrentInteractEntity : ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(o.EntityId))?.IsInit && (t = e.Entity.GetComponent(52)) && (t.OnNpcInPlot(!0), t.PlayPerformMontage(1,
+        o && o.ActionMontage.Path && "Empty" !== o.ActionMontage.Path && (e = 0 === o.EntityId ? ModelManager_1.ModelManager.PlotModel.CurrentInteractEntity : ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(o.EntityId))?.IsInit && (t = e.Entity.GetComponent(53)) && (t.OnNpcInPlot(!0), t.PlayPerformMontage(1,
         {
             MontagePath: o.ActionMontage.Path,
             IsLoop: !1
@@ -26,7 +26,7 @@ class PlotMontage
         for (const e of this.tj_)
             if (e.Valid)
             {
-                var o = e.Entity.GetComponent(207);
+                var o = e.Entity.GetComponent(209);
                 if (!o) return;
                 o.StopPerformMontage(1,
                 {

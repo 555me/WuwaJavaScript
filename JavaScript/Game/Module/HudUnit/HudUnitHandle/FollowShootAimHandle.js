@@ -77,7 +77,7 @@ class FollowShootAimHandle extends HudUnitHandleBase_1.HudUnitHandleBase
                                     if (!(t = t || ModelManager_1.ModelManager.SceneInteractionModel.GetEntityByActor(n, !1))) return void this.noi.SetIsAimTarget(!1);
                                     var a = t.Entity.GetComponent(0);
                                     _ = a?.GetEntityType();
-                                    if (_ !== Protocol_1.Aki.Protocol.kks.Proto_Player && _ !== Protocol_1.Aki.Protocol.kks.Proto_Npc) return _ === Protocol_1.Aki.Protocol.kks.Proto_SceneItem && "PortalCreater" === a.GetBaseInfo()?.Category.MechanismType && void 0 !== t.Entity.GetComponent(172) ? void this.noi.SetIsAimTarget(!0) : void this.noi.SetIsAimTarget(!1)
+                                    if (_ !== Protocol_1.Aki.Protocol.kks.zAS && _ !== Protocol_1.Aki.Protocol.kks.sDS) return _ === Protocol_1.Aki.Protocol.kks.Proto_SceneItem && "PortalCreater" === a.GetBaseInfo()?.Category.MechanismType && void 0 !== t.Entity.GetComponent(173) ? void this.noi.SetIsAimTarget(!0) : void this.noi.SetIsAimTarget(!1)
                                 }
                         }
                     }
@@ -100,7 +100,7 @@ class FollowShootAimHandle extends HudUnitHandleBase_1.HudUnitHandleBase
     }
     iKa(t)
     {
-        t !== this.sDe && (this.m$e(), t?.Valid ? (this.sDe = t; this.Xte = this.sDe.Entity?.GetComponent(225); this.c$e(); this.xFa = this.Xte?.HasTag(this.UFa) ?? !1; this.HGa()) : this.sDe = void 0)
+        t !== this.sDe && (this.m$e(), t?.Valid ? (this.sDe = t; this.Xte = this.sDe.Entity?.GetComponent(227); this.c$e(); this.xFa = this.Xte?.HasTag(this.UFa) ?? !1; this.HGa()) : this.sDe = void 0)
     }
     HGa()
     {

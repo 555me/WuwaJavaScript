@@ -27,7 +27,7 @@ class UiCameraHandleData
     {
         this.DPo = void 0;
         this.RPo = void 0;
-        this.iny = void 0;
+        this.bsy = void 0;
         this.UPo = void 0;
         this.XAo = void 0;
         this.APo = void 0;
@@ -71,7 +71,7 @@ class UiCameraHandleData
     {
         this.DPo = void 0;
         this.RPo = void 0;
-        this.iny = void 0;
+        this.bsy = void 0;
         this.UPo = void 0;
         this.PPo = void 0;
         this.xPo = void 0;
@@ -115,11 +115,11 @@ class UiCameraHandleData
     }
     set OwnerViewName(t)
     {
-        this.iny = t
+        this.bsy = t
     }
     get OwnerViewName()
     {
-        return this.iny ?? this.RPo
+        return this.bsy ?? this.RPo
     }
     set UiCameraMappingConfig(t)
     {

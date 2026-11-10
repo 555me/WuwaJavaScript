@@ -26,11 +26,11 @@ class ActivityRoleSkinRewardController extends ActivityControllerBase_1.Activity
     {}
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(26166; this.T1g)
+        Net_1.Net.Register(15316; this.T1g)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(26166)
+        Net_1.Net.UnRegister(15316)
     }
     OnGetActivityResource(e)
     {

@@ -30,7 +30,7 @@ class CharacterFlowLogic
         this.TempFlowInfoList = new Array;
         this.CurrentFlowInfo = void 0;
         this.EntityList = new Array;
-        this.WcM = void 0;
+        this.ODM = void 0;
         this.CurrentTalkItems = void 0;
         this.CurrentTalkId = 0;
         this.DynamicFlowData = void 0;
@@ -40,9 +40,9 @@ class CharacterFlowLogic
         this.WaitSecondsRemain = 0;
         this.IsWaitForDialogueUi = !1;
         this.ActorComp = t;
-        this.HeadInfoComp = t.Entity.GetComponent(90);
+        this.HeadInfoComp = t.Entity.GetComponent(91);
         this.TempFlowInfoList = new Array;
-        this.HYo = this.ActorComp.CreatureData.GetPbDataId(), i && (this.EntityList = i.NpcIds; this.FlowInfoList = i.Flows; this.WcM = i.IsAudioOccludedByScene)
+        this.HYo = this.ActorComp.CreatureData.GetPbDataId(), i && (this.EntityList = i.NpcIds; this.FlowInfoList = i.Flows; this.ODM = i.IsAudioOccludedByScene)
     }
     get IsExecuteFlowEnd()
     {
@@ -54,7 +54,7 @@ class CharacterFlowLogic
     }
     get IsAudioOccludedByScene()
     {
-        return this.DynamicFlowData?.IsAudioOccludedByScene ?? this.WcM ?? !1
+        return this.DynamicFlowData?.IsAudioOccludedByScene ?? this.ODM ?? !1
     }
     Tick(t)
     {
@@ -132,7 +132,7 @@ this.WaitSecondsRemain])) : this.PlayTalk(i + 1)
         if (!t) return !1;
         let e = !1;
         var s = this.GetFlowText(i.TidTalk);
-        return s && (e = !0; this.WaitSecondsRemain = this.GetWaitSeconds(i); i = this.WaitSecondsRemain + .05; this.IsWaitForDialogueUi = !0; t.GetComponent(90).SetDialogueText(s, i).finally(() =>
+        return s && (e = !0; this.WaitSecondsRemain = this.GetWaitSeconds(i); i = this.WaitSecondsRemain + .05; this.IsWaitForDialogueUi = !0; t.GetComponent(91).SetDialogueText(s, i).finally(() =>
         {
             this.IsWaitForDialogueUi = !1
         })), e

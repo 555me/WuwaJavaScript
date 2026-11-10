@@ -25,9 +25,17 @@ class GuideGroup
     {
         return GameUtils_1.GameUtils.ConvertToArray(this.multiplatformstepLength(); this.multiplatformstep, this)
     }
+    get OpenLimitActivityCondition()
+    {
+        return this.openlimitactivitycondition()
+    }
     get OpenLimitCondition()
     {
         return this.openlimitcondition()
+    }
+    get AutoOpenActivityCondition()
+    {
+        return this.autoopenactivitycondition()
     }
     get AutoOpenCondition()
     {
@@ -117,14 +125,24 @@ class GuideGroup
         var t = this.J7.__offset(this.z7, 8);
         return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    openlimitcondition()
+    openlimitactivitycondition()
     {
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    autoopencondition()
+    openlimitcondition()
     {
         var t = this.J7.__offset(this.z7, 12);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    autoopenactivitycondition()
+    {
+        var t = this.J7.__offset(this.z7, 14);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    autoopencondition()
+    {
+        var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     GetLimitrepeatAt(t)
@@ -133,17 +151,17 @@ class GuideGroup
     }
     limitrepeat(t)
     {
-        var i = this.J7.__offset(this.z7, 14);
+        var i = this.J7.__offset(this.z7, 18);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
     limitrepeatLength()
     {
-        var t = this.J7.__offset(this.z7, 14);
+        var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     limitrepeatArray()
     {
-        var t = this.J7.__offset(this.z7, 14);
+        var t = this.J7.__offset(this.z7, 18);
         return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
     GetDungeonidAt(t)
@@ -152,17 +170,17 @@ class GuideGroup
     }
     dungeonid(t)
     {
-        var i = this.J7.__offset(this.z7, 16);
+        var i = this.J7.__offset(this.z7, 20);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
     dungeonidLength()
     {
-        var t = this.J7.__offset(this.z7, 16);
+        var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     dungeonidArray()
     {
-        var t = this.J7.__offset(this.z7, 16);
+        var t = this.J7.__offset(this.z7, 20);
         return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
     GetDungeonsetsAt(t)
@@ -171,13 +189,13 @@ class GuideGroup
     }
     dungeonsets(t, i)
     {
-        var s = this.J7.__offset(this.z7, 18);
+        var s = this.J7.__offset(this.z7, 22);
         s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
     dungeonsetsLength()
     {
-        var t = this.J7.__offset(this.z7, 18);
+        var t = this.J7.__offset(this.z7, 22);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     GetDungeontypesAt(t, i)
@@ -186,27 +204,27 @@ class GuideGroup
     }
     dungeontypes(t, i)
     {
-        var s = this.J7.__offset(this.z7, 20);
+        var s = this.J7.__offset(this.z7, 24);
         return s ? (i || new IntPair_1.IntPair).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t); this.J7) : null
     }
     dungeontypesLength()
     {
-        var t = this.J7.__offset(this.z7, 20);
+        var t = this.J7.__offset(this.z7, 24);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     resetindungeon()
     {
-        var t = this.J7.__offset(this.z7, 22);
+        var t = this.J7.__offset(this.z7, 26);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
     onlinemode()
     {
-        var t = this.J7.__offset(this.z7, 24);
+        var t = this.J7.__offset(this.z7, 28);
         return t ? this.J7.readInt32(this.z7 + t) : 1
     }
     priority()
     {
-        var t = this.J7.__offset(this.z7, 26);
+        var t = this.J7.__offset(this.z7, 30);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     GetPrioritybreakexcludeAt(t)
@@ -215,17 +233,17 @@ class GuideGroup
     }
     prioritybreakexclude(t)
     {
-        var i = this.J7.__offset(this.z7, 28);
+        var i = this.J7.__offset(this.z7, 32);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
     prioritybreakexcludeLength()
     {
-        var t = this.J7.__offset(this.z7, 28);
+        var t = this.J7.__offset(this.z7, 32);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     prioritybreakexcludeArray()
     {
-        var t = this.J7.__offset(this.z7, 28);
+        var t = this.J7.__offset(this.z7, 32);
         return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
 }

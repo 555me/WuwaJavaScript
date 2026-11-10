@@ -26,16 +26,16 @@ class TsAnimNotifyStateWeaponHangWithTag extends TsAnimNotifyStateBase_1.default
     {
         var s;
         t = t.GetOwner();
-        return t instanceof TsBaseCharacter_1.default && !(!(s = t?.CharacterActorComponent?.Entity?.GetComponent(225)) || !s.HasTag(this.ActivateTag.TagId) || ((t?.CharacterActorComponent?.Entity?.GetComponent(89))?.ChangeWeaponHangState(this.Id; this.新的挂载点名; this.挂载相对位置; this.缓冲时间, "TsAnimNotifyStateWeaponHangWithTag.NotifyBegin"), 0))
+        return t instanceof TsBaseCharacter_1.default && !(!(s = t?.CharacterActorComponent?.Entity?.GetComponent(227)) || !s.HasTag(this.ActivateTag.TagId) || ((t?.CharacterActorComponent?.Entity?.GetComponent(90))?.ChangeWeaponHangState(this.Id; this.新的挂载点名; this.挂载相对位置; this.缓冲时间, "TsAnimNotifyStateWeaponHangWithTag.NotifyBegin"), 0))
     }
     K2_NotifyEnd(t, e)
     {
         t = t.GetOwner();
         if (t instanceof TsBaseCharacter_1.default)
         {
-            var i = t?.CharacterActorComponent?.Entity?.GetComponent(225);
+            var i = t?.CharacterActorComponent?.Entity?.GetComponent(227);
             if (!i || !i.HasTag(this.ActivateTag.TagId)) return !1;
-            i = t?.CharacterActorComponent?.Entity?.GetComponent(89);
+            i = t?.CharacterActorComponent?.Entity?.GetComponent(90);
             if (!i?.Valid) return !1;
             if (i._Pr === this.Id) return (0 === this.结束后状态 || 1 === this.结束后状态) && (i.ChangeWeaponHangState(this.结束后状态, UE.NewArray(UE.BuiltinName), UE.NewArray(UE.Transform); this.缓冲时间, "TsAnimNotifyStateWeaponHangWithTag.NotifyEnd"), !0)
         }

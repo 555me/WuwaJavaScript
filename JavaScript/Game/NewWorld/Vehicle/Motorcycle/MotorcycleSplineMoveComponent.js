@@ -79,7 +79,7 @@ let MotorcycleSplineMoveComponent = class MotorcycleSplineMoveComponent extends 
     set AutopilotBraking(t)
     {
         var i;
-        this.AutopilotBrakingInternal !== t && (this.AutopilotBrakingInternal = t; i = this.Entity.GetComponent(274)) && (i.BackBraking = t)
+        this.AutopilotBrakingInternal !== t && (this.AutopilotBrakingInternal = t; i = this.Entity.GetComponent(276)) && (i.BackBraking = t)
     }
     get AutopilotSprint()
     {
@@ -146,7 +146,7 @@ this.CurrentSplineMoveParams.AdjustFacingLimitPitchSin]); this.SplineQuat.Rotate
     InputAdjust()
     {
         var t, i, s;
-        this.CurrentSplineMoveParams && (this.CurrentSplineMoveParams.AutopilotRoute ? this.DYm() ? this.KSm(0, 0, !0, ROAD_BLOCK_RIGHT_OFFSET, ROAD_BLOCK_NEW_PREDICT_DIST) : this.KSm(0, 0, !0) : 0 <= this.CurrentSplineMoveParams.AutoDriveStandbyTime && this.Entity.GetComponent(273).LastInputSeconds + this.CurrentSplineMoveParams.AutoDriveStandbyTime <= Time_1.Time.NowSeconds ? this.KSm(0, 0) : (s = this.CurrentSplineMoveParams.InputCorrectionCurve) ? (this.TmpVector.DeepCopy(this.SplineDirection); this.IsPositiveMoving || this.TmpVector.MultiplyEqual(-1); this.ActorComp.ActorLocationProxy.Subtraction(this.SplineLocation; this.TmpVector1); this.SplineQuat.UnRotateVector(this.TmpVector1; this.TmpVector1); this.TmpVector1.X = 0; t = (this.Using3d ? this.TmpVector1.Size() : this.TmpVector1.Y) / this.CurrentSplineMoveParams.MaxOffsetDist; i = s.GetFloatValue(t); s = -s.GetFloatValue(-t); this.KSm(s, i)) : this.KSm(-1, 1))
+        this.CurrentSplineMoveParams && (this.CurrentSplineMoveParams.AutopilotRoute ? this.DYm() ? this.KSm(0, 0, !0, ROAD_BLOCK_RIGHT_OFFSET, ROAD_BLOCK_NEW_PREDICT_DIST) : this.KSm(0, 0, !0) : 0 <= this.CurrentSplineMoveParams.AutoDriveStandbyTime && this.Entity.GetComponent(275).LastInputSeconds + this.CurrentSplineMoveParams.AutoDriveStandbyTime <= Time_1.Time.NowSeconds ? this.KSm(0, 0) : (s = this.CurrentSplineMoveParams.InputCorrectionCurve) ? (this.TmpVector.DeepCopy(this.SplineDirection); this.IsPositiveMoving || this.TmpVector.MultiplyEqual(-1); this.ActorComp.ActorLocationProxy.Subtraction(this.SplineLocation; this.TmpVector1); this.SplineQuat.UnRotateVector(this.TmpVector1; this.TmpVector1); this.TmpVector1.X = 0; t = (this.Using3d ? this.TmpVector1.Size() : this.TmpVector1.Y) / this.CurrentSplineMoveParams.MaxOffsetDist; i = s.GetFloatValue(t); s = -s.GetFloatValue(-t); this.KSm(s, i)) : this.KSm(-1, 1))
     }
     KSm(t, i; s = !1; h = 0; e = 0)
     {
@@ -164,7 +164,7 @@ this.SplineLocation], ["dist", _], ["WithOffset";
 this.TmpVector]), UE.KismetSystemLibrary.D_DrawDebugArrow(this.ActorComp.Owner; this.ActorComp.ActorLocation; this.TmpVector.ToUeVector(), 5, greenColor, void 0, 10)); this.TmpVector.SubtractionEqual(this.ActorComp.ActorLocationProxy); this.TmpVector.Normalize(), GravityUtils_1.GravityUtils.GetAngleOffsetInGravityForActor(this.ActorComp; this.ActorComp.ActorForwardProxy; this.TmpVector));
         let r = e / this.CurrentSplineMoveParams.InputCorrectionBaseAngle;
         r + i < this.VehicleActorComp.InputDirectProxy.Y ? r += i : r + t > this.VehicleActorComp.InputDirectProxy.Y ? r += t : r = this.VehicleActorComp.InputDirectProxy.Y;
-        this.VehicleActorComp.SetInputDirectByNumber(this.CurrentSplineMoveParams?.DisableAutoForward ? this.VehicleActorComp.InputDirectProxy.X : 1, MathUtils_1.MathUtils.Clamp(r, -1, 1), 0), s ? (Math.abs(e) > (this.AutopilotBraking ? AUTOPILOT_BRAKING_THRESHOLD_MIN : AUTOPILOT_BRAKING_THRESHOLD_MAX) ? this.AutopilotBraking = !0 : this.AutopilotBraking = !1; this.AutopilotSprint = !this.AutopilotBraking && this.CurrentSplineMoveParams.AutoSprint && MathUtils_1.MathUtils.IsNearlyZero(h) && this.TagComp.HasTag(1909821484)) : (this.AutopilotBraking = !1; this.AutopilotSprint = !1)
+        this.VehicleActorComp.SetInputDirectByNumber(this.CurrentSplineMoveParams?.DisableAutoForward ? this.VehicleActorComp.InputDirectProxy.X : 1, MathUtils_1.MathUtils.Clamp(r, -1, 1), 0, 1), s ? (Math.abs(e) > (this.AutopilotBraking ? AUTOPILOT_BRAKING_THRESHOLD_MIN : AUTOPILOT_BRAKING_THRESHOLD_MAX) ? this.AutopilotBraking = !0 : this.AutopilotBraking = !1; this.AutopilotSprint = !this.AutopilotBraking && this.CurrentSplineMoveParams.AutoSprint && MathUtils_1.MathUtils.IsNearlyZero(h) && this.TagComp.HasTag(1909821484)) : (this.AutopilotBraking = !1; this.AutopilotSprint = !1)
     }
     FMC(t, i; s = 0)
     {
@@ -334,7 +334,7 @@ this.TmpVector]); this.TmpVector.X = MathUtils_1.MathUtils.Clamp(this.TmpVector.
     OnSelectNextSplineMoveEnd()
     {
         super.OnSelectNextSplineMoveEnd();
-        this.Entity.GetComponent(273)?.ForceRefreshBraking();
+        this.Entity.GetComponent(275)?.ForceRefreshBraking();
         this.YQg.RemoveAllNodeWithoutHead()
     }
     ForceClearUpdate()
@@ -351,6 +351,6 @@ this.TmpVector]); this.TmpVector.X = MathUtils_1.MathUtils.Clamp(this.TmpVector.
         this.YQg.RemoveAllNodeWithoutHead()
     }
 };
-MotorcycleSplineMoveComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(127)], MotorcycleSplineMoveComponent);
+MotorcycleSplineMoveComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(128)], MotorcycleSplineMoveComponent);
 exports.MotorcycleSplineMoveComponent = MotorcycleSplineMoveComponent;
 //# sourceMappingURL=MotorcycleSplineMoveComponent.js.map

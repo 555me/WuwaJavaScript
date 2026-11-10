@@ -40,6 +40,7 @@ class EntryJson
         this.ResUri = "";
         this.GachaUrl = void 0;
         this.GrayBox = void 0;
+        this.VulkanSettings = void 0;
         this.UdpDelay = void 0;
         this.CdnEvalCfg = void 0;
         this.CdnScoreCfg = void 0;
@@ -68,6 +69,7 @@ class EntryJson
         this.PackageUpdateDescUrl = (s && s.PackageUpdateDescUrl ? s : i).PackageUpdateDescUrl;
         this.ParallelPackageDescUrl = (s && s.ParallelPackageDescUrl ? s : i).ParallelPackageDescUrl;
         this.GrayBox = (s && s.GrayBox ? s : i).GrayBox;
+        this.VulkanSettings = (s && s.VulkanSettings ? s : i).VulkanSettings;
         this.SDKEnvironment = (s && s.SDKEnvironment ? s : i).SDKEnvironment;
         this.UdpDelay = (s && s.UdpDelay ? s : i).UdpDelay;
         this.CdnEvalCfg = (s && s.CdnEvalCfg ? s : i).CdnEvalCfg;

@@ -111,8 +111,8 @@ let SceneItemBuffProducerComponent = SceneItemBuffProducerComponent_1 = class Sc
     }
     OnStart()
     {
-        return this.Hte = this.Entity.GetComponent(222);
-        this.Hte ? (this.Mne = this.Hte.CreatureData.GetPbDataId(); this.wsn = this.Entity.GetComponent(216); this.wsn ? (this.mBe = this.Entity.GetComponent(150); this.mBe ? (this.b1n = !0; this._Mr = !0, ModelManager_1.ModelManager.GameModeModel.IsMulti && ModelManager_1.ModelManager.PlayerInfoModel.GetId() !== ModelManager_1.ModelManager.CreatureModel.GetWorldOwner() ? !(this._Mr = !1) : (this.vtn = this.Entity.GetComponent(94); this.vtn && (this.b1n = !1; this.vtn.AddOnPlayerOverlapCallback(this.gdn)); this.Cdn = this.mBe.State; this.Ore(), !0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 40, "[BuffProducerComp] 组件初始化失败 实体缺少SceneItemStateComponent", ["CreatureDataId";
+        return this.Hte = this.Entity.GetComponent(224);
+        this.Hte ? (this.Mne = this.Hte.CreatureData.GetPbDataId(); this.wsn = this.Entity.GetComponent(218); this.wsn ? (this.mBe = this.Entity.GetComponent(151); this.mBe ? (this.b1n = !0; this._Mr = !0, ModelManager_1.ModelManager.GameModeModel.IsMulti && ModelManager_1.ModelManager.PlayerInfoModel.GetId() !== ModelManager_1.ModelManager.CreatureModel.GetWorldOwner() ? !(this._Mr = !1) : (this.vtn = this.Entity.GetComponent(95); this.vtn && (this.b1n = !1; this.vtn.AddOnPlayerOverlapCallback(this.gdn)); this.Cdn = this.mBe.State; this.Ore(), !0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 40, "[BuffProducerComp] 组件初始化失败 实体缺少SceneItemStateComponent", ["CreatureDataId";
 this.Hte.CreatureData.GetCreatureDataId()], ["PbDataId";
 this.Mne], ["PlayerId";
 this.Hte.CreatureData.GetPlayerId()]), !1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 30, "[BuffProducerComp] 组件初始化失败 实体缺少LevelTagComponent", ["CreatureDataId";
@@ -165,10 +165,10 @@ this.Hte.CreatureData.GetPlayerId()]), !1)) : (Log_1.Log.CheckError() && Log_1.L
         var t = Global_1.Global.BaseCharacter;
         if (!t) return !1;
         var t = t.CharacterActorComponent.Entity;
-        e = t.CheckGetComponent(192);
+        e = t.CheckGetComponent(193);
         if (!e) return !1;
         let i = 0 < e.GetBuffTotalStackById(this.eHr);
-        e = t.CheckGetComponent(210);
+        e = t.CheckGetComponent(212);
         return e && (i ||= 0 < (e.GetFormationBuffComp()?.GetBuffTotalStackById(this.eHr) ?? 0)), i
     }
     fdn()
@@ -191,6 +191,6 @@ this.Hte.CreatureData.GetPlayerId()]), !1)) : (Log_1.Log.CheckError() && Log_1.L
         {}; this.JUn); this.TDe = TimerSystem_1.TimerSystem.Delay(this._dn, MAX_BULLET_HIT_TIME), EventSystem_1.EventSystem.AddWithTarget(this.vdn, EventDefine_1.EEventName.BulletHit; this.sjo); this.mdn = !1)
     }
 };
-SceneItemBuffProducerComponent = SceneItemBuffProducerComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(162)], SceneItemBuffProducerComponent);
+SceneItemBuffProducerComponent = SceneItemBuffProducerComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(163)], SceneItemBuffProducerComponent);
 exports.SceneItemBuffProducerComponent = SceneItemBuffProducerComponent;
 //# sourceMappingURL=SceneItemBuffProducerComponent.js.map

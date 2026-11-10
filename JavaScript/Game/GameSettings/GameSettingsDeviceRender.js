@@ -149,13 +149,14 @@ this.LowMemoryDeviceMark])
     }
     static iml()
     {
-        switch (this.DeviceType)
+        let e = this.DeviceType;
+        switch (this.kWM = void 0, 16 !== e || GameSettingsManager_1.GameSettingsManager.IsPcHighestDevice() || (e = 14; this.kWM = 3), e)
         {
             case 11:
             case 12:
                 break;
             case 16:
-                GameSettingsManager_1.GameSettingsManager.IsPcHighestDevice() ? this.rml = 5 : this.rml = 4;
+                this.rml = 5;
                 break;
             case 15:
             case 25:
@@ -189,13 +190,14 @@ this.LowMemoryDeviceMark])
                 this.rml = 0
         }
     }
-    static GetDeviceRenderFeature(e)
+    static GetDeviceRenderFeature(t)
     {
-        return this.ksc?.get(e)
+        var e = this.ksc?.get(t);
+        return void 0 !== e ? e : GameSettingsManager_1.GameSettingsManager.IsEditorImageQualityUnlocked() ? ConfigManager_1.ConfigManager.GameSettingsConfig.GetDeviceRenderFeatureConfigListByDeviceId(13)?.find(e => e.QualityType === t) : void 0
     }
     static GetCurrentDeviceRenderFeature()
     {
-        return this.ksc?.get(this.GameQualitySettingLevel)
+        return this.GetDeviceRenderFeature(this.GameQualitySettingLevel)
     }
     static GetDefaultDeviceRenderFeature()
     {
@@ -301,12 +303,12 @@ this.LowMemoryDeviceMark])
     {
         return this.DNa ? !(!this.RNa.includes("Maleoon") || !Info_1.Info.IsAndroidPlatform()) : (Log_1.Log.CheckError() && Log_1.Log.Error("Render", 41, "GameSettingsManager尚未初始化"), !1)
     }
-    static bLM()
+    static W$M()
     {
         var e;
         return this.RNa && (e = /Maleoon\s*(\d+[A-Z]?)(?![A-Z0-9])/i.exec(this.RNa)) ? e[1].toUpperCase() : ""
     }
-    static uMM()
+    static ONM()
     {
         var e = UE.KuroStaticLibrary.GetOSVersion();
         return (e = e && /(\d+)\.\d+\.\d+/.exec(e)) ? parseInt(e[1], 10) : 0
@@ -314,17 +316,17 @@ this.LowMemoryDeviceMark])
     static IsMaleoonSuperResolutionSupported()
     {
         var e;
-        return !!Platform_1.Platform.IsOpenHarmonyPlatform() && ("935" === (e = this.bLM()) || "935A" === e || "955" === e || "955A" === e) && 7 <= this.uMM()
+        return !!Platform_1.Platform.IsOpenHarmonyPlatform() && ("935" === (e = this.W$M()) || "935A" === e || "955" === e || "955A" === e) && 7 <= this.ONM()
     }
     static IsMaleoonRayTracingNormalSupported()
     {
         var e;
-        return !!Platform_1.Platform.IsOpenHarmonyPlatform() && ("935" === (e = this.bLM()) || "935A" === e)
+        return !!Platform_1.Platform.IsOpenHarmonyPlatform() && ("935" === (e = this.W$M()) || "935A" === e)
     }
     static IsMaleoonRayTracingSuperSupported()
     {
         var e;
-        return !!Platform_1.Platform.IsOpenHarmonyPlatform() && ("955" === (e = this.bLM()) || "955A" === e)
+        return !!Platform_1.Platform.IsOpenHarmonyPlatform() && ("955" === (e = this.W$M()) || "955A" === e)
     }
     static IsNvidiaGPU()
     {
@@ -726,10 +728,10 @@ this.VQ1.size], ["ApplyAFME", t])
         this.IsSupportedAFME && 0 < this.VQ1.size && (this.VQ1.delete(e), (t = 0 === this.VQ1.size) && this.ApplyAFME(), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Functional", 41, "recover AFME", ["key", e], ["num";
 this.VQ1.size], ["ApplyAFME", t])
     }
-    static VpM()
+    static IkM()
     {
         let e = void 0;
-        for (const t of this.HpM.values())(void 0 === e || t < e) && (e = t);
+        for (const t of this.TkM.values())(void 0 === e || t < e) && (e = t);
         return e
     }
     static ToggleFFXFIStateTemporarily(e, t; i = GameSettingsUtils_1.EFFXFIApplyMode[e])
@@ -737,16 +739,16 @@ this.VQ1.size], ["ApplyAFME", t])
         if (this.IsFFXFISupported())
         {
             var s = e + ":" + i;
-            a = this.VpM();
+            a = this.IkM();
             if (t)
             {
-                if (!this.HpM.delete(s)) return void(Log_1.Log.CheckDebug() && Log_1.Log.Debug("Render", 92, "ignore recover FFXFI without disable key", ["key", i]))
+                if (!this.TkM.delete(s)) return void(Log_1.Log.CheckDebug() && Log_1.Log.Debug("Render", 92, "ignore recover FFXFI without disable key", ["key", i]))
             }
-            else this.HpM.set(s, e);
-            var s = this.VpM();
+            else this.TkM.set(s, e);
+            var s = this.IkM();
             r = GameSettingsUtils_1.GameSettingsUtils.GetFsr3FgSwitchState(GameSettingsUtils_1.EFFXFIApplyMode.Default);
             void 0 === s ? (GameSettingsUtils_1.GameSettingsUtils.LeaveTemporaryFFXFIApplyState(), GameSettingsUtils_1.GameSettingsUtils.ApplyFsr3Fg(0 !== r ? 1 : 0, GameSettingsUtils_1.EFFXFIApplyMode.Default)) : (GameSettingsUtils_1.GameSettingsUtils.EnterTemporaryFFXFIApplyState(), a !== s && GameSettingsUtils_1.GameSettingsUtils.ApplyFsr3Fg(0, s)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Render", 92, "ToggleFFXFIStateTemporarily", ["key", i], ["applyMode", GameSettingsUtils_1.EFFXFIApplyMode[e]], ["activeMode", void 0 === s ? "None" : GameSettingsUtils_1.EFFXFIApplyMode[s]], ["bRecover", t], ["num";
-this.HpM.size], ["defaultState", r])
+this.TkM.size], ["defaultState", r])
         }
     }
     static TempDisableFFXFIWhenLoading()
@@ -932,7 +934,11 @@ this.rLv.size])
     }
     static GetRecommendQualityLv()
     {
-        return this.oml
+        let e = this.oml;
+        var t;
+        if (void 0 !== e) return void 0 !== this.kWM && e > this.kWM && (e = this.kWM);
+        t = GameSettingsManager_1.GameSettingsManager.GetMaxQualityLevelByResourceTier();
+        e = void 0 !== t && e > t ? t : e
     }
     static GetQualityRange()
     {
@@ -1036,6 +1042,7 @@ GameSettingsDeviceRender.xNa = "";
 GameSettingsDeviceRender.PNa = 0;
 GameSettingsDeviceRender.DeviceType = 14;
 GameSettingsDeviceRender.rml = 1;
+GameSettingsDeviceRender.kWM = void 0;
 GameSettingsDeviceRender.dMe = !0;
 GameSettingsDeviceRender.jve = void 0;
 GameSettingsDeviceRender.Vve = void 0;
@@ -1053,7 +1060,7 @@ GameSettingsDeviceRender.Lwm = void 0;
 GameSettingsDeviceRender.Gsc = new Map;
 GameSettingsDeviceRender.cZ_ = new Map;
 GameSettingsDeviceRender.VQ1 = new Map;
-GameSettingsDeviceRender.HpM = new Map;
+GameSettingsDeviceRender.TkM = new Map;
 GameSettingsDeviceRender.bWd = 0;
 GameSettingsDeviceRender.iLv = 0;
 GameSettingsDeviceRender.rLv = new Map;

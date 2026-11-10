@@ -9,7 +9,7 @@ class ComboTimelineReplayContext
 {
     constructor()
     {
-        this.qAy = 0
+        this._Oy = 0
     }
     GetMainControlEntityId()
     {
@@ -21,11 +21,11 @@ class ComboTimelineReplayContext
     }
     GetCurrentFrame()
     {
-        return this.qAy
+        return this._Oy
     }
     SetCurrentFrame(e)
     {
-        this.qAy = e
+        this._Oy = e
     }
 }
 exports.ComboTimelineReplayContext = ComboTimelineReplayContext;

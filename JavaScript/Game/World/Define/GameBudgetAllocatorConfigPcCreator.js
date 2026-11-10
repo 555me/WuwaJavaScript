@@ -348,6 +348,20 @@ class GameBudgetAllocatorConfigPcCreator
             Cutscene_NotRendered: void 0
         }
     }
+    CreateScreenDecalActorConfig()
+    {
+        return {
+            Default: new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 0, 1, 1, 1),
+            Normal_Render: new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 0, 1, 1, 1),
+            Normal_NotRendered: new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 1, 10, 1, 1),
+            Normal_Fighting: void 0,
+            Fighting_Rendered: void 0,
+            Fighting_NotRendered: void 0,
+            Fighting_Fighting: void 0,
+            Cutscene_Rendered: new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(2, 0, 1, 1, 1),
+            Cutscene_NotRendered: new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(2, 1, 10, 1, 1)
+        }
+    }
 }
 exports.GameBudgetAllocatorConfigPcCreator = GameBudgetAllocatorConfigPcCreator;
 //# sourceMappingURL=GameBudgetAllocatorConfigPcCreator.js.map

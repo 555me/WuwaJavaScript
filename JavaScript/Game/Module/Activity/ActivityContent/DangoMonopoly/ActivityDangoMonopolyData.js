@@ -157,7 +157,7 @@ class ActivityDangoMonopolyData extends ActivityData_1.ActivityBaseData
     IsDiceTaskReward()
     {
         for (var [, e] of this.TaskIdMap)
-            if (e.TaskState === Protocol_1.Aki.Protocol.IPc.Proto_Completed) return !0;
+            if (e.TaskState === Protocol_1.Aki.Protocol.IPc.IDS) return !0;
         return !1
     }
     IsDiceTaskNewTask()

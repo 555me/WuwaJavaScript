@@ -22,7 +22,7 @@ class CommonDbConnectManager
     {
         return ++CommonDbConnectManager.Npd
     }
-    static Lly(n)
+    static Rdy(n)
     {
         return n.trim().toLowerCase()
     }
@@ -223,8 +223,8 @@ class CommonDbConnectManager
         let o = !1;
         t = 0;
         var e, a;
-        m = CommonDbConnectManager.Lly(n);
-        for ([e, a] of this.T7d) CommonDbConnectManager.Lly(a.DbName) === m && this.w7d.Remove(e) && (t++; o = !0);
+        m = CommonDbConnectManager.Rdy(n);
+        for ([e, a] of this.T7d) CommonDbConnectManager.Rdy(a.DbName) === m && this.w7d.Remove(e) && (t++; o = !0);
         return o ? Log_1.Log.CheckInfo() && Log_1.Log.Info("CommonDbConnect", 112, "卸载数据库成功", ["dbName", n], ["removedCount", t]) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("CommonDbConnect", 112, "未找到可卸载的数据库连接", ["dbName", n]), o
     }
 }(exports.CommonDbConnectManager = CommonDbConnectManager).O9 = Stats_1.Stat.Create("CommonDbConnectManager.InitDataStatement");

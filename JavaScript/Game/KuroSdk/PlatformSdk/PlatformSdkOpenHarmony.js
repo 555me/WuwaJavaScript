@@ -67,7 +67,7 @@ class PlatformSdkOpenHarmony extends PlatformSdkBase_1.PlatformSdkBase
     constructor()
     {
         super(...arguments);
-        this.VZv = void 0;
+        this.ney = void 0;
         this.AnnounceRedPointCallBack = e =>
         {
             e = Json_1.Json.Parse(e);
@@ -120,43 +120,43 @@ class PlatformSdkOpenHarmony extends PlatformSdkBase_1.PlatformSdkBase
         });
         ue_1.KuroSDKManager.CloseWebView(e)
     }
-    HZv()
+    sey()
     {
         var e;
-        return this.VZv || (e = ue_1.KuroSDKManager.GetSdkParams(""); this.VZv = Json_1.Json.Parse(e); this.VZv) || Log_1.Log.CheckError() && Log_1.Log.Error("KuroSdk", 28, "GetSdkParamData parse failed", ["data", e]);
-        this.VZv
+        return this.ney || (e = ue_1.KuroSDKManager.GetSdkParams(""); this.ney = Json_1.Json.Parse(e); this.ney) || Log_1.Log.CheckError() && Log_1.Log.Error("KuroSdk", 28, "GetSdkParamData parse failed", ["data", e]);
+        this.ney
     }
     GetChannelId()
     {
-        return this.HZv()?.channelId ?? ""
+        return this.sey()?.channelId ?? ""
     }
     GetGameId()
     {
-        return this.HZv()?.gameId ?? ""
+        return this.sey()?.gameId ?? ""
     }
     GetChannelName()
     {
-        return this.HZv()?.channelName ?? ""
+        return this.sey()?.channelName ?? ""
     }
     GetDid()
     {
-        return this.HZv()?.did ?? ""
+        return this.sey()?.did ?? ""
     }
     GetAppChannelId()
     {
-        return this.HZv()?.appChannelId ?? ""
+        return this.sey()?.appChannelId ?? ""
     }
     GetOaid()
     {
-        return this.HZv()?.oaid ?? ""
+        return this.sey()?.oaid ?? ""
     }
     GetJyDid()
     {
-        return this.HZv()?.jyDid ?? ""
+        return this.sey()?.jyDid ?? ""
     }
     GetAccessToken()
     {
-        return this.HZv()?.accessToken ?? ""
+        return this.sey()?.accessToken ?? ""
     }
     SetFont()
     {

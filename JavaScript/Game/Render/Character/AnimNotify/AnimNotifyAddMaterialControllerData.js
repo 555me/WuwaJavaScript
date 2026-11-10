@@ -32,7 +32,7 @@ this.MaterialAssetData?.GetName()]), !1) : (Log_1.Log.CheckError() && Log_1.Log.
             r = t.GetOwner();
             if (r)
             {
-                if (r instanceof UE.TsBaseCharacter_C) return r.CharRenderingComponent.CheckInit() || r.CharRenderingComponent.Init(r.RenderType), (i = 0 <= (o = r.CharRenderingComponent.AddMaterialControllerDataWithAnimObject(this.MaterialAssetData, t, void 0))) && this.RemoveWhenRevive && EntitySystem_1.EntitySystem.GetComponent(r.EntityId, 211)?.AddMaterialHandle(o), i && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAnimNotifyMaterialControllerHandleAdded, r, o), i;
+                if (r instanceof UE.TsBaseCharacter_C) return r.CharRenderingComponent.CheckInit() || r.CharRenderingComponent.Init(r.RenderType), (i = 0 <= (o = r.CharRenderingComponent.AddMaterialControllerDataWithAnimObject(this.MaterialAssetData, t, void 0))) && this.RemoveWhenRevive && EntitySystem_1.EntitySystem.GetComponent(r.EntityId, 213)?.AddMaterialHandle(o), i && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAnimNotifyMaterialControllerHandleAdded, r, o), i;
                 if (r instanceof TsUiSceneRoleActor_1.default) return 0 <= r.Model.CheckGetComponent(5).AddRenderingMaterialByData(this.MaterialAssetData);
                 let e = r.GetComponentByClass(UE.CharRenderingComponent_C.StaticClass());
                 e || ((e = r.AddComponentByClass(UE.CharRenderingComponent_C.StaticClass(), !1, new UE.Transform, !1)).Init(8); e.SetLogicOwner(r)), e.AddMaterialControllerDataWithAnimObject(this.MaterialAssetData, t, void 0)

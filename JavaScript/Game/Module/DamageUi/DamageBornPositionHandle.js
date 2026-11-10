@@ -74,7 +74,7 @@ class DamageBornPositionHandle
         this.A5v = CommonParamById_1.configCommonParamById.GetFloatConfig("DamageUiGroupUpdateTime") ?? 2e3;
         var t = CommonParamById_1.configCommonParamById.GetFloatConfig("DamageUiScaleMinDist") ?? 1e3;
         t = (this.U5v = t * t, CommonParamById_1.configCommonParamById.GetFloatConfig("DamageUiScaleMaxDist") ?? 3e3);
-        t = (this.x5v = t * t; this.B5v = CommonParamById_1.configCommonParamById.GetFloatConfig("DamageUiMinScaleByDist") ?? .5; this.Hpy(); this.j3 = TimerSystem_1.FlowTimeTimerSystem.Forever(this.q7e, GROUP_INFO_CLEANUP_INTERVAL), ConfigManager_1.ConfigManager.DamageUiConfig.GetAllDamageTextArea());
+        t = (this.x5v = t * t; this.B5v = CommonParamById_1.configCommonParamById.GetFloatConfig("DamageUiMinScaleByDist") ?? .5; this.AEy(); this.j3 = TimerSystem_1.FlowTimeTimerSystem.Forever(this.q7e, GROUP_INFO_CLEANUP_INTERVAL), ConfigManager_1.ConfigManager.DamageUiConfig.GetAllDamageTextArea());
         for (const i of t) this.SOm.set(i.Id, i)
     }
     Clear()
@@ -83,7 +83,7 @@ class DamageBornPositionHandle
         this.Dzm.clear();
         this.j3 && TimerSystem_1.FlowTimeTimerSystem.Has(this.j3) && (TimerSystem_1.FlowTimeTimerSystem.Remove(this.j3); this.j3 = void 0)
     }
-    Hpy()
+    AEy()
     {
         this.MSv.length = 0;
         var i = CommonParamById_1.configCommonParamById.GetFloatArrayConfig("DamageUiGridPos");

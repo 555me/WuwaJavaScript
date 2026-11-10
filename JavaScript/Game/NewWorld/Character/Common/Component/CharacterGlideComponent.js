@@ -242,7 +242,7 @@ let CharacterGlideComponent = CharacterGlideComponent_1 = class CharacterGlideCo
         };
         this.OnStateInherit = (t, e) =>
         {
-            t?.Valid && (t = t.GetComponent(67))?.Valid && !e && (this.K5r.DeepCopy(t.K5r); this.Q5r.DeepCopy(t.Q5r); this.Ioh = t.Ioh; this.vTa = t.vTa; this.Bnh = t.Bnh; this.CurrentSoarType = t.CurrentSoarType; t.CurrentSoarType = 0; this.KQc())
+            t?.Valid && (t = t.GetComponent(68))?.Valid && !e && (this.K5r.DeepCopy(t.K5r); this.Q5r.DeepCopy(t.Q5r); this.Ioh = t.Ioh; this.vTa = t.vTa; this.Bnh = t.Bnh; this.CurrentSoarType = t.CurrentSoarType; t.CurrentSoarType = 0; this.KQc())
         };
         this.eVr = (t, e) =>
         {
@@ -256,7 +256,7 @@ let CharacterGlideComponent = CharacterGlideComponent_1 = class CharacterGlideCo
         this.KQc = () =>
         {
             var t = 1015 === ModelManager_1.ModelManager.RouletteModel.CurrentExploreSkillId;
-            e = this.Entity.GetComponent(193).PositionState;
+            e = this.Entity.GetComponent(194).PositionState;
             t && e === CharacterUnifiedStateTypes_1.ECharPositionState.Ground ? this.Xte?.HasTag(1340982160) || this.Xte?.AddTag(1340982160) : this.Xte?.RemoveTag(1340982160)
         }
     }
@@ -283,7 +283,7 @@ let CharacterGlideComponent = CharacterGlideComponent_1 = class CharacterGlideCo
     }
     set T6l(t)
     {
-        this.b6l !== t && ((this.b6l = t) ? (t = ResourceSystem_1.ResourceSystem.GetLoadedAsset(exports.SOAR_AUTO_FLIGHT_PATH, UE.BP_CameraDrivenAutoFlightData_C)) && this.Entity.GetComponent(70)?.TurnOnCameraDrivenAutoFlightMode(t) : this.Entity.GetComponent(70)?.TurnOffCameraDrivenAutoFlightMode())
+        this.b6l !== t && ((this.b6l = t) ? (t = ResourceSystem_1.ResourceSystem.GetLoadedAsset(exports.SOAR_AUTO_FLIGHT_PATH, UE.BP_CameraDrivenAutoFlightData_C)) && this.Entity.GetComponent(71)?.TurnOnCameraDrivenAutoFlightMode(t) : this.Entity.GetComponent(71)?.TurnOffCameraDrivenAutoFlightMode())
     }
     Z5l()
     {
@@ -343,11 +343,11 @@ this.Hte.InputDirectProxy]);
     OnStart()
     {
         return this.Hte = this.Entity.CheckGetComponent(3);
-        this.o4o = this.Entity.CheckGetComponent(196);
-        this.H5r = this.Entity.CheckGetComponent(89);
-        this.Xte = this.Entity.CheckGetComponent(225);
-        this.oRe = this.Entity.CheckGetComponent(195);
-        this.Xdl = this.Entity.GetComponent(124);
+        this.o4o = this.Entity.CheckGetComponent(197);
+        this.H5r = this.Entity.CheckGetComponent(90);
+        this.Xte = this.Entity.CheckGetComponent(227);
+        this.oRe = this.Entity.CheckGetComponent(196);
+        this.Xdl = this.Entity.GetComponent(125);
         this.Hkl = SoarConfigParams.SoarConfigBase, EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnUnifiedMoveStateChanged; this.hUe), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged; this.DVr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CustomMoveGlide; this.J5r), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CustomMoveSoar; this.z5r), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeSelectedExploreId; this.KQc);
         this.KQc();
         this.j5r = this.Xte.ListenForTagAddOrRemove(-1819043374; this.eVr);
@@ -519,8 +519,8 @@ this.Entity.Id], ["SplineId", n.Id], ["LeaveTime", n.EarliestLeaveTime], ["NowTi
     $7c()
     {
         var t = this.Hte?.CreatureData.GetPbDataId();
-        e = this.Entity.GetComponent(192);
-        this.Entity.GetComponent(193)?.MoveState === CharacterUnifiedStateTypes_1.ECharMoveState.Soar && 1 === this.CurrentSoarType ? (this.Xte?.AddTag(1850415886), e?.AddBuff(ROAM_EFFECT_BUFF_ID,
+        e = this.Entity.GetComponent(193);
+        this.Entity.GetComponent(194)?.MoveState === CharacterUnifiedStateTypes_1.ECharMoveState.Soar && 1 === this.CurrentSoarType ? (this.Xte?.AddTag(1850415886), e?.AddBuff(ROAM_EFFECT_BUFF_ID,
         {
             InstigatorId: e.CreatureDataId,
             Reason: "CharGlideComp.RefreshSoarMaterialEffect"
@@ -534,6 +534,6 @@ CharacterGlideComponent.az = Quat_1.Quat.Create();
 CharacterGlideComponent.KJ = Quat_1.Quat.Create();
 CharacterGlideComponent.zIv = "/Game/Aki/Character/Role/Common/Data/GamePadShake/ABP_GamePlay/FF_BaseAnim_XA_Shake.FF_BaseAnim_XA_Shake";
 CharacterGlideComponent.JIv = FNameUtil_1.FNameUtil.GetDynamicFName("CharacterGlide.XaBoostShake");
-CharacterGlideComponent = CharacterGlideComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(67)], CharacterGlideComponent);
+CharacterGlideComponent = CharacterGlideComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(68)], CharacterGlideComponent);
 exports.CharacterGlideComponent = CharacterGlideComponent;
 //# sourceMappingURL=CharacterGlideComponent.js.map

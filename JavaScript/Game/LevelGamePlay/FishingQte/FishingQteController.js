@@ -26,10 +26,10 @@ class FishingQteController extends ControllerBase_1.ControllerBase
     static FishingGetRequest(e, o)
     {
         var r = Protocol_1.Aki.Protocol.Hv_.create();
-        r.F4n = e, Net_1.Net.Call(29131, r; e =>
+        r.F4n = e, Net_1.Net.Call(21375, r; e =>
         {
             var r;
-            e ? (r = e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs) ? (ModelManager_1.ModelManager.FishingQteModel.SetTempGetDataListFromServer(e.bMs, 0), ModelManager_1.ModelManager.FishingQteModel.SetTempGetDataListFromServer(e.YP_, 1), ModelManager_1.ModelManager.FishingQteModel.SetTempGetDataListFromServer(e.GBs, 2), o?.(r, e.bMs.length)) : (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21524), o?.(!1)) : o?.(!1)
+            e ? (r = e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs) ? (ModelManager_1.ModelManager.FishingQteModel.SetTempGetDataListFromServer(e.bMs, 0), ModelManager_1.ModelManager.FishingQteModel.SetTempGetDataListFromServer(e.YP_, 1), ModelManager_1.ModelManager.FishingQteModel.SetTempGetDataListFromServer(e.GBs, 2), o?.(r, e.bMs.length)) : (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23801), o?.(!1)) : o?.(!1)
         })
     }
     static OpenFishingSuccessView(e, r)

@@ -168,7 +168,7 @@ class DamageRecordDsp
         this.OutGameSkill = o
     }
 }
-const attributeIdArray = [EAttributeId.Proto_Life, EAttributeId.l5n, EAttributeId.Proto_Atk, EAttributeId.Proto_Crit, EAttributeId.Proto_CritDamage, EAttributeId.Proto_Def, EAttributeId.Proto_EnergyEfficiency, EAttributeId.Proto_EnergyMax, EAttributeId.Proto_Energy, EAttributeId.Proto_AutoAttackSpeed, EAttributeId.Proto_CastAttackSpeed, EAttributeId.Proto_DamageChangeNormalSkill, EAttributeId.Proto_DamageChange, EAttributeId.Proto_DamageChangePhantom, EAttributeId.Proto_DamageChangeAuto, EAttributeId.Proto_DamageChangeCast, EAttributeId.Proto_DamageChangeUltra, EAttributeId.Proto_DamageChangeQte, EAttributeId.Proto_DamageChangePhys, EAttributeId.Proto_DamageChangeElement1, EAttributeId.Proto_DamageChangeElement2, EAttributeId.Proto_DamageChangeElement3, EAttributeId.Proto_DamageChangeElement4, EAttributeId.Proto_DamageChangeElement5, EAttributeId.Proto_DamageChangeElement6, EAttributeId.Proto_IgnoreDamageResistancePhys, EAttributeId.Proto_IgnoreDamageResistanceElement1, EAttributeId.Proto_IgnoreDamageResistanceElement2, EAttributeId.Proto_IgnoreDamageResistanceElement3, EAttributeId.Proto_IgnoreDamageResistanceElement4, EAttributeId.Proto_IgnoreDamageResistanceElement5, EAttributeId.Proto_IgnoreDamageResistanceElement6, EAttributeId.Proto_DamageResistancePhys, EAttributeId.Proto_DamageResistanceElement1, EAttributeId.Proto_DamageResistanceElement2, EAttributeId.Proto_DamageResistanceElement3, EAttributeId.Proto_DamageResistanceElement4, EAttributeId.Proto_DamageResistanceElement5, EAttributeId.Proto_DamageResistanceElement6, EAttributeId.Proto_HealChange, EAttributeId.Proto_HealedChange, EAttributeId.Proto_DamageReduce, EAttributeId.Proto_DamageReducePhys, EAttributeId.Proto_DamageReduceElement1, EAttributeId.Proto_DamageReduceElement2, EAttributeId.Proto_DamageReduceElement3, EAttributeId.Proto_DamageReduceElement4, EAttributeId.Proto_DamageReduceElement5, EAttributeId.Proto_DamageReduceElement6, EAttributeId.Proto_ToughMax, EAttributeId.Proto_Tough, EAttributeId.Proto_ToughRecover, EAttributeId.Proto_ToughChange, EAttributeId.Proto_ToughReduce, EAttributeId.Proto_RageMax, EAttributeId.Proto_Rage, EAttributeId.Proto_RageRecover, EAttributeId.Proto_RagePunishTime, EAttributeId.Proto_RageChange, EAttributeId.Proto_RageReduce, EAttributeId.Proto_HardnessMax, EAttributeId.Proto_Hardness, EAttributeId.Proto_HardnessRecover, EAttributeId.Proto_HardnessPunishTime, EAttributeId.Proto_HardnessChange, EAttributeId.Proto_HardnessReduce, EAttributeId.Proto_BreakWeaknessRatio, EAttributeId.Proto_WeaknessMastery];
+const attributeIdArray = [EAttributeId.Proto_Life, EAttributeId.l5n, EAttributeId.Proto_Atk, EAttributeId.Proto_Crit, EAttributeId.Proto_CritDamage, EAttributeId.Proto_Def, EAttributeId.Proto_EnergyEfficiency, EAttributeId.Proto_EnergyMax, EAttributeId.EFS, EAttributeId.Proto_AutoAttackSpeed, EAttributeId.Proto_CastAttackSpeed, EAttributeId.Proto_DamageChangeNormalSkill, EAttributeId.Proto_DamageChange, EAttributeId.Proto_DamageChangePhantom, EAttributeId.Proto_DamageChangeAuto, EAttributeId.Proto_DamageChangeCast, EAttributeId.Proto_DamageChangeUltra, EAttributeId.Proto_DamageChangeQte, EAttributeId.Proto_DamageChangePhys, EAttributeId.Proto_DamageChangeElement1, EAttributeId.Proto_DamageChangeElement2, EAttributeId.Proto_DamageChangeElement3, EAttributeId.Proto_DamageChangeElement4, EAttributeId.Proto_DamageChangeElement5, EAttributeId.Proto_DamageChangeElement6, EAttributeId.Proto_IgnoreDamageResistancePhys, EAttributeId.Proto_IgnoreDamageResistanceElement1, EAttributeId.Proto_IgnoreDamageResistanceElement2, EAttributeId.Proto_IgnoreDamageResistanceElement3, EAttributeId.Proto_IgnoreDamageResistanceElement4, EAttributeId.Proto_IgnoreDamageResistanceElement5, EAttributeId.Proto_IgnoreDamageResistanceElement6, EAttributeId.Proto_DamageResistancePhys, EAttributeId.Proto_DamageResistanceElement1, EAttributeId.Proto_DamageResistanceElement2, EAttributeId.Proto_DamageResistanceElement3, EAttributeId.Proto_DamageResistanceElement4, EAttributeId.Proto_DamageResistanceElement5, EAttributeId.Proto_DamageResistanceElement6, EAttributeId.Proto_HealChange, EAttributeId.Proto_HealedChange, EAttributeId.Proto_DamageReduce, EAttributeId.Proto_DamageReducePhys, EAttributeId.Proto_DamageReduceElement1, EAttributeId.Proto_DamageReduceElement2, EAttributeId.Proto_DamageReduceElement3, EAttributeId.Proto_DamageReduceElement4, EAttributeId.Proto_DamageReduceElement5, EAttributeId.Proto_DamageReduceElement6, EAttributeId.Proto_ToughMax, EAttributeId.Proto_Tough, EAttributeId.Proto_ToughRecover, EAttributeId.Proto_ToughChange, EAttributeId.Proto_ToughReduce, EAttributeId.Proto_RageMax, EAttributeId.Proto_Rage, EAttributeId.Proto_RageRecover, EAttributeId.Proto_RagePunishTime, EAttributeId.Proto_RageChange, EAttributeId.Proto_RageReduce, EAttributeId.Proto_HardnessMax, EAttributeId.Proto_Hardness, EAttributeId.Proto_HardnessRecover, EAttributeId.Proto_HardnessPunishTime, EAttributeId.Proto_HardnessChange, EAttributeId.Proto_HardnessReduce, EAttributeId.Proto_BreakWeaknessRatio, EAttributeId.Proto_WeaknessMastery];
 let CharacterGasDebugComponent = CharacterGasDebugComponent_1 = class CharacterGasDebugComponent extends EntityComponent_1.EntityComponent
 {
     constructor()
@@ -215,7 +215,7 @@ let CharacterGasDebugComponent = CharacterGasDebugComponent_1 = class CharacterG
                     var r = new Array;
                     a = (r.push(CharacterGasDebugComponent_1.SecondsSinceStartup()), r.push(CharacterGasDebugComponent_1.Jqr(Date.now())); e.GetComponent(0));
                     i = a.GetEntityType();
-                    if (i === Protocol_1.Aki.Protocol.kks.Proto_Player)
+                    if (i === Protocol_1.Aki.Protocol.kks.zAS)
                     {
                         r.push("角色"), r.push(a.GetPbDataId().toFixed());
                         var o = a.Valid ? a.GetRoleId() : 0;
@@ -241,8 +241,8 @@ let CharacterGasDebugComponent = CharacterGasDebugComponent_1 = class CharacterG
                     r.push(t.BulletRowName);
                     i = t.BulletDataMain;
                     a = (r.push(i?.BulletName ?? "0"), r.push(t.CollisionInfo.DamageId.toString()), t.BulletInitParams.SkillId);
-                    o = (r.push(a ? a.toFixed() : ""); e.GetComponent(44));
-                    i = (r.push(CharacterGasDebugComponent_1.aIy(a ? o.GetSkillGenres(a) : [])), t.Entity.Id);
+                    o = (r.push(a ? a.toFixed() : ""); e.GetComponent(45));
+                    i = (r.push(CharacterGasDebugComponent_1.rby(a ? o.GetSkillGenres(a) : [])), t.Entity.Id);
                     CharacterGasDebugComponent_1.zqr.set(i, r), CharacterGasDebugComponent_1.Zqr.push(i)
                 }
             }
@@ -253,9 +253,9 @@ let CharacterGasDebugComponent = CharacterGasDebugComponent_1 = class CharacterG
             {
                 var a = this.Entity;
                 i = new Array;
-                o = (i.push(CharacterGasDebugComponent_1.SecondsSinceStartup()), i.push(CharacterGasDebugComponent_1.Jqr(Date.now())), a?.GetComponent(107) ? i.push("角色") : i.push("怪物"), a?.CheckGetComponent(0).GetPbDataId());
+                o = (i.push(CharacterGasDebugComponent_1.SecondsSinceStartup()), i.push(CharacterGasDebugComponent_1.Jqr(Date.now())), a?.GetComponent(108) ? i.push("角色") : i.push("怪物"), a?.CheckGetComponent(0).GetPbDataId());
                 o = (i.push(o.toFixed(0)), a?.GetComponent(3).Actor.GetName());
-                o = (i.push(o), i.push(e.toString()), i.push(CharacterGasDebugComponent_1.aIy(r)); a.GetComponent(190));
+                o = (i.push(o), i.push(e.toString()), i.push(CharacterGasDebugComponent_1.rby(r)); a.GetComponent(191));
                 i.push(o.GetCurrentValue(EAttributeId.Proto_Atk).toFixed()), i.push(o.GetCurrentValue(EAttributeId.Proto_Crit).toFixed()), i.push(o.GetCurrentValue(EAttributeId.Proto_CritDamage).toFixed()), i.push(o.GetCurrentValue(EAttributeId.Proto_Life).toFixed()), i.push(o.GetCurrentValue(EAttributeId.Proto_Def).toFixed()), i.push(o.GetCurrentValue(EAttributeId.Proto_DamageChange).toFixed()), CharacterGasDebugComponent_1.eGr.push(i.join(","));
                 for (const n of r) CharacterGasDebugComponent_1.tGr(a, t.Entity, n)
             }
@@ -265,7 +265,7 @@ let CharacterGasDebugComponent = CharacterGasDebugComponent_1 = class CharacterG
             if (CharacterGasDebugComponent_1.$qr && void 0 !== ESkillNeedRecordName[e] && this.Yqr(this.Entity) && this.Entity?.GetComponent(3).Active)
             {
                 var i = this.Entity;
-                if (i?.GetComponent(107))
+                if (i?.GetComponent(108))
                 {
                     var o = CharacterGasDebugComponent_1.LGr(i)?.Name ?? "unknown";
                     i = i.GetComponent(1);
@@ -281,7 +281,7 @@ let CharacterGasDebugComponent = CharacterGasDebugComponent_1 = class CharacterG
         this.tr1 = 0;
         this.oGr = (t, e) =>
         {
-            var r = this.Entity.GetComponent(44);
+            var r = this.Entity.GetComponent(45);
             a = (CharacterGasDebugComponent_1.rGr || (CharacterGasDebugComponent_1.rGr = new Map); this.Entity.Id);
             r = r?.GetSkillGenres(e) ?? [];
             if (r.includes(4))
@@ -339,7 +339,7 @@ let CharacterGasDebugComponent = CharacterGasDebugComponent_1 = class CharacterG
     }
     GetTagDebugStrings()
     {
-        return this.Entity.GetComponent(225)?.TagContainer.GetDebugString() ?? "找不到tag组件"
+        return this.Entity.GetComponent(227)?.TagContainer.GetDebugString() ?? "找不到tag组件"
     }
     AddSkillLogString(t, ...e)
     {
@@ -419,7 +419,7 @@ let CharacterGasDebugComponent = CharacterGasDebugComponent_1 = class CharacterG
     GetBuffEffectDebugString(t)
     {
         let e = "";
-        for (const r of this.Entity.GetComponent(192).BuffEffectManager.GetAllEffects()) this.cGr(t, String(r.BuffId)) && (e += `${r.constructor.name} buffId:${r.BuffId} handle:${r.ActiveHandleId}\n`);
+        for (const r of this.Entity.GetComponent(193).BuffEffectManager.GetAllEffects()) this.cGr(t, String(r.BuffId)) && (e += `${r.constructor.name} buffId:${r.BuffId} handle:${r.ActiveHandleId}\n`);
         return e
     }
     GetShieldDebugString(t = "")
@@ -427,15 +427,15 @@ let CharacterGasDebugComponent = CharacterGasDebugComponent_1 = class CharacterG
         this.Fqr.length = 0;
         var e, r, a;
         i = [...t.matchAll(/[0-9]+/g)].map(t => t[0] ?? "");
-        t = this.Entity.GetComponent(83);
+        t = this.Entity.GetComponent(84);
         if (t)
             for (const [, o] of t.GetDebugShieldInfo()) 0 < i.length && !i.some(t => String(o.TemplateId).startsWith(t)) || (e = o.ShieldValue; r = o.Priority; a = o.TemplateId; this.Fqr.push(`Shield magnitude: ${e} priority: ${r} templateId: ` + a));
-        t = this.Entity.GetComponent(190)?.GetLockDebugString(i) ?? "";
+        t = this.Entity.GetComponent(191)?.GetLockDebugString(i) ?? "";
         return "\n\nShields:\n" + this.Fqr.join("\n") + t
     }
     GetAttributeDebugStrings()
     {
-        var e = this.Entity.GetComponent(190);
+        var e = this.Entity.GetComponent(191);
         if (!e) return "Invalid";
         let r = "";
         for (let t = 1; t < CharacterAttributeTypes_1.ATTRIBUTE_ID_MAX; t++)
@@ -453,7 +453,7 @@ let CharacterGasDebugComponent = CharacterGasDebugComponent_1 = class CharacterG
     GetAllAttributeDebugStrings()
     {
         this.Vqr.length = 0;
-        var e = this.Entity.GetComponent(190);
+        var e = this.Entity.GetComponent(191);
         for (let t = 1; t < CharacterAttributeTypes_1.ATTRIBUTE_ID_MAX; t++)
         {
             var r = e.GetBaseValue(t);
@@ -482,7 +482,7 @@ let CharacterGasDebugComponent = CharacterGasDebugComponent_1 = class CharacterG
     }
     GetAllAttributeDebugInfo()
     {
-        var a = this.Entity.GetComponent(190);
+        var a = this.Entity.GetComponent(191);
         if (!a) return "Invalid";
         let i = "";
         const o = this.ServerDebugInfo?.GSs;
@@ -541,7 +541,7 @@ let CharacterGasDebugComponent = CharacterGasDebugComponent_1 = class CharacterG
     }
     DebugResetBaseValue(t, e)
     {
-        t >= EAttributeId.Proto_Lv && t < CharacterAttributeTypes_1.ATTRIBUTE_ID_MAX && this.Entity.GetComponent(190).SetBaseValue(t, e)
+        t >= EAttributeId.Proto_Lv && t < CharacterAttributeTypes_1.ATTRIBUTE_ID_MAX && this.Entity.GetComponent(191).SetBaseValue(t, e)
     }
     static get IsServerLogOff()
     {
@@ -559,7 +559,7 @@ let CharacterGasDebugComponent = CharacterGasDebugComponent_1 = class CharacterG
             Jjn: t,
             zjn: Protocol_1.Aki.Protocol.B4s.PAs
         });
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 20, "[CharacterDamageComponent]Request Buff Mode", ["isClientControl", t]), Net_1.Net.Call(24463, e; t =>
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 20, "[CharacterDamageComponent]Request Buff Mode", ["isClientControl", t]), Net_1.Net.Call(18672, e; t =>
         {
             this.ReceiveSwitchServerLogMode(t.Jjn)
         })
@@ -603,8 +603,8 @@ let CharacterGasDebugComponent = CharacterGasDebugComponent_1 = class CharacterG
         }
         UE.KuroStaticLibrary.SaveStringToFile(r + i.join("\n"), UE.BlueprintPathsLibrary.ProjectSavedDir() + this.Pt + "BulletRecord.csv", !0);
         r = "X秒,当前时间,对象,对象ID,对象名称,伤害来源,结算ID,子弹名称,伤害值,技能ID,技能名称,唯一ID,Config ID,攻击,暴击,爆伤,生命,防御,伤害加成\n", UE.KuroStaticLibrary.SaveStringToFile(r + this.vGr.join("\n"), UE.BlueprintPathsLibrary.ProjectSavedDir() + this.Pt + "DamageRecord.csv", !0);
-        r = "X秒,当前时间,对象,对象ID,对象名称,伤害来源,结算ID,子弹名称,伤害值,期望伤害,技能ID,技能名称,是否暴击,唯一ID,协奏能量,基础攻击,倍率系数,当前生效增伤,伤害总深,伤害加深,受击者集协buff层数,集协乘区伤害提升,防御承伤系数,抗性承伤系数,实际生效防御值,共鸣能量变动,实时暴击率,是否弱点伤害类型,弱点伤害增幅系数,怪物类型系数,受击方通用伤害减免,受击方属性伤害减免,偏谐值,实时当前生命值,实时生命值上限,实时攻击,暴击,实时暴击伤害,实时防御,实时共鸣效率,实时共鸣能量上限,实时共鸣能量,实时普攻速度,实时重击速度,实时共鸣技能伤害加成,实时通用伤害加成,实时声骸技能伤害加成,实时普攻伤害加成,实时蓄力攻击伤害加成,实时共鸣解放伤害加成,实时连携技能伤害加成,实时物理伤害加成,实时冷凝伤害加成,实时热熔伤害加成,实时导电伤害加成,实时气动伤害加成,实时衍射伤害加成,实时解离伤害加成,实时无视物理伤害抗性,实时无视属性1伤害抗性,实时无视属性2伤害抗性,实时无视属性3伤害抗性,实时无视属性4伤害抗性,实时无视属性5伤害抗性,实时无视属性6伤害抗性,实时物理伤害抗性,实时冷凝伤害抗性,实时热熔伤害抗性,实时导电伤害抗性,实时气动伤害抗性,实时衍射伤害抗性,实时解离伤害抗性,实时治疗效果加成,实时受治疗效果加成,实时通用受伤减免,实时物理伤害减免,实时冷凝伤害减免,实时热熔伤害减免,实时导电伤害减免,实时气动伤害减免,实时衍射伤害减免,实时解离伤害减免,实时韧性上限,实时韧性,实时韧性恢复速度,实时削韧倍率,实时被削韧倍率,实时狂暴上限,实时狂暴,实时狂暴恢复,实时空狂暴惩罚时间,实时破狂暴倍率,实时被破狂暴倍率,实时共振度上限,实时共振度上限,实时共振度恢复速度,实时空共振度惩罚时间,实时破共振度倍率,实时被破共振度倍率,实时弱点击破速率,实时弱点增幅,当前生命值,生命值上限,攻击,暴击,暴击伤害,防御,共鸣效率,共鸣能量上限,共鸣能量,普攻速度,重击速度,共鸣技能伤害加成,通用伤害加成,声骸技能伤害加成,普攻伤害加成,蓄力攻击伤害加成,共鸣解放伤害加成,连携技能伤害加成,物理伤害加成,冷凝伤害加成,热熔伤害加成,导电伤害加成,气动伤害加成,衍射伤害加成,解离伤害加成,无视物理伤害抗性,无视属性1伤害抗性,无视属性2伤害抗性,无视属性3伤害抗性,无视属性4伤害抗性,无视属性5伤害抗性,无视属性6伤害抗性,物理伤害抗性,冷凝伤害抗性,热熔伤害抗性,导电伤害抗性,气动伤害抗性,衍射伤害抗性,解离伤害抗性,治疗效果加成,受治疗效果加成,通用受伤减免,物理伤害减免,冷凝伤害减免,热熔伤害减免,导电伤害减免,气动伤害减免,衍射伤害减免,解离伤害减免,韧性上限,韧性,韧性恢复速度,削韧倍率,被削韧倍率,狂暴上限,狂暴,狂暴恢复,空狂暴惩罚时间,破狂暴倍率,被破狂暴倍率,共振度上限,共振度上限,共振度恢复速度,空共振度惩罚时间,破共振度倍率,被破共振度倍率,弱点击破速率,弱点增幅,被击者实时当前生命值,被击者实时生命值上限,被击者实时攻击,被击者实时暴击,被击者实时暴击伤害,被击者实时防御,被击者实时共鸣效率,被击者实时共鸣能量上限,被击者实时共鸣能量,被击者实时普攻速度,被击者实时重击速度,被击者实时共鸣技能伤害加成,被击者实时通用伤害加成,被击者实时声骸技能伤害加成,被击者实时普攻伤害加成,被击者实时蓄力攻击伤害加成,被击者实时共鸣解放伤害加成,被击者实时连携技能伤害加成,被击者实时物理伤害加成,被击者实时冷凝伤害加成,被击者实时热熔伤害加成,被击者实时导电伤害加成,被击者实时气动伤害加成,被击者实时衍射伤害加成,被击者实时解离伤害加成,被击者实时无视物理伤害抗性,被击者实时无视属性1伤害抗性,被击者实时无视属性2伤害抗性,被击者实时无视属性3伤害抗性,被击者实时无视属性4伤害抗性,被击者实时无视属性5伤害抗性,被击者实时无视属性6伤害抗性,被击者实时物理伤害抗性,被击者实时冷凝伤害抗性,被击者实时热熔伤害抗性,被击者实时导电伤害抗性,被击者实时气动伤害抗性,被击者实时衍射伤害抗性,被击者实时解离伤害抗性,被击者实时治疗效果加成,被击者实时受治疗效果加成,被击者实时通用受伤减免,被击者实时物理伤害减免,被击者实时冷凝伤害减免,被击者实时热熔伤害减免,被击者实时导电伤害减免,被击者实时气动伤害减免,被击者实时衍射伤害减免,被击者实时解离伤害减免,被击者实时韧性上限,被击者实时韧性,被击者实时韧性恢复速度,被击者实时削韧倍率,被击者实时被削韧倍率,被击者实时狂暴上限,被击者实时狂暴,被击者实时狂暴恢复,被击者实时空狂暴惩罚时间,被击者实时破狂暴倍率,被击者实时被破狂暴倍率,被击者实时共振度上限,被击者实时共振度上限,被击者实时共振度恢复速度,被击者实时空共振度惩罚时间,被击者实时破共振度倍率,被击者实时被破共振度倍率,被击者实时弱点击破速率,被击者实时弱点增幅,被击者当前生命值,被击者生命值上限,被击者攻击,被击者暴击,被击者暴击伤害,被击者防御,被击者共鸣效率,被击者共鸣能量上限,被击者共鸣能量,被击者普攻速度,被击者重击速度,被击者共鸣技能伤害加成,被击者通用伤害加成,被击者声骸技能伤害加成,被击者普攻伤害加成,被击者蓄力攻击伤害加成,被击者共鸣解放伤害加成,被击者连携技能伤害加成,被击者物理伤害加成,被击者冷凝伤害加成,被击者热熔伤害加成,被击者导电伤害加成,被击者气动伤害加成,被击者衍射伤害加成,被击者解离伤害加成,被击者无视物理伤害抗性,被击者无视属性1伤害抗性,被击者无视属性2伤害抗性,被击者无视属性3伤害抗性,被击者无视属性4伤害抗性,被击者无视属性5伤害抗性,被击者无视属性6伤害抗性,被击者物理伤害抗性,被击者冷凝伤害抗性,被击者热熔伤害抗性,被击者导电伤害抗性,被击者气动伤害抗性,被击者衍射伤害抗性,被击者解离伤害抗性,被击者治疗效果加成,被击者受治疗效果加成,被击者通用受伤减免,被击者物理伤害减免,被击者冷凝伤害减免,被击者热熔伤害减免,被击者导电伤害减免,被击者气动伤害减免,被击者衍射伤害减免,被击者解离伤害减免,被击者韧性上限,被击者韧性,被击者韧性恢复速度,被击者削韧倍率,被击者被削韧倍率,被击者狂暴上限,被击者狂暴,被击者狂暴恢复,被击者空狂暴惩罚时间,被击者破狂暴倍率,被击者被破狂暴倍率,被击者共振度上限,被击者共振度上限,被击者共振度恢复速度,被击者空共振度惩罚时间,被击者破共振度倍率,被击者被破共振度倍率,被击者弱点击破速率,被击者弱点增幅,结算表HardnessLv,结算表Percent0,结算表Percent1,结算表ToughLv,结算表Energy,结算表ElementPowerType,结算表ElementPower,攻击者BuffID,攻击者Buff名称,受击者存在的BuffID,受击者存在的Buff名称\n", UE.KuroStaticLibrary.SaveStringToFile(r + this.MGr.join("\n"), UE.BlueprintPathsLibrary.ProjectSavedDir() + this.Pt + "DamageRecord_Attr.csv", !0);
-        r = "X秒,当前时间,对象,对象ID,对象名称,伤害来源,结算ID,子弹名称,伤害值,技能ID,技能名称,唯一ID,是否暴击,当前生命值,生命值上限,攻击,暴击,暴击伤害,防御,共鸣效率,共鸣能量上限,共鸣能量,普攻速度,重击速度,共鸣技能伤害加成,通用伤害加成,声骸技能伤害加成,普攻伤害加成,蓄力攻击伤害加成,共鸣解放伤害加成,连携技能伤害加成,物理伤害加成,冷凝伤害加成,热熔伤害加成,导电伤害加成,气动伤害加成,衍射伤害加成,解离伤害加成,无视物理伤害抗性,无视属性1伤害抗性,无视属性2伤害抗性,无视属性3伤害抗性,无视属性4伤害抗性,无视属性5伤害抗性,无视属性6伤害抗性,物理伤害抗性,冷凝伤害抗性,热熔伤害抗性,导电伤害抗性,气动伤害抗性,衍射伤害抗性,解离伤害抗性,治疗效果加成,受治疗效果加成,通用受伤减免,物理伤害减免,冷凝伤害减免,热熔伤害减免,导电伤害减免,气动伤害减免,衍射伤害减免,解离伤害减免,韧性上限,韧性,韧性恢复速度,削韧倍率,被削韧倍率,狂暴上限,狂暴,狂暴恢复,空狂暴惩罚时间,破狂暴倍率,被破狂暴倍率,共振度上限,共振度上限,共振度恢复速度,空共振度惩罚时间,破共振度倍率,被破共振度倍率,弱点击破速率,弱点增幅,当前生命值,生命值上限,攻击,暴击,暴击伤害,防御,共鸣效率,共鸣能量上限,共鸣能量,普攻速度,重击速度,共鸣技能伤害加成,通用伤害加成,声骸技能伤害加成,普攻伤害加成,蓄力攻击伤害加成,共鸣解放伤害加成,连携技能伤害加成,物理伤害加成,冷凝伤害加成,热熔伤害加成,导电伤害加成,气动伤害加成,衍射伤害加成,解离伤害加成,无视物理伤害抗性,无视属性1伤害抗性,无视属性2伤害抗性,无视属性3伤害抗性,无视属性4伤害抗性,无视属性5伤害抗性,无视属性6伤害抗性,物理伤害抗性,冷凝伤害抗性,热熔伤害抗性,导电伤害抗性,气动伤害抗性,衍射伤害抗性,解离伤害抗性,治疗效果加成,受治疗效果加成,通用受伤减免,物理伤害减免,冷凝伤害减免,热熔伤害减免,导电伤害减免,气动伤害减免,衍射伤害减免,解离伤害减免,韧性上限,韧性,韧性恢复速度,削韧倍率,被削韧倍率,狂暴上限,狂暴,狂暴恢复,空狂暴惩罚时间,破狂暴倍率,被破狂暴倍率,共振度上限,共振度上限,共振度恢复速度,空共振度惩罚时间,破共振度倍率,被破共振度倍率,弱点击破速率,弱点增幅,削刃,大招能量,元素能量类型,元素能量,存在的BuffID,存在的Buff名称,存在的BuffID,存在的Buff名称\n", UE.KuroStaticLibrary.SaveStringToFile(r + this.EGr.join("\n"), UE.BlueprintPathsLibrary.ProjectSavedDir() + this.Pt + "DamageRecord_Snipeshot.csv", !0);
+        r = "X秒,当前时间,对象,对象ID,对象名称,伤害来源,结算ID,子弹名称,伤害值,期望伤害,技能ID,技能名称,是否暴击,唯一ID,协奏能量,基础攻击,倍率系数,当前生效增伤,伤害总深,伤害加深,伤害修正,受击者集协buff层数,集协乘区伤害提升,防御承伤系数,抗性承伤系数,实际生效防御值,共鸣能量变动,实时暴击率,是否弱点伤害类型,弱点伤害增幅系数,怪物类型系数,受击方通用伤害减免,受击方属性伤害减免,偏谐值,实时当前生命值,实时生命值上限,实时攻击,暴击,实时暴击伤害,实时防御,实时共鸣效率,实时共鸣能量上限,实时共鸣能量,实时普攻速度,实时重击速度,实时共鸣技能伤害加成,实时通用伤害加成,实时声骸技能伤害加成,实时普攻伤害加成,实时蓄力攻击伤害加成,实时共鸣解放伤害加成,实时连携技能伤害加成,实时物理伤害加成,实时冷凝伤害加成,实时热熔伤害加成,实时导电伤害加成,实时气动伤害加成,实时衍射伤害加成,实时解离伤害加成,实时无视物理伤害抗性,实时无视属性1伤害抗性,实时无视属性2伤害抗性,实时无视属性3伤害抗性,实时无视属性4伤害抗性,实时无视属性5伤害抗性,实时无视属性6伤害抗性,实时物理伤害抗性,实时冷凝伤害抗性,实时热熔伤害抗性,实时导电伤害抗性,实时气动伤害抗性,实时衍射伤害抗性,实时解离伤害抗性,实时治疗效果加成,实时受治疗效果加成,实时通用受伤减免,实时物理伤害减免,实时冷凝伤害减免,实时热熔伤害减免,实时导电伤害减免,实时气动伤害减免,实时衍射伤害减免,实时解离伤害减免,实时韧性上限,实时韧性,实时韧性恢复速度,实时削韧倍率,实时被削韧倍率,实时狂暴上限,实时狂暴,实时狂暴恢复,实时空狂暴惩罚时间,实时破狂暴倍率,实时被破狂暴倍率,实时共振度上限,实时共振度上限,实时共振度恢复速度,实时空共振度惩罚时间,实时破共振度倍率,实时被破共振度倍率,实时弱点击破速率,实时弱点增幅,当前生命值,生命值上限,攻击,暴击,暴击伤害,防御,共鸣效率,共鸣能量上限,共鸣能量,普攻速度,重击速度,共鸣技能伤害加成,通用伤害加成,声骸技能伤害加成,普攻伤害加成,蓄力攻击伤害加成,共鸣解放伤害加成,连携技能伤害加成,物理伤害加成,冷凝伤害加成,热熔伤害加成,导电伤害加成,气动伤害加成,衍射伤害加成,解离伤害加成,无视物理伤害抗性,无视属性1伤害抗性,无视属性2伤害抗性,无视属性3伤害抗性,无视属性4伤害抗性,无视属性5伤害抗性,无视属性6伤害抗性,物理伤害抗性,冷凝伤害抗性,热熔伤害抗性,导电伤害抗性,气动伤害抗性,衍射伤害抗性,解离伤害抗性,治疗效果加成,受治疗效果加成,通用受伤减免,物理伤害减免,冷凝伤害减免,热熔伤害减免,导电伤害减免,气动伤害减免,衍射伤害减免,解离伤害减免,韧性上限,韧性,韧性恢复速度,削韧倍率,被削韧倍率,狂暴上限,狂暴,狂暴恢复,空狂暴惩罚时间,破狂暴倍率,被破狂暴倍率,共振度上限,共振度上限,共振度恢复速度,空共振度惩罚时间,破共振度倍率,被破共振度倍率,弱点击破速率,弱点增幅,被击者实时当前生命值,被击者实时生命值上限,被击者实时攻击,被击者实时暴击,被击者实时暴击伤害,被击者实时防御,被击者实时共鸣效率,被击者实时共鸣能量上限,被击者实时共鸣能量,被击者实时普攻速度,被击者实时重击速度,被击者实时共鸣技能伤害加成,被击者实时通用伤害加成,被击者实时声骸技能伤害加成,被击者实时普攻伤害加成,被击者实时蓄力攻击伤害加成,被击者实时共鸣解放伤害加成,被击者实时连携技能伤害加成,被击者实时物理伤害加成,被击者实时冷凝伤害加成,被击者实时热熔伤害加成,被击者实时导电伤害加成,被击者实时气动伤害加成,被击者实时衍射伤害加成,被击者实时解离伤害加成,被击者实时无视物理伤害抗性,被击者实时无视属性1伤害抗性,被击者实时无视属性2伤害抗性,被击者实时无视属性3伤害抗性,被击者实时无视属性4伤害抗性,被击者实时无视属性5伤害抗性,被击者实时无视属性6伤害抗性,被击者实时物理伤害抗性,被击者实时冷凝伤害抗性,被击者实时热熔伤害抗性,被击者实时导电伤害抗性,被击者实时气动伤害抗性,被击者实时衍射伤害抗性,被击者实时解离伤害抗性,被击者实时治疗效果加成,被击者实时受治疗效果加成,被击者实时通用受伤减免,被击者实时物理伤害减免,被击者实时冷凝伤害减免,被击者实时热熔伤害减免,被击者实时导电伤害减免,被击者实时气动伤害减免,被击者实时衍射伤害减免,被击者实时解离伤害减免,被击者实时韧性上限,被击者实时韧性,被击者实时韧性恢复速度,被击者实时削韧倍率,被击者实时被削韧倍率,被击者实时狂暴上限,被击者实时狂暴,被击者实时狂暴恢复,被击者实时空狂暴惩罚时间,被击者实时破狂暴倍率,被击者实时被破狂暴倍率,被击者实时共振度上限,被击者实时共振度上限,被击者实时共振度恢复速度,被击者实时空共振度惩罚时间,被击者实时破共振度倍率,被击者实时被破共振度倍率,被击者实时弱点击破速率,被击者实时弱点增幅,被击者当前生命值,被击者生命值上限,被击者攻击,被击者暴击,被击者暴击伤害,被击者防御,被击者共鸣效率,被击者共鸣能量上限,被击者共鸣能量,被击者普攻速度,被击者重击速度,被击者共鸣技能伤害加成,被击者通用伤害加成,被击者声骸技能伤害加成,被击者普攻伤害加成,被击者蓄力攻击伤害加成,被击者共鸣解放伤害加成,被击者连携技能伤害加成,被击者物理伤害加成,被击者冷凝伤害加成,被击者热熔伤害加成,被击者导电伤害加成,被击者气动伤害加成,被击者衍射伤害加成,被击者解离伤害加成,被击者无视物理伤害抗性,被击者无视属性1伤害抗性,被击者无视属性2伤害抗性,被击者无视属性3伤害抗性,被击者无视属性4伤害抗性,被击者无视属性5伤害抗性,被击者无视属性6伤害抗性,被击者物理伤害抗性,被击者冷凝伤害抗性,被击者热熔伤害抗性,被击者导电伤害抗性,被击者气动伤害抗性,被击者衍射伤害抗性,被击者解离伤害抗性,被击者治疗效果加成,被击者受治疗效果加成,被击者通用受伤减免,被击者物理伤害减免,被击者冷凝伤害减免,被击者热熔伤害减免,被击者导电伤害减免,被击者气动伤害减免,被击者衍射伤害减免,被击者解离伤害减免,被击者韧性上限,被击者韧性,被击者韧性恢复速度,被击者削韧倍率,被击者被削韧倍率,被击者狂暴上限,被击者狂暴,被击者狂暴恢复,被击者空狂暴惩罚时间,被击者破狂暴倍率,被击者被破狂暴倍率,被击者共振度上限,被击者共振度上限,被击者共振度恢复速度,被击者空共振度惩罚时间,被击者破共振度倍率,被击者被破共振度倍率,被击者弱点击破速率,被击者弱点增幅,结算表HardnessLv,结算表Percent0,结算表Percent1,结算表ToughLv,结算表Energy,结算表ElementPowerType,结算表ElementPower,攻击者BuffID,攻击者Buff名称,受击者存在的BuffID,受击者存在的Buff名称\n", UE.KuroStaticLibrary.SaveStringToFile(r + this.MGr.join("\n"), UE.BlueprintPathsLibrary.ProjectSavedDir() + this.Pt + "DamageRecord_Attr.csv", !0);
+        r = "X秒,当前时间,对象,对象ID,对象名称,伤害来源,结算ID,子弹名称,伤害值,技能ID,技能名称,唯一ID,是否暴击,被击者当前生命值,被击者生命值上限,被击者攻击,被击者暴击,被击者暴击伤害,被击者防御,被击者共鸣效率,被击者共鸣能量上限,被击者共鸣能量,被击者普攻速度,被击者重击速度,被击者共鸣技能伤害加成,被击者通用伤害加成,被击者声骸技能伤害加成,被击者普攻伤害加成,被击者蓄力攻击伤害加成,被击者共鸣解放伤害加成,被击者连携技能伤害加成,被击者物理伤害加成,被击者冷凝伤害加成,被击者热熔伤害加成,被击者导电伤害加成,被击者气动伤害加成,被击者衍射伤害加成,被击者解离伤害加成,被击者无视物理伤害抗性,被击者无视属性1伤害抗性,被击者无视属性2伤害抗性,被击者无视属性3伤害抗性,被击者无视属性4伤害抗性,被击者无视属性5伤害抗性,被击者无视属性6伤害抗性,被击者物理伤害抗性,被击者冷凝伤害抗性,被击者热熔伤害抗性,被击者导电伤害抗性,被击者气动伤害抗性,被击者衍射伤害抗性,被击者解离伤害抗性,被击者治疗效果加成,被击者受治疗效果加成,被击者通用受伤减免,被击者物理伤害减免,被击者冷凝伤害减免,被击者热熔伤害减免,被击者导电伤害减免,被击者气动伤害减免,被击者衍射伤害减免,被击者解离伤害减免,被击者韧性上限,被击者韧性,被击者韧性恢复速度,被击者削韧倍率,被击者被削韧倍率,被击者狂暴上限,被击者狂暴,被击者狂暴恢复,被击者空狂暴惩罚时间,被击者破狂暴倍率,被击者被破狂暴倍率,被击者共振度上限,被击者共振度上限,被击者共振度恢复速度,被击者空共振度惩罚时间,被击者破共振度倍率,被击者被破共振度倍率,被击者弱点击破速率,被击者弱点增幅,当前生命值,生命值上限,攻击,暴击,暴击伤害,防御,共鸣效率,共鸣能量上限,共鸣能量,普攻速度,重击速度,共鸣技能伤害加成,通用伤害加成,声骸技能伤害加成,普攻伤害加成,蓄力攻击伤害加成,共鸣解放伤害加成,连携技能伤害加成,物理伤害加成,冷凝伤害加成,热熔伤害加成,导电伤害加成,气动伤害加成,衍射伤害加成,解离伤害加成,无视物理伤害抗性,无视属性1伤害抗性,无视属性2伤害抗性,无视属性3伤害抗性,无视属性4伤害抗性,无视属性5伤害抗性,无视属性6伤害抗性,物理伤害抗性,冷凝伤害抗性,热熔伤害抗性,导电伤害抗性,气动伤害抗性,衍射伤害抗性,解离伤害抗性,治疗效果加成,受治疗效果加成,通用受伤减免,物理伤害减免,冷凝伤害减免,热熔伤害减免,导电伤害减免,气动伤害减免,衍射伤害减免,解离伤害减免,韧性上限,韧性,韧性恢复速度,削韧倍率,被削韧倍率,狂暴上限,狂暴,狂暴恢复,空狂暴惩罚时间,破狂暴倍率,被破狂暴倍率,共振度上限,共振度上限,共振度恢复速度,空共振度惩罚时间,破共振度倍率,被破共振度倍率,弱点击破速率,弱点增幅,削刃,大招能量,元素能量类型,元素能量,存在的BuffID,存在的Buff名称,存在的BuffID,存在的Buff名称\n", UE.KuroStaticLibrary.SaveStringToFile(r + this.EGr.join("\n"), UE.BlueprintPathsLibrary.ProjectSavedDir() + this.Pt + "DamageRecord_Snipeshot.csv", !0);
         a = "X秒,当前时间,对象,对象ID,对象名称,BuffId,Buff名称,添加or删除\n" + this.SGr.join("\n"), UE.KuroStaticLibrary.SaveStringToFile(a, UE.BlueprintPathsLibrary.ProjectSavedDir() + this.Pt + "BuffRecord.csv", !0);
         for (const s of this.yGr.values()) t.push(s.ToCsv().join(","));
         a = "对象ID,对象名称,唯一Id,普攻,蓄力,E技能,大招,QTE,极限闪避反击,地面闪避,极限闪避,被动技能,战斗幻想技,探索幻象技,空中闪避\n" + t.join("\n"), UE.KuroStaticLibrary.SaveStringToFile(a, UE.BlueprintPathsLibrary.ProjectSavedDir() + this.Pt + "MoveSum.csv", !0);
@@ -677,7 +677,7 @@ let CharacterGasDebugComponent = CharacterGasDebugComponent_1 = class CharacterG
     {
         return CharacterStatisticsComponent_1.CharacterStatisticsComponent.IsInRecordArea(t)
     }
-    static aIy(t)
+    static rby(t)
     {
         return t.map(t => ESkillGenreName[t]).join("|")
     }
@@ -688,15 +688,15 @@ let CharacterGasDebugComponent = CharacterGasDebugComponent_1 = class CharacterG
         if (n)
         {
             h.push(n.Type), h.push(n.ConfigId), h.push(n.Name);
-            i.GetComponent(107) ? h.push("角色") : i.GetComponent(0)?.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_SceneEntity ? h.push("场景伤害") : h.push("怪物"), h.push(CharacterGasDebugComponent_1.Oom(o.KAs));
+            i.GetComponent(108) ? h.push("角色") : i.GetComponent(0)?.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_SceneEntity ? h.push("场景伤害") : h.push("怪物"), h.push(CharacterGasDebugComponent_1.Oom(o.KAs));
             let t = ConfigManager_1.ConfigManager.BulletConfig.GetBulletData(i, MathUtils_1.MathUtils.LongToBigInt(o.Mjn).toString(), !1);
             e = void 0;
             t || (s = ControllerHolder_1.ControllerHolder.WorldController.GetCustomEntityId(i.Id, 1), (e = EntitySystem_1.EntitySystem.Get(s))?.Valid && (t = ConfigManager_1.ConfigManager.BulletConfig.GetBulletData(e, MathUtils_1.MathUtils.LongToBigInt(o.Mjn).toString())));
             n = MathUtils_1.MathUtils.LongToNumber(o.r5n);
             h.push(t?.BulletName ?? ""), h.push(o.QAs.toFixed()), h.push(n.toFixed());
-            let r = i.GetComponent(44);
+            let r = i.GetComponent(45);
             a = r?.GetSkillInfo(n);
-            a || (r = e?.GetComponent(44); a = r?.GetSkillInfo(n)), h.push(a?.SkillName?.toString()), h.push(MathUtils_1.MathUtils.LongToBigInt(o.Zjn.F4n).toString());
+            a || (r = e?.GetComponent(45); a = r?.GetSkillInfo(n)), h.push(a?.SkillName?.toString()), h.push(MathUtils_1.MathUtils.LongToBigInt(o.Zjn.F4n).toString());
             var s = i?.CheckGetComponent(0).GetPbDataId().toFixed();
             u = (h.push(s), h.length);
             for (const _ of o.JAs.HAs) _.tSs === EAttributeId.Proto_Atk ? h[u] = _.y6n.toFixed() : _.tSs === EAttributeId.Proto_Crit ? h[u + 1] = _.y6n.toFixed() : _.tSs === EAttributeId.Proto_CritDamage ? h[u + 2] = _.y6n.toFixed() : _.tSs === EAttributeId.Proto_Life ? h[u + 3] = _.y6n.toFixed() : _.tSs === EAttributeId.Proto_Def ? h[u + 4] = _.y6n.toFixed() : _.tSs === EAttributeId.Proto_DamageChange && (h[u + 5] = _.y6n.toFixed());
@@ -710,7 +710,7 @@ let CharacterGasDebugComponent = CharacterGasDebugComponent_1 = class CharacterG
     static DGr(t, e, r, a)
     {
         let i = this.IGr;
-        t?.GetComponent(107) || (i = this.TGr);
+        t?.GetComponent(108) || (i = this.TGr);
         var o = t.Id.toFixed() + e.Id.toFixed();
         n = i.get(o);
         if (n)
@@ -854,7 +854,7 @@ let CharacterGasDebugComponent = CharacterGasDebugComponent_1 = class CharacterG
     GetCltBuffHandleSet()
     {
         const e = new Set;
-        return this.Entity.GetComponent(230)?.GetAllBuffs()?.forEach(t => e.add(t.Handle)), e
+        return this.Entity.GetComponent(232)?.GetAllBuffs()?.forEach(t => e.add(t.Handle)), e
     }
     Union(e, t)
     {
@@ -868,7 +868,7 @@ let CharacterGasDebugComponent = CharacterGasDebugComponent_1 = class CharacterG
         this.Zi1.forEach(t => !r.has(t) && this.Zi1.delete(t));
         this.er1.set(e, r);
         var t = Protocol_1.Aki.Protocol.Uis.create();
-        t.F4n = MathUtils_1.MathUtils.NumberToLong(ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(this.Entity.Id)), Net_1.Net.Call(17230, t; t =>
+        t.F4n = MathUtils_1.MathUtils.NumberToLong(ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(this.Entity.Id)), Net_1.Net.Call(23936, t; t =>
         {
             this.er1.has(e) && (this.Union(this.Zi1; this.er1.get(e)); this.er1.delete(e)), t && (this.ServerDebugInfo = t; this.ServerDebugInfoDirty = !0)
         })
@@ -893,7 +893,7 @@ let CharacterGasDebugComponent = CharacterGasDebugComponent_1 = class CharacterG
         const e = t.GetComponent(0);
         var r;
         a = e.GetEntityType();
-        if (a === Protocol_1.Aki.Protocol.kks.Proto_Player) return r = e.Valid ? e.GetRoleId() : 0, (r = ConfigManager_1.ConfigManager.RoleConfig.GetBaseRoleId(r)) ? (r = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(r),
+        if (a === Protocol_1.Aki.Protocol.kks.zAS) return r = e.Valid ? e.GetRoleId() : 0, (r = ConfigManager_1.ConfigManager.RoleConfig.GetBaseRoleId(r)) ? (r = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(r),
         {
             Name: ConfigManager_1.ConfigManager.RoleConfig.GetRoleName(r.Name),
             Type: "角色",
@@ -922,7 +922,7 @@ let CharacterGasDebugComponent = CharacterGasDebugComponent_1 = class CharacterG
     static SetDamageRecord(t)
     {
         var e = Protocol_1.Aki.Protocol.Debug.GZn.create();
-        e.tWn = t, Net_1.Net.Call(25565, e; t =>
+        e.tWn = t, Net_1.Net.Call(27554, e; t =>
         {
             t && Log_1.Log.CheckDebug() && Log_1.Log.Debug("CombatInfo", 21, "", ["Response", t])
         })
@@ -939,12 +939,12 @@ let CharacterGasDebugComponent = CharacterGasDebugComponent_1 = class CharacterG
     }
     static C_g(t)
     {
-        return !!t.GetComponent(277)
+        return !!t.GetComponent(279)
     }
     static xGr(e, r)
     {
         var a = e.GetComponent(0);
-        if (a && a.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Player)
+        if (a && a.GetEntityType() === Protocol_1.Aki.Protocol.kks.zAS)
         {
             this.rGr || (this.rGr = new Map);
             a = e.Id;
@@ -978,8 +978,8 @@ let CharacterGasDebugComponent = CharacterGasDebugComponent_1 = class CharacterG
                 t || (n = ControllerHolder_1.ControllerHolder.WorldController.GetCustomEntityId(a.Id, 1), (e = EntitySystem_1.EntitySystem.Get(n))?.Valid && (t = ConfigManager_1.ConfigManager.BulletConfig.GetBulletData(e, MathUtils_1.MathUtils.LongToBigInt(i.Mjn).toString()))), h.push(t?.BulletName ?? ""), h.push(i.QAs.toFixed());
                 o = MathUtils_1.MathUtils.LongToNumber(i.r5n);
                 h.push(o.toFixed());
-                let r = a.GetComponent(44)?.GetSkillInfo(o)?.SkillName;
-                r = r || e?.GetComponent(44)?.GetSkillInfo(o)?.SkillName, h.push(r?.toString() ?? ""), h.push(MathUtils_1.MathUtils.LongToBigInt(i.Zjn.F4n).toString()), h.push(i.YAs ? "1" : "0");
+                let r = a.GetComponent(45)?.GetSkillInfo(o)?.SkillName;
+                r = r || e?.GetComponent(45)?.GetSkillInfo(o)?.SkillName, h.push(r?.toString() ?? ""), h.push(MathUtils_1.MathUtils.LongToBigInt(i.Zjn.F4n).toString()), h.push(i.YAs ? "1" : "0");
                 var n = h.length;
                 o = attributeIdArray.length;
                 u = (this.wGr(i.JAs.jAs, h, n); this.wGr(i.Zjn.jAs, h, n + o), i.Wjn);
@@ -1033,13 +1033,13 @@ let CharacterGasDebugComponent = CharacterGasDebugComponent_1 = class CharacterG
                 t || (s = ControllerHolder_1.ControllerHolder.WorldController.GetCustomEntityId(i.Id, 1), (e = EntitySystem_1.EntitySystem.Get(s))?.Valid && (t = ConfigManager_1.ConfigManager.BulletConfig.GetBulletData(e, MathUtils_1.MathUtils.LongToBigInt(o.Mjn).toString()))), u.push(t?.BulletName ?? ""), u.push(o.QAs.toFixed()), u.push((o?.QKd?.Iip ?? 0).toFixed(2));
                 n = MathUtils_1.MathUtils.LongToNumber(o.r5n);
                 u.push(n.toString());
-                let r = i.GetComponent(44)?.GetSkillInfo(n)?.SkillName;
-                a = (r = r || e?.GetComponent(44)?.GetSkillInfo(n)?.SkillName, u.push(r?.toString() ?? ""), u.push(o.YAs ? "1" : "0"), u.push(MathUtils_1.MathUtils.LongToBigInt(o.Zjn.F4n).toString()), u.length);
+                let r = i.GetComponent(45)?.GetSkillInfo(n)?.SkillName;
+                a = (r = r || e?.GetComponent(45)?.GetSkillInfo(n)?.SkillName, u.push(r?.toString() ?? ""), u.push(o.YAs ? "1" : "0"), u.push(MathUtils_1.MathUtils.LongToBigInt(o.Zjn.F4n).toString()), u.length);
                 u.push("0");
                 for (const m of o.Zjn.HAs) m.tSs === EAttributeId.Proto_ElementEnergy && (u[a] = m.eSs.toFixed());
                 u.push(MathUtils_1.MathUtils.LongToBigInt(o?.QKd?.GKd ?? 0).toString());
                 var s = 100 * (o?.QKd?.VKd ?? 0);
-                n = (u.push(s.toFixed(2)), u.push(o?.QKd?.jKd?.toString() ?? "0"), u.push(o?.QKd?.HKd?.toString() ?? "0"), u.push(o?.QKd?.INg?.toString() ?? "0"), u.push(o?.QKd?.ENg?.toString() ?? "0"), u.push(o?.QKd?.TNg?.toString() ?? "0"), u.push(o?.QKd?.$Kd?.toString() ?? "0"), u.push(o?.QKd?.WKd?.toString() ?? "0"), u.push(o?.QKd?.NKd?.toString() ?? "0"), u.push(MathUtils_1.MathUtils.LongToBigInt(o?.QKd?.FKd ?? 0).toString()), u.push(o?.QKd?.FJm ? MathUtils_1.MathUtils.LongToNumber(o.QKd.FJm).toString() : "0"), u.push(o?.uig ? "1" : "0"), u.push((o?.QKd?.aig ?? 0).toString()), u.push((o?.QKd?.hig ?? 0).toString()), u.push((o?.QKd?.lig ?? 0).toString()), u.push((o?.QKd?._ig ?? 0).toString()), u.push((o?.QKd?.Jpg ?? 0).toString()); a = u.length, attributeIdArray.length);
+                n = (u.push(s.toFixed(2)), u.push(o?.QKd?.jKd?.toString() ?? "0"), u.push(o?.QKd?.HKd?.toString() ?? "0"), u.push(o?.QKd?.INg?.toString() ?? "0"), u.push(o?.QKd?.W4M?.toString() ?? "0"), u.push(o?.QKd?.ENg?.toString() ?? "0"), u.push(o?.QKd?.TNg?.toString() ?? "0"), u.push(o?.QKd?.$Kd?.toString() ?? "0"), u.push(o?.QKd?.WKd?.toString() ?? "0"), u.push(o?.QKd?.NKd?.toString() ?? "0"), u.push(MathUtils_1.MathUtils.LongToBigInt(o?.QKd?.FKd ?? 0).toString()), u.push(o?.QKd?.FJm ? MathUtils_1.MathUtils.LongToNumber(o.QKd.FJm).toString() : "0"), u.push(o?.uig ? "1" : "0"), u.push((o?.QKd?.aig ?? 0).toString()), u.push((o?.QKd?.hig ?? 0).toString()), u.push((o?.QKd?.lig ?? 0).toString()), u.push((o?.QKd?._ig ?? 0).toString()), u.push((o?.QKd?.Jpg ?? 0).toString()); a = u.length, attributeIdArray.length);
                 s = (CharacterGasDebugComponent_1.BGr(o.Zjn.HAs, o.Zjn.jAs, u, a, a + n), CharacterGasDebugComponent_1.BGr(o.JAs.HAs, o.JAs.jAs, u, a + 2 * n, a + 3 * n), o.Wjn);
                 _ = (u[a + 4 * n] = AbilityUtils_1.AbilityUtils.GetLevelValue(h.HardnessLv, s, 0).toString(), u.push(AbilityUtils_1.AbilityUtils.GetLevelValue(h.Percent0, s, 0).toString()), u.push(AbilityUtils_1.AbilityUtils.GetLevelValue(h.Percent1, s, 0).toString()), u.push(AbilityUtils_1.AbilityUtils.GetLevelValue(h.ToughLv, s, 0).toString()), u.push(AbilityUtils_1.AbilityUtils.GetLevelValue(h.Energy, s, 0).toString()), u.push(h.ElementPowerType.toString()), u.push(AbilityUtils_1.AbilityUtils.GetLevelValue(h.ElementPower, s, 0).toString()), new Array);
                 C = new Array;

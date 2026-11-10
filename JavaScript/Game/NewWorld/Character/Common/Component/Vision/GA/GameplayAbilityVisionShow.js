@@ -43,7 +43,7 @@ class GameplayAbilityVisionShow extends GameplayAbilityVisionBase_1.GameplayAbil
     }
     HZo()
     {
-        return this.MZo = PhantomUtil_1.PhantomUtil.GetSummonedEntity(this.VisionComponent.Entity, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantVision), !this.MZo.Entity.Active && (this.OZo = this.MZo.Entity.GetComponent(3); this.kZo = this.MZo.Entity.GetComponent(45), !0)
+        return this.MZo = PhantomUtil_1.PhantomUtil.GetSummonedEntity(this.VisionComponent.Entity, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantVision), !this.MZo.Entity.Active && (this.OZo = this.MZo.Entity.GetComponent(3); this.kZo = this.MZo.Entity.GetComponent(46), !0)
     }
     VZo(i)
     {

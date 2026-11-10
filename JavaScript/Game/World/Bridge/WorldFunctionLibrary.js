@@ -70,7 +70,7 @@ class WorldFunctionLibrary extends UE.BlueprintFunctionLibrary
     }
     static ActorHasSceneItemTag(t, e)
     {
-        return ActorUtils_1.ActorUtils.GetEntityByActor(t).Entity.GetComponent(216).HasTag(e)
+        return ActorUtils_1.ActorUtils.GetEntityByActor(t).Entity.GetComponent(218).HasTag(e)
     }
     static GetControlVisionEntityId(t)
     {
@@ -139,7 +139,7 @@ class WorldFunctionLibrary extends UE.BlueprintFunctionLibrary
         if (r)
         {
             r = PhantomUtil_1.PhantomUtil.GetSummonedEntity(r, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantCustom, e);
-            if (r?.Valid) return r.Entity?.GetComponent(145);
+            if (r?.Valid) return r.Entity?.GetComponent(146);
             Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 49, "机关伴生物无效", ["ownerEntityId", t], ["pos", e])
         }
         else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 49, "无法找到伴生物拥有者实体", ["ownerEntityId", t])
@@ -156,11 +156,11 @@ class WorldFunctionLibrary extends UE.BlueprintFunctionLibrary
     }
     static SetVisionPos(t, e)
     {
-        (EntitySystem_1.EntitySystem.Get(t)?.GetComponent(48))?.SetCurrentPosition(e)
+        (EntitySystem_1.EntitySystem.Get(t)?.GetComponent(49))?.SetCurrentPosition(e)
     }
     static GetVisionPos(t)
     {
-        return (EntitySystem_1.EntitySystem.Get(t)?.GetComponent(48))?.GetCurrentPosition() ?? 0
+        return (EntitySystem_1.EntitySystem.Get(t)?.GetComponent(49))?.GetCurrentPosition() ?? 0
     }
     static GetSummonEntityIds(t)
     {
@@ -213,10 +213,10 @@ class WorldFunctionLibrary extends UE.BlueprintFunctionLibrary
             e = t?.GetComponent(0);
             if (e)
             {
-                if (e.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Player && !t.GetComponent(3).IsAutonomousProxy) return !1;
+                if (e.GetEntityType() === Protocol_1.Aki.Protocol.kks.zAS && !t.GetComponent(3).IsAutonomousProxy) return !1;
                 e = ModelManager_1.ModelManager.CreatureModel.GetEntityId(e.GetSummonerId());
                 e = EntitySystem_1.EntitySystem.Get(e)?.GetComponent(0);
-                if (e && e.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Player && !t.GetComponent(3).IsAutonomousProxy) return !1
+                if (e && e.GetEntityType() === Protocol_1.Aki.Protocol.kks.zAS && !t.GetComponent(3).IsAutonomousProxy) return !1
             }
         }
         return !0
@@ -245,7 +245,7 @@ class WorldFunctionLibrary extends UE.BlueprintFunctionLibrary
     static GetEntityDestructible(t)
     {
         var e = EntitySystem_1.EntitySystem.Get(t);
-        return e ? void 0 !== e.GetComponent(118) : (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 40, "无法找到实体", ["entityId", t]), !1)
+        return e ? void 0 !== e.GetComponent(119) : (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 40, "无法找到实体", ["entityId", t]), !1)
     }
     static AddPrivateTags(t, e)
     {
@@ -615,7 +615,7 @@ class WorldFunctionLibrary extends UE.BlueprintFunctionLibrary
         l.v9n = e;
         l.l8n = WorldGlobal_1.WorldGlobal.ToTsVector(o.GetLocation());
         l._8n = WorldGlobal_1.WorldGlobal.ToTsRotator(o.GetRotation().Rotator());
-        l.mKn = a, Net_1.Net.Send(19647, l)
+        l.mKn = a, Net_1.Net.Send(28168, l)
     }
     static GetTestSpawnTemplateEntityString()
     {
@@ -805,7 +805,7 @@ class WorldFunctionLibrary extends UE.BlueprintFunctionLibrary
     {
         UE.GameplayStatics.SetGlobalTimeDilation(GlobalData_1.GlobalData.GameInstance, ModelManager_1.ModelManager.CharacterModel.SelfCenteredTimeDilation * t);
         var e = Protocol_1.Aki.Protocol.GCs.create();
-        e.dKn = t, Net_1.Net.Send(23351, e)
+        e.dKn = t, Net_1.Net.Send(16707, e)
     }
     static GetTimeDilation()
     {
@@ -855,16 +855,16 @@ class WorldFunctionLibrary extends UE.BlueprintFunctionLibrary
     static SetPlayerFollowerCustomEntityId(t, e)
     {
         var r = ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
-        (ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(r)?.GetComponent(245)?.GetOrCreateHandler(IFollow_1.EPlayerFollowerHandlerType.FollowShooter))?.AddFollowShooterCustomEntityId(t, e)
+        (ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(r)?.GetComponent(247)?.GetOrCreateHandler(IFollow_1.EPlayerFollowerHandlerType.FollowShooter))?.AddFollowShooterCustomEntityId(t, e)
     }
     static RemovePlayerFollowerCustomEntityId(t)
     {
         var e = ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
-        (ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(e)?.GetComponent(245)?.GetOrCreateHandler(IFollow_1.EPlayerFollowerHandlerType.FollowShooter))?.RemoveFollowShooterCustomEntityId(t)
+        (ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(e)?.GetComponent(247)?.GetOrCreateHandler(IFollow_1.EPlayerFollowerHandlerType.FollowShooter))?.RemoveFollowShooterCustomEntityId(t)
     }
     static GetFollowerShooterConfig(t)
     {
-        return EntitySystem_1.EntitySystem.Get(t)?.CheckGetComponent(243)?.FollowShooterConfig
+        return EntitySystem_1.EntitySystem.Get(t)?.CheckGetComponent(245)?.FollowShooterConfig
     }
     static GetPlayerFollowerMotor()
     {
@@ -934,7 +934,7 @@ class WorldFunctionLibrary extends UE.BlueprintFunctionLibrary
     {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 80, "IsBulletCreateByFollowShooter");
         t = ModelManager_1.ModelManager.BulletModel.GetBulletEntityById(t)?.GetBulletInfo()?.Attacker;
-        return !!t?.Valid && void 0 !== t.GetComponent(243)
+        return !!t?.Valid && void 0 !== t.GetComponent(245)
     }
     static CheckIsRoleTriggerActor(t)
     {
@@ -952,24 +952,24 @@ class WorldFunctionLibrary extends UE.BlueprintFunctionLibrary
     {
         var t = ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
         t = ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(t);
-        return !!t && t.GetComponent(381).FieldOpened
+        return !!t && t.GetComponent(383).FieldOpened
     }
     static UpdatePlayerElementalField(t)
     {
         var e = ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
         e = ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(e);
-        e && (e.GetComponent(381).FieldOpened = t)
+        e && (e.GetComponent(383).FieldOpened = t)
     }
     static StartPlayerInteractCoreFoundation(t, e)
     {
-        var t = EntitySystem_1.EntitySystem.GetComponent(t, 74);
+        var t = EntitySystem_1.EntitySystem.GetComponent(t, 75);
         return t?.Valid ? (t = t.GetCurrentTarget?.Entity) ? ControllerHolder_1.ControllerHolder.ElementalCasketController.StartInteractCoreFoundation(t, e) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 49, "[StartPlayerDrawElementalCore] 目标无效"), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 49, "[StartPlayerDrawElementalCore] 组件无效"), !1)
     }
     static IsPlayerDrawingElementalCore()
     {
         var t = ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
         t = ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(t);
-        return !!t && t.GetComponent(381).IsCoreDrawing()
+        return !!t && t.GetComponent(383).IsCoreDrawing()
     }
     static PlayerElementalFieldBurst()
     {
@@ -979,7 +979,7 @@ class WorldFunctionLibrary extends UE.BlueprintFunctionLibrary
     {
         var t = ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
         t = ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(t);
-        return t ? t.GetComponent(113).GetBestInteractPoint()?.GetLocation()?.ToUeVector() ?? Vector_1.Vector.ZeroVectorDouble : Vector_1.Vector.ZeroVectorDouble
+        return t ? t.GetComponent(114).GetBestInteractPoint()?.GetLocation()?.ToUeVector() ?? Vector_1.Vector.ZeroVectorDouble : Vector_1.Vector.ZeroVectorDouble
     }
 }(exports.WorldFunctionLibrary = WorldFunctionLibrary).IsChangeFootStep = !1;
 WorldFunctionLibrary.ChangeFootStepMaterialId = 0;

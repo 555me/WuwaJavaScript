@@ -28,7 +28,7 @@ class TsAnimNotifyReSkillByTagCount extends TsAnimNotifyReSkillEvent_1.default
     CanCreateBullet(t, e, i)
     {
         var l, r;
-        return !(!this.层数Tag || !StringUtils_1.StringUtils.IsNothing(this.层数Tag.TagName)) || ((t = t.GetEntityNoBlueprint().GetComponent(225))?.Valid ? (l = this.层数Tag.TagId; this.使用子弹id数组 ? !(i < this.子弹数组Tag条件.Num()) || (r = t.GetTagCount(l); i = this.子弹数组Tag条件.Get(i), BulletUtil_1.BulletUtil.TagStackCountCondition(r, i)) : (r = t.GetTagCount(l); i = this.子弹数据名Tag条件, BulletUtil_1.BulletUtil.TagStackCountCondition(r, i))) : (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 21, "动画Character没有Tag组件", ["AnimSequence", UE.KismetSystemLibrary.GetPathName(e)]), !1))
+        return !(!this.层数Tag || !StringUtils_1.StringUtils.IsNothing(this.层数Tag.TagName)) || ((t = t.GetEntityNoBlueprint().GetComponent(227))?.Valid ? (l = this.层数Tag.TagId; this.使用子弹id数组 ? !(i < this.子弹数组Tag条件.Num()) || (r = t.GetTagCount(l); i = this.子弹数组Tag条件.Get(i), BulletUtil_1.BulletUtil.TagStackCountCondition(r, i)) : (r = t.GetTagCount(l); i = this.子弹数据名Tag条件, BulletUtil_1.BulletUtil.TagStackCountCondition(r, i))) : (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 21, "动画Character没有Tag组件", ["AnimSequence", UE.KismetSystemLibrary.GetPathName(e)]), !1))
     }
 }
 exports.default = TsAnimNotifyReSkillByTagCount;

@@ -38,7 +38,7 @@ let MotorcycleUiComponent = class MotorcycleUiComponent extends EntityComponent_
     }
     OnStart()
     {
-        return this.Lie = this.Entity.GetComponent(263), !0
+        return this.Lie = this.Entity.GetComponent(265), !0
     }
     OnActivate()
     {
@@ -74,6 +74,6 @@ let MotorcycleUiComponent = class MotorcycleUiComponent extends EntityComponent_
         this.Lie && (o = this.Lie.HasTag(e), t && !o ? this.Lie.AddTag(e) : !t && o && this.Lie.RemoveTag(e))
     }
 };
-MotorcycleUiComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(280)], MotorcycleUiComponent);
+MotorcycleUiComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(282)], MotorcycleUiComponent);
 exports.MotorcycleUiComponent = MotorcycleUiComponent;
 //# sourceMappingURL=MotorcycleUiComponent.js.map

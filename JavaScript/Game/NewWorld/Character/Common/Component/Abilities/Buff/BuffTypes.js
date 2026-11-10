@@ -55,6 +55,7 @@ class BuffDefinition
         this.HasBuffPeriodExecution = !1;
         this.EffectInfos = [];
         this.DeadRemove = !0;
+        this.DyingRemove = !0;
         this.OnlyLocalAdd = !1;
         this.ConfigOverrides = void 0
     }

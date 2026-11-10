@@ -27,8 +27,8 @@ class ActorFxEmoteController extends ControllerBase_1.ControllerBase
     static Play(e, t, o, r, a, n)
     {
         var l, i, s, _;
-        m = this.xwy(e);
-        return m ? (l = o ?? ActorFxEmoteModel_1.DEFAULT_SOCKET_KEY; i = ModelManager_1.ModelManager.ActorFxEmoteModel.GetOrCreateEntityData(e); this.Bwy(i, m, l); m.GetCueByCueId(t) && this.XiS(i, m, t); _ = m.GetCueByCueId(t); s = {
+        m = this.exy(e);
+        return m ? (l = o ?? ActorFxEmoteModel_1.DEFAULT_SOCKET_KEY; i = ModelManager_1.ModelManager.ActorFxEmoteModel.GetOrCreateEntityData(e); this.txy(i, m, l); m.GetCueByCueId(t) && this.GcS(i, m, t); _ = m.GetCueByCueId(t); s = {
             RelativePositionOverride:
             {
                 X: r.X,
@@ -72,14 +72,14 @@ class ActorFxEmoteController extends ControllerBase_1.ControllerBase
     static StopSocket(e, t)
     {
         var o = ModelManager_1.ModelManager.ActorFxEmoteModel.GetEntityData(e);
-        o && (e = this.xwy(e)) && this.Bwy(o, e, t ?? ActorFxEmoteModel_1.DEFAULT_SOCKET_KEY)
+        o && (e = this.exy(e)) && this.txy(o, e, t ?? ActorFxEmoteModel_1.DEFAULT_SOCKET_KEY)
     }
     static StopEntity(e)
     {
         var t = ModelManager_1.ModelManager.ActorFxEmoteModel.GetEntityData(e);
         if (t)
         {
-            var o = this.xwy(e);
+            var o = this.exy(e);
             if (o)
                 for (const r of t.SocketHandles.values()) o.RemoveCueByHandle(r);
             t.SocketHandles.clear(), ModelManager_1.ModelManager.ActorFxEmoteModel.RemoveEntityData(e)
@@ -89,24 +89,24 @@ class ActorFxEmoteController extends ControllerBase_1.ControllerBase
     {
         ModelManager_1.ModelManager.ActorFxEmoteModel.ForEachEntityData((e, t) =>
         {
-            var o = this.xwy(e);
+            var o = this.exy(e);
             if (o)
                 for (const r of t.SocketHandles.values()) o.RemoveCueByHandle(r);
             t.SocketHandles.clear()
         })
     }
-    static Bwy(e, t, o)
+    static txy(e, t, o)
     {
         var r = e.SocketHandles.get(o);
         void 0 !== r && r !== GameplayCueController_1.INVALID_CUE_HANDLE && t.RemoveCueByHandle(r), e.SocketHandles.delete(o)
     }
-    static XiS(e, t, o)
+    static GcS(e, t, o)
     {
         for (var [r, a] of Array.from(e.SocketHandles.entries())) t.GetCueByHandle(a)?.CueConfig.Id === o && (t.RemoveCueByHandle(a), e.SocketHandles.delete(r))
     }
-    static xwy(e)
+    static exy(e)
     {
-        return EntitySystem_1.EntitySystem.GetComponent(e, 246)
+        return EntitySystem_1.EntitySystem.GetComponent(e, 248)
     }
 }
 exports.ActorFxEmoteController = ActorFxEmoteController, (_a = ActorFxEmoteController).zpe = (e, t) =>

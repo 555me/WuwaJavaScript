@@ -31,6 +31,6 @@ let PawnInteractBaseComponent = class PawnInteractBaseComponent extends EntityCo
     get OwnerActor()
     {}
 };
-PawnInteractBaseComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(135)], PawnInteractBaseComponent);
+PawnInteractBaseComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(136)], PawnInteractBaseComponent);
 exports.PawnInteractBaseComponent = PawnInteractBaseComponent;
 //# sourceMappingURL=PawnInteractBaseComponent.js.map

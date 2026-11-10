@@ -53,7 +53,7 @@ class TeammateWeaponSnapshotData extends WeaponDataBase_1.WeaponDataBase
 exports.TeammateWeaponSnapshotData = TeammateWeaponSnapshotData;
 class FormationRoleData
 {
-    constructor(t, e, s, i, r, o, a)
+    constructor(t, e, s, i, o, r, a)
     {
         this.Position = 0;
         this.ConfigId = 0;
@@ -62,12 +62,15 @@ class FormationRoleData
         this.Level = 0;
         this.MultiSkillBranchIndex = 0;
         this.Equip = void 0;
+        this.PlayerName = void 0;
+        this.ThirdPartyOnlineId = void 0;
+        this.OnlineIndex = void 0;
         this.Position = t;
         this.ConfigId = e;
         this.RoleSkinId = s;
-        this.PlayerId = r;
+        this.PlayerId = o;
         this.Level = i;
-        this.MultiSkillBranchIndex = o;
+        this.MultiSkillBranchIndex = r;
         this.Equip = a
     }
 }
@@ -83,11 +86,11 @@ class FormationData
         this.n5t = 0;
         this.FormationId = t
     }
-    AddRoleData(t, e, s, i; r = !1; o = 0, a)
+    AddRoleData(t, e, s, i; o = !1; r = 0, a)
     {
         var h = this.MTr.length + 1;
         this.MTr.push(t);
-        this.pXe.set(h, new FormationRoleData(h, t, e, s, i, o, a)), r && (this.n5t = h)
+        this.pXe.set(h, new FormationRoleData(h, t, e, s, i, r, a)), o && (this.n5t = h)
     }
     SetCurrentRole(t)
     {

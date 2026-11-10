@@ -18,26 +18,26 @@ class PathDrivenPlaceExploreInteractSource
     {
         this.sDe = t;
         this.Lo = e;
-        this.stS = i;
-        this.YWy = [];
-        this.heS = [];
-        this.atS = void 0;
-        this.htS = void 0;
-        this.lcS = void 0;
-        this.leS = !1;
-        this.ltS = () =>
+        this.x_S = i;
+        this.ErS = [];
+        this.k1S = [];
+        this.B_S = void 0;
+        this.k_S = void 0;
+        this.PMS = void 0;
+        this.G1S = !1;
+        this.G_S = () =>
         {
-            this._tS()
+            this.q_S()
         }
     }
     GetInteractPoints()
     {
-        return this.YWy
+        return this.ErS
     }
     Activate()
     {
         this.k_();
-        this._tS()
+        this.q_S()
     }
     Dispose()
     {
@@ -47,48 +47,48 @@ class PathDrivenPlaceExploreInteractSource
     k_()
     {
         var t = this.sDe.Entity;
-        t && (EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.OnPathDrivenActorBatchSpawnedChanged; this.ltS), EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.OnPathDrivenActorRunStateChanged; this.ltS))
+        t && (EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.OnPathDrivenActorBatchSpawnedChanged; this.G_S), EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.OnPathDrivenActorRunStateChanged; this.G_S))
     }
     IQn()
     {
         var t = this.sDe.Entity;
-        t && (EventSystem_1.EventSystem.RemoveWithTarget(t, EventDefine_1.EEventName.OnPathDrivenActorBatchSpawnedChanged; this.ltS), EventSystem_1.EventSystem.RemoveWithTarget(t, EventDefine_1.EEventName.OnPathDrivenActorRunStateChanged; this.ltS))
+        t && (EventSystem_1.EventSystem.RemoveWithTarget(t, EventDefine_1.EEventName.OnPathDrivenActorBatchSpawnedChanged; this.G_S), EventSystem_1.EventSystem.RemoveWithTarget(t, EventDefine_1.EEventName.OnPathDrivenActorRunStateChanged; this.G_S))
     }
-    _tS()
+    q_S()
     {
-        var t = this.sDe.Entity?.GetComponent(379);
+        var t = this.sDe.Entity?.GetComponent(381);
         t?.IsBatchSpawned() && !t.IsRunning() ? this.yut() : this.mYi()
     }
     yut()
     {
-        this.leS || (this._eS(), SceneInteractPointManager_1.SceneInteractPointManager.Register(this); this.leS = !0)
+        this.G1S || (this.q1S(), SceneInteractPointManager_1.SceneInteractPointManager.Register(this); this.G1S = !0)
     }
     mYi()
     {
-        this.leS && (SceneInteractPointManager_1.SceneInteractPointManager.Unregister(this); this.YWy.length = 0; this.ueS(); this.leS = !1)
+        this.G1S && (SceneInteractPointManager_1.SceneInteractPointManager.Unregister(this); this.ErS.length = 0; this.O1S(); this.G1S = !1)
     }
-    _eS()
+    q1S()
     {
-        this.YWy.length = 0;
-        this.ueS();
-        var t = this.sDe.Entity?.GetComponent(379);
+        this.ErS.length = 0;
+        this.O1S();
+        var t = this.sDe.Entity?.GetComponent(381);
         if (t)
-            for (const e of t.GetDetectableActors()) e?.IsValid() && this.ceS(e)
+            for (const e of t.GetDetectableActors()) e?.IsValid() && this.F1S(e)
     }
-    ceS(i)
+    F1S(i)
     {
         var r = Vector_1.Vector.Create(i.D_K2_GetActorLocation());
         s = Rotator_1.Rotator.Create(i.K2_GetActorRotation()).Quaternion();
-        n = InteractBoxQueryManager_1.InteractBoxQueryManager.Instance.RegisterSnapshot(r, s, [this.utS()])[0];
-        e = (this.heS.push(n); this.ctS());
+        n = InteractBoxQueryManager_1.InteractBoxQueryManager.Instance.RegisterSnapshot(r, s, [this.O_S()])[0];
+        e = (this.k1S.push(n); this.F_S());
         a = InteractBoxQueryManager_1.InteractBoxQueryManager.Instance.RegisterSnapshot(r, s, e);
         o = Vector_1.Vector.Create();
-        h = this._cS();
+        h = this.AMS();
         for (let t = 0; t < e.length; t++)
         {
             var c = e[t];
             _ = a[t];
-            v = (this.heS.push(_), c.PointLocationOffsets);
+            v = (this.k1S.push(_), c.PointLocationOffsets);
             l = Math.max(v.length, 1);
             for (let e = 0; e < l; e++)
             {
@@ -98,46 +98,46 @@ class PathDrivenPlaceExploreInteractSource
                 let t = void 0;
                 h && (t = Vector_1.Vector.Create(), s.RotateVector(h, o), f.Addition(o, t));
                 u = SceneInteractPointFactoryRegistry_1.SceneInteractPointFactoryRegistry.Create(new PlacedExploreInteractSkillPointContext_1.PlacedExploreInteractSkillPointContext(this.Lo; this.sDe, i, f, _, n, t, c.LandingSplineEntityId));
-                u && this.YWy.push(u)
+                u && this.ErS.push(u)
             }
         }
     }
-    _cS()
+    AMS()
     {
-        var t = this.stS.RaycastDestOffset;
-        if (t) return this.lcS || (this.lcS = this.mtS(t));
-        this.lcS
+        var t = this.x_S.RaycastDestOffset;
+        if (t) return this.PMS || (this.PMS = this.V_S(t));
+        this.PMS
     }
-    ueS()
+    O1S()
     {
-        for (const t of this.heS) InteractBoxQueryManager_1.InteractBoxQueryManager.Instance.Release(t);
-        this.heS.length = 0
+        for (const t of this.k1S) InteractBoxQueryManager_1.InteractBoxQueryManager.Instance.Release(t);
+        this.k1S.length = 0
     }
-    ctS()
+    F_S()
     {
-        return this.atS || (this.atS = [this.dtS(this.stS.TopParams, void 0);
-this.dtS(this.stS.BottomParams; this.stS.BottomRangeSplineEntityId)]);
-        this.atS
+        return this.B_S || (this.B_S = [this.N_S(this.x_S.TopParams, void 0);
+this.N_S(this.x_S.BottomParams; this.x_S.BottomRangeSplineEntityId)]);
+        this.B_S
     }
-    dtS(t, e)
+    N_S(t, e)
     {
         return {
-            LocationOffset: this.mtS(t.BoxShape.Center),
-            HalfExtent: this.mtS(t.BoxShape.Size),
-            PointLocationOffsets: t.PointOffsets.map(t => this.mtS(t)),
+            LocationOffset: this.V_S(t.BoxShape.Center),
+            HalfExtent: this.V_S(t.BoxShape.Size),
+            PointLocationOffsets: t.PointOffsets.map(t => this.V_S(t)),
             LandingSplineEntityId: e
         }
     }
-    utS()
+    O_S()
     {
         var t;
-        return this.htS || (t = this.stS.HollowShape; this.htS = {
-            LocationOffset: this.mtS(t.Center),
-            HalfExtent: this.mtS(t.Size)
+        return this.k_S || (t = this.x_S.HollowShape; this.k_S = {
+            LocationOffset: this.V_S(t.Center),
+            HalfExtent: this.V_S(t.Size)
         });
-        this.htS
+        this.k_S
     }
-    mtS(t)
+    V_S(t)
     {
         return Vector_1.Vector.Create(t.X ?? 0, t.Y ?? 0, t.Z ?? 0)
     }

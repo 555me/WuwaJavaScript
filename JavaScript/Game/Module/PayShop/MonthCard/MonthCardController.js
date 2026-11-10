@@ -33,8 +33,8 @@ class MonthCardController extends UiControllerBase_1.UiControllerBase
     static async RequestMonthCardData()
     {
         var e = Protocol_1.Aki.Protocol.vhs.create();
-        e = await Net_1.Net.CallAsync(15066, e);
-        e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? this.H2i(e.Pbs) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29522))
+        e = await Net_1.Net.CallAsync(22235, e);
+        e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? this.H2i(e.Pbs) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 26286))
     }
     static j2i()
     {
@@ -62,11 +62,11 @@ class MonthCardController extends UiControllerBase_1.UiControllerBase
     }
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(20826, MonthCardController.Q2i), Net_1.Net.Register(29912, MonthCardController.X2i)
+        Net_1.Net.Register(28994, MonthCardController.Q2i), Net_1.Net.Register(17882, MonthCardController.X2i)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(20826), Net_1.Net.UnRegister(29912)
+        Net_1.Net.UnRegister(28994), Net_1.Net.UnRegister(17882)
     }
 }
 exports.MonthCardController = MonthCardController, (_a = MonthCardController).NTn = () =>

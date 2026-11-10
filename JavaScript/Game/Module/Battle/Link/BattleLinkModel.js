@@ -465,7 +465,7 @@ this.swa.CharacterActor_2]; this.V1l && t.push(this.swa.CharacterActor_3), t.for
             $Uu(t)
             {
                 for (const e of ModelManager_1.ModelManager.SceneTeamModel.GetTeamItems())
-                    if (t === ConfigManager_1.ConfigManager.RoleConfig.GetBaseRoleId(e.GetConfigId)) return !!(e.EntityHandle?.Entity?.GetComponent(321))?.IsMorphing();
+                    if (t === ConfigManager_1.ConfigManager.RoleConfig.GetBaseRoleId(e.GetConfigId)) return !!(e.EntityHandle?.Entity?.GetComponent(323))?.IsMorphing();
                 return !1
             }
             PlayRoleAnim(t = !1)

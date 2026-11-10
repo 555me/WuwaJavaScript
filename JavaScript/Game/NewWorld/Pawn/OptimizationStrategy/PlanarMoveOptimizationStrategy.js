@@ -11,7 +11,7 @@ class PlanarMoveOptimizationStrategy extends BaseOptimizationStrategy_1.BaseOpti
     OnEntityInOutRangeLocal(t, e)
     {
         var a;
-        e?.Valid && (a = e.Entity.GetComponent(196))?.Valid && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Optimization", 58, "[PlanarMoveOptimizationStrategy] 角色", ["handleId", e.Id], ["isEnter", t]); a.SetKuroPlanarPhysWalking(t); a.SetKuroAsyncRootMotion(t))
+        e?.Valid && (a = e.Entity.GetComponent(197))?.Valid && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Optimization", 58, "[PlanarMoveOptimizationStrategy] 角色", ["handleId", e.Id], ["isEnter", t]); a.SetKuroPlanarPhysWalking(t); a.SetKuroAsyncRootMotion(t))
     }
 }
 exports.PlanarMoveOptimizationStrategy = PlanarMoveOptimizationStrategy;

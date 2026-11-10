@@ -85,7 +85,7 @@ class SkillButtonCustomHandleHackFollowAttach extends SkillButtonCustomHandleBas
     }
     OnInit()
     {
-        this.SkillButtonData && (this.P2_ = this.SkillButtonData.GetEntityHandle()?.Entity?.GetComponent(319))
+        this.SkillButtonData && (this.P2_ = this.SkillButtonData.GetEntityHandle()?.Entity?.GetComponent(321))
     }
     Refresh()
     {

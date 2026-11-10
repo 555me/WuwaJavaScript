@@ -47,7 +47,7 @@ class SheriffMapPanel extends WorldMapExtraUiPanel_1.WorldMapExtraUiPanel
         this.UI0 = 1;
         this.Nov = [];
         this.$pt = void 0;
-        this.MMy = !0;
+        this.jwy = !0;
         this.oAC = () =>
         {
             ModelManager_1.ModelManager.SheriffModel.ClearShopRedDot(), UiManager_1.UiManager.OpenView("SheriffShopView", void 0, (e, t) =>
@@ -57,7 +57,7 @@ class SheriffMapPanel extends WorldMapExtraUiPanel_1.WorldMapExtraUiPanel
         };
         this.nAc = (e, t, i) =>
         {
-            this.iKv()
+            this.uKv()
         };
         this.b7_ = () =>
         {
@@ -175,10 +175,10 @@ this.VI0()])
         this.U3e();
         this.b7_(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnGotoAnomaly; this.AP0), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSheriffShopRedDotRefresh; this.b7_), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshGoods; this.nAc);
         this.$pt = new UiSequencePlayer_1.UiSequencePlayer(this.GetRootItem());
-        this.iKv();
+        this.uKv();
         this.OpenParam?.OnPanelOpened?.()
     }
-    iKv()
+    uKv()
     {
         var e = ModelManager_1.ModelManager.SheriffModel.GetShopGoodsPriceInfo();
         LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(5), "Sheriff_Shop_2", e.Spent, e.AllNum)
@@ -244,16 +244,16 @@ this.VI0()])
             case this.Nov.length = 0:
                 var t = ModelManager_1.ModelManager.SheriffModel.GetAnomalyProgress();
                 this.d5v(0, "SP_IconMapMonster", "FunctionMap_Content_1", t.CompletedCount, t.TotalCount);
-                this.MMy || this.EMy();
+                this.jwy || this.$wy();
                 break;
             case 1:
                 var i;
                 t = ModelManager_1.ModelManager.SheriffModel.GetQuestState(this.UI0, 1);
                 a = ModelManager_1.ModelManager.SheriffModel.GetQuestState(this.UI0, 2);
                 0 < t.TotalList.length && (i = t.TotalList.length - t.UnFinishList.length; this.d5v(1, "SP_IconMap_Task_10_UI", "FunctionMap_Content_5", i, t.TotalList.length)), 0 < a.TotalList.length && (i = a.TotalList.length - a.UnFinishList.length; this.d5v(2, "SP_IconMap_Task_02_UI", "FunctionMap_Content_6", i, a.TotalList.length));
-                this.MMy || this.m5v(t, a)
+                this.jwy || this.m5v(t, a)
         }
-        this.MMy = !1;
+        this.jwy = !1;
         this.bI0?.RefreshByData(this.Nov);
         this.$pt?.PlayOrReplaySequenceByName("Switch");
         this.GetUiNiagara(10)?.ActivateSystem(!0)
@@ -269,7 +269,7 @@ this.VI0()])
             IsFinished: r <= a
         })
     }
-    EMy()
+    $wy()
     {
         var e = ModelManager_1.ModelManager.SheriffModel.GetTargetAnomalyMarkId();
         0 !== e && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapNavigate,

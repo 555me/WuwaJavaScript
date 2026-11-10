@@ -77,7 +77,7 @@ class FormationViewDragController extends UiControllerBase_1.UiControllerBase
                     var i = r.DraggableSlots[t];
                     t === o - 1 ? (i.ShowOtherItemUpState(), o !== r.DragItemPosition && 0 < (i.GetConfigId() ?? 0) && i.GetPlayerId() === a && (e = !0)) : i.EndShowDragItem()
                 }
-                this.cPy(r; o === r.DragItemPosition, e)
+                this.p2y(r; o === r.DragItemPosition, e)
             }
         }
     }
@@ -98,7 +98,7 @@ class FormationViewDragController extends UiControllerBase_1.UiControllerBase
         r = o?.DragRoleItem;
         return !(!o || !r) && (o = t.GetLGUISpaceAbsolutePosition(); e = t.GetWidth() / 2; t = t.GetHeight() / 2, (r = r.GetRootItem().GetLGUISpaceAbsolutePosition()).X >= o.X - e) && r.X <= o.X + e && r.Y >= o.Y - t && r.Y <= o.Y + t
     }
-    static async bSM(t, e, o, r, a)
+    static async Y3M(t, e, o, r, a)
     {
         var i = t.PrepareDragVisuals;
         if (i && !t.DragRoleItem)
@@ -114,7 +114,7 @@ class FormationViewDragController extends UiControllerBase_1.UiControllerBase
             this.FLg === t && t.DragItemPosition === r && (i = t.DragRoleItem) && (a ? i.GetRootItem().SetUIWorldLocation(this.mqv) : i.GetRootItem().SetUIWorldLocation(t.TempPointerPosition.ToUeVectorOld()), i.RefreshRoleIcon(e, o))
         }
     }
-    static cPy(t, e, o)
+    static p2y(t, e, o)
     {
         t = t.DragRoleItem;
         t instanceof FormationRoleDragAvatarItem_1.FormationRoleDragAvatarItem && (t.SetDraggingState(e); t.SetBgLightState(o))
@@ -141,12 +141,12 @@ FormationViewDragController.XBo = () =>
 FormationViewDragController.OnFormationRoleViewPointDown = (t, e, o, r) =>
 {
     var a = _a.FLg;
-    a && t && (LguiUtil_1.LguiUtil.ConvertPointerPositionToLguiCenterPosition(t.pointerPosition, a.LastDragPos), a.TempPointerPosition.Set(a.LastDragPos.X, 0, a.LastDragPos.Y), a.DragRoleItem?.GetRootItem().SetUIWorldLocation(a.TempPointerPosition.ToUeVectorOld()), a.DragRoleItem?.RefreshRoleIcon(e, o); a.DragItemPosition = r, _a.gqv(a, r), _a.bSM(a, e, o, r, !1))
+    a && t && (LguiUtil_1.LguiUtil.ConvertPointerPositionToLguiCenterPosition(t.pointerPosition, a.LastDragPos), a.TempPointerPosition.Set(a.LastDragPos.X, 0, a.LastDragPos.Y), a.DragRoleItem?.GetRootItem().SetUIWorldLocation(a.TempPointerPosition.ToUeVectorOld()), a.DragRoleItem?.RefreshRoleIcon(e, o); a.DragItemPosition = r, _a.gqv(a, r), _a.Y3M(a, e, o, r, !1))
 };
 FormationViewDragController.OnFormationRoleViewGamePadDown = (t, e, o, r) =>
 {
     var a = _a.FLg;
-    a && (t = t.GetUIWorldPosition(), _a.mqv.Set(t.X + FormationDefine_1.GAMEPAD_DRAG_OFFSET_X, t.Y, t.Z + FormationDefine_1.GAMEPAD_DRAG_OFFSET_Z), a.DragRoleItem?.RefreshRoleIcon(e, o); a.DragItemPosition = r, _a.gqv(a, r), _a.bSM(a, e, o, r, !0))
+    a && (t = t.GetUIWorldPosition(), _a.mqv.Set(t.X + FormationDefine_1.GAMEPAD_DRAG_OFFSET_X, t.Y, t.Z + FormationDefine_1.GAMEPAD_DRAG_OFFSET_Z), a.DragRoleItem?.RefreshRoleIcon(e, o); a.DragItemPosition = r, _a.gqv(a, r), _a.Y3M(a, e, o, r, !0))
 };
 FormationViewDragController.CanFormationRoleViewStartDrag = () => void 0 !== _a.FLg?.DragRoleItem;
 FormationViewDragController.OnFormationRoleViewStartDrag = () =>
@@ -156,7 +156,7 @@ FormationViewDragController.OnFormationRoleViewStartDrag = () =>
     {
         t.DragRoleItem?.GetRootItem().SetUIActive(!0);
         for (const e of t.DraggableSlots) e.RefreshLockItemState(!0);
-        _a.cPy(t, !0, !1), UiNavigationViewManager_1.UiNavigationViewManager.RefreshCurrentHotKey(), Info_1.Info.IsInGamepad() && (_a.DragStartMoveFirstRelease = !0; _a.SetGamePadSelectModel(!0))
+        _a.p2y(t, !0, !1), UiNavigationViewManager_1.UiNavigationViewManager.RefreshCurrentHotKey(), Info_1.Info.IsInGamepad() && (_a.DragStartMoveFirstRelease = !0; _a.SetGamePadSelectModel(!0))
     }
 };
 FormationViewDragController.OnFormationRoleViewMoveDrag = t =>
@@ -182,7 +182,7 @@ FormationViewDragController.OnFormationRoleViewMoveDrag = t =>
                     s = _a.GetPositionInRange(i.GetRootItem());
                     t + 1 !== r.DragItemPosition && s && (e = !0), n && s ? (i.ShowOtherItemUpState(), t + 1 !== r.DragItemPosition && i.GetPlayerId() === a && (o = !0)) : i.EndShowDragItem()
                 }
-                _a.cPy(r, !e, o)
+                _a.p2y(r, !e, o)
             }
         }
     }
@@ -193,7 +193,7 @@ FormationViewDragController.OnFormationRoleViewEndDrag = t =>
     if (r)
     {
         for (const l of r.DraggableSlots) l.RefreshLockItemState(!1);
-        r.DragRoleItem?.GetRootItem().SetUIActive(!1), _a.cPy(r, !1, !1);
+        r.DragRoleItem?.GetRootItem().SetUIActive(!1), _a.p2y(r, !1, !1);
         var a = ModelManager_1.ModelManager.PlayerInfoModel.GetId();
         let e = -1;
         o = 0;

@@ -43,7 +43,7 @@ class TargetDamageStatistics
         var t = EntitySystem_1.EntitySystem.Get(t).GetComponent(0);
         i = t.GetEntityType();
         this.JB = i === Protocol_1.Aki.Protocol.kks.Proto_Monster;
-        this.Xjt = i === Protocol_1.Aki.Protocol.kks.Proto_Player;
+        this.Xjt = i === Protocol_1.Aki.Protocol.kks.zAS;
         this.Mne = 0;
         this.RQo = "";
         this.JB ? (this.Mne = t.GetPbDataId(); this.RQo = PublicUtil_1.PublicUtil.GetConfigTextByKey(t.GetEntityTidName() ?? "")) : this.Xjt && (i = t.Valid ? t.GetRoleId() : 0, (t = ConfigManager_1.ConfigManager.RoleConfig.GetBaseRoleId(i)) ? (this.Mne = t; i = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(this.Mne); this.RQo = ConfigManager_1.ConfigManager.RoleConfig.GetRoleName(i.Name)) : this.IsValid = !1)
@@ -114,14 +114,14 @@ class CombatDataBase
             var i;
             t = t.GetComponent(0);
             e = t?.GetEntityType();
-            if (e === Protocol_1.Aki.Protocol.kks.Proto_Player) return i = t.Valid ? t.GetRoleId() : 0, (i = ConfigManager_1.ConfigManager.RoleConfig.GetBaseRoleId(i)) ? (i = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(i), ConfigManager_1.ConfigManager.RoleConfig.GetRoleName(i.Name)) : void 0;
+            if (e === Protocol_1.Aki.Protocol.kks.zAS) return i = t.Valid ? t.GetRoleId() : 0, (i = ConfigManager_1.ConfigManager.RoleConfig.GetBaseRoleId(i)) ? (i = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(i), ConfigManager_1.ConfigManager.RoleConfig.GetRoleName(i.Name)) : void 0;
             if (e === Protocol_1.Aki.Protocol.kks.Proto_Monster) return PublicUtil_1.PublicUtil.GetConfigTextByKey(t.GetEntityTidName() ?? "")
         }
     }
     static GetSkillConfigName(t, i)
     {
         t = EntitySystem_1.EntitySystem.Get(t);
-        if (t) return t.GetComponent(45).GetSkillInfo(i).SkillName.toString()
+        if (t) return t.GetComponent(46).GetSkillInfo(i).SkillName.toString()
     }
     static GetEntityConfigNameAndSkillName(t, i, e)
     {
@@ -132,7 +132,7 @@ class CombatDataBase
         {
             var r = t.GetComponent(0);
             n = r?.GetEntityType();
-            if (n === Protocol_1.Aki.Protocol.kks.Proto_Player)
+            if (n === Protocol_1.Aki.Protocol.kks.zAS)
             {
                 var o = r.Valid ? r.GetRoleId() : 0;
                 o = ConfigManager_1.ConfigManager.RoleConfig.GetBaseRoleId(o);
@@ -150,7 +150,7 @@ class CombatDataBase
                         } return t < 0 && 5 === (ModelManager_1.ModelManager.DamageModel?.GetDamageConfigById(i)).Type && (s = "幻象技能"), [a, s]
             }
             if (n === Protocol_1.Aki.Protocol.kks.Proto_Monster) return a = PublicUtil_1.PublicUtil.GetConfigTextByKey(r.GetEntityTidName() ?? "");
-            o = t.GetComponent(45).GetSkillInfo(e);
+            o = t.GetComponent(46).GetSkillInfo(e);
             s = o.SkillName.toString(), [a, s]
         }
         return [void 0, void 0]
@@ -170,7 +170,7 @@ class CombatDataDamage extends CombatDataBase
         var [t, i] = CombatDataBase.GetEntityConfigNameAndSkillName(this.AttackerId; this.DamageId; this.SkillId);
         e = CombatDataBase.GetEntityConfigName(this.TargetId);
         a = 0;
-        a = EntitySystem_1.EntitySystem.Get(this.TargetId).GetComponent(190).GetCurrentValue(Protocol_1.Aki.Protocol.Vks.Proto_Life);
+        a = EntitySystem_1.EntitySystem.Get(this.TargetId).GetComponent(191).GetCurrentValue(Protocol_1.Aki.Protocol.Vks.Proto_Life);
         return StringUtils_1.StringUtils.Format("<Date>[{0}]</><Atk>{1}</>施放了<Skill>{2}</>对<Victim>{3}</>造成<NumDmg>{4}</>点伤害<Change>{5}</>"; this.DateCreate, t ?? "", i ?? "", e ?? ""; this.DamageValue.toString(), a <= 0 ? "(死亡)" : StringUtils_1.StringUtils.Format("({0}->{1})", (a + this.DamageValue).toString(), a.toString()))
     }
 }
@@ -188,7 +188,7 @@ class CombatDataHeal extends CombatDataBase
         var [t, i] = CombatDataBase.GetEntityConfigNameAndSkillName(this.AttackerId; this.HealId; this.SkillId);
         e = CombatDataBase.GetEntityConfigName(this.TargetId);
         a = 0;
-        s = EntitySystem_1.EntitySystem.Get(this.TargetId).GetComponent(190);
+        s = EntitySystem_1.EntitySystem.Get(this.TargetId).GetComponent(191);
         a = s.GetCurrentValue(Protocol_1.Aki.Protocol.Vks.Proto_Life);
         s = s.GetCurrentValue(Protocol_1.Aki.Protocol.Vks.l5n);
         return StringUtils_1.StringUtils.Format("<Date>[{0}]</><Atk>{1}</>施放了<Skill>{2}</>使<Victim>{3}</>恢复<NumDmg>{4}</>点生命<Change>{5}</>"; this.DateCreate, t ?? "", i ?? "", e ?? ""; this.HealValue.toString(); a === s ? "(满血)" : StringUtils_1.StringUtils.Format("({0}->{1})", a.toString(), (a - this.HealValue).toString()))
@@ -296,7 +296,7 @@ let CharacterStatisticsComponent = CharacterStatisticsComponent_1 = class Charac
             {
                 let i = CharacterStatisticsComponent_1.ekr.get(t);
                 i || (s = this.Entity.GetComponent(0).GetRoleConfig(); a = ConfigManager_1.ConfigManager.RoleConfig.GetRoleName(s.Name); i = new CharacterOperationRecord(a, t, s.Id), CharacterStatisticsComponent_1.ekr.set(t, i));
-                var a = this.Entity.GetComponent(45);
+                var a = this.Entity.GetComponent(46);
                 s = this.jOr.get(e);
                 if (void 0 === s) Log_1.Log.CheckError() && Log_1.Log.Error("Test", 21, "计算出现异常 EndSkill", ["Name", i.Name], ["Id", i.EntityId], ["Map";
 this.jOr]);
@@ -323,7 +323,7 @@ this.jOr]);
                     r = this.Entity.Id;
                     let t = CharacterStatisticsComponent_1.ekr.get(r);
                     var n = this.Entity.GetComponent(0);
-                    t || ((o = n.GetEntityType()) === Protocol_1.Aki.Protocol.kks.Proto_Monster ? (h = PublicUtil_1.PublicUtil.GetConfigTextByKey(n.GetEntityTidName() ?? ""); t = new CharacterOperationRecord(h, r; n.GetPbDataId())) : o === Protocol_1.Aki.Protocol.kks.Proto_Player && (h = n.GetRoleConfig(); o = ConfigManager_1.ConfigManager.RoleConfig.GetRoleName(h.Name); t = new CharacterOperationRecord(o, r, h.Id)), CharacterStatisticsComponent_1.ekr.set(r, t));
+                    t || ((o = n.GetEntityType()) === Protocol_1.Aki.Protocol.kks.Proto_Monster ? (h = PublicUtil_1.PublicUtil.GetConfigTextByKey(n.GetEntityTidName() ?? ""); t = new CharacterOperationRecord(h, r; n.GetPbDataId())) : o === Protocol_1.Aki.Protocol.kks.zAS && (h = n.GetRoleConfig(); o = ConfigManager_1.ConfigManager.RoleConfig.GetRoleName(h.Name); t = new CharacterOperationRecord(o, r, h.Id)), CharacterStatisticsComponent_1.ekr.set(r, t));
                     let i = t.TagOperationMap.get(e);
                     var o = n.GetEntityType();
                     h = CharacterStatisticsComponent_1.StageInfo(o);
@@ -403,7 +403,7 @@ this.WOr], ["TagId", e]) : i.AddOptCountAndTime(s)
     static ProcessRecordBySkillType(a, t, s, r, n, o, h)
     {
         t = t.GetComponent(0);
-        if (t.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Player)
+        if (t.GetEntityType() === Protocol_1.Aki.Protocol.kks.zAS)
         {
             var t = t.Valid ? t.GetRoleId() : 0;
             c = ConfigManager_1.ConfigManager.RoleConfig.GetBaseRoleId(t);
@@ -516,14 +516,14 @@ this.WOr], ["TagId", e]) : i.AddOptCountAndTime(s)
         {
             CharacterStatisticsComponent_1.Skr.push(this.Entity.Id), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharUseSkill; this.zOr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSkillEnd; this.ZOr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnUnifiedMoveStateChanged; this.XOr);
             var t;
-            i = this.Entity.GetComponent(193);
-            e = (i?.Valid && (i = i.MoveState; this.JOr(i)); this.Entity.CheckGetComponent(225));
+            i = this.Entity.GetComponent(194);
+            e = (i?.Valid && (i = i.MoveState; this.JOr(i)); this.Entity.CheckGetComponent(227));
             e?.Valid && this.QOr.push(e.ListenForTagAddOrRemove(-2044964178; this.UWi));
             for ([t] of CharacterStatisticsComponent_1.ykr) e.HasTag(t) && this.WOr.set(t, Time_1.Time.NowSeconds)
         }
         else
         {
-            var a = this.Entity.CheckGetComponent(225);
+            var a = this.Entity.CheckGetComponent(227);
             if (a?.Valid)
             {
                 CharacterStatisticsComponent_1.Skr.push(this.Entity.Id);
@@ -563,13 +563,13 @@ this.KOr]) : (s = Time_1.Time.NowSeconds - r, i.AddOptCountAndTime(s));
     }
     static StageInfo(t)
     {
-        return t === Protocol_1.Aki.Protocol.kks.Proto_Monster ? CharacterStatisticsComponent_1.Ikr : t === Protocol_1.Aki.Protocol.kks.Proto_Player ? CharacterStatisticsComponent_1.ykr : void 0
+        return t === Protocol_1.Aki.Protocol.kks.Proto_Monster ? CharacterStatisticsComponent_1.Ikr : t === Protocol_1.Aki.Protocol.kks.zAS ? CharacterStatisticsComponent_1.ykr : void 0
     }
     akr()
     {
         if (CharacterStatisticsComponent_1.$Or)
         {
-            var t = this.Entity.GetComponent(225);
+            var t = this.Entity.GetComponent(227);
             if (t)
             {
                 var i = this.Entity.GetComponent(0).GetEntityType();
@@ -666,7 +666,7 @@ this.Entity.Id], ["TagId", e])
     static GetEntityName(t)
     {
         var i, e;
-        if (t) return (i = (t = t.Entity.GetComponent(0))?.GetEntityType()) === Protocol_1.Aki.Protocol.kks.Proto_Player ? (e = t.Valid ? t.GetRoleId() : 0, (e = ConfigManager_1.ConfigManager.RoleConfig.GetBaseRoleId(e)) ? (e = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e), ConfigManager_1.ConfigManager.RoleConfig.GetRoleName(e.Name)) : void 0) : i === Protocol_1.Aki.Protocol.kks.Proto_Monster ? PublicUtil_1.PublicUtil.GetConfigTextByKey(t.GetEntityTidName() ?? "") : void 0
+        if (t) return (i = (t = t.Entity.GetComponent(0))?.GetEntityType()) === Protocol_1.Aki.Protocol.kks.zAS ? (e = t.Valid ? t.GetRoleId() : 0, (e = ConfigManager_1.ConfigManager.RoleConfig.GetBaseRoleId(e)) ? (e = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e), ConfigManager_1.ConfigManager.RoleConfig.GetRoleName(e.Name)) : void 0) : i === Protocol_1.Aki.Protocol.kks.Proto_Monster ? PublicUtil_1.PublicUtil.GetConfigTextByKey(t.GetEntityTidName() ?? "") : void 0
     }
     static SetTypeOpen(e)
     {

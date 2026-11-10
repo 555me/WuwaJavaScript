@@ -50,7 +50,7 @@ class GameplayCueFollow extends GameplayCueEffect_1.GameplayCueEffect
         var t = Vector_1.Vector.Create(this.CueConfig.LockRotation.X; this.CueConfig.LockRotation.Y; this.CueConfig.LockRotation.Z);
         this.P$o = !t.IsZero(), t.Rotation(this.x$o);
         this.JHa = this.CueConfig.LockCamera;
-        this.Gce = this.EntityHandle?.Entity?.GetComponent(50)
+        this.Gce = this.EntityHandle?.Entity?.GetComponent(51)
     }
     OnTick(t)
     {

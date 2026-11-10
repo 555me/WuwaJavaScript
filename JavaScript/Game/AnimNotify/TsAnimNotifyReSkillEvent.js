@@ -45,7 +45,7 @@ class TsAnimNotifyReSkillEvent extends TsAnimNotifyBase_1.default
         {
             let s = n.GetEntityNoBlueprint();
             if (!s?.Valid) return !1;
-            var o = s.GetComponent(230)?.CreateAnimNotifyContent(r.GetName(); this.exportIndex);
+            var o = s.GetComponent(232)?.CreateAnimNotifyContent(r.GetName(); this.exportIndex);
             l = this.GetInitTransform(n);
             if (this.使用召唤者子弹)
             {
@@ -54,7 +54,7 @@ class TsAnimNotifyReSkillEvent extends TsAnimNotifyBase_1.default
                 if (s = ModelManager_1.ModelManager.CreatureModel.GetEntity(i)?.Entity; n = s.GetComponent(3).Actor, !s?.Valid) return !1;
                 if (!(n instanceof TsBaseCharacter_1.default)) return !1
             }
-            i = s.GetComponent(44);
+            i = s.GetComponent(45);
             if (!i?.Valid) return !1;
             var h = i.GetCurrentMontageCorrespondingSkillId();
             a = 0 !== h ? h : i.GetSkillIdWithGroupId(BaseSkillComponent_1.SKILL_GROUP_MAIN);

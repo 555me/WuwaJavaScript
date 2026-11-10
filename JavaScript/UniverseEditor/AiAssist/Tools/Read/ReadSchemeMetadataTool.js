@@ -8,7 +8,7 @@ class ReadSchemeMetadataTool
 {
     constructor(e)
     {
-        this.JnS = e;
+        this.QgS = e;
         this.Definition = {
             Name: "read_scheme_metadata",
             Description: "读取 Scheme 元数据",
@@ -41,7 +41,7 @@ class ReadSchemeMetadataTool
             Data:
             {
                 SchemeType: t,
-                Fields: this.JnS.GetMetadata(t, e.RecursiveDepth)
+                Fields: this.QgS.GetMetadata(t, e.RecursiveDepth)
             }
         }
     }

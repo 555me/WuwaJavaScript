@@ -40,6 +40,10 @@ class SharePlatform
     {
         return this.shareid()
     }
+    get ShareName()
+    {
+        return this.sharename()
+    }
     get Icon()
     {
         return this.icon()
@@ -122,9 +126,15 @@ class SharePlatform
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    icon(t)
+    sharename(t)
     {
         var s = this.J7.__offset(this.z7, 18);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+    }
+    icon(t)
+    {
+        var s = this.J7.__offset(this.z7, 20);
         s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }

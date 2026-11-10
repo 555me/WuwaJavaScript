@@ -13,14 +13,14 @@ class BagHighlightPresenter
     constructor(i, e)
     {
         this.Pe = void 0;
-        this.yQv = void 0;
+        this.YQv = void 0;
         this._Vv = void 0;
         this.Pe = i;
-        this.yQv = e
+        this.YQv = e
     }
     Update(i, e)
     {
-        var o = this.yQv.GetZone(DangoBrawlDefine_1.EDragTargetKind.Bag);
+        var o = this.YQv.GetZone(DangoBrawlDefine_1.EDragTargetKind.Bag);
         if (void 0 !== o?.BagExtra && void 0 !== e.Bag)
         {
             void 0 !== this._Vv && this._Vv !== o.BagExtra && this._Vv.ClearHighlight();
@@ -49,8 +49,8 @@ class BagHighlightPresenter
     UpdateFromPointer(i, e)
     {
         var o;
-        r = this.yQv.GetZone(DangoBrawlDefine_1.EDragTargetKind.Bag);
-        void 0 !== r?.BagExtra && (o = DangoBrawlUtil_1.DangoBrawlUtil.PointerToLgui(e); o = DangoBrawlUtil_1.DangoBrawlUtil.PointerToItemCenter(o, i.DragAnchorOffset), DropResolver_1.DropResolver.IsPointInItem(r.HitItem, o)) ? (o = this.yQv.Resolve(i, e))?.Kind !== DangoBrawlDefine_1.EDragTargetKind.Bag || void 0 === o.Bag ? r.BagExtra.ClearHighlight() : this.Update(i, o) : this.Clear()
+        r = this.YQv.GetZone(DangoBrawlDefine_1.EDragTargetKind.Bag);
+        void 0 !== r?.BagExtra && (o = DangoBrawlUtil_1.DangoBrawlUtil.PointerToLgui(e); o = DangoBrawlUtil_1.DangoBrawlUtil.PointerToItemCenter(o, i.DragAnchorOffset), DropResolver_1.DropResolver.IsPointInItem(r.HitItem, o)) ? (o = this.YQv.Resolve(i, e))?.Kind !== DangoBrawlDefine_1.EDragTargetKind.Bag || void 0 === o.Bag ? r.BagExtra.ClearHighlight() : this.Update(i, o) : this.Clear()
     }
     Clear()
     {

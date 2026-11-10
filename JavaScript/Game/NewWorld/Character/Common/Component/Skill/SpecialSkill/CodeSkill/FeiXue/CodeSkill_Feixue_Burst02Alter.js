@@ -14,12 +14,12 @@ class CodeSkill_Feixue_Burst02Alter extends CodeSkillBase_1.CodeSkillBase
 {
     OnBegin(_)
     {
-        (this.Entity.GetComponent(230)?.GetBuffTotalStackById(STACK_BUFF_ID) ?? 0) >= FULL_STACK_COUNT && (this.NEn(_, CLEAR_STACK_BUFF_ID); this.NEn(_, FULL_STACK_DAMAGE_BUFF_ID, FULL_STACK_COUNT));
-        this.Rzv(_)
+        (this.Entity.GetComponent(232)?.GetBuffTotalStackById(STACK_BUFF_ID) ?? 0) >= FULL_STACK_COUNT && (this.NEn(_, CLEAR_STACK_BUFF_ID); this.NEn(_, FULL_STACK_DAMAGE_BUFF_ID, FULL_STACK_COUNT));
+        this.xzv(_)
     }
     NEn(_, e; t = 1)
     {
-        var s = this.Entity.GetComponent(192);
+        var s = this.Entity.GetComponent(193);
         i = this.Entity.GetComponent(0)?.GetCreatureDataId();
         s && i && s.AddBuff(e,
         {
@@ -29,7 +29,7 @@ class CodeSkill_Feixue_Burst02Alter extends CodeSkillBase_1.CodeSkillBase
             Reason: `技能${_.SkillId}GA${_.AbilityClass?.GetName()}的buff添加`
         })
     }
-    Rzv(_)
+    xzv(_)
     {
         this.SkillComp.PlaySkillMontage(BURST_MONTAGE_INDEX, "", 0, () =>
         {

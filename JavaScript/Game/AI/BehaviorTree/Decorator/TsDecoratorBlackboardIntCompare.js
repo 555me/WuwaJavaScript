@@ -40,7 +40,7 @@ t.GetClass().GetName()]), !1;
         if (!t) return !1;
         this.InitTsVariables();
         let s = void 0;
-        e = t.Entity.GetComponent(84);
+        e = t.Entity.GetComponent(85);
         switch (s = (s = void 0 === (s = e ? e.StateMachineGroup?.GetCustomBlackboard(this.TsBlackboardKey) : s) ? ControllerHolder_1.ControllerHolder.BlackboardController.GetIntValueByEntity(t.Entity.Id; this.TsBlackboardKey) : s) || 0; this.TsOperation)
         {
             case 0:

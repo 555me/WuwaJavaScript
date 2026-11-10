@@ -31,7 +31,7 @@ class DangoBrawlHandBookItemTipsSlot extends UiPanelBase_1.UiPanelBase
     {
         super(...arguments);
         this.ETt = DangoBrawlDefine_1.DangoBrawlConst.UnvalidId;
-        this.F2S = [];
+        this.dQS = [];
         this.RTv = []
     }
     OnRegisterComponent()
@@ -49,10 +49,10 @@ class DangoBrawlHandBookItemTipsSlot extends UiPanelBase_1.UiPanelBase
         this.ETt = t;
         var e = DangoBrawlUtil_1.DangoBrawlUtil.RotatePanelPosList(t, DangoBrawlDefine_1.EDangoBrawlRotate.Direction0);
         t = DangoBrawlUtil_1.DangoBrawlUtil.RotateStarPanelPosList(t, DangoBrawlDefine_1.EDangoBrawlRotate.Direction0);
-        this.N2S(e);
+        this.mQS(e);
         this.YYl(e);
-        this.wFS(), await Promise.all([this.LFS();
-this.PFS(t)]);
+        this.eJS(), await Promise.all([this.tJS();
+this.iJS(t)]);
         this.GetExtendToggle(EItemComponents.TogItem)?.SetToggleState(2, !1);
         this.GetItem(EItemComponents.ContentStar)?.SetUIActive(!0)
     }
@@ -60,7 +60,7 @@ this.PFS(t)]);
     {
         return this.GetItem(EItemComponents.TemplateBlurGrid).GetHeight()
     }
-    N2S(n)
+    mQS(n)
     {
         var i = this.GetItem(EItemComponents.TemplateBlurGrid);
         s = this.GetItem(EItemComponents.ContentBlurGrid);
@@ -72,20 +72,20 @@ this.PFS(t)]);
             var o;
             r = n[e];
             r = new UE.Vector(r.ColIndex * a, -r.RowIndex * a, 0);
-            let t = e < this.F2S.length ? this.F2S[e] : void 0;
-            void 0 === t && (o = LguiUtil_1.LguiUtil.CopyItem(i, s); t = o; this.F2S.push(t));
+            let t = e < this.dQS.length ? this.dQS[e] : void 0;
+            void 0 === t && (o = LguiUtil_1.LguiUtil.CopyItem(i, s); t = o; this.dQS.push(t));
             t.SetUIActive(!0);
             t.SetUIRelativeLocation(r)
         }
-        for (let t = n.length; t < this.F2S.length; t++) this.F2S[t].SetUIActive(!1)
+        for (let t = n.length; t < this.dQS.length; t++) this.dQS[t].SetUIActive(!1)
     }
-    async PFS(t)
+    async iJS(t)
     {
         var e = this.ETt;
-        await this.bFS(t.length);
-        e === this.ETt && this.DFS(t)
+        await this.rJS(t.length);
+        e === this.ETt && this.oJS(t)
     }
-    async bFS(t)
+    async rJS(t)
     {
         var e = t - this.RTv.length;
         if (!(e <= 0))
@@ -102,7 +102,7 @@ this.PFS(t)]);
             0 < s.length && await Promise.all(s)
         }
     }
-    DFS(e)
+    oJS(e)
     {
         var n = this.MTv();
         for (let t = 0; t < this.RTv.length; t++)
@@ -112,13 +112,13 @@ this.PFS(t)]);
             t >= e.length ? (s.GetRootItem()?.SetUIActive(!1); s.SetStarVisible(!1)) : (i = e[t]; s.GetRootItem()?.SetUIActive(!0); s.SetUiRelativeLocation(new UE.Vector2D(i.ColIndex * n, -i.RowIndex * n)); s.SetStarVisible(!1))
         }
     }
-    async LFS()
+    async tJS()
     {
         var t, e;
         n = this.GetTexture(EItemComponents.TexIcon);
         void 0 !== n && (n.SetUIActive(!1), void 0 !== (t = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetDangoBrawlItemById(this.ETt))) && (e = t.Icon) && (await this.SetTextureAsync(e, n); n.SetSizeFromTexture(); n.SetUIActive(!0))
     }
-    wFS()
+    eJS()
     {
         var t = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetDangoBrawlItemById(this.ETt)?.IconHandBookScale2 ?? 1;
         this.GetTexture(EItemComponents.TexIcon)?.SetRelativeScale3D(new UE.Vector(t, t, t))

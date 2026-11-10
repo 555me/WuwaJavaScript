@@ -35,8 +35,8 @@ class TsAnimNotifyStateConcomitantInherit extends TsAnimNotifyStateBase_1.defaul
             t = t?.CharacterActorComponent?.Entity;
             if (!t) return !1;
             if (CombatLog_1.CombatLog.Info("Skill", t, "TsAnimNotifyStateConcomitantInherit K2_NotifyBegin"); t.GetComponent(0)?.GetSummonerId()) return !1;
-            var r = t.GetComponent(64);
-            t = t.GetComponent(192)?.CreateAnimNotifyContent(e.GetName(); this.exportIndex);
+            var r = t.GetComponent(65);
+            t = t.GetComponent(193)?.CreateAnimNotifyContent(e.GetName(); this.exportIndex);
             s = [];
             if (s)
                 for (let t = 0; t < this.技能Id.Num(); t++) s.push(Number(this.技能Id.Get(t)));
@@ -63,7 +63,7 @@ class TsAnimNotifyStateConcomitantInherit extends TsAnimNotifyStateBase_1.defaul
         let i = void 0;
         t instanceof TsBaseCharacter_1.default && (i = t?.CharacterActorComponent?.Entity), CombatLog_1.CombatLog.Info("Skill", i, "TsAnimNotifyStateConcomitantInherit K2_NotifyEnd");
         t = i?.GetComponent(0)?.GetSummonerId();
-        return t ? 3 === this.持续时间类型 && ((ModelManager_1.ModelManager.CreatureModel.GetEntity(t)?.Entity)?.GetComponent(64))?.EndConcomitantInherit(this.伴生物编号) : (i?.GetComponent(64))?.RemoveListenConcomitantInherit(), !0
+        return t ? 3 === this.持续时间类型 && ((ModelManager_1.ModelManager.CreatureModel.GetEntity(t)?.Entity)?.GetComponent(65))?.EndConcomitantInherit(this.伴生物编号) : (i?.GetComponent(65))?.RemoveListenConcomitantInherit(), !0
     }
     GetNotifyName()
     {

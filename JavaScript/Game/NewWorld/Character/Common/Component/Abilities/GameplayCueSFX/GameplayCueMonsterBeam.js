@@ -72,7 +72,7 @@ this.fip()]
         t = "";
         var a = this.EntityHandle.Entity?.GetComponent(36);
         r = this.EntityHandle.Entity?.GetComponent(3);
-        return a && r?.IsAutonomousProxy && (e = a.GetCurrentTarget(); t = a.GetCurrentTargetSocketName()), e?.Entity?.Valid || (r = this.EntityHandle.Entity?.GetComponent(45)) && (e = r.SkillTarget; t = r.SkillTargetSocket), e?.Entity?.Valid ?
+        return a && r?.IsAutonomousProxy && (e = a.GetCurrentTarget(); t = a.GetCurrentTargetSocketName()), e?.Entity?.Valid || (r = this.EntityHandle.Entity?.GetComponent(46)) && (e = r.SkillTarget; t = r.SkillTargetSocket), e?.Entity?.Valid ?
         {
             Target: e.Entity.GetComponent(3)?.Actor,
             Socket: t

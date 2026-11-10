@@ -111,7 +111,7 @@ let ScanComponent = ScanComponent_1 = class ScanComponent extends EntityComponen
     }
     OnStart()
     {
-        if (this.pie(); this.n$t = this.Entity.GetComponent(1); this.Ovr = this.Entity.GetComponent(0); this.rzr = this.Entity.GetComponent(138); this.rzr && this.rzr.SetLogicRange(ConfigManager_1.ConfigManager.LevelGamePlayConfig.ScanDetectConcealedDistance * M_TO_CM); this.uzr = LevelGamePlayUtils_1.LevelGamePlayUtils.GetScanCompositeResult(this.Ovr); this.czr = this.uzr?.ScanCompositeConfig; this.oQ1 = this.Ovr.GetBaseInfo()?.ScanFunction?.SpecificScanType; this.xC = !1; this._zr = !!this.uzr?.ScanInfos && 0 < this.uzr.ScanInfos.length; this._zr)
+        if (this.pie(); this.n$t = this.Entity.GetComponent(1); this.Ovr = this.Entity.GetComponent(0); this.rzr = this.Entity.GetComponent(139); this.rzr && this.rzr.SetLogicRange(ConfigManager_1.ConfigManager.LevelGamePlayConfig.ScanDetectConcealedDistance * M_TO_CM); this.uzr = LevelGamePlayUtils_1.LevelGamePlayUtils.GetScanCompositeResult(this.Ovr); this.czr = this.uzr?.ScanCompositeConfig; this.oQ1 = this.Ovr.GetBaseInfo()?.ScanFunction?.SpecificScanType; this.xC = !1; this._zr = !!this.uzr?.ScanInfos && 0 < this.uzr.ScanInfos.length; this._zr)
         {
             for (const e of this.uzr.ScanInfos)
                 if (0 < e.ResourcePath?.length && (this.szr = !0), 0 < e.IconPath?.length && (this.nzr = !0); this.szr && this.nzr) break;
@@ -165,7 +165,7 @@ this.Ovr.GetPbDataId()]); this.Uzr()); this.Azr()), EventSystem_1.EventSystem.Em
     {
         this.Ovr.IsConcealed && (this.Ovr.IsConcealed = !1, EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnEntityConcealedChange, !1); this.czr?.ScanConcealEffectPath) && this.n$t?.Owner && (ScanComponent_1.EnableLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelPlay", 32, "[ScanComponent] 播放扫描显形特效", ["PbdataId";
 this.Ovr.GetPbDataId()]), EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World; this.n$t.Owner.D_GetTransform(); this.czr.ScanConcealEffectPath, "[ScanComponent.CancelEntityConcealState]", new EffectContext_1.EffectContext(this.Entity.Id)));
-        var t = this.Entity.GetComponent(216);
+        var t = this.Entity.GetComponent(218);
         t?.HasTag(1227933697) && t.RemoveTag(1227933697)
     }
     wzr(e; t = !1)
@@ -196,7 +196,7 @@ this.Ovr.GetPbDataId()])
         }
         n = this.czr?.ItemMaterialDataPath;
         if (t && i && n)
-            if (this.jGn = !0; this.Ovr?.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Npc) this.Entity.GetComponent(207)?.MaterialController?.ApplySimpleMaterialEffect(n);
+            if (this.jGn = !0; this.Ovr?.GetEntityType() === Protocol_1.Aki.Protocol.kks.sDS) this.Entity.GetComponent(209)?.MaterialController?.ApplySimpleMaterialEffect(n);
         this.hzr++;
         else if (this.Ovr?.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Monster)
         {
@@ -222,7 +222,7 @@ this.Ovr.GetPbDataId()])
 this.Ovr.GetPbDataId()], ["Delay";
 this.czr?.InteractionEffectInterval]);
                 for (const t of this.azr) ModelManager_1.ModelManager.RenderModuleModel.DisableActorData(t);
-                this.jGn && (this.Ovr?.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Npc ? this.Entity.GetComponent(207)?.MaterialController?.RemoveSimpleMaterialEffect() : this.Ovr?.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Monster && (this.n$t?.Owner?.GetComponentByClass(UE.CharRenderingComponent_C.StaticClass()))?.RemoveMaterialControllerDataGroupWithEnding(this.Sjd));
+                this.jGn && (this.Ovr?.GetEntityType() === Protocol_1.Aki.Protocol.kks.sDS ? this.Entity.GetComponent(209)?.MaterialController?.RemoveSimpleMaterialEffect() : this.Ovr?.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Monster && (this.n$t?.Owner?.GetComponentByClass(UE.CharRenderingComponent_C.StaticClass()))?.RemoveMaterialControllerDataGroupWithEnding(this.Sjd));
                 this.azr.length = 0;
                 this.gzr.delete(i)
             })).Delay(this.czr.InteractionEffectInterval * SECONDS_TO_MILLISECONDS, !0); this.gzr.set(i, t)))
@@ -355,6 +355,6 @@ ScanComponent.EnableLog = !1;
 ScanComponent.Ezr = -1;
 ScanComponent.Szr = -1;
 ScanComponent.yzr = -1;
-ScanComponent = ScanComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(91)], ScanComponent);
+ScanComponent = ScanComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(92)], ScanComponent);
 exports.ScanComponent = ScanComponent;
 //# sourceMappingURL=ScanComponent.js.map

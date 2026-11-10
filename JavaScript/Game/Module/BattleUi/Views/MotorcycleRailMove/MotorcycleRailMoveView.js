@@ -110,7 +110,7 @@ this.GetItem(1).GetOwner()];
     c$e()
     {
         var e = ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
-        ControllerHolder_1.ControllerHolder.FormationDataController.IsPlayerExist(e) && (e = ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(e)?.GetComponent(220)) && (this.mdt(e, switchLeftTag; this.wRm, !0); this.mdt(e, switchRightTag; this.LRm, !0))
+        ControllerHolder_1.ControllerHolder.FormationDataController.IsPlayerExist(e) && (e = ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(e)?.GetComponent(222)) && (this.mdt(e, switchLeftTag; this.wRm, !0); this.mdt(e, switchRightTag; this.LRm, !0))
     }
     m$e()
     {

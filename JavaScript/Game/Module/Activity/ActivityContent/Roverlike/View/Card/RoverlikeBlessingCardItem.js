@@ -22,10 +22,10 @@ class RoverlikeBlessingCardItem extends RoverlikeMultiUseGridProxyAbstract_1.Rov
         this.aWt = void 0;
         this.oNv = void 0;
         this.nNv = void 0;
-        this.tuS = !1;
-        this.iuS = () =>
+        this.DSS = !1;
+        this.USS = () =>
         {
-            this.tuS || (this.sNv(); this.tuS = !0)
+            this.DSS || (this.sNv(); this.DSS = !0)
         };
         this.sNv = () =>
         {
@@ -60,7 +60,7 @@ this.jCv]]
         this.nNv = new RoverlikeBlessingRepresentativeItem_1.RoverlikeBlessingRepresentativeItem;
         this.nNv.CreateThenShowByActor(this.GetItem(9).GetOwner());
         this.GetScrollViewWithScrollbar(18)?.OnScrollValueChange.Bind(this.sNv);
-        this.GetScrollViewWithScrollbar(18)?.OnLateUpdate.Bind(this.iuS);
+        this.GetScrollViewWithScrollbar(18)?.OnLateUpdate.Bind(this.USS);
         var e = {
             UiText: this.GetText(1),
             ViewType: 0,
@@ -75,7 +75,7 @@ this.jCv]]
     Refresh(e, i, t)
     {
         this.$8i = e;
-        this.tuS = !1;
+        this.DSS = !1;
         var s;
         r = ConfigManager_1.ConfigManager.RoverlikeConfig.GetBlessConfig(e.BlessId);
         r && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), r.Name); this.SetSpriteByPath(r.Icon; this.GetSprite(3), !1); this.RefreshDescMode(), (s = !StringUtils_1.StringUtils.IsEmpty(r.AdditionText)) && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), r.AdditionText, ...r.AdditionParams); this.GetItem(16).SetUIActive(s); this.BGt(r.Quality); s = !!(e.ShowRecommend ?? !0) && r.IsRecommend; this.GetItem(17).SetUIActive(s); this.GetItem(10).SetUIActive(e.IsUp ?? !1); this.oNv?.Refresh(r.BlessRoleId); this.aNv(e); this.GetExtendToggle(6).SetToggleState(i ? 1 : 0, !1); s = e.AllowToggleInteract ?? !0; this.GetExtendToggle(6).SetSelfInteractive(s); this.GetScrollViewWithScrollbar(18)?.RootUIComp.SetBubbleUpToParent(s); this.sNv())

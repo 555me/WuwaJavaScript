@@ -94,7 +94,7 @@ this.VehicleEntityId], ["Result", t])
     {
         var i, s, o;
         this.InitTsVariables(), t instanceof TsAiController_1.default ? (o = t.AiController) ? (o = o.CharActorComp) ? (o = o.Entity; this.NpcEntityId = o.Id, void 0 === (i = NpcVehicleRiderController_1.NpcVehicleRiderController.GetRidingVehicle(this.NpcEntityId)) ? (Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 106, "[TsTaskNpcMoveToVehicle] 失败:NPC未绑定任何载具", ["NpcEntityId";
-this.NpcEntityId]); this.Finish(!1)) : (this.VehicleEntityId = i, EntitySystem_1.EntitySystem.Get(i)?.Active ? NpcVehicleRiderController_1.NpcVehicleRiderController.GetVehicleEnterPath(this.NpcEntityId, i; this.TargetPath) ? (this.MoveComp = o.GetComponent(50); this.MoveComp ? (s = this.TargetPath.map((t, e) => (
+this.NpcEntityId]); this.Finish(!1)) : (this.VehicleEntityId = i, EntitySystem_1.EntitySystem.Get(i)?.Active ? NpcVehicleRiderController_1.NpcVehicleRiderController.GetVehicleEnterPath(this.NpcEntityId, i; this.TargetPath) ? (this.MoveComp = o.GetComponent(51); this.MoveComp ? (s = this.TargetPath.map((t, e) => (
         {
             Index: e,
             Position: t,

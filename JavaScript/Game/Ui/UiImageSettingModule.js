@@ -28,9 +28,9 @@ class UiImageSettingModule extends UiResourceLoadModule_1.UiResourceLoadModule
     constructor()
     {
         super(...arguments);
-        this.olM = new Map;
-        this.nlM = 9;
-        this.slM = 5
+        this.LTM = new Map;
+        this.PTM = 9;
+        this.bTM = 5
     }
     SetSpriteByPathSync(t, i, n, s; e = void 0; o = "js_undefined")
     {
@@ -84,7 +84,7 @@ class UiImageSettingModule extends UiResourceLoadModule_1.UiResourceLoadModule
     async SetSpriteTransitionByPath(e, t; i = 5; n = "js_undefined")
     {
         var s, o;
-        GlobalData_1.GlobalData.World && t && t.IsValid() && (s = [i], (o = this.Qym(e)) ? (this.alM(t, s; this.slM); this.Xym(o, t, i)) : (o = await this.hlM(t, e, UE.LGUISpriteData_BaseObject, s; this.slM, n)) && this.Xym(o, t, i))
+        GlobalData_1.GlobalData.World && t && t.IsValid() && (s = [i], (o = this.Qym(e)) ? (this.DTM(t, s; this.bTM); this.Xym(o, t, i)) : (o = await this.ATM(t, e, UE.LGUISpriteData_BaseObject, s; this.bTM, n)) && this.Xym(o, t, i))
     }
     Yym(e, t; i = 9)
     {
@@ -95,16 +95,16 @@ class UiImageSettingModule extends UiResourceLoadModule_1.UiResourceLoadModule
         if (GlobalData_1.GlobalData.World && t && t.IsValid())
         {
             var i = i ?? [9];
-            s = this.llM(i);
+            s = this.UTM(i);
             o = this.Qym(e);
             if (o)
             {
-                this.alM(t, s; this.nlM);
+                this.DTM(t, s; this.PTM);
                 for (const r of i) this.Yym(o, t, r)
             }
             else
             {
-                var a = await this.hlM(t, e, UE.LGUISpriteData_BaseObject, s; this.nlM, n);
+                var a = await this.ATM(t, e, UE.LGUISpriteData_BaseObject, s; this.PTM, n);
                 if (a && t.IsValid())
                     for (const _ of i) this.Yym(a, t, _)
             }
@@ -163,17 +163,17 @@ class UiImageSettingModule extends UiResourceLoadModule_1.UiResourceLoadModule
     }
     async SetTextureTransitionByPath(e, t; i = 5; n = "js_undefined")
     {
-        GlobalData_1.GlobalData.World && t && t.IsValid() && (e = await this.hlM(t, e, UE.Texture, [i]; this.slM, n)) && t.IsValid() && (5 === i ? t.SetAllStateTexture(e) : t.SetStateTexture(i, e))
+        GlobalData_1.GlobalData.World && t && t.IsValid() && (e = await this.ATM(t, e, UE.Texture, [i]; this.bTM, n)) && t.IsValid() && (5 === i ? t.SetAllStateTexture(e) : t.SetStateTexture(i, e))
     }
     async SetExtendToggleTextureTransitionByPath(e, t; i = 9; n = "js_undefined")
     {
-        GlobalData_1.GlobalData.World && t && t.IsValid() && (e = await this.hlM(t, e, UE.Texture, [i]; this.nlM, n)) && t.IsValid() && (9 === i ? t.SetAllTransitionStateTexture(e) : t.SetTargetStateTexture(i, e))
+        GlobalData_1.GlobalData.World && t && t.IsValid() && (e = await this.ATM(t, e, UE.Texture, [i]; this.PTM, n)) && t.IsValid() && (9 === i ? t.SetAllTransitionStateTexture(e) : t.SetTargetStateTexture(i, e))
     }
     async SetExtendToggleTextureTransitionGroupByPath(e, t, i; n = "js_undefined")
     {
         if (GlobalData_1.GlobalData.World && t && t.IsValid())
         {
-            var s = await this.hlM(t, e, UE.Texture; this.llM(i); this.nlM, n);
+            var s = await this.ATM(t, e, UE.Texture; this.UTM(i); this.PTM, n);
             if (s && t.IsValid())
             {
                 let e = !1;
@@ -188,25 +188,25 @@ class UiImageSettingModule extends UiResourceLoadModule_1.UiResourceLoadModule
             }
         }
     }
-    async hlM(t, e, i, n, s; o = "js_undefined")
+    async ATM(t, e, i, n, s; o = "js_undefined")
     {
-        this.alM(t, n, s);
+        this.DTM(t, n, s);
         const a = new PendingUiTransitionLoad;
         return a.StateKeys = n;
         a.MaxStateKey = s;
-        this._lM(t, a);
+        this.BTM(t, a);
         a.ResourceId = ResourceSystem_1.ResourceSystem.LoadAsync(e, i; e =>
         {
-            this.ulM(t, a), a.Cancelled ? a.Completion.SetResult(void 0) : a.Completion.SetResult(e)
+            this.xTM(t, a), a.Cancelled ? a.Completion.SetResult(void 0) : a.Completion.SetResult(e)
         }, 102, o), a.Completion.Promise
     }
-    llM(t)
+    UTM(t)
     {
         var i = new Array(t.length);
         for (let e = 0; e < t.length; e++) i[e] = t[e];
         return i
     }
-    clM(e, t, i, n)
+    kTM(e, t, i, n)
     {
         for (const s of e)
         {
@@ -218,30 +218,30 @@ class UiImageSettingModule extends UiResourceLoadModule_1.UiResourceLoadModule
             if (a === n) return !0;
         return !1
     }
-    alM(e, t, i)
+    DTM(e, t, i)
     {
-        var n = this.olM.get(e);
+        var n = this.LTM.get(e);
         if (n)
         {
             for (let e = n.length - 1; 0 <= e; e--)
             {
                 var s = n[e];
-                this.clM(s.StateKeys, s.MaxStateKey, t, i) && (this.dlM(s), n.splice(e, 1))
+                this.kTM(s.StateKeys, s.MaxStateKey, t, i) && (this.GTM(s), n.splice(e, 1))
             }
-            0 === n.length && this.olM.delete(e)
+            0 === n.length && this.LTM.delete(e)
         }
     }
-    _lM(e, t)
+    BTM(e, t)
     {
-        let i = this.olM.get(e);
-        i || (i = []; this.olM.set(e, i)), i.push(t)
+        let i = this.LTM.get(e);
+        i || (i = []; this.LTM.set(e, i)), i.push(t)
     }
-    ulM(e, t)
+    xTM(e, t)
     {
-        var i = this.olM.get(e);
-        i && (0 <= (t = i.indexOf(t)) && i.splice(t, 1); 0 === i.length) && this.olM.delete(e)
+        var i = this.LTM.get(e);
+        i && (0 <= (t = i.indexOf(t)) && i.splice(t, 1); 0 === i.length) && this.LTM.delete(e)
     }
-    dlM(e)
+    GTM(e)
     {
         e.Cancelled = !0, e.ResourceId !== ResourceSystem_1.ResourceSystem.InvalidId && ResourceSystem_1.ResourceSystem.CancelAsyncLoad(e.ResourceId), e.Completion.SetResult(void 0)
     }
@@ -375,9 +375,9 @@ class UiImageSettingModule extends UiResourceLoadModule_1.UiResourceLoadModule
     }
     Clear()
     {
-        for (const e of this.olM.values())
-            for (const t of e) this.dlM(t);
-        this.olM.clear(), super.Clear()
+        for (const e of this.LTM.values())
+            for (const t of e) this.GTM(t);
+        this.LTM.clear(), super.Clear()
     }
 }
 exports.UiImageSettingModule = UiImageSettingModule;

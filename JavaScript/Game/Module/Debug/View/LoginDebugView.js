@@ -322,11 +322,11 @@ this.zIa]]
             Ip: e
         }
     }
-    static ZpS(e)
+    static ObS(e)
     {
         return e.startsWith("[") || /^(\d{1,3}\.){3}\d{1,3}$/.test(e)
     }
-    static async e0S(e)
+    static async qbS(e)
     {
         var i = new Promise(o =>
         {
@@ -345,12 +345,12 @@ this.zIa]]
         i = await Promise.race([i, o]);
         return void 0 !== t && TimerSystem_1.TimerSystem.Remove(t), i
     }
-    async t0S(e, i)
+    async FbS(e, i)
     {
-        var t = await LoginDebugView.e0S(e);
-        StringUtils_1.StringUtils.IsEmpty(t) ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Login", 64, "手动输入的域名解析失败, 忽略本次输入", ["Domain", e]) : this.i0S(e, ""), i()
+        var t = await LoginDebugView.qbS(e);
+        StringUtils_1.StringUtils.IsEmpty(t) ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Login", 64, "手动输入的域名解析失败, 忽略本次输入", ["Domain", e]) : this.NbS(e, ""), i()
     }
-    i0S(e, i)
+    NbS(e, i)
     {
         ModelManager_1.ModelManager.LoginModel.SetServerName("手动输入IP地址服务器");
         this.iFn(e, 2), ModelManager_1.ModelManager.LoginModel.TrySetCustomServerPort(i, 2)
@@ -377,10 +377,10 @@ this.zIa]]
         else Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 10, "服务器下拉列表节点获取不到");
         let a;
         var i = this.GetInputText(14).GetText();
-        i = (StringUtils_1.StringUtils.IsEmpty(i) || (i = this.aGn(i)) && (LoginDebugView.ZpS(i.Ip) ? this.i0S(i.Ip, i.Port) : a = i.Ip); 1 === this.GetExtendToggle(7).ToggleState ? LoginDefine_1.ELoginSex.Girl : LoginDefine_1.ELoginSex.Boy);
+        i = (StringUtils_1.StringUtils.IsEmpty(i) || (i = this.aGn(i)) && (LoginDebugView.ObS(i.Ip) ? this.NbS(i.Ip, i.Port) : a = i.Ip); 1 === this.GetExtendToggle(7).ToggleState ? LoginDefine_1.ELoginSex.Girl : LoginDefine_1.ELoginSex.Boy);
         n = (LocalStorage_1.LocalStorage.SetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.LoginSex; i === LoginDefine_1.ELoginSex.Girl), ModelManager_1.ModelManager.LoginModel.SetPlayerSex(i), ModelManager_1.ModelManager.LoginModel.SetAccount(this.GetInputText(2).Text), ModelManager_1.ModelManager.LoginModel.SetSourceAccount(this.GetInputText(17).Text); 1 === this.GetExtendToggle(11).ToggleState);
         LocalStorage_1.LocalStorage.SetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.SkipPlot, n), Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 8, "已保存登录数据", ["ServerIp";
-this.tFn()], ["CustomServerPort", ModelManager_1.ModelManager.LoginModel.GetCustomServerPort()], ["SingleId", ModelManager_1.ModelManager.LoginModel.GetSingleMapId()], ["MultiMapId", ModelManager_1.ModelManager.LoginModel.GetMultiMapId()], ["Account", ModelManager_1.ModelManager.LoginModel.GetAccount()], ["LoginSex", LoginDefine_1.ELoginSex[i]]), void 0 !== a ? this.t0S(a, e).catch(() =>
+this.tFn()], ["CustomServerPort", ModelManager_1.ModelManager.LoginModel.GetCustomServerPort()], ["SingleId", ModelManager_1.ModelManager.LoginModel.GetSingleMapId()], ["MultiMapId", ModelManager_1.ModelManager.LoginModel.GetMultiMapId()], ["Account", ModelManager_1.ModelManager.LoginModel.GetAccount()], ["LoginSex", LoginDefine_1.ELoginSex[i]]), void 0 !== a ? this.FbS(a, e).catch(() =>
         {}) : e()
     }
     A3t()

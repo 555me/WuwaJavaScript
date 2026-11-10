@@ -21,17 +21,17 @@ class CombinationAxisHandle
         this.Jde = void 0;
         this.n$g = new Set;
         this.InCombinationAxis = !1;
-        this.etS = new Set;
+        this.c_S = new Set;
         this.M7a = new Set
     }
     Clear()
     {
         this.Jde = void 0;
-        this.etS.clear()
+        this.c_S.clear()
     }
     GetBlockInputKeySet()
     {
-        return this.etS
+        return this.c_S
     }
     PressAnyKey(t)
     {
@@ -59,11 +59,11 @@ class CombinationAxisHandle
         this.Jde = void 0;
         this.Hde = void 0;
         this.PressMainKeyTimeStamp = 0;
-        this.etS.clear()
+        this.c_S.clear()
     }
     Tick(t)
     {
-        if (this.etS.clear(), 0 < this.n$g.size) this.InCombinationAxis = !1;
+        if (this.c_S.clear(), 0 < this.n$g.size) this.InCombinationAxis = !1;
         else if (this.Jde)
             if (this.Jde.size <= 0) this.InCombinationAxis = !1;
             else
@@ -81,7 +81,7 @@ class CombinationAxisHandle
                         {
                             var o;
                             a = g.GetAxisName();
-                            a && !this.M7a.has(a) && (0 !== r && this.M7a.add(a); o = r * g.GetSourceAxisValue(e); this.ttS(g, a), Math.abs(o) > InputDistributeDefine_1.AXIS_TOLERANCE && (t = !0), ControllerHolder_1.ControllerHolder.InputDistributeController.InputAxis(a, o))
+                            a && !this.M7a.has(a) && (0 !== r && this.M7a.add(a); o = r * g.GetSourceAxisValue(e); this.d_S(g, a), Math.abs(o) > InputDistributeDefine_1.AXIS_TOLERANCE && (t = !0), ControllerHolder_1.ControllerHolder.InputDistributeController.InputAxis(a, o))
                         }
                     }
                 }
@@ -94,17 +94,17 @@ class CombinationAxisHandle
                         {
                             var f = I.GetAxisName();
                             p = _ * I.GetSourceAxisValue(h);
-                            this.ttS(I, f), Math.abs(p) > InputDistributeDefine_1.AXIS_TOLERANCE && (t = !0), ControllerHolder_1.ControllerHolder.InputDistributeController.InputAxis(f, p)
+                            this.d_S(I, f), Math.abs(p) > InputDistributeDefine_1.AXIS_TOLERANCE && (t = !0), ControllerHolder_1.ControllerHolder.InputDistributeController.InputAxis(f, p)
                         }
                     }
                 this.InCombinationAxis = t
             }
         else this.InCombinationAxis = !1
     }
-    ttS(t, i)
+    d_S(t, i)
     {
         if (i && ControllerHolder_1.ControllerHolder.InputDistributeController.IsAxisRespondable(i))
-            for (const e of t.GetBlockInputKeySet()) this.etS.add(e)
+            for (const e of t.GetBlockInputKeySet()) this.c_S.add(e)
     }
     CheckCombinationAxis(t)
     {

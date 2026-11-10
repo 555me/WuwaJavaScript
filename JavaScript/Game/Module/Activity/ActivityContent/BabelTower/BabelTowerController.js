@@ -69,7 +69,7 @@ class BabelTowerController extends ActivityControllerBase_1.ActivityControllerBa
                 l = o <= t;
                 n = r.JX_;
                 const T = v.IsDifficult;
-                if (n && l && BabelTowerController.wcy(w, T, t, r), n && T) BabelTowerController.Lvy(w, t, o, c, a, r);
+                if (n && l && BabelTowerController.tgy(w, T, t, r), n && T) BabelTowerController.NIy(w, t, o, c, a, r);
                 else
                 {
                     let e = void 0;
@@ -196,11 +196,11 @@ class BabelTowerController extends ActivityControllerBase_1.ActivityControllerBa
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(28436; this.Gec), Net_1.Net.Register(23405; this.Nec), Net_1.Net.Register(24665; this.Vec), Net_1.Net.Register(22425; this.jec), Net_1.Net.Register(20204; this.Hec), Net_1.Net.Register(29450; this.$ec), Net_1.Net.Register(26859; this.p_c), Net_1.Net.Register(28972; this.mbc)
+        Net_1.Net.Register(21440; this.Gec), Net_1.Net.Register(24618; this.Nec), Net_1.Net.Register(21577; this.Vec), Net_1.Net.Register(21420; this.jec), Net_1.Net.Register(23786; this.Hec), Net_1.Net.Register(16355; this.$ec), Net_1.Net.Register(17488; this.p_c), Net_1.Net.Register(28082; this.mbc)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(28436), Net_1.Net.UnRegister(23405), Net_1.Net.UnRegister(24665), Net_1.Net.UnRegister(22425), Net_1.Net.UnRegister(20204), Net_1.Net.UnRegister(29450), Net_1.Net.UnRegister(26859), Net_1.Net.UnRegister(28972)
+        Net_1.Net.UnRegister(21440), Net_1.Net.UnRegister(24618), Net_1.Net.UnRegister(21577), Net_1.Net.UnRegister(21420), Net_1.Net.UnRegister(23786), Net_1.Net.UnRegister(16355), Net_1.Net.UnRegister(17488), Net_1.Net.UnRegister(28082)
     }
     OnAddEvents()
     {
@@ -213,8 +213,8 @@ class BabelTowerController extends ActivityControllerBase_1.ActivityControllerBa
     static async SelectBabelActivityDeTermRequest(e, r)
     {
         var t = Protocol_1.Aki.Protocol.BX_.create();
-        e = (t.eY_ = e; t.GX_ = r, await Net_1.Net.CallAsync(22917, t));
-        return !(!e || e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21621), 1))
+        e = (t.eY_ = e; t.GX_ = r, await Net_1.Net.CallAsync(17576, t));
+        return !(!e || e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 17683), 1))
     }
     static async SubmitDeTermSelectionAndJump(e, r, t; o = !0, a)
     {
@@ -259,41 +259,41 @@ class BabelTowerController extends ActivityControllerBase_1.ActivityControllerBa
     static BabelTowerTaskRewardRequest(e)
     {
         var r = Protocol_1.Aki.Protocol.TX_.create();
-        r.gps = e, Net_1.Net.Call(16805, r; e =>
+        r.gps = e, Net_1.Net.Call(24223, r; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21846) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, BabelTowerController.ActivityId))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16607) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, BabelTowerController.ActivityId))
         })
     }
     static BabelTowerMultiTaskRewardRequest(e)
     {
         var r;
-        0 !== e.length && ((r = Protocol_1.Aki.Protocol.TX_.create()).B6n = e; r.w6n = BabelTowerController.ActivityId, Net_1.Net.Call(16805, r; e =>
+        0 !== e.length && ((r = Protocol_1.Aki.Protocol.TX_.create()).B6n = e; r.w6n = BabelTowerController.ActivityId, Net_1.Net.Call(24223, r; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21846) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, BabelTowerController.ActivityId))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16607) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, BabelTowerController.ActivityId))
         }))
     }
     static BabelTowerDailyTaskRewardRequest(e)
     {
         var r = Protocol_1.Aki.Protocol.LX_.create();
-        r.gps = e, Net_1.Net.Call(26699, r; e =>
+        r.gps = e, Net_1.Net.Call(25570, r; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20492) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, BabelTowerController.ActivityId))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23540) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, BabelTowerController.ActivityId))
         })
     }
     static ResetBabelTowerLevelRequest(e)
     {
         var r = Protocol_1.Aki.Protocol.RX_.create();
-        r.eY_ = e, Net_1.Net.Call(20991, r; e =>
+        r.eY_ = e, Net_1.Net.Call(22844, r; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22385) : (ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("BabelTowerResetLevelTips"); BabelTowerController.GetBabelTowerData().ClearMyRankData()))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27850) : (ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("BabelTowerResetLevelTips"); BabelTowerController.GetBabelTowerData().ClearMyRankData()))
         })
     }
     static BabelTowerSettlementRequest()
     {
         var e = Protocol_1.Aki.Protocol.xX_.create();
-        Net_1.Net.Call(25214, e; e =>
+        Net_1.Net.Call(26063, e; e =>
         {
-            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24625)
+            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22271)
         })
     }
     static ReChallengeBabelTower()
@@ -326,7 +326,7 @@ class BabelTowerController extends ActivityControllerBase_1.ActivityControllerBa
         l = a + "_" + Date.now();
         ModelManager_1.ModelManager.BabelTowerModel.SetTraceId(l), ControllerHolder_1.ControllerHolder.InstanceDungeonController.PrewarTeamFightRequest(e, r, 0, 0).then(e =>
         {
-            e && (ModelManager_1.ModelManager.BabelTowerModel.CurrentSelectLevel = 0, BabelTowerController.cry(ModelManager_1.ModelManager.BabelTowerModel.CurrentChallengeInstData?.TraceId ?? "", t, o))
+            e && (ModelManager_1.ModelManager.BabelTowerModel.CurrentSelectLevel = 0, BabelTowerController.Aoy(ModelManager_1.ModelManager.BabelTowerModel.CurrentChallengeInstData?.TraceId ?? "", t, o))
         })
     }
     static GetBabelTowerData()
@@ -357,14 +357,14 @@ class BabelTowerController extends ActivityControllerBase_1.ActivityControllerBa
         var t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.BabelTowerNewLevelHasClick) ?? new Map;
         t.set(e, !0), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.BabelTowerNewLevelHasClick, t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BabelTowerLevelClick, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BabelTowerDifficultyLevelClick, r), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.ActivityId)
     }
-    static wcy(e, r, t, o)
+    static tgy(e, r, t, o)
     {
         var a, l;
         n = BabelTowerController.GetBabelTowerData();
         r = (r ? n.HardLevelDataMap : n.NormalLevelDataMap).get(e);
         r && (n = r.jX_ ?? 0; e = r.ZHv ?? 0; a = Number(o.Y2s); r.dMs = !0; e = 0 === e || t === n && 0 < a && a < e; l = (n = n < t) || e, n && (r.jX_ = t), e && (r.ZHv = a), l) && ((n = ModelManager_1.ModelManager.SceneTeamModel.GetTeamRoleConfigIdList()) && 0 < n.length && (r.xt1 = n), 0 < (t = o.ylc ?? []).length) && (r.Dt1 = t)
     }
-    static async Lvy(e, r, t, o, a, l)
+    static async NIy(e, r, t, o, a, l)
     {
         var n = BabelTowerController.GetBabelTowerData();
         i = a.TraceId;
@@ -391,7 +391,7 @@ class BabelTowerController extends ActivityControllerBase_1.ActivityControllerBa
     static async RequestRankDataList(e; r = !1)
     {
         var t = Protocol_1.Aki.Protocol.Rh0.create();
-        t = (t.w6n = e.Id, await Net_1.Net.CallAsync(16651, t));
+        t = (t.w6n = e.Id, await Net_1.Net.CallAsync(29408, t));
         if (t)
         {
             var o = t.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_BabelRankListInCd;
@@ -424,8 +424,8 @@ class BabelTowerController extends ActivityControllerBase_1.ActivityControllerBa
     static async SetShowNameRequestAsync(e, r)
     {
         var t = Protocol_1.Aki.Protocol.Ih0.create();
-        e = (t.w6n = e; t.lnc = r, await Net_1.Net.CallAsync(24234, t));
-        e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20786) : this.GetBabelTowerData().SetSelfShowName(r))
+        e = (t.w6n = e; t.lnc = r, await Net_1.Net.CallAsync(16067, t));
+        e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28419) : this.GetBabelTowerData().SetSelfShowName(r))
     }
     static q8v(r, e, t, o, a, l, n, i, s)
     {
@@ -444,7 +444,7 @@ class BabelTowerController extends ActivityControllerBase_1.ActivityControllerBa
         _.i_old_level = i;
         _.i_new_level = s, LogReportController_1.LogReportController.LogReport(_)
     }
-    static cAy(e, r)
+    static qqy(e, r)
     {
         if (e.length !== r.length) return !1;
         var t = new Map;
@@ -457,7 +457,7 @@ class BabelTowerController extends ActivityControllerBase_1.ActivityControllerBa
         }
         return !0
     }
-    static cry(e, r, t)
+    static Aoy(e, r, t)
     {
         var o = new LogReportDefine_1.BabelTowerEnterSelectionLogEvent;
         t = t.filter(e => 0 < e);
@@ -479,7 +479,7 @@ class BabelTowerController extends ActivityControllerBase_1.ActivityControllerBa
         });
         t = ModelManager_1.ModelManager.BabelTowerModel?.CurrentQuickIndex ?? -1;
         let _ = "非预设";
-        0 <= t && r && (r = ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerQuickByInstId(r.InstId)?.[t]) && BabelTowerController.cAy(i, r.BuffGroup) && (_ = r.DifficultyTextKey);
+        0 <= t && r && (r = ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerQuickByInstId(r.InstId)?.[t]) && BabelTowerController.qqy(i, r.BuffGroup) && (_ = r.DifficultyTextKey);
         o.s_debuff_selection = _;
         o.s_trace_id = e;
         o.s_battle_id = e, LogReportController_1.LogReportController.LogReport(o)

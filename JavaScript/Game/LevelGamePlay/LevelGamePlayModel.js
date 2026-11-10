@@ -86,7 +86,7 @@ class LevelGamePlayModel extends ModelBase_1.ModelBase
             if (i && 0 !== i.length)
             {
                 this.jrv.delete(t);
-                var s = EntitySystem_1.EntitySystem.GetComponent(e, 171);
+                var s = EntitySystem_1.EntitySystem.GetComponent(e, 172);
                 if (s)
                     for (const r of i) r(s)
             }
@@ -101,7 +101,7 @@ class LevelGamePlayModel extends ModelBase_1.ModelBase
         if (!(t <= 0))
         {
             t = this.Hrv?.get(t);
-            if (!(void 0 === t || t <= 0)) return EntitySystem_1.EntitySystem.GetComponent(t, 171)
+            if (!(void 0 === t || t <= 0)) return EntitySystem_1.EntitySystem.GetComponent(t, 172)
         }
     }
     RegisterPendingGuidePathHandler(i, s)

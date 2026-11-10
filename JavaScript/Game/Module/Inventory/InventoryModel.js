@@ -56,7 +56,7 @@ class InventoryModel extends ModelBase_1.ModelBase
         this.Yfm = void 0;
         this.Uqu = new Map;
         this.ySd = void 0;
-        this.lIy = !0
+        this.Uby = !0
     }
     SetItemNeedCount(e)
     {
@@ -605,7 +605,7 @@ class InventoryModel extends ModelBase_1.ModelBase
             case 21:
                 return this.v3f(e);
             case 29:
-                return this.sAy(e);
+                return this.Aqy(e);
             case 26:
                 return this.M1g(e);
             case 30:
@@ -679,7 +679,7 @@ class InventoryModel extends ModelBase_1.ModelBase
         e = ModelManager_1.ModelManager.MotorcycleDiyModel.GetStickerState(e);
         return 1 === e || 2 === e ? 1 : 0
     }
-    sAy(e)
+    Aqy(e)
     {
         return ModelManager_1.ModelManager.MotorcycleDiyModel.HasSkin(e) ? 1 : 0
     }
@@ -992,12 +992,12 @@ class InventoryModel extends ModelBase_1.ModelBase
     }
     GetInteractiveItemsFunctionEnable()
     {
-        return this.lIy
+        return this.Uby
     }
     SetInteractiveItemsFunctionEnable(e)
     {
-        var t = this.lIy !== e;
-        this.lIy = e, t && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnInteractiveItemsFunctionEnableChanged, e)
+        var t = this.Uby !== e;
+        this.Uby = e, t && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnInteractiveItemsFunctionEnableChanged, e)
     }
 }
 exports.InventoryModel = InventoryModel;

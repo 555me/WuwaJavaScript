@@ -19,7 +19,7 @@ class DirectTrainMainSubView extends ActivitySubViewBase_1.ActivitySubViewBase
         super(...arguments);
         this.s4e = void 0;
         this.zqo = void 0;
-        this.KYv = !1;
+        this.LYv = !1;
         this.fu0 = () => new DirectTrainSubActivityItem_1.DirectTrainSubActivityItem
     }
     OnRegisterComponent()
@@ -37,7 +37,7 @@ class DirectTrainMainSubView extends ActivitySubViewBase_1.ActivitySubViewBase
     }
     async OnBeforeShowSelfAsync()
     {
-        this.KYv = !0;
+        this.LYv = !0;
         this.ActivityBaseData && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.ActivityBaseData.Id)
     }
     OnRefreshView()
@@ -46,7 +46,7 @@ class DirectTrainMainSubView extends ActivitySubViewBase_1.ActivitySubViewBase
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 96, "[DirectTrainMain] SubView OnRefreshView");
         this.s4e && (e = ModelManager_1.ModelManager.DirectTrainModel) && (e = e.BuildSubActivityViewModels(e.GetMainSubActivityIds(); e.GetAllSubActivityCaches(); this.ActivityBaseData?.Id ?? 0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 96, "[DirectTrainMain] SubView 刷新列表", ["子活动VM数量", e.length]); this.s4e.RefreshByData(e, () =>
         {
-            this.KYv && (this.KYv = !1; this.zqo?.Play("Start"))
+            this.LYv && (this.LYv = !1; this.zqo?.Play("Start"))
         }))
     }
 }

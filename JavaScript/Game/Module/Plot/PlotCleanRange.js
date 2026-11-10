@@ -84,11 +84,11 @@ class PlotCleanRange
         if (!e.Entity?.Valid) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "[PlotCleanRange] 实体失效 忽略", ["pb", e.PbDataId], ["cd", e.CreatureDataId]), !1;
         var o = e.Entity.GetComponent(0);
         if (!o) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "[PlotCleanRange] 拿不到CreatureData 忽略", ["pb", e.PbDataId], ["cd", e.CreatureDataId]), !1;
-        if (o.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Player) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "[PlotCleanRange] 主角 忽略", ["pb", e.PbDataId], ["cd", e.CreatureDataId]), !1;
+        if (o.GetEntityType() === Protocol_1.Aki.Protocol.kks.zAS) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "[PlotCleanRange] 主角 忽略", ["pb", e.PbDataId], ["cd", e.CreatureDataId]), !1;
         var n = o.GetBaseInfo();
         if (n && 100 === n.Category.HideInFlowType) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "[PlotCleanRange] 配置必显示 忽略", ["pb", e.PbDataId], ["cd", e.CreatureDataId]), !1;
         if (2 === o.GetSubEntityType()) return !this.$Nn || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "[PlotCleanRange] 行人 忽略", ["pb", e.PbDataId], ["cd", e.CreatureDataId]), !1);
-        if (e.Entity.GetComponent(232)) return !this.$Nn || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "[PlotCleanRange] 刷行人器 忽略", ["pb", e.PbDataId], ["cd", e.CreatureDataId]), !1);
+        if (e.Entity.GetComponent(234)) return !this.$Nn || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "[PlotCleanRange] 刷行人器 忽略", ["pb", e.PbDataId], ["cd", e.CreatureDataId]), !1);
         n = e.Entity.GetComponent(1)?.ActorTransform;
         if (n) this.Lz.FromUeVector(n.GetLocation());
         else

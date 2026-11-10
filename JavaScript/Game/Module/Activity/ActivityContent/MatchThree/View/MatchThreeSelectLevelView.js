@@ -19,20 +19,20 @@ class MatchThreeSelectLevelView extends UiTickViewBase_1.UiTickViewBase
         super(...arguments);
         this.lqe = void 0;
         this.SUl = void 0;
-        this.OTM = void 0;
+        this.E6M = void 0;
         this.vzf = void 0;
-        this.tIM = void 0;
-        this.iIM = -1;
-        this.NTM = 0;
-        this.cRM = !1;
+        this.X8M = void 0;
+        this.Y8M = -1;
+        this.R6M = 0;
+        this.j9M = !1;
         this.Scg = [];
-        this.nIM = () =>
+        this.Z8M = () =>
         {
-            0 < this.NTM ? this.NTM-- : (this.SUl?.OnLateUpdate.Unbind(); this.IsShowOrShowing && this.lIM(this.iIM))
+            0 < this.R6M ? this.R6M-- : (this.SUl?.OnLateUpdate.Unbind(); this.IsShowOrShowing && this.rVM(this.Y8M))
         };
-        this.uIM = t =>
+        this.nVM = t =>
         {
-            this.tIM = t
+            this.X8M = t
         };
         this.Vgt = () =>
         {
@@ -50,38 +50,38 @@ class MatchThreeSelectLevelView extends UiTickViewBase_1.UiTickViewBase
     }
     async OnBeforeStartAsync()
     {
-        this.tIM = void 0;
+        this.X8M = void 0;
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0));
         var t;
         e = ActivityControllerHolder_1.ActivityControllerHolder.ActivityMatchThreeController?.GetMatchThreeData();
         e = (this.lqe.SetTitle(e?.GetTitle() ?? ""); this.lqe.SetHelpBtnActive(!0); this.lqe.SetCloseCallBack(this.Vgt); this.lqe.SetHelpCallBack(this.pcr); this.SUl = this.GetScrollViewWithScrollbar(1); this.SUl.Content);
         e?.IsValid() && (t = new Map([[MatchThreeLevelItem_1.MatchThreeLevelItem.TemplateNormal;
 this.GetItem(2)], [MatchThreeLevelItem_1.MatchThreeLevelItem.TemplateEndless;
-this.GetItem(3)]]); this.OTM = new MultiTemplateComponent_1.MultiTemplateComponent(e.GetUIItem(), t); this.vzf = this.OTM.GetUiAnimController()), await Promise.resolve()
+this.GetItem(3)]]); this.E6M = new MultiTemplateComponent_1.MultiTemplateComponent(e.GetUIItem(), t); this.vzf = this.E6M.GetUiAnimController()), await Promise.resolve()
     }
     OnBeforeShow()
     {
         var t = this.wRv();
-        this.dRM();
-        this.mRM(t)
+        this.$9M();
+        this.W9M(t)
     }
     OnBeforeHide()
     {
-        this.cRM = !1;
-        this.gRM(!0);
-        this.NTM = 0;
-        this.iIM = -1;
+        this.j9M = !1;
+        this.K9M(!0);
+        this.R6M = 0;
+        this.Y8M = -1;
         this.SUl?.OnLateUpdate.Unbind()
     }
     OnTick()
     {
-        !this.cRM || this.vzf?.IsValid() && this.vzf.IsPlaying() || this.OTM?.GetProxyByDisplayIndex(this.iIM) instanceof MatchThreeLevelItem_1.MatchThreeLevelItem && (this.fRM() || (this.cRM = !1; this.gRM(!0); this._IM(this.iIM)))
+        !this.j9M || this.vzf?.IsValid() && this.vzf.IsPlaying() || this.E6M?.GetProxyByDisplayIndex(this.Y8M) instanceof MatchThreeLevelItem_1.MatchThreeLevelItem && (this.Q9M() || (this.j9M = !1; this.K9M(!0); this.oVM(this.Y8M)))
     }
-    lIM(i)
+    rVM(i)
     {
-        if (this.SUl && this.OTM && !(i < 0))
+        if (this.SUl && this.E6M && !(i < 0))
         {
-            i = this.OTM.GetItemByDisplayIndex(i);
+            i = this.E6M.GetItemByDisplayIndex(i);
             if (i?.IsValid())
             {
                 var s = this.SUl.GetContent()?.GetUIItem();
@@ -96,68 +96,68 @@ this.GetItem(3)]]); this.OTM = new MultiTemplateComponent_1.MultiTemplateCompone
             }
         }
     }
-    _IM(t)
+    oVM(t)
     {
-        Info_1.Info.IsInGamepad() && this.OTM && (t < 0 || (t = this.OTM.GetProxyByDisplayIndex(t)) instanceof MatchThreeLevelItem_1.MatchThreeLevelItem && (t = t.GetNavigationItem())?.IsValid() && ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationFocusForView(t, !0, !0, !0))
+        Info_1.Info.IsInGamepad() && this.E6M && (t < 0 || (t = this.E6M.GetProxyByDisplayIndex(t)) instanceof MatchThreeLevelItem_1.MatchThreeLevelItem && (t = t.GetNavigationItem())?.IsValid() && ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationFocusForView(t, !0, !0, !0))
     }
-    gRM(e)
+    K9M(e)
     {
-        if (this.OTM)
+        if (this.E6M)
         {
-            var i = this.OTM.GetDisplayGridNum();
+            var i = this.E6M.GetDisplayGridNum();
             for (let t = 0; t < i; t++)
             {
-                var s = this.OTM.GetProxyByDisplayIndex(t);
+                var s = this.E6M.GetProxyByDisplayIndex(t);
                 s instanceof MatchThreeLevelItem_1.MatchThreeLevelItem && (s = s.GetNavigationItem())?.IsValid() && s.SetUIActive(e)
             }
         }
     }
-    fRM()
+    Q9M()
     {
-        if (this.OTM)
+        if (this.E6M)
         {
-            var e = this.OTM.GetDisplayGridNum();
+            var e = this.E6M.GetDisplayGridNum();
             for (let t = 0; t < e; t++)
             {
-                var i = this.OTM.GetProxyByDisplayIndex(t);
+                var i = this.E6M.GetProxyByDisplayIndex(t);
                 if (i instanceof MatchThreeLevelItem_1.MatchThreeLevelItem && i.IsStartAnimationPlaying()) return !0
             }
         }
         return !1
     }
-    dRM()
+    $9M()
     {
-        this.OTM && this.vzf?.IsValid() && (Info_1.Info.IsInGamepad() && (this.gRM(!1); this.cRM = !0); this.vzf.Play("Start"; this.OTM.GetDisplayGridNum(), !1))
+        this.E6M && this.vzf?.IsValid() && (Info_1.Info.IsInGamepad() && (this.K9M(!1); this.j9M = !0); this.vzf.Play("Start"; this.E6M.GetDisplayGridNum(), !1))
     }
-    mRM(t)
+    W9M(t)
     {
-        this.NTM = 0;
-        this.iIM = -1;
-        this.SUl?.OnLateUpdate.Unbind(), !this.SUl || t < 0 || (this.iIM = t; this.NTM = 1; this.SUl.OnLateUpdate.Bind(this.nIM))
+        this.R6M = 0;
+        this.Y8M = -1;
+        this.SUl?.OnLateUpdate.Unbind(), !this.SUl || t < 0 || (this.Y8M = t; this.R6M = 1; this.SUl.OnLateUpdate.Bind(this.Z8M))
     }
     wRv()
     {
-        if (!this.OTM) return -1;
+        if (!this.E6M) return -1;
         var t = ActivityControllerHolder_1.ActivityControllerHolder.ActivityMatchThreeController?.GetAllLevelSelectData() ?? [];
-        e = this.cIM(t);
+        e = this.sVM(t);
         this.Scg.length = 0;
         for (const s of t)
         {
             var i = new MatchThreeLevelItem_1.MatchThreeLevelItemTemplateData;
             i.Data = s;
-            i.OnSelected = this.uIM;
+            i.OnSelected = this.nVM;
             this.Scg.push(i)
         }
-        return this.OTM.RefreshByData(this.Scg), e
+        return this.E6M.RefreshByData(this.Scg), e
     }
-    cIM(t)
+    sVM(t)
     {
-        if (0 === t.length) return this.tIM = void 0, -1;
-        const e = this.tIM?.Chapter;
+        if (0 === t.length) return this.X8M = void 0, -1;
+        const e = this.X8M?.Chapter;
         let i = void 0 === e ? -1 : t.findIndex(t => t.Chapter === e);
         var s;
         return i < 0 && (s = ActivityControllerHolder_1.ActivityControllerHolder.ActivityMatchThreeController?.GetMatchThreeData(); i = s?.GetAutoFocusChapterIndex(t) ?? 0);
-        this.tIM = t[i], i
+        this.X8M = t[i], i
     }
 }
 exports.MatchThreeSelectLevelView = MatchThreeSelectLevelView;

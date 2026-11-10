@@ -34,7 +34,7 @@ class BulletDataCacheInfo
     constructor()
     {
         this.BulletDataMap = new Map;
-        this.DataTable = void 0;
+        this.BulletDataSourceMap = new Map;
         this.EntityCount = 0
     }
 }
@@ -63,84 +63,98 @@ class BulletConfig extends ConfigBase_1.ConfigBase
             {
                 var a = new Array;
                 DataTableUtil_1.DataTableUtil.GetDataTableAllRowNamesFromTable(e, a);
-                for (const i of a) l.BulletDataMap.delete(i);
+                for (const i of a) l.BulletDataSourceMap.get(i) === e && (l.BulletDataMap.delete(i), l.BulletDataSourceMap.delete(i));
                 l.BulletDataMap.size <= 0 && BulletConfig.F0v.delete(t)
             }
         }
     }
     static ClearBulletDataCache()
     {
-        BulletConfig.N0v.clear(), BulletConfig.F0v.clear(), BulletConfig.V0v.clear(), BulletConfig.N9o.clear()
+        BulletConfig.N0v.clear(), BulletConfig.F0v.clear(), BulletConfig.JV(BulletConfig.ugy), BulletConfig.JV(BulletConfig.cgy), BulletConfig.N9o.clear()
     }
     GetBulletData(t, e; l = !0)
     {
-        var a, i, o;
-        r = t.Id,
+        BulletConfig.dgy.Start();
+        try
         {
-            ModelId: n,
-            FromCache: u
-        } = BulletConfig.cIv(r, t);
-        if (void 0 !== n) return (a = t.GetComponent(44)) ? BulletConfig.F0v.get(r)?.BulletDataMap.get(e) || (a = a.GetFightDataTableSnapshot(1); this.H0v(a.ExtraTables, e, n, r)) || ((o = (i = BulletConfig.N0v.get(n))?.BulletDataMap.get(e)) ? (u || (BulletConfig.N9o.set(r, n), i.EntityCount++), o) : this._1v(a.SelfTable, e, n, r, u, i) || BulletConfig.V0v.get(e) || this.j0v(a.CommonTables, e, n) || void BulletConfig.$0v(t, e, l, "子弹数据未找到!")) : BulletConfig.V0v.get(e) || ((r = (o = (0, CharacterFightDataTables_1.getCommonBulletDataTable)()) ? this.j0v([o], e, n) : void 0) || BulletConfig.$0v(t, e, l, "子弹数据未找到!"), r);
+            var a = t.Id;
+            i = t.GetComponent(45);
+            if (!i) return BulletConfig.fyS(t, e, l);
+            var o, r, n,
+            {
+                ModelId: u,
+                FromCache: C
+            } = BulletConfig.cIv(a, t);
+            if (void 0 === u);
+            else
+            {
+                BulletConfig.mgy.Start();
+                let t = void 0;
+                try
+                {
+                    t = i.FindBulletDataMain(e)
+                }
+                finally
+                {
+                    BulletConfig.mgy.Stop()
+                }
+                if (t) return GlobalData_1.GlobalData.IsPlayInEditor ? BulletConfig.c1v(t.Info, e, BulletConfig.ggy(t.SourceType) ? 0 : u) : (o = BulletConfig.fgy(t.SourceType, a, u), (r = BulletConfig.Cgy(o, e, t.SourceTable)) ? (1 !== t.SourceType || C || BulletConfig.pgy(o, a, u), r) : (n = BulletConfig.c1v(t.Info, e, BulletConfig.ggy(t.SourceType) ? 0 : u)) ? (o.BulletDataMap.set(e, n), o.BulletDataSourceMap.set(e, t.SourceTable), 1 !== t.SourceType || C || BulletConfig.pgy(o, a, u), n) : void 0)
+            }
+            BulletConfig.$0v(t, e, l, "子弹数据未找到!")
+        }
+        finally
+        {
+            BulletConfig.dgy.Stop()
+        }
+    }
+    static fyS(t, e, l)
+    {
+        var a, i;
+        o = (0, CharacterFightDataTables_1.findCommonBulletDataMain)(e);
+        if (o) return GlobalData_1.GlobalData.IsPlayInEditor ? BulletConfig.c1v(o.Info, e, 0) : (a = BulletConfig.fgy(o.SourceType, 0, 0), BulletConfig.Cgy(a, e, o.SourceTable) || ((i = BulletConfig.c1v(o.Info, e, 0)) ? (a.BulletDataMap.set(e, i), a.BulletDataSourceMap.set(e, o.SourceTable), i) : void 0));
         BulletConfig.$0v(t, e, l, "子弹数据未找到!")
     }
     static $0v(t, e, l, a)
     {
         l && (l = t.CheckGetComponent(1).Owner, Log_1.Log.CheckError()) && Log_1.Log.Error("Bullet", 17, a, ["角色:", l?.GetName()], ["子弹名称:", e])
     }
-    _1v(e, l, a, i, o, r)
+    static fgy(t, e, l)
     {
-        var n = DataTableUtil_1.DataTableUtil.GetDataTableRow(e, l);
-        if (n)
+        switch (t)
         {
-            n = BulletConfig.c1v(n, l, a);
-            if (n)
-            {
-                if (!GlobalData_1.GlobalData.IsPlayInEditor)
-                {
-                    let t = r;
-                    t || ((t = new BulletDataCacheInfo).DataTable = e, BulletConfig.N0v.set(a, t)), t.BulletDataMap.set(l, n), o || (BulletConfig.N9o.set(i, a), t.EntityCount++)
-                }
-                return n
-            }
+            case 0:
+                return BulletConfig.vgy(BulletConfig.F0v, e);
+            case 1:
+                return BulletConfig.vgy(BulletConfig.N0v, l);
+            case 2:
+                return BulletConfig.ugy;
+            case 3:
+                return BulletConfig.cgy;
+            default:
+                throw new Error("未知的子弹配置来源: " + t)
         }
     }
-    H0v(t, e, l, a)
+    static vgy(t, e)
     {
-        if (t?.length)
-        {
-            t = BulletConfig.W0v(t, e);
-            if (t)
-            {
-                t = BulletConfig.c1v(t, e, l);
-                if (t) return GlobalData_1.GlobalData.IsPlayInEditor || BulletConfig.K0v(a, e, t), t
-            }
-        }
+        let l = t.get(e);
+        return l || (l = new BulletDataCacheInfo, t.set(e, l)), l
     }
-    j0v(t, e, l)
+    static JV(t)
     {
-        if (t?.length)
-            for (const i of t)
-            {
-                var a = DataTableUtil_1.DataTableUtil.GetDataTableRow(i, e);
-                if (a)
-                {
-                    a = BulletConfig.c1v(a, e, l);
-                    if (a) return GlobalData_1.GlobalData.IsPlayInEditor || BulletConfig.V0v.set(e, a), a
-                }
-            }
+        t.BulletDataMap.clear(), t.BulletDataSourceMap.clear();
+        t.EntityCount = 0
     }
-    static W0v(t, e)
+    static ggy(t)
     {
-        for (const a of t)
-        {
-            var l = DataTableUtil_1.DataTableUtil.GetDataTableRow(a, e);
-            if (l) return l
-        }
+        return 2 === t || 3 === t
     }
-    static K0v(t, e, l)
+    static Cgy(t, e, l)
     {
-        let a = BulletConfig.F0v.get(t);
-        a || (a = new BulletDataCacheInfo, BulletConfig.F0v.set(t, a)), a.BulletDataMap.set(e, l)
+        if (t.BulletDataSourceMap.get(e) === l) return t.BulletDataMap.get(e)
+    }
+    static pgy(t, e, l)
+    {
+        BulletConfig.N9o.set(e, l), t.EntityCount++
     }
     static c1v(t, e, l)
     {
@@ -150,7 +164,7 @@ class BulletConfig extends ConfigBase_1.ConfigBase
     }
     GetBulletHitData(t, e)
     {
-        if (!FNameUtil_1.FNameUtil.IsNothing(e)) return e = e.toString(), (t = t?.GetComponent(44)) ? t.GetHitEffectInfo(e) : DataTableUtil_1.DataTableUtil.GetDataTableRow((0, CharacterFightDataTables_1.getCommonHitEffectDataTable)(), e)
+        if (!FNameUtil_1.FNameUtil.IsNothing(e)) return e = e.toString(), (t = t?.GetComponent(45)) ? t?.GetHitEffectInfo(e) : DataTableUtil_1.DataTableUtil.GetDataTableRow((0, CharacterFightDataTables_1.getCommonHitEffectDataTable)(), e)
     }
     static dIv(t, e)
     {
@@ -180,7 +194,7 @@ class BulletConfig extends ConfigBase_1.ConfigBase
         {
             CreatureDataComp: a,
             ModelId: l
-        } = BulletConfig.dIv(t), a?.IsRole()) && void 0 !== l && !BulletConfig.N0v.has(l) && (BulletConfig.j9o.Start(); a = new Array, DataTableUtil_1.DataTableUtil.GetDataTableAllRowNamesFromTable(e, a), a.length <= 0 || ((i = new BulletDataCacheInfo).DataTable = e, ModelManager_1.ModelManager.CharacterModel.IsValid(t) && (i.EntityCount = 1, BulletConfig.N9o.set(t, l)), BulletConfig.N0v.set(l, i), (i = new PreloadBulletConfig).Source = 0; i.ModelId = l; i.EntityId = t; i.DataTable = e; i.RowNames = a; i.CurIndex = 0; this.Y0v(i)), BulletConfig.j9o.Stop())
+        } = BulletConfig.dIv(t), a?.IsRole()) && void 0 !== l && !BulletConfig.N0v.has(l) && (BulletConfig.j9o.Start(); a = new Array, DataTableUtil_1.DataTableUtil.GetDataTableAllRowNamesFromTable(e, a), a.length <= 0 || (i = new BulletDataCacheInfo, ModelManager_1.ModelManager.CharacterModel.IsValid(t) && (i.EntityCount = 1, BulletConfig.N9o.set(t, l)), BulletConfig.N0v.set(l, i), (i = new PreloadBulletConfig).Source = 0; i.ModelId = l; i.EntityId = t; i.DataTable = e; i.RowNames = a; i.CurIndex = 0; this.Y0v(i)), BulletConfig.j9o.Stop())
     }
     EnqueueExtraPreload(t, e)
     {
@@ -189,7 +203,7 @@ class BulletConfig extends ConfigBase_1.ConfigBase
         {
             CreatureDataComp: a,
             ModelId: l
-        } = BulletConfig.dIv(t), a?.IsRole()) && void 0 !== l && (BulletConfig.j9o.Start(); a = new Array, DataTableUtil_1.DataTableUtil.GetDataTableAllRowNamesFromTable(e, a), a.length <= 0 || (BulletConfig.F0v.has(t) || ((i = new BulletDataCacheInfo).DataTable = e, BulletConfig.F0v.set(t, i)), (i = new PreloadBulletConfig).Source = 1; i.ModelId = l; i.EntityId = t; i.DataTable = e; i.RowNames = a; i.CurIndex = 0; this.Y0v(i)), BulletConfig.j9o.Stop())
+        } = BulletConfig.dIv(t), a?.IsRole()) && void 0 !== l && (BulletConfig.j9o.Start(); a = new Array, DataTableUtil_1.DataTableUtil.GetDataTableAllRowNamesFromTable(e, a), a.length <= 0 || (BulletConfig.F0v.has(t) || (i = new BulletDataCacheInfo, BulletConfig.F0v.set(t, i)), (i = new PreloadBulletConfig).Source = 1; i.ModelId = l; i.EntityId = t; i.DataTable = e; i.RowNames = a; i.CurIndex = 0; this.Y0v(i)), BulletConfig.j9o.Stop())
     }
     CancelExtraPreload(e, l)
     {
@@ -222,7 +236,7 @@ class BulletConfig extends ConfigBase_1.ConfigBase
         var e;
         l = t.RowNames[t.CurIndex];
         a = this.gIv(t);
-        a ? ((e = this.fIv(t, l)) ? (e = BulletConfig.c1v(e, l, t.ModelId)) && (e.Preload(), a.BulletDataMap.set(l, e)) : Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 17, "子弹配置为空", ["rowName", l], ["source", t.Source], ["modelId", t.ModelId], ["index", t.CurIndex]), t.CurIndex++) : t.CurIndex = t.RowNames.length
+        a ? ((e = this.fIv(t, l)) ? (e = BulletConfig.c1v(e, l, t.ModelId)) && (e.Preload(), a.BulletDataMap.set(l, e), a.BulletDataSourceMap.set(l, t.DataTable)) : Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 17, "子弹配置为空", ["rowName", l], ["source", t.Source], ["modelId", t.ModelId], ["index", t.CurIndex]), t.CurIndex++) : t.CurIndex = t.RowNames.length
     }
     gIv(t)
     {
@@ -252,16 +266,19 @@ class BulletConfig extends ConfigBase_1.ConfigBase
             if (e)
             {
                 BulletConfig.j9o.Start();
-                for (const l of BulletConfig.CIv) BulletConfig.V0v.has(l) || ((t = DataTableUtil_1.DataTableUtil.GetDataTableRow(e, l)) ? (t = BulletConfig.c1v(t, l, 0)) && (t.Preload(), BulletConfig.V0v.set(l, t)) : Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 17, "公共子弹白名单预热失败：全局公共子弹表中无对应行", ["rowName", l]));
+                for (const l of BulletConfig.CIv) BulletConfig.cgy.BulletDataMap.has(l) && BulletConfig.cgy.BulletDataSourceMap.get(l) === e || ((t = DataTableUtil_1.DataTableUtil.GetDataTableRow(e, l)) ? (t = BulletConfig.c1v(t, l, 0)) && (t.Preload(), BulletConfig.cgy.BulletDataMap.set(l, t), BulletConfig.cgy.BulletDataSourceMap.set(l, e)) : Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 17, "公共子弹白名单预热失败：全局公共子弹表中无对应行", ["rowName", l]));
                 BulletConfig.j9o.Stop()
             }
         }
     }
-}(exports.BulletConfig = BulletConfig).j9o = Stats_1.Stat.Create("BulletConfigPreload");
-BulletConfig.K9o = Stats_1.Stat.Create("BulletConfigTickPreload");
+}(exports.BulletConfig = BulletConfig).j9o = Stats_1.Stat.Create("BulletConfig.Preload");
+BulletConfig.K9o = Stats_1.Stat.Create("BulletConfig.TickPreload");
+BulletConfig.dgy = Stats_1.Stat.Create("BulletConfig.GetBulletData");
+BulletConfig.mgy = Stats_1.Stat.Create("BulletConfig.ResolveBulletDataSource");
 BulletConfig.N0v = new Map;
 BulletConfig.F0v = new Map;
-BulletConfig.V0v = new Map;
+BulletConfig.ugy = new BulletDataCacheInfo;
+BulletConfig.cgy = new BulletDataCacheInfo;
 BulletConfig.N9o = new Map;
 BulletConfig.CIv = ["100121", "100122"];
 //# sourceMappingURL=BulletConfig.js.map

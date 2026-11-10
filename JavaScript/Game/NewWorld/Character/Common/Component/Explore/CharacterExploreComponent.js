@@ -100,7 +100,7 @@ i.GetTopLayerExplodeSkillId()]); this.NeedChangeTargetState = !0, EventSystem_1.
     OnStart()
     {
         return this.LogKey = "(角色)探索组件", super.OnStart();
-        this.CheckDisableComponent() || (this.yJl = this.Entity.GetComponent(73); this.SJl = this.Entity.GetComponent(74); this.Zeg = this.Entity.GetComponent(112), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole; this.fHe), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnEnterVehicle; this.M6l), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnLeaveVehicle; this.E6l)), !0
+        this.CheckDisableComponent() || (this.yJl = this.Entity.GetComponent(74); this.SJl = this.Entity.GetComponent(75); this.Zeg = this.Entity.GetComponent(113), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole; this.fHe), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnEnterVehicle; this.M6l), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnLeaveVehicle; this.E6l)), !0
     }
     OnEnd()
     {
@@ -138,7 +138,7 @@ i.GetTopLayerExplodeSkillId()]); this.NeedChangeTargetState = !0, EventSystem_1.
     }
     SetDataFromOldRole(t)
     {
-        t = t.Entity.GetComponent(61);
+        t = t.Entity.GetComponent(62);
         this.uSf = t.uSf, t.IsLockingTarget ? this.ForceLockTarget(t.FocusTarget, "上场角色继承下场角色锁定目标") : (this.FocusTarget = t.FocusTarget; this.FocusTargetLegal = t.FocusTargetLegal);
         this.PendingHighlightSkill = t.PendingHighlightSkill, t.HighlightLogic ? (this.HighlightLogic = t.HighlightLogic; t.HighlightLogic = void 0; this.HighlightLogic?.Init(this)) : this.InitHighlightHandle(), t.CurrentIconTagId && this.UpdateHookIconTag(!0, t.CurrentIconTagId, "上场角色继承下场角色Tag"), t.CurrentIconHighlightTagId && this.UpdateHookIconHighlightTag(!0, t.CurrentIconHighlightTagId)
     }
@@ -230,6 +230,6 @@ this.Entity.Id]), RouletteController_1.RouletteController.ExploreSkillSetRequest
         return e?.Valid ? (t = e.GetHookEffectBuffId() ?? DEFAULT_FIX_HOOK_BUFF_ID, Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 80, "[CharacterExploreComponent] GetFixHookBuffIdByTarget", ["EntityConfigId", e.EntityConfigId], ["BuffId", t]), t) : DEFAULT_FIX_HOOK_BUFF_ID
     }
 };
-CharacterExploreComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(61)], CharacterExploreComponent);
+CharacterExploreComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(62)], CharacterExploreComponent);
 exports.CharacterExploreComponent = CharacterExploreComponent;
 //# sourceMappingURL=CharacterExploreComponent.js.map

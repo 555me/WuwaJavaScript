@@ -69,7 +69,7 @@ class LazyConditionBase
     }
     SetParamWithEntity(t)
     {
-        t && (this.Entity = t; this.TagComp = t.GetComponent(225); this.AttributeComp = t.GetComponent(190))
+        t && (this.Entity = t; this.TagComp = t.GetComponent(227); this.AttributeComp = t.GetComponent(191))
     }
     SetCondition(i; t = !0)
     {

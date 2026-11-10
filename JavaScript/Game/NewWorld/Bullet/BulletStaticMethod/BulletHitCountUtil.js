@@ -14,7 +14,7 @@ class BulletHitCountUtil
         BulletConstant_1.BulletConstant.OpenHitActorLog && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 21, "HitCountCondition", ["EntityHitSet", t.EntityHitSet.size], ["EntityHitSet", Array.from(t.EntityHitSet.values())]);
         let e = i;
         if (!e) return !1;
-        e = e.GetComponent(64)?.GetAttributeHolderExceptVisionSummon() ?? e;
+        e = e.GetComponent(65)?.GetAttributeHolderExceptVisionSummon() ?? e;
         i = t.BulletDataMain;
         if (0 <= i.Base.VictimCount && t.EntityHitSet.size >= i.Base.VictimCount && !t.EntityHitSet.has(e.Id)) return !1;
         if (0 <= i.Base.HitCountMax && t.HitNumberAll >= i.Base.HitCountMax) return !1;

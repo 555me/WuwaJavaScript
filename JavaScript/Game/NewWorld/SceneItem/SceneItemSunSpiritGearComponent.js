@@ -98,9 +98,9 @@ let SceneItemSunSpiritGearComponent = SceneItemSunSpiritGearComponent_1 = class 
     }
     OnInit()
     {
-        return this.Hte = this.Entity.GetComponent(222);
-        this.Lie = this.Entity.GetComponent(225);
-        this.Mtg = this.Entity.GetComponent(156), !0
+        return this.Hte = this.Entity.GetComponent(224);
+        this.Lie = this.Entity.GetComponent(227);
+        this.Mtg = this.Entity.GetComponent(157), !0
     }
     OnActivate()
     {
@@ -258,6 +258,6 @@ this.wzi], ["bInit", t]); i = this.Eeg; e = this.GetNumOfSunSpiritOccupiedByMe()
         return t
     }
 };
-SceneItemSunSpiritGearComponent = SceneItemSunSpiritGearComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(355)], SceneItemSunSpiritGearComponent);
+SceneItemSunSpiritGearComponent = SceneItemSunSpiritGearComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(357)], SceneItemSunSpiritGearComponent);
 exports.SceneItemSunSpiritGearComponent = SceneItemSunSpiritGearComponent;
 //# sourceMappingURL=SceneItemSunSpiritGearComponent.js.map

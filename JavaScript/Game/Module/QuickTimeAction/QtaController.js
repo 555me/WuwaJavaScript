@@ -62,7 +62,7 @@ class QtaController extends ControllerBase_1.ControllerBase
                 {
                     var r = a?.EntityHandle?.Entity?.GetComponent(3);
                     if (r && !r.IsMyRoleAndCtrlByMe()) return void QtaLog_1.QtaLog.Info(this.nx, "Qta开始失败, 配置了仅主控端可执行", ["qtaId", t])
-                } var o = a?.EntityHandle?.Entity?.GetComponent(44);
+                } var o = a?.EntityHandle?.Entity?.GetComponent(45);
             r = (o && !a.FromSkill && (a.FromSkill = o.CurrentSkill?.SkillId ?? 0), ModelManager_1.ModelManager.QtaModel?.CreateQtaContext(t, e, i, a));
             return r && this.OOC(r) ? r : void 0
         }
@@ -144,7 +144,7 @@ this.nx?.PendingResultType]);
         this.nx?.QtaViewName && (i = this.nx.QtaViewName, UiManager_1.UiManager.IsViewShow(i)) && UiManager_1.UiManager.CloseView(i);
         var e;
         i = this.nx?.GetConfig();
-        t = (i?.HandleFailWhenInvalidStop && this.nx && !this.nx.IsEnd() && this.nx.ForceEnd(), i?.EndSkillWhenDeactive && 4 === this.nx?.ResultType && (e = this.nx?.ExtraParams)?.FromSkill && e.EntityHandle?.Entity?.GetComponent(44)?.EndSkill(e.FromSkill, "Qta:结束源技能, 原因是失活"), i && this.nx.IsEnd() && !t && (e = this.nx.ResultType; this.FOC.PlayEffectByResult(e; this.nx.HandleId); i = this.nx.ExtraParams, !0 === this.nx.Config?.EndActiveSkill && 0 !== i?.FromSkill && (t = i.EntityHandle?.Entity?.GetComponent(44)) && t.EndSkill(i.FromSkill, "Qta:结束掉激活Qta时的技能"); t = this.nx.GetResultActions(e)) && i?.EntityHandle?.Entity && (QtaLog_1.QtaLog.Info(this.nx, "Qta结束动作", ["ret", e]); e = `Qta结束时执行的动作 qtaId:${this.nx?.QtaId} ret:` + this.nx?.ResultType, BattleQteContext_1.BattleQteContext.HandleActionTest(t, i.EntityHandle.Entity, i.MessageId, e)); this.nx);
+        t = (i?.HandleFailWhenInvalidStop && this.nx && !this.nx.IsEnd() && this.nx.ForceEnd(), i?.EndSkillWhenDeactive && 4 === this.nx?.ResultType && (e = this.nx?.ExtraParams)?.FromSkill && e.EntityHandle?.Entity?.GetComponent(45)?.EndSkill(e.FromSkill, "Qta:结束源技能, 原因是失活"), i && this.nx.IsEnd() && !t && (e = this.nx.ResultType; this.FOC.PlayEffectByResult(e; this.nx.HandleId); i = this.nx.ExtraParams, !0 === this.nx.Config?.EndActiveSkill && 0 !== i?.FromSkill && (t = i.EntityHandle?.Entity?.GetComponent(45)) && t.EndSkill(i.FromSkill, "Qta:结束掉激活Qta时的技能"); t = this.nx.GetResultActions(e)) && i?.EntityHandle?.Entity && (QtaLog_1.QtaLog.Info(this.nx, "Qta结束动作", ["ret", e]); e = `Qta结束时执行的动作 qtaId:${this.nx?.QtaId} ret:` + this.nx?.ResultType, BattleQteContext_1.BattleQteContext.HandleActionTest(t, i.EntityHandle.Entity, i.MessageId, e)); this.nx);
         InputManager_1.InputManager.ResumeImmersiveMouseMode("Qta"), ModelManager_1.ModelManager.QtaModel?.ClearQtaHandleId();
         this.ClearQta(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.QtaEnd, t?.HandleId)
     }

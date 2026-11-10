@@ -52,7 +52,7 @@ class TsTaskUseSkillDesignated extends TsTaskAbortImmediatelyBase_1.default
                 {
                     let e = t.AiHateList.GetCurrentTarget();
                     this.TsBlackboardKeyTarget && (o = ControllerHolder_1.ControllerHolder.BlackboardController.GetEntityIdByEntity(t.CharAiDesignComp.Entity.Id; this.TsBlackboardKeyTarget); o = ModelManager_1.ModelManager.CreatureModel.GetEntityById(o)) && (e = o);
-                    var o = t.CharAiDesignComp.Entity.GetComponent(45);
+                    var o = t.CharAiDesignComp.Entity.GetComponent(46);
                     o.Valid ? (this.TsDebugLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("BehaviorTree", 6, "UseSkillDesignated TrySkill", ["skill", r.SkillId]); this.WaitingSkill || (this.WaitingSkill = !0, o.BeginSkillAsync(Number(r.SkillId),
                     {
                         Target: e?.Entity,

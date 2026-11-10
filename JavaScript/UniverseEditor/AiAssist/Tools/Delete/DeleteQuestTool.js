@@ -4,14 +4,14 @@ Object.defineProperty(exports, "__esModule",
     value: !0
 });
 exports.DeleteQuestTool = void 0;
-const EditorObject_1 = require("../../../Common/Operation/EditorObject");
+const EditorObjectUid_1 = require("../../../Common/Operation/EditorObjectUid");
 AiToolUtils_1 = require("../Shared/AiToolUtils");
 class DeleteQuestTool
 {
     constructor(e, t)
     {
-        this.nsS = e;
-        this.znS = t;
+        this.tfS = e;
+        this.KgS = t;
         this.Definition = {
             Name: "delete_quest",
             Description: "删除一个任务（Quest）；不会清理引用此任务的其他对象。优先使用 Uid，亦可显式传 QuestId。",
@@ -64,8 +64,8 @@ class DeleteQuestTool
                 Message: "需要提供 Uid 或 QuestId"
             }
         };
-        e = s ?? (0, EditorObject_1.genQuestUid)(r);
-        if (!this.znS.GetObjectData(e)) return {
+        e = s ?? (0, EditorObjectUid_1.genQuestUid)(r);
+        if (!this.KgS.GetObjectData(e)) return {
             Success: !1,
             Error:
             {
@@ -75,7 +75,7 @@ class DeleteQuestTool
         };
         try
         {
-            this.nsS.DeleteQuest(r)
+            this.tfS.DeleteQuest(r)
         }
         catch (e)
         {

@@ -22,9 +22,9 @@ class ActivitySubViewCheckInReward extends ActivitySubViewBase_1.ActivitySubView
     constructor()
     {
         super(...arguments);
-        this.HwS = [2, 3];
+        this.f5S = [2, 3];
         this.ActivityTimePointRewardData = void 0;
-        this.jwS = [];
+        this.C5S = [];
         this.wNe = e =>
         {
             this.ActivityBaseData.Id === e && this.Z3e()
@@ -33,7 +33,7 @@ class ActivitySubViewCheckInReward extends ActivitySubViewBase_1.ActivitySubView
         {
             var i = [];
             t = this.ActivityTimePointRewardData.GetRewardDataList();
-            for (let e = 0; e < this.HwS.length; e++) 1 === t[e].RewardState && i.push(t[e].Id);
+            for (let e = 0; e < this.f5S.length; e++) 1 === t[e].RewardState && i.push(t[e].Id);
             0 !== i.length && ActivityControllerHolder_1.ActivityControllerHolder.ActivityTimePointRewardController.GetBatchRewardById(ActivityTimePointRewardController_1.CHECK_IN_REWARD_ACTIVITY_ID, i)
         }
     }
@@ -48,12 +48,12 @@ class ActivitySubViewCheckInReward extends ActivitySubViewBase_1.ActivitySubView
     async OnBeforeStartAsync()
     {
         var i = [];
-        for (let e = 0; e < this.HwS.length; e++)
+        for (let e = 0; e < this.f5S.length; e++)
         {
             var t;
-            r = this.GetButton(this.HwS[e])?.GetOwner();
-            r ? (t = new CheckInRewardCard_1.CheckInRewardCard, (this.jwS[e] = t).OnClickAction = this.UFe, i.push(t.CreateThenShowByActorAsync(r))) : Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 114, "[ActivitySubViewCheckInReward] 卡片组件缺失", ["ComponentId";
-this.HwS[e]])
+            r = this.GetButton(this.f5S[e])?.GetOwner();
+            r ? (t = new CheckInRewardCard_1.CheckInRewardCard, (this.C5S[e] = t).OnClickAction = this.UFe, i.push(t.CreateThenShowByActorAsync(r))) : Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 114, "[ActivitySubViewCheckInReward] 卡片组件缺失", ["ComponentId";
+this.f5S[e]])
         }
         var e = ModelManager_1.ModelManager.PlayerInfoModel.GetNumberPropById(9) === LoginDefine_1.ELoginSex.Girl ? CheckInRewardDefine_1.CheckInRewardDefine.BgPathId_1 : CheckInRewardDefine_1.CheckInRewardDefine.BgPathId_2;
         e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e);
@@ -61,7 +61,7 @@ this.HwS[e]])
     }
     OnStart()
     {
-        this.$wS();
+        this.p5S();
         this.FNe()
     }
     OnTimer(e)
@@ -83,10 +83,10 @@ this.HwS[e]])
     async Z3e()
     {
         var i = this.ActivityTimePointRewardData.GetRewardDataList();
-        for (let e = 0; e < this.HwS.length; e++) this.jwS[e].SetItemTexturePath(e);
-        this.jwS[e].Refresh(i[e])
+        for (let e = 0; e < this.f5S.length; e++) this.C5S[e].SetItemTexturePath(e);
+        this.C5S[e].Refresh(i[e])
     }
-    $wS()
+    p5S()
     {
         var e = ConfigManager_1.ConfigManager.ActivityConfig.GetActivityConfig(ActivityTimePointRewardController_1.CHECK_IN_REWARD_ACTIVITY_ID);
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), e.Title), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), e.Desc)

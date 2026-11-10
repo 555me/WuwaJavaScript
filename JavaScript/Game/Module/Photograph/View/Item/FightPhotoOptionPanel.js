@@ -34,11 +34,11 @@ class FightPhotoOptionPanel extends UiPanelBase_1.UiPanelBase
         this.fx0 = void 0;
         this.Cx0 = void 0;
         this.zyf = void 0;
-        this.wmy = void 0;
+        this.wCy = void 0;
         this.$pt = void 0;
-        this.oYv = -1;
-        this.nYv = -1;
-        this.Lmy = !1;
+        this.yYv = -1;
+        this.SYv = -1;
+        this.LCy = !1;
         this.Hwn = () =>
         {
             var t = new FightPhotoTabItem_1.FightPhotoTabItem;
@@ -53,7 +53,7 @@ class FightPhotoOptionPanel extends UiPanelBase_1.UiPanelBase
         {
             this.Jzd(!t)
         };
-        this.sYv = () =>
+        this.MYv = () =>
         {
             this.lwr("FrameIn")
         };
@@ -80,7 +80,7 @@ this.zzd]]
         this.fx0 = new FightPhotoFilterPanel_1.FightPhotoFilterPanel;
         this.Cx0 = new FightPhotoSettingPanel_1.FightPhotoSettingPanel;
         this.zyf = new FightPhotoFramePanel_1.FightPhotoFramePanel;
-        this.zyf.OnFrameSwitched = this.sYv;
+        this.zyf.OnFrameSwitched = this.MYv;
         var t = this.GetItem(2);
         await Promise.all([this.Xut.CreateThenShowByResourceIdAsync("PnlBattlePhotoMission", t);
 this.fx0.CreateThenShowByResourceIdAsync("PnlBattlePhotoFilter", t);
@@ -103,10 +103,10 @@ this.zyf.CreateThenShowByResourceIdAsync("PnlBattlePhotoFrame", t)]);
         this.fx0?.SetUiActive(2 === t);
         this.Cx0?.SetUiActive(3 === t);
         this.zyf?.SetUiActive(4 === t);
-        this.wmy = this.bmy(t);
-        this.wmy?.PlaySwitchAnim()
+        this.wCy = this.bCy(t);
+        this.wCy?.PlaySwitchAnim()
     }
-    bmy(t)
+    bCy(t)
     {
         switch (t)
         {
@@ -131,7 +131,7 @@ this.zyf.CreateThenShowByResourceIdAsync("PnlBattlePhotoFrame", t)]);
         var i = ControllerHolder_1.ControllerHolder.PhotographController.CurrentBtNode;
         if (i)
         {
-            this.Lmy = !1;
+            this.LCy = !1;
             var s = ModelManager_1.ModelManager.FightPhotoModel;
             h = i.PhotographCondition;
             o = s.CheckRoleInCamera(h);
@@ -142,10 +142,10 @@ this.zyf.CreateThenShowByResourceIdAsync("PnlBattlePhotoFrame", t)]);
             h && (t++, o) && r && e++;
             h = i.CameraCondition;
             h && (t++, s.CheckCameraCondition(h)) && e++;
-            e === this.oYv && t === this.nYv || (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), "FightPhoto_Mission_Progress", e, t), -1 !== this.oYv && e > this.oYv && this.lwr("Sweep"); this.oYv = e; this.nYv = t)
+            e === this.yYv && t === this.SYv || (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), "FightPhoto_Mission_Progress", e, t), -1 !== this.yYv && e > this.yYv && this.lwr("Sweep"); this.yYv = e; this.SYv = t)
         }
         else this.GetSprite(15)?.SetUIActive(!1);
-        this.Lmy || (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), "FightPhoto_NoMission"); this.Lmy = !0; this.oYv = -1; this.nYv = -1)
+        this.LCy || (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), "FightPhoto_NoMission"); this.LCy = !0; this.yYv = -1; this.SYv = -1)
     }
     lwr(t)
     {
@@ -156,9 +156,9 @@ this.zyf.CreateThenShowByResourceIdAsync("PnlBattlePhotoFrame", t)]);
     OnBeforeHide()
     {
         this.Jzd(!0);
-        this.oYv = -1;
-        this.nYv = -1;
-        this.Lmy = !1, EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeFightPhotoOption; this.q1v), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UIViewPortSizeChanged; this.ZL1)
+        this.yYv = -1;
+        this.SYv = -1;
+        this.LCy = !1, EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeFightPhotoOption; this.q1v), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UIViewPortSizeChanged; this.ZL1)
     }
     OnBeforeDestroy()
     {

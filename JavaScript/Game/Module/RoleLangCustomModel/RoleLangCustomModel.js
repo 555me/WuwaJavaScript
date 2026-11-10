@@ -153,7 +153,7 @@ class RoleLangCustomModel extends ModelBase_1.ModelBase
         a = LanguageSystem_1.LanguageSystem.PackageAudio;
         o = LanguageSystem_1.LanguageSystem.GetLanguageTypeByAudioCode(a);
         t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RoleVoiceMap) ?? new Map;
-        t = this.YFy(t);
+        t = this.w9y(t);
         if (Log_1.Log.CheckInfo() && Log_1.Log.Info("Role", 78, "PlayerVoice CheckAndApplyPlayerVoiceAll 进入", ["coverAll", e], ["CanSetCustom";
 this.CanSetCustom], ["StartLoadingInited";
 this.XDp], ["NeedCoverAllPlayer";
@@ -179,7 +179,7 @@ this.NeedCoverAllPlayer], ["packageAudioCode", a], ["packageLangType", o], ["rol
             Log_1.Log.CheckInfo() && Log_1.Log.Info("Role", 78, "PlayerVoice CheckAndApplyPlayerVoiceAll 完成", ["allRoleCount", a.length], ["coverRoleCount", i.length], ["coverRoleList", JSON.stringify(i)], ["fallbackLangType", r]), 0 < i.length && this.SystemSettingLogReport(r, 2; i.length === a.length)
         }
     }
-    YFy(e)
+    w9y(e)
     {
         let a = !1;
         var o, t;

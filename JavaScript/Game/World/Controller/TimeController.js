@@ -62,11 +62,11 @@ class TimeController extends ControllerBase_1.ControllerBase
         {
             StopMove: e,
             TimeScale: this.$gp(i)
-        }), EntitySystem_1.EntitySystem.Get(t)?.GetComponent(139)?.AddNormalizeTimeScaleLock(ABSOLUTE_TIME_STOP_SELF_LOCK); this.Khh(), !0)
+        }), EntitySystem_1.EntitySystem.Get(t)?.GetComponent(140)?.AddNormalizeTimeScaleLock(ABSOLUTE_TIME_STOP_SELF_LOCK); this.Khh(), !0)
     }
     static RemoveLock(t)
     {
-        return !!this.Qhh.delete(t) && (EntitySystem_1.EntitySystem.Get(t)?.GetComponent(139)?.RemoveNormalizeTimeScaleLock(ABSOLUTE_TIME_STOP_SELF_LOCK); this.Khh(), !0)
+        return !!this.Qhh.delete(t) && (EntitySystem_1.EntitySystem.Get(t)?.GetComponent(140)?.RemoveNormalizeTimeScaleLock(ABSOLUTE_TIME_STOP_SELF_LOCK); this.Khh(), !0)
     }
     static Khh()
     {
@@ -132,16 +132,16 @@ class TimeController extends ControllerBase_1.ControllerBase
     static Jhh(t, e, i)
     {
         this.Zll.add(t);
-        var r = t.Entity?.GetComponent(139);
-        _ = t.Entity?.GetComponent(50);
+        var r = t.Entity?.GetComponent(140);
+        _ = t.Entity?.GetComponent(51);
         r?.RemoveForceTimeScale(ABSOLUTE_TIME_STOP_TARGET_SCALE_LOCK), r?.RemovePauseLock(ABSOLUTE_TIME_STOP_TARGET_LOCK), _?.RemovePauseLock(ABSOLUTE_TIME_STOP_TARGET_LOCK);
         this.zgp(t.Id), i <= 0 ? (r?.AddPauseLock(ABSOLUTE_TIME_STOP_TARGET_LOCK), e && _?.AddPauseLock(ABSOLUTE_TIME_STOP_TARGET_LOCK), BulletUtil_1.BulletUtil.FrozenCharacterBullet(t.Id)) : (r?.AddForceTimeScale(i, ABSOLUTE_TIME_STOP_TARGET_SCALE_LOCK, !1, 9), BulletUtil_1.BulletUtil.UnFrozenCharacterBullet(t.Id); e = this.Jgp(t.Id), BulletUtil_1.BulletUtil.SetCharacterBulletTimeScale(t.Id, i, e))
     }
     static zhh(t)
     {
         this.Zll.delete(t);
-        var e = t.Entity?.GetComponent(139);
-        e?.RemoveForceTimeScale(ABSOLUTE_TIME_STOP_TARGET_SCALE_LOCK), e?.RemovePauseLock(ABSOLUTE_TIME_STOP_TARGET_LOCK), (t.Entity?.GetComponent(50))?.RemovePauseLock(ABSOLUTE_TIME_STOP_TARGET_LOCK), BulletUtil_1.BulletUtil.UnFrozenCharacterBullet(t.Id);
+        var e = t.Entity?.GetComponent(140);
+        e?.RemoveForceTimeScale(ABSOLUTE_TIME_STOP_TARGET_SCALE_LOCK), e?.RemovePauseLock(ABSOLUTE_TIME_STOP_TARGET_LOCK), (t.Entity?.GetComponent(51))?.RemovePauseLock(ABSOLUTE_TIME_STOP_TARGET_LOCK), BulletUtil_1.BulletUtil.UnFrozenCharacterBullet(t.Id);
         this.zgp(t.Id)
     }
     static Jgp(t)
@@ -160,11 +160,11 @@ class TimeController extends ControllerBase_1.ControllerBase
         {
             StopMove: !1,
             TimeScale: this.$gp(e)
-        }), EntitySystem_1.EntitySystem.Get(t)?.GetComponent(139)?.AddNormalizeTimeScaleLock(TIME_STOP_REQUEST_SELF_LOCK); this.tfp(), !0)
+        }), EntitySystem_1.EntitySystem.Get(t)?.GetComponent(140)?.AddNormalizeTimeScaleLock(TIME_STOP_REQUEST_SELF_LOCK); this.tfp(), !0)
     }
     static RemoveTimeStopRequestLock(t)
     {
-        return !!this.efp.delete(t) && (EntitySystem_1.EntitySystem.Get(t)?.GetComponent(139)?.RemoveNormalizeTimeScaleLock(TIME_STOP_REQUEST_SELF_LOCK); this.tfp(), !0)
+        return !!this.efp.delete(t) && (EntitySystem_1.EntitySystem.Get(t)?.GetComponent(140)?.RemoveNormalizeTimeScaleLock(TIME_STOP_REQUEST_SELF_LOCK); this.tfp(), !0)
     }
     static tfp()
     {
@@ -178,13 +178,13 @@ class TimeController extends ControllerBase_1.ControllerBase
         i = MathUtils_1.MathUtils.Clamp(t, 0, 1);
         e = t <= 0 ? 0 : e * i;
         Time_1.Time.SetFlowTimeDilation(e);
-        for (const r of ModelManager_1.ModelManager.CreatureModel?.GetAllEntities() ?? []) r.IsInit && ((r.Entity?.GetComponent(192))?.AddPauseLock("ANS AbsoluteTimeStop", t); this.WXf.add(r));
+        for (const r of ModelManager_1.ModelManager.CreatureModel?.GetAllEntities() ?? []) r.IsInit && ((r.Entity?.GetComponent(193))?.AddPauseLock("ANS AbsoluteTimeStop", t); this.WXf.add(r));
         FormationAttributeController_1.FormationAttributeController.AddPauseLock("ANS AbsoluteTimeStop", t), SkillCdController_1.SkillCdController.Pause(0, t <= 0)
     }
     static $Xf()
     {
         this.ifp = 1, Time_1.Time.SetFlowTimeDilation(ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation);
-        for (const t of this.WXf)(t.Entity?.GetComponent(192))?.RemovePauseLock("ANS AbsoluteTimeStop");
+        for (const t of this.WXf)(t.Entity?.GetComponent(193))?.RemovePauseLock("ANS AbsoluteTimeStop");
         this.WXf.clear(), FormationAttributeController_1.FormationAttributeController.RemovePauseLock("ANS AbsoluteTimeStop"), SkillCdController_1.SkillCdController.Pause(0, !1)
     }
 }
@@ -214,7 +214,7 @@ TimeController.TimeCheckNotify = t =>
 TimeController.TimeCheckRequest = () =>
 {
     var t;
-    Net_1.Net.IsServerConnected() && ((t = Protocol_1.Aki.Protocol.WCs.create()).D6n = Time_1.Time.WorldTime, Info_1.Info.IsBuildDevelopmentOrDebug ? t.A6n = Time_1.Time.TimeDilation * UE.GameplayStatics.GetGlobalTimeDilation(GlobalData_1.GlobalData.World) : t.A6n = Time_1.Time.TimeDilation; t.U6n = Time_1.Time.FlowTimeDilation, Net_1.Net.Call(28306, t; t =>
+    Net_1.Net.IsServerConnected() && ((t = Protocol_1.Aki.Protocol.WCs.create()).D6n = Time_1.Time.WorldTime, Info_1.Info.IsBuildDevelopmentOrDebug ? t.A6n = Time_1.Time.TimeDilation * UE.GameplayStatics.GetGlobalTimeDilation(GlobalData_1.GlobalData.World) : t.A6n = Time_1.Time.TimeDilation; t.U6n = Time_1.Time.FlowTimeDilation, Net_1.Net.Call(28799, t; t =>
     {
         var e, i, r, _;
         t && (e = MathUtils_1.MathUtils.LongToNumber(t.D6n); i = MathUtils_1.MathUtils.LongToNumber(t.pGs); r = MathUtils_1.MathUtils.LongToNumber(t.SGs); _ = MathUtils_1.MathUtils.LongToNumber(t.QL_); t = MathUtils_1.MathUtils.LongToNumber(t.MGs), _a.TimeCheck(e, i, r, _, t))

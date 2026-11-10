@@ -35,9 +35,9 @@ class TsAnimNotifyStateCounterAttack extends TsAnimNotifyStateBase_1.default
         {
             t = t.CharacterActorComponent?.Entity;
             if (!t?.Valid) return !1;
-            var s = t.GetComponent(230);
-            s = (this.AnMessageId = s?.CreateAnimNotifyContent(i.GetName(); this.exportIndex); t.GetComponent(45));
-            i = t.GetComponent(69);
+            var s = t.GetComponent(232);
+            s = (this.AnMessageId = s?.CreateAnimNotifyContent(i.GetName(); this.exportIndex); t.GetComponent(46));
+            i = t.GetComponent(70);
             if (!s?.Valid || !i?.Valid) return !1;
             if (!this.弹反设置) return !1;
             if (i.SetCounterAttackAnsInfo(this.AnMessageId; this.exportIndex); this.弹反摄像机预设 || this.弹反特效预设) return t = new UE.SCounterAttack(this.弹反设置?.弹反部位; this.弹反设置?.无弹反动作效果; this.弹反设置?.有弹反动作效果; this.弹反设置?.削韧倍率; this.弹反设置?.最大触发距离; this.弹反设置?.最大触发夹角; this.弹反设置?.被弹反者应用BuffID; this.弹反设置?.攻击者应用BuffID; this.弹反设置?.受击动画忽略Buff检测; this.弹反设置?.检测Buff列表; this.弹反设置?.ANS期间被弹反者生效的BuffID; this.弹反设置?.结束事件Tag; this.弹反设置?.QTE弹刀忽略角度距离检测);
@@ -58,8 +58,8 @@ class TsAnimNotifyStateCounterAttack extends TsAnimNotifyStateBase_1.default
         {
             var s = e.CharacterActorComponent?.Entity;
             if (!s?.Valid) return Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 21, "CounterAttack End entity not valid", ["Owner", e?.GetName()]), !1;
-            var r = s.GetComponent(45);
-            s = s.GetComponent(69);
+            var r = s.GetComponent(46);
+            s = s.GetComponent(70);
             if (!r?.Valid || !s?.Valid) return Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 21, "CounterAttack End skillComp or hitComp not valid", ["Owner", e?.GetName()], ["SkillComp", r?.Valid], ["HitComp", s?.Valid]), !1;
             r = s.HadTriggerCounterAttack;
             if (s.CounterAttackEnd(), !r)

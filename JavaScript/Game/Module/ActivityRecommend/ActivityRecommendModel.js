@@ -24,7 +24,7 @@ class ActivityRecommendModel extends ModelBase_1.ModelBase
         this.P$f = [];
         this.GHv = [];
         this.m50 = new Map;
-        this.CJy = 0
+        this.$hS = 0
     }
     OnInit()
     {
@@ -41,7 +41,7 @@ class ActivityRecommendModel extends ModelBase_1.ModelBase
         this.w$f = [];
         this.P$f = [];
         this.GHv = [];
-        this.m50.clear(), !(this.CJy = 0)
+        this.m50.clear(), !(this.$hS = 0)
     }
     SetRecommendFallback(e)
     {
@@ -58,7 +58,7 @@ class ActivityRecommendModel extends ModelBase_1.ModelBase
     }
     SetRedDotStartTimeLatest(e)
     {
-        this.CJy = Number(MathUtils_1.MathUtils.LongToBigInt(e))
+        this.$hS = Number(MathUtils_1.MathUtils.LongToBigInt(e))
     }
     IsPeriodActivity(e)
     {
@@ -196,13 +196,13 @@ class ActivityRecommendModel extends ModelBase_1.ModelBase
     IsEntryFirstClickRedDotShow()
     {
         var e = ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_ActivityRecommend2)?.Get() ?? 0;
-        i = this.CJy;
+        i = this.$hS;
         return e !== i && 0 < i
     }
     MarkEntryFirstClickRead()
     {
         var e;
-        this.CJy <= 0 || (e = ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_ActivityRecommend2))?.Get() !== this.CJy && e?.Set(this.CJy)
+        this.$hS <= 0 || (e = ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_ActivityRecommend2))?.Get() !== this.$hS && e?.Set(this.$hS)
     }
 }
 exports.ActivityRecommendModel = ActivityRecommendModel;

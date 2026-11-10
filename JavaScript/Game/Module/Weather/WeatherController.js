@@ -56,14 +56,14 @@ class WeatherController extends ControllerBase_1.ControllerBase
     }
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(18291, WeatherController.Qko), Net_1.Net.Register(15470; e =>
+        Net_1.Net.Register(21865, WeatherController.Qko), Net_1.Net.Register(22697; e =>
         {
             WeatherController.YPf(e.Ruf)
         })
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(18291), Net_1.Net.UnRegister(15470)
+        Net_1.Net.UnRegister(21865), Net_1.Net.UnRegister(22697)
     }
     static jko()
     {
@@ -72,9 +72,9 @@ class WeatherController extends ControllerBase_1.ControllerBase
     static RequestChangeWeather(e, r)
     {
         var t = new Protocol_1.Aki.Protocol.Ods;
-        t.pjn = e, void 0 !== r && (t.x9n = r), Net_1.Net.Call(25213, t; e =>
+        t.pjn = e, void 0 !== r && (t.x9n = r), Net_1.Net.Call(29890, t; e =>
         {
-            void 0 !== e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && (r === Protocol_1.Aki.Protocol.liv.Proto_ClientSkill ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 104, "AN[切换天气] 触发切换天气失败", ["ErrorCode", e.Q4n]) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21042))
+            void 0 !== e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && (r === Protocol_1.Aki.Protocol.liv.Proto_ClientSkill ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 104, "AN[切换天气] 触发切换天气失败", ["ErrorCode", e.Q4n]) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19397))
         })
     }
     static ChangeCurrentWeather(e, r)
@@ -104,20 +104,20 @@ class WeatherController extends ControllerBase_1.ControllerBase
     {
         var e;
         r = new Protocol_1.Aki.Protocol.Euf;
-        r = await Net_1.Net.CallAsync(18581, r);
-        return !(void 0 === r || (r.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_WeatherCtlAreaDateLocked ? (ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("WeatherControl_DateOccupied"), 1) : r.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_WeatherCtlAreaWeatherLocked ? (e = MathUtils_1.MathUtils.LongToBigInt(r.w5n); e = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(e); e = ModelManager_1.ModelManager.QuestNewModel.GetQuest(e.TreeConfigId); e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e.Name), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("WeatherControl_Occupied", e), 1) : r.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(r.Q4n, 15945, void 0, !0, !1), 1) : (ModelManager_1.ModelManager.WeatherModel?.SetUnlockedWeatherSwitchConfigIdList(r.Tuf), 0)))
+        r = await Net_1.Net.CallAsync(25430, r);
+        return !(void 0 === r || (r.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_WeatherCtlAreaDateLocked ? (ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("WeatherControl_DateOccupied"), 1) : r.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_WeatherCtlAreaWeatherLocked ? (e = MathUtils_1.MathUtils.LongToBigInt(r.w5n); e = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(e); e = ModelManager_1.ModelManager.QuestNewModel.GetQuest(e.TreeConfigId); e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e.Name), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("WeatherControl_Occupied", e), 1) : r.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(r.Q4n, 26543, void 0, !0, !1), 1) : (ModelManager_1.ModelManager.WeatherModel?.SetUnlockedWeatherSwitchConfigIdList(r.Tuf), 0)))
     }
     static async RequestWeatherControlInfoWithoutCheckAsync()
     {
         var e = new Protocol_1.Aki.Protocol.FHf;
-        e = await Net_1.Net.CallAsync(17029, e);
+        e = await Net_1.Net.CallAsync(27924, e);
         return void 0 === e ? (Log_1.Log.CheckError() && Log_1.Log.Error("Weather", 91, "天气控制器请求初始数据失败！！！"), !1) : (ModelManager_1.ModelManager.WeatherModel?.SetUnlockedWeatherSwitchConfigIdList(e.Tuf), !0)
     }
     static async RequestSwitchWeather(e)
     {
         var r = new Protocol_1.Aki.Protocol.Suf;
-        r = (r.Ruf = e, await Net_1.Net.CallAsync(19192, r));
-        r && (r.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(r.Q4n, 27673) : (r = ConfigManager_1.ConfigManager.WeatherModuleConfig.GetWeatherSwitchConfig(e); e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(r.Name), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("WeatherControl_SuccessTips", e)))
+        r = (r.Ruf = e, await Net_1.Net.CallAsync(25604, r));
+        r && (r.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(r.Q4n, 28028) : (r = ConfigManager_1.ConfigManager.WeatherModuleConfig.GetWeatherSwitchConfig(e); e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(r.Name), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("WeatherControl_SuccessTips", e)))
     }
     static rMp()
     {

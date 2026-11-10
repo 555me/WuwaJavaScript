@@ -36,6 +36,10 @@ class PayShopTab
     {
         return this.enable()
     }
+    get NeedShowShowTime()
+    {
+        return this.needshowshowtime()
+    }
     __init(t, s)
     {
         return this.z7 = t;
@@ -75,6 +79,11 @@ class PayShopTab
     {
         var t = this.J7.__offset(this.z7, 14);
         return !t || !!this.J7.readInt8(this.z7 + t)
+    }
+    needshowshowtime()
+    {
+        var t = this.J7.__offset(this.z7, 16);
+        return !!t && !!this.J7.readInt8(this.z7 + t)
     }
 }
 exports.PayShopTab = PayShopTab;

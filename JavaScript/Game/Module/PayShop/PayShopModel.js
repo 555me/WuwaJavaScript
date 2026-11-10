@@ -190,7 +190,7 @@ class PayShopModel extends ModelBase_1.ModelBase
         if (1 === o)
             for (const a of this.GetNeedShowRecommendData()) t.has(a.Id) || t.add(a.Id);
         else
-            for (const i of this.Sny(o)) this.Mny(o, i) && t.add(i.GetTabId());
+            for (const i of this.pay(o)) this.vay(o, i) && t.add(i.GetTabId());
         if (6 === o)
             for (const n of ModelManager_1.ModelManager.PayGiftModel.GetSkinTabList()) t.add(n);
         7 === o && ModelManager_1.ModelManager.WeekCardModel.GetViewModel(1).IsKindOpen() && t.add(PayShopDefine_1.NEW_PLAYER_SHOP_WEEK_CARD_TAB_ID);
@@ -204,7 +204,7 @@ class PayShopModel extends ModelBase_1.ModelBase
             return r !== a ? r - a : e - t
         }), r
     }
-    Sny(e)
+    pay(e)
     {
         var t;
         r = [];
@@ -215,7 +215,7 @@ class PayShopModel extends ModelBase_1.ModelBase
             for (const i of ModelManager_1.ModelManager.PayGiftModel.GetPayShopGoodsList()) i.PayShopId === e && ((t = i.GetGetPayGiftData()) && t.ShowInShop() && t.CanShowInShopTab()) && r.push(i);
         return r
     }
-    Mny(e, t)
+    vay(e, t)
     {
         var r = t.GetTabId();
         if ((7 === e || 3 === e && PayShopDefine_1.giftBagShopSpecialTabList.includes(r)) && !t.CheckGoodIfShow()) return !1;

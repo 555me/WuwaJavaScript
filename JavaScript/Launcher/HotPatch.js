@@ -47,6 +47,7 @@ LauncherAudio_1 = require("./Util/LauncherAudio");
 LauncherDeviceTierLib_1 = require("./Util/LauncherDeviceTierLib");
 LauncherLog_1 = require("./Util/LauncherLog");
 LauncherSerialize_1 = require("./Util/LauncherSerialize");
+LauncherPackageStateLib_1 = require("./Util/LauncherPackageStateLib");
 LauncherStorageLib_1 = require("./Util/LauncherStorageLib");
 NearbyQuitGate_1 = require("./Util/NearbyQuitGate");
 ProcedureUtil_1 = require("./Util/ProcedureUtil");
@@ -88,7 +89,7 @@ class HotPatch
         UE.KismetSystemLibrary.ControlScreensaver(!1), LauncherLog_1.LauncherLog.Info("热更开始");
         HotPatch.State = 1;
         var a = UE.KuroLauncherLibrary.NeedHotPatch();
-        LauncherLog_1.LauncherLog.Info("包的构建类型是否需要执行热更流程", ["needHotPatch", a]), HotPatch.BvS();
+        LauncherLog_1.LauncherLog.Info("包的构建类型是否需要执行热更流程", ["needHotPatch", a]), HotPatch.HUS();
         HotFixManager_1.HotFixManager.ApplyTierChangeHandler = (e, t) =>
         {
             HotPatch.ApplyTierChange(e, t)
@@ -373,10 +374,10 @@ class HotPatch
         t = (t.s_step_id = "clear_patch_resources", HotPatchLogReport_1.HotPatchLogReport.Report(t), ResPackageInfo_1.ResPackageInfo.LauncherInfo.ClearRecord(), ResPackageInfo_1.ResPackageInfo.ResourceInfo.ClearRecord(), ResPackageInfo_1.ResPackageInfo.GetAllLanguageInfos());
         for (const _ of t) _.ClearRecord();
         for ([, e] of ResPackageInfo_1.ResPackageInfo.OptionalDownLoadInfo) e.ClearRecord();
-        LauncherLog_1.LauncherLog.Info("清理全量包,精简包选择记录"), LauncherStorageLib_1.LauncherStorageLib.DeleteDeviceSaved(LauncherStorageLib_1.ELauncherStorageDeviceKey.SelectedMaxOrMinPackType);
+        LauncherLog_1.LauncherLog.Info("清理全量包,精简包选择记录"), LauncherPackageStateLib_1.LauncherPackageStateLib.ClearSavedPackageTypes();
         for (const n of ResPackageInfo_1.ResPackageInfo.GetAllTierableBaseInfos())
             for (const h of n.GetAllTierPackageInfos()) h.ClearRecord();
-        LauncherLog_1.LauncherLog.Info("清理资源档位选择记录"), LauncherStorageLib_1.LauncherStorageLib.DeleteDeviceSaved(LauncherStorageLib_1.ELauncherStorageDeviceKey.ResourceQualityTier), LauncherStorageLib_1.LauncherStorageLib.DeleteDeviceSaved(LauncherStorageLib_1.ELauncherStorageDeviceKey.TargetResourceQualityTier), LauncherStorageLib_1.LauncherStorageLib.DeleteDeviceSavedString(HotPatch.kvS);
+        LauncherLog_1.LauncherLog.Info("清理资源档位选择记录"), LauncherStorageLib_1.LauncherStorageLib.DeleteDeviceSaved(LauncherStorageLib_1.ELauncherStorageDeviceKey.ResourceQualityTier), LauncherStorageLib_1.LauncherStorageLib.DeleteDeviceSaved(LauncherStorageLib_1.ELauncherStorageDeviceKey.TargetResourceQualityTier), LauncherStorageLib_1.LauncherStorageLib.DeleteDeviceSavedString(HotPatch.jUS);
         var t = new HotPatchLogReport_1.HotPatchLog;
         a = (t.s_step_id = "clear_patch_check", new Array);
         o = UE.KuroLauncherLibrary.GameSavedDir() + "Resources/" + UE.KuroLauncherLibrary.GetAppVersion();
@@ -390,15 +391,15 @@ class HotPatch
         o = LauncherSerialize_1.LauncherJson.Stringify(a);
         t.s_step_result = o, HotPatchLogReport_1.HotPatchLogReport.Report(t);
         t = (0, puerts_1.$ref)(void 0);
-        UE.KuroLauncherLibrary.Encrypt(o, t) ? LauncherLog_1.LauncherLog.Info("clear patch!", ["ret", (0, puerts_1.$unref)(t)]) : LauncherLog_1.LauncherLog.Info("clear patch!", ["ret", o]), HotPatch.GvS()
+        UE.KuroLauncherLibrary.Encrypt(o, t) ? LauncherLog_1.LauncherLog.Info("clear patch!", ["ret", (0, puerts_1.$unref)(t)]) : LauncherLog_1.LauncherLog.Info("clear patch!", ["ret", o]), HotPatch.$US()
     }
-    static GvS(e = !0)
+    static $US(e = !0)
     {
         LauncherProcedure_1.LauncherProcedure.Destroy(), cpp_1.UKuroAnimJsSubsystem.UnregisterUpdateAnimInfoFunction(HotPatch.USr), UE.KuroSqliteLibrary.CloseAllConnections(), UE.KuroPrepareStatementLib.CloseAllConnection(), UE.KuroGameBudgetBlueprintDefine.Clear(), HotFixSceneManager_1.HotFixSceneManager.StopHotPatchBgm(), e && UE.KuroLauncherLibrary.WillClearPatchPaks(), UE.GameplayStatics.OpenLevel(HotPatch.RSr, new UE.FName("/Game/Aki/Map/Launch/Bootstrap"))
     }
-    static BvS()
+    static HUS()
     {
-        var t = LauncherStorageLib_1.LauncherStorageLib.GetDeviceSavedString(HotPatch.kvS, "");
+        var t = LauncherStorageLib_1.LauncherStorageLib.GetDeviceSavedString(HotPatch.jUS, "");
         if (t && !(t.length <= 0))
         {
             try
@@ -406,13 +407,13 @@ class HotPatch
                 var e = LauncherSerialize_1.LauncherJson.Parse(t);
                 a = [];
                 for (const o of e) UE.BlueprintPathsLibrary.DirectoryExists(o) && (LauncherLog_1.LauncherLog.Info("补删旧档位目录", ["dir", o]), UE.KuroLauncherLibrary.DeleteDirectory(o), UE.BlueprintPathsLibrary.DirectoryExists(o)) && a.push(o);
-                if (0 < a.length) return LauncherLog_1.LauncherLog.Warn("部分旧档位目录未能删除，保留记录待下次重试", ["count", a.length]), void LauncherStorageLib_1.LauncherStorageLib.SetDeviceSavedString(HotPatch.kvS, LauncherSerialize_1.LauncherJson.Stringify(a))
+                if (0 < a.length) return LauncherLog_1.LauncherLog.Warn("部分旧档位目录未能删除，保留记录待下次重试", ["count", a.length]), void LauncherStorageLib_1.LauncherStorageLib.SetDeviceSavedString(HotPatch.jUS, LauncherSerialize_1.LauncherJson.Stringify(a))
             }
             catch (e)
             {
                 LauncherLog_1.LauncherLog.Error("解析待补删旧档目录记录失败", ["record", t])
             }
-            LauncherStorageLib_1.LauncherStorageLib.DeleteDeviceSavedString(HotPatch.kvS)
+            LauncherStorageLib_1.LauncherStorageLib.DeleteDeviceSavedString(HotPatch.jUS)
         }
     }
     static ApplyTierChange(e, t)
@@ -426,9 +427,9 @@ class HotPatch
             for (const c of i.GetAllTierPackageInfos()) c !== r && (c.ClearRecord(), o.push(...c.DeleteTierLocalFiles()))
         }
         for (const _ of [LauncherDeviceTierLib_1.ETier.SD, LauncherDeviceTierLib_1.ETier.HD, LauncherDeviceTierLib_1.ETier.UHD]) _ !== t && o.push(VideoResUpdate_1.VideoResUpdate.DeleteTierVideoDir(_));
-        0 < o.length && LauncherStorageLib_1.LauncherStorageLib.SetDeviceSavedString(HotPatch.kvS, LauncherSerialize_1.LauncherJson.Stringify(o)), e !== t && HotPatch.ScM(), LauncherStorageLib_1.LauncherStorageLib.SetDeviceSaved(LauncherStorageLib_1.ELauncherStorageDeviceKey.ResourceQualityTier, t), LauncherStorageLib_1.LauncherStorageLib.DeleteDeviceSaved(LauncherStorageLib_1.ELauncherStorageDeviceKey.TargetResourceQualityTier), HotPatch.GvS(!1)
+        0 < o.length && LauncherStorageLib_1.LauncherStorageLib.SetDeviceSavedString(HotPatch.jUS, LauncherSerialize_1.LauncherJson.Stringify(o)), e !== t && HotPatch.zbM(), LauncherStorageLib_1.LauncherStorageLib.SetDeviceSaved(LauncherStorageLib_1.ELauncherStorageDeviceKey.ResourceQualityTier, t), LauncherStorageLib_1.LauncherStorageLib.DeleteDeviceSaved(LauncherStorageLib_1.ELauncherStorageDeviceKey.TargetResourceQualityTier), HotPatch.$US(!1)
     }
-    static ScM()
+    static zbM()
     {
         LauncherStorageLib_1.LauncherStorageLib.GetDeviceSaved(LauncherStorageLib_1.ELauncherStorageDeviceKey.PreDownloadRecord, "") && (LauncherStorageLib_1.LauncherStorageLib.SetDeviceSaved(LauncherStorageLib_1.ELauncherStorageDeviceKey.PreDownloadRecord, ""), LauncherStorageLib_1.LauncherStorageLib.SetDeviceSaved(LauncherStorageLib_1.ELauncherStorageDeviceKey.PreDownloadState, "1"), LauncherLog_1.LauncherLog.Info("切档已重置预下载完成标记，预下载将重新可用"))
     }
@@ -436,5 +437,5 @@ class HotPatch
 HotPatch.xSr = new AppPathMisc_1.AppPathMisc;
 HotPatch.HotFixSceneManager = new HotFixSceneManager_1.HotFixSceneManager;
 HotPatch.KSa = new HotFixGameSettingManager_1.HotFixGameSettingManager;
-HotPatch.kvS = "PendingClearTierDirs";
+HotPatch.jUS = "PendingClearTierDirs";
 //# sourceMappingURL=HotPatch.js.map

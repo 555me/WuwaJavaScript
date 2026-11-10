@@ -59,9 +59,8 @@ exports.getEntityActorLoadModeName = getEntityActorLoadModeName,
 exports.createDefaultDeployConfig = createDefaultDeployConfig,
     function (e)
     {
-        e.LocalDisabled = "LocalDisabled";
-        e.FormalDisabled = "FormalDisabled";
-        e.HideDisabled = "HideDisabled"
+        e.SmartDisabled = "SmartDisabled";
+        e.FormalDisabled = "FormalDisabled"
     }(EActionDisabledType = exports.EActionDisabledType || (exports.EActionDisabledType = {})),
     function (e)
     {

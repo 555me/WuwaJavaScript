@@ -39,9 +39,9 @@ class UidView extends UiViewBase_1.UiViewBase
     {
         let e = "";
         FeatureRestrictionTemplate_1.FeatureRestrictionTemplate.TemplateForPioneerClient.Check() && (e = " " + ConfigManager_1.ConfigManager.TextConfig.GetTextById("BetaVersionTip")), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(0), "FriendMyUid", "" + ModelManager_1.ModelManager.FunctionModel.PlayerId.toString() + e);
-        this.ALy()
+        this.BBy()
     }
-    ALy()
+    BBy()
     {
         var e = ModelManager_1.ModelManager.RecallQuestModel.IsInRecallInstance();
         this.GetItem(1)?.SetUIActive(e)

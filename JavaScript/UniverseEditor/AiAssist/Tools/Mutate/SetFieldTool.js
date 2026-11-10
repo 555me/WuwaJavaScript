@@ -6,24 +6,14 @@ Object.defineProperty(exports, "__esModule",
 exports.SetFieldTool = void 0;
 const IAiSchemeService_1 = require("../../Services/IAiSchemeService");
 AiToolUtils_1 = require("../Shared/AiToolUtils");
-
-function getValidationErrors(e)
-{
-    e = e.Items.filter(e => "error" === e.Level);
-    return {
-        Result: "error",
-        ErrorCount: e.length,
-        WarningCount: 0,
-        Items: e
-    }
-}
+DataPathUtil_1 = require("../Shared/DataPathUtil");
 class SetFieldTool
 {
-    constructor(e, t, i)
+    constructor(e, i, t)
     {
-        this.znS = e;
-        this.asS = t;
-        this.JnS = i;
+        this.KgS = e;
+        this.rfS = i;
+        this.QgS = t;
         this.Definition = {
             Name: "set_field",
             Description: "设置对象字段值",
@@ -41,7 +31,7 @@ class SetFieldTool
                     FieldPath:
                     {
                         Type: "string",
-                        Description: "字段路径"
+                        Description: "字段路径；数组下标前需加点，如 Options.[0].FieldName"
                     },
                     NewValue:
                     {
@@ -58,52 +48,52 @@ class SetFieldTool
             }
         }
     }
-    Execute(e, t)
+    Execute(e, i)
     {
-        var i = String(e.Uid ?? "");
-        r = String(e.FieldPath ?? "");
-        s = this.znS.GetObjectData(i);
-        o = this.znS.GetSchemeType(i);
-        if (!s || !o) return {
+        var t = String(e.Uid ?? "");
+        s = String(e.FieldPath ?? "");
+        r = this.KgS.GetObjectData(t);
+        o = this.KgS.GetSchemeType(t);
+        if (!r || !o) return {
             Success: !1,
             Error:
             {
                 Code: "NOT_FOUND",
-                Message: `对象 ${i} 不存在`
+                Message: `对象 ${t} 不存在`
             }
         };
-        var c = (0, AiToolUtils_1.resolveSchemeLevelId)(i, o);
-        a = (0, AiToolUtils_1.checkObjectByUid)(i, o, s; this.JnS);
-        l = this.JnS.GetFieldValue(
+        var a = (0, AiToolUtils_1.resolveSchemeLevelId)(t, o);
+        c = (0, AiToolUtils_1.checkObjectByUid)(t, o, r; this.QgS);
+        l = this.QgS.GetFieldValue(
         {
-            ObjectUid: i,
+            ObjectUid: t,
             SchemeType: o,
-            Value: s,
-            FieldPath: r,
-            LevelId: c
+            Value: r,
+            FieldPath: s,
+            LevelId: a
         });
-        n = this.asS.CreateSnapshot(i, "set_field:" + r);
-        t.SnapshotStack.push(n);
+        h = this.rfS.CreateSnapshot(t, "set_field:" + s);
+        i.SnapshotStack.push(h);
         try
         {
-            var u = this.JnS.SetFieldValue(
+            var d = this.QgS.SetFieldValue(
             {
-                ObjectUid: i,
+                ObjectUid: t,
                 SchemeType: o,
-                Value: s,
-                FieldPath: r,
+                Value: r,
+                FieldPath: s,
                 NewValue: e.NewValue,
-                LevelId: c
+                LevelId: a
             });
-            d = (this.asS.SaveObject(u, i), (0, AiToolUtils_1.validateObjectAfterChange)(i; this.znS; this.JnS));
-            return (0, AiToolUtils_1.hasNewValidationErrors)(a, d) ? (this.asS.RestoreSnapshot(n),
+            u = (this.rfS.SaveObject(d, t), (0, AiToolUtils_1.validateObjectAfterChange)(t; this.KgS; this.QgS));
+            return (0, AiToolUtils_1.hasNewValidationErrors)(c, u) ? (this.rfS.RestoreSnapshot(h),
             {
                 Success: !1,
                 Error:
                 {
                     Code: "VALIDATION_FAILED",
                     Message: "字段修改后校验失败，已回滚",
-                    Details: getValidationErrors(d)
+                    Details: (0, AiToolUtils_1.getValidationErrors)(u)
                 }
             }) :
             {
@@ -112,25 +102,32 @@ class SetFieldTool
                 {
                     PreviousValue: l,
                     NewValue: e.NewValue,
-                    Validation: d,
-                    SnapshotId: n.OperationId
+                    Validation: u,
+                    SnapshotId: h.OperationId
                 },
                 Metadata:
                 {
                     ExecutionTimeMs: 0,
-                    AffectedObjects: [i]
+                    AffectedObjects: [t]
                 }
             }
         }
         catch (e)
         {
-            return this.asS.RestoreSnapshot(n), e instanceof IAiSchemeService_1.AiFieldPathNotFoundError ?
+            return this.rfS.RestoreSnapshot(h), e instanceof IAiSchemeService_1.AiFieldPathNotFoundError ?
             {
                 Success: !1,
                 Error:
                 {
                     Code: "FIELD_PATH_NOT_FOUND",
-                    Message: e.message
+                    Message: ((i = (0, DataPathUtil_1.normalizeDataPath)(s)) !== s ? this.QgS.TryGetFieldValue(
+                    {
+                        ObjectUid: t,
+                        SchemeType: o,
+                        Value: r,
+                        FieldPath: i,
+                        LevelId: a
+                    }) : void 0)?.Found ? e.message + "。请使用路径: " + i : e.message
                 }
             } : e instanceof IAiSchemeService_1.AiFieldValueTypeError ?
             {

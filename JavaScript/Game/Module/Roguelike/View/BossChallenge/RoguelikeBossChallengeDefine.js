@@ -10,7 +10,7 @@ function convertProtoToBossState(t)
 {
     switch (t)
     {
-        case Protocol_1.Aki.Protocol.gu0.Proto_Completed:
+        case Protocol_1.Aki.Protocol.gu0.IDS:
             return 0;
         case Protocol_1.Aki.Protocol.gu0.Proto_Selectable:
             return 1;

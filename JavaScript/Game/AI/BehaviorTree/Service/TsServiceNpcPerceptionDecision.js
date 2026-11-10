@@ -29,7 +29,7 @@ class TsServiceNpcPerceptionDecision extends UE.BTService_BlueprintBase
                     case Protocol_1.Aki.Protocol.kks.Proto_Monster:
                         r++;
                         break;
-                    case Protocol_1.Aki.Protocol.kks.Proto_Player:
+                    case Protocol_1.Aki.Protocol.kks.zAS:
                         e = n
                 }
             for (const c of o.AiPerception.Allies)

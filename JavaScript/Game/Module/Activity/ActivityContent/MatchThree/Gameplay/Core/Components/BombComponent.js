@@ -10,13 +10,13 @@ class BombComponent
     constructor(e, t)
     {
         this.Pwm = e;
-        this.f5S = t;
+        this.ViM = t;
         this.Caps = 0
     }
     OnCleared(o, e, a, t)
     {
         var r = Math.floor(this.Pwm / 2);
-        s = Math.floor(this.f5S / 2);
+        s = Math.floor(this.ViM / 2);
         o.MarkDetonationPresentation(a);
         for (let t = -r; t <= r; t++)
             for (let e = -s; e <= s; e++) 0 === t && 0 === e || o.RequestClear(new MatchThreeGameplayDefine_1.GridPosition(a.Row + t, a.Col + e), 0, 2, a)

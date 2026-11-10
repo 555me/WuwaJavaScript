@@ -109,7 +109,7 @@ class QtaContextBase
     }
     Sh0(t)
     {
-        var i = this.ExtraParams?.EntityHandle?.Entity?.GetComponent(225);
+        var i = this.ExtraParams?.EntityHandle?.Entity?.GetComponent(227);
         if (i)
         {
             if (0 < this.yh0.length)

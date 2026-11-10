@@ -16,7 +16,7 @@ class LevelConditionCheckPlayerUseSkill extends LevelGeneralBase_1.LevelConditio
             {
                 ParamType: 1
             })?.EntityHandle?.Entity : l) || ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity)) return !1;
-        a = l.GetComponent(44);
+        a = l.GetComponent(45);
         if (!a || !a.CurrentSkill) return !1;
         const n = a.CurrentSkill.SkillId;
         return 0 === e.CheckType ? e.CheckSkills.every(e => n === e.SkillId) : 1 === e.CheckType ? e.CheckSkills.some(e => n === e.SkillId) : !e.CheckSkills.some(e => n === e.SkillId)

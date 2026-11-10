@@ -57,14 +57,14 @@ class PhantomStackUtil
     }
     static GetEchoStackBadgeCountText(t)
     {
-        return t > this.FXS ? "999+" : t.toString()
+        return t > this.udM ? "999+" : t.toString()
     }
     static GetStackBottomText(t, e; a = !1)
     {
-        return 0 < e || a ? `<color=#${this.NXS}>${e}</color>/` + t : t.toString()
+        return 0 < e || a ? `<color=#${this.cdM}>${e}</color>/` + t : t.toString()
     }
-}(exports.PhantomStackUtil = PhantomStackUtil).FXS = 999;
+}(exports.PhantomStackUtil = PhantomStackUtil).udM = 999;
 PhantomStackUtil.EchoGridBgResourceId = "SP_QualityFrmAEcho";
 PhantomStackUtil.NormalGridBgResourceId = "SP_QualityFrmA";
-PhantomStackUtil.NXS = "fcdd42ff";
+PhantomStackUtil.cdM = "fcdd42ff";
 //# sourceMappingURL=PhantomStackUtil.js.map

@@ -17,11 +17,11 @@ class ExploreInteractSearchStrategy extends SceneInteractSearchStrategyDefine_1.
     {
         super(...arguments);
         this.Priority = 50;
-        this.hcS = new SceneInteractBlockChecker_1.SphereTraceBlockChecker(PROFILE_KEY)
+        this.bMS = new SceneInteractBlockChecker_1.SphereTraceBlockChecker(PROFILE_KEY)
     }
     SelectBest(r, c)
     {
-        if (this.JZy(c))
+        if (this.R1S(c))
         {
             var n;
             a = c.CurrentRoleLocation;
@@ -41,18 +41,18 @@ class ExploreInteractSearchStrategy extends SceneInteractSearchStrategyDefine_1.
     }
     Dispose()
     {
-        this.hcS.Dispose()
+        this.bMS.Dispose()
     }
-    JZy(e)
+    R1S(e)
     {
         var e = e.CurrentRoleEntityHandle?.Entity;
-        return !(!e || !(e = e.GetComponent(225)) || e.HasTag(283451623) || !e.HasTag(-1898186757))
+        return !(!e || !(e = e.GetComponent(227)) || e.HasTag(283451623) || !e.HasTag(-1898186757))
     }
     UEf(r, e)
     {
         var t;
         c = r.GetRaycastDestLocation();
-        return !!c && (t = r.UseTwoPhaseBlockCheck(); this.hcS.IsBlocked(c, e, t, (e, t) => r.FilterTraceResult(e, t), t && SceneInteractDebugDraw_1.SceneInteractDebugDraw.Enabled))
+        return !!c && (t = r.UseTwoPhaseBlockCheck(); this.bMS.IsBlocked(c, e, t, (e, t) => r.FilterTraceResult(e, t), t && SceneInteractDebugDraw_1.SceneInteractDebugDraw.Enabled))
     }
 }
 exports.ExploreInteractSearchStrategy = ExploreInteractSearchStrategy;

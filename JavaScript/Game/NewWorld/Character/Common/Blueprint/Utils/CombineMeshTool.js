@@ -115,9 +115,9 @@ class CombineMeshTool
     }
     static dJl(t, i, e; s = 0; o = 1, h)
     {
-        e && e.IsValid() && (t.SetBaseMaterialByIndex(e, i, s); e = UE.KismetSystemLibrary.GetPathName(e); e = this.Fpy(e); this.ZJy(t, i, s + o, e, h))
+        e && e.IsValid() && (t.SetBaseMaterialByIndex(e, i, s); e = UE.KismetSystemLibrary.GetPathName(e); e = this.EEy(e); this.LlS(t, i, s + o, e, h))
     }
-    static Fpy(t)
+    static EEy(t)
     {
         var t = t.split(".");
         i = t[0];
@@ -128,7 +128,7 @@ class CombineMeshTool
         s = [];
         return s.push(i(t)), t.includes("_Seq") && s.push(i(t.split("_Seq").join(""))), /_\d\d$/.test(t) && s.push(i(t.replace(/_\d\d$/, "").split("_Seq").join(""))), /_\d\dHair/.test(t) && s.push(i(t.replace(/_\d\d(?=Hair)/, ""))), s
     }
-    static ZJy(e, s, o, t, h)
+    static LlS(e, s, o, t, h)
     {
         if (h && 0 !== h.Num())
         {

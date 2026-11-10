@@ -2,13 +2,13 @@
 var CharacterActorComponent_1;
 __decorate = this && this.__decorate || function (t, e, i, s)
 {
-    var o;
-    r = arguments.length;
-    h = r < 3 ? e : null === s ? s = Object.getOwnPropertyDescriptor(e, i) : s;
+    var r;
+    o = arguments.length;
+    h = o < 3 ? e : null === s ? s = Object.getOwnPropertyDescriptor(e, i) : s;
     if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) h = Reflect.decorate(t, e, i, s);
     else
-        for (var a = t.length - 1; 0 <= a; a--)(o = t[a]) && (h = (r < 3 ? o(h) : 3 < r ? o(e, i, h) : o(e, i)) || h);
-    return 3 < r && h && Object.defineProperty(e, i, h), h
+        for (var a = t.length - 1; 0 <= a; a--)(r = t[a]) && (h = (o < 3 ? r(h) : 3 < o ? r(e, i, h) : r(e, i)) || h);
+    return 3 < o && h && Object.defineProperty(e, i, h), h
 };
 Object.defineProperty(exports, "__esModule",
 {
@@ -126,7 +126,9 @@ let CharacterActorComponent = CharacterActorComponent_1 = class CharacterActorCo
         super(...arguments);
         this.Oea = void 0;
         this.V2r = Vector_1.Vector.Create(0, 0, 0);
+        this.pZy = 0;
         this.H2r = Rotator_1.Rotator.Create(0, 0, 0);
+        this.vZy = Quat_1.Quat.Create();
         this.j2r = Vector_1.Vector.Create(1, 0, 0);
         this.UseControllerRotation = !1;
         this.NewestInputFacingType = 0;
@@ -208,10 +210,19 @@ this.CreatureDataInternal.GetPbDataId()])
     {
         return this.V2r.ToUeVector()
     }
+    get InputDirectSpace()
+    {
+        return this.pZy
+    }
     get InputRotatorProxy()
     {
         return 2 === this.NewestInputFacingType && (!this.MoveComp || this.MoveComp.IsStandardGravity ? this.H2r.Set(Math.asin(this.j2r.Z) * MathUtils_1.MathUtils.RadToDeg, MathUtils_1.MathUtils.GetAngleByVector2D(this.j2r), 0) : (this.MoveComp.GravityDirect.Multiply(-1, CharacterActorComponent_1.Lz), MathUtils_1.MathUtils.LookRotationForwardFirst(this.j2r, CharacterActorComponent_1.Lz, CharacterActorComponent_1.az), CharacterActorComponent_1.az.Rotator(this.H2r)); this.NewestInputFacingType = 0);
         this.H2r
+    }
+    get InputQuatProxy()
+    {
+        return this.InputRotatorProxy.Quaternion(this.vZy);
+        this.vZy
     }
     get InputFacingProxy()
     {
@@ -231,13 +242,13 @@ this.CreatureDataInternal.GetPbDataId()])
     {
         return this.Oea
     }
-    SetInputDirect(t; e = !1)
+    SetInputDirect(t; e = !1; i = 0)
     {
-        MathUtils_1.MathUtils.IsValidVector(t) ? (CharacterActorComponent_1.Lz.DeepCopy(t); this.MoveComp?.HasInputMoveLimit() && this.MoveComp.GetFixInputMoveDirection(t, CharacterActorComponent_1.Lz), e ? !this.MoveComp || this.MoveComp.IsStandardGravity ? (this.V2r.DeepCopy(CharacterActorComponent_1.Lz); this.V2r.Z = 0) : Vector_1.Vector.VectorPlaneProject(CharacterActorComponent_1.Lz; this.MoveComp.GravityDirect; this.V2r) : this.V2r.DeepCopy(CharacterActorComponent_1.Lz)) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 6, "SetInputDirect has NaN", ["x", t.X], ["y", t.Y], ["z", t.Z])
+        MathUtils_1.MathUtils.IsValidVector(t) ? (this.pZy = i, CharacterActorComponent_1.Lz.DeepCopy(t); this.MoveComp?.HasInputMoveLimit() && this.MoveComp.GetFixInputMoveDirection(t, CharacterActorComponent_1.Lz), e ? !this.MoveComp || this.MoveComp.IsStandardGravity ? (this.V2r.DeepCopy(CharacterActorComponent_1.Lz); this.V2r.Z = 0) : Vector_1.Vector.VectorPlaneProject(CharacterActorComponent_1.Lz; this.MoveComp.GravityDirect; this.V2r) : this.V2r.DeepCopy(CharacterActorComponent_1.Lz)) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 6, "SetInputDirect has NaN", ["x", t.X], ["y", t.Y], ["z", t.Z])
     }
-    SetInputDirectByNumber(t, e, i)
+    SetInputDirectByNumber(t, e, i; s = 0)
     {
-        MathUtils_1.MathUtils.IsValidNumbers(t, e, i) ? (this.V2r.X = t; this.V2r.Y = e; this.V2r.Z = i) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 6, "SetInputDirect has NaN", ["x", t], ["y", e], ["z", i])
+        MathUtils_1.MathUtils.IsValidNumbers(t, e, i) ? (this.pZy = s; this.V2r.X = t; this.V2r.Y = e; this.V2r.Z = i) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 6, "SetInputDirect has NaN", ["x", t], ["y", e], ["z", i])
     }
     SetInputRotator(t)
     {
@@ -291,32 +302,32 @@ this.CreatureData.GetPbDataId()]), !1;
         var s = i;
         t = (s.SetPrimitiveBlueprintTypeName(new UE.FName(this.CreatureDataInternal.EntityPbModelConfigId)); this.SetCamp(s); s.CharacterActorComponent = this; s.SetEntityId(this.Entity.Id), Stats_1.Stat.Enable ? CharacterActorComponent_1.m6("CharacterActorComponent.InitDefaultController") : void 0);
         t = (t?.Start(); this.InitDefaultController(i), t?.Stop(), Stats_1.Stat.Enable ? CharacterActorComponent_1.m6("CharacterActorComponent.InitOther") : void 0);
-        o = (t?.Start(); this.ActorInternal = i; this.ActorInternal.OnDestroyed.Add(this.v9e); this.IsRoleAndCtrlByMe = !1, s.Mesh);
+        r = (t?.Start(); this.ActorInternal = i; this.ActorInternal.OnDestroyed.Add(this.v9e); this.IsRoleAndCtrlByMe = !1, s.Mesh);
         switch (this.EntityType)
         {
-            case Protocol_1.Aki.Protocol.kks.Proto_Player:
+            case Protocol_1.Aki.Protocol.kks.zAS:
                 ModelManager_1.ModelManager.CreatureModel.GetPlayerId() === this.CreatureDataInternal.GetPlayerId() ? (s.RenderType = 0; this.IsRoleAndCtrlByMe = !0) : s.RenderType = 1;
                 break;
-            case Protocol_1.Aki.Protocol.kks.Proto_Npc:
+            case Protocol_1.Aki.Protocol.kks.sDS:
                 s.RenderType = 3;
-                var r = this.Actor.K2_GetComponentsByClass(UE.SkeletalMeshComponent.StaticClass());
-                for (let t = 0; t < r.Num(); t++)
+                var o = this.Actor.K2_GetComponentsByClass(UE.SkeletalMeshComponent.StaticClass());
+                for (let t = 0; t < o.Num(); t++)
                 {
-                    var h = r.Get(t);
+                    var h = o.Get(t);
                     h.SetEnableOverrideSkeletalMeshScreenSizeCullRatio(!0);
                     h.SetSkeletalMeshScreenSizeCullRatio(.001)
                 }
                 break;
             case Protocol_1.Aki.Protocol.kks.Proto_Monster:
-                s.RenderType = 2, ModelManager_1.ModelManager.CreatureModel.GetPlayerId() === this.CreatureDataInternal.GetSummonerPlayerId() && (this.IsSummonsAndCtrlByMe = !0), !o || 0 !== this.CreatureData.GetBaseInfo()?.Category.MonsterMatchType && 611000008 !== this.CreatureData.GetPbDataId() && 611000009 !== this.CreatureData.GetPbDataId() && 611000010 !== this.CreatureData.GetPbDataId() ? o || Log_1.Log.CheckError() && Log_1.Log.Error("Character", 25, "[CharacterActorComponent.OnInit] Monster Actor.Mesh不是SkeletalMeshComponent", ["Name";
+                s.RenderType = 2, ModelManager_1.ModelManager.CreatureModel.GetPlayerId() === this.CreatureDataInternal.GetSummonerPlayerId() && (this.IsSummonsAndCtrlByMe = !0), !r || 0 !== this.CreatureData.GetBaseInfo()?.Category.MonsterMatchType && 611000008 !== this.CreatureData.GetPbDataId() && 611000009 !== this.CreatureData.GetPbDataId() && 611000010 !== this.CreatureData.GetPbDataId() ? r || Log_1.Log.CheckError() && Log_1.Log.Error("Character", 25, "[CharacterActorComponent.OnInit] Monster Actor.Mesh不是SkeletalMeshComponent", ["Name";
 i.GetName()], ["CreatureDataId";
-this.CreatureDataInternal.GetCreatureDataId()], ["ModelId", e]) : (o.SetEnableOverrideSkeletalMeshScreenSizeCullRatio(!0); o.SetSkeletalMeshScreenSizeCullRatio(.004));
+this.CreatureDataInternal.GetCreatureDataId()], ["ModelId", e]) : (r.SetEnableOverrideSkeletalMeshScreenSizeCullRatio(!0); r.SetSkeletalMeshScreenSizeCullRatio(.004));
                 break;
             case Protocol_1.Aki.Protocol.kks.Proto_Vision:
                 s.RenderType = 4, ModelManager_1.ModelManager.CreatureModel.GetPlayerId() === this.CreatureDataInternal.GetSummonerPlayerId() && (this.IsSummonsAndCtrlByMe = !0);
                 break;
             case Protocol_1.Aki.Protocol.kks.Proto_Animal:
-                o ? (o.SetEnableOverrideSkeletalMeshScreenSizeCullRatio(!0); o.SetSkeletalMeshScreenSizeCullRatio(.005)) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 25, "[CharacterActorComponent.OnInit] Animal Actor.Mesh不是SkeletalMeshComponent", ["Name";
+                r ? (r.SetEnableOverrideSkeletalMeshScreenSizeCullRatio(!0); r.SetSkeletalMeshScreenSizeCullRatio(.005)) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 25, "[CharacterActorComponent.OnInit] Animal Actor.Mesh不是SkeletalMeshComponent", ["Name";
 i.GetName()], ["CreatureDataId";
 this.CreatureDataInternal.GetCreatureDataId()], ["ModelId", e]);
                 break;
@@ -338,7 +349,7 @@ this.CreatureDataInternal.GetCreatureDataId()], ["ModelId", e]);
     InitDefaultController(t)
     {
         this.Oea = t.GetController();
-        this.EntityType !== Protocol_1.Aki.Protocol.kks.Proto_Player && this.EntityType !== Protocol_1.Aki.Protocol.kks.Proto_Vision && this.EntityType !== Protocol_1.Aki.Protocol.kks.Proto_Npc ? this.EntityType === Protocol_1.Aki.Protocol.kks.Proto_Animal && this.SetDefaultMovementMode(t) : this.DefaultController ? (this.DefaultController instanceof UE.AIController || Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 58, "Character初始化的默认Controller基类为非AiController", ["CreatureData";
+        this.EntityType !== Protocol_1.Aki.Protocol.kks.zAS && this.EntityType !== Protocol_1.Aki.Protocol.kks.Proto_Vision && this.EntityType !== Protocol_1.Aki.Protocol.kks.sDS ? this.EntityType === Protocol_1.Aki.Protocol.kks.Proto_Animal && this.SetDefaultMovementMode(t) : this.DefaultController ? (this.DefaultController instanceof UE.AIController || Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 58, "Character初始化的默认Controller基类为非AiController", ["CreatureData";
 this.CreatureDataInternal.GetCreatureDataId()], ["ConfigType";
 this.CreatureDataInternal.GetEntityConfigType()], ["PbDataId";
 this.CreatureDataInternal.GetPbDataId()], ["DefaultController";
@@ -358,26 +369,26 @@ this.CreatureDataInternal.GetPbDataId()]); this.DefaultController.Pawn === t && 
     }
     SetActorRotation(t, e; i = !1)
     {
-        return MathUtils_1.MathUtils.IsValidRotator(t) ? (e = super.SetActorRotation(t, e, i); this.CachedActorRotation.DeepCopy(t); this.CachedRotationTime = Time_1.Time.Frame; this.CachedActorRotation.Quaternion(this.CachedActorQuat), e) : (Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 31, "SetActorRotation NaN"), !1)
+        return MathUtils_1.MathUtils.IsValidRotator(t) ? (this.CheckIsForbidSettingLocAndRot(!1, !0, !0, 3); e = super.SetActorRotation(t, e, i); this.CachedActorRotation.DeepCopy(t); this.CachedRotationTime = Time_1.Time.Frame; this.CachedActorRotation.Quaternion(this.CachedActorQuat), e) : (Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 31, "SetActorRotation NaN"), !1)
     }
-    SetActorRotationWithPriority(t, e, i; s = !1; o = !1)
+    SetActorRotationWithPriority(t, e, i; s = !1; r = !1)
     {
-        var r = new FunctionRequestProxy_1.FunctionRequestWithPriority;
-        return r.ModuleName = e;
-        r.Priority = i, !!this.Z2r.DecideCall(r) && (this.ShowDebug && Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 58, "[CharacterActorComponent.SetActorRotationWithPriority] 修改Rotation", ["EntityId";
+        var o = new FunctionRequestProxy_1.FunctionRequestWithPriority;
+        return o.ModuleName = e;
+        o.Priority = i, !!this.Z2r.DecideCall(o) && (this.ShowDebug && Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 58, "[CharacterActorComponent.SetActorRotationWithPriority] 修改Rotation", ["EntityId";
 this.Entity.Id], ["module", e], ["rotation", t], ["oldRotation";
-this.ActorRotationProxy]), s && EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.RequestClearMeshRotationBuffer); this.SetActorRotation(t, e, o), !0)
+this.ActorRotationProxy]), s && EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.RequestClearMeshRotationBuffer); this.SetActorRotation(t, e, r), !0)
     }
-    SetActorLocationAndRotation(t, e, i; s = !1; o = void 0)
+    SetActorLocationAndRotation(t, e, i; s = !1; r = void 0)
     {
-        let r = !1;
+        let o = !1;
         var h;
-        return MathUtils_1.MathUtils.IsValidVector(t) && MathUtils_1.MathUtils.IsValidRotator(e) ? (r = !o || ((h = new FunctionRequestProxy_1.FunctionRequestWithPriority).ModuleName = i; h.Priority = o; this.Z2r.DecideCall(h)) ? super.SetActorLocationAndRotation(t, e, i, s) : super.SetActorLocation(t, i, s); this.ResetTransformCachedTime(); this.OnTeleport(), r) : (Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 31, "SetActorLocationAndRotation NaN"), !1)
+        return MathUtils_1.MathUtils.IsValidVector(t) && MathUtils_1.MathUtils.IsValidRotator(e) ? (o = !r || ((h = new FunctionRequestProxy_1.FunctionRequestWithPriority).ModuleName = i; h.Priority = r; this.Z2r.DecideCall(h)) ? super.SetActorLocationAndRotation(t, e, i, s) : super.SetActorLocation(t, i, s); this.ResetTransformCachedTime(); this.OnTeleport(), o) : (Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 31, "SetActorLocationAndRotation NaN"), !1)
     }
     SetActorTransform(t, e; i = !0; s = void 0)
     {
-        var o;
-        return s && ((o = new FunctionRequestProxy_1.FunctionRequestWithPriority).ModuleName = e; o.Priority = s; this.Z2r.DecideCall(o) || t.SetRotation(this.ActorRotation.Quaternion()));
+        var r;
+        return s && ((r = new FunctionRequestProxy_1.FunctionRequestWithPriority).ModuleName = e; r.Priority = s; this.Z2r.DecideCall(r) || t.SetRotation(this.ActorRotation.Quaternion()));
         super.SetActorTransform(t, e, i)
     }
     SetActorTransformExceptMesh(t, e; i = !0, s)
@@ -391,7 +402,7 @@ this.ActorRotationProxy]), s && EventSystem_1.EventSystem.EmitWithTarget(this.En
         this.ResetTransformCachedTime();
         this.OnTeleport(), t
     }
-    SetActorLocationAndRotationExceptMesh(t, e, i; s = !0, o)
+    SetActorLocationAndRotationExceptMesh(t, e, i; s = !0, r)
     {
         return this.CachedDesiredActorLocation.FromUeVector(t);
         this.IsChangingLocation = !0;
@@ -418,7 +429,7 @@ this.ActorRotationProxy]), s && EventSystem_1.EventSystem.EmitWithTarget(this.En
         super.OnStart(), AoiController_1.AoiController.AddMonsterSizeTag(this.Entity);
         var t;
         e = this.Actor;
-        return this.DebugMovementComp = this.Entity.GetComponent(33), e ? ((t = this.GetBodyTagFromBodyType(this.CreatureData.GetRoleConfig()?.RoleBody)) && this.Entity.GetComponent(225)?.AddTag(t), Info_1.Info.IsBuildShipping || ((t = GlobalData_1.GlobalData.BpFightManager).添加Debug的对象(this.Actor), t.AddDebugEntity(this.Entity.Id, UE.KismetSystemLibrary.GetObjectName(this.Actor))); this.uFr(); e.SetPrimitiveEntityType(RenderConfig_1.RenderConfig.GetEntityRenderPriority(this.IsBoss; this.EntityType)), GlobalData_1.GlobalData.IsPlayInEditor && (t = e.TsCharacterDebugComponent) && (t.DebugCreatureId = this.CreatureDataInternal.GetOwnerId(); t.DebugEntityId = this.Entity.Id); this.cFr(), ModelManager_1.ModelManager.SundryModel.RoleMoveDebugLogOn && this.IsRoleAndCtrlByMe && (e.RootComponent.bKuroMoveDebugLog = !0), CameraController_1.CameraController.LoadCharacterCameraConfig(e.DtCameraConfig), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.FixBornLocation; this.iFr), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 3, "[CharacterActorComponent.OnInit] 加载actor失败。", ["EntityId";
+        return this.DebugMovementComp = this.Entity.GetComponent(33), e ? ((t = this.GetBodyTagFromBodyType(this.CreatureData.GetRoleConfig()?.RoleBody)) && this.Entity.GetComponent(227)?.AddTag(t), Info_1.Info.IsBuildShipping || ((t = GlobalData_1.GlobalData.BpFightManager).添加Debug的对象(this.Actor), t.AddDebugEntity(this.Entity.Id, UE.KismetSystemLibrary.GetObjectName(this.Actor))); this.uFr(); e.SetPrimitiveEntityType(RenderConfig_1.RenderConfig.GetEntityRenderPriority(this.IsBoss; this.EntityType)), GlobalData_1.GlobalData.IsPlayInEditor && (t = e.TsCharacterDebugComponent) && (t.DebugCreatureId = this.CreatureDataInternal.GetOwnerId(); t.DebugEntityId = this.Entity.Id); this.cFr(), ModelManager_1.ModelManager.SundryModel.RoleMoveDebugLogOn && this.IsRoleAndCtrlByMe && (e.RootComponent.bKuroMoveDebugLog = !0), CameraController_1.CameraController.LoadCharacterCameraConfig(e.DtCameraConfig), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.FixBornLocation; this.iFr), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 3, "[CharacterActorComponent.OnInit] 加载actor失败。", ["EntityId";
 this.Entity.Id], ["CreatureDataId";
 this.CreatureDataInternal.GetCreatureDataId()], ["PlayerId";
 this.CreatureDataInternal.GetPlayerId()], ["PbDataId";
@@ -472,12 +483,12 @@ this.CreatureData.GetPbDataId()]), !1)
     }
     OnChangeTimeDilation(t)
     {
-        var e = this.Entity.GetComponent(139)?.CurrentTimeScale ?? 1;
+        var e = this.Entity.GetComponent(140)?.CurrentTimeScale ?? 1;
         this.ActorInternal.CustomTimeDilation = t * e
     }
     dFr()
     {
-        this.ActorInternal ? GameBudgetInterfaceController_1.GameBudgetInterfaceController.IsOpen && (void 0 !== this.Entity.GameBudgetManagedToken ? (cpp_1.FKuroGameBudgetAllocatorInterface.UpdateActor(this.Entity.GameBudgetConfig.GroupName; this.Entity.GameBudgetManagedToken; this.ActorInternal); this.G61()) : (this.Entity.RegisterToGameBudgetController(this.ActorInternal); this.Entity.GetComponent(138)?.RegisterPerceptionEvent()); this.EntityType === Protocol_1.Aki.Protocol.kks.Proto_Player || this.EntityType === Protocol_1.Aki.Protocol.kks.Proto_Vision || this.IsSummonsAndCtrlByMe ? cpp_1.FKuroGameBudgetAllocatorInterface.SetActorCavernMode(this.Entity.GameBudgetConfig.GroupName; this.Entity.GameBudgetManagedToken, 3) : cpp_1.FKuroGameBudgetAllocatorInterface.SetActorCavernMode(this.Entity.GameBudgetConfig.GroupName; this.Entity.GameBudgetManagedToken; this.Entity.IsEncloseSpace ? 2 : 1)) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 25, "[CharacterActorComponent.OnActivate] 没有找到Actor", ["EntityId";
+        this.ActorInternal ? GameBudgetInterfaceController_1.GameBudgetInterfaceController.IsOpen && (void 0 !== this.Entity.GameBudgetManagedToken ? (cpp_1.FKuroGameBudgetAllocatorInterface.UpdateActor(this.Entity.GameBudgetConfig.GroupName; this.Entity.GameBudgetManagedToken; this.ActorInternal); this.G61()) : (this.Entity.RegisterToGameBudgetController(this.ActorInternal); this.Entity.GetComponent(139)?.RegisterPerceptionEvent()); this.EntityType === Protocol_1.Aki.Protocol.kks.zAS || this.EntityType === Protocol_1.Aki.Protocol.kks.Proto_Vision || this.IsSummonsAndCtrlByMe ? cpp_1.FKuroGameBudgetAllocatorInterface.SetActorCavernMode(this.Entity.GameBudgetConfig.GroupName; this.Entity.GameBudgetManagedToken, 3) : cpp_1.FKuroGameBudgetAllocatorInterface.SetActorCavernMode(this.Entity.GameBudgetConfig.GroupName; this.Entity.GameBudgetManagedToken; this.Entity.IsEncloseSpace ? 2 : 1)) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 25, "[CharacterActorComponent.OnActivate] 没有找到Actor", ["EntityId";
 this.Entity.Id], ["CreatureDataId";
 this.CreatureDataInternal.GetCreatureDataId()], ["PlayerId";
 this.CreatureDataInternal.GetPlayerId()], ["PbDataId";
@@ -529,7 +540,7 @@ this.CreatureDataInternal.GetPbDataId()], ["DefaultLandMovementMode";
 this.Actor.CharacterMovement.DefaultLandMovementMode])
         }
     }
-    FixBornLocation(t = "unknown.FixBornLocation"; e = !0; i = void 0; s = !1; o = !1; r = !0)
+    FixBornLocation(t = "unknown.FixBornLocation"; e = !0; i = void 0; s = !1; r = !1; o = !0)
     {
         let h = !1;
         switch (this.Actor.CharacterMovement.MovementMode)
@@ -549,7 +560,7 @@ this.Actor.CharacterMovement.DefaultLandMovementMode])
         return h ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 3, "[CharacterActorComponent.FixBornLocation] 实体地面修正:无需修正", ["CreatureDataId";
 this.CreatureDataInternal.GetCreatureDataId()], ["PbDataId";
 this.CreatureDataInternal.GetPbDataId()], ["MovementMode";
-this.Actor.CharacterMovement.MovementMode], ["Context", t]), !1) : !!(i = this.FixActorLocation(exports.FIX_SPAWN_TRACE_HEIGHT, e, i, t, r, o))[0] && (s ? this.TeleportTo(i[1].ToUeVector(); this.ActorRotationProxy.ToUeRotator(), t) : this.SetActorLocation(i[1].ToUeVector(), t, !1), e && Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 3, "[CharacterActorComponent.FixBornLocation] 实体地面修正:后", ["CreatureDataId";
+this.Actor.CharacterMovement.MovementMode], ["Context", t]), !1) : !!(i = this.FixActorLocation(exports.FIX_SPAWN_TRACE_HEIGHT, e, i, t, o, r))[0] && (s ? this.TeleportTo(i[1].ToUeVector(); this.ActorRotationProxy.ToUeRotator(), t) : this.SetActorLocation(i[1].ToUeVector(), t, !1), e && Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 3, "[CharacterActorComponent.FixBornLocation] 实体地面修正:后", ["CreatureDataId";
 this.CreatureDataInternal.GetCreatureDataId()], ["PbDataId";
 this.CreatureDataInternal.GetPbDataId()], ["K2_GetActorLocation";
 this.Actor.D_K2_GetActorLocation()], ["Context", t]), !0)
@@ -571,7 +582,7 @@ this.Entity.Id]);
     SetActorVelocity(t)
     {
         var e;
-        this.Actor.RootComponent && (MathUtils_1.MathUtils.IsValidVector(t) ? (e = t.ToUeVectorOld(); this.Actor.RootComponent.ComponentVelocity = e; this.Actor.CharacterMovement && (this.Actor.CharacterMovement.Velocity = e); this.CachedActorVelocity.DeepCopy(t); this.Entity.GetComponent(130)?.CacheVelocityInfo("SetActorVelocity"), GravityUtils_1.GravityUtils.GetZnInGravityForActor(this, t) < -1e4 && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 6, "1117317 Bug追踪，设置速度", ["Name";
+        this.Actor.RootComponent && (MathUtils_1.MathUtils.IsValidVector(t) ? (e = t.ToUeVectorOld(); this.Actor.RootComponent.ComponentVelocity = e; this.Actor.CharacterMovement && (this.Actor.CharacterMovement.Velocity = e); this.CachedActorVelocity.DeepCopy(t); this.Entity.GetComponent(131)?.CacheVelocityInfo("SetActorVelocity"), GravityUtils_1.GravityUtils.GetZnInGravityForActor(this, t) < -1e4 && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 6, "1117317 Bug追踪，设置速度", ["Name";
 this.Actor.GetName()], ["Velocity", t])) : Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 6, "Set Invalid Velocity", ["v", t]))
     }
     get IsActorMoveInfoCache()
@@ -605,14 +616,14 @@ this.Actor.GetName()], ["Velocity", t])) : Log_1.Log.CheckError() && Log_1.Log.E
     }
     SetRadiusAndHalfHeight(t, e; i = !0; s = !1)
     {
-        var o = this.HalfHeightInternal;
-        r = this.Radius;
+        var r = this.HalfHeightInternal;
+        o = this.Radius;
         h = this.Actor.CharacterMovement?.MovementMode;
         this.X2r = t === this.DefaultRadius && e === this.DefaultHalfHeight;
         this.RadiusInternal = t;
         this.HalfHeightInternal = e;
         this.Actor.CapsuleComponent.SetCapsuleRadius(t, i);
-        this.Actor.CapsuleComponent.SetCapsuleHalfHeight(e, i), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnCharacterCapsuleChanged; this.Entity, t, e, i), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnCharacterCapsuleChanged; this.Entity, t, e, i), !s || o === e && r === t || 1 !== h && 2 !== h && 0 !== h || (i = Math.min(0, e - o), (s = this.FixActorLocation(i)) && s[0] && (this.SetActorLocation(s[1].ToUeVector(), "修改胶囊体后地面修正", !1), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Entity", 68, "[CharacterActorComponent.SetRadiusAndHalfHeight] 地面修正:后", ["K2_GetActorLocation";
+        this.Actor.CapsuleComponent.SetCapsuleHalfHeight(e, i), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnCharacterCapsuleChanged; this.Entity, t, e, i), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnCharacterCapsuleChanged; this.Entity, t, e, i), !s || r === e && o === t || 1 !== h && 2 !== h && 0 !== h || (i = Math.min(0, e - r), (s = this.FixActorLocation(i)) && s[0] && (this.SetActorLocation(s[1].ToUeVector(), "修改胶囊体后地面修正", !1), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Entity", 68, "[CharacterActorComponent.SetRadiusAndHalfHeight] 地面修正:后", ["K2_GetActorLocation";
 this.Actor.D_K2_GetActorLocation()]))
     }
     ResetCapsuleRadiusAndHeight(e = !1)
@@ -692,7 +703,7 @@ this.Actor.CharacterMovement.MovementMode]) : (e = this.ActorLocationProxy, (i =
         var i;
         this.SetInputDirect(Vector_1.Vector.ZeroVector);
         this.SetInputFacing(this.ActorForwardProxy);
-        this.SetOverrideTurnSpeed(0), Info_1.Info.AxisInputOptimize && ((i = this.Entity.GetComponent(70)) && (i.ClearInputAxis(!1, t), i.InterruptAutoMoving("ActorComp.ClearInput")), e) && ModelManager_1.ModelManager.InputModel?.TemporaryClearAxisValues()
+        this.SetOverrideTurnSpeed(0), Info_1.Info.AxisInputOptimize && ((i = this.Entity.GetComponent(71)) && (i.ClearInputAxis(!1, t), i.InterruptAutoMoving("ActorComp.ClearInput")), e) && ModelManager_1.ModelManager.InputModel?.TemporaryClearAxisValues()
     }
     cFr()
     {
@@ -717,9 +728,9 @@ this.Actor.CharacterMovement.MovementMode]) : (e = this.ActorLocationProxy, (i =
                     for (let t = 0; t < e; t++)
                     {
                         var s;
-                        o = this.Actor.Mesh.GetChildComponent(t);
-                        r = o.GetName();
-                        o.IsA(UE.CapsuleComponent.StaticClass()) || o.IsA(UE.BoxComponent.StaticClass()) ? (s = this.rFr.get(r); this.nFr.set(r, o), s ? (l = !0; o.bGenerateOverlapEvents = !0, s.IsBlockPawn || this.SetPartPassiveCollision(o, !1); this.SetPartCollisionSwitch(r, s.IsBlockPawn, s.IsBulletDetect, s.IsBlockCamera, s.IsActiveOcclusionDither, s.IsIgnoreAllChannel)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 21, "部位缺少配置", ["PartHitEffect路径", _], ["Component Name", r])) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 21, "部位组件不是碰撞体类型", ["Component Name", r])
+                        r = this.Actor.Mesh.GetChildComponent(t);
+                        o = r.GetName();
+                        r.IsA(UE.CapsuleComponent.StaticClass()) || r.IsA(UE.BoxComponent.StaticClass()) ? (s = this.rFr.get(o); this.nFr.set(o, r), s ? (l = !0; r.bGenerateOverlapEvents = !0, s.IsBlockPawn || this.SetPartPassiveCollision(r, !1); this.SetPartCollisionSwitch(o, s.IsBlockPawn, s.IsBulletDetect, s.IsBlockCamera, s.IsActiveOcclusionDither, s.IsIgnoreAllChannel)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 21, "部位缺少配置", ["PartHitEffect路径", _], ["Component Name", o])) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 21, "部位组件不是碰撞体类型", ["Component Name", o])
                     }
                     e = this.sFr.AimParts.Num();
                     this.AimParts.clear();
@@ -771,7 +782,7 @@ this.Actor.GetName()], ["Bone", t]), e.D_K2_GetComponentLocation()
     {
         this.Y2r = !0;
         this.J2r = e;
-        this.IsMoveAutonomousProxy !== t && (this.SetMoveAutonomous(t, i); this.Entity.GetComponent(56)?.ClearOrders())
+        this.IsMoveAutonomousProxy !== t && (this.SetMoveAutonomous(t, i); this.Entity.GetComponent(57)?.ClearOrders())
     }
     ResetMoveControlled(t = "")
     {
@@ -788,8 +799,8 @@ this.Actor.GetName()], ["Bone", t]), e.D_K2_GetComponentLocation()
     {
         CombatLog_1.CombatLog.Info("Control"; this.Entity, "设置移动主控", [e, t]);
         var e = this.Y2r;
-        i = (super.SetMoveAutonomous(t); this.Entity.GetComponent(195));
-        i && (i.MainAnimInstance?.SetStateMachineNetMode(!t), i.SpecialAnimInstance?.SetStateMachineNetMode(!t)), t !== e && (this.IsAutonomousProxy && ((i = this.MoveComp) && (i.StopAllAddMove(); i.SetAddMoveOffset(void 0); i.SetForceSpeed(Vector_1.Vector.ZeroVectorProxy)); this.Entity.GetComponent(76)?.ClearReplaySamples()); this.Entity.GetComponent(56)?.ClearOrders())
+        i = (super.SetMoveAutonomous(t); this.Entity.GetComponent(196));
+        i && (i.MainAnimInstance?.SetStateMachineNetMode(!t), i.SpecialAnimInstance?.SetStateMachineNetMode(!t)), t !== e && (this.IsAutonomousProxy && ((i = this.MoveComp) && (i.StopAllAddMove(); i.SetAddMoveOffset(void 0); i.SetForceSpeed(Vector_1.Vector.ZeroVectorProxy)); this.Entity.GetComponent(77)?.ClearReplaySamples()); this.Entity.GetComponent(57)?.ClearOrders())
     }
     GetMapPartCollision()
     {
@@ -812,10 +823,10 @@ this.Actor.GetName()], ["Bone", t]), e.D_K2_GetComponentLocation()
     {
         return !this.aFr.has(t) || this.aFr.get(t)
     }
-    SetPartCollisionSwitch(t, e, i, s, o; r = !1)
+    SetPartCollisionSwitch(t, e, i, s, r; o = !1)
     {
         var h = this.nFr.get(t);
-        h?.IsValid() ? (this.fFr(h), o ? -1 !== (o = h.ComponentTags.FindIndex(CameraCollision_1.CameraCollision.TagIgnoreOcclusionDither)) && h.ComponentTags.RemoveAt(o) : h.ComponentTags.Add(CameraCollision_1.CameraCollision.TagIgnoreOcclusionDither); this.aFr.set(t, i), r ? h.SetCollisionResponseToAllChannels(0) : ((o = CollisionUtils_1.CollisionUtils.GetCollisionResponseContainer()).Pawn = o.GameTraceChannel5 = o.GameTraceChannel8 = e ? 2 : 1; o.Camera = s ? 2 : 1; o.GameTraceChannel6 = o.GameTraceChannel16 = i ? 1 : 0; h.SetCollisionResponseToChannels(o))) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 21, "碰撞体不存在", ["name", t], ["character name";
+        h?.IsValid() ? (this.fFr(h), r ? -1 !== (r = h.ComponentTags.FindIndex(CameraCollision_1.CameraCollision.TagIgnoreOcclusionDither)) && h.ComponentTags.RemoveAt(r) : h.ComponentTags.Add(CameraCollision_1.CameraCollision.TagIgnoreOcclusionDither); this.aFr.set(t, i), o ? h.SetCollisionResponseToAllChannels(0) : ((r = CollisionUtils_1.CollisionUtils.GetCollisionResponseContainer()).Pawn = r.GameTraceChannel5 = r.GameTraceChannel8 = e ? 2 : 1; r.Camera = s ? 2 : 1; r.GameTraceChannel6 = r.GameTraceChannel16 = i ? 1 : 0; h.SetCollisionResponseToChannels(r))) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 21, "碰撞体不存在", ["name", t], ["character name";
 this.Actor.GetName()])
     }
     GetPartConf(t)
@@ -827,7 +838,7 @@ this.Actor.GetName()])
         var t = this.Entity.GetComponent(0)?.GetEntityType();
         if (Protocol_1.Aki.Protocol.kks.Proto_Monster === t)
         {
-            var e = this.Entity.GetComponent(225);
+            var e = this.Entity.GetComponent(227);
             if (this.LockOnConfig?.IsOpened)
             {
                 CharacterLockOnComponent_1.CharacterLockOnComponent.EnhancedEntityIds.add(this.Entity.Id);
@@ -835,16 +846,16 @@ this.Actor.GetName()])
             }
             t = this.Entity.GetComponent(0)?.GetMonsterComponent()?.InitGasTag;
             if (t && 0 < t.length)
-                for (const o of t)
+                for (const r of t)
                 {
-                    var i = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(o);
+                    var i = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(r);
                     i && e?.AddTag(i)
                 }
         }
     }
     fFr(t)
     {
-        this.EntityType === Protocol_1.Aki.Protocol.kks.Proto_Player || 0 === this.Entity.GetComponent(0)?.GetEntityCamp() ? t.SetCollisionObjectType(QueryTypeDefine_1.KuroCollisionChannel.PawnPlayer) : 1 === this.Entity.GetComponent(0)?.GetEntityCamp() ? t.SetCollisionObjectType(QueryTypeDefine_1.KuroCollisionChannel.PawnMonster) : t.SetCollisionObjectType(QueryTypeDefine_1.KuroCollisionChannel.Pawn)
+        this.EntityType === Protocol_1.Aki.Protocol.kks.zAS || 0 === this.Entity.GetComponent(0)?.GetEntityCamp() ? t.SetCollisionObjectType(QueryTypeDefine_1.KuroCollisionChannel.PawnPlayer) : 1 === this.Entity.GetComponent(0)?.GetEntityCamp() ? t.SetCollisionObjectType(QueryTypeDefine_1.KuroCollisionChannel.PawnMonster) : t.SetCollisionObjectType(QueryTypeDefine_1.KuroCollisionChannel.Pawn)
     }
     SetInitLocation(t)
     {
@@ -857,7 +868,7 @@ this.Actor.GetName()])
     get WanderDirectionType()
     {
         var t;
-        return 3 === this.rDn && (t = this.Entity.GetComponent(196)?.MovementData; this.rDn = t?.WanderDirection ?? 0);
+        return 3 === this.rDn && (t = this.Entity.GetComponent(197)?.MovementData; this.rDn = t?.WanderDirection ?? 0);
         this.rDn
     }
     GetWanderDirection(t, e, i)
@@ -948,7 +959,7 @@ this.Actor.GetName()])
     G61()
     {
         var t, e;
-        GameBudgetInterfaceController_1.GameBudgetInterfaceController.IsOpen && this.Entity.GameBudgetConfig && this.Entity.GameBudgetManagedToken && (t = this.Entity.GetComponent(193)?.IsInFighting; e = !!this.Entity.GetComponent(196)?.BasePlatform, cpp_1.FKuroGameBudgetAllocatorInterface.MarkActorInFighting(this.Entity.GameBudgetConfig.GroupName; this.Entity.GameBudgetManagedToken, t || e))
+        GameBudgetInterfaceController_1.GameBudgetInterfaceController.IsOpen && this.Entity.GameBudgetConfig && this.Entity.GameBudgetManagedToken && (t = this.Entity.GetComponent(194)?.IsInFighting; e = !!this.Entity.GetComponent(197)?.BasePlatform, cpp_1.FKuroGameBudgetAllocatorInterface.MarkActorInFighting(this.Entity.GameBudgetConfig.GroupName; this.Entity.GameBudgetManagedToken, t || e))
     }
     GetSocketTransform(t)
     {
@@ -975,7 +986,7 @@ this.Actor.GetName()])
         this.IsRoleAndCtrlByMe && (this.Actor.Mesh?.SetRenderInKuroXRayPass(e); this.poa?.forEach(t =>
         {
             t?.SetRenderInKuroXRayPass(e)
-        }), CharacterActorComponent_1.uAy !== e) && (CharacterActorComponent_1.uAy = e, UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, e ? "r.KuroXRay.SkipTranslucent 0" : "r.KuroXRay.SkipTranslucent 1"))
+        }), CharacterActorComponent_1.Gqy !== e) && (CharacterActorComponent_1.Gqy = e, UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, e ? "r.KuroXRay.SkipTranslucent 0" : "r.KuroXRay.SkipTranslucent 1"))
     }
     SetActorXRayColor(e)
     {
@@ -1033,9 +1044,9 @@ this.CreatureData.GetPbDataId()]);
             Mode: 1,
             Context: "[CharacterActorComponent.CharacterReady]"
         });
-        var e = this.Entity.GetComponent(53);
+        var e = this.Entity.GetComponent(54);
         e && e.SetLoadCompletePlayer(ModelManager_1.ModelManager.CreatureModel.GetPlayerId());
-        this.EntityType !== Protocol_1.Aki.Protocol.kks.Proto_Player && this.EntityType !== Protocol_1.Aki.Protocol.kks.Proto_Vision || this.SetSceneTrailState(!0);
+        this.EntityType !== Protocol_1.Aki.Protocol.kks.zAS && this.EntityType !== Protocol_1.Aki.Protocol.kks.Proto_Vision || this.SetSceneTrailState(!0);
         this.CFr();
         this.kNn = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CharBornFinished; this.Entity.Id), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.CharBornFinished; this.Entity.Id)
     }
@@ -1067,7 +1078,7 @@ this.CreatureData.GetPbDataId()]);
     }
 };
 CharacterActorComponent.az = Quat_1.Quat.Create();
-CharacterActorComponent.uAy = !1;
+CharacterActorComponent.Gqy = !1;
 CharacterActorComponent.pFr = Stats_1.Stat.Create("OnHitEffectLoaded");
 CharacterActorComponent.d6 = void 0;
 CharacterActorComponent.Lz = Vector_1.Vector.Create();

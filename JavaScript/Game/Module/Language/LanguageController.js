@@ -32,9 +32,9 @@ class LanguageController extends ControllerBase_1.ControllerBase
     static RequestSetLanguage(e)
     {
         var t = new Protocol_1.Aki.Protocol.Gms;
-        t.r9n = e, Net_1.Net.Call(15385, t; e =>
+        t.r9n = e, Net_1.Net.Call(22740, t; e =>
         {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27367)
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23816)
         })
     }
 }(exports.LanguageController = LanguageController).OnLanguageChange = (e, t) =>

@@ -23,11 +23,11 @@ class DangoBrawlActorComponent extends ActivityGameplayComponentBase_1.ActivityG
     {
         super(...arguments);
         this.OC = void 0;
-        this.kPS = void 0;
+        this.l8S = void 0;
         this.vAa = !1;
-        this.GPS = void 0;
-        this.OPS = 0;
-        this.yRM = !1
+        this._8S = void 0;
+        this.u8S = 0;
+        this.iHM = !1
     }
     static get Dependencies()
     {
@@ -39,7 +39,7 @@ class DangoBrawlActorComponent extends ActivityGameplayComponentBase_1.ActivityG
     }
     get IsAnimationReady()
     {
-        return this.yRM
+        return this.iHM
     }
     GetBodyMesh()
     {
@@ -47,16 +47,16 @@ class DangoBrawlActorComponent extends ActivityGameplayComponentBase_1.ActivityG
     }
     GetBornLocationZ()
     {
-        return this.OPS
+        return this.u8S
     }
     GetActorLocationZ()
     {
-        return void 0 !== this.OC ? this.OC.D_K2_GetActorLocation().Z : this.OPS
+        return void 0 !== this.OC ? this.OC.D_K2_GetActorLocation().Z : this.u8S
     }
     GetActorWorldLocation(o = 0)
     {
         var t;
-        return void 0 === this.OC ? new UE.VectorDouble(0, 0; this.OPS + o) : ((t = this.OC.D_K2_GetActorLocation()).Z += o, t)
+        return void 0 === this.OC ? new UE.VectorDouble(0, 0; this.u8S + o) : ((t = this.OC.D_K2_GetActorLocation()).Z += o, t)
     }
     SetActorLocationZ(o)
     {
@@ -81,7 +81,7 @@ class DangoBrawlActorComponent extends ActivityGameplayComponentBase_1.ActivityG
     async SpawnAsync()
     {
         if (this.vAa) return Log_1.Log.CheckError() && Log_1.Log.Error("DangoBrawl", 78, "DangoBrawlActorComponent 已 End，禁止 SpawnAsync"), Promise.resolve();
-        if (void 0 !== this.kPS) return this.kPS.Promise;
+        if (void 0 !== this.l8S) return this.l8S.Promise;
         var o = this.OwnerEntity.CheckGetComponent(DangoBrawlDataComponent_1.DangoBrawlDataComponent);
         if (void 0 === o) return Promise.resolve();
         const t = o.Data.DangoId;
@@ -94,15 +94,15 @@ class DangoBrawlActorComponent extends ActivityGameplayComponentBase_1.ActivityG
         let r;
         r = void 0 !== o ? o.D_GetTransformWithUpdate() : (Log_1.Log.CheckError() && Log_1.Log.Error("DangoBrawl", 78, "DangoBrawlActorComponent 找不到出生点 Actor", ["positionTag", i ? "Born_Player" : "Born_NPC"]), new UE.TransformDouble(new UE.Rotator(0, 0, 0), new UE.VectorDouble(0, 0, 0), new UE.VectorDouble(1, 1, 1)));
         const a = new CustomPromise_1.CustomPromise;
-        return this.kPS = a;
-        this.OPS = r.GetTranslation().Z, e && !e.endsWith("_C") && (e += "_C"), n && !n.endsWith("_C") && (n += "_C"), ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.Class; o =>
+        return this.l8S = a;
+        this.u8S = r.GetTranslation().Z, e && !e.endsWith("_C") && (e += "_C"), n && !n.endsWith("_C") && (n += "_C"), ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.Class; o =>
         {
-            this.vAa ? a.SetResult(void 0) : void 0 === o ? (Log_1.Log.CheckError() && Log_1.Log.Error("DangoBrawl", 78, "DangoBrawlActorComponent 加载蓝图失败", ["actorClassPath", e]); a.SetResult(void 0)) : (this.OC = UE.KuroActorManager.D_SpawnActor(Info_1.Info.World, o, r, 1), void 0 === this.OC ? (Log_1.Log.CheckError() && Log_1.Log.Error("DangoBrawl", 78, "DangoBrawlActorComponent Spawn 失败", ["actorClassPath", e]); a.SetResult(void 0)) : (this.GPS = this.OC.GetComponentByClass(CharRenderingComponent_1.CharRenderingComponent.StaticClass()), void 0 === this.GPS || this.GPS.CheckInit() || this.GPS.Init(7), n ? (AudioSystem_1.AudioSystem.SetRtpcValue("sys_game_3_7_tuanzi_pan", i ? -1 : 1,
+            this.vAa ? a.SetResult(void 0) : void 0 === o ? (Log_1.Log.CheckError() && Log_1.Log.Error("DangoBrawl", 78, "DangoBrawlActorComponent 加载蓝图失败", ["actorClassPath", e]); a.SetResult(void 0)) : (this.OC = UE.KuroActorManager.D_SpawnActor(Info_1.Info.World, o, r, 1), void 0 === this.OC ? (Log_1.Log.CheckError() && Log_1.Log.Error("DangoBrawl", 78, "DangoBrawlActorComponent Spawn 失败", ["actorClassPath", e]); a.SetResult(void 0)) : (this._8S = this.OC.GetComponentByClass(CharRenderingComponent_1.CharRenderingComponent.StaticClass()), void 0 === this._8S || this._8S.CheckInit() || this._8S.Init(7), n ? (AudioSystem_1.AudioSystem.SetRtpcValue("sys_game_3_7_tuanzi_pan", i ? -1 : 1,
             {
                 Actor: this.OC
             }), ResourceSystem_1.ResourceSystem.LoadAsync(n, ue_1.Class; o =>
             {
-                this.vAa || (void 0 === o ? Log_1.Log.CheckError() && Log_1.Log.Error("DangoBrawl", 78, "DangoBrawlActorComponent 加载动画蓝图失败", ["abpPath", n]) : (this.OC?.Mesh?.SetAnimClass(o); o = this.GetAnimInstance(); this.yRM = void 0 !== o));
+                this.vAa || (void 0 === o ? Log_1.Log.CheckError() && Log_1.Log.Error("DangoBrawl", 78, "DangoBrawlActorComponent 加载动画蓝图失败", ["abpPath", n]) : (this.OC?.Mesh?.SetAnimClass(o); o = this.GetAnimInstance(); this.iHM = void 0 !== o));
                 a.SetResult(void 0)
             })) : (Log_1.Log.CheckError() && Log_1.Log.Error("DangoBrawl", 78, "DangoBrawlActorComponent ABpPath 为空，蒙太奇将无法播放", ["dangoId", t]); a.SetResult(void 0))))
         }), a.Promise
@@ -110,7 +110,7 @@ class DangoBrawlActorComponent extends ActivityGameplayComponentBase_1.ActivityG
     OnEnd()
     {
         this.vAa = !0;
-        this.yRM = !1, (this.GPS = void 0) !== this.OC && (this.OC.K2_DestroyActor(); this.OC = void 0)
+        this.iHM = !1, (this._8S = void 0) !== this.OC && (this.OC.K2_DestroyActor(); this.OC = void 0)
     }
 }
 exports.DangoBrawlActorComponent = DangoBrawlActorComponent;

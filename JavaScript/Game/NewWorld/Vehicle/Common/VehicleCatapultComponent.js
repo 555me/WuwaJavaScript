@@ -37,7 +37,7 @@ let VehicleCatapultComponent = VehicleCatapultComponent_1 = class VehicleCatapul
         this.CatapultUnit = void 0;
         this.DisableKey = void 0;
         this.DisableUeMovementKey = void 0;
-        this.YYv = !1;
+        this.rzv = !1;
         this.qmp = !1;
         this.YF0 = !1;
         this.wQ0 = !1;
@@ -49,15 +49,15 @@ let VehicleCatapultComponent = VehicleCatapultComponent_1 = class VehicleCatapul
     }
     static get Dependencies()
     {
-        return [255, 257]
+        return [257, 259]
     }
     get TakeOverMove()
     {
-        return this.YYv
+        return this.rzv
     }
     set TakeOverMove(t)
     {
-        this.YYv !== t && (this.YYv = t; this.Active) && (t ? (void 0 === this.DisableUeMovementKey && (this.DisableUeMovementKey = this.Entity.GetComponent(268)?.Disable("Catapult")); this.MoveComp.SetMotorSubState(3)) : void 0 !== this.DisableUeMovementKey && (this.Entity.GetComponent(268)?.Enable(this.DisableUeMovementKey, "Catapult"); this.DisableUeMovementKey = void 0))
+        this.rzv !== t && (this.rzv = t; this.Active) && (t ? (void 0 === this.DisableUeMovementKey && (this.DisableUeMovementKey = this.Entity.GetComponent(270)?.Disable("Catapult")); this.MoveComp.SetMotorSubState(3)) : void 0 !== this.DisableUeMovementKey && (this.Entity.GetComponent(270)?.Enable(this.DisableUeMovementKey, "Catapult"); this.DisableUeMovementKey = void 0))
     }
     OnInitData()
     {
@@ -65,24 +65,24 @@ let VehicleCatapultComponent = VehicleCatapultComponent_1 = class VehicleCatapul
     }
     OnStart()
     {
-        return this.ActorComp = this.Entity.GetComponent(255);
-        this.MoveComp = this.Entity.GetComponent(257);
-        this.DisableKey = this.Disable("[VehicleCatapult.OnStart] 默认Disable"), "Motorcycle" === this.Entity?.GetComponent(254)?.VehicleType && EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenLeaved; this.OnLeaveVehicleWrapper), !0
+        return this.ActorComp = this.Entity.GetComponent(257);
+        this.MoveComp = this.Entity.GetComponent(259);
+        this.DisableKey = this.Disable("[VehicleCatapult.OnStart] 默认Disable"), "Motorcycle" === this.Entity?.GetComponent(256)?.VehicleType && EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenLeaved; this.OnLeaveVehicleWrapper), !0
     }
     OnEnd()
     {
-        return "Motorcycle" === this.Entity?.GetComponent(254)?.VehicleType && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenLeaved; this.OnLeaveVehicleWrapper), !0
+        return "Motorcycle" === this.Entity?.GetComponent(256)?.VehicleType && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenLeaved; this.OnLeaveVehicleWrapper), !0
     }
     OnEnable()
     {
         super.OnEnable();
         this.MoveComp?.VehicleMovement?.EnableFixFlyMode(!0, 1);
-        this.TakeOverMove && (void 0 === this.DisableUeMovementKey && (this.DisableUeMovementKey = this.Entity.GetComponent(268)?.Disable("Catapult")); this.MoveComp.SetMotorSubState(3))
+        this.TakeOverMove && (void 0 === this.DisableUeMovementKey && (this.DisableUeMovementKey = this.Entity.GetComponent(270)?.Disable("Catapult")); this.MoveComp.SetMotorSubState(3))
     }
     OnDisable(t)
     {
         super.OnDisable(t);
-        this.MoveComp?.VehicleMovement?.EnableFixFlyMode(!1, 1), void 0 !== this.DisableUeMovementKey && (this.Entity.GetComponent(268)?.Enable(this.DisableUeMovementKey, "Catapult"); this.DisableUeMovementKey = void 0)
+        this.MoveComp?.VehicleMovement?.EnableFixFlyMode(!1, 1), void 0 !== this.DisableUeMovementKey && (this.Entity.GetComponent(270)?.Enable(this.DisableUeMovementKey, "Catapult"); this.DisableUeMovementKey = void 0)
     }
     OnTick(t)
     {
@@ -141,6 +141,6 @@ VehicleCatapultComponent.wOv = 12;
 VehicleCatapultComponent.bOv = 5;
 VehicleCatapultComponent.LOv = new UE.LinearColor(1, 1, 0, 1);
 VehicleCatapultComponent.POv = new UE.LinearColor(0, 1, 0, 1);
-VehicleCatapultComponent = VehicleCatapultComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(343)], VehicleCatapultComponent);
+VehicleCatapultComponent = VehicleCatapultComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(345)], VehicleCatapultComponent);
 exports.VehicleCatapultComponent = VehicleCatapultComponent;
 //# sourceMappingURL=VehicleCatapultComponent.js.map

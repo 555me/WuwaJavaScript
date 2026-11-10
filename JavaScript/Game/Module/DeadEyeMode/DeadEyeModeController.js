@@ -236,7 +236,7 @@ class DeadEyeModeController extends ControllerBase_1.ControllerBase
     {
         var o;
         r = Global_1.Global.BaseCharacter.CharacterActorComponent.Entity;
-        return r ? (r = r.GetComponent(250)) && r.VehicleEntity ? (o = r.VehicleEntity.GetComponent(46)) ? (await o.BeginSkillAsync(e), r.VehicleEntity.Id) : (Log_1.Log.CheckError() && Log_1.Log.Error("DeadEye", 19, "PlayMotorSkill.找不到vehicleSkillComponent"), 0) : (Log_1.Log.CheckError() && Log_1.Log.Error("DeadEye", 19, "PlayMotorSkill.找不到载具实体"), 0) : (Log_1.Log.CheckError() && Log_1.Log.Error("DeadEye", 19, "PlayMotorSkill.找不到玩家实体"), 0)
+        return r ? (r = r.GetComponent(252)) && r.VehicleEntity ? (o = r.VehicleEntity.GetComponent(47)) ? (await o.BeginSkillAsync(e), r.VehicleEntity.Id) : (Log_1.Log.CheckError() && Log_1.Log.Error("DeadEye", 19, "PlayMotorSkill.找不到vehicleSkillComponent"), 0) : (Log_1.Log.CheckError() && Log_1.Log.Error("DeadEye", 19, "PlayMotorSkill.找不到载具实体"), 0) : (Log_1.Log.CheckError() && Log_1.Log.Error("DeadEye", 19, "PlayMotorSkill.找不到玩家实体"), 0)
     }
     static gnf(e, o, r)
     {
@@ -244,7 +244,7 @@ class DeadEyeModeController extends ControllerBase_1.ControllerBase
     }
     static Ecm(e, o)
     {
-        var r = (Global_1.Global.BaseCharacter?.GetEntityNoBlueprint())?.GetComponent(225);
+        var r = (Global_1.Global.BaseCharacter?.GetEntityNoBlueprint())?.GetComponent(227);
         r && (o ? r.AddTag(e) : r.RemoveTag(e))
     }
     static dA1(e, o)
@@ -273,7 +273,7 @@ class DeadEyeModeController extends ControllerBase_1.ControllerBase
     static YCC(e)
     {
         var o = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity;
-        o && (o = o.Entity?.GetComponent(250)) && o.VehicleEntity && (o = o.VehicleEntity.GetComponent(284)) && (e ? o.Enable(DeadEyeModeController.zCC, DEAD_EYE_MODE_STRING) : DeadEyeModeController.zCC = o.Disable(DEAD_EYE_MODE_STRING))
+        o && (o = o.Entity?.GetComponent(252)) && o.VehicleEntity && (o = o.VehicleEntity.GetComponent(286)) && (e ? o.Enable(DeadEyeModeController.zCC, DEAD_EYE_MODE_STRING) : DeadEyeModeController.zCC = o.Disable(DEAD_EYE_MODE_STRING))
     }
     static Tcm(e, o, r)
     {
@@ -282,7 +282,7 @@ class DeadEyeModeController extends ControllerBase_1.ControllerBase
             var t = e.Entity;
             if (t?.IsInit)
             {
-                var a = t.GetComponent(216);
+                var a = t.GetComponent(218);
                 if (a && !a.HasTag(-662723379))
                 {
                     t = t.GetComponent(1)?.ActorLocationProxy;
@@ -318,7 +318,7 @@ class DeadEyeModeController extends ControllerBase_1.ControllerBase
         var o;
         r = ModelManager_1.ModelManager.DeadEyeModeModel;
         t = this.XFf();
-        t?.Valid && t.Entity?.Valid && (o = t.Entity.CheckGetComponent(243)) && o.FollowShooterConfig && (await FollowShooterDrone_1.FollowShooterDrone.AsyncStartShootAtTargets(t.Entity.Id, o.FollowShooterConfig, e, r.DeadEyeFollowShooterConfig, ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation); r.DeadEyeFollowShooterConfig = void 0)
+        t?.Valid && t.Entity?.Valid && (o = t.Entity.CheckGetComponent(245)) && o.FollowShooterConfig && (await FollowShooterDrone_1.FollowShooterDrone.AsyncStartShootAtTargets(t.Entity.Id, o.FollowShooterConfig, e, r.DeadEyeFollowShooterConfig, ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation); r.DeadEyeFollowShooterConfig = void 0)
     }
     static fPm(e)
     {
@@ -327,9 +327,9 @@ class DeadEyeModeController extends ControllerBase_1.ControllerBase
             r6n: ModelManager_1.ModelManager.CreatureModel.GetInstanceId(),
             PSs: e
         });
-        Net_1.Net.Call(27253, e; e =>
+        Net_1.Net.Call(15008, e; e =>
         {
-            e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 23822)
+            e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 21965)
         })
     }
     static PlayFilterEffect(e, o)

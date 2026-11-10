@@ -32,7 +32,7 @@ class BulletActionCenter
     constructor()
     {
         this.f5o = void 0;
-        this.mly = void 0
+        this.y_y = void 0
     }
     Init()
     {
@@ -40,14 +40,14 @@ class BulletActionCenter
     }
     Clear()
     {
-        if (this.mly)
+        if (this.y_y)
         {
-            for (const t of this.mly.values()) t.Clear();
-            this.mly = void 0
+            for (const t of this.y_y.values()) t.Clear();
+            this.y_y = void 0
         }
         this.f5o = void 0
     }
-    gly(t, e)
+    S_y(t, e)
     {
         this.f5o = t.f5o.slice();
         for (const l of e)
@@ -59,8 +59,8 @@ class BulletActionCenter
     }
     GetVariant(t)
     {
-        var e = this.mly?.get(t);
-        return e || (this.mly || (this.mly = new Map), (e = new BulletActionCenter).gly(this, t); this.mly.set(t, e)), e
+        var e = this.y_y?.get(t);
+        return e || (this.y_y || (this.y_y = new Map), (e = new BulletActionCenter).S_y(this, t); this.y_y.set(t, e)), e
     }
     LTe()
     {

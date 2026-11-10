@@ -108,7 +108,7 @@ this.zEl], ["IsQteValid", e], ["ViewName", r], ["ItemName", a]), a && ((i = this
         });
         var t = o.Config;
         return t && (t.ExtraConfig.IsBlockFightInput && this.kfc("CommonQteView"); this.PlayQteAudio(t.AudioConfig.AudioEventStart); this.AddExtraEffect(t.ExtraConfig); this.SetQteTimeDilation(t.BaseConfig.TimeDilation));
-        this.CLy(o) && this.pLy("CommonQteView"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CommonQteStart; this.nx.HandleId), !0
+        this.RBy(o) && this.wBy("CommonQteView"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CommonQteStart; this.nx.HandleId), !0
     }
     static StartQteGroup(t; e = void 0; i = void 0; o = 0; s = void 0)
     {
@@ -144,7 +144,7 @@ this.nx?.HandleId], ["QteGroupId", t], ["Source", o]);
         });
         var t = r.GetConfig();
         return t && (t.ExtraConfig.IsBlockFightInput && this.kfc("CommonQteView"); this.PlayQteAudio(t.AudioConfig.AudioEventStart); this.AddExtraEffect(t.ExtraConfig));
-        this.CLy(r) && this.pLy("CommonQteView");
+        this.RBy(r) && this.wBy("CommonQteView");
         this.SetQteTimeDilation(r.GroupConfig.TimeDilation), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CommonQteStart; this.nx.HandleId), !0
     }
     static SetExpiredTimer(t)
@@ -182,9 +182,9 @@ this.nx?.QteId], ["State";
 this.nx?.State]);
         this.nx?.Config && this.nx.IsPendingSuccess() && this.PlayQteAudio(this.nx.Config.AudioConfig.AudioEventPendingSuccess)
     }
-    static CLy(t)
+    static RBy(t)
     {
-        return !t || !this.RTy.has(t.QteId) && t.ShouldShowMouseCursor()
+        return !t || !this.nDy.has(t.QteId) && t.ShouldShowMouseCursor()
     }
     static JEl()
     {
@@ -223,7 +223,7 @@ this.nx?.State]);
         this.Dfc();
         this.RemoveExtraEffect();
         this.Md_();
-        this.vLy();
+        this.LBy();
         this.zEl = !1;
         this.wfc = !1;
         this.yVu = !1;
@@ -417,13 +417,13 @@ this.nx?.HandleId], ["qteIdList", t]);
         this.CommonQteItemMapDebug?.clear();
         this.CommonQteViewMapDebug?.clear()
     }
-    static pLy(t)
+    static wBy(t)
     {
-        void 0 === this.yLy && (this.yLy = t, InputManager_1.InputManager.PauseImmersiveMouseMode("Qte"), InputManager_1.InputManager.AddDynamicShowMouseView(t))
+        void 0 === this.bBy && (this.bBy = t, InputManager_1.InputManager.PauseImmersiveMouseMode("Qte"), InputManager_1.InputManager.AddDynamicShowMouseView(t))
     }
-    static vLy()
+    static LBy()
     {
-        void 0 !== this.yLy && (InputManager_1.InputManager.ResumeImmersiveMouseMode("Qte"), InputManager_1.InputManager.RemoveDynamicShowMouseView(this.yLy); this.yLy = void 0)
+        void 0 !== this.bBy && (InputManager_1.InputManager.ResumeImmersiveMouseMode("Qte"), InputManager_1.InputManager.RemoveDynamicShowMouseView(this.bBy); this.bBy = void 0)
     }
     static kfc(t)
     {
@@ -447,7 +447,7 @@ CommonQteController.wfc = !1;
 CommonQteController.sS1 = new Map;
 CommonQteController.NXu = new Map;
 CommonQteController.fk1 = void 0;
-CommonQteController.yLy = void 0;
+CommonQteController.bBy = void 0;
 CommonQteController.yVu = !1;
 CommonQteController.Aod = 0;
 CommonQteController.wod = void 0;
@@ -458,7 +458,7 @@ CommonQteController.Pod = void 0;
 CommonQteController.CommonQteViewMapDebug = void 0;
 CommonQteController.CommonQteItemMapDebug = void 0;
 CommonQteController.U6v = !1;
-CommonQteController.RTy = new Set([9035003, 9035004, 9035011, 9035012, 9035013, 9035017, 9035018]);
+CommonQteController.nDy = new Set([9035003, 9035004, 9035011, 9035012, 9035013, 9035017, 9035018]);
 CommonQteController.Ilt = () =>
 {
     _a.IsInQte() && _a.nx?.IsActive() && _a.nx?.IsPending() && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 68, "传送状态结束, 尝试恢复Qte时停", ["QteId", _a.nx.QteId]); _a.SetQteTimeDilation(_a.nx.Config.BaseConfig.TimeDilation))

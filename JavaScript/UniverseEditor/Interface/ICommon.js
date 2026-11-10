@@ -139,8 +139,9 @@ exports.countNameMap = {
     }(EGiantResponseType = exports.EGiantResponseType || (exports.EGiantResponseType = {}));
 exports.avgSolarSchoolExpressionAnimationKeys = ["BodyAnimation", "MouthAnimation", "MouthOpenSmallAnimation", "MouthOpenLargeAnimation", "EyeAnimation", "BlinkAnimation"];
 exports.abpAnimSchemeConfig = {
-    [0]: "方案一",
-    1: "方案二"
+    [0]: "默认",
+    1: "方案一",
+    2: "方案二"
 };
 exports.moveStateSchemeConfig = {
     [1]: "走",

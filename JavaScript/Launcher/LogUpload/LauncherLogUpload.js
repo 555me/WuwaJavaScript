@@ -30,7 +30,7 @@ class LauncherLogUpload
     {
         this.hAc = e
     }
-    static KRy(e)
+    static JAy(e)
     {
         switch (e)
         {
@@ -46,15 +46,15 @@ class LauncherLogUpload
                 return ""
         }
     }
-    static QRy(e)
+    static ZAy(e)
     {
-        e.Reason === LauncherUploadDefine_1.ELauncherLogUploadReason.ErrorPopupWithCode ? e.Info ? /^\d+$/.test(e.Info) ? this.XRy = this.KRy(e.Reason) + ("" + e.Info) : (this.XRy = "", LauncherLog_1.LauncherLog.Warn("[LauncherLogUpload] 以错误码弹窗模式上报，但是错误码格式错误（非纯数字）！默认回退成旧版本，不含规则码后缀！")) : (this.XRy = "", LauncherLog_1.LauncherLog.Warn("[LauncherLogUpload] 以错误码弹窗模式上报，但是忘记传错误码！默认回退成旧版本，不含规则码后缀！")) : this.XRy = this.KRy(e.Reason)
+        e.Reason === LauncherUploadDefine_1.ELauncherLogUploadReason.ErrorPopupWithCode ? e.Info ? /^\d+$/.test(e.Info) ? this.eUy = this.JAy(e.Reason) + ("" + e.Info) : (this.eUy = "", LauncherLog_1.LauncherLog.Warn("[LauncherLogUpload] 以错误码弹窗模式上报，但是错误码格式错误（非纯数字）！默认回退成旧版本，不含规则码后缀！")) : (this.eUy = "", LauncherLog_1.LauncherLog.Warn("[LauncherLogUpload] 以错误码弹窗模式上报，但是忘记传错误码！默认回退成旧版本，不含规则码后缀！")) : this.eUy = this.JAy(e.Reason)
     }
     static zvi(e)
     {
         return UE.KuroStaticLibrary.DirectoryExists(e)
     }
-    static Iny()
+    static Say()
     {
         var e = cpp_1.KuroApplication.IniPlatformName();
         switch (e)
@@ -85,14 +85,14 @@ class LauncherLogUpload
         r = `${r.getFullYear()}.${r.getMonth()+1}.${r.getDate()}-${r.getHours()}.${r.getMinutes()}.` + r.getSeconds();
         return "" === this.tMi ? a + r + e + ".zip" : `${this.tMi}-${a}${r}${e}.zip`
     }
-    static Tny(e)
+    static May(e)
     {
         var a = new Date;
-        return "/" + a.getFullYear().toString() + "/" + (a.getMonth() + 1).toString() + "/" + a.getDate().toString() + "/" + this.Iny() + "/" + e
+        return "/" + a.getFullYear().toString() + "/" + (a.getMonth() + 1).toString() + "/" + a.getDate().toString() + "/" + this.Say() + "/" + e
     }
     static SendLog(e, a)
     {
-        this.XRy = "", a && this.QRy(a), UE.KuroTencentCOSLibrary.SendLogToTencentCOS(e)
+        this.eUy = "", a && this.ZAy(a), UE.KuroTencentCOSLibrary.SendLogToTencentCOS(e)
     }
     static eMi()
     {
@@ -116,7 +116,7 @@ LauncherLogUpload.iMi = 20;
 LauncherLogUpload.tMi = "";
 LauncherLogUpload.oMi = "Logs/Sendedlogs.json";
 LauncherLogUpload.rMi = void 0;
-LauncherLogUpload.XRy = "";
+LauncherLogUpload.eUy = "";
 LauncherLogUpload.Jvi = (e, a) =>
 {
     5 !== e && 4 !== e || UE.KuroTencentCOSLibrary.SetIsAutoSend(!1)
@@ -155,10 +155,11 @@ LauncherLogUpload.PreSendFiles = a =>
     var e = UE.KuroLauncherLibrary.GameSavedDir() + _a.oMi;
     UE.KuroStaticLibrary.FileExists(e) && (c = (_ = "", puerts_1.$ref)(""), UE.KuroStaticLibrary.LoadFileToString(c, e); _ = (0, puerts_1.$unref)(c); _a.rMi = JSON.parse(_); _a.rMi.Paths = _a.rMi.Paths.filter(e => t.includes(e))), t.length > _a.iMi && (t.sort(), t.splice(0, t.length - _a.iMi)), 0 < (t = _a.rMi ? t.filter(e => !_a.rMi.Paths.includes(e)) : t).length && (e = /\d{4}.\d{1,2}.\d{1,2}-\d{1,2}.\d{1,2}.\d{1,2}/.exec(t[0])) && 0 < e?.length && (_a.ae = e[0]);
     for (const u of t) r.Add(u);
-    var c = UE.KuroTencentCOSLibrary.IsAutoSendWhenExitRunning();
-    _ = _a.KRy(LauncherUploadDefine_1.ELauncherLogUploadReason.Manual);
-    e = c ? _a.Zvi(_) : _a.Zvi(_a.XRy);
-    c && UE.KuroTencentCOSLibrary.SetIsAutoSend(!1);
-    _a.XRy = "", UE.KuroTencentCOSLibrary.SetFilesToSend(r), UE.KuroTencentCOSLibrary.SetSendLogZipName(e), UE.KuroTencentCOSLibrary.SetCloudPath(_a.Tny(e))
+    var c = UE.KuroTencentCOSLibrary.GetEngineIniPath();
+    _ = (c && UE.KuroStaticLibrary.FileExists(c) && r.Add(c), UE.KuroTencentCOSLibrary.IsAutoSendWhenExitRunning());
+    e = _a.JAy(LauncherUploadDefine_1.ELauncherLogUploadReason.Manual);
+    c = _ ? _a.Zvi(e) : _a.Zvi(_a.eUy);
+    _ && UE.KuroTencentCOSLibrary.SetIsAutoSend(!1);
+    _a.eUy = "", UE.KuroTencentCOSLibrary.SetFilesToSend(r), UE.KuroTencentCOSLibrary.SetSendLogZipName(c), UE.KuroTencentCOSLibrary.SetCloudPath(_a.May(c))
 };
 //# sourceMappingURL=LauncherLogUpload.js.map

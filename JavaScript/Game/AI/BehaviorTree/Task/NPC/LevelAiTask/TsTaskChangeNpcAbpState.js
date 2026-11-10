@@ -26,7 +26,7 @@ class TsTaskChangeNpcAbpState extends TsTaskAbortImmediatelyBase_1.default
         var s = e.AiController;
         if (s)
         {
-            const i = (s.CharActorComp?.Entity)?.GetComponent(206);
+            const i = (s.CharActorComp?.Entity)?.GetComponent(208);
             i ? this.Handle = TimerSystem_1.TimerSystem.Delay(() =>
             {
                 this.Handle = void 0, i.PerformSwitchState(3,

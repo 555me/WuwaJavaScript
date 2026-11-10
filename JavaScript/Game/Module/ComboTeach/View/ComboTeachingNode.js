@@ -106,7 +106,7 @@ class ComboTeachingNode extends AutoAttachItem_1.AutoAttachItem
                                     let t = ActionMap.get(h.split("#")[0]);
                                     var h = {
                                         ActionOrAxisName: t = 15111001 === s.Id && 1 === i ? Info_1.Info.IsInGamepad() ? "UI键盘F手柄A" : "UI左键点击" : t
-                                    }; this.KeyComponent?.RefreshByActionOrAxis(h), e && this.SPe.PlayLevelSequenceByName("AutoLoop"); this.SPe.StopCurrentSequence(!1, !0); this.SPe.PlayLevelSequenceByName("Start"), n && (h = Global_1.Global.BaseCharacter.GetEntityIdNoBlueprint(); h = EntitySystem_1.EntitySystem.Get(h).GetComponent(45).GetSkillInfo(Number(n))) && this.SetSpriteByPath(h.SkillIcon?.AssetPathName?.toString(); this.GetSprite(0), !1, "ComboTeachingView"), s.IconTagText.length > i && "" !== s.IconTagText[i] && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), s.IconTagText[i]), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), s.IconText[i]), LguiUtil_1.LguiUtil.ReplaceWildCard(this.GetText(7)); this.GetSprite(3).SetFillAmount(0); this.GetItem(4)?.SetUIActive(this.Pe.IsShowTag); this.GetSprite(3).SetUIActive(e); this.GetItem(10).SetUIActive(e)
+                                    }; this.KeyComponent?.RefreshByActionOrAxis(h), e && this.SPe.PlayLevelSequenceByName("AutoLoop"); this.SPe.StopCurrentSequence(!1, !0); this.SPe.PlayLevelSequenceByName("Start"), n && (h = Global_1.Global.BaseCharacter.GetEntityIdNoBlueprint(); h = EntitySystem_1.EntitySystem.Get(h).GetComponent(46).GetSkillInfo(Number(n))) && this.SetSpriteByPath(h.SkillIcon?.AssetPathName?.toString(); this.GetSprite(0), !1, "ComboTeachingView"), s.IconTagText.length > i && "" !== s.IconTagText[i] && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), s.IconTagText[i]), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), s.IconText[i]), LguiUtil_1.LguiUtil.ReplaceWildCard(this.GetText(7)); this.GetSprite(3).SetFillAmount(0); this.GetItem(4)?.SetUIActive(this.Pe.IsShowTag); this.GetSprite(3).SetUIActive(e); this.GetItem(10).SetUIActive(e)
                                 }
                             }
                             Refresh()
@@ -209,7 +209,7 @@ class ComboTeachingNode extends AutoAttachItem_1.AutoAttachItem
                             {
                                 var i = this.Pe.SuccessCondition.GetConditionType();
                                 9 !== i && 1 !== i || (i = {
-                                    HitSkillId: t.Attacker.GetComponent(45)?.CurrentSkill?.SkillId ?? 0,
+                                    HitSkillId: t.Attacker.GetComponent(46)?.CurrentSkill?.SkillId ?? 0,
                                     BulletId: t.BulletId
                                 }; this.CheckSuccessDelay(i))
                             }

@@ -4,14 +4,14 @@ Object.defineProperty(exports, "__esModule",
     value: !0
 });
 exports.DeleteFlowListTool = void 0;
-const EditorObject_1 = require("../../../Common/Operation/EditorObject");
+const EditorObjectUid_1 = require("../../../Common/Operation/EditorObjectUid");
 FlowListManager_1 = require("../../../EditorCommon/FlowListManager");
 AiToolUtils_1 = require("../Shared/AiToolUtils");
 class DeleteFlowListTool
 {
     constructor(e, t)
     {
-        this.nsS = e;
+        this.tfS = e;
         this.Definition = {
             Name: "delete_flow_list",
             Description: "删除整个 FlowList 文件（含多语言文本文件）；优先使用 FlowListId，亦可从 Flow/FlowState Uid 推断。",
@@ -39,20 +39,20 @@ class DeleteFlowListTool
                 Description: "删除结果 { Uid, FlowListId }"
             }
         };
-        this.CnS = t ?? FlowListManager_1.FlowListManager.Instance
+        this.dgS = t ?? FlowListManager_1.FlowListManager.Instance
     }
     Execute(e, t)
     {
-        var o = "string" == typeof e.Uid && 0 < e.Uid.length ? e.Uid : void 0;
-        let i = void 0;
-        if (void 0 !== o) i = (0, EditorObject_1.getFlowListIdByUid)(o);
+        var i = "string" == typeof e.Uid && 0 < e.Uid.length ? e.Uid : void 0;
+        let o = void 0;
+        if (void 0 !== i) o = (0, EditorObjectUid_1.getFlowListIdByUid)(i);
         else
         {
-            o = (0, AiToolUtils_1.parseOptionalNumber)(e.FlowListId, "FlowListId");
-            if (o.Error) return o.Error;
-            i = o.Value
+            i = (0, AiToolUtils_1.parseOptionalNumber)(e.FlowListId, "FlowListId");
+            if (i.Error) return i.Error;
+            o = i.Value
         }
-        if (void 0 === i) return {
+        if (void 0 === o) return {
             Success: !1,
             Error:
             {
@@ -60,17 +60,17 @@ class DeleteFlowListTool
                 Message: "需要提供 FlowListId 或可解析的 Uid"
             }
         };
-        if (!this.CnS.GetById(i)) return {
+        if (!this.dgS.GetById(o)) return {
             Success: !1,
             Error:
             {
                 Code: "NOT_FOUND",
-                Message: `流程列表 ${i} 不存在`
+                Message: `流程列表 ${o} 不存在`
             }
         };
         try
         {
-            this.nsS.DeleteFlowList(i)
+            this.tfS.DeleteFlowList(o)
         }
         catch (e)
         {
@@ -83,13 +83,13 @@ class DeleteFlowListTool
                 }
             }
         }
-        e = (0, EditorObject_1.genFlowUid)(i, 0);
+        e = (0, EditorObjectUid_1.genFlowUid)(o, 0);
         return {
             Success: !0,
             Data:
             {
                 Uid: e,
-                FlowListId: i
+                FlowListId: o
             },
             Metadata:
             {

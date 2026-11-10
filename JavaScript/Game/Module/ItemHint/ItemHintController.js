@@ -27,11 +27,11 @@ class ItemHintController extends UiControllerBase_1.UiControllerBase
 {
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(21938; this.HandleItemRewardNotify)
+        Net_1.Net.Register(22096; this.HandleItemRewardNotify)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(21938)
+        Net_1.Net.UnRegister(22096)
     }
     static qgi(e)
     {

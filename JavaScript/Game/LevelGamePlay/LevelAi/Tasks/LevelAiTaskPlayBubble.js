@@ -25,6 +25,7 @@ class LevelAiTaskPlayBubble extends LevelAiTask_1.LevelAiTask
             Flow: r.Flow,
             WaitTime: 0,
             RedDot: !1,
+            IsRangeFollowEntity: r.IsRangeFollowEntity,
             IsAudioOccludedByScene: r.IsAudioOccludedByScene
         };
         const l = new DynamicFlowController_1.DynamicFlowActorInfo;
@@ -44,6 +45,7 @@ class LevelAiTaskPlayBubble extends LevelAiTask_1.LevelAiTask
             EntityIds: [],
             Flow: r.Flow,
             WaitTime: 0,
+            IsRangeFollowEntity: r.IsRangeFollowEntity,
             IsAudioOccludedByScene: r.IsAudioOccludedByScene
         };
         const l = new DynamicFlowController_1.DynamicFlowActorInfo;

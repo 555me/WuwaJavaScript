@@ -19,7 +19,7 @@ class GuQinActivityController extends ActivityControllerBase_1.ActivityControlle
     {
         super(...arguments);
         this.Data = void 0;
-        this.afy = e =>
+        this.xpy = e =>
         {
             if (this.Data)
                 for (const i of this.Data.GetTabDataMap().values())
@@ -46,11 +46,11 @@ class GuQinActivityController extends ActivityControllerBase_1.ActivityControlle
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(21503; this.afy)
+        Net_1.Net.Register(22617; this.xpy)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(21503)
+        Net_1.Net.UnRegister(22617)
     }
     OnAddEvents()
     {
@@ -85,11 +85,11 @@ class GuQinActivityController extends ActivityControllerBase_1.ActivityControlle
     }
     RequestReward(t, i)
     {
-        var e = new Protocol_1.Aki.Protocol.Fgy;
+        var e = new Protocol_1.Aki.Protocol.j0y;
         e.w6n = this.Data.Id;
-        e.B6n = [t.Id], Net_1.Net.Call(26165, e; e =>
+        e.B6n = [t.Id], Net_1.Net.Call(29336, e; e =>
         {
-            e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 26165) : (t.TaskState = Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskTaken, i(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.Data.Id))
+            e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 29336) : (t.TaskState = Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskTaken, i(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.Data.Id))
         })
     }
 }

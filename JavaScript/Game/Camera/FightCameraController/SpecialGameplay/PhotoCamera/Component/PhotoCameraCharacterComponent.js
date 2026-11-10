@@ -40,67 +40,67 @@ let PhotoCameraCharacterComponent = class PhotoCameraCharacterComponent extends 
     {
         super(...arguments);
         this.Nme = Vector_1.Vector.Create();
-        this.$RS = void 0;
-        this.Zly = void 0;
-        this.e1y = 0;
-        this.t1y = 0;
-        this.i1y = Vector_1.Vector.Create();
+        this.pVS = void 0;
+        this.Z_y = void 0;
+        this.euy = 0;
+        this.tuy = 0;
+        this.iuy = Vector_1.Vector.Create();
         this.Lz = Vector_1.Vector.Create();
         this.Kae = new Set;
         this.Qae = new Map;
-        this.DMM = [];
-        this.IRM = void 0
+        this.L3M = [];
+        this.hHM = void 0
     }
     OnInit()
     {
         var t = this.Host.Character;
-        this.Zly = UE.NewObject(UE.TraceSphereElement.StaticClass());
-        this.Zly.bIsSingle = !1;
-        this.Zly.bTraceComplex = !1;
-        this.Zly.bIgnoreSelf = !0;
-        this.Zly.AddObjectTypeQuery(QueryTypeDefine_1.KuroObjectTypeQuery.Pawn);
-        this.Zly.AddObjectTypeQuery(QueryTypeDefine_1.KuroObjectTypeQuery.PawnMonster);
-        this.Zly.AddObjectTypeQuery(QueryTypeDefine_1.KuroObjectTypeQuery.PawnPlayer), t && this.Zly.ActorsToIgnore.Add(t)
+        this.Z_y = UE.NewObject(UE.TraceSphereElement.StaticClass());
+        this.Z_y.bIsSingle = !1;
+        this.Z_y.bTraceComplex = !1;
+        this.Z_y.bIgnoreSelf = !0;
+        this.Z_y.AddObjectTypeQuery(QueryTypeDefine_1.KuroObjectTypeQuery.Pawn);
+        this.Z_y.AddObjectTypeQuery(QueryTypeDefine_1.KuroObjectTypeQuery.PawnMonster);
+        this.Z_y.AddObjectTypeQuery(QueryTypeDefine_1.KuroObjectTypeQuery.PawnPlayer), t && this.Z_y.ActorsToIgnore.Add(t)
     }
     OnModeChangeStart(t, e)
     {
-        this.ilM();
-        this.TRM(this.Host.Character, e)
+        this.RTM();
+        this.lHM(this.Host.Character, e)
     }
     OnModeChangeFinish(t, e)
     {
         this.js1();
-        this.o1y();
+        this.ouy();
         var i = this.Host.Character;
         r = this.Host.CurrentConfig;
-        !(i && i.IsValid() && r) || 0 !== r.Type && 3 !== r.Type ? this.r1y() : this.nEM(i, r)
+        !(i && i.IsValid() && r) || 0 !== r.Type && 3 !== r.Type ? this.ruy() : this.c4M(i, r)
     }
     js1()
     {
         var t = this.Host?.Character;
-        t && t.IsValid() && t.GetEntityNoBlueprint()?.GetComponent(70)?.InterruptAutoMoving("拍照切换模式")
+        t && t.IsValid() && t.GetEntityNoBlueprint()?.GetComponent(71)?.InterruptAutoMoving("拍照切换模式")
     }
     OnCharacterChanged(t)
     {
-        this.r1y();
-        this.o1y();
-        this.TRM(t; this.Host.CurrentMode);
-        this.Zly && (this.Zly.ActorsToIgnore.Empty(), t) && this.Zly.ActorsToIgnore.Add(t)
+        this.ruy();
+        this.ouy();
+        this.lHM(t; this.Host.CurrentMode);
+        this.Z_y && (this.Z_y.ActorsToIgnore.Empty(), t) && this.Z_y.ActorsToIgnore.Add(t)
     }
     OnActivate()
     {
-        this.sEM(!1);
+        this.d4M(!1);
         this.Host.Character?.SetDitherEffect(1, 1)
     }
     OnDeactivate()
     {
-        this.rlM();
-        this.wRM();
-        this.r1y();
-        this.o1y();
-        this.sEM(!0)
+        this.wTM();
+        this._HM();
+        this.ruy();
+        this.ouy();
+        this.d4M(!0)
     }
-    sEM(t)
+    d4M(t)
     {
         this.Host.CameraModel?.FightCamera?.LogicComponent?.SetIsDitherEffectEnable(t)
     }
@@ -108,24 +108,24 @@ let PhotoCameraCharacterComponent = class PhotoCameraCharacterComponent extends 
     {
         var e;
         i = this.Host.Character;
-        i && i.IsValid() && (e = this.Host.CurrentConfig) && (0 === e.Type || 3 === e.Type ? (this.nEM(i, e); this.Zae(e)) : (this.s1y(i, 1); this.o1y()))
+        i && i.IsValid() && (e = this.Host.CurrentConfig) && (0 === e.Type || 3 === e.Type ? (this.c4M(i, e); this.Zae(e)) : (this.suy(i, 1); this.ouy()))
     }
-    nEM(t, e)
+    c4M(t, e)
     {
         this.Nme.FromUeVector(t.D_K2_GetActorLocation());
         var i = this.Host.VirtualCamera;
         r = Vector_1.Vector.Dist(this.Nme, i.WorldLocation);
         a = i.WorldRotation.Pitch;
-        e = this.n1y(e, t, r, a, i.Fov);
-        this.s1y(t, e)
+        e = this.nuy(e, t, r, a, i.Fov);
+        this.suy(t, e)
     }
     OnDestroy()
     {
-        this.r1y();
-        this.o1y();
-        this.Zly && (this.Zly.Dispose(); this.Zly = void 0)
+        this.ruy();
+        this.ouy();
+        this.Z_y && (this.Z_y.Dispose(); this.Z_y = void 0)
     }
-    n1y(t, e, i, r, a)
+    nuy(t, e, i, r, a)
     {
         t = t.MoveConfig;
         let h = 1;
@@ -137,15 +137,15 @@ let PhotoCameraCharacterComponent = class PhotoCameraCharacterComponent extends 
         s = (o < s && (h = Math.min(h, MathUtils_1.MathUtils.RangeClamp(s, o, r, START_DITHER_VALUE, MIN_DITHER))), e.CharacterActorComponent?.HalfHeight ?? 0);
         return h = 0 < s && i > MathUtils_1.MathUtils.KindaSmallNumber && a > MathUtils_1.MathUtils.KindaSmallNumber && (o = Math.atan(s / i) * MathUtils_1.MathUtils.RadToDeg * 2 / a; r = t.HideSizeInFrameRange.X; e = t.HideSizeInFrameRange.Y, r < o) ? Math.min(h, MathUtils_1.MathUtils.RangeClamp(o, r, e, START_DITHER_VALUE, MIN_DITHER)) : h
     }
-    s1y(t, e)
+    suy(t, e)
     {
-        (this.$RS = t).SetDitherEffect(e, 1)
+        (this.pVS = t).SetDitherEffect(e, 1)
     }
-    r1y()
+    ruy()
     {
-        var t = this.$RS;
+        var t = this.pVS;
         t && t.IsValid() && t.SetDitherEffect(1, 1);
-        this.$RS = void 0
+        this.pVS = void 0
     }
     Zae(t)
     {
@@ -160,8 +160,8 @@ let PhotoCameraCharacterComponent = class PhotoCameraCharacterComponent extends 
                 a = Math.min(t.RoleHideDistanceRange.X, t.RoleHideDistanceRange.Y) + HIDE_DISTANCE_OFFSET;
                 t = e.CameraComponent?.AspectRatio ?? 1;
                 t = MathUtils_1.MathUtils.VerticalFovToHorizontally(i.Fov, t);
-                t = (MathUtils_1.MathUtils.IsNearlyEqual(this.e1y, i.Fov) || (this.e1y = i.Fov; t = Math.sin(t / 2 * MathUtils_1.MathUtils.DegToRad) * r * 2; this.t1y = MathUtils_1.MathUtils.GetTriangleCircumradius(r, r, t)); this.Lz.FromUeVector(e.D_GetActorForwardVector()); this.Lz.Normalize(); this.Lz.Multiply(this.t1y; this.Lz), i.WorldLocation.Addition(this.Lz; this.i1y); this.Zly);
-                e = (t.HitResult?.Clear(); t.WorldContextObject = GlobalData_1.GlobalData.World; t.Radius = this.t1y, TraceElementCommon_1.TraceElementCommon.SetStartLocation(t, i.WorldLocation), TraceElementCommon_1.TraceElementCommon.SetEndLocation(t; this.i1y), TraceElementCommon_1.TraceElementCommon.SphereTrace(t, NPC_PROFILE_KEY));
+                t = (MathUtils_1.MathUtils.IsNearlyEqual(this.euy, i.Fov) || (this.euy = i.Fov; t = Math.sin(t / 2 * MathUtils_1.MathUtils.DegToRad) * r * 2; this.tuy = MathUtils_1.MathUtils.GetTriangleCircumradius(r, r, t)); this.Lz.FromUeVector(e.D_GetActorForwardVector()); this.Lz.Normalize(); this.Lz.Multiply(this.tuy; this.Lz), i.WorldLocation.Addition(this.Lz; this.iuy); this.Z_y);
+                e = (t.HitResult?.Clear(); t.WorldContextObject = GlobalData_1.GlobalData.World; t.Radius = this.tuy, TraceElementCommon_1.TraceElementCommon.SetStartLocation(t, i.WorldLocation), TraceElementCommon_1.TraceElementCommon.SetEndLocation(t; this.iuy), TraceElementCommon_1.TraceElementCommon.SphereTrace(t, NPC_PROFILE_KEY));
                 h = t.HitResult.GetHitCount();
                 if (e)
                 {
@@ -176,7 +176,7 @@ let PhotoCameraCharacterComponent = class PhotoCameraCharacterComponent extends 
                 }
             }
         }
-        else this.o1y()
+        else this.ouy()
     }
     ahe(e, i)
     {
@@ -196,21 +196,21 @@ let PhotoCameraCharacterComponent = class PhotoCameraCharacterComponent extends 
     }
     hhe(t)
     {
-        return !!t.GetEntityNoBlueprint()?.GetComponent(225)?.HasTag(-1151151013)
+        return !!t.GetEntityNoBlueprint()?.GetComponent(227)?.HasTag(-1151151013)
     }
     Wx_(t)
     {
         return !!t?.IsValid() && t instanceof TsBaseCharacter_1.default && !!ModelManager_1.ModelManager.CharacterModel.GetHandle(t.GetEntityIdNoBlueprint())?.Valid
     }
-    o1y()
+    ouy()
     {
         for (const t of this.Kae) t?.IsValid() && t.SetDitherEffect(1, 3);
         this.Kae.clear();
         this.Qae.clear()
     }
-    ilM()
+    RTM()
     {
-        this.rlM();
+        this.wTM();
         var e = this.Host.CurrentConfig?.Tags;
         if (e)
         {
@@ -219,28 +219,28 @@ let PhotoCameraCharacterComponent = class PhotoCameraCharacterComponent extends 
             {
                 var r;
                 a = e.Get(t);
-                a && (r = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(a), GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(r) ? this.DMM.includes(r) || (ControllerHolder_1.ControllerHolder.FormationDataController.AddPlayerTag(i, r); this.DMM.push(r)) : Log_1.Log.CheckError() && Log_1.Log.Error("PhotoCamera", 72, "拍照相机模式Tag配置不存在", ["tag", a]))
+                a && (r = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(a), GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(r) ? this.L3M.includes(r) || (ControllerHolder_1.ControllerHolder.FormationDataController.AddPlayerTag(i, r); this.L3M.push(r)) : Log_1.Log.CheckError() && Log_1.Log.Error("PhotoCamera", 72, "拍照相机模式Tag配置不存在", ["tag", a]))
             }
         }
     }
-    rlM()
+    wTM()
     {
-        if (0 !== this.DMM.length)
+        if (0 !== this.L3M.length)
         {
             var t = ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
-            for (const e of this.DMM) ControllerHolder_1.ControllerHolder.FormationDataController.RemovePlayerTag(t, e);
-            this.DMM.length = 0
+            for (const e of this.L3M) ControllerHolder_1.ControllerHolder.FormationDataController.RemovePlayerTag(t, e);
+            this.L3M.length = 0
         }
     }
-    TRM(t, e)
+    lHM(t, e)
     {
         var i, r;
-        this.wRM(), t && void 0 !== e && (i = t.CharacterActorComponent) && (r = i.DefaultRadius, (e = ConfigManager_1.ConfigManager.PhotographConfig.GetModeCollisionRadius(e, r)) !== r) && (this.IRM = t; i.SetRadiusAndHalfHeight(e, i.HalfHeight, !1))
+        this._HM(), t && void 0 !== e && (i = t.CharacterActorComponent) && (r = i.DefaultRadius, (e = ConfigManager_1.ConfigManager.PhotographConfig.GetModeCollisionRadius(e, r)) !== r) && (this.hHM = t; i.SetRadiusAndHalfHeight(e, i.HalfHeight, !1))
     }
-    wRM()
+    _HM()
     {
         var t;
-        this.IRM && (t = this.IRM.IsValid() ? this.IRM.CharacterActorComponent : void 0; this.IRM = void 0, t) && t.SetRadiusAndHalfHeight(t.DefaultRadius, t.HalfHeight, !1)
+        this.hHM && (t = this.hHM.IsValid() ? this.hHM.CharacterActorComponent : void 0; this.hHM = void 0, t) && t.SetRadiusAndHalfHeight(t.DefaultRadius, t.HalfHeight, !1)
     }
 };
 PhotoCameraCharacterComponent = __decorate([(0, PhotoCameraDefine_1.RegisterPhotoCameraComponent)(3)], PhotoCameraCharacterComponent);

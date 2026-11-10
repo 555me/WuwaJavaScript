@@ -1,75 +1,85 @@
 "use strict";
 
-function checkInBox(p, e, o, T)
+function checkInBox(e, o, p, r)
 {
-    const r = (e.X ?? 0) + (p.X ?? 0);
-    t = (e.Y ?? 0) + (p.Y ?? 0);
-    i = (e.Z ?? 0) + (p.Z ?? 0);
-    var e = T.X ?? 0;
-    p = T.Y ?? 0;
-    T = T.Z ?? 0;
-    s = o.X ?? 0;
-    y = o.Y ?? 0;
-    o = o.Z ?? 0;
-    return !(r - e > s || r + e < s || t - p > y || t + p < y || i - T > o || i + T < o)
+    const T = (o.X ?? 0) + (e.X ?? 0);
+    t = (o.Y ?? 0) + (e.Y ?? 0);
+    i = (o.Z ?? 0) + (e.Z ?? 0);
+    var o = r.X ?? 0;
+    e = r.Y ?? 0;
+    r = r.Z ?? 0;
+    s = p.X ?? 0;
+    y = p.Y ?? 0;
+    p = p.Z ?? 0;
+    return !(T - o > s || T + o < s || t - e > y || t + e < y || i - r > p || i + r < p)
 }
 
-function checkInSphere(p, e, o, T)
+function checkInSphere(e, o, p, r)
 {
-    const r = (e.X ?? 0) + (p.X ?? 0);
-    t = (e.Y ?? 0) + (p.Y ?? 0);
-    i = (e.Z ?? 0) + (p.Z ?? 0);
-    e = (o.X ?? 0) - r;
-    p = (o.Y ?? 0) - t;
-    o = (o.Z ?? 0) - i;
-    return !(T * T < e * e + p * p + o * o)
+    const T = (o.X ?? 0) + (e.X ?? 0);
+    t = (o.Y ?? 0) + (e.Y ?? 0);
+    i = (o.Z ?? 0) + (e.Z ?? 0);
+    o = (p.X ?? 0) - T;
+    e = (p.Y ?? 0) - t;
+    p = (p.Z ?? 0) - i;
+    return !(r * r < o * o + e * e + p * p)
 }
-var ETipsActorType, ETipsActorColorType, ETipsActorTransformType;
+var ETipsActorType, ENoiseBubbleColor, ETipsActorColorType, ETipsActorTransformType;
 
-function pickShapeParam(p)
+function pickShapeParam(e)
 {
-    var e = p.Type;
-    e = exports.shapeStructTemplates[e];
-    o = {};
-    for (const T of Object.keys(e)) o[T] = p[T];
-    return o
+    var o = e.Type;
+    o = exports.shapeStructTemplates[o];
+    p = {};
+    for (const r of Object.keys(o)) p[r] = e[r];
+    return p
 }
 Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-exports.pickShapeParam = exports.shapeStructTemplates = exports.ETipsActorTransformType = exports.ETipsActorColorType = exports.ETipsActorType = exports.checkInSphere = exports.checkInBox = void 0;
+exports.pickShapeParam = exports.shapeStructTemplates = exports.ETipsActorTransformType = exports.ETipsActorColorType = exports.ENoiseBubbleColor = exports.ETipsActorType = exports.checkInSphere = exports.checkInBox = void 0;
 exports.checkInBox = checkInBox;
 exports.checkInSphere = checkInSphere,
-    function (p)
+    function (e)
     {
-        p[p.Sphere = 0] = "Sphere";
-        p[p.Box = 1] = "Box";
-        p[p.Cylinder = 2] = "Cylinder";
-        p[p.CylinderSector = 3] = "CylinderSector";
-        p[p.HollowCylinder = 4] = "HollowCylinder";
-        p[p.HollowSphere = 5] = "HollowSphere";
-        p[p.Cone = 6] = "Cone";
-        p[p.Sector = 7] = "Sector";
-        p[p.TargetPoint = 8] = "TargetPoint";
-        p[p.Laser = 9] = "Laser";
-        p[p.Spline = 10] = "Spline";
-        p[p.SplineEffect = 11] = "SplineEffect";
-        p[p.Track = 12] = "Track";
-        p[p.BottomAlignSemiBox = 13] = "BottomAlignSemiBox";
-        p[p.GraphPoint = 14] = "GraphPoint";
-        p[p.GraphLine = 15] = "GraphLine";
-        p[p.Spotlight = 16] = "Spotlight"
+        e[e.Sphere = 0] = "Sphere";
+        e[e.Box = 1] = "Box";
+        e[e.Cylinder = 2] = "Cylinder";
+        e[e.CylinderSector = 3] = "CylinderSector";
+        e[e.HollowCylinder = 4] = "HollowCylinder";
+        e[e.HollowSphere = 5] = "HollowSphere";
+        e[e.Cone = 6] = "Cone";
+        e[e.Sector = 7] = "Sector";
+        e[e.TargetPoint = 8] = "TargetPoint";
+        e[e.Laser = 9] = "Laser";
+        e[e.Spline = 10] = "Spline";
+        e[e.SplineEffect = 11] = "SplineEffect";
+        e[e.Track = 12] = "Track";
+        e[e.BottomAlignSemiBox = 13] = "BottomAlignSemiBox";
+        e[e.GraphPoint = 14] = "GraphPoint";
+        e[e.GraphLine = 15] = "GraphLine";
+        e[e.Spotlight = 16] = "Spotlight";
+        e[e.NoiseBubble = 17] = "NoiseBubble"
     }(ETipsActorType = exports.ETipsActorType || (exports.ETipsActorType = {})),
-    function (p)
+    function (e)
     {
-        p[p.Inner = 0] = "Inner";
-        p[p.Outer = 1] = "Outer"
+        e.Green = "Green";
+        e.Red = "Red";
+        e.Purple = "Purple";
+        e.Blue = "Blue";
+        e.Black = "Black";
+        e.Golden = "Golden"
+    }(ENoiseBubbleColor = exports.ENoiseBubbleColor || (exports.ENoiseBubbleColor = {})),
+    function (e)
+    {
+        e[e.Inner = 0] = "Inner";
+        e[e.Outer = 1] = "Outer"
     }(ETipsActorColorType = exports.ETipsActorColorType || (exports.ETipsActorColorType = {})),
-    function (p)
+    function (e)
     {
-        p[p.Absolute = 0] = "Absolute";
-        p[p.Relative = 1] = "Relative"
+        e[e.Absolute = 0] = "Absolute";
+        e[e.Relative = 1] = "Relative"
     }(ETipsActorTransformType = exports.ETipsActorTransformType || (exports.ETipsActorTransformType = {}));
 exports.shapeStructTemplates = {
     [ETipsActorType.Box]:
@@ -196,6 +206,11 @@ exports.shapeStructTemplates = {
         },
         Thickness: .1,
         Type: ETipsActorType.GraphLine
+    },
+    [ETipsActorType.NoiseBubble]:
+    {
+        Color: ENoiseBubbleColor.Green,
+        Type: ETipsActorType.NoiseBubble
     }
 };
 exports.pickShapeParam = pickShapeParam;

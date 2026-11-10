@@ -13,14 +13,14 @@ class GiantActivityData extends ActivityData_1.ActivityBaseData
     PhraseEx(t)
     {
         var i;
-        t = t.g$y;
-        void 0 !== t && void 0 !== (i = ModelManager_1.ModelManager.GiantModel) && (i.SetActivityId(this.Id); i.SetGotRewardIds(t.C$y); i.SetInteractedNodeIds(t.hKy); i.SetTotalStableValue(t.f$y))
+        t = t.XeS;
+        void 0 !== t && void 0 !== (i = ModelManager_1.ModelManager.GiantModel) && (i.SetActivityId(this.Id); i.SetGotRewardIds(t.JeS); i.SetInteractedNodeIds(t.BrS); i.SetTotalStableValue(t.zeS))
     }
     GetExDataRedPointShowState()
     {
         if (!this.GetPreGuideQuestFinishState()) return !1;
         if (void 0 === ModelManager_1.ModelManager.GiantModel) return !1;
-        for (const t of [Protocol_1.Aki.Protocol.VMy.Proto_Fire, Protocol_1.Aki.Protocol.VMy.Proto_Water, Protocol_1.Aki.Protocol.VMy.Proto_Wood])
+        for (const t of [Protocol_1.Aki.Protocol.Eby.Proto_Fire, Protocol_1.Aki.Protocol.Eby.Proto_Water, Protocol_1.Aki.Protocol.Eby.Proto_Wood])
             if (GiantConfig_1.GiantConfig.CanEcoLevelUp(t) || GiantConfig_1.GiantConfig.HasNewAccessForEco(t)) return !0;
         return GiantConfig_1.GiantConfig.HasClaimableNode() || GiantConfig_1.GiantConfig.HasUnreadActivatedNode()
     }

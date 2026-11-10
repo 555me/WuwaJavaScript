@@ -170,7 +170,7 @@ class MonsterCursorHandle extends HudUnitHandleBase_1.HudUnitHandleBase
     Wri(t)
     {
         var t = this.HudEntitySet.Add(t);
-        s = (t.SetComponent(0); t.SetComponent(1); t.SetComponent(225), t.ListenForTagCountChanged(-1371021686; this.Yri); t.GetMonsterMatchType());
+        s = (t.SetComponent(0); t.SetComponent(1); t.SetComponent(227), t.ListenForTagCountChanged(-1371021686; this.Yri); t.GetMonsterMatchType());
         let e = this.Bri.get(s);
         e || (e = new Set; this.Bri.set(s, e)), e.add(t)
     }
@@ -182,14 +182,14 @@ class MonsterCursorHandle extends HudUnitHandleBase_1.HudUnitHandleBase
     }
     RefreshPlayerEntityTag(t)
     {
-        t = t.Entity.GetComponent(225);
+        t = t.Entity.GetComponent(227);
         this.IsPlayerEnterFight = t.HasTag(1996802261);
         this.HasHideCursorTag = t.HasTag(-92344892)
     }
     ListenPlayerEntityTag(t)
     {
         this.RemoveTagTask();
-        t = t.Entity.GetComponent(225);
+        t = t.Entity.GetComponent(227);
         this.EnterFightTask = t.ListenForTagAddOrRemove(1996802261; this.OnPlayerEnterFight, MonsterCursorHandle.ListenTagStat);
         this.HideCursorTask = t.ListenForTagAddOrRemove(-92344892; this.nip, MonsterCursorHandle.ListenTagStat)
     }

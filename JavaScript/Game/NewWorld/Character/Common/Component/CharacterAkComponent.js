@@ -39,7 +39,7 @@ DEBUG_SEG = 12;
 ROLE_MOVE_GROUP = "role_move";
 ENVIRONMENT_AUDIO_UPDATE_INTERVAL = 500;
 ENVIRONMENT_AUDIO_UPDATE_DIST_SQUARED = 4;
-AUDIO_ENTITY_TYPE_VOLUME_CONTROL = new Map([[Protocol_1.Aki.Protocol.kks.Proto_Animal, "entity_type_volume_control_animal"], [Protocol_1.Aki.Protocol.kks.Proto_Custom, "entity_type_volume_control_custom_other"], [Protocol_1.Aki.Protocol.kks.Proto_Monster, "entity_type_volume_control_monster"], [Protocol_1.Aki.Protocol.kks.Proto_Npc, "entity_type_volume_control_npc"], [Protocol_1.Aki.Protocol.kks.Proto_Player, "entity_type_volume_control_player_role"], [Protocol_1.Aki.Protocol.kks.Proto_SceneItem, "entity_type_volume_control_scene_item"], [Protocol_1.Aki.Protocol.kks.Proto_Vision, "entity_type_volume_control_vision"]]);
+AUDIO_ENTITY_TYPE_VOLUME_CONTROL = new Map([[Protocol_1.Aki.Protocol.kks.Proto_Animal, "entity_type_volume_control_animal"], [Protocol_1.Aki.Protocol.kks.Proto_Custom, "entity_type_volume_control_custom_other"], [Protocol_1.Aki.Protocol.kks.Proto_Monster, "entity_type_volume_control_monster"], [Protocol_1.Aki.Protocol.kks.sDS, "entity_type_volume_control_npc"], [Protocol_1.Aki.Protocol.kks.zAS, "entity_type_volume_control_player_role"], [Protocol_1.Aki.Protocol.kks.Proto_SceneItem, "entity_type_volume_control_scene_item"], [Protocol_1.Aki.Protocol.kks.Proto_Vision, "entity_type_volume_control_vision"]]);
 class AkComponentStatic
 {
     static Load()
@@ -82,7 +82,7 @@ let CharacterAkComponent = class CharacterAkComponent extends EntityComponent_1.
         }
         OnStart()
         {
-            return this.Ovr = this.Entity.GetComponent(0), !(!this.Ovr || (this.Hte = this.Entity.GetComponent(3), !this.Hte?.Actor) || (this.Gce = this.Entity.GetComponent(50), !this.Gce) || (this.jFr = !1; this.VFr = !0, AkComponentStatic.Load(); this.DynamicConditionProxy.Init(this.Hte; this.AkComponentConfig), 0))
+            return this.Ovr = this.Entity.GetComponent(0), !(!this.Ovr || (this.Hte = this.Entity.GetComponent(3), !this.Hte?.Actor) || (this.Gce = this.Entity.GetComponent(51), !this.Gce) || (this.jFr = !1; this.VFr = !0, AkComponentStatic.Load(); this.DynamicConditionProxy.Init(this.Hte; this.AkComponentConfig), 0))
         }
         OnTick(t)
         {
@@ -92,9 +92,9 @@ let CharacterAkComponent = class CharacterAkComponent extends EntityComponent_1.
         OnActivate()
         {
             var t;
-            this.IsRole = this.Ovr?.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Player;
-            this.IsP1 = !1, (this.IsRole && this.Hte?.IsAutonomousProxy || this.Ovr?.IsConcomitantEntity && (t = this.Ovr.GetSummonerId(); t = ModelManager_1.ModelManager.CreatureModel?.GetEntityId(t)) && EntitySystem_1.EntitySystem.GetComponent(t, 55)?.IsP1) && (this.IsP1 = !0);
-            this.IsRole && (this.Lie = this.Entity.GetComponent(225); this.IsP1) && (this.WFr = new FoleySynthController_1.FoleySynthController(this.Hte, this; this.Lie); this.WFr.Init(this.HFr));
+            this.IsRole = this.Ovr?.GetEntityType() === Protocol_1.Aki.Protocol.kks.zAS;
+            this.IsP1 = !1, (this.IsRole && this.Hte?.IsAutonomousProxy || this.Ovr?.IsConcomitantEntity && (t = this.Ovr.GetSummonerId(); t = ModelManager_1.ModelManager.CreatureModel?.GetEntityId(t)) && EntitySystem_1.EntitySystem.GetComponent(t, 56)?.IsP1) && (this.IsP1 = !0);
+            this.IsRole && (this.Lie = this.Entity.GetComponent(227); this.IsP1) && (this.WFr = new FoleySynthController_1.FoleySynthController(this.Hte, this; this.Lie); this.WFr.Init(this.HFr));
             this.YFr()
         }
         YFr()
@@ -209,7 +209,7 @@ r.GetName()], ["AttachSocketName:", r.AttachSocketName])
                 let e = void 0;
                 (e = this.VFr && (e = t.GetComponentByClass(UE.AkComponent.StaticClass()); this.VFr = !1, e) || t.AddComponentByClass(UE.AkComponent.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !1)).K2_AttachToComponent(this.Hte.Actor.Mesh, o, 2, 2, 1, !0);
                 t = this.Ovr?.GetEntityType();
-                return t !== Protocol_1.Aki.Protocol.kks.Proto_Npc && t !== Protocol_1.Aki.Protocol.kks.Proto_Monster || (e.bEnableOcclusion = !0);
+                return t !== Protocol_1.Aki.Protocol.kks.sDS && t !== Protocol_1.Aki.Protocol.kks.Proto_Monster || (e.bEnableOcclusion = !0);
                 this.YFr();
                 this.DynamicConditionProxy.Init(this.Hte; this.AkComponentConfig);
                 this.JFr(), e
@@ -225,9 +225,9 @@ r.GetName()], ["AttachSocketName:", r.AttachSocketName])
             static SetGlobalCharacterFoleySynthFileDebug(t, o)
             {
                 var e;
-                Global_1.Global.BaseCharacter && (e = Global_1.Global.BaseCharacter.CharacterActorComponent.Entity.GetComponent(55)) && (0 < o?.length ? e.SetFoleySynthFileDebug(t, o) : e.SetDebug(t))
+                Global_1.Global.BaseCharacter && (e = Global_1.Global.BaseCharacter.CharacterActorComponent.Entity.GetComponent(56)) && (0 < o?.length ? e.SetFoleySynthFileDebug(t, o) : e.SetDebug(t))
             }
         };
-        CharacterAkComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(55)], CharacterAkComponent);
+        CharacterAkComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(56)], CharacterAkComponent);
         exports.CharacterAkComponent = CharacterAkComponent;
         //# sourceMappingURL=CharacterAkComponent.js.map

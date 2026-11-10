@@ -9,6 +9,7 @@ DiffUpdate_1 = require("../../../DiffPatch/Update/DiffUpdate");
 UpdateEvent_1 = require("../../../DiffPatch/Update/UpdateEvent");
 UrlPrefixDownload_1 = require("../../../Download/UrlPrefixDownload");
 RemoteConfig_1 = require("../../../RemoteConfig");
+LauncherDeviceTierLib_1 = require("../../../Util/LauncherDeviceTierLib");
 LauncherLog_1 = require("../../../Util/LauncherLog");
 PackSelectionTables_1 = require("../Config/PackSelectionTables");
 PackSelectionTypes_1 = require("../PackSelectionTypes");
@@ -28,10 +29,10 @@ class BlockResourceModule extends BaseResourceModule_1.BaseResourceModule
         let t = 0n;
         for ([r, n] of ResPackageInfo_1.ResPackageInfo.OptionalDownLoadInfo)
         {
-            var [s, , , , , , i, , f] = n.AnalyzeRequireFiles(!1, a);
+            var [i, , , , , , s, , f] = n.AnalyzeRequireFiles(!1, a);
             let e = 0n;
-            for (const d of s) e += d.Size;
-            c.push(n), t += e, LauncherLog_1.LauncherLog.Info("Optional package.", ["地块资源包:", r], ["needSize:", Number(e / PackSelectionTypes_1.MB_SIZE) + " MB"], ["needSpace:", Number(i / PackSelectionTypes_1.MB_SIZE) + " MB"], ["space.count", f], ["requires.count", s.length])
+            for (const d of i) e += d.Size;
+            c.push(n), t += e, LauncherLog_1.LauncherLog.Info("Optional package.", ["地块资源包:", r], ["needSize:", Number(e / PackSelectionTypes_1.MB_SIZE) + " MB"], ["needSpace:", Number(s / PackSelectionTypes_1.MB_SIZE) + " MB"], ["space.count", f], ["requires.count", i.length])
         }
         if (o) return LauncherLog_1.LauncherLog.Info("Optional package 地图资源大小(forceMax)", ["maxSize", Number(t / PackSelectionTypes_1.MB_SIZE) + " MB"], ["maxPacks.count", c.length]),
         {
@@ -48,21 +49,21 @@ class BlockResourceModule extends BaseResourceModule_1.BaseResourceModule
             u ? l.add(u.PackName) : LauncherLog_1.LauncherLog.Warn("Optional package 地块ID不存在: " + P)
         }
         LauncherLog_1.LauncherLog.Info("Optional package 核心包PackName列表: " + [...l]);
-        var _, p;
-        k = [];
-        let L = 0n;
-        for ([_, p] of ResPackageInfo_1.ResPackageInfo.OptionalDownLoadInfo)
+        var _, L;
+        p = [];
+        let k = 0n;
+        for ([_, L] of ResPackageInfo_1.ResPackageInfo.OptionalDownLoadInfo)
         {
-            var [g] = p.AnalyzeRequireFiles(!1, a);
+            var [g] = L.AnalyzeRequireFiles(!1, a);
             let e = 0n;
             for (const h of g) e += h.Size;
-            l.has(_) ? (k.push(p), L += e) : p.ResourceVersionInfo.RecordVersion && (k.push(p), L += e, LauncherLog_1.LauncherLog.Info(`Optional package 已经下载过的地块资源包 ${_}, 会自动参与更新.`))
+            l.has(_) ? (p.push(L), k += e) : L.ResourceVersionInfo.RecordVersion && (p.push(L), k += e, LauncherLog_1.LauncherLog.Info(`Optional package 已经下载过的地块资源包 ${_}, 会自动参与更新.`))
         }
-        return LauncherLog_1.LauncherLog.Info("Optional package 地图资源大小", ["minSize", Number(L / PackSelectionTypes_1.MB_SIZE) + " MB"], ["maxSize", Number(t / PackSelectionTypes_1.MB_SIZE) + " MB"], ["minPacks.count", k.length], ["maxPacks.count", c.length]),
+        return LauncherLog_1.LauncherLog.Info("Optional package 地图资源大小", ["minSize", Number(k / PackSelectionTypes_1.MB_SIZE) + " MB"], ["maxSize", Number(t / PackSelectionTypes_1.MB_SIZE) + " MB"], ["minPacks.count", p.length], ["maxPacks.count", c.length]),
         {
-            minPacks: k,
+            minPacks: p,
             maxPacks: c,
-            minSize: L,
+            minSize: k,
             maxSize: t
         }
     }
@@ -98,14 +99,14 @@ class BlockResourceModule extends BaseResourceModule_1.BaseResourceModule
     Agv(e)
     {
         var a = new Set;
-        for (const s of e.positions)
+        for (const i of e.positions)
         {
-            var o = this.GetMapBlockFromPosition(s.instanceId, s.x, s.y);
-            o = (0 <= o && (a.add(o), LauncherLog_1.LauncherLog.Info(`登陆位置 instanceId:${s.instanceId} ${s.x},${s.y} 依赖地块: ` + o)), PackSelectionTables_1.dungeonPackInfoTable.GetById(s.instanceId));
+            var o = this.GetMapBlockFromPosition(i.instanceId, i.x, i.y);
+            o = (0 <= o && (a.add(o), LauncherLog_1.LauncherLog.Info(`登陆位置 instanceId:${i.instanceId} ${i.x},${i.y} 依赖地块: ` + o)), PackSelectionTables_1.dungeonPackInfoTable.GetById(i.instanceId));
             if (o && 0 < o.ReachableBlockIds.length)
             {
-                for (const i of o.ReachableBlockIds) a.add(i);
-                LauncherLog_1.LauncherLog.Info(`登陆位置 instanceId:${s.instanceId} 副本可达地块: ` + o.ReachableBlockIds)
+                for (const s of o.ReachableBlockIds) a.add(s);
+                LauncherLog_1.LauncherLog.Info(`登陆位置 instanceId:${i.instanceId} 副本可达地块: ` + o.ReachableBlockIds)
             }
         }
         for (const f of e.currentBlockIds) a.add(f), LauncherLog_1.LauncherLog.Info("登陆依赖地块: " + f);
@@ -122,16 +123,16 @@ class BlockResourceModule extends BaseResourceModule_1.BaseResourceModule
         e = PackSelectionTables_1.downLoadSubPackageTable.GetAll();
         c = new Map;
         for (const _ of e)
-            for (const p of _.Area) c.set(p, _);
-        for (const k of a)
+            for (const L of _.Area) c.set(L, _);
+        for (const p of a)
         {
-            var t = c.get(k);
+            var t = c.get(p);
             if (t)
             {
-                for (const L of t.Area) n.add(L);
-                LauncherLog_1.LauncherLog.Info(`地块 ${k} 属于地块组 ` + t.Area)
+                for (const k of t.Area) n.add(k);
+                LauncherLog_1.LauncherLog.Info(`地块 ${p} 属于地块组 ` + t.Area)
             }
-            else n.add(k)
+            else n.add(p)
         }
         return LauncherLog_1.LauncherLog.Info("依据登陆数据进核心包地块: " + [...n]), n
     }
@@ -178,36 +179,36 @@ class BlockResourceModule extends BaseResourceModule_1.BaseResourceModule
             else
                 for (let e = 0; e < t.length; e += 2)
                 {
-                    var s = t[e];
-                    i = t[e + 1];
-                    if (o >= s.X && o <= i.X && r >= s.Y && r <= i.Y) return f.BlockId
+                    var i = t[e];
+                    s = t[e + 1];
+                    if (o >= i.X && o <= s.X && r >= i.Y && r <= s.Y) return f.BlockId
                 }
         }
         return c
     }
-    Delete(e)
+    Delete(e; a = RemoteConfig_1.RemoteInfo.ActiveTier)
     {
-        this.DegradeToMinPack();
-        for (const o of e)
+        if (a === LauncherDeviceTierLib_1.ETier.None) LauncherLog_1.LauncherLog.Error("Optional package 删除地块资源时无法确定目标档位");
+        else
         {
-            var a = ResPackageInfo_1.ResPackageInfo.OptionalDownLoadInfo.get(o);
-            if (a)
+            this.DegradeToMinPack(a);
+            for (const r of e)
             {
-                a.DeleteLocalFiles(), a.ClearRecord();
-                for (const r of a.GetAllTierPackageInfos()) r.DeleteLocalFiles(), r.ClearRecord()
+                var o = ResPackageInfo_1.ResPackageInfo.OptionalDownLoadInfo.get(r);
+                o ? (o.DeleteLocalFiles(), o.ClearRecord(), (o = o.GetTierPackageInfo(a)) && (o.DeleteLocalFiles(), o.ClearRecord())) : LauncherLog_1.LauncherLog.Warn("Optional package 卸载地块时未找到资源包信息: " + r)
             }
-            else LauncherLog_1.LauncherLog.Warn("Optional package 卸载地块时未找到资源包信息: " + o)
         }
     }
-    GetLocalSize(e)
+    GetLocalSize(e; a = RemoteConfig_1.RemoteInfo.ActiveTier)
     {
-        let a = 0n;
-        for (const r of e)
+        if (a === LauncherDeviceTierLib_1.ETier.None) return LauncherLog_1.LauncherLog.Error("Optional package 获取地块资源大小时无法确定目标档位"), 0n;
+        let o = 0n;
+        for (const n of e)
         {
-            var o = ResPackageInfo_1.ResPackageInfo.OptionalDownLoadInfo.get(r);
-            o ? ([, , , , , , , o] = o.AnalyzeRequireFiles(!1, RemoteConfig_1.RemoteInfo.ActiveTier), a += o) : LauncherLog_1.LauncherLog.Warn("Optional package 获取地块资源大小时未找到资源包信息: " + r)
+            var r = ResPackageInfo_1.ResPackageInfo.OptionalDownLoadInfo.get(n);
+            r ? ([, , , , , , , r] = r.AnalyzeRequireFiles(!1, a), o += r) : LauncherLog_1.LauncherLog.Warn("Optional package 获取地块资源大小时未找到资源包信息: " + n)
         }
-        return a
+        return o
     }
     GetBlockPackName(e)
     {

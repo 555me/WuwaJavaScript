@@ -31,12 +31,12 @@ let AiIntrospectToolsProvider = class AiIntrospectToolsProvider
 {
     constructor(e, t)
     {
-        this.znS = e;
-        this.ZnS = t
+        this.KgS = e;
+        this.XgS = t
     }
     GetTools()
     {
-        return [new DiffSnapshotTool_1.DiffSnapshotTool, new SummarizeChangesTool_1.SummarizeChangesTool, new ReadActiveContextTool_1.ReadActiveContextTool(this.znS; this.ZnS), new ListEntityFoldersTool_1.ListEntityFoldersTool(this.ZnS)]
+        return [new DiffSnapshotTool_1.DiffSnapshotTool, new SummarizeChangesTool_1.SummarizeChangesTool, new ReadActiveContextTool_1.ReadActiveContextTool(this.KgS; this.XgS), new ListEntityFoldersTool_1.ListEntityFoldersTool(this.XgS)]
     }
 };
 AiIntrospectToolsProvider = __decorate([__param(0, IAiObjectReaderService_1.IAiObjectReaderService), __param(1, IAiEditorContextService_1.IAiEditorContextService)], AiIntrospectToolsProvider);

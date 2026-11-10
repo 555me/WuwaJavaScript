@@ -37,7 +37,7 @@ class SearchFieldTool
 {
     constructor(e)
     {
-        this.lsS = e;
+        this.nfS = e;
         this.Definition = {
             Name: "search_field",
             Description: descriptions.join(" "),
@@ -115,7 +115,7 @@ class SearchFieldTool
                 Message: "Value 不能为空"
             }
         } : (t = e.Operator ?? "equals", op.includes(t) ? (t = t; s = Array.isArray(e.ObjectTypes) ? e.ObjectTypes.map(e => String(e)) : void 0; a = Array.isArray(e.ScopeUids) ? e.ScopeUids.map(e => String(e)) : void 0; i = (0, AiToolUtils_1.clampNumber)(e.MaxResults, FIELD_MAX_RESULTS_DEFAULT, 1, FIELD_MAX_RESULTS_LIMIT); r = (0, AiToolUtils_1.clampNumber)(e.Offset, 0, 0, Number.MAX_SAFE_INTEGER); n = (0, AiToolUtils_1.clampNumber)(e.SnippetMaxLength, FIELD_SNIPPET_DEFAULT, 0, 4096); p = {
-            Items: n = applySnippet((o = this.lsS.SearchFields(
+            Items: n = applySnippet((o = this.nfS.SearchFields(
             {
                 Value: e.Value,
                 Operator: t,

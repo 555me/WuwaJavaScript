@@ -21,18 +21,18 @@ class SphereVolume
     {
         this.bG = Vector_1.Vector.Create();
         this.Znl = 0;
-        this.hNy = 0;
+        this.z9y = 0;
         this.bG.Set(e, t, s);
         this.Znl = r;
-        this.hNy = r * r
+        this.z9y = r * r
     }
     ContainsPoint(e)
     {
-        return Vector_1.Vector.DistSquared(e; this.bG) <= this.hNy
+        return Vector_1.Vector.DistSquared(e; this.bG) <= this.z9y
     }
     IntersectsSegment(e, t)
     {
-        return Graph_1.vector3Space.DistSquaredPointToSegment(this.bG, e, t) <= this.hNy
+        return Graph_1.vector3Space.DistSquaredPointToSegment(this.bG, e, t) <= this.z9y
     }
     DebugDraw()
     {
@@ -44,30 +44,30 @@ class ConeVolume
 {
     constructor(e)
     {
-        this.lNy = Vector_1.Vector.Create();
+        this.J9y = Vector_1.Vector.Create();
         this.X3p = Vector_1.Vector.Create();
         this.nna = 0;
         this.Znl = 0;
-        this._Ny = 0;
-        this.uNy = 0;
-        this.lNy.Set(e.Center.X, e.Center.Y, e.Center.Z);
+        this.Z9y = 0;
+        this.eHy = 0;
+        this.J9y.Set(e.Center.X, e.Center.Y, e.Center.Z);
         this.X3p.Set(e.ConeAxis.X, e.ConeAxis.Y, e.ConeAxis.Z);
         this.X3p.Normalize();
         this.nna = e.ConeHeight;
-        this._Ny = e.ConeHalfAngle;
+        this.Z9y = e.ConeHalfAngle;
         this.Znl = e.ConeHeight * Math.tan(e.ConeHalfAngle);
-        this.uNy = Math.min(this.Znl; this.nna)
+        this.eHy = Math.min(this.Znl; this.nna)
     }
     ContainsPoint(e)
     {
-        return MathUtils_1.MathUtils.IsLocationInsideCone(this.lNy; this.X3p; this.nna; this.Znl, e)
+        return MathUtils_1.MathUtils.IsLocationInsideCone(this.J9y; this.X3p; this.nna; this.Znl, e)
     }
     IntersectsSegment(t, s)
     {
         coneIntersectsSegmentStat.Start();
-        var r = ConeVolume.cNy;
+        var r = ConeVolume.tHy;
         e = Vector_1.Vector.Dist(t, s);
-        n = ControllerHolder_1.ControllerHolder.ElementalFieldVolumeController.ComputeDynamicSampleStep(e; this.uNy);
+        n = ControllerHolder_1.ControllerHolder.ElementalFieldVolumeController.ComputeDynamicSampleStep(e; this.eHy);
         for (let e = 0; e <= n; e++)
         {
             var o = e / n;
@@ -77,30 +77,30 @@ class ConeVolume
     }
     DebugDraw()
     {
-        UE.KismetSystemLibrary.D_DrawDebugCone(GlobalData_1.GlobalData.World; this.lNy.ToUeVector(); this.X3p.ToUeVector(); this.nna; this._Ny; this._Ny, ElementalCasketDefine_1.SNAPSHOT_DEBUG_DRAW_CONE_SIDES, ElementalCasketDefine_1.activeVolumeDebugDrawColor, ElementalCasketDefine_1.ELEMENTAL_FIELD_DEBUG_DRAW_DURATION, ElementalCasketDefine_1.ELEMENTAL_FIELD_DEBUG_DRAW_THICKNESS)
+        UE.KismetSystemLibrary.D_DrawDebugCone(GlobalData_1.GlobalData.World; this.J9y.ToUeVector(); this.X3p.ToUeVector(); this.nna; this.Z9y; this.Z9y, ElementalCasketDefine_1.SNAPSHOT_DEBUG_DRAW_CONE_SIDES, ElementalCasketDefine_1.activeVolumeDebugDrawColor, ElementalCasketDefine_1.ELEMENTAL_FIELD_DEBUG_DRAW_DURATION, ElementalCasketDefine_1.ELEMENTAL_FIELD_DEBUG_DRAW_THICKNESS)
     }
-}(exports.ConeVolume = ConeVolume).cNy = Vector_1.Vector.Create();
+}(exports.ConeVolume = ConeVolume).tHy = Vector_1.Vector.Create();
 class BoxVolume
 {
     constructor(e, t, s, r, n, o)
     {
         this.bG = Vector_1.Vector.Create();
-        this.dNy = Vector_1.Vector.Create();
-        this.uNy = 0;
+        this.iHy = Vector_1.Vector.Create();
+        this.eHy = 0;
         this.bG.Set(e, t, s);
-        this.dNy.Set(r, n, o);
-        this.uNy = 2 * Math.min(r, n, o)
+        this.iHy.Set(r, n, o);
+        this.eHy = 2 * Math.min(r, n, o)
     }
     ContainsPoint(e)
     {
-        return Math.abs(e.X - this.bG.X) <= this.dNy.X && Math.abs(e.Y - this.bG.Y) <= this.dNy.Y && Math.abs(e.Z - this.bG.Z) <= this.dNy.Z
+        return Math.abs(e.X - this.bG.X) <= this.iHy.X && Math.abs(e.Y - this.bG.Y) <= this.iHy.Y && Math.abs(e.Z - this.bG.Z) <= this.iHy.Z
     }
     IntersectsSegment(t, s)
     {
         boxIntersectsSegmentStat.Start();
-        var r = BoxVolume.cNy;
+        var r = BoxVolume.tHy;
         e = Vector_1.Vector.Dist(t, s);
-        n = ControllerHolder_1.ControllerHolder.ElementalFieldVolumeController.ComputeDynamicSampleStep(e; this.uNy);
+        n = ControllerHolder_1.ControllerHolder.ElementalFieldVolumeController.ComputeDynamicSampleStep(e; this.eHy);
         for (let e = 0; e <= n; e++)
         {
             var o = e / n;
@@ -110,7 +110,7 @@ class BoxVolume
     }
     DebugDraw()
     {
-        UE.KismetSystemLibrary.D_DrawDebugBox(GlobalData_1.GlobalData.World; this.bG.ToUeVector(); this.dNy.ToUeVector(), ElementalCasketDefine_1.activeVolumeDebugDrawColor, void 0, ElementalCasketDefine_1.ELEMENTAL_FIELD_DEBUG_DRAW_DURATION, ElementalCasketDefine_1.ELEMENTAL_FIELD_DEBUG_DRAW_THICKNESS)
+        UE.KismetSystemLibrary.D_DrawDebugBox(GlobalData_1.GlobalData.World; this.bG.ToUeVector(); this.iHy.ToUeVector(), ElementalCasketDefine_1.activeVolumeDebugDrawColor, void 0, ElementalCasketDefine_1.ELEMENTAL_FIELD_DEBUG_DRAW_DURATION, ElementalCasketDefine_1.ELEMENTAL_FIELD_DEBUG_DRAW_THICKNESS)
     }
 }
 
@@ -146,7 +146,7 @@ function createElementalFieldVolumeFromShapeComp(e)
                 return
         }
     }
-}(exports.BoxVolume = BoxVolume).cNy = Vector_1.Vector.Create();
+}(exports.BoxVolume = BoxVolume).tHy = Vector_1.Vector.Create();
 exports.createElementalFieldVolumeFromSnapshot = createElementalFieldVolumeFromSnapshot;
 exports.createElementalFieldVolumeFromShapeComp = createElementalFieldVolumeFromShapeComp;
 //# sourceMappingURL=ElementalFieldVolume.js.map

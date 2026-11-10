@@ -76,7 +76,7 @@ class TsTaskRandomNavMeshPathMove extends TsTaskAbortImmediatelyBase_1.default
                 this.FindRandomPath(t, e.ActorLocation; this.SelectedTargetLocation);
                 this.FoundPath = 0 < this.NavigationPath.length;
                 this.CurrentNavigationIndex = 1;
-                var o = s.CharAiDesignComp?.Entity.GetComponent(193);
+                var o = s.CharAiDesignComp?.Entity.GetComponent(194);
                 if (o?.Valid) switch (this.TsMoveState)
                 {
                     case 1:

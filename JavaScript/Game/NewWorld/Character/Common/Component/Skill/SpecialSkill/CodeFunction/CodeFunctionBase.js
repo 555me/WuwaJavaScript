@@ -27,12 +27,12 @@ class CodeFunctionBase
     constructor(e)
     {
         this.SpecialSkill = e;
-        this.xHy = void 0
+        this.UZy = void 0
     }
     GetCachedResult()
     {
-        return this.xHy || (this.xHy = new UE.KuroCodeFunctionResult; this.xHy.Success = !0);
-        this.xHy
+        return this.UZy || (this.UZy = new UE.KuroCodeFunctionResult; this.UZy.Success = !0);
+        this.UZy
     }
     CreateSuccessResult()
     {

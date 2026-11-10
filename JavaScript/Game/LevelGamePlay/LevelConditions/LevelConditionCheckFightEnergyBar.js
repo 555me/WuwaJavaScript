@@ -12,11 +12,11 @@ class LevelConditionCheckFightEnergyBar extends LevelGeneralBase_1.LevelConditio
     Check(e, r)
     {
         var t, i, o;
-        return 0 === e.LimitParams.size ? (Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 16, "配置错误！条件的参数不应该为空", ["inConditionInfo.Id", e.Id]), !1) : (t = Number(e.LimitParams.get("机制条状态"))) < 0 || 2 < t ? (Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 16, `配置错误！条件${e.Id}的机制条状态只能是0，1`), !1) : (e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity, (i = this.GetCurrentSpecialEnergyAttributeId(e.Entity)) ? (o = e.Entity.GetComponent(190)?.GetCurrentValue(i.AttributeId); e = e.Entity.GetComponent(190)?.GetCurrentValue(i.MaxAttributeId); 0 === o && 0 === t || 0 < o && o < e && 2 === t || e <= o && 1 === t) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 16, "查询角色特殊能量条属性错误"), !1))
+        return 0 === e.LimitParams.size ? (Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 16, "配置错误！条件的参数不应该为空", ["inConditionInfo.Id", e.Id]), !1) : (t = Number(e.LimitParams.get("机制条状态"))) < 0 || 2 < t ? (Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 16, `配置错误！条件${e.Id}的机制条状态只能是0，1`), !1) : (e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity, (i = this.GetCurrentSpecialEnergyAttributeId(e.Entity)) ? (o = e.Entity.GetComponent(191)?.GetCurrentValue(i.AttributeId); e = e.Entity.GetComponent(191)?.GetCurrentValue(i.MaxAttributeId); 0 === o && 0 === t || 0 < o && o < e && 2 === t || e <= o && 1 === t) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 16, "查询角色特殊能量条属性错误"), !1))
     }
     GetCurrentSpecialEnergyAttributeId(e)
     {
-        var r = e.GetComponent(225);
+        var r = e.GetComponent(227);
         if (r)
         {
             e = this.GetRoleConfig(e);

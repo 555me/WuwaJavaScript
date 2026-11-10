@@ -52,7 +52,7 @@ class TotalTopUpData extends ActivityData_1.ActivityBaseData
                 i.ItemMap.set(n, p)
             }
             r = s?.PreviewButtonRegistry ?? [];
-            r = (i.PreviewButtonRegistry = [...r]; i.ItemIdList = this.oQS(i.ItemMap, r); i.FirstItemId = i.ItemIdList[0] ?? 0; i.FirstItemCount = i.ItemMap.get(i.FirstItemId) ?? 0, s?.PreviewFunction ?? 0);
+            r = (i.PreviewButtonRegistry = [...r]; i.ItemIdList = this.PuM(i.ItemMap, r); i.FirstItemId = i.ItemIdList[0] ?? 0; i.FirstItemCount = i.ItemMap.get(i.FirstItemId) ?? 0, s?.PreviewFunction ?? 0);
             switch (r)
             {
                 case 1:
@@ -79,7 +79,7 @@ class TotalTopUpData extends ActivityData_1.ActivityBaseData
         this.PageViewModel.InitData(this, e);
         this.ViewConfig = ConfigManager_1.ConfigManager.TotalTopUpConfig?.GetViewConfigByActivityId(e ?? 0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.Id)
     }
-    oQS(t, e)
+    PuM(t, e)
     {
         var a = [];
         o = new Set;

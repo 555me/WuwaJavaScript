@@ -14,7 +14,7 @@ class TotalTopUpPreviewRole37SubView extends TotalTopUpPreviewSubViewBase_1.Tota
     constructor()
     {
         super(...arguments);
-        this.hQS = void 0;
+        this.UuM = void 0;
         this.fkg = [];
         this.gkg = 0;
         this.aFo = () =>
@@ -32,14 +32,14 @@ class TotalTopUpPreviewRole37SubView extends TotalTopUpPreviewSubViewBase_1.Tota
         this.BtnBindInfo = [[1;
 this.aFo]]
     }
-    async dQS(e)
+    async OuM(e)
     {
         var t;
-        e?.RewardData && (this.fkg = [...e.RewardData.TotalTopUpRolePackageData?.RoleTrialIdList ?? []]; this.gkg = e.RewardData.TotalTopUpRolePackageData?.ItemId ?? 0; t = this.GetItem(0)?.GetOwner()) && (this.hQS = new TotalTopUpRecharge37InfoItem_1.TotalTopUpRecharge37InfoItem, await this.hQS.CreateThenShowByActorAsync(t); this.hQS.SetScore(e.RewardData.Score); this.hQS.SetHelpVisible(0 < this.gkg); this.hQS.SetHelpCallback(this.fFo))
+        e?.RewardData && (this.fkg = [...e.RewardData.TotalTopUpRolePackageData?.RoleTrialIdList ?? []]; this.gkg = e.RewardData.TotalTopUpRolePackageData?.ItemId ?? 0; t = this.GetItem(0)?.GetOwner()) && (this.UuM = new TotalTopUpRecharge37InfoItem_1.TotalTopUpRecharge37InfoItem, await this.UuM.CreateThenShowByActorAsync(t); this.UuM.SetScore(e.RewardData.Score); this.UuM.SetHelpVisible(0 < this.gkg); this.UuM.SetHelpCallback(this.fFo))
     }
     ShowPreview(e)
     {
-        this.dQS(e)
+        this.OuM(e)
     }
 }
 exports.TotalTopUpPreviewRole37SubView = TotalTopUpPreviewRole37SubView;

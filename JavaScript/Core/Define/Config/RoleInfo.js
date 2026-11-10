@@ -325,6 +325,10 @@ class RoleInfo
     {
         return this.instantattributeblend()
     }
+    get RoleSubType()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.rolesubtypeLength(); this.rolesubtype, this)
+    }
     __init(t, i)
     {
         return this.z7 = t;
@@ -810,6 +814,25 @@ class RoleInfo
     {
         var t = this.J7.__offset(this.z7, 146);
         return !!t && !!this.J7.readInt8(this.z7 + t)
+    }
+    GetRolesubtypeAt(t)
+    {
+        return this.rolesubtype(t)
+    }
+    rolesubtype(t)
+    {
+        var i = this.J7.__offset(this.z7, 148);
+        return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
+    }
+    rolesubtypeLength()
+    {
+        var t = this.J7.__offset(this.z7, 148);
+        return t ? this.J7.__vector_len(this.z7 + t) : 0
+    }
+    rolesubtypeArray()
+    {
+        var t = this.J7.__offset(this.z7, 148);
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
 }
 exports.RoleInfo = RoleInfo;

@@ -21,29 +21,29 @@ class ImmediateCommitStrategy
         switch (r.Kind)
         {
             case DangoBrawlDefine_1.EDragTargetKind.Shop:
-                return this.dQv(e, a, r, i);
+                return this.HQv(e, a, r, i);
             case DangoBrawlDefine_1.EDragTargetKind.Bench:
-                return this.cQv(e, a, r, i);
+                return this.VQv(e, a, r, i);
             case DangoBrawlDefine_1.EDragTargetKind.Bag:
-                return this.uQv(e, a, r, i);
+                return this.NQv(e, a, r, i);
             default:
                 return Promise.resolve(DangoBrawlDefine_1.EPlaceResult.Reject)
         }
     }
-    async dQv(e, a, r, i)
+    async HQv(e, a, r, i)
     {
-        return a.Source === DangoBrawlDefine_1.EDragSourceKind.Shop ? DangoBrawlDefine_1.EPlaceResult.Reject : this.May(e, a, r, i)
+        return a.Source === DangoBrawlDefine_1.EDragSourceKind.Shop ? DangoBrawlDefine_1.EPlaceResult.Reject : this.wly(e, a, r, i)
     }
-    async cQv(e, a, r, i)
+    async VQv(e, a, r, i)
     {
-        return this.May(e, a, r, i)
+        return this.wly(e, a, r, i)
     }
-    async uQv(e, a, r, i)
+    async NQv(e, a, r, i)
     {
         var t = this.Pe.BagpackData;
-        return void 0 === t || void 0 === r.Bag ? DangoBrawlDefine_1.EPlaceResult.Reject : DangoBrawlPlaceUtil_1.DangoBrawlPlaceUtil.EvaluatePrimaryMode(t, a, r.Bag.LeftTopPos, r.Bag.Rotate) !== DangoBrawlPlaceUtil_1.EDangoBrawlPlaceMode.Direct ? DangoBrawlDefine_1.EPlaceResult.Holding : e instanceof BagSourceAdapter_1.BagSourceAdapter ? ([t] = await e.CommitToBagBestEffort(a, r, i), t || Log_1.Log.CheckWarn() && Log_1.Log.Warn("DangoBrawl", 109, `[ImmediateCommit] Bag 直落失败被回退 uid=${a.SourceUid} target=[${r.Bag.LeftTopPos.RowIndex},${r.Bag.LeftTopPos.ColIndex}]r${r.Bag.Rotate}（裁决 primaryMode=Direct 却提交失败）`), t ? DangoBrawlDefine_1.EPlaceResult.Success : DangoBrawlDefine_1.EPlaceResult.Reject) : this.May(e, a, r, i)
+        return void 0 === t || void 0 === r.Bag ? DangoBrawlDefine_1.EPlaceResult.Reject : DangoBrawlPlaceUtil_1.DangoBrawlPlaceUtil.EvaluatePrimaryMode(t, a, r.Bag.LeftTopPos, r.Bag.Rotate) !== DangoBrawlPlaceUtil_1.EDangoBrawlPlaceMode.Direct ? DangoBrawlDefine_1.EPlaceResult.Holding : e instanceof BagSourceAdapter_1.BagSourceAdapter ? ([t] = await e.CommitToBagBestEffort(a, r, i), t || Log_1.Log.CheckWarn() && Log_1.Log.Warn("DangoBrawl", 109, `[ImmediateCommit] Bag 直落失败被回退 uid=${a.SourceUid} target=[${r.Bag.LeftTopPos.RowIndex},${r.Bag.LeftTopPos.ColIndex}]r${r.Bag.Rotate}（裁决 primaryMode=Direct 却提交失败）`), t ? DangoBrawlDefine_1.EPlaceResult.Success : DangoBrawlDefine_1.EPlaceResult.Reject) : this.wly(e, a, r, i)
     }
-    async May(e, a, r, i)
+    async wly(e, a, r, i)
     {
         return await e.Commit(a, r, i) ? DangoBrawlDefine_1.EPlaceResult.Success : DangoBrawlDefine_1.EPlaceResult.Reject
     }

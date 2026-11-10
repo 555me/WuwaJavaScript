@@ -20,12 +20,12 @@ class TsAnimNotifyStateWalkOnWater extends TsAnimNotifyStateBase_1.default
     K2_NotifyBegin(t, e, s)
     {
         t = t.GetOwner();
-        return t instanceof TsBaseCharacter_1.default && ((t?.CharacterActorComponent?.Entity)?.GetComponent(87))?.EnableOrDisableWalkOnWater(!0; this.Key; this.FixLocation), !0
+        return t instanceof TsBaseCharacter_1.default && ((t?.CharacterActorComponent?.Entity)?.GetComponent(88))?.EnableOrDisableWalkOnWater(!0; this.Key; this.FixLocation), !0
     }
     K2_NotifyEnd(t, e)
     {
         t = t.GetOwner();
-        return t instanceof TsBaseCharacter_1.default && ((t?.CharacterActorComponent?.Entity)?.GetComponent(87))?.EnableOrDisableWalkOnWater(!1; this.Key), !0
+        return t instanceof TsBaseCharacter_1.default && ((t?.CharacterActorComponent?.Entity)?.GetComponent(88))?.EnableOrDisableWalkOnWater(!1; this.Key), !0
     }
     GetNotifyName()
     {

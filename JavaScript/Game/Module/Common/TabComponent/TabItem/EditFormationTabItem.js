@@ -12,7 +12,7 @@ class EditFormationTabItem extends CommonTabItemBase_1.CommonTabItemBase
     constructor(t = !0)
     {
         super();
-        this.LSM = t;
+        this.Q3M = t;
         this.l4e = void 0;
         this.Bke = t =>
         {
@@ -20,15 +20,15 @@ class EditFormationTabItem extends CommonTabItemBase_1.CommonTabItemBase
         };
         this.RefreshTransition = () =>
         {
-            var t = this.GetUiExtendToggleSpriteTransition(this.PSM(3));
+            var t = this.GetUiExtendToggleSpriteTransition(this.X3M(3));
             t && t.SetAllStateSprite(this.GetSprite(0).GetSprite())
         }
     }
     OnRegisterComponent()
     {
         this.ComponentRegisterInfos = [[0, UE.UISprite], [1, UE.UIExtendToggle]];
-        this.LSM && this.ComponentRegisterInfos.push([2, UE.UIItem]);
-        this.ComponentRegisterInfos.push([this.PSM(3), UE.UIExtendToggleSpriteTransition], [this.PSM(4), UE.UIItem]);
+        this.Q3M && this.ComponentRegisterInfos.push([2, UE.UIItem]);
+        this.ComponentRegisterInfos.push([this.X3M(3), UE.UIExtendToggleSpriteTransition], [this.X3M(4), UE.UIItem]);
         this.BtnBindInfo = [[1;
 this.Bke]]
     }
@@ -36,7 +36,7 @@ this.Bke]]
     {
         super.OnStart();
         this.GetExtendToggle(1).SetToggleState(0);
-        this.LSM && this.GetItem(2).SetUIActive(!1)
+        this.Q3M && this.GetItem(2).SetUIActive(!1)
     }
     OnBeforeDestroy()
     {
@@ -44,7 +44,7 @@ this.Bke]]
     }
     ShowTeamBattleTips(t = !0)
     {
-        this.GetItem(this.PSM(4)).SetUIActive(t)
+        this.GetItem(this.X3M(4)).SetUIActive(t)
     }
     OnRefresh(t, e, s)
     {
@@ -64,11 +64,11 @@ this.Bke]]
     }
     BindRedDot(t; e = 0)
     {
-        this.LSM && (this.l4e = t; this.l4e) && RedDotController_1.RedDotController.BindRedDot(t; this.GetItem(2), void 0, e)
+        this.Q3M && (this.l4e = t; this.l4e) && RedDotController_1.RedDotController.BindRedDot(t; this.GetItem(2), void 0, e)
     }
-    PSM(t)
+    X3M(t)
     {
-        return !this.LSM && 2 < t ? t - 1 : t
+        return !this.Q3M && 2 < t ? t - 1 : t
     }
     UnBindRedDot()
     {

@@ -80,7 +80,7 @@ class LevelFlowCameraLookAtPosition extends LevelFlowActionBase_1.LevelFlowActio
                     }, e * CommonDefine_1.MILLIONSECOND_PER_SECOND);
                     this.Ctc && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 58, "[CameraLookAt] LevelEventCameraLookAtPosition Stop !IsAsync", ["params.BanInput", _.BanInput], ["params.HideUi", _.HideUi], ["params.CancelBlendOut", _.CancelBlendOut], ["endTime", e])
                 }
-                Global_1.Global.BaseCharacter && ModelManager_1.ModelManager.CreatureModel.GetEntityById(Global_1.Global.BaseCharacter.EntityId)?.Entity?.GetComponent(70)?.InterruptAutoMoving("进入相机调整LookAtPosition", !0)
+                Global_1.Global.BaseCharacter && ModelManager_1.ModelManager.CreatureModel.GetEntityById(Global_1.Global.BaseCharacter.EntityId)?.Entity?.GetComponent(71)?.InterruptAutoMoving("进入相机调整LookAtPosition", !0)
             }
         }
     }

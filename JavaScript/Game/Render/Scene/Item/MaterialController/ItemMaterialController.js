@@ -240,7 +240,7 @@ class ItemMaterialActorController extends ItemMaterialControllerBase
     {
         try
         {
-            this.LifeTimeController?.IsFinish && this.IsValid() && UE.KismetSystemLibrary.GetPathName(this.Data) === ItemMaterialActorController.ALM && (this.LifeTimeController.JumpToEnd(); this.UpdateParameters(!1))
+            this.LifeTimeController?.IsFinish && this.IsValid() && UE.KismetSystemLibrary.GetPathName(this.Data) === ItemMaterialActorController.MXM && (this.LifeTimeController.JumpToEnd(); this.UpdateParameters(!1))
         }
         finally
         {
@@ -333,7 +333,7 @@ i.GetOwner().GetName()])
             for (let t = 0; t < s; t++) i.SetMaterial(t; this.CachedMaterials[e][1][t])
         }
     }
-}(exports.ItemMaterialActorController = ItemMaterialActorController).ALM = "/Game/Aki/Effect/MaterialController/ItemMaterial/3_7_MSTL/DA_Fx_3_7_MSTL_DengLong.DA_Fx_3_7_MSTL_DengLong";
+}(exports.ItemMaterialActorController = ItemMaterialActorController).MXM = "/Game/Aki/Effect/MaterialController/ItemMaterial/3_7_MSTL/DA_Fx_3_7_MSTL_DengLong.DA_Fx_3_7_MSTL_DengLong";
 class ItemMaterialGlobalController extends ItemMaterialControllerBase
 {
     constructor(t, i)

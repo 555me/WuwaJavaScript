@@ -233,7 +233,7 @@ this.FSr]), t.duid) : ""
     {
         if (this.V3a) return !0;
         var t = LauncherStorageLib_1.LauncherStorageLib.GetGlobal(LauncherStorageLib_1.ELauncherStorageGlobalKey.UserProtocolAgreeState);
-        e = this.gIS(t);
+        e = this.eOS(t);
         if (!e) return !1;
         e !== t && LauncherStorageLib_1.LauncherStorageLib.SetGlobal(LauncherStorageLib_1.ELauncherStorageGlobalKey.UserProtocolAgreeState, e);
         var t = this.qsl();
@@ -245,10 +245,10 @@ this.FSr]), t.duid) : ""
         var e;
         r = new PlatformSdkReportData_1.PlatformReportAgreementClick;
         r = (this.ReportToThirdParty(r), LauncherStorageLib_1.LauncherStorageLib.GetGlobal(LauncherStorageLib_1.ELauncherStorageGlobalKey.UserProtocolAgreeState));
-        r = void 0 === r ? new Map : this.gIS(r);
+        r = void 0 === r ? new Map : this.eOS(r);
         r ? (e = this.qsl(), r.get(this.GetUserId()) || r.set(this.GetUserId(), new Map), r.get(this.GetUserId()).set(e, t), LauncherStorageLib_1.LauncherStorageLib.SetGlobal(LauncherStorageLib_1.ELauncherStorageGlobalKey.UserProtocolAgreeState, r), ue_1.KuroStaticPS5Library.AddCacheMapElement(CACHEAGREEKEY, AGREEVALUE)) : LauncherLog_1.LauncherLog.Error("用户协议同意状态数据格式无法识别，跳过保存")
     }
-    gIS(e)
+    eOS(e)
     {
         if (e instanceof Map)
         {

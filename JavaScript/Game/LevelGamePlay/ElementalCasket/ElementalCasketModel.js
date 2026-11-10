@@ -18,17 +18,17 @@ class ElementalCasketModel extends ModelBase_1.ModelBase
         super(...arguments);
         this.Collision = void 0;
         this.ReactionManager = void 0;
-        this.uSy = void 0;
-        this.Z$y = void 0;
+        this.xRy = void 0;
+        this.ytS = void 0;
         this.PlayerFieldElementalType = void 0;
         this.CoreOperating = !1;
         this.PlayerElementalCoreData = void 0;
-        this.cSy = 0;
+        this.BRy = 0;
         this.FireElementalFieldBlockTarget = {
             IsBlockTarget: e => !!e?.IsValid() && e.GetCollisionObjectType() === QueryTypeDefine_1.KuroCollisionChannel.WorldStaticIgnoreBullet,
             TargetChannel: QueryTypeDefine_1.KuroCollisionChannel.WorldStaticIgnoreBullet
         };
-        this.EoS = void 0;
+        this._mS = void 0;
         this.SceneItemFieldRenderMaskTimer = void 0;
         this.SceneItemFieldRenderMaskList = [];
         this.SceneItemFieldRenderMaskSlots = [];
@@ -38,13 +38,13 @@ class ElementalCasketModel extends ModelBase_1.ModelBase
     }
     get NeedPlayerDetectableSet()
     {
-        return this.uSy || (this.uSy = new Set);
-        this.uSy
+        return this.xRy || (this.xRy = new Set);
+        this.xRy
     }
     get MonsterDetectableMap()
     {
-        return this.Z$y || (this.Z$y = new Map);
-        this.Z$y
+        return this.ytS || (this.ytS = new Map);
+        this.ytS
     }
     get ElementalFieldActivatedControllers()
     {
@@ -58,12 +58,12 @@ class ElementalCasketModel extends ModelBase_1.ModelBase
     }
     get FireFieldBlockRequestCount()
     {
-        return this.cSy
+        return this.BRy
     }
     get PlayerElementalFieldBlockHolders()
     {
-        return this.EoS || (this.EoS = new Set);
-        this.EoS
+        return this._mS || (this._mS = new Set);
+        this._mS
     }
     AddPlayerElementalFieldBlockHolder(e)
     {
@@ -73,7 +73,7 @@ class ElementalCasketModel extends ModelBase_1.ModelBase
     }
     RemovePlayerElementalFieldBlockHolder(e)
     {
-        var t = this.EoS;
+        var t = this._mS;
         return t?.delete(e) ? 0 === t.size : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 73, "RemovePlayerElementalFieldBlockHolder: not found", ["entityId", e], ["all", t]), !1)
     }
     OnClear()
@@ -86,12 +86,12 @@ class ElementalCasketModel extends ModelBase_1.ModelBase
     }
     RequestFireFieldBlock()
     {
-        4 <= ModelManager_1.ModelManager.SundryModel.GetModuleDebugLevel(ElementalCasketDefine_1.ELEMENTAL_CASKET_DEBUG_KEY) && UE.KismetSystemLibrary.PrintString(Global_1.Global.BaseCharacter, "RequestFireFieldBlock before: " + this.cSy, !0, !0);
-        this.cSy++
+        4 <= ModelManager_1.ModelManager.SundryModel.GetModuleDebugLevel(ElementalCasketDefine_1.ELEMENTAL_CASKET_DEBUG_KEY) && UE.KismetSystemLibrary.PrintString(Global_1.Global.BaseCharacter, "RequestFireFieldBlock before: " + this.BRy, !0, !0);
+        this.BRy++
     }
     ReleaseFireFieldBlock()
     {
-        4 <= ModelManager_1.ModelManager.SundryModel.GetModuleDebugLevel(ElementalCasketDefine_1.ELEMENTAL_CASKET_DEBUG_KEY) && UE.KismetSystemLibrary.PrintString(Global_1.Global.BaseCharacter, "RequestFireFieldBlock before: " + this.cSy, !0, !0), 0 < this.cSy ? this.cSy-- : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 73, "ReleaseFireFieldBlock: FireFieldBlockRequestCount is 0, 有不成对的")
+        4 <= ModelManager_1.ModelManager.SundryModel.GetModuleDebugLevel(ElementalCasketDefine_1.ELEMENTAL_CASKET_DEBUG_KEY) && UE.KismetSystemLibrary.PrintString(Global_1.Global.BaseCharacter, "RequestFireFieldBlock before: " + this.BRy, !0, !0), 0 < this.BRy ? this.BRy-- : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 73, "ReleaseFireFieldBlock: FireFieldBlockRequestCount is 0, 有不成对的")
     }
     qFt()
     {
@@ -99,9 +99,9 @@ class ElementalCasketModel extends ModelBase_1.ModelBase
         this.Collision = void 0;
         this.ReactionManager?.Clear();
         this.ReactionManager = void 0;
-        this.cSy = 0;
-        this.uSy?.clear();
-        this.uSy = void 0;
+        this.BRy = 0;
+        this.xRy?.clear();
+        this.xRy = void 0;
         this.PlayerElementalCoreData = void 0;
         this.CoreOperating = !1;
         this.SceneItemFieldRenderMaskList.length = 0;
@@ -110,8 +110,8 @@ class ElementalCasketModel extends ModelBase_1.ModelBase
         this.InternalElementalFieldActivatedControllers = void 0;
         this.InternalElementalFieldAllControllers?.clear();
         this.InternalElementalFieldAllControllers = void 0;
-        this.EoS?.clear();
-        this.EoS = void 0;
+        this._mS?.clear();
+        this._mS = void 0;
         this.PlayerFieldSphere = void 0;
         this.PlayerFieldElementalType = void 0
     }

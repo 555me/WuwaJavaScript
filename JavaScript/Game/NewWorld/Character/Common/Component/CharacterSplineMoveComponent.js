@@ -47,7 +47,7 @@ let CharacterSplineMoveComponent = CharacterSplineMoveComponent_1 = class Charac
         this.Gce = void 0;
         this.oRe = void 0;
         this.osn = void 0;
-        this.IwM = Vector_1.Vector.Create();
+        this.z7M = Vector_1.Vector.Create();
         this.LastRightSpeed = 0;
         this.LastForward = !0;
         this.MinTurnAngle = 0;
@@ -61,7 +61,7 @@ let CharacterSplineMoveComponent = CharacterSplineMoveComponent_1 = class Charac
         this.DebugMode = !1;
         this.I3r = (t, i) =>
         {
-            var s = t.GetComponent(124);
+            var s = t.GetComponent(125);
             if (s?.Active)
             {
                 Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 51, "[CharacterSplineMoveComp] 轨道模式继承", ["LastEntity", t.Id], ["CurEntity";
@@ -91,10 +91,10 @@ this.Entity.Id]);
     OnStart()
     {
         return super.OnStart(), (0, RegisterComponent_1.isComponentInstance)(this.ActorComp, 3) && (this.isn = this.ActorComp);
-        this.Gce = this.Entity.GetComponent(196);
-        this.oRe = this.Entity.GetComponent(195);
-        this.rJo = this.Entity.GetComponent(193);
-        this.osn = this.Entity.GetComponent(190), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.RoleOnStateInherit; this.I3r), !0
+        this.Gce = this.Entity.GetComponent(197);
+        this.oRe = this.Entity.GetComponent(196);
+        this.rJo = this.Entity.GetComponent(194);
+        this.osn = this.Entity.GetComponent(191), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.RoleOnStateInherit; this.I3r), !0
     }
     OnEnd()
     {
@@ -235,7 +235,7 @@ this.CurMaxHeight]); this.DrawDebugInfo()))
     {
         var t;
         i = this.isn.InputDirectProxy;
-        this.CurrentSplineMoveParams?.IsAdaptiveClimbInput ? (this.TmpVector.Z = i.X; this.TmpVector.Y = i.Y; this.TmpVector.X = 0, ModelManager_1.ModelManager.CameraModel.MainModel.CameraRotator.Quaternion(this.TmpQuat); this.TmpQuat.RotateVector(this.TmpVector; this.TmpVector); this.ActorComp.ActorQuatProxy.UnRotateVector(this.TmpVector; this.TmpVector), MathUtils_1.MathUtils.IsNearlyZero(this.TmpVector.Y) && MathUtils_1.MathUtils.IsNearlyZero(this.TmpVector.Z) ? this.isn.SetInputDirect(this.TmpVector) : -30 < (t = Math.atan2(this.TmpVector.X; this.TmpVector.Z) * MathUtils_1.MathUtils.RadToDeg) && t < 150 ? this.isn.SetInputDirect(Vector_1.Vector.ForwardVectorProxy) : this.isn.SetInputDirect(Vector_1.Vector.BackwardVectorProxy)) : (ModelManager_1.ModelManager.CameraModel.MainModel.CameraRotator.Quaternion(this.TmpQuat); this.TmpQuat.RotateVector(i; this.TmpVector); this.isn.SetInputDirect(this.TmpVector); this.G_c(i); this.ActorComp.ActorQuatProxy.Inverse(this.TmpQuat); this.TmpQuat.RotateVector(i; this.TmpVector); this.TmpVector.Z = 0; this.isn.SetInputDirect(this.TmpVector))
+        this.CurrentSplineMoveParams?.IsAdaptiveClimbInput ? (this.TmpVector.Z = i.X; this.TmpVector.Y = i.Y; this.TmpVector.X = 0, ModelManager_1.ModelManager.CameraModel.MainModel.CameraRotator.Quaternion(this.TmpQuat); this.TmpQuat.RotateVector(this.TmpVector; this.TmpVector); this.ActorComp.ActorQuatProxy.UnRotateVector(this.TmpVector; this.TmpVector), MathUtils_1.MathUtils.IsNearlyZero(this.TmpVector.Y) && MathUtils_1.MathUtils.IsNearlyZero(this.TmpVector.Z) ? this.isn.SetInputDirect(this.TmpVector, !1, 1) : -30 < (t = Math.atan2(this.TmpVector.X; this.TmpVector.Z) * MathUtils_1.MathUtils.RadToDeg) && t < 150 ? this.isn.SetInputDirect(Vector_1.Vector.ForwardVectorProxy, !1, 1) : this.isn.SetInputDirect(Vector_1.Vector.BackwardVectorProxy, !1, 1)) : (ModelManager_1.ModelManager.CameraModel.MainModel.CameraRotator.Quaternion(this.TmpQuat); this.TmpQuat.RotateVector(i; this.TmpVector); this.isn.SetInputDirect(this.TmpVector); this.G_c(i); this.ActorComp.ActorQuatProxy.Inverse(this.TmpQuat); this.TmpQuat.RotateVector(i; this.TmpVector); this.TmpVector.Z = 0; this.isn.SetInputDirect(this.TmpVector, !1, 1))
     }
     G_c(t)
     {
@@ -266,12 +266,12 @@ this.CurMaxHeight]); this.DrawDebugInfo()))
     N_c(t)
     {
         var i = this.CurrentSplineMoveParamsInternal;
-        s = this.Entity.GetComponent(70);
-        if (i.OnlyForward && !0 === s?.TryGetManualWorldMoveDirection(this.IwM) || this.IwM.DeepCopy(t), !t.IsNearlyZero())
-            if (this.IwM.IsNearlyZero()) this.isn.ClearInput(!0);
+        s = this.Entity.GetComponent(71);
+        if (i.OnlyForward && !0 === s?.TryGetManualWorldMoveDirection(this.z7M) || this.z7M.DeepCopy(t), !t.IsNearlyZero())
+            if (this.z7M.IsNearlyZero()) this.isn.ClearInput(!0);
             else
             {
-                s = this.IwM.DotProduct(this.SplineDirection);
+                s = this.z7M.DotProduct(this.SplineDirection);
                 let t = 0;
                 if (i.OnlyForward)
                 {
@@ -388,7 +388,7 @@ this.SplineStack.length])
     OnSelectNextSplineMoveEnd()
     {
         this.InheritThisFrame || (this.isn?.ClearInput(); this.Wzl());
-        this.Entity.GetComponent(106)?.SetDisableStopAnim(this.CurrentSplineMoveParams?.IsDisableStopAnim ?? !1);
+        this.Entity.GetComponent(107)?.SetDisableStopAnim(this.CurrentSplineMoveParams?.IsDisableStopAnim ?? !1);
         this.Entity.GetComponent(38)?.SetIsAllowEarlyExitClimb(this.CurrentSplineMoveParams?.IsAllowEarlyExitClimb ?? !1), super.OnSelectNextSplineMoveEnd()
     }
     Wzl()
@@ -398,6 +398,6 @@ this.SplineStack.length])
 };
 CharacterSplineMoveComponent.DaPath = "/Game/Aki/Data/Fight/DA_SplineMoveConfig.DA_SplineMoveConfig";
 CharacterSplineMoveComponent.msn = void 0;
-CharacterSplineMoveComponent = CharacterSplineMoveComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(124)], CharacterSplineMoveComponent);
+CharacterSplineMoveComponent = CharacterSplineMoveComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(125)], CharacterSplineMoveComponent);
 exports.CharacterSplineMoveComponent = CharacterSplineMoveComponent;
 //# sourceMappingURL=CharacterSplineMoveComponent.js.map

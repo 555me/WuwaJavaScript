@@ -16,28 +16,28 @@ class SceneUiView extends UiPanelBase_1.UiPanelBase
         this.UiViewSequence = void 0;
         this.LastHide = !1;
         this.Hur = !0;
-        this.X6y = !1;
-        this.Y6y = void 0;
-        this.z6y = void 0
+        this.BXy = !1;
+        this.kXy = void 0;
+        this.GXy = void 0
     }
     get FaceCamera()
     {
-        return this.X6y
+        return this.BXy
     }
     SetFaceCamera(e)
     {
-        this.X6y !== e && !(this.X6y = e) && this.z6y && this.RootItem?.IsValid() && this.RootItem.SetUIWorldRotation(this.z6y)
+        this.BXy !== e && !(this.BXy = e) && this.GXy && this.RootItem?.IsValid() && this.RootItem.SetUIWorldRotation(this.GXy)
     }
     AttachToAnchor(e)
     {
         var i = this.GetOriginalActor();
-        i?.IsValid() && e?.IsValid() ? (i.K2_AttachToActor(e, void 0, 2, 2, 2, !1); this.z6y = this.GetRootActor()?.K2_GetActorRotation()) : Log_1.Log.CheckError() && Log_1.Log.Error("Scene3dUi", 75, "[SceneUiView.AttachToAnchor]actor无效", ["view";
+        i?.IsValid() && e?.IsValid() ? (i.K2_AttachToActor(e, void 0, 2, 2, 2, !1); this.GXy = this.GetRootActor()?.K2_GetActorRotation()) : Log_1.Log.CheckError() && Log_1.Log.Error("Scene3dUi", 75, "[SceneUiView.AttachToAnchor]actor无效", ["view";
 this.constructor.name])
     }
     UpdateFacing(e, i)
     {
         var t = this.GetRootActor();
-        t?.IsValid() && this.RootItem?.IsValid() && (this.z6y || (this.z6y = t.K2_GetActorRotation()); this.Y6y || (this.Y6y = t.K2_GetActorRotation()); this.Y6y.Roll = i - 90; this.Y6y.Pitch = 0; this.Y6y.Yaw = e + 90; this.RootItem.SetUIWorldRotation(this.Y6y))
+        t?.IsValid() && this.RootItem?.IsValid() && (this.GXy || (this.GXy = t.K2_GetActorRotation()); this.kXy || (this.kXy = t.K2_GetActorRotation()); this.kXy.Roll = i - 90; this.kXy.Pitch = 0; this.kXy.Yaw = e + 90; this.RootItem.SetUIWorldRotation(this.kXy))
     }
     OnBeforeCreateImplement()
     {

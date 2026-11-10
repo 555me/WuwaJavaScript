@@ -25,7 +25,7 @@ class NpcPerformUnderAttackState extends NpcPerformBaseState_1.NpcPerformBaseSta
     }
     CanChangeFrom(e)
     {
-        var t = this.Owner.Entity.GetComponent(207);
+        var t = this.Owner.Entity.GetComponent(209);
         return this.pir && 1 === e && !t.IsInPlot
     }
     SetDefaultDirect(e)
@@ -39,8 +39,8 @@ class NpcPerformUnderAttackState extends NpcPerformBaseState_1.NpcPerformBaseSta
     OnEnter(e)
     {
         this.Gtr = e;
-        e = this.Owner.Entity.GetComponent(207);
-        e?.HasBrain && this.Owner.Entity.GetComponent(50)?.StopMove(!1), e?.IsMontagePlaying() && e.StopPerformMontage(3,
+        e = this.Owner.Entity.GetComponent(209);
+        e?.HasBrain && this.Owner.Entity.GetComponent(51)?.StopMove(!1), e?.IsMontagePlaying() && e.StopPerformMontage(3,
         {
             Method: 0,
             BlendOutTime: 0

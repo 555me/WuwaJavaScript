@@ -35,9 +35,9 @@ class LevelEventSetActorVisible extends LevelGeneralBase_1.LevelEventBase
                 var a = EntitySystem_1.EntitySystem.Get(e.EntityId);
                 if (a?.Valid)
                     if (t.Targets && 0 !== t.Targets.length)
-                        if (a.GetComponent(222)?.Owner)
+                        if (a.GetComponent(224)?.Owner)
                         {
-                            var r = a.GetComponent(181);
+                            var r = a.GetComponent(182);
                             if (r)
                             {
                                 var n = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetSubsystem(GlobalData_1.GlobalData.World, UE.KuroActorSubsystem.StaticClass());

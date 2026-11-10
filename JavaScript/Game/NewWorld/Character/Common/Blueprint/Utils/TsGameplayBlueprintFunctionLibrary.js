@@ -67,37 +67,37 @@ class TsGameplayBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     {}
     static ContainsTag(t, e)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 225);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 227);
         return !(!t?.Valid || !e) && t.HasTag(e.TagId)
     }
     static AddTag(t, e)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 225);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 227);
         t?.Valid && e && t.AddTag(e.TagId)
     }
     static AddTagWithDuration(t, e, i)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 192);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 193);
         !t?.Valid || !i || e <= 0 || t.AddTagWithReturnHandle([i.TagId], e)
     }
     static AddTagByName(t, e)
     {
-        var i = EntitySystem_1.EntitySystem.GetComponent(t, 225);
+        var i = EntitySystem_1.EntitySystem.GetComponent(t, 227);
         i?.Valid && void 0 !== (e = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e)) && (i.AddTag(e); i = ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(t); t = StringUtils_1.StringUtils.Format("GmAddTag {0} {1} 1", i.toString(), e.toString()), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RunGm, t))
     }
     static RemoveTag(t, e)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 225);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 227);
         t?.Valid && e && t.RemoveTag(e.TagId)
     }
     static RemoveTagByName(t, e)
     {
-        var i = EntitySystem_1.EntitySystem.GetComponent(t, 225);
+        var i = EntitySystem_1.EntitySystem.GetComponent(t, 227);
         i?.Valid && void 0 !== (e = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e)) && (i.RemoveTag(e); i = ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(t); t = StringUtils_1.StringUtils.Format("GmRemoveTag {0} {1}", i.toString(), e.toString()), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RunGm, t))
     }
     static AddCue(t, e, i)
     {
-        var r = EntitySystem_1.EntitySystem.GetComponent(e, 246);
+        var r = EntitySystem_1.EntitySystem.GetComponent(e, 248);
         r?.Valid && (t = ModelManager_1.ModelManager.CreatureModel.GetEntityById(t || e), r.AddCue(Number(i),
         {
             Instigator: t
@@ -105,7 +105,7 @@ class TsGameplayBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     }
     static RemoveCue(t, e)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 246);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 248);
         t?.Valid && t.RemoveCue(Number(e))
     }
     static SetGameplayCueEffectForceRecycle(t, e)
@@ -119,12 +119,12 @@ class TsGameplayBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     }
     static RemoveActiveGameplayEffect(t, e; i = -1)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 192);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 193);
         return !!t?.Valid && 0 < t.RemoveBuffByHandle(e.Handle, i)
     }
     static RemoveBuffByTag(t, e)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 192);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 193);
         t?.Valid && e && t.RemoveBuffByTag(e.TagId, "蓝图通过Tag移除Buff")
     }
     static AddPassiveSkill(t, e)
@@ -142,7 +142,7 @@ class TsGameplayBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     {
         var r;
         t = ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(t);
-        t && ((r = EntitySystem_1.EntitySystem.GetComponent(e, 230)) ? r.AddBuffForDebug(Number(i),
+        t && ((r = EntitySystem_1.EntitySystem.GetComponent(e, 232)) ? r.AddBuffForDebug(Number(i),
         {
             InstigatorId: t,
             Reason: "AddBuffForDebug"
@@ -164,7 +164,7 @@ class TsGameplayBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     }
     static TryGetSummonedEntitySkillInner(t, e, i)
     {
-        return ((PhantomUtil_1.PhantomUtil.GetSummonedEntity(EntitySystem_1.EntitySystem.Get(t), i)?.Entity)?.GetComponent(45))?.GetSkill(e)
+        return ((PhantomUtil_1.PhantomUtil.GetSummonedEntity(EntitySystem_1.EntitySystem.Get(t), i)?.Entity)?.GetComponent(46))?.GetSkill(e)
     }
     static TryGetSummonedEntitySkill(t, e)
     {
@@ -180,10 +180,10 @@ class TsGameplayBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
             var s = ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(i);
             if (s)
             {
-                var l = EntitySystem_1.EntitySystem.GetComponent(i, 44)?.GetSkill(Number(a));
+                var l = EntitySystem_1.EntitySystem.GetComponent(i, 45)?.GetSkill(Number(a));
                 let t = l?.MNc;
                 e = l?.AbilityClass?.GetName();
-                t || (l = EntitySystem_1.EntitySystem.GetComponent(i, 0).GetSummonerId(); e = (0 < l ? (l = (ModelManager_1.ModelManager.CreatureModel.GetEntity(l)?.Entity)?.GetComponent(44); t = l?.GetSkill(Number(a))?.MNc, l?.GetSkill(Number(a))) : (l = TsGameplayBlueprintFunctionLibrary.TryGetSummonedEntitySkill(i, Number(a)); t = l?.MNc, l))?.AbilityClass?.GetName()), r instanceof TsBaseCharacter_1.default && ((i = r.CharacterActorComponent.Entity.CheckGetComponent(192)) ? i.AddBuff(Number(n),
+                t || (l = EntitySystem_1.EntitySystem.GetComponent(i, 0).GetSummonerId(); e = (0 < l ? (l = (ModelManager_1.ModelManager.CreatureModel.GetEntity(l)?.Entity)?.GetComponent(45); t = l?.GetSkill(Number(a))?.MNc, l?.GetSkill(Number(a))) : (l = TsGameplayBlueprintFunctionLibrary.TryGetSummonedEntitySkill(i, Number(a)); t = l?.MNc, l))?.AbilityClass?.GetName()), r instanceof TsBaseCharacter_1.default && ((i = r.CharacterActorComponent.Entity.CheckGetComponent(193)) ? i.AddBuff(Number(n),
                 {
                     InstigatorId: s,
                     Reason: `技能${a}GA${e}的buff添加`,
@@ -196,17 +196,17 @@ r.GetName()], ["BuffId", n]))
     }
     static RemoveBuffById(t, e, i)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 230);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 232);
         t?.Valid && t.RemoveBuff(Number(e), i, "从蓝图移除Buff")
     }
     static GetBuffCountById(t, e, i)
     {
-        t = EntitySystem_1.EntitySystem.Get(t).GetComponent(230);
+        t = EntitySystem_1.EntitySystem.Get(t).GetComponent(232);
         return t?.Valid ? t.GetBuffTotalStackById(Number(e), i) : 0
     }
     static AddGameplayCueLocal(t, e, i)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 230);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 232);
         t?.Valid && (i = [Number(i)], t.AddGameplayCue(i, e, "蓝图AddGameplayCueLocal"))
     }
     static GetGeDebugString(t)
@@ -231,11 +231,11 @@ r.GetName()], ["BuffId", n]))
     }
     static GetShieldValue(t, e)
     {
-        return EntitySystem_1.EntitySystem.GetComponent(t, 83)?.GetShieldValue(e) ?? 0
+        return EntitySystem_1.EntitySystem.GetComponent(t, 84)?.GetShieldValue(e) ?? 0
     }
     static GetBuffDebugStringsNoBlueprint(t; e = "")
     {
-        var i = EntitySystem_1.EntitySystem.GetComponent(t, 192);
+        var i = EntitySystem_1.EntitySystem.GetComponent(t, 193);
         t = EntitySystem_1.EntitySystem.GetComponent(t, 24);
         return (i?.GetDebugBuffString(e) ?? "未找到buff组件") + "\n" + t?.GetShieldDebugString()
     }
@@ -314,7 +314,7 @@ r.GetName()], ["BuffId", n]))
     }
     static GetEntityActorName(t)
     {
-        if (t) return t.GetComponent(230) && t.GetComponent(44) && t.GetComponent(1) ? t.GetComponent(1)?.Owner?.GetName() : Info_1.Info.IsPlayInEditor && t?.GetComponent(230)?.IsTeamBuffComponent() ? "PlayerEntity" : void 0
+        if (t) return t.GetComponent(232) && t.GetComponent(45) && t.GetComponent(1) ? t.GetComponent(1)?.Owner?.GetName() : Info_1.Info.IsPlayInEditor && t?.GetComponent(232)?.IsTeamBuffComponent() ? "PlayerEntity" : void 0
     }
     static RefreshEntityComboBox(e)
     {
@@ -350,7 +350,7 @@ r.GetName()], ["BuffId", n]))
     static RefreshBuffListView(t, e; i = "")
     {
         var r = [...i.matchAll(/[0-9]+/g)].map(t => t[0] ?? "");
-        n = EntitySystem_1.EntitySystem.Get(t)?.GetComponent(230);
+        n = EntitySystem_1.EntitySystem.Get(t)?.GetComponent(232);
         if (n)
         {
             var a, o;
@@ -363,16 +363,16 @@ r.GetName()], ["BuffId", n]))
                 void 0 === c || l.has(c.Handle) || 0 < r.length && !r.some(t => String(c.Id).startsWith(t)) ? e.RemoveItem(y) : l.add(c.Handle)
             }
             for (const u of n.GetAllBuffs()) l.has(u.Handle) || 0 < r.length && !r.some(t => String(u.Id).startsWith(t)) || (a = new UE.Layer(e, t + "," + u.Handle), e.AddItem(a));
-            if ((0, RegisterComponent_1.isComponentInstance)(n, 210) && n.GetFormationBuffComp())
+            if ((0, RegisterComponent_1.isComponentInstance)(n, 212) && n.GetFormationBuffComp())
                 for (const _ of n.GetFormationBuffComp().GetAllBuffs()) l.has(_.Handle) || 0 < r.length && !r.some(t => String(_.Id).startsWith(t)) || (o = new UE.Layer(e, t + "," + _.Handle), e.AddItem(o))
         }
         else e.ClearListItems()
     }
     static GetDebugBuff(t, e)
     {
-        var t = EntitySystem_1.EntitySystem.Get(t)?.GetComponent(230);
+        var t = EntitySystem_1.EntitySystem.Get(t)?.GetComponent(232);
         i = t?.GetBuffByHandle(e);
-        return i || (!i && (0, RegisterComponent_1.isComponentInstance)(t, 210) ? t.GetFormationBuffComp().GetBuffByHandle(e) : void 0)
+        return i || (!i && (0, RegisterComponent_1.isComponentInstance)(t, 212) ? t.GetFormationBuffComp().GetBuffByHandle(e) : void 0)
     }
     static GetBuffIdByHandle(t, e)
     {
@@ -387,7 +387,7 @@ r.GetName()], ["BuffId", n]))
     {
         t = TsGameplayBlueprintFunctionLibrary.GetDebugBuff(t, e);
         e = t?.Config?.Desc ?? "Invalid";
-        return (0, RegisterComponent_1.isComponentInstance)(t?.GetOwnerBuffComponent(), 219) ? `【编队buff】
+        return (0, RegisterComponent_1.isComponentInstance)(t?.GetOwnerBuffComponent(), 221) ? `【编队buff】
 ` + e : e
     }
     static GetBuffActivateByHandle(t, e)
@@ -490,109 +490,109 @@ r.GetName()], ["BuffId", n]))
     }
     static GetAttributeCurrentValue(t, e)
     {
-        return EntitySystem_1.EntitySystem.GetComponent(t, 190)?.GetCurrentValue(e)
+        return EntitySystem_1.EntitySystem.GetComponent(t, 191)?.GetCurrentValue(e)
     }
     static GetAttributeBaseValue(t, e)
     {
-        return EntitySystem_1.EntitySystem.GetComponent(t, 190)?.GetBaseValue(e)
+        return EntitySystem_1.EntitySystem.GetComponent(t, 191)?.GetBaseValue(e)
     }
     static SetRageModeId(t, e)
     {
-        EntitySystem_1.EntitySystem.GetComponent(t, 69)?.SetRageModeId(e)
+        EntitySystem_1.EntitySystem.GetComponent(t, 70)?.SetRageModeId(e)
     }
     static SetHardnessModeId(t, e)
     {
-        EntitySystem_1.EntitySystem.GetComponent(t, 69)?.SetHardnessModeId(e)
+        EntitySystem_1.EntitySystem.GetComponent(t, 70)?.SetHardnessModeId(e)
     }
     static OnHit(t, e)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 69);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 70);
         e = BulletTypes_1.HitInformation.FromUeHitInformation(e);
         t?.OnHit(e, void 0, !1, !1, void 0, void 0)
     }
     static SetBeHitIgnoreRotate(t, e)
     {
-        EntitySystem_1.EntitySystem.GetComponent(t, 69)?.SetBeHitIgnoreRotate(e)
+        EntitySystem_1.EntitySystem.GetComponent(t, 70)?.SetBeHitIgnoreRotate(e)
     }
     static CheckHasPart(t)
     {
-        return EntitySystem_1.EntitySystem.GetComponent(t, 77)?.IsMultiPart ?? !1
+        return EntitySystem_1.EntitySystem.GetComponent(t, 78)?.IsMultiPart ?? !1
     }
     static GetPartRemainedLife(t, e)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 77);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 78);
         return t?.IsMultiPart ? t.GetPartByTag(e).RemainedLife() : -1
     }
     static ResetPartLife(t, e)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 77);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 78);
         t?.IsMultiPart && t.GetPartByTag(e).ResetLife()
     }
     static ActiveStiff(t)
     {
-        EntitySystem_1.EntitySystem.GetComponent(t, 69)?.ActiveStiff(1)
+        EntitySystem_1.EntitySystem.GetComponent(t, 70)?.ActiveStiff(1)
     }
     static DeActiveStiff(t)
     {
-        EntitySystem_1.EntitySystem.GetComponent(t, 69)?.DeActiveStiff("蓝图退出硬直")
+        EntitySystem_1.EntitySystem.GetComponent(t, 70)?.DeActiveStiff("蓝图退出硬直")
     }
     static GetAcceptedNewBeHitAndReset(t)
     {
-        return EntitySystem_1.EntitySystem.GetComponent(t, 69)?.GetAcceptedNewBeHitAndReset() ?? !1
+        return EntitySystem_1.EntitySystem.GetComponent(t, 70)?.GetAcceptedNewBeHitAndReset() ?? !1
     }
     static GetEnterFkAndReset(t)
     {
-        return EntitySystem_1.EntitySystem.GetComponent(t, 69)?.GetEnterFkAndReset() ?? !1
+        return EntitySystem_1.EntitySystem.GetComponent(t, 70)?.GetEnterFkAndReset() ?? !1
     }
     static IsStiff(t)
     {
-        return EntitySystem_1.EntitySystem.GetComponent(t, 69)?.IsStiff() ?? !1
+        return EntitySystem_1.EntitySystem.GetComponent(t, 70)?.IsStiff() ?? !1
     }
     static GetRageModeId(t)
     {
-        return EntitySystem_1.EntitySystem.GetComponent(t, 69)?.RageModeId
+        return EntitySystem_1.EntitySystem.GetComponent(t, 70)?.RageModeId
     }
     static GetHardnessModeId(t)
     {
-        return EntitySystem_1.EntitySystem.GetComponent(t, 69)?.HardnessModeId
+        return EntitySystem_1.EntitySystem.GetComponent(t, 70)?.HardnessModeId
     }
     static GetBeHitBone(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 69);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 70);
         return t?.BeHitBones && 0 < t?.BeHitBones?.length ? t.BeHitBones[0] : FNameUtil_1.FNameUtil.EMPTY
     }
     static GetToughDecreaseValue(t)
     {
-        return EntitySystem_1.EntitySystem.GetComponent(t, 69)?.ToughDecreaseValue
+        return EntitySystem_1.EntitySystem.GetComponent(t, 70)?.ToughDecreaseValue
     }
     static GetCounterAttackInfoInternal(t)
     {
-        return EntitySystem_1.EntitySystem.GetComponent(t, 69)?.CounterAttackInfoInternal
+        return EntitySystem_1.EntitySystem.GetComponent(t, 70)?.CounterAttackInfoInternal
     }
     static GetVisionCounterAttackInfoInternal(t)
     {
-        return EntitySystem_1.EntitySystem.GetComponent(t, 69)?.VisionCounterAttackInfoInternal
+        return EntitySystem_1.EntitySystem.GetComponent(t, 70)?.VisionCounterAttackInfoInternal
     }
     static GetBeHitTime(t)
     {
-        return EntitySystem_1.EntitySystem.GetComponent(t, 69)?.BeHitTime
+        return EntitySystem_1.EntitySystem.GetComponent(t, 70)?.BeHitTime
     }
     static GetBeHitAnim(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 69);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 70);
         return t ? t.BeHitAnim : 0
     }
     static GetEnterFk(t)
     {
-        return EntitySystem_1.EntitySystem.GetComponent(t, 69)?.EnterFk ?? !1
+        return EntitySystem_1.EntitySystem.GetComponent(t, 70)?.EnterFk ?? !1
     }
     static GetBeHitDirect(t)
     {
-        return EntitySystem_1.EntitySystem.GetComponent(t, 69)?.BeHitDirect.ToUeVector()
+        return EntitySystem_1.EntitySystem.GetComponent(t, 70)?.BeHitDirect.ToUeVector()
     }
     static GetBeHitLocation(t)
     {
-        return EntitySystem_1.EntitySystem.GetComponent(t, 69)?.BeHitLocation.ToUeVector()
+        return EntitySystem_1.EntitySystem.GetComponent(t, 70)?.BeHitLocation.ToUeVector()
     }
     static AddCheckBuffList(t, e)
     {}
@@ -600,19 +600,19 @@ r.GetName()], ["BuffId", n]))
     {}
     static CounterAttackEnd(t)
     {
-        EntitySystem_1.EntitySystem.GetComponent(t, 69)?.CounterAttackEnd()
+        EntitySystem_1.EntitySystem.GetComponent(t, 70)?.CounterAttackEnd()
     }
     static VisionCounterAttackEnd(t)
     {
-        EntitySystem_1.EntitySystem.GetComponent(t, 69)?.VisionCounterAttackEnd()
+        EntitySystem_1.EntitySystem.GetComponent(t, 70)?.VisionCounterAttackEnd()
     }
     static SetCounterAttackEndTime(t, e)
     {
-        EntitySystem_1.EntitySystem.GetComponent(t, 69)?.SetCounterAttackEndTime(e)
+        EntitySystem_1.EntitySystem.GetComponent(t, 70)?.SetCounterAttackEndTime(e)
     }
     static IsTriggerCounterAttack(t)
     {
-        return EntitySystem_1.EntitySystem.GetComponent(t, 69)?.IsTriggerCounterAttack ?? !1
+        return EntitySystem_1.EntitySystem.GetComponent(t, 70)?.IsTriggerCounterAttack ?? !1
     }
     static ResetTarget(t)
     {
@@ -644,76 +644,76 @@ r.GetName()], ["BuffId", n]))
     }
     static ManipulateValid(t)
     {
-        return EntitySystem_1.EntitySystem.GetComponent(t, 73)?.Valid ?? !1
+        return EntitySystem_1.EntitySystem.GetComponent(t, 74)?.Valid ?? !1
     }
     static ManipulateGetDrawTarget(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 73);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 74);
         if (t?.Valid) return t.GetDrawTarget()
     }
     static ManipulateGetCastTarget(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 73);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 74);
         if (t?.Valid) return t.GetCastTarget()
     }
     static ManipulateGetDrawTargetChantTime(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 73);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 74);
         return t?.Valid ? t.GetDrawTargetChantTime() : 0
     }
     static ManipulateChant(t, e)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 73);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 74);
         return !!t?.Valid && t.Chant(e)
     }
     static ManipulateDraw(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 73);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 74);
         return !!t?.Valid && t.Draw()
     }
     static ManipulateCast(t, e)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 73);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 74);
         return !!t?.Valid && t.Precast(e)
     }
     static ManipulateReset(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 73);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 74);
         t?.Valid && t.Reset()
     }
     static ManipulateChangeToProjectileState(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 73);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 74);
         return !!t?.Valid && t.ChangeToProjectileState()
     }
     static ManipulateChangeToNormalState(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 73);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 74);
         return !!t?.Valid && t.ChangeToNormalState()
     }
     static GetHoldingActor(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 73);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 74);
         if (t?.Valid) return t.GetHoldingActor()
     }
     static HasHoldingActor(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 73);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 74);
         return !!t?.Valid && t.HasHoldingActor()
     }
     static SetDebugDraw(t, e)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 73);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 74);
         t?.Valid && (t.DebugDrawSphereAndArrow = e)
     }
     static ExtraAction(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 73);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 74);
         t?.Valid && t.ExtraAction()
     }
     static SetQtePosition(t, e, i, r, n, a, o; s = 0)
     {
-        EntitySystem_1.EntitySystem.GetComponent(t, 110)?.SetQtePosition(
+        EntitySystem_1.EntitySystem.GetComponent(t, 111)?.SetQtePosition(
         {
             Rotate: e,
             Length: i,
@@ -724,16 +724,16 @@ r.GetName()], ["BuffId", n]))
     }
     static GetGoBattleActor(t)
     {
-        return EntitySystem_1.EntitySystem.GetComponent(t, 110)?.GoBattleActor
+        return EntitySystem_1.EntitySystem.GetComponent(t, 111)?.GoBattleActor
     }
     static GetDtSkillInfo(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 44);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 45);
         if (t?.Valid) return t.GetFightDataTable(0, 1)
     }
     static GetDtSkillInfoMapForDebug(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 44);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 45);
         if (t?.Valid)
         {
             const i = UE.NewMap(UE.BuiltinInt, UE.DataTable);
@@ -745,62 +745,62 @@ r.GetName()], ["BuffId", n]))
     }
     static GetLastActivateSkillTime(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 45);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 46);
         return t?.Valid ? t.LastActivateSkillTime : 0
     }
     static SetLastActivateSkillTime(t, e)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 45);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 46);
         t?.Valid && t.SetLastActivateSkillTime(e)
     }
     static GetSkillElevationAngle(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 45);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 46);
         return t?.Valid ? t.SkillElevationAngle : 0
     }
     static SetSkillElevationAngle(t, e)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 45);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 46);
         t?.Valid && t.SetSkillElevationAngle(e)
     }
     static CurrentSkillId(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 44);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 45);
         return t?.Valid ? t.CurrentSkill?.SkillId.toString() : ""
     }
     static CurrentPriority(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 44);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 45);
         return t?.Valid ? t.CurrentPriority : 0
     }
     static SetCurrentPriority(t, e)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 44);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 45);
         t?.Valid && t.SetCurrentPriority(e)
     }
     static HasAbility(t, e)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 44);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 45);
         return !!t?.Valid && t.HasAbility(Number(e))
     }
     static GetSkillInfo(t, e)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 44);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 45);
         if (t?.Valid) return t.GetSkillInfo(Number(e))
     }
     static SetSkillPriority(t, e, i)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 44);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 45);
         t?.Valid && t.SetSkillPriority(Number(e), i)
     }
     static EndSkill(t, e, i, r)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 44);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 45);
         t?.Valid && t.EndSkill(Number(e), "TsGameplayBlueprintFunctionLibrary.EndSkill")
     }
     static BeginSkill(t, e, i, r, n)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 44);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 45);
         return !!t?.Valid && t.BeginSkill(Number(e.toString()),
         {
             Target: r,
@@ -810,7 +810,7 @@ r.GetName()], ["BuffId", n]))
     }
     static BeginSkillAsync(e, i, t, r, n)
     {
-        var a = EntitySystem_1.EntitySystem.GetComponent(e, 44);
+        var a = EntitySystem_1.EntitySystem.GetComponent(e, 45);
         a?.Valid && a.BeginSkillAsync(Number(i.toString()),
         {
             Target: t,
@@ -827,7 +827,7 @@ r.GetName()], ["BuffId", n]))
     static SkillBehaviorBegin(t, e, i)
     {
         var t = EntitySystem_1.EntitySystem.Get(t);
-        r = t?.GetComponent(44);
+        r = t?.GetComponent(45);
         e = r?.GetSkill(e.SkillId);
         t && r?.Valid && e && (t = {
             Entity: t,
@@ -838,7 +838,7 @@ r.GetName()], ["BuffId", n]))
     static GetLocationByAction(t, e, i)
     {
         var t = EntitySystem_1.EntitySystem.Get(t);
-        r = t?.GetComponent(44);
+        r = t?.GetComponent(45);
         e = r?.GetSkill(e.SkillId);
         return t && r?.Valid && e ? (t = {
             Entity: t,
@@ -849,7 +849,7 @@ r.GetName()], ["BuffId", n]))
     static GetRotationByAction(t, e, i)
     {
         var t = EntitySystem_1.EntitySystem.Get(t);
-        r = t?.GetComponent(44);
+        r = t?.GetComponent(45);
         e = r?.GetSkill(e.SkillId);
         return t && r?.Valid && e ? (t = {
             Entity: t,
@@ -860,7 +860,7 @@ r.GetName()], ["BuffId", n]))
     static SkillBehaviorSatisfy(t, e, i)
     {
         var t = EntitySystem_1.EntitySystem.Get(t);
-        r = t?.GetComponent(44);
+        r = t?.GetComponent(45);
         e = r?.GetSkill(e.SkillId);
         return !!(t && r?.Valid && e) && (t = {
             Entity: t,
@@ -870,77 +870,77 @@ r.GetName()], ["BuffId", n]))
     }
     static GetSkillTarget(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 44);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 45);
         if (t?.SkillTarget?.Valid) return t.SkillTarget.Entity?.GetComponent(1)?.Owner
     }
     static SetSkillTarget(t, e)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 44);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 45);
         t?.Valid && (t.SkillTarget = void 0, e) && (e = ActorUtils_1.ActorUtils.GetEntityByActor(e)?.Entity) && (t.SkillTarget = new EntityHandle_1.EntityHandle(e))
     }
     static LockOnTargetAndSetShow(t, e)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 44);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 45);
         t?.Valid && t.LockOnTargetAndSetShow(e)
     }
     static IsHasInputDir(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 45);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 46);
         return !!t?.Valid && t.IsHasInputDir()
     }
     static GetSkillIdWithGroupId(t, e)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 44);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 45);
         return t?.Valid ? t.GetSkillIdWithGroupId(e)?.toString() : ""
     }
     static GetSkillAcceptInput(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 44);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 45);
         return !!t?.Valid && t.SkillAcceptInput
     }
     static SetSkillAcceptInput(t, e)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 44);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 45);
         t?.Valid && t.SetSkillAcceptInput(e)
     }
     static SetCommonSkillCanBeInterrupt(t, e)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 44);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 45);
         t?.Valid && (t.IsMainSkillReadyEnd = e)
     }
     static GetCommonSkillCanBeInterrupt(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 44);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 45);
         return !!t?.Valid && t.IsMainSkillReadyEnd
     }
     static OnActivateAbility(t, e, i)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 44);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 45);
         return t?.Valid ? t.OnActivateAbility(e, i) : -1
     }
     static OnEndAbility(t, e, i)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 44);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 45);
         t?.Valid && t.OnEndAbility(e, i)
     }
     static GetPriority(t, e)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 44);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 45);
         return t?.Valid ? t.GetPriority(Number(e)) : -1
     }
     static GetActivePriority(t, e)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 44);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 45);
         return t?.Valid ? t.GetActivePriority(Number(e)) : -1
     }
     static GetSkillMontageInstance(t, e, i)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 44);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 45);
         if (t?.Valid) return t.GetSkillMontageInstance(Number(e), i)
     }
     static GetSkillNeedPlayMontageIndex(t, e)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 44);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 45);
         return t?.Valid ? t.GetSkillNeedPlayMontageIndex(Number(e)) : Skill_1.MONTAGE_INVALID_INDEX
     }
     static CreateSpecifiedTagPlayMontageAndWaitAbilityTask(t, e, i, r, n, a, o; s = 0)
@@ -953,32 +953,32 @@ r.GetName()], ["BuffId", n]))
     }
     static SetSkillRotateLocation(t, e)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 44);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 45);
         t?.Valid && (e = Vector_1.Vector.Create(e); t.SetRotateTarget(e, 1))
     }
     static SetSkillRotateDirect(t, e)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 44);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 45);
         t?.Valid && (e = Vector_1.Vector.Create(e); t.SetRotateTarget(e, 2))
     }
     static CallAnimBreakPoint(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 44);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 45);
         t?.Valid && t.CallAnimBreakPoint()
     }
     static RollingGround(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 45);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 46);
         t?.Valid && t.RollingGrounded()
     }
     static ActivateAbilityVision(t, e)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 48);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 49);
         return !!t?.Valid && t.ActivateAbilityVision(e)
     }
     static EndAbilityVision(t, e)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 48);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 49);
         return !!t?.Valid && t.EndAbilityVision(e)
     }
     static ActivateAbilityVisionPlayAudio(t, e)
@@ -996,20 +996,20 @@ r.GetName()], ["BuffId", n]))
     static GetVisionIdList(t)
     {
         var e = UE.NewArray(UE.BuiltinInt);
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 48);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 49);
         return t?.Valid && (t = t.GetVisionId()) && e.Add(t), e
     }
     static ExitMultiSkillStateOfMorphVision(t)
     {
-        (PhantomUtil_1.PhantomUtil.GetSummonedEntityByOwnerId(t, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantVision)?.Entity.GetComponent(47))?.ExitMultiSkillState()
+        (PhantomUtil_1.PhantomUtil.GetSummonedEntityByOwnerId(t, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantVision)?.Entity.GetComponent(48))?.ExitMultiSkillState()
     }
     static SetKeepMultiSkillState(t, e, i)
     {
-        (PhantomUtil_1.PhantomUtil.GetSummonedEntityByOwnerId(t, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantVision)?.Entity.GetComponent(47))?.SetKeepMultiSkillState(e, i)
+        (PhantomUtil_1.PhantomUtil.GetSummonedEntityByOwnerId(t, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantVision)?.Entity.GetComponent(48))?.SetKeepMultiSkillState(e, i)
     }
     static SetEnableAttackInputActionOfMorphVision(t, e)
     {
-        (PhantomUtil_1.PhantomUtil.GetSummonedEntityByOwnerId(t, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantVision)?.Entity.GetComponent(47))?.SetEnableAttackInputAction(e)
+        (PhantomUtil_1.PhantomUtil.GetSummonedEntityByOwnerId(t, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantVision)?.Entity.GetComponent(48))?.SetEnableAttackInputAction(e)
     }
     static GetVisionLevelList(t)
     {
@@ -1021,27 +1021,27 @@ r.GetName()], ["BuffId", n]))
     }
     static InterruptSkill(t, e, i)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 44);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 45);
         t?.Valid && t.EndSkill(Number(e), "TsGameplayBlueprintFunctionLibrary.InterruptSkill")
     }
     static DeleteSkills(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 44);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 45);
         t?.Valid && t.StopAllSkills("TsGameplayBlueprintFunctionLibrary.DeleteSkills")
     }
     static GetCurrentMontageCorrespondingSkillId(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 44);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 45);
         return t?.Valid ? t.GetCurrentMontageCorrespondingSkillId()?.toString() : ""
     }
     static SetSocketName(t, e)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 44);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 45);
         t?.Valid && (t.SkillTargetSocket = e)
     }
     static GetSocketName(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 44);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 45);
         return t?.Valid ? t.SkillTargetSocket : ""
     }
     static GetPointTransform(t, e)
@@ -1051,17 +1051,17 @@ r.GetName()], ["BuffId", n]))
     }
     static PlaySkillMontage2Server(t, e, i, r, n, a)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 44);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 45);
         t?.Valid && t.PlaySkillMontage2Server(Number(e), i, r, n, a)
     }
     static EndSkillMontage(t, e, i)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 44);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 45);
         t?.Valid && t.EndSkillMontage(Number(e), i)
     }
     static BeginAddMoveByInputDirect(t, e, i, r, n)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 292)?.SpecialSkill;
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 294)?.SpecialSkill;
         t && t.BeginAddMoveByInputDirect?.(e, i, r, n)
     }
     static BeginAbsoluteTimeStop(t, e; i = !0)
@@ -1082,22 +1082,22 @@ r.GetName()], ["BuffId", n]))
     }
     static EndAddMoveByInputDirect(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 292)?.SpecialSkill;
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 294)?.SpecialSkill;
         t && t.EndAddMoveByInputDirect?.()
     }
     static CanActivateFixHook(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 111);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 112);
         return !!t?.Valid && t.CanActivateFixHook()
     }
     static FixHookTargetLocation(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 111);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 112);
         if (t?.Valid) return t.GetCurrentTargetLocation().ToUeVector()
     }
     static FixHookTargetPathways(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 111);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 112);
         if (t?.Valid)
         {
             var e = t.GetCurrentPathways();
@@ -1113,110 +1113,110 @@ r.GetName()], ["BuffId", n]))
     }
     static FixHookTargetEnterPortalCapture(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 111);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 112);
         if (t?.Valid) return t.GetCurrentTargetEnterPortalCapture()
     }
     static FixHookTargetActor(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 111);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 112);
         if (t?.Valid) return t.GetCurrentTargetActor()
     }
     static FixHookTargetIsSuiGuangType(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 111);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 112);
         return !!t?.Valid && t.GetTargetIsSuiGuangType()
     }
     static GetHookTargetType(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 111);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 112);
         return t?.Valid ? t.GetTargetType() : 0
     }
     static FixHookTargetForward(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 111);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 112);
         if (t?.Valid) return t.GetCurrentTargetForward()
     }
     static NextFixHookTargetLocation(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 111);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 112);
         if (t?.Valid) return t.GetNextTargetLocation()
     }
     static FixHookTargetInheritSpeed(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 111);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 112);
         return !!t?.Valid && t.GetInheritSpeed()
     }
     static FixHookTargetIsClimb(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 111);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 112);
         return !!t?.Valid && t.GetIsClimb()
     }
     static SetIsHookEndByInterrupt(t, e)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 111);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 112);
         t?.Valid && t.SetIsHookEndByInterrupt(e)
     }
     static FixHookIsSummitPoint(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 111);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 112);
         return !!t?.Valid && (t.GetCurrentTarget()?.IsSummitPoint ?? !1)
     }
     static FixHookIsNormalPoint(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 111);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 112);
         return !!t?.Valid && (t.GetCurrentTarget()?.IsNormalHookPoint ?? !1)
     }
     static GetHookOverrideSpeed(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 111);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 112);
         return t?.Valid ? t.GetCurrentTarget()?.HookOverrideSpeed ?? -1 : -1
     }
     static FixHookIsGravityPoint(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 111);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 112);
         return !!t?.Valid && (t.GetCurrentTarget()?.IsGravityHookPoint ?? !1)
     }
     static FixHookTargetEntityId(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 60)?.InteractingTarget?.Entity;
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 61)?.InteractingTarget?.Entity;
         if (t) return t.Id
     }
     static KiteHookSupportSwitchMidway(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 111);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 112);
         return !!t?.Valid && (t.GetCurrentTarget()?.SupportSwitchHookMidway ?? !1)
     }
     static SlashHookPointHasLookAtConfig(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 111);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 112);
         return !!t?.Valid && void 0 !== t.GetCurrentTarget()?.GetSlashHookCharacterLookAtPoint()
     }
     static SlashHookPointCharacterLookAtPoint(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 111);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 112);
         return t?.Valid ? (t.GetCurrentTarget()?.GetSlashHookCharacterLookAtPoint() ?? Vector_1.Vector.ZeroVectorProxy).ToUeVector() : Vector_1.Vector.ZeroVectorDouble
     }
     static SlashHookPointIsTakeOverCamera(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 111);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 112);
         return !!t?.Valid && (t.GetCurrentTarget()?.GetLevelPlayTakeOverCamera() ?? !1)
     }
     static SlashHookPointSafePointLoc(t)
     {
-        return EntitySystem_1.EntitySystem.GetComponent(t, 111)?.GetCurrentTarget()?.GetSafePointLocation().ToUeVector() ?? Vector_1.Vector.ZeroVectorDouble
+        return EntitySystem_1.EntitySystem.GetComponent(t, 112)?.GetCurrentTarget()?.GetSafePointLocation().ToUeVector() ?? Vector_1.Vector.ZeroVectorDouble
     }
     static SlashHookPointSafePointRot(t)
     {
-        return EntitySystem_1.EntitySystem.GetComponent(t, 111)?.GetCurrentTarget()?.GetSafePointRotation().ToUeRotator() ?? Rotator_1.Rotator.ZeroRotator
+        return EntitySystem_1.EntitySystem.GetComponent(t, 112)?.GetCurrentTarget()?.GetSafePointRotation().ToUeRotator() ?? Rotator_1.Rotator.ZeroRotator
     }
     static StartChargeSlash(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 93);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 94);
         t?.Valid && ControllerHolder_1.ControllerHolder.ChargeSlashGameplayController.StartChargeSlash(t)
     }
     static StopChargeSlash(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 93);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 94);
         t?.Valid && ControllerHolder_1.ControllerHolder.ChargeSlashGameplayController.StopChargeSlash(t)
     }
     static IsSlashGameplayIsSuccess()
@@ -1233,100 +1233,100 @@ r.GetName()], ["BuffId", n]))
     }
     static SetIgnoreSocketName(t, e)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 44);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 45);
         t?.Valid && t.SetIgnoreSocketName(FNameUtil_1.FNameUtil.GetDynamicFName(e))
     }
     static DeleteIgnoreSocketName(t, e)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 44);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 45);
         t?.Valid && t.DeleteIgnoreSocketName(FNameUtil_1.FNameUtil.GetDynamicFName(e))
     }
     static GetToTargetSocketDistance(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 44);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 45);
         return t?.Valid ? t.GetTargetDistance() : -1
     }
     static SetPredictProjectileInfo(t, e, i, r, n)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 86);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 87);
         t?.Valid && t.SetPredictProjectileInfo(e, i, r, n)
     }
     static SetVisible(t, e)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 86);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 87);
         t?.Valid && t.SetVisible(e)
     }
     static GetCharUnifiedMoveState(t)
     {
-        return EntitySystem_1.EntitySystem.GetComponent(t, 117)?.MoveState
+        return EntitySystem_1.EntitySystem.GetComponent(t, 118)?.MoveState
     }
     static GetCharUnifiedPositionState(t)
     {
-        return EntitySystem_1.EntitySystem.GetComponent(t, 117)?.PositionState
+        return EntitySystem_1.EntitySystem.GetComponent(t, 118)?.PositionState
     }
     static ExitHitState(t)
     {
-        EntitySystem_1.EntitySystem.GetComponent(t, 193)?.ExitHitState()
+        EntitySystem_1.EntitySystem.GetComponent(t, 194)?.ExitHitState()
     }
     static SetDirectionState(t, e)
     {
-        EntitySystem_1.EntitySystem.GetComponent(t, 117)?.SetDirectionState(e)
+        EntitySystem_1.EntitySystem.GetComponent(t, 118)?.SetDirectionState(e)
     }
     static GetDirectionState(t)
     {
-        return EntitySystem_1.EntitySystem.GetComponent(t, 117)?.DirectionState
+        return EntitySystem_1.EntitySystem.GetComponent(t, 118)?.DirectionState
     }
     static GetIsInGame(t)
     {
-        return EntitySystem_1.EntitySystem.GetComponent(t, 117)?.IsInGame ?? !1
+        return EntitySystem_1.EntitySystem.GetComponent(t, 118)?.IsInGame ?? !1
     }
     static SprintPress(t)
     {
-        EntitySystem_1.EntitySystem.GetComponent(t, 193)?.SprintPress()
+        EntitySystem_1.EntitySystem.GetComponent(t, 194)?.SprintPress()
     }
     static SprintRelease(t)
     {
-        EntitySystem_1.EntitySystem.GetComponent(t, 193)?.SprintRelease()
+        EntitySystem_1.EntitySystem.GetComponent(t, 194)?.SprintRelease()
     }
     static StandPress(t)
     {
-        var e = EntitySystem_1.EntitySystem.GetComponent(t, 117);
+        var e = EntitySystem_1.EntitySystem.GetComponent(t, 118);
         e && e.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Ground && EntitySystem_1.EntitySystem.GetComponent(t, 3)?.CreatureData.IsRole() && e.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Stand)
     }
     static SwingPress(t)
     {
-        EntitySystem_1.EntitySystem.GetComponent(t, 193)?.SwingPress()
+        EntitySystem_1.EntitySystem.GetComponent(t, 194)?.SwingPress()
     }
     static SwingRelease(t)
     {
-        EntitySystem_1.EntitySystem.GetComponent(t, 193)?.SwingRelease()
+        EntitySystem_1.EntitySystem.GetComponent(t, 194)?.SwingRelease()
     }
     static CustomSetWalkOrRun(t, e)
     {
-        EntitySystem_1.EntitySystem.GetComponent(t, 193)?.CustomSetWalkOrRun(e)
+        EntitySystem_1.EntitySystem.GetComponent(t, 194)?.CustomSetWalkOrRun(e)
     }
     static EnterAimStatus(t, e)
     {
-        EntitySystem_1.EntitySystem.GetComponent(t, 193)?.EnterAimStatus(e)
+        EntitySystem_1.EntitySystem.GetComponent(t, 194)?.EnterAimStatus(e)
     }
     static ExitAimStatus(t)
     {
-        EntitySystem_1.EntitySystem.GetComponent(t, 193)?.ExitAimStatus()
+        EntitySystem_1.EntitySystem.GetComponent(t, 194)?.ExitAimStatus()
     }
     static EnableEntity(t, e)
     {}
     static UpdateAnimInfoHit(t, e)
     {
         var i, r;
-        n = EntitySystem_1.EntitySystem.GetComponent(t, 195);
-        n?.Valid && (t = EntitySystem_1.EntitySystem.GetComponent(t, 69)) && (e = e; n = n.AnimLogicParamsSetter; i = t.GetAcceptedNewBeHitAndReset(), n.AcceptedNewBeHit !== i && (n.AcceptedNewBeHit = i; e.AcceptedNewBeHitRef = i); r = t.BeHitAnim, n.BeHitAnim !== r && (n.BeHitAnim = r; e.BeHitAnimRef = r); i = t.GetEnterFkAndReset(), n.EnterFk !== i && (n.EnterFk = i; e.EnterFkRef = i); i = t.GetDoubleHitInAir(), n.DoubleHitInAir !== i) && (n.DoubleHitInAir = i; e.DoubleHitInAirRef = i)
+        n = EntitySystem_1.EntitySystem.GetComponent(t, 196);
+        n?.Valid && (t = EntitySystem_1.EntitySystem.GetComponent(t, 70)) && (e = e; n = n.AnimLogicParamsSetter; i = t.GetAcceptedNewBeHitAndReset(), n.AcceptedNewBeHit !== i && (n.AcceptedNewBeHit = i; e.AcceptedNewBeHitRef = i); r = t.BeHitAnim, n.BeHitAnim !== r && (n.BeHitAnim = r; e.BeHitAnimRef = r); i = t.GetEnterFkAndReset(), n.EnterFk !== i && (n.EnterFk = i; e.EnterFkRef = i); i = t.GetDoubleHitInAir(), n.DoubleHitInAir !== i) && (n.DoubleHitInAir = i; e.DoubleHitInAirRef = i)
     }
     static UpdateAnimInfoFk(e, i)
     {
-        var r = EntitySystem_1.EntitySystem.GetComponent(e, 195);
+        var r = EntitySystem_1.EntitySystem.GetComponent(e, 196);
         if (r?.Valid)
         {
-            e = EntitySystem_1.EntitySystem.GetComponent(e, 69);
+            e = EntitySystem_1.EntitySystem.GetComponent(e, 70);
             if (e)
             {
                 r = r.AnimLogicParamsSetter;
@@ -1339,17 +1339,17 @@ r.GetName()], ["BuffId", n]))
     static UpdateAnimInfoUnifiedState(t, e)
     {
         var i;
-        r = EntitySystem_1.EntitySystem.GetComponent(t, 195);
-        r?.Valid && (t = EntitySystem_1.EntitySystem.GetComponent(t, 117)) && (e = e; r = r.AnimLogicParamsSetter; i = t.MoveState, r.CharMoveState !== i && (r.CharMoveState = i; e.CharMoveStateRef = i); i = t.PositionState, r.CharPositionState !== i && (r.CharPositionState = i; e.CharPositionStateRef = i); i = t.DirectionState, r.CharCameraState !== i) && (r.CharCameraState = i; e.CharCameraStateRef = i)
+        r = EntitySystem_1.EntitySystem.GetComponent(t, 196);
+        r?.Valid && (t = EntitySystem_1.EntitySystem.GetComponent(t, 118)) && (e = e; r = r.AnimLogicParamsSetter; i = t.MoveState, r.CharMoveState !== i && (r.CharMoveState = i; e.CharMoveStateRef = i); i = t.PositionState, r.CharPositionState !== i && (r.CharPositionState = i; e.CharPositionStateRef = i); i = t.DirectionState, r.CharCameraState !== i) && (r.CharCameraState = i; e.CharCameraStateRef = i)
     }
     static UpdateAnimInfoUnifiedStateRoleNpc(t, e)
     {
-        var i = EntitySystem_1.EntitySystem.GetComponent(t, 195);
-        i?.Valid && (t = EntitySystem_1.EntitySystem.GetComponent(t, 117)) && (e = e; i = i.AnimLogicParamsSetter; t = t.MoveState, i.CharMoveState !== t) && (i.CharMoveState = t; e.CharMoveStateRef = t)
+        var i = EntitySystem_1.EntitySystem.GetComponent(t, 196);
+        i?.Valid && (t = EntitySystem_1.EntitySystem.GetComponent(t, 118)) && (e = e; i = i.AnimLogicParamsSetter; t = t.MoveState, i.CharMoveState !== t) && (i.CharMoveState = t; e.CharMoveStateRef = t)
     }
     static GetIsCharRotateWithCameraWhenManipulate(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 73);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 74);
         return !!t?.Valid && t.GetIsCharRotateWithCameraWhenManipulate()
     }
     static GetIsUseCatapultUpAnim(t)
@@ -1359,73 +1359,73 @@ r.GetName()], ["BuffId", n]))
     }
     static GetNextMultiSkillId(t, e)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 228);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 230);
         return t?.Valid ? t.GetNextMultiSkillId(e) : 0
     }
     static GetNextMultiSkillIdNew(t, e)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 228);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 230);
         return t?.Valid ? t.GetNextMultiSkillId(e) : 0
     }
     static GetManipulateInteractTargetCanInteract(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 74);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 75);
         return !t || t.CheckCurrentTargetCanInteract()
     }
     static GetHookInteractTargetCanInteract(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 111);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 112);
         return !t || t.CheckNextTargetCanInteract()
     }
     static GetHookInteractTargetIsIgnorePlayerCollision(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 111);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 112);
         return !!t && t.GetNextTargetIsIgnorePlayerCollision()
     }
     static StartManipulateInteract(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 74);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 75);
         return !!t && t.StartPullGiantInteract()
     }
     static EndManipulateInteract(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 74);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 75);
         t && t.EndPullGiantInteract()
     }
     static StartStatueInteract(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 74);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 75);
         return !!t && t.StartStatueInteract()
     }
     static EndStatueInteract(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 74);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 75);
         t && t.EndStatueInteract()
     }
     static StartCustomInteract(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 74);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 75);
         return !!t && t.StartCustomInteract()
     }
     static EndCustomInteract(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 74);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 75);
         t && t.EndCustomInteract()
     }
     static QuantumDiffusionInteract(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 74);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 75);
         t && t.QuantumDiffusionInteract()
     }
     static GetShootSwordManipulateInteractActors(t)
     {
-        var t = EntitySystem_1.EntitySystem.GetComponent(t, 74);
+        var t = EntitySystem_1.EntitySystem.GetComponent(t, 75);
         e = UE.NewArray(UE.Actor);
         return t && t.GetShootSwordManipulateInteractActors(e), e
     }
     static GetManipulateInteractLocation(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 74);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 75);
         if (t) return t.GetTargetLocation().ToUeVector()
     }
     static EnvironmentInfoDetect(t, e)
@@ -1441,7 +1441,7 @@ r.GetName()], ["BuffId", n]))
     }
     static IsSkillInCd(t, e)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 228);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 230);
         return !!t?.Valid && t.IsSkillInCd(e)
     }
     static SendHookSkillUseLogData(t, e)
@@ -1480,7 +1480,7 @@ r.GetName()], ["BuffId", n]))
     static DynamicAttachEntityToActor(e, i, r)
     {
         var n = EntitySystem_1.EntitySystem.Get(e);
-        e = EntitySystem_1.EntitySystem.GetComponent(e, 142);
+        e = EntitySystem_1.EntitySystem.GetComponent(e, 143);
         if (n && e)
         {
             let t = new UE.TransformDouble;
@@ -1501,12 +1501,12 @@ r.GetName()], ["BuffId", n]))
     }
     static SetSkillTargetDirection(t, e)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 45);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 46);
         t?.Valid && t.SetSkillTargetDirection(e)
     }
     static ChangeAiControllerDebugDraw(t, e)
     {
-        var i = EntitySystem_1.EntitySystem.GetComponent(t, 53);
+        var i = EntitySystem_1.EntitySystem.GetComponent(t, 54);
         i?.Valid ? i.SetDebugDraw(e) : Log_1.Log.CheckError() && Log_1.Log.Error("AI", 43, "实体不含AiComp", ["entityId", t])
     }
     static GetBeHitAnimType(t)
@@ -1515,7 +1515,7 @@ r.GetName()], ["BuffId", n]))
     }
     static StartInhalation(t, e, i, r, n, a)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 304);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 306);
         if (t?.Valid)
         {
             var o = [];
@@ -1526,7 +1526,7 @@ r.GetName()], ["BuffId", n]))
     }
     static StopInhalation(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 304);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 306);
         t?.Valid && t.StopInhalation()
     }
     static ChangeBlueprintVariablesRef(e, t)
@@ -1589,7 +1589,7 @@ y.GetName()], ["MemberName", y.VariableReference.MemberName], ["MemberGuid", y.V
             {
                 if ((t[0]?.Entity?.GetComponent(0))?.IsVehicle())
                 {
-                    const i = t[0]?.Entity?.GetComponent(255)?.DebugMovementComp;
+                    const i = t[0]?.Entity?.GetComponent(257)?.DebugMovementComp;
                     return i?.SetDebug(!0), i?.UeDebugComp
                 }
                 const i = t[0]?.Entity?.GetComponent(3)?.DebugMovementComp;
@@ -1629,7 +1629,7 @@ y.GetName()], ["MemberName", y.VariableReference.MemberName], ["MemberGuid", y.V
     static GetEntityDeltaMillisecond(t)
     {
         t = EntitySystem_1.EntitySystem.Get(t);
-        return t ? Time_1.Time.DeltaTime * t.TimeDilation * (t.GetComponent(139)?.CurrentTimeScale ?? 1) : 1
+        return t ? Time_1.Time.DeltaTime * t.TimeDilation * (t.GetComponent(140)?.CurrentTimeScale ?? 1) : 1
     }
     static SyncTwoEntityLocationAndRotation(t, e)
     {
@@ -1644,7 +1644,7 @@ y.GetName()], ["MemberName", y.VariableReference.MemberName], ["MemberGuid", y.V
     }
     static FishingBoatSprint(t, e, i, r)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 316);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 318);
         t?.Valid && t.FishingBoatEnterSprint(e, i, r)
     }
     static FishingBoatSkill(t)
@@ -1653,11 +1653,11 @@ y.GetName()], ["MemberName", y.VariableReference.MemberName], ["MemberGuid", y.V
     }
     static GetCharacterMorphType(t)
     {
-        return EntitySystem_1.EntitySystem.GetComponent(t, 321)?.GetMorphType() ?? 0
+        return EntitySystem_1.EntitySystem.GetComponent(t, 323)?.GetMorphType() ?? 0
     }
     static SetCharacterMorphType(t, e)
     {
-        EntitySystem_1.EntitySystem.GetComponent(t, 321)?.SetMorphType(e)
+        EntitySystem_1.EntitySystem.GetComponent(t, 323)?.SetMorphType(e)
     }
     static SetSpecialEnergyAttrValue(t, e, i)
     {
@@ -1671,12 +1671,12 @@ y.GetName()], ["MemberName", y.VariableReference.MemberName], ["MemberGuid", y.V
     static StartBattleQte(t, e, i)
     {
         var r = ModelManager_1.ModelManager.CreatureModel.GetEntityById(t);
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 45)?.GetSkill(e)?.MNc;
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 46)?.GetSkill(e)?.MNc;
         r && t && ControllerHolder_1.ControllerHolder.BattleQteController.StartBattleQte(i, t, r, 1)
     }
     static StopGroup1Skill(t, e)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 44);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 45);
         t?.Valid && t.StopGroup1Skill(e)
     }
     static GetCharactersLocationNearBy(t, e, i)
@@ -1690,11 +1690,11 @@ y.GetName()], ["MemberName", y.VariableReference.MemberName], ["MemberGuid", y.V
     static IsEnemy(t, e)
     {
         var e = e.GetEntityNoBlueprint();
-        return t instanceof TsBaseCharacter_1.default && !e?.GetComponent(225)?.HasTag(-149285150) && !!(t = t.GetEntityNoBlueprint()?.GetComponent(0)) && !!(e = e?.GetComponent(0)) && (t = t.GetEntityType() !== Protocol_1.Aki.Protocol.kks.Proto_Player ? t.GetEntityCamp() : 0; e = e.GetEntityType() !== Protocol_1.Aki.Protocol.kks.Proto_Player ? e.GetEntityCamp() : 0; 4 == 2 * CampUtils_1.CampUtils.GetCampRelationship(t, e))
+        return t instanceof TsBaseCharacter_1.default && !e?.GetComponent(227)?.HasTag(-149285150) && !!(t = t.GetEntityNoBlueprint()?.GetComponent(0)) && !!(e = e?.GetComponent(0)) && (t = t.GetEntityType() !== Protocol_1.Aki.Protocol.kks.zAS ? t.GetEntityCamp() : 0; e = e.GetEntityType() !== Protocol_1.Aki.Protocol.kks.zAS ? e.GetEntityCamp() : 0; 4 == 2 * CampUtils_1.CampUtils.GetCampRelationship(t, e))
     }
     static SetWalkOffLedge(t, e)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 50);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 51);
         t?.Valid && t.SetWalkOffLedgeRecord(e)
     }
     static StartFlyingFeather(t, e, i)
@@ -1736,8 +1736,8 @@ y.GetName()], ["MemberName", y.VariableReference.MemberName], ["MemberGuid", y.V
     static ChangeFlyingFeatherMove(t)
     {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 43, "[FlyingFeather] 飞雷神转成移动状态");
-        var e = EntitySystem_1.EntitySystem.GetComponent(t, 225);
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 111);
+        var e = EntitySystem_1.EntitySystem.GetComponent(t, 227);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 112);
         e && t?.GetIsHooking() && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 43, "[FlyingFeather] 添加飞雷神移动中Tag"), e.HasTag(-1281048221) || e.AddTag(-1281048221))
     }
     static GetFlyingFeatherTargetId(t)
@@ -1745,7 +1745,7 @@ y.GetName()], ["MemberName", y.VariableReference.MemberName], ["MemberGuid", y.V
         if (t instanceof TsBaseCharacter_1.default)
         {
             var t = t.EntityId;
-            t = EntitySystem_1.EntitySystem.GetComponent(t, 111);
+            t = EntitySystem_1.EntitySystem.GetComponent(t, 112);
             e = t?.GetCurrentTarget()?.GetHookBindEntityConfig();
             if (t && e)
             {
@@ -1758,14 +1758,14 @@ y.GetName()], ["MemberName", y.VariableReference.MemberName], ["MemberGuid", y.V
     {
         var i;
         e = ModelManager_1.ModelManager.CreatureModel?.GetEntityById(Number(e));
-        if (e) return (i = e.Entity?.GetComponent(225))?.HasTag(t.TagId) || i?.AddTag(t.TagId), (e.Entity?.GetComponent(1))?.Owner
+        if (e) return (i = e.Entity?.GetComponent(227))?.HasTag(t.TagId) || i?.AddTag(t.TagId), (e.Entity?.GetComponent(1))?.Owner
     }
     static UpdateFlyingFeather(t, e)
     {
         if (t instanceof TsBaseCharacter_1.default)
         {
             var i = t.EntityId;
-            r = EntitySystem_1.EntitySystem.GetComponent(i, 111);
+            r = EntitySystem_1.EntitySystem.GetComponent(i, 112);
             n = r?.GetCurrentTargetActor();
             if (r && n)
             {
@@ -1788,16 +1788,16 @@ y.GetName()], ["MemberName", y.VariableReference.MemberName], ["MemberGuid", y.V
     }
     static GetDriverEntityId(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 254)?.Driver;
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 256)?.Driver;
         return t ? t.Id : 0
     }
     static StartCableWayMove(e, i)
     {
         const r = EntitySystem_1.EntitySystem.Get(e);
         var t;
-        ModelManager_1.ModelManager.CharacterModel.GetHandleByEntity(r)?.Valid ? e !== Global_1.Global.BaseCharacter?.GetEntityIdNoBlueprint() ? Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 32, "开始索道移动失败，实体为非主控角色", ["id", e]) : (t = EntitySystem_1.EntitySystem.GetComponent(e, 111)?.GetCurrentTarget()) && "CableWay" === t.GetHookInteractType() ? (t = t.GetHookInteractConfig().SplineEntityId, ControllerHolder_1.ControllerHolder.SplineMoveTaskController.GetEntityCurSplineMoveTask(e) && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Entity", 32, "开始索道移动时，角色还有样条任务未结束，清理旧任务", ["id", e]), ControllerHolder_1.ControllerHolder.SplineMoveTaskController.EndEntityTasks(e)), r?.GetComponent(225)?.AddTag(-82341994), (r?.GetComponent(40))?.StartRailSlide(t, "/Game/Aki/Data/Level/RailSlide/DA_Strop.DA_Strop"; t =>
+        ModelManager_1.ModelManager.CharacterModel.GetHandleByEntity(r)?.Valid ? e !== Global_1.Global.BaseCharacter?.GetEntityIdNoBlueprint() ? Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 32, "开始索道移动失败，实体为非主控角色", ["id", e]) : (t = EntitySystem_1.EntitySystem.GetComponent(e, 112)?.GetCurrentTarget()) && "CableWay" === t.GetHookInteractType() ? (t = t.GetHookInteractConfig().SplineEntityId, ControllerHolder_1.ControllerHolder.SplineMoveTaskController.GetEntityCurSplineMoveTask(e) && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Entity", 32, "开始索道移动时，角色还有样条任务未结束，清理旧任务", ["id", e]), ControllerHolder_1.ControllerHolder.SplineMoveTaskController.EndEntityTasks(e)), r?.GetComponent(227)?.AddTag(-82341994), (r?.GetComponent(40))?.StartRailSlide(t, "/Game/Aki/Data/Level/RailSlide/DA_Strop.DA_Strop"; t =>
         {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 32, "索道移动结束", ["id", e]), r?.GetComponent(225)?.RemoveTag(-82341994), i.Callback.Broadcast(t)
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 32, "索道移动结束", ["id", e]), r?.GetComponent(227)?.RemoveTag(-82341994), i.Callback.Broadcast(t)
         })) : Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 32, "开始索道移动失败，当前目标不是索道", ["id", e]) : Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 32, "开始索道移动失败，实体无效", ["id", e])
     }
     static StopCableWayMove(t)
@@ -1807,7 +1807,7 @@ y.GetName()], ["MemberName", y.VariableReference.MemberName], ["MemberGuid", y.V
     }
     static GetBuffInstigatorId(t, e, i)
     {
-        t = ((EntitySystem_1.EntitySystem.Get(t)?.GetComponent(230))?.GetBuffById(e))?.GetInstigator();
+        t = ((EntitySystem_1.EntitySystem.Get(t)?.GetComponent(232))?.GetBuffById(e))?.GetInstigator();
         if (!t) return -1;
         if (i)
         {
@@ -1822,7 +1822,7 @@ y.GetName()], ["MemberName", y.VariableReference.MemberName], ["MemberGuid", y.V
     }
     static SetSubMeshOrder(t, e, i, r, n, a)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 244);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 246);
         t?.Valid && t.SetSubMeshOrder(e, i, r, n, a * MathUtils_1.MathUtils.SecondToMillisecond)
     }
     static GetPilotThrowSpeed()
@@ -1848,7 +1848,7 @@ y.GetName()], ["MemberName", y.VariableReference.MemberName], ["MemberGuid", y.V
     static OpenPilotThrowGameplayCamera(t)
     {
         var e;
-        i = EntitySystem_1.EntitySystem.GetComponent(t, 93);
+        i = EntitySystem_1.EntitySystem.GetComponent(t, 94);
         i?.Valid ? "PilotThrow" !== (e = i?.GetHookInteractConfig())?.Type ? Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 32, "开启铁驭玩法相机失败, 当前探索组件正在交互的目标交互类型不合法", ["EHookInteractType", e?.Type]) : (ControllerHolder_1.ControllerHolder.PilotThrowController.EnterInteractHookPoint(i.EntityConfigId, e.TitanEntityId, e.TargetList), ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent.EnterSpecialGameplayCamera(1)) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 80, "[TsExploreComponentBlueprintFunctionLibrary]开启铁驭玩法相机失败", ["TargetEntityId", t])
     }
     static GetCurrentTargetPilotSkeletalMeshComponent(t)
@@ -1856,7 +1856,7 @@ y.GetName()], ["MemberName", y.VariableReference.MemberName], ["MemberGuid", y.V
         var e = EntitySystem_1.EntitySystem.Get(t);
         if (ModelManager_1.ModelManager.CharacterModel.GetHandleByEntity(e)?.Valid)
         {
-            e = EntitySystem_1.EntitySystem.GetComponent(t, 111)?.GetCurrentTarget();
+            e = EntitySystem_1.EntitySystem.GetComponent(t, 112)?.GetCurrentTarget();
             if (e && "PilotThrow" === e.GetHookInteractType())
             {
                 e = e.GetHookInteractConfig();
@@ -1879,7 +1879,7 @@ y.GetName()], ["MemberName", y.VariableReference.MemberName], ["MemberGuid", y.V
     }
     static GetVehicleCatapultUnitRisingTime(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 343)?.GetCatapultUnit();
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 345)?.GetCatapultUnit();
         return t ? t.RisingTime : 0
     }
     static GuessJokerNpcTurnToIdlePerform()
@@ -1922,12 +1922,12 @@ y.GetName()], ["MemberName", y.VariableReference.MemberName], ["MemberGuid", y.V
     }
     static CallSpecialSkillCodeFunction(t, e, i)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 292);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 294);
         return t?.Valid ? t.ExecuteCodeFunction(e, i) : (0, CodeFunctionBase_1.createCodeFunctionFailureResult)("实体不存在CharacterSpecialSkillComponent")
     }
     static XigelikaAddBean(t, e)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 292);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 294);
         if (!t?.Valid || !t.SpecialSkill) return 0;
         let i = 0;
         t = t.SpecialSkill;
@@ -1935,17 +1935,17 @@ y.GetName()], ["MemberName", y.VariableReference.MemberName], ["MemberGuid", y.V
     }
     static XigelikaGetBeanResultant(t)
     {
-        var t = EntitySystem_1.EntitySystem.GetComponent(t, 292);
+        var t = EntitySystem_1.EntitySystem.GetComponent(t, 294);
         return t?.Valid && t.SpecialSkill && (t = t.SpecialSkill) instanceof SpecialSkillXigelika_1.SpecialSkillXigelika ? t.GetBeanResultant() : 0
     }
     static XigelikaConsumeBean(t)
     {
-        var t = EntitySystem_1.EntitySystem.GetComponent(t, 292);
+        var t = EntitySystem_1.EntitySystem.GetComponent(t, 294);
         t?.Valid && t.SpecialSkill && (t = t.SpecialSkill) instanceof SpecialSkillXigelika_1.SpecialSkillXigelika && t.ConsumeBean()
     }
     static XigelikaResetBean(t)
     {
-        var t = EntitySystem_1.EntitySystem.GetComponent(t, 292);
+        var t = EntitySystem_1.EntitySystem.GetComponent(t, 294);
         t?.Valid && t.SpecialSkill && (t = t.SpecialSkill) instanceof SpecialSkillXigelika_1.SpecialSkillXigelika && t.ResetBean()
     }
     static FunctionOpen(t)
@@ -1959,6 +1959,14 @@ y.GetName()], ["MemberName", y.VariableReference.MemberName], ["MemberGuid", y.V
     static CloseQuickHack()
     {
         ControllerHolder_1.ControllerHolder.QuickHackController.CloseQuickHack()
+    }
+    static CreateTempActor(t, e, i)
+    {
+        return ControllerHolder_1.ControllerHolder.TempActorController?.Create(t, e, i)
+    }
+    static DestroyTempActor(t)
+    {
+        return ControllerHolder_1.ControllerHolder.TempActorController?.Destroy(t) ?? !1
     }
 }
 TsGameplayBlueprintFunctionLibrary.FlyingFeatherHandle = void 0;

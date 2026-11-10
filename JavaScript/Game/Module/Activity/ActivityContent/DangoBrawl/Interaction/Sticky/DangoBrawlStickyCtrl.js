@@ -15,84 +15,84 @@ class DangoBrawlStickyCtrl
 {
     constructor(i, t, a, e, r, o, s)
     {
-        this.Iay = void 0;
-        this.yQv = void 0;
-        this.iDS = void 0;
+        this.bly = void 0;
+        this.YQv = void 0;
+        this.L7S = void 0;
         this.Pe = void 0;
-        this._hy = void 0;
-        this.rDS = void 0;
-        this.ZbS = void 0;
-        this.oDS = !1;
-        this.Iay = a;
-        this.yQv = t;
-        this.iDS = o;
+        this.u1y = void 0;
+        this.P7S = void 0;
+        this.T7S = void 0;
+        this.b7S = !1;
+        this.bly = a;
+        this.YQv = t;
+        this.L7S = o;
         this.Pe = i;
-        this._hy = s;
-        this.rDS = r;
-        this.ZbS = e
+        this.u1y = s;
+        this.P7S = r;
+        this.T7S = e
     }
     TryEnterReplaceSticky(i, t)
     {
         var a;
-        !this.ZbS.SupportsSticky || void 0 === (i = DangoBrawlStickyUtil_1.DangoBrawlStickyUtil.PickReplaceCandidate(i, t; this.rDS.Layer.IsActive)) || i.MyUid <= 0 || void 0 !== this.Pe.BenchData?.GetItem(i.MyUid) && void 0 !== (t = this.iDS.Get(DangoBrawlDefine_1.EDragSourceKind.Bench)) && (a = DangoBrawlStickyCtrl.nDS(); this.sDS(t, i.MyUid, a, i.MyRotation))
+        !this.T7S.SupportsSticky || void 0 === (i = DangoBrawlStickyUtil_1.DangoBrawlStickyUtil.PickReplaceCandidate(i, t; this.P7S.Layer.IsActive)) || i.MyUid <= 0 || void 0 !== this.Pe.BenchData?.GetItem(i.MyUid) && void 0 !== (t = this.L7S.Get(DangoBrawlDefine_1.EDragSourceKind.Bench)) && (a = DangoBrawlStickyCtrl.D7S(); this.A7S(t, i.MyUid, a, i.MyRotation))
     }
     UpdateMove(i)
     {
         var t;
-        this.Iay.IsSticky() && !this.oDS && void 0 !== (t = this.Iay.GetPayLoad()) && (t.Visual.MoveTo(DangoBrawlUtil_1.DangoBrawlUtil.PointerToLgui(i)); this._hy.UpdateFromPointer(t.Visual, i))
+        this.bly.IsSticky() && !this.b7S && void 0 !== (t = this.bly.GetPayLoad()) && (t.Visual.MoveTo(DangoBrawlUtil_1.DangoBrawlUtil.PointerToLgui(i)); this.u1y.UpdateFromPointer(t.Visual, i))
     }
     async Place(t)
     {
-        if (this.Iay.IsSticky())
+        if (this.bly.IsSticky())
         {
-            var a = this.Iay.GetPayLoad()?.SourceView;
-            let i = !(this.oDS = !0);
+            var a = this.bly.GetPayLoad()?.SourceView;
+            let i = !(this.b7S = !0);
             try
             {
-                i = await this.aDS(t)
+                i = await this.U7S(t)
             }
             finally
             {
-                this.oDS = !1
+                this.b7S = !1
             }
-            i ? (a?.OnDragSourceEnd(); this._hy.Clear()) : this.Iay.IsHolding() && void 0 !== (a = this.Iay.GetPayLoad()) && (this.Shy(a.Visual, DangoBrawlUtil_1.DangoBrawlUtil.PointerToLgui(t)), void 0 !== a.LastTarget) && this._hy.Update(a.Visual, a.LastTarget)
+            i ? (a?.OnDragSourceEnd(); this.u1y.Clear()) : this.bly.IsHolding() && void 0 !== (a = this.bly.GetPayLoad()) && (this.M1y(a.Visual, DangoBrawlUtil_1.DangoBrawlUtil.PointerToLgui(t)), void 0 !== a.LastTarget) && this.u1y.Update(a.Visual, a.LastTarget)
         }
     }
     RotateVisual()
     {
         var i, t;
-        this.Iay.IsSticky() && void 0 !== (i = this.Iay.GetPayLoad()) && (t = DangoBrawlUtil_1.DangoBrawlUtil.NextRotate(i.Visual.Rotate); i.Visual.Rotate = t, i.Visual.DraggableItem?.SetDraggableRotation(t))
+        this.bly.IsSticky() && void 0 !== (i = this.bly.GetPayLoad()) && (t = DangoBrawlUtil_1.DangoBrawlUtil.NextRotate(i.Visual.Rotate); i.Visual.Rotate = t, i.Visual.DraggableItem?.SetDraggableRotation(t))
     }
-    async sDS(i, t, a; e = void 0)
+    async A7S(i, t, a; e = void 0)
     {
         var r;
         o = ModelManager_1.ModelManager.DangoBrawlModel?.GetViewRegistry();
         let s = void 0;
         for (let i = 0; i < 10 && void 0 === s; i++) void 0 === (s = o?.GetView(t)) && await DangoBrawlUtil_1.DangoBrawlUtil.WaitFrame();
-        return void 0 !== s && void 0 !== (r = await i.Build(s)) && (r = r.Visual, void 0 !== e && (r.Rotate = e, r.DraggableItem?.SetDraggableRotation(e)); this.Iay.EnterSticky(i, r, void 0, void 0, s), s.OnDragSourceBegin(), r.MoveTo(DangoBrawlUtil_1.DangoBrawlUtil.PointerToLgui(a)), !0)
+        return void 0 !== s && void 0 !== (r = await i.Build(s)) && (r = r.Visual, void 0 !== e && (r.Rotate = e, r.DraggableItem?.SetDraggableRotation(e)); this.bly.EnterSticky(i, r, void 0, void 0, s), s.OnDragSourceBegin(), r.MoveTo(DangoBrawlUtil_1.DangoBrawlUtil.PointerToLgui(a)), !0)
     }
-    async aDS(i)
+    async U7S(i)
     {
-        var t = this.Iay.GetPayLoad();
+        var t = this.bly.GetPayLoad();
         if (void 0 !== t)
         {
             var a = t.Visual;
             e = t.Adapter;
             t = t.LastSucAnchor;
-            i = this.yQv.Resolve(a, i);
-            e = await this.rDS.Current.CommitStrategy.Commit(e, a, i, t);
-            if (e === DangoBrawlDefine_1.EPlaceResult.Success) return this.Iay.ExitBlocking(), !0;
-            e === DangoBrawlDefine_1.EPlaceResult.Holding && this.Iay.StickyToHolding(i)
+            i = this.YQv.Resolve(a, i);
+            e = await this.P7S.Current.CommitStrategy.Commit(e, a, i, t);
+            if (e === DangoBrawlDefine_1.EPlaceResult.Success) return this.bly.ExitBlocking(), !0;
+            e === DangoBrawlDefine_1.EPlaceResult.Holding && this.bly.StickyToHolding(i)
         }
         return !1
     }
-    Shy(i, t)
+    M1y(i, t)
     {
         var a;
-        e = this.yQv.GetZone(DangoBrawlDefine_1.EDragTargetKind.Bag);
+        e = this.YQv.GetZone(DangoBrawlDefine_1.EDragTargetKind.Bag);
         void 0 !== e?.BagExtra && void 0 !== (e = e.BagExtra.GetGridContainer()) && e.IsValid() && (a = DangoBrawlDefine_1.DangoBrawlConst.GridSize; e = DangoBrawlUtil_1.DangoBrawlUtil.CalcGridSnapByPointer(e, i, t, a), i.MoveTo(e.CorrectedPointer))
     }
-    static nDS()
+    static D7S()
     {
         var i = LguiEventSystemManager_1.LguiEventSystemManager.GetPointerEventData(0)?.pointerPosition;
         return void 0 === i && void 0 === (i = Global_1.Global.CharacterController?.GetCursorPosition()) ? new UE.Vector(0, 0, 0) : new UE.Vector(i.X, i.Y, 0)

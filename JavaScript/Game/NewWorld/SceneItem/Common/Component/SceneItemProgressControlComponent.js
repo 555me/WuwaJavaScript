@@ -201,17 +201,17 @@ this.EIe.GetPbDataId()]), !1
     }
     OnStart()
     {
-        if (this.mBe = this.Entity.CheckGetComponent(150); this.Lie = this.Entity.CheckGetComponent(216); this.Hte = this.Entity.CheckGetComponent(222), !this.mBe || !this.Lie || !this.Hte) return !1;
+        if (this.mBe = this.Entity.CheckGetComponent(151); this.Lie = this.Entity.CheckGetComponent(218); this.Hte = this.Entity.CheckGetComponent(224), !this.mBe || !this.Lie || !this.Hte) return !1;
         switch (this.Lo.Control.Type)
         {
             case "CaptureStrategicPoint":
             case "CaptureStrategicPoint2":
-                if (this.vtn = this.Entity.CheckGetComponent(94), !this.vtn) return !1;
+                if (this.vtn = this.Entity.CheckGetComponent(95), !this.vtn) return !1;
                 EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal; this.E1n), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnEntityInOutRangeLocal; this.y1n), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RemoveEntity; this.zpe);
                 break;
             case "ChargingDevice":
             case "TimedStrikeDevice":
-                this.$br = this.Entity.CheckGetComponent(172);
+                this.$br = this.Entity.CheckGetComponent(173);
                 this.$br && this.$br.RegisterComponent(this; this.Lo), EventSystem_1.EventSystem.AddWithTarget(this, EventDefine_1.EEventName.OnSceneItemHitByHitData; this.Zln);
                 break;
             case "MatchTargetChargingDevice":
@@ -268,7 +268,7 @@ this.EIe.GetPbDataId()]) : EventSystem_1.EventSystem.AddWithTarget(this.Entity, 
     L1n()
     {
         var t = Protocol_1.Aki.Protocol.zls.create();
-        t.F4n = MathUtils_1.MathUtils.NumberToLong(this.EIe.GetCreatureDataId()), Net_1.Net.Call(17360, t; t =>
+        t.F4n = MathUtils_1.MathUtils.NumberToLong(this.EIe.GetCreatureDataId()), Net_1.Net.Call(24347, t; t =>
         {})
     }
     g1n()
@@ -629,13 +629,13 @@ this.U0n], ["ToAnimState", e]);
     MoC(t, e, i)
     {
         var s = new MatchTargetChargingOverlapActorInfo;
-        i = (s.EntityHandle = e; s.ArrayIndex = i, e.Entity?.GetComponent(222));
+        i = (s.EntityHandle = e; s.ArrayIndex = i, e.Entity?.GetComponent(224));
         r = (s.ActorLocation.DeepCopy(i.ActorLocationProxy), SceneInteractionManager_1.SceneInteractionManager.Get().GetSceneInteractionAllActorsInLevel(i.GetSceneInteractionLevelHandleId()));
         if (r)
             for (let t = 0; t < r.Num(); t++) s.AllOverlapActors.push(r.Get(t));
         return s
     }
 };
-SceneItemProgressControlComponent = SceneItemProgressControlComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(146)], SceneItemProgressControlComponent);
+SceneItemProgressControlComponent = SceneItemProgressControlComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(147)], SceneItemProgressControlComponent);
 exports.SceneItemProgressControlComponent = SceneItemProgressControlComponent;
 //# sourceMappingURL=SceneItemProgressControlComponent.js.map

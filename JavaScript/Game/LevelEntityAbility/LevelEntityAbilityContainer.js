@@ -12,34 +12,34 @@ class LevelEntityAbilityContainer
     constructor(t)
     {
         this.Jh = t;
-        this.V_y = new Map;
-        this.H_y = [];
-        this.j_y = !1;
-        this.$_y = new Map;
-        this.W_y = new Set;
-        this.K_y = new Set;
-        this.Q_y = new Map;
+        this.Gdy = new Map;
+        this.qdy = [];
+        this.Ody = !1;
+        this.Fdy = new Map;
+        this.Ndy = new Set;
+        this.Vdy = new Set;
+        this.Hdy = new Map;
         for (let t = 0; t < 2;
-            ++t) this.H_y.push([])
+            ++t) this.qdy.push([])
     }
     Destroy()
     {
-        for (const e of this.W_y) try
+        for (const e of this.Ndy) try
         {
-            this.V_y.get(e)?.OnDeactivated(this.Jh)
+            this.Gdy.get(e)?.OnDeactivated(this.Jh)
         }
         catch (t)
         {
-            this.X_y("LevelEntityAbility Deactivated执行异常", e, t)
+            this.jdy("LevelEntityAbility Deactivated执行异常", e, t)
         }
-        for (var [t, i] of this.V_y) this.sya(t), i.OnDestroy(this.Jh);
-        this.W_y.clear();
-        this.V_y.clear();
-        this.Q_y.clear();
-        this.K_y.clear();
-        this.$_y.clear();
-        this.j_y = !1;
-        for (const s of this.H_y) s.length = 0
+        for (var [t, i] of this.Gdy) this.sya(t), i.OnDestroy(this.Jh);
+        this.Ndy.clear();
+        this.Gdy.clear();
+        this.Hdy.clear();
+        this.Vdy.clear();
+        this.Fdy.clear();
+        this.Ody = !1;
+        for (const s of this.qdy) s.length = 0
     }
     AddAbilities(t)
     {
@@ -49,14 +49,14 @@ class LevelEntityAbilityContainer
     }
     AddAbility(t)
     {
-        if (!this.V_y.has(t))
+        if (!this.Gdy.has(t))
         {
             var i = LevelEntityAbilityCenter_1.LevelEntityAbilityCenter.CreateAbility(t);
             if (!i || !i.OnAddAbility(this.Jh)) return Log_1.Log.CheckError() && Log_1.Log.Error("Capability", 49, "LevelEntityAbility AddAbility失败", ["type", t]), !1;
-            this.V_y.set(t, i);
-            this.j_y = !0;
+            this.Gdy.set(t, i);
+            this.Ody = !0;
             this.Vr(t);
-            this.Y_y(t) ? this.K_y.add(t) : this.z_y(i)
+            this.$dy(t) ? this.Vdy.add(t) : this.Wdy(i)
         }
         return !0
     }
@@ -66,91 +66,91 @@ class LevelEntityAbilityContainer
     }
     RemoveAbility(i)
     {
-        if (this.V_y.has(i))
+        if (this.Gdy.has(i))
         {
-            if (this.W_y.has(i))
+            if (this.Ndy.has(i))
             {
-                this.W_y.delete(i);
+                this.Ndy.delete(i);
                 try
                 {
-                    this.V_y.get(i)?.OnDeactivated(this.Jh)
+                    this.Gdy.get(i)?.OnDeactivated(this.Jh)
                 }
                 catch (t)
                 {
-                    this.X_y("LevelEntityAbility Deactivated执行异常", i, t)
+                    this.jdy("LevelEntityAbility Deactivated执行异常", i, t)
                 }
             }
             this.sya(i);
-            this.V_y.delete(i);
-            this.K_y.delete(i);
-            this.j_y = !0
+            this.Gdy.delete(i);
+            this.Vdy.delete(i);
+            this.Ody = !0
         }
     }
     BlockAbilities(t, i)
     {
-        let e = this.$_y.get(t);
-        e || (e = new Set; this.$_y.set(t, e));
+        let e = this.Fdy.get(t);
+        e || (e = new Set; this.Fdy.set(t, e));
         var s = e.size;
-        e.has(i) || (e.add(i), 0 < s) || this.J_y(t)
+        e.has(i) || (e.add(i), 0 < s) || this.Kdy(t)
     }
     UnblockAbilities(t, i)
     {
-        var e = this.$_y.get(t);
-        e && e.has(i) && (e.delete(i); 0 === e.size) && (this.$_y.delete(t); this.J_y(t))
+        var e = this.Fdy.get(t);
+        e && e.has(i) && (e.delete(i); 0 === e.size) && (this.Fdy.delete(t); this.Kdy(t))
     }
-    J_y(t)
+    Kdy(t)
     {
         t = LevelEntityAbilityCenter_1.LevelEntityAbilityCenter.GetAbilitiesByBlockTag(t);
         if (t)
             for (const e of t)
             {
-                var i = this.V_y.get(e);
+                var i = this.Gdy.get(e);
                 if (i)
-                    if (this.Y_y(e))
+                    if (this.$dy(e))
                     {
-                        if (!this.K_y.has(e))
+                        if (!this.Vdy.has(e))
                         {
-                            this.K_y.add(e);
+                            this.Vdy.add(e);
                             try
                             {
-                                this.Z_y(i, !1)
+                                this.Qdy(i, !1)
                             }
                             catch (t)
                             {
-                                this.X_y("LevelEntityAbility Deactivated执行异常", e, t)
+                                this.jdy("LevelEntityAbility Deactivated执行异常", e, t)
                             }
                         }
                     }
-                else this.K_y.delete(e) && this.z_y(i)
+                else this.Vdy.delete(e) && this.Wdy(i)
             }
     }
-    Y_y(t)
+    $dy(t)
     {
         t = LevelEntityAbilityCenter_1.LevelEntityAbilityCenter.GetConfig(t)?.BlockedTags;
         if (t)
             for (const i of t)
-                if (this.$_y.has(i)) return !0;
+                if (this.Fdy.has(i)) return !0;
         return !1
     }
-    Z_y(t, i)
+    Qdy(t, i)
     {
         var e = t.Type;
-        i ? this.W_y.has(e) || (this.W_y.add(e), t.OnActivated(this.Jh)) : this.W_y.has(e) && (this.W_y.delete(e), t.OnDeactivated(this.Jh))
+        i ? this.Ndy.has(e) || (this.Ndy.add(e), t.OnActivated(this.Jh)) : this.Ndy.has(e) && (this.Ndy.delete(e), t.OnDeactivated(this.Jh))
     }
-    euy(t)
+    Xdy(t)
     {
         var i = t.Type;
-        this.W_y.has(i) ? t.ShouldDeactivate(this.Jh) && this.Z_y(t, !1) : t.ShouldActivate(this.Jh) && this.Z_y(t, !0)
+        this.Ndy.has(i) ? t.ShouldDeactivate(this.Jh) && this.Qdy(t, !1) : t.ShouldActivate(this.Jh) && this.Qdy(t, !0)
     }
-    z_y(i)
+    Wdy(i)
     {
         try
         {
-            this.euy(i)
+            this.Xdy(i)
         }
         catch (t)
         {
-            this.X_y("LevelEntityAbility Evaluate执行异常", i.Type, t)
+            this.jdy("LevelEntityAbility Evaluate执行异常", i.Type, t)
         }
     }
     Vr(t)
@@ -163,30 +163,30 @@ class LevelEntityAbilityContainer
             {
                 var s = () =>
                 {
-                    this.tuy(t)
+                    this.Ydy(t)
                 };
-                this.Q_y.set(t, s);
+                this.Hdy.set(t, s);
                 for (const h of i) EventSystem_1.EventSystem.AddWithTarget(e, h, s)
             }
         }
     }
     sya(t)
     {
-        var i = this.Q_y.get(t);
+        var i = this.Hdy.get(t);
         if (i)
         {
             var e = this.Jh;
             s = LevelEntityAbilityCenter_1.LevelEntityAbilityCenter.GetConfig(t)?.Events;
             if (e && s)
                 for (const h of s) EventSystem_1.EventSystem.RemoveWithTarget(e, h, i);
-            this.Q_y.delete(t)
+            this.Hdy.delete(t)
         }
     }
-    tuy(t)
+    Ydy(t)
     {
-        this.K_y.has(t) || (t = this.V_y.get(t)) && this.z_y(t)
+        this.Vdy.has(t) || (t = this.Gdy.get(t)) && this.Wdy(t)
     }
-    X_y(t, i, e)
+    jdy(t, i, e)
     {
         e instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Capability", 49, t, e, ["type", i], ["entity";
 this.Jh?.Id], ["error", e.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Capability", 49, t, ["type", i], ["entity";
@@ -194,43 +194,43 @@ this.Jh?.Id], ["error", String(e)])
     }
     Tick(t)
     {
-        this.iuy(0, t)
+        this.zdy(0, t)
     }
     AfterTick(t)
     {
-        this.iuy(1, t)
+        this.zdy(1, t)
     }
-    iuy(t, i)
+    zdy(t, i)
     {
-        if (0 !== this.V_y.size)
+        if (0 !== this.Gdy.size)
         {
-            t = this.ruy(t);
+            t = this.Jdy(t);
             if (0 !== t.length)
                 for (const s of t)
                 {
                     var e = s.Type;
-                    if (this.V_y.has(e) && !this.K_y.has(e)) try
+                    if (this.Gdy.has(e) && !this.Vdy.has(e)) try
                     {
-                        s.NeedTickActivate && this.euy(s);
-                        this.W_y.has(e) && s.OnTick(this.Jh, i)
+                        s.NeedTickActivate && this.Xdy(s);
+                        this.Ndy.has(e) && s.OnTick(this.Jh, i)
                     }
                     catch (t)
                     {
-                        this.X_y("LevelEntityAbility Run执行异常", e, t)
+                        this.jdy("LevelEntityAbility Run执行异常", e, t)
                     }
                 }
         }
     }
-    ruy(t)
+    Jdy(t)
     {
-        return this.j_y && (this.ouy(); this.j_y = !1);
-        this.H_y[t]
+        return this.Ody && (this.Zdy(); this.Ody = !1);
+        this.qdy[t]
     }
-    ouy()
+    Zdy()
     {
-        for (const t of this.H_y) t.length = 0;
-        for (const i of this.V_y.values())(i.NeedTickActivate || i.NeedTick) && this.H_y[i.TickPhase].push(i);
-        for (const e of this.H_y) e.sort((t, i) => t.TickOrder - i.TickOrder)
+        for (const t of this.qdy) t.length = 0;
+        for (const i of this.Gdy.values())(i.NeedTickActivate || i.NeedTick) && this.qdy[i.TickPhase].push(i);
+        for (const e of this.qdy) e.sort((t, i) => t.TickOrder - i.TickOrder)
     }
 }
 exports.LevelEntityAbilityContainer = LevelEntityAbilityContainer;

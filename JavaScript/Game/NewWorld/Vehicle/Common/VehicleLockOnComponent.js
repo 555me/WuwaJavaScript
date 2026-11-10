@@ -41,16 +41,16 @@ let VehicleLockOnComponent = class VehicleLockOnComponent extends BaseLockOnComp
     }
     static get Dependencies()
     {
-        return [255]
+        return [257]
     }
     OnStart()
     {
         return super.OnStart();
         this.IsLookAt = !1;
-        this.Hte = this.Entity.GetComponent(255);
+        this.Hte = this.Entity.GetComponent(257);
         this.CreatureComp = this.Entity.GetComponent(0);
-        this.Nce = this.Entity.GetComponent(262);
-        this.Gce = this.Entity.GetComponent(257);
+        this.Nce = this.Entity.GetComponent(264);
+        this.Gce = this.Entity.GetComponent(259);
         this.SetLockOnConfig(VEHICLE_SKILLTARGET_LOCKON_ID, 0), !0
     }
     OnTick(t)
@@ -82,7 +82,7 @@ let VehicleLockOnComponent = class VehicleLockOnComponent extends BaseLockOnComp
     {
         if (this.Hte.Owner)
         {
-            var t = this.Entity.GetComponent(254);
+            var t = this.Entity.GetComponent(256);
             if (t?.Driver)
             {
                 t = t.Driver.GetComponent(1)?.Owner;
@@ -105,6 +105,6 @@ let VehicleLockOnComponent = class VehicleLockOnComponent extends BaseLockOnComp
         return this.ShowTarget === t && this.ShowTargetSocket === e || (this.ShowTargetSetTime = Time_1.Time.WorldTime; this.ShowTargetInternal = t; this.ShowTargetSocketInternal = e), !0
     }
 };
-VehicleLockOnComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(267)], VehicleLockOnComponent);
+VehicleLockOnComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(269)], VehicleLockOnComponent);
 exports.VehicleLockOnComponent = VehicleLockOnComponent;
 //# sourceMappingURL=VehicleLockOnComponent.js.map

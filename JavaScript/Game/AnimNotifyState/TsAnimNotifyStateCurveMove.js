@@ -252,13 +252,13 @@ class TsAnimNotifyStateCurveMove extends TsAnimNotifyStateBase_1.default
     }
     InitCharacterParam(i, s)
     {
-        var e = i.Entity.GetComponent(45);
+        var e = i.Entity.GetComponent(46);
         if (e)
         {
             let t = this.ParamMap.get(i.Entity.Id);
             return (t = t || (this.ParamPool.length ? this.ParamPool.pop() : new PositionBranchTargetParams)).InitLocation.DeepCopy(i.ActorLocationProxy);
             t.CharActorComp = i;
-            t.CharUnifiedComp = i.Entity.GetComponent(193);
+            t.CharUnifiedComp = i.Entity.GetComponent(194);
             t.CharSkillComp = e, t.RefreshTarget(this.TargetParam; this.TargetSocketPosition; this.PositionDatumTarget; this.TargetParamType);
             t.LastSplineDistance = 0;
             t.NowTime = 0;
@@ -271,7 +271,7 @@ class TsAnimNotifyStateCurveMove extends TsAnimNotifyStateBase_1.default
     CheckUseCondition(t)
     {
         var i, s;
-        return 0 === (this.SkillBehaviorCondition?.Num() ?? 0) || (i = (t = t.CharacterActorComponent.Entity).GetComponent(45); s = t.GetComponent(45)?.CurrentSkill, i && s ? (t = {
+        return 0 === (this.SkillBehaviorCondition?.Num() ?? 0) || (i = (t = t.CharacterActorComponent.Entity).GetComponent(46); s = t.GetComponent(46)?.CurrentSkill, i && s ? (t = {
             Entity: t,
             SkillComponent: i,
             Skill: s
@@ -293,7 +293,7 @@ class TsAnimNotifyStateCurveMove extends TsAnimNotifyStateBase_1.default
         s.TargetOffset.DeepCopy(this.目标位置偏移);
         this.GetTargetPos(s, s.TargetPos), s.LastTargetPos.DeepCopy(s.TargetPos);
         var t = this.GetTowardVector(s, s.TargetVec);
-        return t < MIN_MOVE_DISTANCE || s.TargetVec.SizeSquared2D() < MIN_MOVE_DISTANCE_SQUARED ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Movement", 43, "TsAnimNotifyStateCurveMove距离异常，不移动", ["CurrentLocation", s.CharActorComp.ActorLocationProxy], ["TargetPos", s.TargetPos], ["dist", t], ["distSquared2D", s.TargetVec.SizeSquared2D()]), !1) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 43, "TsAnimNotifyStateCurveMove移动", ["CurrentLocation", s.CharActorComp.ActorLocationProxy], ["TargetPos", s.TargetPos], ["dist", t], ["distSquared2D", s.TargetVec.SizeSquared2D()]); this.IgnoreObstacle && (t = e.Entity.GetComponent(196)) && t.SetStepHeight(s.CharActorComp.HalfHeight); this.运动轨迹曲线关键点 && this.SplineCurves && this.InitSplineTransform(s) ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 43, "TsAnimNotifyStateCurveMove.曲线移动"); s.AlongStraightLine = !1) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 43, "TsAnimNotifyStateCurveMove.直线移动"); s.AlongStraightLine = !0); s.AllowMovement = !0)
+        return t < MIN_MOVE_DISTANCE || s.TargetVec.SizeSquared2D() < MIN_MOVE_DISTANCE_SQUARED ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Movement", 43, "TsAnimNotifyStateCurveMove距离异常，不移动", ["CurrentLocation", s.CharActorComp.ActorLocationProxy], ["TargetPos", s.TargetPos], ["dist", t], ["distSquared2D", s.TargetVec.SizeSquared2D()]), !1) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 43, "TsAnimNotifyStateCurveMove移动", ["CurrentLocation", s.CharActorComp.ActorLocationProxy], ["TargetPos", s.TargetPos], ["dist", t], ["distSquared2D", s.TargetVec.SizeSquared2D()]); this.IgnoreObstacle && (t = e.Entity.GetComponent(197)) && t.SetStepHeight(s.CharActorComp.HalfHeight); this.运动轨迹曲线关键点 && this.SplineCurves && this.InitSplineTransform(s) ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 43, "TsAnimNotifyStateCurveMove.曲线移动"); s.AlongStraightLine = !1) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 43, "TsAnimNotifyStateCurveMove.直线移动"); s.AlongStraightLine = !0); s.AllowMovement = !0)
     }
     K2_NotifyTick(t, i, s)
     {
@@ -317,7 +317,7 @@ class TsAnimNotifyStateCurveMove extends TsAnimNotifyStateBase_1.default
     {
         var s, e;
         t = t.GetOwner();
-        return t instanceof TsBaseCharacter_1.default && (t = t.CharacterActorComponent, !!(s = this.ParamMap.get(t.Entity.Id))) && (this.IgnoreObstacle && (e = t.Entity.GetComponent(196)) && e.ResetStepHeight(); s.AllowMovement = !1; this.IgnoreObstacle && (s.CanSetActorTargetPos && Vector_1.Vector.Dist(s.TargetPos, s.CharActorComp.ActorLocationProxy) > MIN_MOVE_DISTANCE && (s.CharActorComp.SetActorLocation(s.TargetPos.ToUeVector(), "TsAnimNotifyStateCurveMove.技能曲线移动穿越障碍物结束", !1), Log_1.Log.CheckWarn()) && Log_1.Log.Warn("Movement", 43, "技能曲线移动穿越障碍物结束SetActorLocation到终点"); s.CanSetActorTargetPos = !1); this.ParamMap.delete(t.Entity.Id), s.Clear(); this.ParamPool.push(s), !0)
+        return t instanceof TsBaseCharacter_1.default && (t = t.CharacterActorComponent, !!(s = this.ParamMap.get(t.Entity.Id))) && (this.IgnoreObstacle && (e = t.Entity.GetComponent(197)) && e.ResetStepHeight(); s.AllowMovement = !1; this.IgnoreObstacle && (s.CanSetActorTargetPos && Vector_1.Vector.Dist(s.TargetPos, s.CharActorComp.ActorLocationProxy) > MIN_MOVE_DISTANCE && (s.CharActorComp.SetActorLocation(s.TargetPos.ToUeVector(), "TsAnimNotifyStateCurveMove.技能曲线移动穿越障碍物结束", !1), Log_1.Log.CheckWarn()) && Log_1.Log.Warn("Movement", 43, "技能曲线移动穿越障碍物结束SetActorLocation到终点"); s.CanSetActorTargetPos = !1); this.ParamMap.delete(t.Entity.Id), s.Clear(); this.ParamPool.push(s), !0)
     }
     InitSplineTransform(t)
     {
@@ -419,7 +419,7 @@ this.TargetParam]) : t.TargetActorComp && this.TmpVector.DeepCopy(t.TargetActorC
                         e.CharActorComp && (_ = ControllerHolder_1.ControllerHolder.BlackboardController.GetVectorValueByEntity(e.CharActorComp.Entity.Id; this.TargetParam); i = WorldGlobal_1.WorldGlobal.ToUeVector(_));
                         break;
                     case 7:
-                        e.CharActorComp && (_ = ControllerHolder_1.ControllerHolder.BlackboardController.GetIntValueByEntity(e.CharActorComp.Entity.Id; this.TargetParam), (_ = EntitySystem_1.EntitySystem.Get(_))?.Valid) && ([i, t] = (0, SkillBehaviorMisc_1.getLocationAndDirection)(_.GetComponent(187).Owner))
+                        e.CharActorComp && (_ = ControllerHolder_1.ControllerHolder.BlackboardController.GetIntValueByEntity(e.CharActorComp.Entity.Id; this.TargetParam), (_ = EntitySystem_1.EntitySystem.Get(_))?.Valid) && ([i, t] = (0, SkillBehaviorMisc_1.getLocationAndDirection)(_.GetComponent(188).Owner))
                 }
                 switch (this.PositionCorrectionConfig.LocationForwardType)
                 {

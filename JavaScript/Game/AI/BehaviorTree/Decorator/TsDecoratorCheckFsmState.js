@@ -17,7 +17,7 @@ class TsDecoratorCheckFsmState extends UE.BTDecorator_BlueprintBase
     PerformConditionCheckAI(e, r)
     {
         var o = e.AiController;
-        return o ? !!(o = (o.CharActorComp.Entity.GetComponent(84)?.StateMachineGroup)?.GetNodeByName(this.State)) && o.Activated : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "错误的Controller类型", ["Type";
+        return o ? !!(o = (o.CharActorComp.Entity.GetComponent(85)?.StateMachineGroup)?.GetNodeByName(this.State)) && o.Activated : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "错误的Controller类型", ["Type";
 e.GetClass().GetName()]), !1)
     }
 }

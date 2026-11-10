@@ -110,10 +110,10 @@ class ConditionEventPair
         this.Clear();
         this.Qte = new AiConditions(t);
         this.EventBinder = i;
-        this.Xte = s.Entity.GetComponent(225);
-        this.$te = s.Entity.GetComponent(190);
+        this.Xte = s.Entity.GetComponent(227);
+        this.$te = s.Entity.GetComponent(191);
         this.eie = this.Qte.Tags.size + this.Qte.Attributes.size + this.Qte.AttributeRates.length;
-        var h = s.Entity.GetComponent(225);
+        var h = s.Entity.GetComponent(227);
         if (h)
             for (var [e] of this.Qte.Tags)
             {

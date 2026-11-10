@@ -16,7 +16,7 @@ class DangoBrawlCombineViewGrid extends GridProxyAbstract_1.GridProxyAbstract
     constructor()
     {
         super(...arguments);
-        this.F2S = [];
+        this.dQS = [];
         this.gke = () => 1 !== this.GetExtendToggle(4)?.GetToggleState();
         this.N8e = i =>
         {
@@ -42,7 +42,7 @@ this.N8e]]
     }
     OnBeforeDestroy()
     {
-        this.F2S.length = 0
+        this.dQS.length = 0
     }
     Refresh(i)
     {
@@ -60,9 +60,9 @@ this.N8e]]
         this.GetItem(7).SetUIActive(i.IsShop ?? !1);
         this.GetItem(9).SetUIActive(t.IsSpeItem);
         this.SetSelected(this.IsSelected?.(i.ItemId) ?? !1);
-        this.N2S(DangoBrawlUtil_1.DangoBrawlUtil.RotatePanelPosList(i.ItemId, DangoBrawlDefine_1.EDangoBrawlRotate.Direction0))
+        this.mQS(DangoBrawlUtil_1.DangoBrawlUtil.RotatePanelPosList(i.ItemId, DangoBrawlDefine_1.EDangoBrawlRotate.Direction0))
     }
-    N2S(t)
+    mQS(t)
     {
         var e = this.GetSprite(3);
         r = this.GetItem(2);
@@ -76,12 +76,12 @@ this.N8e]]
             {
                 var o = t[i];
                 o = a.op_Addition(new UE.Vector(o.ColIndex * s, -o.RowIndex * s, 0)).op_Addition(n);
-                l = this.F2S[i] ?? LguiUtil_1.LguiUtil.CopyItem(e, r);
-                this.F2S[i] || this.F2S.push(l);
+                l = this.dQS[i] ?? LguiUtil_1.LguiUtil.CopyItem(e, r);
+                this.dQS[i] || this.dQS.push(l);
                 l.SetUIActive(!0);
                 l.SetUIRelativeLocation(o)
             }
-            for (let i = t.length; i < this.F2S.length; i++) this.F2S[i].SetUIActive(!1)
+            for (let i = t.length; i < this.dQS.length; i++) this.dQS[i].SetUIActive(!1)
         }
     }
     OnSelected(i)

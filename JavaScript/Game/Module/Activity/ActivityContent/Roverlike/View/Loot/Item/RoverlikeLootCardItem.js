@@ -34,7 +34,7 @@ class RoverlikeLootCardItem extends UiPanelBase_1.UiPanelBase
     {
         var t;
         i = ConfigManager_1.ConfigManager.RoverlikeConfig.GetLootConfig(e.ConfigId);
-        i && (this.SetTextureByPath(i.Icon; this.GetTexture(2)); t = !0 === this.CNe?.IsLootUnlocked(e.ConfigId); this.C4e(t), e.Unlock ? this.WQv(e, i) : this.KQv(e, i))
+        i && (this.SetTextureByPath(i.Icon; this.GetTexture(2)); t = !0 === this.CNe?.IsLootUnlocked(e.ConfigId); this.C4e(t), e.Unlock ? this.bQv(e, i) : this.PQv(e, i))
     }
     ResetView()
     {
@@ -51,19 +51,19 @@ class RoverlikeLootCardItem extends UiPanelBase_1.UiPanelBase
     {
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), e ? "RoverRogue_LootUpgradeText" : "RoverRogue_LootUnlockText")
     }
-    WQv(e, t)
+    bQv(e, t)
     {
         this.GetTexture(3)?.SetUIActive(!1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), t.Name);
         var
         {
             Desc: i,
             Params: r
-        } = this.kvy(t, e.LootLv);
+        } = this.XIy(t, e.LootLv);
         i = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), i, ...r); this.GetText(7)?.SetUIActive(!1); this.obv(e.LootLv, t.MaxLevel), e.LootLv >= t.MaxLevel);
         this.GetItem(8)?.SetUIActive(!i);
         this.GetItem(11)?.SetUIActive(i), i || (r = t.RoomPassedRequired[e.LootLv - 1] ?? 0; i = Math.max(0, r - e.LootRoomPassedCounter), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(10), "RoverRogue_LootUpGradeCondition", i))
     }
-    KQv(e, t)
+    PQv(e, t)
     {
         this.GetTexture(3)?.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), t.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), "RoverRogue_LootUnlockDesc");
         var i = t.OutGameUnlockConditionId;
@@ -79,7 +79,7 @@ class RoverlikeLootCardItem extends UiPanelBase_1.UiPanelBase
         for (let e = 0; e < i; e++) r.push(e < t);
         this.$be.RefreshByData(r)
     }
-    kvy(e, t)
+    XIy(e, t)
     {
         var t = Math.max(0, t - 1);
         i = e.LevelDesc;

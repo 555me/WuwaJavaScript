@@ -34,18 +34,18 @@ let DecorationFollowerComponent = DecorationFollowerComponent_1 = class Decorati
     constructor()
     {
         super(...arguments);
-        this.HvS = void 0;
+        this.zUS = void 0;
         this.CJt = void 0;
-        this.VyM = void 0;
-        this.HyM = 0
+        this.SFM = void 0;
+        this.MFM = 0
     }
     get Type()
     {
-        return this.HvS
+        return this.zUS
     }
     get IsChair()
     {
-        return "Chair" === this.HvS
+        return "Chair" === this.zUS
     }
     get ChairConfig()
     {
@@ -58,9 +58,9 @@ let DecorationFollowerComponent = DecorationFollowerComponent_1 = class Decorati
     OnInitData(e)
     {
         e = (e.GetParam(DecorationFollowerComponent_1)?.[0])?.DecorationConfig;
-        return this.HvS = e?.Type, e && (this.CJt = this.jvS(e)), !0
+        return this.zUS = e?.Type, e && (this.CJt = this.JUS(e)), !0
     }
-    jvS(e)
+    JUS(e)
     {
         var t = DECORATION_CONFIG_FACTORY[e.Type];
         if (t) return (t = t()).ApplyRawConfig(e), t
@@ -69,53 +69,53 @@ let DecorationFollowerComponent = DecorationFollowerComponent_1 = class Decorati
     {
         return this.CJt?.Load(() =>
         {});
-        this.NeedExternalPerformanceControl && this.Entity?.GetComponent(150)?.SetPerformanceStateControlledExternally(!0), !0
+        this.NeedExternalPerformanceControl && this.Entity?.GetComponent(151)?.SetPerformanceStateControlledExternally(!0), !0
     }
     OnStart()
     {
         if (this.IsChair)
         {
             const e = this.Entity;
-            this.VyM = TimerSystem_1.TimerSystem.Next(() =>
+            this.SFM = TimerSystem_1.TimerSystem.Next(() =>
             {
-                this.VyM = void 0, e.Valid && this.Entity === e && this.IsChair && this.jyM()
+                this.SFM = void 0, e.Valid && this.Entity === e && this.IsChair && this.EFM()
             })
         }
         return !0
     }
     OnClear()
     {
-        return this.$yM(), super.OnClear()
+        return this.IFM(), super.OnClear()
     }
-    jyM()
+    EFM()
     {
         var e = this.Entity?.GetComponent(0);
         let t = e?.GetSummonerPlayerId() ?? 0;
         var o = ModelManager_1.ModelManager.CreatureModel?.GetPlayerId() ?? 0;
-        if (o <= 0) this.WyM();
+        if (o <= 0) this.TFM();
         else
         {
             e = e?.SummonerPlayerEntityId ?? 0;
-            if ((t = t <= 0 && 0 < e && (r = (ModelManager_1.ModelManager.CreatureModel?.GetEntity(e)?.Entity)?.GetComponent(0)?.GetPlayerId()) && 0 < r ? r : t) <= 0) return e <= 0 ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 80, "[PlayerFollowerChairHandler.Remote] 放弃: 椅子无召唤者归属信息(服务端未下发)"), void this.$yM()) : void this.WyM();
+            if ((t = t <= 0 && 0 < e && (r = (ModelManager_1.ModelManager.CreatureModel?.GetEntity(e)?.Entity)?.GetComponent(0)?.GetPlayerId()) && 0 < r ? r : t) <= 0) return e <= 0 ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 80, "[PlayerFollowerChairHandler.Remote] 放弃: 椅子无召唤者归属信息(服务端未下发)"), void this.IFM()) : void this.TFM();
             var r = this.Entity;
-            r ? (e = FollowUtils_1.FollowUtils.GetPlayerFollowHandler(t, IFollow_1.EPlayerFollowerHandlerType.Chair)) ? (this.$yM(); t === o ? e.TryRebindLocalChairEntity(r) : e.TryStartRemoteVisibilityByChairEntity(r)) : this.WyM() : Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 80, "[PlayerFollowerChairHandler.Remote] 跳过: 椅子实体为空")
+            r ? (e = FollowUtils_1.FollowUtils.GetPlayerFollowHandler(t, IFollow_1.EPlayerFollowerHandlerType.Chair)) ? (this.IFM(); t === o ? e.TryRebindLocalChairEntity(r) : e.TryStartRemoteVisibilityByChairEntity(r)) : this.TFM() : Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 80, "[PlayerFollowerChairHandler.Remote] 跳过: 椅子实体为空")
         }
     }
-    WyM()
+    TFM()
     {
-        this.VyM || (this.VyM = TimerSystem_1.TimerSystem.Delay(() =>
+        this.SFM || (this.SFM = TimerSystem_1.TimerSystem.Delay(() =>
         {
-            this.VyM = void 0;
-            this.HyM++;
-            this.jyM()
-        }; this.HyM < CHAIR_BINDING_FAST_RETRY_MAX_COUNT ? CHAIR_BINDING_FAST_RETRY_INTERVAL_MS : CHAIR_BINDING_SLOW_RETRY_INTERVAL_MS))
+            this.SFM = void 0;
+            this.MFM++;
+            this.EFM()
+        }; this.MFM < CHAIR_BINDING_FAST_RETRY_MAX_COUNT ? CHAIR_BINDING_FAST_RETRY_INTERVAL_MS : CHAIR_BINDING_SLOW_RETRY_INTERVAL_MS))
     }
-    $yM()
+    IFM()
     {
-        this.VyM && (TimerSystem_1.TimerSystem.Remove(this.VyM); this.VyM = void 0);
-        this.HyM = 0
+        this.SFM && (TimerSystem_1.TimerSystem.Remove(this.SFM); this.SFM = void 0);
+        this.MFM = 0
     }
 };
-DecorationFollowerComponent = DecorationFollowerComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(391)], DecorationFollowerComponent);
+DecorationFollowerComponent = DecorationFollowerComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(393)], DecorationFollowerComponent);
 exports.DecorationFollowerComponent = DecorationFollowerComponent;
 //# sourceMappingURL=DecorationFollowerComponent.js.map

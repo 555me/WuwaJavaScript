@@ -207,11 +207,11 @@ this.NewLinkStage]);
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(21270; this.uV_), Net_1.Net.Register(23363; this.dV_), Net_1.Net.Register(29246; this.mV_), Net_1.Net.Register(26665; this.fV_), Net_1.Net.Register(24088; this.j7_), Net_1.Net.Register(18949; this.gH_), Net_1.Net.Register(18251; this.$_c), Net_1.Net.Register(20079; this.FYd)
+        Net_1.Net.Register(18827; this.uV_), Net_1.Net.Register(19127; this.dV_), Net_1.Net.Register(21204; this.mV_), Net_1.Net.Register(15788; this.fV_), Net_1.Net.Register(22410; this.j7_), Net_1.Net.Register(25282; this.gH_), Net_1.Net.Register(15390; this.$_c), Net_1.Net.Register(25625; this.FYd)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(21270), Net_1.Net.UnRegister(23363), Net_1.Net.UnRegister(29246), Net_1.Net.UnRegister(26665), Net_1.Net.UnRegister(24088), Net_1.Net.UnRegister(18949), Net_1.Net.UnRegister(18251), Net_1.Net.UnRegister(20079)
+        Net_1.Net.UnRegister(18827), Net_1.Net.UnRegister(19127), Net_1.Net.UnRegister(21204), Net_1.Net.UnRegister(15788), Net_1.Net.UnRegister(22410), Net_1.Net.UnRegister(25282), Net_1.Net.UnRegister(15390), Net_1.Net.UnRegister(25625)
     }
     UWa(o)
     {
@@ -221,30 +221,30 @@ this.NewLinkStage]);
     {
         var e = new Protocol_1.Aki.Protocol.yN_;
         e.RHn = ModelManager_1.ModelManager.WeeklyRogueModel.CurrentBindId;
-        e.c5n = ModelManager_1.ModelManager.WeeklyRogueModel.SelectEntry.c5n, Net_1.Net.Call(20557, e; e =>
+        e.c5n = ModelManager_1.ModelManager.WeeklyRogueModel.SelectEntry.c5n, Net_1.Net.Call(19544, e; e =>
         {
-            e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20557, e.lvs), o?.(!1)) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("WeeklyRogue", 35, "选择选项成功", ["选项索引:", ModelManager_1.ModelManager.WeeklyRogueModel.SelectEntry.c5n], ["当前BindId:", ModelManager_1.ModelManager.WeeklyRogueModel.CurrentBindId]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WeeklyRogueSelectOption), o?.(!0)) : o?.(!1)
+            e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19544, e.lvs), o?.(!1)) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("WeeklyRogue", 35, "选择选项成功", ["选项索引:", ModelManager_1.ModelManager.WeeklyRogueModel.SelectEntry.c5n], ["当前BindId:", ModelManager_1.ModelManager.WeeklyRogueModel.CurrentBindId]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WeeklyRogueSelectOption), o?.(!0)) : o?.(!1)
         })
     }
     async SelectArtifactRequest()
     {
         var e = new Protocol_1.Aki.Protocol.f9u;
-        e = (e.bN_ = ModelManager_1.ModelManager.WeeklyRogueModel.CycleId; e.c5n = ModelManager_1.ModelManager.WeeklyRogueModel.SelectEntry.c5n, await Net_1.Net.CallAsync(23037, e));
-        return !!e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23037), !1) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("WeeklyRogue", 38, "[WeeklyRogue] 神器选择成功", ["Index", ModelManager_1.ModelManager.WeeklyRogueModel.SelectEntry.c5n]), !0))
+        e = (e.bN_ = ModelManager_1.ModelManager.WeeklyRogueModel.CycleId; e.c5n = ModelManager_1.ModelManager.WeeklyRogueModel.SelectEntry.c5n, await Net_1.Net.CallAsync(22776, e));
+        return !!e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22776), !1) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("WeeklyRogue", 38, "[WeeklyRogue] 神器选择成功", ["Index", ModelManager_1.ModelManager.WeeklyRogueModel.SelectEntry.c5n]), !0))
     }
     InstanceSettleRequest(o)
     {
         var e = new Protocol_1.Aki.Protocol.CN_;
-        Net_1.Net.Call(25097, e; e =>
+        Net_1.Net.Call(28144, e; e =>
         {
-            e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25097), o?.(!1)) : (ModelManager_1.ModelManager.WeeklyRogueModel.HasLastInfo() && (ModelManager_1.ModelManager.WeeklyRogueModel.ActivityData.LastInstInfo = void 0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("WeeklyRogue", 35, "打开结算界面"), o?.(!0)) : o?.(!1)
+            e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28144), o?.(!1)) : (ModelManager_1.ModelManager.WeeklyRogueModel.HasLastInfo() && (ModelManager_1.ModelManager.WeeklyRogueModel.ActivityData.LastInstInfo = void 0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("WeeklyRogue", 35, "打开结算界面"), o?.(!0)) : o?.(!1)
         })
     }
     async GotoNextRoomRequest(e = !0)
     {
         var o = new Protocol_1.Aki.Protocol.dN_;
-        e = (o.C9u = e, await Net_1.Net.CallAsync(19170, o));
-        e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19170) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("WeeklyRogue", 35, "进入下一层成功"), ModelManager_1.ModelManager.WeeklyRogueModel.CheckIsInWeeklyRogue() && ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByItsType(15)))
+        e = (o.C9u = e, await Net_1.Net.CallAsync(24488, o));
+        e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24488) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("WeeklyRogue", 35, "进入下一层成功"), ModelManager_1.ModelManager.WeeklyRogueModel.CheckIsInWeeklyRogue() && ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByItsType(15)))
     }
     BlackFlowerRewardRequest(e, o, r, t)
     {
@@ -252,34 +252,34 @@ this.NewLinkStage]);
         a.A5n = e;
         a.k7_ = r;
         a.lUl = o;
-        a.nAf = t, Net_1.Net.Call(18903, a; e =>
+        a.nAf = t, Net_1.Net.Call(21004, a; e =>
         {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18903) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("WeeklyRogue", 35, "黑花奖励领取成功"), o && (ModelManager_1.ModelManager.WeeklyRogueModel.ActivityData.FreeCount = e.rAf - e.iAf; ModelManager_1.ModelManager.WeeklyRogueModel.ActivityData.FreeCountMax = e.rAf))
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21004) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("WeeklyRogue", 35, "黑花奖励领取成功"), o && (ModelManager_1.ModelManager.WeeklyRogueModel.ActivityData.FreeCount = e.rAf - e.iAf; ModelManager_1.ModelManager.WeeklyRogueModel.ActivityData.FreeCountMax = e.rAf))
         })
     }
     RogueWeeklyStartRequest(e)
     {
         var o = new Protocol_1.Aki.Protocol.MN_;
         o.bN_ = ModelManager_1.ModelManager.WeeklyRogueModel.CycleId;
-        o.fUs = e, Net_1.Net.Call(26066, o; e =>
+        o.fUs = e, Net_1.Net.Call(28012, o; e =>
         {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 26066) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("WeeklyRogue", 35, "进入周常成功")
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28012) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("WeeklyRogue", 35, "进入周常成功")
         })
     }
     async RogueWeeklyArtifactSelectStartRequest()
     {
         var e = new Protocol_1.Aki.Protocol.d9u;
-        e = await Net_1.Net.CallAsync(29939, e);
-        e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29939) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("WeeklyRogue", 38, "[WeeklyRogue] 开始神器选择"), await UiManager_1.UiManager.OpenViewAsync("WeeklyRogueSelectArtifactView", e.UN_)))
+        e = await Net_1.Net.CallAsync(27043, e);
+        e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27043) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("WeeklyRogue", 38, "[WeeklyRogue] 开始神器选择"), await UiManager_1.UiManager.OpenViewAsync("WeeklyRogueSelectArtifactView", e.UN_)))
     }
     MultiRogueWeeklyRewardRequest()
     {
         var e = new Protocol_1.Aki.Protocol.u8u;
         e.w6n = ModelManager_1.ModelManager.WeeklyRogueModel.ActivityData.Id;
         const o = ModelManager_1.ModelManager.WeeklyRogueModel.GetScoreRewardData().DataPageList[0].DataList.flatMap(e => 1 === e.RewardState && void 0 !== e.Id ? [e.Id] : []);
-        0 !== o.length && (e.v9n = o, Net_1.Net.Call(28205, e; e =>
+        0 !== o.length && (e.v9n = o, Net_1.Net.Call(16599, e; e =>
         {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28205) : (o.forEach(e =>
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16599) : (o.forEach(e =>
             {
                 ModelManager_1.ModelManager.WeeklyRogueModel.ActivityData.SetScoreRewardState(e, Protocol_1.Aki.Protocol.zps.ovs)
             }), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRewardPopUpView, ModelManager_1.ModelManager.WeeklyRogueModel.GetScoreRewardData()), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, ModelManager_1.ModelManager.WeeklyRogueModel.ActivityData.Id), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WeeklyRogueRedDotInfoRefresh), Log_1.Log.CheckDebug() && Log_1.Log.Debug("WeeklyRogue", 35, "周常积分奖励领取成功"))
@@ -288,8 +288,8 @@ this.NewLinkStage]);
     async RogueWeeklyLastInfoRequest()
     {
         var e = new Protocol_1.Aki.Protocol.Btc;
-        e = (e.w6n = ModelManager_1.ModelManager.WeeklyRogueModel.ActivityData.Id, await Net_1.Net.CallAsync(29824, e));
-        e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29824) : ModelManager_1.ModelManager.WeeklyRogueModel.ActivityData.LastInstInfo = e.LN_)
+        e = (e.w6n = ModelManager_1.ModelManager.WeeklyRogueModel.ActivityData.Id, await Net_1.Net.CallAsync(27120, e));
+        e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27120) : ModelManager_1.ModelManager.WeeklyRogueModel.ActivityData.LastInstInfo = e.LN_)
     }
     async OpenTokenSelectViewById(e)
     {
@@ -315,14 +315,14 @@ this.NewLinkStage]);
     RequestNewLinkBurst()
     {
         var e;
-        return this.NewLinkStage === Protocol_1.Aki.Protocol.qn1.CTs && !!(e = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Entity) && (CombatMessage_1.CombatNet.Send(22970, e, Protocol_1.Aki.Protocol.kn1.create()), Log_1.Log.CheckDebug() && Log_1.Log.Debug("WeeklyRogue", 17, "周常肉鸽Link爆发请求"), !0)
+        return this.NewLinkStage === Protocol_1.Aki.Protocol.qn1.CTs && !!(e = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Entity) && (CombatMessage_1.CombatNet.Send(28450, e, Protocol_1.Aki.Protocol.kn1.create()), Log_1.Log.CheckDebug() && Log_1.Log.Debug("WeeklyRogue", 17, "周常肉鸽Link爆发请求"), !0)
     }
     cJu()
     {
         if (ModelManager_1.ModelManager.WeeklyRogueModel?.CheckIsInWeeklyRogue())
         {
             var e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity;
-            o = e.GetComponent(192);
+            o = e.GetComponent(193);
             r = ModelManager_1.ModelManager.WeeklyRogueModel.ActivityData.GetCycleConfig()?.LinkId;
             if (r)
             {
@@ -359,7 +359,7 @@ this.NewLinkStage]);
         {
             if (ModelManager_1.ModelManager.WeeklyRogueModel?.CheckIsInWeeklyRogue())
             {
-                var e = (ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity)?.GetComponent(192);
+                var e = (ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity)?.GetComponent(193);
                 if (e)
                 {
                     Log_1.Log.CheckDebug() && Log_1.Log.Debug("WeeklyRogue", 17, "周常肉鸽离开Link爆发状态, 移除Buff");

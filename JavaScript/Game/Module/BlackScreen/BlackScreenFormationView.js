@@ -18,13 +18,13 @@ class BlackScreenFormationView extends BlackScreenViewBase_1.BlackScreenViewBase
         this.C0t = new BlackScreenViewData_1.BlackScreenViewData;
         this.f0t = e =>
         {
-            "Start" === e ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 110, "编队过渡幕开始动画结束", ["动画名称", e]); this.qqy()) : "Close" === e && (Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 110, "编队过渡幕关闭动画结束", ["动画名称", e]); this.SetUiActive(!1); this.Oqy())
+            "Start" === e ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 110, "编队过渡幕开始动画结束", ["动画名称", e]); this.o8y()) : "Close" === e && (Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 110, "编队过渡幕关闭动画结束", ["动画名称", e]); this.SetUiActive(!1); this.n8y())
         };
         this.A0t = () =>
         {
             Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 110, "开始显示特殊过渡幕");
             this.SetUiActive(!0);
-            this.qqy()
+            this.o8y()
         };
         this.p0t = () =>
         {
@@ -36,7 +36,7 @@ class BlackScreenFormationView extends BlackScreenViewBase_1.BlackScreenViewBase
         {
             this.SPe.StopCurrentSequence(!0, !0), Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 110, "开始隐藏特殊过渡幕");
             this.SetUiActive(!1);
-            this.Oqy()
+            this.n8y()
         };
         this.M0t = () =>
         {
@@ -59,11 +59,11 @@ class BlackScreenFormationView extends BlackScreenViewBase_1.BlackScreenViewBase
         this.SPe?.Clear();
         this.ResetPromiseData()
     }
-    qqy()
+    o8y()
     {
         this.ShowPromise?.IsPending() && this.FinishShowPromise()
     }
-    Oqy()
+    n8y()
     {
         this.HidePromise?.IsPending() && this.FinishHidePromise()
     }

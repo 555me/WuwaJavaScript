@@ -95,7 +95,7 @@ class PlotNextPageComponent extends HotKeyComponent_1.HotKeyComponent
         {
             var t = this.Nxo?.IsListenerActive() ?? !1;
             this.SetVisibleMode(2, t && e);
-            this.sKy()
+            this.UrS()
         }
     }
     OnAddEventListener()
@@ -113,9 +113,9 @@ class PlotNextPageComponent extends HotKeyComponent_1.HotKeyComponent
     OnRefreshSelfHotKeyState(e)
     {
         var t = this.GetBindButtonTag();
-        StringUtils_1.StringUtils.IsEmpty(t) || (e = e.GetActiveListenerByTag(t); this.Nxo = e; t = this.Nxo?.IsListenerActive() ?? !1; e = ModelManager_1.ModelManager.PlotModel?.CanClick ?? !1; this.SetVisibleMode(2, t && e); this.sKy())
+        StringUtils_1.StringUtils.IsEmpty(t) || (e = e.GetActiveListenerByTag(t); this.Nxo = e; t = this.Nxo?.IsListenerActive() ?? !1; e = ModelManager_1.ModelManager.PlotModel?.CanClick ?? !1; this.SetVisibleMode(2, t && e); this.UrS())
     }
-    sKy()
+    UrS()
     {
         var e = ModelManager_1.ModelManager.PlotModel?.IsNewSubtitleStyleActive() ?? !1;
         t = this.GetHotKeyConfig().ApplicableType;

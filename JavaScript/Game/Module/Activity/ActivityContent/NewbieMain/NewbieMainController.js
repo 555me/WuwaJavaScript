@@ -48,17 +48,17 @@ class NewbieMainController extends ActivityControllerBase_1.ActivityControllerBa
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(29029; this.J30)
+        Net_1.Net.Register(27645; this.J30)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(29029)
+        Net_1.Net.UnRegister(27645)
     }
     static async RequestFetchScoreRewardAsync(e, t)
     {
         var r = Protocol_1.Aki.Protocol.YP0.create();
-        r = (r.w6n = e; r.sym = t, await Net_1.Net.CallAsync(26025, r));
-        return !!r && (r.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(r.Cvs, 22454), !1) : ((r = ModelManager_1.ModelManager.ActivityModel.GetActivityById(e)) && r.AddTakenScoreRewardIds(t), !0))
+        r = (r.w6n = e; r.sym = t, await Net_1.Net.CallAsync(25135, r));
+        return !!r && (r.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(r.Cvs, 29217), !1) : ((r = ModelManager_1.ModelManager.ActivityModel.GetActivityById(e)) && r.AddTakenScoreRewardIds(t), !0))
     }
 }
 exports.NewbieMainController = NewbieMainController;

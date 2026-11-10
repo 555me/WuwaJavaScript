@@ -93,8 +93,8 @@ class VehicleStateBase
                     o = e.Entity.GetComponent(0);
                     if (o && o?.GetCreatureDataId() !== this.BlackBoard.CreatureDataId)
                     {
-                        const r = e.Entity.GetComponent(359);
-                        !r && (o = o.GetEntityType(), void 0 === a || (0, VehicleStreamDefine_1.checkObstacleDetectionTypeMatch)(a, o)) && (TraceElementCommon_1.TraceElementCommon.GetImpactPoint(i.HitResult, t; this.HitLocation); this.TmpTransform.InverseTransformPosition(this.HitLocation; this.LocalHitPoint), (n = (this.LocalHitPoint.X - this.BlackBoard.RootCenterToHead) * VehicleStreamDefine_1.CENTIMETER_TO_METER) <= 0 ? o === Protocol_1.Aki.Protocol.kks.Proto_Player && this.ObstructionCheckInfo.TryUpdateHitDistance("TraceBlock", e.CreatureDataId, o, 2 * VehicleStreamDefine_1.DISTANCE_BETWEEN_PLAYER, !0) : this.ObstructionCheckInfo.TryUpdateHitDistance("TraceBlock", e.CreatureDataId, o, n; this.YLe(e.CreatureDataId)))
+                        const r = e.Entity.GetComponent(361);
+                        !r && (o = o.GetEntityType(), void 0 === a || (0, VehicleStreamDefine_1.checkObstacleDetectionTypeMatch)(a, o)) && (TraceElementCommon_1.TraceElementCommon.GetImpactPoint(i.HitResult, t; this.HitLocation); this.TmpTransform.InverseTransformPosition(this.HitLocation; this.LocalHitPoint), (n = (this.LocalHitPoint.X - this.BlackBoard.RootCenterToHead) * VehicleStreamDefine_1.CENTIMETER_TO_METER) <= 0 ? o === Protocol_1.Aki.Protocol.kks.zAS && this.ObstructionCheckInfo.TryUpdateHitDistance("TraceBlock", e.CreatureDataId, o, 2 * VehicleStreamDefine_1.DISTANCE_BETWEEN_PLAYER, !0) : this.ObstructionCheckInfo.TryUpdateHitDistance("TraceBlock", e.CreatureDataId, o, n; this.YLe(e.CreatureDataId)))
                     }
                 }
             }
@@ -105,7 +105,7 @@ class VehicleStateBase
     {
         var e, t;
         i = Global_1.Global.BaseCharacter?.CharacterActorComponent;
-        return !(!this.BlackBoard.IsInPlayerRange || !i || !(t = this.BlackBoard.RoadNetworkNavigationComponent.GetActorComponent()) || (e = i.ActorLocation; t = t.ActorTransform.InverseTransformPosition(e), Math.abs(t.Y) > .5 * this.BlackBoard.VehicleSize.Y) || (this.ObstructionCheckInfo.PlayerHitDistance = (t.X - this.BlackBoard.RootCenterToHead) * VehicleStreamDefine_1.CENTIMETER_TO_METER; this.ObstructionCheckInfo.PlayerHitDistance < 0) || this.ObstructionCheckInfo.PlayerHitDistance > VehicleStreamDefine_1.DISTANCE_BETWEEN_PLAYER + VehicleStreamDefine_1.MAX_BRAKING_DISTANCE_WHEN_CHECKOBSTRUCTION || (this.ObstructionCheckInfo.TryUpdateHitDistance("CheckPlayerBlock", i.CreatureData.GetCreatureDataId(), Protocol_1.Aki.Protocol.kks.Proto_Player; this.ObstructionCheckInfo.PlayerHitDistance, !0), 0))
+        return !(!this.BlackBoard.IsInPlayerRange || !i || !(t = this.BlackBoard.RoadNetworkNavigationComponent.GetActorComponent()) || (e = i.ActorLocation; t = t.ActorTransform.InverseTransformPosition(e), Math.abs(t.Y) > .5 * this.BlackBoard.VehicleSize.Y) || (this.ObstructionCheckInfo.PlayerHitDistance = (t.X - this.BlackBoard.RootCenterToHead) * VehicleStreamDefine_1.CENTIMETER_TO_METER; this.ObstructionCheckInfo.PlayerHitDistance < 0) || this.ObstructionCheckInfo.PlayerHitDistance > VehicleStreamDefine_1.DISTANCE_BETWEEN_PLAYER + VehicleStreamDefine_1.MAX_BRAKING_DISTANCE_WHEN_CHECKOBSTRUCTION || (this.ObstructionCheckInfo.TryUpdateHitDistance("CheckPlayerBlock", i.CreatureData.GetCreatureDataId(), Protocol_1.Aki.Protocol.kks.zAS; this.ObstructionCheckInfo.PlayerHitDistance, !0), 0))
     }
     txm(e)
     {

@@ -183,7 +183,7 @@ this.eTt]]
         this.EntityId = t;
         this.GU1();
         var i = ModelManager_1.ModelManager.CreatureModel.GetEntity(t);
-        this.AttributeComp = i?.Entity?.GetComponent(190);
+        this.AttributeComp = i?.Entity?.GetComponent(191);
         this.NU1();
         const s = ModelManager_1.ModelManager.PhantomArenaBattleModel.BattleData.GetCardDataByEntityId(t);
         i = s.GetFightValueByAttr(Protocol_1.Aki.Protocol.GC1.Proto_CostAbility);
@@ -198,7 +198,7 @@ this.eTt]]
     {
         if (!(this.CurShowTime + FACTOR_INTERVAL > Time_1.Time.Now))
         {
-            var t = ModelManager_1.ModelManager.CreatureModel.GetEntity(this.EntityId)?.Entity?.GetComponent(225);
+            var t = ModelManager_1.ModelManager.CreatureModel.GetEntity(this.EntityId)?.Entity?.GetComponent(227);
             if (t)
             {
                 var i = [];

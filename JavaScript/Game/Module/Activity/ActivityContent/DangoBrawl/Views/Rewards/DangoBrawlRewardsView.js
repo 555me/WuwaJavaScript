@@ -53,16 +53,16 @@ class DangoBrawlRewardsView extends UiTickViewBase_1.UiTickViewBase
         this.Q0g = () =>
         {
             var t = new DangoBrawlGiftItem;
-            return t.ReceiveCallback = this.E4S, t
+            return t.ReceiveCallback = this.XeM, t
         };
-        this.E4S = () =>
+        this.XeM = () =>
         {
             this.Og()
         };
         this.Og = () =>
         {
             this.apg();
-            this.I4S();
+            this.YeM();
             this.NOu()
         };
         this.lPe = () =>
@@ -84,7 +84,7 @@ class DangoBrawlRewardsView extends UiTickViewBase_1.UiTickViewBase
     {
         return ActivityControllerHolder_1.ActivityControllerHolder.ActivityDangoBrawlController.MyActivityData
     }
-    get nQv()
+    get oQv()
     {
         return this.CNe.GetOutGameData()
     }
@@ -102,23 +102,23 @@ this.UOe]]
     {
         this.lpg();
         this.wsc();
-        this.T4S()
+        this.zeM()
     }
     wsc()
     {
         this.B7t = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2); this.Hwn; this.GetItem(3).GetOwner());
-        this.mFi = this.R4S();
+        this.mFi = this.JeM();
         this.B7t.RefreshByData(this.mFi, () =>
         {
             this.B7t?.GetLayoutItemByIndex(0)?.SetToggleSelect(!0, !0)
         })
     }
-    R4S()
+    JeM()
     {
         var t = [];
         for (const i of ConfigManager_1.ConfigManager.DangoBrawlConfig.GetRewardTabConfigList()) t.push(Object.assign(new DangoBrawlInterface_1.DangoBrawlRewardTabData(i.Id, i.Name ?? ""),
         {
-            CanReceive: this.nQv.IsTaskHasRedDot(i.Id)
+            CanReceive: this.oQv.IsTaskHasRedDot(i.Id)
         }));
         return t
     }
@@ -128,19 +128,19 @@ this.UOe]]
     }
     apg(t = !1)
     {
-        var i = this.nQv.GetTaskDataList(this.fVl);
+        var i = this.oQv.GetTaskDataList(this.fVl);
         i.sort((t, i) => this._qp.indexOf(t.Status) - this._qp.indexOf(i.Status));
         let e = t ? () => this.npg?.ScrollToTop(0) : void 0;
         this.npg?.RefreshByData(i, e, !0)
     }
-    T4S()
+    zeM()
     {
         this.W0g = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(8); this.Q0g);
         this.Afl = this.GetSprite(7).GetWidth()
     }
-    I4S()
+    YeM()
     {
-        var t = this.nQv.GetCurrentMilestone();
+        var t = this.oQv.GetCurrentMilestone();
         i = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetAllDangoBrawlScoreAwardConfig();
         this.dx_(t, [...i.map(t => t.Id)])
     }
@@ -182,7 +182,7 @@ this.UOe]]
     }
     OnBeforeShow()
     {
-        HotKeyComponentUtil_1.HotKeyComponentUtil.SetupComponents(this.RootItem, "RewardTakeDataCallback", () => this.nQv.GetLastNotTakenScoreRewardIndex());
+        HotKeyComponentUtil_1.HotKeyComponentUtil.SetupComponents(this.RootItem, "RewardTakeDataCallback", () => this.oQv.GetLastNotTakenScoreRewardIndex());
         this.Og();
         this.tEC()
     }
@@ -190,15 +190,15 @@ this.UOe]]
     {
         this.tEC()
     }
-    w4S()
+    ZeM()
     {
-        for (const t of this.mFi) t.CanReceive = this.nQv.IsTaskHasRedDot(t.Id)
+        for (const t of this.mFi) t.CanReceive = this.oQv.IsTaskHasRedDot(t.Id)
     }
     NOu()
     {
         if (void 0 !== this.B7t)
         {
-            this.w4S();
+            this.ZeM();
             var i = this.B7t.GetLayoutItemList();
             for (let t = 0; t < i.length && t < this.mFi.length; t++) i[t].SetRedDotVisible(this.mFi[t].CanReceive)
         }
@@ -224,11 +224,11 @@ class DangoBrawlGiftItem extends GridProxyAbstract_1.GridProxyAbstract
         this.hJs = t =>
         {
             var i = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetScoreRewardConfigById(this.Mne);
-            this.nQv.IsScoreRewardCanReceived(i.Id) ? (i = this.ReceiveCallback ?? (() =>
+            this.oQv.IsScoreRewardCanReceived(i.Id) ? (i = this.ReceiveCallback ?? (() =>
             {}), ActivityControllerHolder_1.ActivityControllerHolder.ActivityDangoBrawlController.RequestDangoBrawlScoreReward(i)) : ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(this.sft[0].ItemId)
         }
     }
-    get nQv()
+    get oQv()
     {
         return ActivityControllerHolder_1.ActivityControllerHolder.ActivityDangoBrawlController.MyActivityData.GetOutGameData()
     }
@@ -249,15 +249,15 @@ class DangoBrawlGiftItem extends GridProxyAbstract_1.GridProxyAbstract
         var t = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetScoreRewardConfigById(t);
         r = this.GetSprite(0);
         s = this.GetText(1);
-        a = this.nQv.GetCurrentMilestone() >= t.Score;
+        a = this.oQv.GetCurrentMilestone() >= t.Score;
         r = (r.SetChangeColor(a, r.changeColor); s.SetText(t.Score.toString()); s.SetChangeColor(a, s.changeColor), ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(t.DropId));
         this.sft = r[0];
         this.cNe(t)
     }
     cNe(t)
     {
-        var i = this.nQv.IsScoreRewardCanReceived(t.Id);
-        e = this.nQv.IsScoreRewardReceived(t.Id);
+        var i = this.oQv.IsScoreRewardCanReceived(t.Id);
+        e = this.oQv.IsScoreRewardReceived(t.Id);
         r = !i && !e;
         t = {
             Type: 4,

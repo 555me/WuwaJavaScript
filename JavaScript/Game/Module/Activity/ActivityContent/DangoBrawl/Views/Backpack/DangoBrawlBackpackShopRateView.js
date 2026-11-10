@@ -15,8 +15,8 @@ class DangoBrawlBackpackShopRateView extends UiViewBase_1.UiViewBase
     constructor()
     {
         super(...arguments);
-        this.DBS = [];
-        this.ABS = [DangoBrawlDefine_1.EDangoBrawlTextKey.ShopQuality1Title, DangoBrawlDefine_1.EDangoBrawlTextKey.ShopQuality2Title, DangoBrawlDefine_1.EDangoBrawlTextKey.ShopQuality3Title, DangoBrawlDefine_1.EDangoBrawlTextKey.ShopQuality4Title, DangoBrawlDefine_1.EDangoBrawlTextKey.ShopQuality5Title, DangoBrawlDefine_1.EDangoBrawlTextKey.ShopDisCountRateTitle];
+        this.o$S = [];
+        this.n$S = [DangoBrawlDefine_1.EDangoBrawlTextKey.ShopQuality1Title, DangoBrawlDefine_1.EDangoBrawlTextKey.ShopQuality2Title, DangoBrawlDefine_1.EDangoBrawlTextKey.ShopQuality3Title, DangoBrawlDefine_1.EDangoBrawlTextKey.ShopQuality4Title, DangoBrawlDefine_1.EDangoBrawlTextKey.ShopQuality5Title, DangoBrawlDefine_1.EDangoBrawlTextKey.ShopDisCountRateTitle];
         this.jv1 = 0
     }
     OnRegisterComponent()
@@ -25,21 +25,21 @@ class DangoBrawlBackpackShopRateView extends UiViewBase_1.UiViewBase
     }
     async OnBeforeStartAsync()
     {
-        await this.UBS();
+        await this.s$S();
         this.Og()
     }
     OnBeforeShow()
     {
         this.ChildPopView?.SetTitleByTextIdAndArg(DangoBrawlDefine_1.EDangoBrawlTextKey.ShopTitle)
     }
-    async UBS()
+    async s$S()
     {
         this.jv1 = this.OpenParam ?? 0;
         var a = [];
         for (let e = 0; e <= 5; e++)
         {
             var i = new DangoBrawlBackpackShopRateItem;
-            this.DBS.push(i), a.push(i.CreateThenShowByActorAsync(this.GetItem(e).GetOwner()))
+            this.o$S.push(i), a.push(i.CreateThenShowByActorAsync(this.GetItem(e).GetOwner()))
         }
         await Promise.all(a)
     }
@@ -49,7 +49,7 @@ class DangoBrawlBackpackShopRateView extends UiViewBase_1.UiViewBase
         if (e)
         {
             var a = e.ShopRateList;
-            for (let e = 0; e < a.length; e++) 0 === e || e === a.length - 1 ? this.DBS[e].SetUiActive(!1) : this.DBS[e].Refresh(a[e]; this.ABS[e]);
+            for (let e = 0; e < a.length; e++) 0 === e || e === a.length - 1 ? this.o$S[e].SetUiActive(!1) : this.o$S[e].Refresh(a[e]; this.n$S[e]);
             LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), DangoBrawlDefine_1.EDangoBrawlTextKey.ShopRuleTitle), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), DangoBrawlDefine_1.EDangoBrawlTextKey.ShopRoundRules), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), DangoBrawlDefine_1.EDangoBrawlTextKey.ShopDisCountRateTitle)
         }
     }

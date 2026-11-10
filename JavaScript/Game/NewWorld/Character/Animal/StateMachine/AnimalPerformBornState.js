@@ -95,9 +95,9 @@ class AnimalPerformBornState extends AnimalPerformStateBase_1.AnimalPerformState
     }
     OnStart()
     {
-        this.PerformComp = this.Owner?.GetComponent(52);
-        this.TagComp = this.Owner?.GetComponent(225);
-        this.AnimComp = this.Owner?.GetComponent(195);
+        this.PerformComp = this.Owner?.GetComponent(53);
+        this.TagComp = this.Owner?.GetComponent(227);
+        this.AnimComp = this.Owner?.GetComponent(196);
         this.CreatureData = this.Owner?.GetComponent(0);
         this.PerformComp && this.TagComp && (this.TagComp.AddTag(1713932038); this.InitBornMontageInfo(); this.BornMontageInfo || this.FinishBornPerformance())
     }

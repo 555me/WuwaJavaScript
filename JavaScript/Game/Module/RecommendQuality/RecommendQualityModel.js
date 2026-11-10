@@ -29,7 +29,7 @@ class RecommendQualityModel extends ModelBase_1.ModelBase
     OnInit()
     {
         var e;
-        return CloudGameManager_1.CloudGameManager.IsCloudGame ? (this.aml = !0, void 0 !== (e = GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetRecommendQualityLv()) && (this.SaveApply(e), !0)) : Info_1.Info.IsHomeConsolePlatform() && !Info_1.Info.IsWinGDKPlatform() ? this.aml = !0 : (this.aml = LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.IsFinishRecommendQuality, !1); this.aml || (this.InitQualityRangeMap(); this.InitQualityList()), !0)
+        return CloudGameManager_1.CloudGameManager.IsCloudGame ? (this.aml = !0, void 0 !== (e = GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetRecommendQualityLv()) && (this.SaveApply(e), !0)) : Info_1.Info.IsHomeConsolePlatform() && !Info_1.Info.IsWinGDKPlatform() ? this.aml = !0 : (this.aml = LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.IsFinishRecommendQuality, !1), !0)
     }
     OnClear()
     {
@@ -41,26 +41,30 @@ class RecommendQualityModel extends ModelBase_1.ModelBase
     }
     InitQualityList()
     {
+        this.QualityRangeMap || this.InitQualityRangeMap();
+        this.nml = [];
+        this.sml = 0;
         var e = GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetQualityRange();
-        e = this.QualityRangeMap?.get(e);
-        if (e)
+        let t = this.QualityRangeMap?.get(e);
+        if (t)
         {
-            this.nml = [];
-            const n = GameSettingsManager_1.GameSettingsManager.ValidApplyConfigMap.get(GameSettingsDefine_1.EFunction.IMAGEQUALITY);
-            r = n?.OptionsName ?? [];
-            o = GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetRecommendQualityLv();
-            e.forEach((e, t) =>
+            e = GameSettingsManager_1.GameSettingsManager.ValidApplyConfigMap.get(GameSettingsDefine_1.EFunction.IMAGEQUALITY);
+            const n = e?.OptionsName ?? [];
+            r = e?.OptionsValue ?? [];
+            i = GameSettingsManager_1.GameSettingsManager.GetMaxQualityLevelByResourceTier();
+            o = (void 0 !== i && t.some(e => e > i) && (t = r.filter(e => e <= i && void 0 !== GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetDeviceRenderFeature(e)).sort((e, t) => e - t).slice(-t.length)), GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetRecommendQualityLv());
+            t.forEach((e, t) =>
             {
-                var a = "T_LoginSetQuality" + (e + 1);
-                a = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(a);
-                i = n?.OptionsValue.indexOf(e) ?? 0;
-                i = {
+                var i = "T_LoginSetQuality" + (e + 1);
+                i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(i);
+                a = r.indexOf(e);
+                a = {
                     Quality: e,
-                    Name: r[i] ?? r[0],
+                    Name: n[a] ?? n[0],
                     IsRecommend: o === e,
-                    Bg: a
+                    Bg: i
                 };
-                this.nml.push(i), i.IsRecommend && (this.sml = t)
+                this.nml.push(a), a.IsRecommend && (this.sml = t)
             })
         }
     }

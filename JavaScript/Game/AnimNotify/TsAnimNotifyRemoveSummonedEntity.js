@@ -30,7 +30,7 @@ class TsAnimNotifyRemoveSummonedEntity extends TsAnimNotifyBase_1.default
         let r = this.技能ID;
         s = this.召唤者实体ID;
         o = [];
-        if (e instanceof TsBaseCharacter_1.default && (e = e.CharacterActorComponent?.Entity)?.Valid && (this.是否把当前播放动画的角色实体作为召唤者 && (s = e.Id); this.是否用当前Montage对应的技能ID) && (e = e.CheckGetComponent(45)) && (r = e.GetCurrentMontageCorrespondingSkillId()), !ModelManager_1.ModelManager.CreatureModel.GetServerEntityId(s)) return this.LogInternal("不存在召唤者实体" + s), !1;
+        if (e instanceof TsBaseCharacter_1.default && (e = e.CharacterActorComponent?.Entity)?.Valid && (this.是否把当前播放动画的角色实体作为召唤者 && (s = e.Id); this.是否用当前Montage对应的技能ID) && (e = e.CheckGetComponent(46)) && (r = e.GetCurrentMontageCorrespondingSkillId()), !ModelManager_1.ModelManager.CreatureModel.GetServerEntityId(s)) return this.LogInternal("不存在召唤者实体" + s), !1;
         this.删除所有召唤者通过SkillId生成的实体 ? o = ModelManager_1.ModelManager.BulletModel.GetSummonEntityIds(s) : o.push(this.要删除的实体ID);
         for (const i of o) ModelManager_1.ModelManager.CreatureModel.GetServerEntityId(i) ? ControllerHolder_1.ControllerHolder.CreatureController.RemoveSummonEntityRequest(r, s, i) : this.LogInternal("不存在要删除的实体");
         return !0

@@ -23,13 +23,13 @@ class KurotatoAttrSelectMainView extends UiViewBase_1.UiViewBase
         super(...arguments);
         this.OcC = new KurotatoCommonPopupPanel_1.KurotatoCommonPopupPanel;
         this.GcC = void 0;
-        this.oIy = !1;
+        this.eby = !1;
         this.FcC = () =>
         {
             var e;
-            this.oIy || ((e = ModelManager_1.ModelManager.KurotatoModel).BattleData.GetCurrencyCount() < e.GetRefreshCost() ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Kurotato_Insufficient_Gold_Coins") : (this.oIy = !0, ControllerHolder_1.ControllerHolder.KurotatoController.RequestKurotatoUpgradeRewardRefresh().then(e =>
+            this.eby || ((e = ModelManager_1.ModelManager.KurotatoModel).BattleData.GetCurrencyCount() < e.GetRefreshCost() ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Kurotato_Insufficient_Gold_Coins") : (this.eby = !0, ControllerHolder_1.ControllerHolder.KurotatoController.RequestKurotatoUpgradeRewardRefresh().then(e =>
             {
-                e || (this.oIy = !1)
+                e || (this.eby = !1)
             })))
         };
         this.NcC = e =>
@@ -38,7 +38,7 @@ class KurotatoAttrSelectMainView extends UiViewBase_1.UiViewBase
         };
         this.HcC = () =>
         {
-            this.oIy = !1;
+            this.eby = !1;
             this.jcC();
             this.$cC();
             this.a_0()
@@ -127,7 +127,7 @@ this.FcC]]
             }
         }), void 0, !0)
     }
-    yMy()
+    Hwy()
     {
         this.OcC.ClearAttrPreview();
         this.GcC?.RefreshByData([])
@@ -169,7 +169,7 @@ this.FcC]]
     async VcC(e)
     {
         var t;
-        this.oIy || (this.oIy = !0; t = ModelManager_1.ModelManager.KurotatoModel.GetUpgradeRewardIndex(), await ControllerHolder_1.ControllerHolder.KurotatoController.RequestKurotatoUpgradeRewardSelect(e) ? ModelManager_1.ModelManager.KurotatoModel.GetUpgradeRewardIndex() === t && this.yMy() : this.oIy = !1)
+        this.eby || (this.eby = !0; t = ModelManager_1.ModelManager.KurotatoModel.GetUpgradeRewardIndex(), await ControllerHolder_1.ControllerHolder.KurotatoController.RequestKurotatoUpgradeRewardSelect(e) ? ModelManager_1.ModelManager.KurotatoModel.GetUpgradeRewardIndex() === t && this.Hwy() : this.eby = !1)
     }
 }
 exports.KurotatoAttrSelectMainView = KurotatoAttrSelectMainView;

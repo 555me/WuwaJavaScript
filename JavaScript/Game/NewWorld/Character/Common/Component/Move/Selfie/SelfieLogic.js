@@ -63,17 +63,17 @@ class SelfieSightLimitSnapshot
 {
     constructor(t)
     {
-        this.luS = void 0;
-        this.luS = t.GetSightLockData();
-        this.luS || Log_1.Log.CheckWarn() && Log_1.Log.Warn("PhotoCamera", 106, "[Selfie] ApplyLimit SightLockDataCache 为空")
+        this.wSS = void 0;
+        this.wSS = t.GetSightLockData();
+        this.wSS || Log_1.Log.CheckWarn() && Log_1.Log.Warn("PhotoCamera", 106, "[Selfie] ApplyLimit SightLockDataCache 为空")
     }
     ApplyLimit(t, i, e, s, h)
     {
-        this.luS ? t.SetSightBoneLimit(e[0], e[1], i[0], i[1], 0, s ?? this.luS.SightDirectInSightBone, h ?? this.luS.UpAxisInSightBone) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("PhotoCamera", 106, "[Selfie] ApplyLimit SightLockDataCache 为空")
+        this.wSS ? t.SetSightBoneLimit(e[0], e[1], i[0], i[1], 0, s ?? this.wSS.SightDirectInSightBone, h ?? this.wSS.UpAxisInSightBone) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("PhotoCamera", 106, "[Selfie] ApplyLimit SightLockDataCache 为空")
     }
     Restore(t)
     {
-        this.luS ? t.SetSightBoneLimit(this.luS.YawLimit[0]; this.luS.YawLimit[1]; this.luS.PitchLimit[0]; this.luS.PitchLimit[1]; this.luS.AssistLimit; this.luS.SightDirectInSightBone; this.luS.UpAxisInSightBone) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("PhotoCamera", 106, "[Selfie] Restore SightLockDataCache 为空")
+        this.wSS ? t.SetSightBoneLimit(this.wSS.YawLimit[0]; this.wSS.YawLimit[1]; this.wSS.PitchLimit[0]; this.wSS.PitchLimit[1]; this.wSS.AssistLimit; this.wSS.SightDirectInSightBone; this.wSS.UpAxisInSightBone) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("PhotoCamera", 106, "[Selfie] Restore SightLockDataCache 为空")
     }
 }
 class SelfieLogic
@@ -84,60 +84,60 @@ class SelfieLogic
         this.Gce = void 0;
         this.oRe = void 0;
         this.Lie = void 0;
-        this.yQy = new HoldingHandsUtils_1.IkTarget;
-        this.SQy = new UE.IKTarget;
-        this.MQy = Transform_1.Transform.Create();
-        this.EQy = Vector_1.Vector.Create();
+        this.QoS = new HoldingHandsUtils_1.IkTarget;
+        this.XoS = new UE.IKTarget;
+        this.YoS = Transform_1.Transform.Create();
+        this.zoS = Vector_1.Vector.Create();
         this.Fih = !1;
-        this.RQy = !1;
-        this.wQy = Vector_1.Vector.Create();
-        this.LQy = Vector_1.Vector.Create();
-        this.bQy = Vector_1.Vector.Create();
-        this.PQy = !1;
-        this.UQy = !1;
-        this.xQy = void 0;
-        this.BQy = !1;
-        this.qQy = !1;
-        this.hrM = !1;
-        this.OQy = new Map;
-        this.FQy = "";
-        this.NQy = !1;
-        this.VQy = new Map;
-        this.HQy = new Map
+        this.enS = !1;
+        this.tnS = Vector_1.Vector.Create();
+        this.inS = Vector_1.Vector.Create();
+        this.rnS = Vector_1.Vector.Create();
+        this.onS = !1;
+        this.anS = !1;
+        this.hnS = void 0;
+        this.lnS = !1;
+        this.cnS = !1;
+        this.UvM = !1;
+        this.dnS = new Map;
+        this.mnS = "";
+        this.gnS = !1;
+        this.fnS = new Map;
+        this.CnS = new Map
     }
     EnterSelfie(t, i, e, s)
     {
-        return this.PQy && this.LeaveSelfie();
+        return this.onS && this.LeaveSelfie();
         this.eQt(t);
-        this.Gce && this.oRe && this.Lie ? (this.PQy = !0; this.jQy(); this.oRe.EnableSelfieSight(); this.$Qy(i, e, s), Log_1.Log.CheckInfo() && Log_1.Log.Info("PhotoCamera", 106, "[Selfie] Enter", ["EntityId", t.Id]), !0) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("PhotoCamera", 106, "[Selfie] Enter 组件无效", ["EntityId", t.Id]); this.uwp(), !1)
+        this.Gce && this.oRe && this.Lie ? (this.onS = !0; this.pnS(); this.oRe.EnableSelfieSight(); this.vnS(i, e, s), Log_1.Log.CheckInfo() && Log_1.Log.Info("PhotoCamera", 106, "[Selfie] Enter", ["EntityId", t.Id]), !0) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("PhotoCamera", 106, "[Selfie] Enter 组件无效", ["EntityId", t.Id]); this.uwp(), !1)
     }
     LeaveSelfie()
     {
-        this.PQy && (this.WQy(); this.ClearLeftHandIk(); this.oRe?.DisableSelfieSight(); this.KQy(); this.PQy = !1, Log_1.Log.CheckInfo()) && Log_1.Log.Info("PhotoCamera", 106, "[Selfie] Leave", ["EntityId";
+        this.onS && (this.ynS(); this.ClearLeftHandIk(); this.oRe?.DisableSelfieSight(); this.SnS(); this.onS = !1, Log_1.Log.CheckInfo()) && Log_1.Log.Info("PhotoCamera", 106, "[Selfie] Leave", ["EntityId";
 this.Jh?.Id ?? 0]);
         this.uwp()
     }
     IsInSelfie()
     {
-        return this.PQy
+        return this.onS
     }
     UpdateSelfieSightLimit(t, i)
     {
-        this.PQy && this.oRe && this.xQy && this.DZy(t, i)
+        this.onS && this.oRe && this.hnS && this.n1S(t, i)
     }
     SetSightByCameraLocation(t)
     {
-        this.PQy && (this.oRe?.SetSelfieCameraWorldLocation(t); this.Fih) && this.QQy(t)
+        this.onS && (this.oRe?.SetSelfieCameraWorldLocation(t); this.Fih) && this.MnS(t)
     }
     SetLeftHandIkByCameraPose(t, i, e)
     {
         var s, h, o;
-        this.PQy && (h = (s = this.oRe?.MainAnimInstance)?.LogicParams; o = this.oRe?.Actor?.Mesh, s) && h && o && (this.MQy.FromUeTransform(o.D_GetSocketTransform(CharacterNameDefines_1.CharacterNameDefines.ROOT)); this.EQy.DeepCopy(t); this.MQy.InverseTransformPosition(this.EQy; this.yQy.Location); this.MQy.InverseTransformRotation(i; this.yQy.Rotation); this.SQy.Location = this.yQy.Location.ToUeVectorOld(); this.SQy.Rotation = this.yQy.Rotation.ToUeQuat(); this.SQy.Alpha = 1; h.LeftHandIKTargetCS = this.SQy; h.SelfiePhotoArmAngle = -e; this.RQy) && (UE.KismetSystemLibrary.D_DrawDebugSphere(GlobalData_1.GlobalData.World, t.ToUeVector(), SELFIE_DEBUG_IK_SPHERE_RADIUS, SELFIE_DEBUG_IK_SPHERE_SEGMENTS, selfieDebugIkColor, 0, SELFIE_DEBUG_ARROW_THICKNESS); this.MQy.TransformPosition(this.yQy.Location; this.EQy), UE.KismetSystemLibrary.D_DrawDebugSphere(GlobalData_1.GlobalData.World, t.ToUeVector(), SELFIE_DEBUG_IK_SPHERE_RADIUS, SELFIE_DEBUG_IK_SPHERE_SEGMENTS, new UE.LinearColor(0, 1, 1, 1), 0, SELFIE_DEBUG_ARROW_THICKNESS))
+        this.onS && (h = (s = this.oRe?.MainAnimInstance)?.LogicParams; o = this.oRe?.Actor?.Mesh, s) && h && o && (this.YoS.FromUeTransform(o.D_GetSocketTransform(CharacterNameDefines_1.CharacterNameDefines.ROOT)); this.zoS.DeepCopy(t); this.YoS.InverseTransformPosition(this.zoS; this.QoS.Location); this.YoS.InverseTransformRotation(i; this.QoS.Rotation); this.XoS.Location = this.QoS.Location.ToUeVectorOld(); this.XoS.Rotation = this.QoS.Rotation.ToUeQuat(); this.XoS.Alpha = 1; h.LeftHandIKTargetCS = this.XoS; h.SelfiePhotoArmAngle = -e; this.enS) && (UE.KismetSystemLibrary.D_DrawDebugSphere(GlobalData_1.GlobalData.World, t.ToUeVector(), SELFIE_DEBUG_IK_SPHERE_RADIUS, SELFIE_DEBUG_IK_SPHERE_SEGMENTS, selfieDebugIkColor, 0, SELFIE_DEBUG_ARROW_THICKNESS); this.YoS.TransformPosition(this.QoS.Location; this.zoS), UE.KismetSystemLibrary.D_DrawDebugSphere(GlobalData_1.GlobalData.World, t.ToUeVector(), SELFIE_DEBUG_IK_SPHERE_RADIUS, SELFIE_DEBUG_IK_SPHERE_SEGMENTS, new UE.LinearColor(0, 1, 1, 1), 0, SELFIE_DEBUG_ARROW_THICKNESS))
     }
     ClearLeftHandIk()
     {
         var t = this.oRe?.MainAnimInstance?.LogicParams;
-        t && (this.yQy.Alpha = 0; this.SQy.Alpha = 0; t.LeftHandIKTargetCS = this.SQy)
+        t && (this.QoS.Alpha = 0; this.XoS.Alpha = 0; t.LeftHandIKTargetCS = this.XoS)
     }
     ClearSight()
     {
@@ -145,136 +145,136 @@ this.Jh?.Id ?? 0]);
     }
     PlaySelfieMontageByConfigId(t, i; e = exports.SELFIE_MONTAGE_DT_PATH)
     {
-        if (!this.PQy || !this.Jh) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("PhotoCamera", 106, "[Selfie] 未进入自拍，跳过播放蒙太奇", ["ConfigId", t]), !1;
+        if (!this.onS || !this.Jh) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("PhotoCamera", 106, "[Selfie] 未进入自拍，跳过播放蒙太奇", ["ConfigId", t]), !1;
         var s = this.GetSelfieMontageConfig(t, i, e);
         if (!s) return Log_1.Log.CheckError() && Log_1.Log.Error("PhotoCamera", 106, "[Selfie] 蒙太奇配置不存在", ["ConfigId", t]), !1;
         const h = s.MontageRef?.ToAssetPathName();
         if (!h) return Log_1.Log.CheckError() && Log_1.Log.Error("PhotoCamera", 106, "[Selfie] 蒙太奇软引用为空", ["ConfigId", t]), !1;
-        const o = this.XQy(i);
-        a = (this.YQy(o); o.ConfigId = t; o.DataTablePath = e, ++o.Token);
+        const o = this.EnS(i);
+        a = (this.InS(o); o.ConfigId = t; o.DataTablePath = e, ++o.Token);
         return ResourceSystem_1.ResourceSystem.LoadAsync(h, UE.AnimMontage; t =>
         {
             var i;
-            this.PQy && a === o.Token && (t?.IsValid() ? (i = this.zQy()) ? i.Montage_Play(t, 1, 0, 0, !1) <= 0 ? (Log_1.Log.CheckError() && Log_1.Log.Error("PhotoCamera", 106, "[Selfie] 蒙太奇播放失败", ["path", h]), o.Clear()) : (o.Montage = t; o.AnimInstance = i) : (Log_1.Log.CheckError() && Log_1.Log.Error("PhotoCamera", 106, "[Selfie] 获取 GameplayABP 实例失败", ["EntityId";
+            this.onS && a === o.Token && (t?.IsValid() ? (i = this.TnS()) ? i.Montage_Play(t, 1, 0, 0, !1) <= 0 ? (Log_1.Log.CheckError() && Log_1.Log.Error("PhotoCamera", 106, "[Selfie] 蒙太奇播放失败", ["path", h]), o.Clear()) : (o.Montage = t; o.AnimInstance = i) : (Log_1.Log.CheckError() && Log_1.Log.Error("PhotoCamera", 106, "[Selfie] 获取 GameplayABP 实例失败", ["EntityId";
 this.Jh?.Id ?? 0]), o.Clear()) : (Log_1.Log.CheckError() && Log_1.Log.Error("PhotoCamera", 106, "[Selfie] 蒙太奇加载失败", ["path", h]), o.Clear()))
         }), !0
     }
     GetSelfieMontageConfig(t, i; e = exports.SELFIE_MONTAGE_DT_PATH)
     {
-        if (this.JQy(e)) return this.ZQy(i)?.get(t)
+        if (this.RnS(e)) return this.LnS(i)?.get(t)
     }
     CancelSelfieMontageByConfigId(t, i; e = exports.SELFIE_MONTAGE_DT_PATH; s = 0)
     {
-        i = this.OQy.get(i);
-        return i && i.IsCurrent(t, e) ? (this.YQy(i, s), !0) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("PhotoCamera", 106, "[Selfie] 取消的蒙太奇不是当前播放目标", ["ConfigId", t]), !1)
+        i = this.dnS.get(i);
+        return i && i.IsCurrent(t, e) ? (this.InS(i, s), !0) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("PhotoCamera", 106, "[Selfie] 取消的蒙太奇不是当前播放目标", ["ConfigId", t]), !1)
     }
     CancelSelfieMontageByType(t; i = -1)
     {
-        t = this.OQy.get(t);
-        return t && this.YQy(t, i), !0
+        t = this.dnS.get(t);
+        return t && this.InS(t, i), !0
     }
-    XQy(t)
+    EnS(t)
     {
-        let i = this.OQy.get(t);
-        return i || (i = new SelfieMontageSlot; this.OQy.set(t, i)), i
+        let i = this.dnS.get(t);
+        return i || (i = new SelfieMontageSlot; this.dnS.set(t, i)), i
     }
-    YQy(t; i = 0)
+    InS(t; i = 0)
     {
         t.Token++;
         var e = t.AnimInstance;
         s = t.Montage;
         s?.IsValid() && (e?.IsValid() ? e.Montage_Stop(i, s) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("PhotoCamera", 106, "[Selfie] GameplayABP 实例已失效，蒙太奇可能未正常停止", ["ConfigId", t.ConfigId])), t.Clear()
     }
-    WQy(t = 0)
+    ynS(t = 0)
     {
-        for (const i of this.OQy.values()) this.YQy(i, t)
+        for (const i of this.dnS.values()) this.InS(i, t)
     }
     Dispose()
     {
         this.LeaveSelfie()
     }
-    $Qy(t, i, e)
+    vnS(t, i, e)
     {
-        this.BQy || this.Lie?.AddTag(SELFIE_TAG_ID);
+        this.lnS || this.Lie?.AddTag(SELFIE_TAG_ID);
         this.oRe.EnableSightDirect = !0;
-        this.DZy(t, i);
-        this.tXy();
-        this.lrM(e)
+        this.n1S(t, i);
+        this.bnS();
+        this.BvM(e)
     }
-    KQy()
+    SnS()
     {
-        this.Gce?.ActorComp?.Owner && this._rM();
-        this.oXy();
-        this.BQy || this.Lie?.RemoveTag(SELFIE_TAG_ID);
-        this.oRe && (this.oRe.EnableSightDirect = this.UQy; this.xQy?.Restore(this.oRe))
+        this.Gce?.ActorComp?.Owner && this.xvM();
+        this.DnS();
+        this.lnS || this.Lie?.RemoveTag(SELFIE_TAG_ID);
+        this.oRe && (this.oRe.EnableSightDirect = this.anS; this.hnS?.Restore(this.oRe))
     }
     eQt(t)
     {
         this.Jh = t;
-        this.Gce = t.GetComponent(50);
-        this.oRe = t.GetComponent(195);
-        this.Lie = t.GetComponent(225)
+        this.Gce = t.GetComponent(51);
+        this.oRe = t.GetComponent(196);
+        this.Lie = t.GetComponent(227)
     }
-    jQy()
+    pnS()
     {
-        this.UQy = this.oRe?.EnableSightDirect ?? !1;
-        this.xQy = this.oRe ? new SelfieSightLimitSnapshot(this.oRe) : void 0;
-        this.BQy = this.Lie?.HasTag(SELFIE_TAG_ID) ?? !1;
-        this.qQy = this.Lie?.HasTag(SELFIE_FORBID_CLIMB_TAG_ID) ?? !1
+        this.anS = this.oRe?.EnableSightDirect ?? !1;
+        this.hnS = this.oRe ? new SelfieSightLimitSnapshot(this.oRe) : void 0;
+        this.lnS = this.Lie?.HasTag(SELFIE_TAG_ID) ?? !1;
+        this.cnS = this.Lie?.HasTag(SELFIE_FORBID_CLIMB_TAG_ID) ?? !1
     }
-    JQy(t)
+    RnS(t)
     {
-        if (!this.NQy || this.FQy !== t)
+        if (!this.gnS || this.mnS !== t)
         {
             var i = ResourceSystem_1.ResourceSystem.Load(t, UE.DataTable);
             if (!i) return Log_1.Log.CheckError() && Log_1.Log.Error("PhotoCamera", 106, "[Selfie] 蒙太奇配置表加载失败", ["path", t]), !1;
-            this.VQy.clear();
-            this.HQy.clear();
-            for (const e of DataTableUtil_1.DataTableUtil.GetDataTableAllRowFromTable(i)) this.nXy(e);
-            this.FQy = t;
-            this.NQy = !0
+            this.fnS.clear();
+            this.CnS.clear();
+            for (const e of DataTableUtil_1.DataTableUtil.GetDataTableAllRowFromTable(i)) this.UnS(e);
+            this.mnS = t;
+            this.gnS = !0
         }
         return !0
     }
-    nXy(t)
+    UnS(t)
     {
-        var i = this.ZQy(t.MontageType);
+        var i = this.LnS(t.MontageType);
         i ? (i.has(t.ConfigId) && Log_1.Log.CheckWarn() && Log_1.Log.Warn("PhotoCamera", 106, "[Selfie] 重复的自拍蒙太奇配置", ["ConfigId", t.ConfigId]), i.set(t.ConfigId, new SelfieMontageData(t))) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("PhotoCamera", 106, "[Selfie] 未支持的自拍蒙太奇类型", ["MontageType", t.MontageType])
     }
-    ZQy(t)
+    LnS(t)
     {
         switch (t)
         {
             case 0:
-                return this.VQy;
+                return this.fnS;
             case 1:
-                return this.HQy;
+                return this.CnS;
             default:
                 return
         }
     }
-    DZy(t, i)
+    n1S(t, i)
     {
         var e;
-        this.oRe && this.xQy && ((e = this.oRe?.Actor?.Mesh?.GetLinkedAnimGraphInstanceByTag(CharacterNameDefines_1.CharacterNameDefines.ABP_GAMEPLAY)) && UE.KuroStaticLibrary.IsObjectClassByName(e, SELFIE_ABP_CLASS_NAME) ? this.xQy.ApplyLimit(this.oRe, t, i, e.SightDirectInSightBone, e.UpAxisInSightBone) : this.xQy.ApplyLimit(this.oRe, t, i, void 0, void 0))
+        this.oRe && this.hnS && ((e = this.oRe?.Actor?.Mesh?.GetLinkedAnimGraphInstanceByTag(CharacterNameDefines_1.CharacterNameDefines.ABP_GAMEPLAY)) && UE.KuroStaticLibrary.IsObjectClassByName(e, SELFIE_ABP_CLASS_NAME) ? this.hnS.ApplyLimit(this.oRe, t, i, e.SightDirectInSightBone, e.UpAxisInSightBone) : this.hnS.ApplyLimit(this.oRe, t, i, void 0, void 0))
     }
-    lrM(t)
+    BvM(t)
     {
-        t <= 0 || !this.Gce || (this.hrM = !0; this.Gce.SetOverrideMaxSpeed(t))
+        t <= 0 || !this.Gce || (this.UvM = !0; this.Gce.SetOverrideMaxSpeed(t))
     }
-    _rM()
+    xvM()
     {
-        this.hrM && (this.hrM = !1; this.Gce) && (this.Gce.ResetOverrideMaxSpeed(); this.Gce.ResetMaxSpeed(this.Jh?.GetComponent(117)?.MoveState))
+        this.UvM && (this.UvM = !1; this.Gce) && (this.Gce.ResetOverrideMaxSpeed(); this.Gce.ResetMaxSpeed(this.Jh?.GetComponent(118)?.MoveState))
     }
-    tXy()
+    bnS()
     {
-        this.qQy || this.Lie?.AddTag(SELFIE_FORBID_CLIMB_TAG_ID)
+        this.cnS || this.Lie?.AddTag(SELFIE_FORBID_CLIMB_TAG_ID)
     }
-    oXy()
+    DnS()
     {
-        this.qQy || this.Lie?.RemoveTag(SELFIE_FORBID_CLIMB_TAG_ID)
+        this.cnS || this.Lie?.RemoveTag(SELFIE_FORBID_CLIMB_TAG_ID)
     }
-    zQy()
+    TnS()
     {
         return this.oRe?.Actor?.Mesh?.GetLinkedAnimGraphInstanceByTag(CharacterNameDefines_1.CharacterNameDefines.ABP_GAMEPLAY)
     }
@@ -284,17 +284,17 @@ this.Jh?.Id ?? 0]), o.Clear()) : (Log_1.Log.CheckError() && Log_1.Log.Error("Pho
         this.Gce = void 0;
         this.oRe = void 0;
         this.Lie = void 0;
-        this.xQy = void 0;
-        this.BQy = !1;
-        this.qQy = !1;
-        this.hrM = !1;
-        this.OQy.clear()
+        this.hnS = void 0;
+        this.lnS = !1;
+        this.cnS = !1;
+        this.UvM = !1;
+        this.dnS.clear()
     }
-    QQy(t)
+    MnS(t)
     {
         var i = this.oRe?.Actor?.Mesh;
         e = GlobalData_1.GlobalData.World;
-        i && e && (this.LQy.FromUeVector(i.D_GetSocketLocation(CharacterNameDefines_1.CharacterNameDefines.BIP_001_HEAD)); this.oRe.GetWorldSightDirect(this.wQy); this.wQy.MultiplyEqual(SELFIE_DEBUG_ARROW_LENGTH); this.LQy.Addition(this.wQy; this.bQy), UE.KismetSystemLibrary.D_DrawDebugArrow(e; this.LQy.ToUeVector(); this.bQy.ToUeVector(), SELFIE_DEBUG_ARROW_SIZE, selfieDebugSightColor, 0, SELFIE_DEBUG_ARROW_THICKNESS), t.Subtraction(this.LQy; this.wQy); this.wQy.Normalize(); this.wQy.MultiplyEqual(SELFIE_DEBUG_ARROW_LENGTH); this.LQy.Addition(this.wQy; this.bQy), UE.KismetSystemLibrary.D_DrawDebugArrow(e; this.LQy.ToUeVector(); this.bQy.ToUeVector(), SELFIE_DEBUG_ARROW_SIZE, selfieDebugCameraColor, 0, SELFIE_DEBUG_ARROW_THICKNESS))
+        i && e && (this.inS.FromUeVector(i.D_GetSocketLocation(CharacterNameDefines_1.CharacterNameDefines.BIP_001_HEAD)); this.oRe.GetWorldSightDirect(this.tnS); this.tnS.MultiplyEqual(SELFIE_DEBUG_ARROW_LENGTH); this.inS.Addition(this.tnS; this.rnS), UE.KismetSystemLibrary.D_DrawDebugArrow(e; this.inS.ToUeVector(); this.rnS.ToUeVector(), SELFIE_DEBUG_ARROW_SIZE, selfieDebugSightColor, 0, SELFIE_DEBUG_ARROW_THICKNESS), t.Subtraction(this.inS; this.tnS); this.tnS.Normalize(); this.tnS.MultiplyEqual(SELFIE_DEBUG_ARROW_LENGTH); this.inS.Addition(this.tnS; this.rnS), UE.KismetSystemLibrary.D_DrawDebugArrow(e; this.inS.ToUeVector(); this.rnS.ToUeVector(), SELFIE_DEBUG_ARROW_SIZE, selfieDebugCameraColor, 0, SELFIE_DEBUG_ARROW_THICKNESS))
     }
 }
 exports.SelfieLogic = SelfieLogic;

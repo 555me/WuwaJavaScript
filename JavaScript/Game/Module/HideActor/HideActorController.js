@@ -154,11 +154,11 @@ class HideActorController extends ControllerBase_1.ControllerBase
     }
     static fti(t, r)
     {
-        t.Entity.GetComponent(45)?.CurrentSkill?.SetEffectHidden(r), t.Entity.GetComponent(23)?.SetHidden(r)
+        t.Entity.GetComponent(46)?.CurrentSkill?.SetEffectHidden(r), t.Entity.GetComponent(23)?.SetHidden(r)
     }
     static $0d(t, r)
     {
-        t.Entity.GetComponent(90)?.EnableHeadInfo(!r)
+        t.Entity.GetComponent(91)?.EnableHeadInfo(!r)
     }
     static OnClear()
     {

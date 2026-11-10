@@ -21,7 +21,7 @@ class LevelEventUsePhantomSkill extends LevelGeneralBase_1.LevelEventBase
                 if (!Global_1.Global.BaseCharacter) return;
                 ControllerHolder_1.ControllerHolder.BlackboardController.SetRotatorValueByEntity(r.Entity.Id, e.BlackboardRot.Key, e.BlackboardRot.Value.Y ?? 0, e.BlackboardRot.Value.X ?? 0, e.BlackboardRot.Value.Z ?? 0)
             }
-            r.Entity.GetComponent(225).AddTag(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e.SkillType))
+            r.Entity.GetComponent(227).AddTag(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e.SkillType))
         }
     }
 }

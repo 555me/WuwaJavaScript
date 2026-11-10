@@ -22,21 +22,21 @@ class DangoBrawlHandBookView extends UiViewBase_1.UiViewBase
     {
         super(e);
         this.zFd = void 0;
-        this.AFS = void 0;
+        this.nJS = void 0;
         this.lqe = void 0;
         this.yvt = [];
         this.Tvt = void 0;
-        this.UFS = void 0;
+        this.sJS = void 0;
         this.ERf = e =>
         {
             var t = ActivityControllerHolder_1.ActivityControllerHolder.ActivityDangoBrawlController.MyActivityData;
-            void 0 !== t && t.Id === e && this.BFS()
+            void 0 !== t && t.Id === e && this.aJS()
         };
         this.pqe = (e, t) =>
         {
-            void 0 !== this.UFS && this.UFS.SetToggleState(0);
-            this.UFS = t;
-            this.UFS.SetToggleState(1);
+            void 0 !== this.sJS && this.sJS.SetToggleState(0);
+            this.sJS = t;
+            this.sJS.SetToggleState(1);
             t = this.yvt[e];
             e = t.ChildViewName;
             this.Tvt.ToggleCallBack(t, e, void 0; this.OpenParam)
@@ -59,17 +59,17 @@ class DangoBrawlHandBookView extends UiViewBase_1.UiViewBase
         this.yvt = (new DynamicTabConfig_1.DynamicTabConfig).GetViewTabList("DangoBrawlHandBookView");
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem;
         this.zFd = new DangoBrawlHandBookTabItem_1.DangoBrawlHandBookTabItem;
-        this.AFS = new DangoBrawlHandBookTabItem_1.DangoBrawlHandBookTabItem;
+        this.nJS = new DangoBrawlHandBookTabItem_1.DangoBrawlHandBookTabItem;
         this.Tvt = new TabViewComponent_1.TabViewComponent(this.GetItem(3)), await Promise.all([this.lqe.CreateThenShowByActorAsync(this.GetItem(2).GetOwner());
 this.zFd.CreateThenShowByActorAsync(this.GetItem(0).GetOwner());
-this.AFS.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())]);
+this.nJS.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())]);
         this.lqe.SetHelpCallBack(this.dpt);
         this.lqe.SetCloseCallBack(this.Rvt);
         this.zFd.RefreshTabIndex(DangoBrawlInterface_1.EDangoBrawlHandBookTab.Item);
-        this.AFS.RefreshTabIndex(DangoBrawlInterface_1.EDangoBrawlHandBookTab.Occupation);
+        this.nJS.RefreshTabIndex(DangoBrawlInterface_1.EDangoBrawlHandBookTab.Occupation);
         this.zFd.OnClickToggleBack = this.pqe;
-        this.AFS.OnClickToggleBack = this.pqe;
-        this.BFS(), (this.xFS() === DangoBrawlInterface_1.EDangoBrawlHandBookTab.Occupation ? this.AFS : this.zFd).SetToggleState(1, !0)
+        this.nJS.OnClickToggleBack = this.pqe;
+        this.aJS(), (this.hJS() === DangoBrawlInterface_1.EDangoBrawlHandBookTab.Occupation ? this.nJS : this.zFd).SetToggleState(1, !0)
     }
     OnAddEventListener()
     {
@@ -79,22 +79,22 @@ this.AFS.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())]);
     {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.ERf)
     }
-    BFS()
+    aJS()
     {
         var e = ActivityControllerHolder_1.ActivityControllerHolder.ActivityDangoBrawlController.MyActivityData;
         this.zFd?.SetRedDotVisible(!0 === e?.HasNewItemRedDot());
-        this.AFS?.SetRedDotVisible(!1)
+        this.nJS?.SetRedDotVisible(!1)
     }
     OnBeforeShow()
     {
-        this.BFS()
+        this.aJS()
     }
     OnBeforeDestroy()
     {
         this.Tvt?.DestroyTabViewComponent();
         this.Tvt = void 0
     }
-    xFS()
+    hJS()
     {
         var e = this.OpenParam;
         return e instanceof DangoBrawlInterface_1.DangoBrawlHandBookViewOpenData ? e.Tab : "number" == typeof e ? e : DangoBrawlInterface_1.EDangoBrawlHandBookTab.Item

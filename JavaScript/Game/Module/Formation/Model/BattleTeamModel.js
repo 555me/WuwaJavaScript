@@ -15,6 +15,7 @@ RoleUtils_1 = require("../../RoleUi/RoleUtils");
 SceneTeamDefine_1 = require("../../SceneTeam/SceneTeamDefine");
 BattleTeamDungeonContext_1 = require("./BattleTeamDungeonContext");
 BattleTeamSlotInitializer_1 = require("./BattleTeamSlotInitializer");
+BattleRoleData_1 = require("./Data/BattleRoleData");
 BattleRoleSlotData_1 = require("./Data/BattleRoleSlotData");
 class BattleTeamModel extends ModelBase_1.ModelBase
 {
@@ -70,7 +71,7 @@ class BattleTeamModel extends ModelBase_1.ModelBase
             var t;
             r = ModelManager_1.ModelManager.RoleModel;
             o = ConfigManager_1.ConfigManager.RoleConfig;
-            for (const n of e) this.TrialRoleInstanceMap.has(n) || (t = r.GetRoleDataById(o.GetTrialRoleIdConfigByGroupId(n))) && this.TrialRoleInstanceMap.set(n, t)
+            for (const a of e) this.TrialRoleInstanceMap.has(a) || (t = r.GetRoleDataById(o.GetTrialRoleIdConfigByGroupId(a))) && this.TrialRoleInstanceMap.set(a, t)
         }
     }
     ApplyRoleIdList(e, t)
@@ -108,9 +109,9 @@ class BattleTeamModel extends ModelBase_1.ModelBase
     IsInBattleTeam(e; t = !1)
     {
         var r = ModelManager_1.ModelManager.PlayerInfoModel.GetId();
-        for (const n of this.Y3t.values())
+        for (const a of this.Y3t.values())
         {
-            var o = n.RoleData;
+            var o = a.RoleData;
             if (o && ((!t || o.PlayerId === r) && o.ConfigId === e)) return !0
         }
         return !1
@@ -135,10 +136,10 @@ class BattleTeamModel extends ModelBase_1.ModelBase
         var e = [];
         t = [];
         r = ModelManager_1.ModelManager.PlayerInfoModel.GetId();
-        for (const n of this.Y3t.values())
+        for (const a of this.Y3t.values())
         {
-            var o = n.RoleData;
-            o && o.PlayerId === r && (e.push(o.ConfigId), t.push(n.Position - 1))
+            var o = a.RoleData;
+            o && o.PlayerId === r && (e.push(o.ConfigId), t.push(a.Position - 1))
         }
         return [e, t]
     }
@@ -221,11 +222,11 @@ class BattleTeamModel extends ModelBase_1.ModelBase
             if (o && !o.RoleData)
                 for (let e = t + 1; e <= r; e++)
                 {
-                    var n = this.Y3t.get(e);
-                    i = n?.RoleData;
-                    if (n && i)
+                    var a = this.Y3t.get(e);
+                    n = a?.RoleData;
+                    if (a && n)
                     {
-                        o.SetRoleData(i), n.ResetRoleData();
+                        o.SetRoleData(n), a.ResetRoleData();
                         break
                     }
                 }
@@ -264,10 +265,10 @@ class BattleTeamModel extends ModelBase_1.ModelBase
         if (!ModelManager_1.ModelManager.GameModeModel.IsMulti)
         {
             var e = ModelManager_1.ModelManager.RoleModel;
-            for (const n of this.Y3t.values())
+            for (const a of this.Y3t.values())
             {
                 var t;
-                r = n.RoleData;
+                r = a.RoleData;
                 o = r?.ConfigId;
                 o && !RoleUtils_1.RoleUtils.IsTrialRole(o) && e.IsMainRole(o) && (t = e.GetNewMainRoleId(o)) && o !== t && (r.ConfigId = t)
             }
@@ -286,8 +287,8 @@ class BattleTeamModel extends ModelBase_1.ModelBase
             }
         else
         {
-            for (const n of e.GetRoleDataMap(!0).values()) this.Context.CanAddRoleToEditTeam(n.GetDataId()) && t.push(n);
-            for (const i of this.TrialRoleInstanceMap.values()) t.push(i)
+            for (const a of e.GetRoleDataMap(!0).values()) this.Context.CanAddRoleToEditTeam(a.GetDataId()) && t.push(a);
+            for (const n of this.TrialRoleInstanceMap.values()) t.push(n)
         }
         return this.jqv(t)
     }
@@ -300,7 +301,7 @@ class BattleTeamModel extends ModelBase_1.ModelBase
             var r = ModelManager_1.ModelManager.WorldLevelModel.Sex;
             r = ConfigManager_1.ConfigManager.RoleConfig.GetMainRoleByGender(r);
             if (r)
-                for (const n of r) this.t4t.push(n.Id)
+                for (const a of r) this.t4t.push(a.Id)
         }
         const o = this.t4t;
         return e.filter(e =>
@@ -342,6 +343,17 @@ class BattleTeamModel extends ModelBase_1.ModelBase
     Hqv(e)
     {
         return RoleUtils_1.RoleUtils.IsTrialRole(e.ConfigId) ? e.TrialRoleConfig?.ParentId ?? e.ConfigId : e.ConfigId
+    }
+    CreateEmptyRoleData(e)
+    {
+        var t = e;
+        r = ModelManager_1.ModelManager.PlayerInfoModel.GetId();
+        o = ModelManager_1.ModelManager.PlayerInfoModel.GetAccountName();
+        a = this.IsSelfReady;
+        let n = 0;
+        e = ConfigManager_1.ConfigManager.RoleConfig?.GetRoleConfig(e), e && (n = e.SkinId);
+        e = new BattleRoleData_1.BattleRoleData;
+        return e.Init(r, t, n, 1, o, 0, !0, a), e
     }
 }
 exports.BattleTeamModel = BattleTeamModel;

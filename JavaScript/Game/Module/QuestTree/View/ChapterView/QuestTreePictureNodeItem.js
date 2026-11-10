@@ -94,7 +94,7 @@ this.eTt]]
     {
         this.Pe = t;
         this.nOe(this.Pe);
-        this.DRy(this.Pe), await this.JRd(this.Pe);
+        this.rUy(this.Pe), await this.JRd(this.Pe);
         var i = (1 === t.PreQuestNodes[0]?.Config.QuestType || 0 === t.PreQuestNodes.length) && 1 !== t.Config.QuestType;
         this.GetItem(10).SetUIActive(t.Config.SortOrder < 0);
         this.GetItem(11).SetUIActive(i && 0 < t.Config.SortOrder);
@@ -162,7 +162,7 @@ this.eTt]]
             this.GetItem(30).SetUIActive(s && !i && !e)
         }
     }
-    DRy(t)
+    rUy(t)
     {
         0 === t.RecallId || 4 !== t.State ? this.GetItem(36).SetUIActive(!1) : (t = ModelManager_1.ModelManager.RecallQuestModel.IsRecallCanContinue(t.RecallId); this.GetItem(36).SetUIActive(t))
     }

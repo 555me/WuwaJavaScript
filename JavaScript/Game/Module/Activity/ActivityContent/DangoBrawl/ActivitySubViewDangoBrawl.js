@@ -30,21 +30,21 @@ class ActivitySubViewDangoBrawl extends ActivitySubViewBase_1.ActivitySubViewBas
     constructor()
     {
         super(...arguments);
-        this.BLS = void 0;
+        this.a6S = void 0;
         this.P4c = void 0;
         this.c3v = void 0;
         this.uuf = void 0;
         this.cxl = void 0;
         this.ERf = i =>
         {
-            void 0 !== this.BLS && i === this.BLS.Id && (this.d3v(); this.BNe())
+            void 0 !== this.a6S && i === this.a6S.Id && (this.d3v(); this.BNe())
         };
         this.VWu = () =>
         {
             ActivityController_1.ActivityController.JumpAndLogByCallback(this.ActivityBaseData, () =>
             {
                 var i;
-                this.BLS && (this.BLS.GetPreGuideQuestFinishState() ? UiManager_1.UiManager.OpenView("DangoBrawlMainView") : 0 < (i = this.BLS.GetUnFinishPreGuideQuestId()) && UiManager_1.UiManager.OpenView("QuestView", i))
+                this.a6S && (this.a6S.GetPreGuideQuestFinishState() ? UiManager_1.UiManager.OpenView("DangoBrawlMainView") : 0 < (i = this.a6S.GetUnFinishPreGuideQuestId()) && UiManager_1.UiManager.OpenView("QuestView", i))
             })
         };
         this.iyi = () =>
@@ -58,19 +58,19 @@ class ActivitySubViewDangoBrawl extends ActivitySubViewBase_1.ActivitySubViewBas
         this.m3v = () =>
         {
             var i;
-            void 0 !== this.BLS && ((i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(237)).FunctionMap.set(2, () =>
+            void 0 !== this.a6S && ((i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(237)).FunctionMap.set(2, () =>
             {
-                UiManager_1.UiManager.OpenView("QuestView"; this.nQv.GetRecommendQuestId())
+                UiManager_1.UiManager.OpenView("QuestView"; this.oQv.GetRecommendQuestId())
             }), ConfirmBoxController_1.ConfirmBoxController.ShowConfirmBoxNew(i))
         }
     }
-    get nQv()
+    get oQv()
     {
-        return this.BLS.GetOutGameData()
+        return this.a6S.GetOutGameData()
     }
     OnSetData()
     {
-        this.BLS = this.ActivityBaseData
+        this.a6S = this.ActivityBaseData
     }
     OnRegisterComponent()
     {
@@ -79,7 +79,7 @@ class ActivitySubViewDangoBrawl extends ActivitySubViewBase_1.ActivitySubViewBas
     async OnBeforeStartAsync()
     {
         this.P4c = new ActivitySubViewGeneralInfo_1.ActivitySubViewGeneralInfo;
-        this.P4c.SetData(this.BLS);
+        this.P4c.SetData(this.a6S);
         this.c3v = new DangoBrawlMainButtonItem_1.DangoBrawlMainButtonItem;
         this.uuf = new DangoBrawlMainButtonItem_1.DangoBrawlMainButtonItem;
         this.cxl = new RecommendQuestTipsSubPanel_1.RecommendQuestTipsSubPanel, await Promise.all([this.P4c.CreateThenShowByActorAsync(this.GetItem(EComp.CommonActivityInfo).GetOwner());
@@ -104,7 +104,7 @@ this.cxl.CreateThenShowByActorAsync(this.GetItem(EComp.RecommendQuestTips).GetOw
     }
     OnRefreshView()
     {
-        !0 === this.BLS?.HasFirstOpenPageRedDot() && this.BLS.SetFirstOpenPageRedDot(!1);
+        !0 === this.a6S?.HasFirstOpenPageRedDot() && this.a6S.SetFirstOpenPageRedDot(!1);
         this.P4c?.RefreshView();
         this._Fe();
         this.d3v();
@@ -123,16 +123,16 @@ this.cxl.CreateThenShowByActorAsync(this.GetItem(EComp.RecommendQuestTips).GetOw
     d3v()
     {
         var i;
-        void 0 !== this.BLS && (i = this.nQv.GetTaskProgress(); this.c3v?.SetProgressText(DangoBrawlDefine_1.EDangoBrawlTextKey.ActShopNumFormat; this.nQv.GetShopCoinCost()); this.uuf?.SetProgressText(i[0] + "/" + i[1]))
+        void 0 !== this.a6S && (i = this.oQv.GetTaskProgress(); this.c3v?.SetProgressText(DangoBrawlDefine_1.EDangoBrawlTextKey.ActShopNumFormat; this.oQv.GetShopCoinCost()); this.uuf?.SetProgressText(i[0] + "/" + i[1]))
     }
     BNe()
     {
-        void 0 !== this.BLS && (this.c3v?.SetRedDotVisible(this.BLS.HasShopRedDot()); this.uuf?.SetRedDotVisible(this.BLS.HasLimitRewardRedDot()); this.P4c?.SetFunctionRedDotVisible(this.BLS.HasFirstOpenPageRedDot() || this.BLS.HasNewLevelRedDot()))
+        void 0 !== this.a6S && (this.c3v?.SetRedDotVisible(this.a6S.HasShopRedDot()); this.uuf?.SetRedDotVisible(this.a6S.HasLimitRewardRedDot()); this.P4c?.SetFunctionRedDotVisible(this.a6S.HasFirstOpenPageRedDot() || this.a6S.HasNewLevelRedDot()))
     }
     Cxl()
     {
         var i;
-        void 0 !== this.cxl && void 0 !== this.BLS && (i = !this.nQv.IsRecommendQuestFinished(); this.cxl.SetUiActive(i), i) && this.cxl.SetTipsTxtByTextId(this.nQv.GetRecommendQuestTipsTextId())
+        void 0 !== this.cxl && void 0 !== this.a6S && (i = !this.oQv.IsRecommendQuestFinished(); this.cxl.SetUiActive(i), i) && this.cxl.SetTipsTxtByTextId(this.oQv.GetRecommendQuestTipsTextId())
     }
 }
 exports.ActivitySubViewDangoBrawl = ActivitySubViewDangoBrawl;

@@ -71,11 +71,11 @@ class LauncherSdkBase
     {
         ue_1.KuroSDKManager.Get().GameStateChangeCallBack.Clear(), ue_1.KuroSDKManager.Get().GameStateChangeCallBack.Add(e =>
         {
-            let r = "0" === this.bdy(e) ? !0 : !1;
+            let r = "0" === this.Rfy(e) ? !0 : !1;
             this.eAf = r, LauncherLog_1.LauncherLog.Info("LauncherSdkBase BindSdkFocusCallback", ["sdkGetFocus", r])
         })
     }
-    bdy(e)
+    Rfy(e)
     {
         if (e)
         {

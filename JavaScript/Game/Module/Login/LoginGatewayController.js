@@ -85,17 +85,17 @@ this.SupportIpv6Address()]), o ? this.ConnectGateWayWithDetection(e, r, t) : awa
     {
         return e.startsWith(HTTP_PREFIX_STRING) ? [e.substring(HTTP_PREFIX_STRING.length), !0] : e.startsWith(HTTPS_PREFIX_STRING) ? [e.substring(HTTPS_PREFIX_STRING.length), !0] : [e, !1]
     }
-    static yWv(e)
+    static TWv(e)
     {
         return /^(\d{1,3}\.){3}\d{1,3}$/.test(e)
     }
-    static SWv(e)
+    static RWv(e)
     {
         return e.includes(":") && !e.includes("://")
     }
     static async ResolveHostToIp(e)
     {
-        if (this.yWv(e) || this.SWv(e)) return e;
+        if (this.TWv(e) || this.RWv(e)) return e;
         var r = new Promise(o =>
         {
             const n = (e, r) =>
@@ -122,7 +122,7 @@ this.SupportIpv6Address()]), o ? this.ConnectGateWayWithDetection(e, r, t) : awa
         ModelManager_1.ModelManager.LoginModel.SelectedUdpHost = r;
         ModelManager_1.ModelManager.LoginModel.UdpHostPickByDetection = n;
         o = await this.ResolveHostToIp(r);
-        if (ModelManager_1.ModelManager.LoginModel.ResolvedIp = o; ModelManager_1.ModelManager.LoginModel.ConnectFamily = this.SWv(o) ? 6 : 4; ModelManager_1.ModelManager.LoginModel.UdpPort = t, i)
+        if (ModelManager_1.ModelManager.LoginModel.ResolvedIp = o; ModelManager_1.ModelManager.LoginModel.ConnectFamily = this.RWv(o) ? 6 : 4; ModelManager_1.ModelManager.LoginModel.UdpPort = t, i)
         {
             var _ = {};
             for (const s of i) _[s.Host + ":" + s.Port] = s.GetPingCosts();

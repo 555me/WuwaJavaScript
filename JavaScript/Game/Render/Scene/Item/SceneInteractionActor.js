@@ -88,6 +88,7 @@ class SceneInteractionActor extends UE.KuroSceneInteractionActor
         this.EntityId = 0;
         this.PbDataId = 0;
         this.OnInitCallback = void 0;
+        this.MaxPendingStateCount = 1;
         this.States = void 0;
         this.Effects = void 0;
         this.EffectsInheritTimeDilation = void 0;
@@ -174,6 +175,9 @@ class SceneInteractionActor extends UE.KuroSceneInteractionActor
     }
     Constructor()
     {
+        this.LevelName = "";
+        this.HandleId = 0;
+        this.EntityId = 0;
         this.PbDataId = 0;
         this.OnInitCallback = void 0;
         this.Active = !0;
@@ -205,6 +209,8 @@ class SceneInteractionActor extends UE.KuroSceneInteractionActor
         this.CharRenderingComponents = void 0;
         this.CrossStateEffectActors = void 0;
         this.ActorsOriginalRelTransform = void 0;
+        this.BasePlatformInternal = void 0;
+        this.CurrentStateAkEventHandle = void 0;
         this.MergeCurrentStateAkEvent = !1;
         this.GlobalGi = void 0;
         this.SkeletalMontageConfigMap = void 0;
@@ -382,9 +388,7 @@ this.LevelName], ["BindingName", e]))
     }
     Init(t, i, e, s; h = 0)
     {
-        if (Log_1.Log.CheckInfo() && Log_1.Log.Info("Interaction", 80, "SceneInteractionActor.Init.Before", ["LevelName";
-this.LevelName], ["pbDataId", t], ["handleId", t], ["entityId", h]); this.PbDataId = t; this.HandleId = i; this.EntityId = h; this.LevelName = e, Log_1.Log.CheckInfo() && Log_1.Log.Info("Interaction", 80, "SceneInteractionActor.Init.After", ["LevelName";
-this.LevelName], ["pbDataId", t], ["handleId", t], ["entityId", h]); this.OnInitCallback = s; this.CurrentStateKey = 21; this.NextState = void 0; this.CurrentState = void 0; this.InTransition = !1; this.IsPlayBack = !1; this.Active = !0; this.CharacterForOrgan?.IsValid() && (this.CharRenderingComponent = this.CharacterForOrgan.D_AddComponentByClass(UE.CharRenderingComponent_C.StaticClass(), !1; this.D_GetTransform(), !1); this.CharRenderingComponent.Init(this.CharacterForOrgan.RenderType); this.CharRenderingKey = 0); this.CharRenderingComponents = new Map; this.SkeletalMeshActors)
+        if (this.PbDataId = t; this.HandleId = i; this.EntityId = h; this.LevelName = e; this.OnInitCallback = s; this.CurrentStateKey = 21; this.NextState = void 0; this.CurrentState = void 0; this.InTransition = !1; this.IsPlayBack = !1; this.Active = !0; this.CharacterForOrgan?.IsValid() && (this.CharRenderingComponent = this.CharacterForOrgan.D_AddComponentByClass(UE.CharRenderingComponent_C.StaticClass(), !1; this.D_GetTransform(), !1); this.CharRenderingComponent.Init(this.CharacterForOrgan.RenderType); this.CharRenderingKey = 0); this.CharRenderingComponents = new Map; this.SkeletalMeshActors)
             for (let t = 0; t < this.SkeletalMeshActors.Num(); t++)
             {
                 var r;
@@ -1569,7 +1573,7 @@ this.HandleId])
                         s && (this.RangeOtherActorVelocityProxy = s.ActorVelocityProxy);
                         break;
                     case 1:
-                        s = e.Entity?.GetComponent(255);
+                        s = e.Entity?.GetComponent(257);
                         s && (this.RangeOtherActorVelocityProxy = s.ActorVelocityProxy)
                 }
                 else

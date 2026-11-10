@@ -42,7 +42,7 @@ class BulletActionInitCollision extends BulletActionBase_1.BulletActionBase
         i?.Valid && (this.CollisionInfo.IntervalMs *= i.IntervalScale);
         this.CollisionInfo.IsProcessOpen = this.CollisionInfo.IsPassDelay;
         this.CollisionInfo.FinalScale.FromUeVector(t.Scale.SizeScale);
-        this.sXv(t.Base.DamageId, t.Base.MultiDamageId);
+        this.fQv(t.Base.DamageId, t.Base.MultiDamageId);
         this.CollisionInfo.SetDamageIdByOriginal(t.Base.DamageId);
         this.CollisionInfo.BeHitEffect = t.Base.BeHitEffect;
         this.CollisionInfo.WeaknessBeHitEffect = t.Base.HitEffectWeakness;
@@ -55,13 +55,13 @@ this.BulletInfo?.BulletRowName], ["Location";
 this.CollisionInfo.LastFramePosition]);
         this.CollisionInfo.ActiveDelayMs <= 0 && (this.CollisionInfo.IsStartup = !0)
     }
-    sXv(t, i)
+    fQv(t, i)
     {
         var s = this.BulletInfo.Attacker;
-        if (this.aXv(t, s), i)
-            for (const e of i) this.aXv(e, s)
+        if (this.CQv(t, s), i)
+            for (const e of i) this.CQv(e, s)
     }
-    aXv(t, i)
+    CQv(t, i)
     {
         t <= 0 || !ExpressionTreeController_1.ExpressionTreeController.ShouldPreResolveDamageIdByExecutionTiming(t) || (i = ExpressionTreeController_1.ExpressionTreeController.GetEffectDamageId(t, i); this.CollisionInfo.RecordPreResolvedDamageId(t, i))
     }
@@ -194,7 +194,7 @@ this.BulletInfo.BulletRowName]); l.Y = 90), i ? BulletCollisionUtil_1.BulletColl
     {
         var t;
         i = BulletPatternComponent_1.BulletPatternComponent.GetKuroFastCollisionAlgorithm();
-        i && this.BulletInfo.AttackerHandle?.EntityType === Protocol_1.Aki.Protocol.kks.Proto_Player && this.BulletInfo.BulletDataMain.Logic.CanCounterAttack && ((t = new BulletKuroFastCollisionInfo_1.BulletKuroFastCollisionInfo).RegisterCollision(this.BulletInfo, i), (this.BulletInfo.KuroFastCollisionInfo = t).WorldBulletComponent) && ((i = this.BulletInfo.CollisionInfo).ActiveDelayMs <= 0 && i.ActiveLengthMs <= 0 ? t.SetWorldBulletComponentEnable(!0) : ControllerHolder_1.ControllerHolder.BulletController.AddSimpleAction(this.BulletInfo, 19))
+        i && this.BulletInfo.AttackerHandle?.EntityType === Protocol_1.Aki.Protocol.kks.zAS && this.BulletInfo.BulletDataMain.Logic.CanCounterAttack && ((t = new BulletKuroFastCollisionInfo_1.BulletKuroFastCollisionInfo).RegisterCollision(this.BulletInfo, i), (this.BulletInfo.KuroFastCollisionInfo = t).WorldBulletComponent) && ((i = this.BulletInfo.CollisionInfo).ActiveDelayMs <= 0 && i.ActiveLengthMs <= 0 ? t.SetWorldBulletComponentEnable(!0) : ControllerHolder_1.ControllerHolder.BulletController.AddSimpleAction(this.BulletInfo, 19))
     }
     SetCollisionIgnoreChannels(t)
     {

@@ -106,7 +106,7 @@ class LogicNodeBase extends BehaviorNodeBase_1.BehaviorNodeBase
                 for (const s of i.EntityIds)
                 {
                     var e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(s)?.Entity;
-                    e?.Valid ? (e = e.GetComponent(49), t ? e?.StartForceDisableAnimOptimization(0, !1) : e?.CancelForceDisableAnimOptimization(0)) : t && AnimController_1.AnimController.CacheForceDisableAnimOptimization(s)
+                    e?.Valid ? (e = e.GetComponent(50), t ? e?.StartForceDisableAnimOptimization(0, !1) : e?.CancelForceDisableAnimOptimization(0)) : t && AnimController_1.AnimController.CacheForceDisableAnimOptimization(s)
                 }
             } t || AnimController_1.AnimController.ClearForceDisableAnimOptimizationCache()
     }

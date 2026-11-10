@@ -220,7 +220,7 @@ class LoginModel extends ModelBase_1.ModelBase
         this.uEi = 0;
         this.Coa = void 0;
         this.goa = void 0;
-        this.nRM = void 0;
+        this.G9M = void 0;
         this.foa = void 0;
         this.cEi = void 0;
         this.mEi = 10;
@@ -313,11 +313,11 @@ class LoginModel extends ModelBase_1.ModelBase
     }
     get ServerUniverseEditorVersion()
     {
-        return this.nRM
+        return this.G9M
     }
     set ServerUniverseEditorVersion(t)
     {
-        this.nRM = t
+        this.G9M = t
     }
     static IsConfigVersionMismatch(t, e)
     {
@@ -363,7 +363,7 @@ class LoginModel extends ModelBase_1.ModelBase
         this.uEi = 0;
         this.Coa = void 0;
         this.goa = void 0;
-        this.nRM = void 0;
+        this.G9M = void 0;
         this.twa = void 0;
         this.iwa = void 0;
         this.kza = void 0;

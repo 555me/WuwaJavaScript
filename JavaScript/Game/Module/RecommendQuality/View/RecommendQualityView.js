@@ -37,7 +37,8 @@ this.hml]]
     }
     async OnBeforeStartAsync()
     {
-        this.HDo = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(0); this.sGe), await this.HDo.RefreshByDataAsync(this.jio.GetQualityList());
+        this.HDo = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(0); this.sGe);
+        this.jio.InitQualityList(), await this.HDo.RefreshByDataAsync(this.jio.GetQualityList());
         var e = this.jio.GetRecommendQualityIndex();
         this.HDo?.SelectGridProxy(e)
     }

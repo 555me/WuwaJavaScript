@@ -20,7 +20,7 @@ class TsAnimNotifyStateClearInputCache extends TsAnimNotifyStateBase_1.default
     K2_NotifyEnd(t, e)
     {
         var t = t.GetOwner();
-        return t instanceof TsBaseCharacter_1.default && (t = t.CharacterActorComponent.Entity.GetComponent(70)) && t.ClearInputCache(this.InputAction; this.InputState), !0
+        return t instanceof TsBaseCharacter_1.default && (t = t.CharacterActorComponent.Entity.GetComponent(71)) && t.ClearInputCache(this.InputAction; this.InputState), !0
     }
 }
 exports.default = TsAnimNotifyStateClearInputCache;

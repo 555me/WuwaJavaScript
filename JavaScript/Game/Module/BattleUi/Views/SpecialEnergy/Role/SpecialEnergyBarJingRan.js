@@ -41,38 +41,38 @@ class SpecialEnergyBarJingRan extends SpecialEnergyBarBase_1.SpecialEnergyBarBas
     constructor()
     {
         super(...arguments);
-        this.Gvy = void 0;
-        this.qvy = void 0;
+        this.YIy = void 0;
+        this.zIy = void 0;
         this._ii = 2;
-        this.Ovy = void 0;
-        this.Fvy = void 0;
-        this.Nvy = [];
+        this.JIy = void 0;
+        this.ZIy = void 0;
+        this.eTy = [];
         this.ufC = new UE.Rotator(0, 0, 0);
-        this.Vvy = 0;
-        this.Hvy = 0;
-        this.RNy = !1;
-        this.wNy = !1;
-        this.Wjy = !1;
-        this.Kjy = !1;
+        this.tTy = 0;
+        this.iTy = 0;
+        this.vHy = !1;
+        this.yHy = !1;
+        this.EeS = !1;
+        this.IeS = !1;
         this.bst = void 0;
         this.p2a = 0;
         this.Nml = !1;
-        this.BtS = !1;
-        this.ktS = (t, i) =>
+        this.guS = !1;
+        this.fuS = (t, i) =>
         {
-            this.Kjy = !0;
-            this.Ovy?.MarkStateChange();
-            this.Fvy?.MarkStateChange()
+            this.IeS = !0;
+            this.JIy?.MarkStateChange();
+            this.ZIy?.MarkStateChange()
         };
-        this.GtS = (t, i) =>
+        this.CuS = (t, i) =>
         {
-            this.BtS = i;
-            this.Ovy?.SetStrengthState(i);
-            this.Fvy?.SetStrengthState(i)
+            this.guS = i;
+            this.JIy?.SetStrengthState(i);
+            this.ZIy?.SetStrengthState(i)
         };
-        this.Wvy = (t, i, s) =>
+        this.nTy = (t, i, s) =>
         {
-            this.Kvy()
+            this.sTy()
         }
     }
     OnRegisterComponent()
@@ -81,17 +81,17 @@ class SpecialEnergyBarJingRan extends SpecialEnergyBarBase_1.SpecialEnergyBarBas
     }
     OnInitData()
     {
-        this.Gvy = ModelManager_1.ModelManager.BattleUiModel.SpecialEnergyBarData.GetSpecialEnergyBarInfo(YANG_CONFIG_ID);
-        this.qvy = ModelManager_1.ModelManager.BattleUiModel.SpecialEnergyBarData.GetSpecialEnergyBarInfo(YIN_CONFIG_ID)
+        this.YIy = ModelManager_1.ModelManager.BattleUiModel.SpecialEnergyBarData.GetSpecialEnergyBarInfo(YANG_CONFIG_ID);
+        this.zIy = ModelManager_1.ModelManager.BattleUiModel.SpecialEnergyBarData.GetSpecialEnergyBarInfo(YIN_CONFIG_ID)
     }
     AddEvents()
     {
         super.AddEvents();
-        this.ListenForTagAddOrRemoveChanged(StateYinTagId; this.ktS);
-        this.ListenForTagAddOrRemoveChanged(StateYangTagId; this.ktS);
-        this.ListenForAttributeChanged(FISH_ENERGY_ATTR_ID; this.Wvy);
-        this.ListenForAttributeChanged(FISH_ENERGY_MAX_ATTR_ID; this.Wvy);
-        this.ListenForTagAddOrRemoveChanged(StateStrengthTagId; this.GtS)
+        this.ListenForTagAddOrRemoveChanged(StateYinTagId; this.fuS);
+        this.ListenForTagAddOrRemoveChanged(StateYangTagId; this.fuS);
+        this.ListenForAttributeChanged(FISH_ENERGY_ATTR_ID; this.nTy);
+        this.ListenForAttributeChanged(FISH_ENERGY_MAX_ATTR_ID; this.nTy);
+        this.ListenForTagAddOrRemoveChanged(StateStrengthTagId; this.CuS)
     }
     async OnBeforeStartAsync()
     {
@@ -100,18 +100,18 @@ class SpecialEnergyBarJingRan extends SpecialEnergyBarBase_1.SpecialEnergyBarBas
     }
     async InitBarItem()
     {
-        this.Ovy = new SpecialEnergyBarJingRanSlot_1.SpecialEnergyBarJingRanSlot;
-        this.Ovy.InitData(this.RoleData; this.Gvy);
-        this.Ovy.ForceHideBottomLine = !0, await this.Ovy.InitByActorAsync(this.GetItem(1).GetOwner());
-        this.Fvy = new SpecialEnergyBarJingRanSlot_1.SpecialEnergyBarJingRanSlot;
-        this.Fvy.InitData(this.RoleData; this.qvy);
-        this.Fvy.ForceHideBottomLine = !0, await this.Fvy.InitByActorAsync(this.GetItem(3).GetOwner())
+        this.JIy = new SpecialEnergyBarJingRanSlot_1.SpecialEnergyBarJingRanSlot;
+        this.JIy.InitData(this.RoleData; this.YIy);
+        this.JIy.ForceHideBottomLine = !0, await this.JIy.InitByActorAsync(this.GetItem(1).GetOwner());
+        this.ZIy = new SpecialEnergyBarJingRanSlot_1.SpecialEnergyBarJingRanSlot;
+        this.ZIy.InitData(this.RoleData; this.zIy);
+        this.ZIy.ForceHideBottomLine = !0, await this.ZIy.InitByActorAsync(this.GetItem(3).GetOwner())
     }
     async InitFishItem(t, i)
     {
         var s = new SpecialEnergyBarJingRanFishPanel;
         await s.CreateThenShowByActorAsync(i.GetOwner());
-        this.Nvy[t] = s
+        this.eTy[t] = s
     }
     OnStart()
     {
@@ -120,53 +120,53 @@ class SpecialEnergyBarJingRan extends SpecialEnergyBarBase_1.SpecialEnergyBarBas
         this.OnBarPercentChanged();
         this.GetItem(16)?.SetUIActive(!0);
         this.GetItem(18)?.SetUIActive(!0);
-        this.LNy();
-        this.bNy(!0);
+        this.SHy();
+        this.MHy(!0);
         var t = this.TagComponent?.HasTag(StateStrengthTagId) ?? !1;
-        this.GtS(StateStrengthTagId, t)
+        this.CuS(StateStrengthTagId, t)
     }
     Tick(t)
     {
-        super.Tick(t), (this.Wjy || this.Kjy) && this._Oe();
-        this.Ovy?.Tick(t);
-        this.Fvy?.Tick(t);
-        this.Qvy(t);
-        this.BtS && (this.tst(); this.bst) ? this.bMc(this.bst.GetRemainDuration() < this.Config.ExtraFloatParams[2]) : this.bMc(!1)
+        super.Tick(t), (this.EeS || this.IeS) && this._Oe();
+        this.JIy?.Tick(t);
+        this.ZIy?.Tick(t);
+        this.aTy(t);
+        this.guS && (this.tst(); this.bst) ? this.bMc(this.bst.GetRemainDuration() < this.Config.ExtraFloatParams[2]) : this.bMc(!1)
     }
     OnAttributeChanged()
     {
-        this.LNy()
+        this.SHy()
     }
     OnMaxAttributeChanged()
     {
-        this.LNy()
+        this.SHy()
     }
-    LNy()
+    SHy()
     {
         var t = 0 < this.AttributeComponent.GetCurrentValue(this.AttributeId);
-        t !== this.RNy && (this.RNy = t; this.GetItem(19)?.SetUIActive(t); this.GetItem(17)?.SetUIActive(t); this.bNy())
+        t !== this.vHy && (this.vHy = t; this.GetItem(19)?.SetUIActive(t); this.GetItem(17)?.SetUIActive(t); this.MHy())
     }
-    Qjy()
+    TeS()
     {
         switch (this._ii)
         {
             case 1:
-                return this.Ovy?.IsPlayingConsumeAnim() ?? !1;
+                return this.JIy?.IsPlayingConsumeAnim() ?? !1;
             case 0:
-                return this.Fvy?.IsPlayingConsumeAnim() ?? !1;
+                return this.ZIy?.IsPlayingConsumeAnim() ?? !1;
             default:
                 return !1
         }
     }
     _Oe()
     {
-        this.Qjy() ? this.Wjy = !0 : (this.TagComponent?.HasTag(StateYangTagId) ? this.Owt(1) : this.Owt(0); this.Kjy = !1; this.Wjy = !1)
+        this.TeS() ? this.EeS = !0 : (this.TagComponent?.HasTag(StateYangTagId) ? this.Owt(1) : this.Owt(0); this.IeS = !1; this.EeS = !1)
     }
     Owt(t)
     {
-        t !== this._ii && (this._ii = t; this.GetItem(0)?.SetUIActive(1 === t); this.GetItem(2)?.SetUIActive(0 === t); this.GetItem(12)?.SetUIActive(1 === t); this.GetItem(11)?.SetUIActive(0 === t); this.GetUiNiagara(13)?.SetUIActive(1 === t); this.GetUiNiagara(7)?.SetUIActive(0 === t); this.Kvy())
+        t !== this._ii && (this._ii = t; this.GetItem(0)?.SetUIActive(1 === t); this.GetItem(2)?.SetUIActive(0 === t); this.GetItem(12)?.SetUIActive(1 === t); this.GetItem(11)?.SetUIActive(0 === t); this.GetUiNiagara(13)?.SetUIActive(1 === t); this.GetUiNiagara(7)?.SetUIActive(0 === t); this.sTy())
     }
-    Kvy()
+    sTy()
     {
         var s = this.AttributeComponent?.GetCurrentValue(FISH_ENERGY_ATTR_ID) ?? 0;
         h = this.AttributeComponent?.GetCurrentValue(FISH_ENERGY_MAX_ATTR_ID) ?? 0;
@@ -174,52 +174,52 @@ class SpecialEnergyBarJingRan extends SpecialEnergyBarBase_1.SpecialEnergyBarBas
         {
             var e = h / MAX_FISH_NUM / 2;
             t = s / (h / MAX_FISH_NUM);
-            i = this.Vvy;
-            a = (this.Vvy = t; 0 === s || 0 === h);
+            i = this.tTy;
+            a = (this.tTy = t; 0 === s || 0 === h);
             r = 0 < h && h === s;
             n = Math.floor(t) > Math.floor(i);
-            this.aTy(n, a, r);
+            this.FPy(n, a, r);
             for (let i = 0; i < MAX_FISH_NUM;
                 ++i)
             {
                 let t = 0;
                 0 === h ? t = 0 : s === (2 * i + 1) * e ? t = 1 : s >= 2 * (i + 1) * e && (t = 2);
-                this.Xvy(i, t)
+                this.hTy(i, t)
             }
-            this.hTy(t, i);
-            this.Ovy?.SetKeyEnable(r);
-            this.Fvy?.SetKeyEnable(r);
-            this.bNy()
+            this.NPy(t, i);
+            this.JIy?.SetKeyEnable(r);
+            this.ZIy?.SetKeyEnable(r);
+            this.MHy()
         }
     }
-    bNy(t = !1)
+    MHy(t = !1)
     {
-        var i = this.RNy;
-        i === this.wNy && !t || (this.GetItem(21)?.SetUIActive(this.RNy); this.GetItem(20)?.SetUIActive(this.RNy); this.wNy = i)
+        var i = this.vHy;
+        i === this.yHy && !t || (this.GetItem(21)?.SetUIActive(this.vHy); this.GetItem(20)?.SetUIActive(this.vHy); this.yHy = i)
     }
-    aTy(t, i, s)
+    FPy(t, i, s)
     {
         this.GetUiNiagara(8)?.SetUIActive(0 === this._ii && t);
         this.GetUiNiagara(9)?.SetUIActive(0 === this._ii && !i && s);
         this.GetUiNiagara(15)?.SetUIActive(1 === this._ii && t);
         this.GetUiNiagara(14)?.SetUIActive(1 === this._ii && !i && s)
     }
+    NPy(t, i)
+    {
+        i < t ? this.iTy = this.iTy + 360 * (Math.floor(t) - Math.floor(i)) / MAX_FISH_NUM : 0 === t && (this.iTy = 0; this.ufC.Yaw = 0; this.GetItem(10).SetUIRelativeRotation(this.ufC))
+    }
     hTy(t, i)
     {
-        i < t ? this.Hvy = this.Hvy + 360 * (Math.floor(t) - Math.floor(i)) / MAX_FISH_NUM : 0 === t && (this.Hvy = 0; this.ufC.Yaw = 0; this.GetItem(10).SetUIRelativeRotation(this.ufC))
+        t < 0 || t >= MAX_FISH_NUM || (t = this.eTy[t]) && t.SetFishState(this._ii, i)
     }
-    Xvy(t, i)
+    aTy(i)
     {
-        t < 0 || t >= MAX_FISH_NUM || (t = this.Nvy[t]) && t.SetFishState(this._ii, i)
-    }
-    Qvy(i)
-    {
-        if (!(this.Hvy <= 0))
+        if (!(this.iTy <= 0))
         {
             let t = i / TimeUtil_1.TimeUtil.InverseMillisecond * FISH_ROT_SPEED;
-            t > this.Hvy && (t = this.Hvy);
+            t > this.iTy && (t = this.iTy);
             this.ufC.Yaw = (this.ufC.Yaw - t) % 360;
-            this.Hvy = this.Hvy - t;
+            this.iTy = this.iTy - t;
             this.GetItem(10).SetUIRelativeRotation(this.ufC)
         }
     }

@@ -223,7 +223,9 @@ exports.componentMap = {
     NoiseRemovalComponent: void 0,
     SceneTextComponent: void 0,
     NavMeshComponent: void 0,
-    DynamicLevelPlayComponent: void 0
+    DynamicLevelPlayRandomPointComponent: void 0,
+    DynamicLevelPlayComponent: void 0,
+    FrequencyPaintComponent: void 0
 };
 exports.componentInterfaceMap = exports.componentMap;
 exports.componentList = Object.keys(exports.componentInterfaceMap).sort();
@@ -328,7 +330,12 @@ exports.rewardTypeCollectConfig = [0, 1, 2],
     {
         o.AudioAMB = "AudioAMB";
         o.AudioBGM = "AudioBGM"
-    }(EAudioType = exports.EAudioType || (exports.EAudioType = {})), (ETrampleTipType = exports.ETrampleTipType || (exports.ETrampleTipType = {})).CountDownTextTip = "CountDownTextTip",
+    }(EAudioType = exports.EAudioType || (exports.EAudioType = {})),
+    function (o)
+    {
+        o.CountDownTextTip = "CountDownTextTip";
+        o.MechaTrackCountDownTip = "MechaTrackCountDownTip"
+    }(ETrampleTipType = exports.ETrampleTipType || (exports.ETrampleTipType = {})),
     function (o)
     {
         o.SequentialState = "SequentialState";
@@ -480,7 +487,8 @@ exports.rewardTypeCollectConfig = [0, 1, 2],
     function (o)
     {
         o.TrafficLight = "TrafficLight";
-        o.IgnoreCameraHideNpc = "IgnoreCameraHideNpc"
+        o.IgnoreCameraHideNpc = "IgnoreCameraHideNpc";
+        o.TriggerBlueprintFootprintEvent = "TriggerBlueprintFootprintEvent"
     }(ESpecialNpcMarkType = exports.ESpecialNpcMarkType || (exports.ESpecialNpcMarkType = {})),
     function (o)
     {
@@ -591,7 +599,8 @@ exports.patrolMoveStateNameByValue = {
         o.FollowShooterInteractPoint = "FollowShooterInteractPoint";
         o.FoxJumpInteractPoint = "FoxJumpInteractPoint";
         o.MonsterSummonInteractPoint = "MonsterSummonInteractPoint";
-        o.Eavesdrop = "Eavesdrop"
+        o.Eavesdrop = "Eavesdrop";
+        o.GraffitiPuzzle = "GraffitiPuzzle"
     }(EExploreSkillInteractType = exports.EExploreSkillInteractType || (exports.EExploreSkillInteractType = {})),
     function (o)
     {
@@ -666,7 +675,8 @@ exports.levelPrefabBpPathConfig = {
         o.FlowerBridge = "FlowerBridge";
         o.BookPage = "BookPage";
         o.FogBarrier = "FogBarrier";
-        o.QuantumFollowShooter = "QuantumFollowShooter"
+        o.QuantumFollowShooter = "QuantumFollowShooter";
+        o.BeforeYourEyesSceneReveal = "BeforeYourEyesSceneReveal"
     }(ERenderSpecifiedRangeType = exports.ERenderSpecifiedRangeType || (exports.ERenderSpecifiedRangeType = {})),
     function (o)
     {

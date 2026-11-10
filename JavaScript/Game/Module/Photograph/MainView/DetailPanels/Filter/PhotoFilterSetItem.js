@@ -22,7 +22,7 @@ class PhotoFilterSetItem extends GridProxyAbstract_1.GridProxyAbstract
         {
             1 === t && this.OnFilterClick(this.Pe)
         };
-        this.nZS = () =>
+        this.bfM = () =>
         {
             this.OnEditClick(this.Pe)
         }
@@ -32,7 +32,7 @@ class PhotoFilterSetItem extends GridProxyAbstract_1.GridProxyAbstract
         this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UITexture], [4, UE.UIText], [5, UE.UIButtonComponent], [6, UE.UISprite]];
         this.BtnBindInfo = [[0;
 this.N8e], [5;
-this.nZS]]
+this.bfM]]
     }
     OnStart()
     {
@@ -43,7 +43,7 @@ this.nZS]]
         this.Pe = t;
         this.SetTextureByPath(t.SpritePath; this.GetTexture(3)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), t.NameTextId);
         this.BNe(t);
-        this.sZS(e);
+        this.DfM(e);
         this.SetToggleState(e, !1)
     }
     SetToggleState(t, e)
@@ -53,12 +53,12 @@ this.nZS]]
     OnSelected(t)
     {
         this.SetToggleState(!0, t);
-        this.sZS(!0)
+        this.DfM(!0)
     }
     OnDeselected(t)
     {
         this.SetToggleState(!1, t);
-        this.sZS(!1)
+        this.DfM(!1)
     }
     GetKey(t, e)
     {
@@ -69,7 +69,7 @@ this.nZS]]
         t = !0 === ModelManager_1.ModelManager.MenuModel.FilterChangedMap.get(t.Id);
         this.GetSprite(6)?.SetUIActive(t)
     }
-    sZS(t)
+    DfM(t)
     {
         this.GetButton(5)?.RootUIComp.SetUIActive(t)
     }

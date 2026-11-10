@@ -107,7 +107,8 @@ exports.getPreChildQuests = getPreChildQuests,
         e.CheckRogueState = "CheckRogueState";
         e.VillageInfrTreeState = "VillageInfrTreeState";
         e.VillageInfrLevel = "VillageInfrLevel";
-        e.DangoBrawlChallengeComplete = "DangoBrawlChallengeComplete"
+        e.DangoBrawlChallengeComplete = "DangoBrawlChallengeComplete";
+        e.HandBookPageComplete = "HandBookPageComplete"
     }(ECheckSystemStateType = exports.ECheckSystemStateType || (exports.ECheckSystemStateType = {})), (EShopType = exports.EShopType || (exports.EShopType = {})).ChengXiaoShan = "ChengXiaoShan",
     function (e)
     {

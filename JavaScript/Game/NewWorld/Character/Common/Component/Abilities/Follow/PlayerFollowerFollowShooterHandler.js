@@ -90,7 +90,7 @@ class PlayerFollowerFollowShooterHandler extends IFollow_1.PlayerFollowerSwallow
     }
     async szf(e, o)
     {
-        var t = o.Entity?.GetComponent(243);
+        var t = o.Entity?.GetComponent(245);
         t && (await t.LoadPromise?.Promise, o.Valid) && e === this.ozf && (this.OHa = o; this.Btg = t; this.bHa) && (t.Possessed(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPlayerFollowerPossessed, o))
     }
     NHa()

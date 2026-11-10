@@ -25,19 +25,19 @@ let SceneItemElementalCoreFoundationComponent = class SceneItemElementalCoreFoun
     constructor()
     {
         super(...arguments);
-        this.oIy = !1;
-        this.pVy = !1;
-        this.vVy = !1;
-        this.yVy = void 0;
-        this.Wpy = void 0;
-        this.YNy = 0;
-        this.tTS = 0
+        this.eby = !1;
+        this.$Wy = !1;
+        this.WWy = !1;
+        this.KWy = void 0;
+        this.nIy = void 0;
+        this.tjy = 0;
+        this.hqS = 0
     }
     OnInitData(e)
     {
         var t = this.Entity?.GetComponent(0);
         n = t?.GetPbEntityInitData();
-        return !!n && ((n = (0, IComponent_1.getComponent)(n.ComponentsData, "ElementalBoxFoundationComponent")) && (this.Wpy = n.ElementalType; this.YNy = n.MaxCarryRange; this.tTS = n.LoopTeleportMappingFoundationId ?? 0; n = t.ComponentDataMap.get("VFy")?.VFy?.m2y; this.yVy = ElementalCasketHelper_1.ElementalCasketHelper.CreateElementalCoreData(t.GetPbDataId(), n)), !0)
+        return !!n && ((n = (0, IComponent_1.getComponent)(n.ComponentsData, "ElementalBoxFoundationComponent")) && (this.nIy = n.ElementalType; this.tjy = n.MaxCarryRange; this.hqS = n.LoopTeleportMappingFoundationId ?? 0; n = t.ComponentDataMap.get("zjy")?.zjy?.g5y; this.KWy = ElementalCasketHelper_1.ElementalCasketHelper.CreateElementalCoreData(t.GetPbDataId(), n)), !0)
     }
     OnActivate()
     {
@@ -45,66 +45,66 @@ let SceneItemElementalCoreFoundationComponent = class SceneItemElementalCoreFoun
     }
     GetCoreTransform()
     {
-        var e = (this.Entity.GetComponent(222)?.GetInteractionMainActor())?.GetActorByKey(CORE_BOX_NODE_KEY);
+        var e = (this.Entity.GetComponent(224)?.GetInteractionMainActor())?.GetActorByKey(CORE_BOX_NODE_KEY);
         return e?.IsValid() || (e = this.Entity.GetComponent(1)?.Owner)?.IsValid() ? e.D_GetTransform() : void 0
     }
     OnServerCoreChanged(e)
     {
         var t = this.Entity.GetComponent(0)?.GetPbDataId() ?? 0;
-        this.yVy = ElementalCasketHelper_1.ElementalCasketHelper.CreateElementalCoreData(t, e);
-        this.IsOperating() ? this.vVy = !0 : this.RefreshCoreVisual()
+        this.KWy = ElementalCasketHelper_1.ElementalCasketHelper.CreateElementalCoreData(t, e);
+        this.IsOperating() ? this.WWy = !0 : this.RefreshCoreVisual()
     }
     RefreshCoreVisual()
     {
-        this.HasElementalCore() ? this.SVy() : this.MVy()
+        this.HasElementalCore() ? this.QWy() : this.XWy()
     }
-    EVy()
+    YWy()
     {
-        !this.IsOperating() && this.vVy && (this.vVy = !1; this.RefreshCoreVisual())
+        !this.IsOperating() && this.WWy && (this.WWy = !1; this.RefreshCoreVisual())
     }
     HasElementalCore()
     {
-        return void 0 !== this.yVy
+        return void 0 !== this.KWy
     }
     GetElementalCoreData()
     {
-        return this.yVy
+        return this.KWy
     }
     GetElementalType()
     {
-        return this.Wpy
+        return this.nIy
     }
     GetResetDistance()
     {
-        return this.YNy
+        return this.tjy
     }
     GetMappingFoundationPbDataId()
     {
-        return this.tTS
+        return this.hqS
     }
     IsOperating()
     {
-        return this.oIy || this.pVy
+        return this.eby || this.$Wy
     }
     SetRequesting(e)
     {
-        (this.oIy = e) || this.EVy()
+        (this.eby = e) || this.YWy()
     }
     SetAnimating(e)
     {
-        (this.pVy = e) || this.EVy()
+        (this.$Wy = e) || this.YWy()
     }
-    MVy()
+    XWy()
     {
-        var e = this.Entity.GetComponent(225);
+        var e = this.Entity.GetComponent(227);
         e && !e.HasTag(hiddenCoreTagId) && e.AddTag(hiddenCoreTagId)
     }
-    SVy()
+    QWy()
     {
-        var e = this.Entity.GetComponent(225);
+        var e = this.Entity.GetComponent(227);
         e && e.RemoveTag(hiddenCoreTagId)
     }
 };
-SceneItemElementalCoreFoundationComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(389)], SceneItemElementalCoreFoundationComponent);
+SceneItemElementalCoreFoundationComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(391)], SceneItemElementalCoreFoundationComponent);
 exports.SceneItemElementalCoreFoundationComponent = SceneItemElementalCoreFoundationComponent;
 //# sourceMappingURL=SceneItemElementalCoreFoundationComponent.js.map

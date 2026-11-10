@@ -25,7 +25,7 @@ class RoleDevViewModel
         this.sMm = new Set;
         this.EMm = new Map;
         this.IMm = new Map;
-        this.uDy = new Map
+        this.GGy = new Map
     }
     InitHotRoleDataList()
     {
@@ -82,11 +82,11 @@ class RoleDevViewModel
     }
     GetRoleRecommendPlanId(e)
     {
-        return this.uDy.get(e) ?? 0
+        return this.GGy.get(e) ?? 0
     }
     SetRoleRecommendPlanId(e, t)
     {
-        this.uDy.set(e, t)
+        this.GGy.set(e, t)
     }
     get RoleDataList()
     {

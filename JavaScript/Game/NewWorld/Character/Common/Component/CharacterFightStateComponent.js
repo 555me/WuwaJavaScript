@@ -33,7 +33,7 @@ let CharacterFightStateComponent = class CharacterFightStateComponent extends En
     }
     OnStart()
     {
-        return this.rJo = this.Entity.GetComponent(193), !0
+        return this.rJo = this.Entity.GetComponent(194), !0
     }
     PreSwitchRemoteFightState(t)
     {
@@ -191,6 +191,6 @@ this.SubStatePriority)}]`
         return i
     }
 };
-CharacterFightStateComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(63)], CharacterFightStateComponent);
+CharacterFightStateComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(64)], CharacterFightStateComponent);
 exports.CharacterFightStateComponent = CharacterFightStateComponent;
 //# sourceMappingURL=CharacterFightStateComponent.js.map

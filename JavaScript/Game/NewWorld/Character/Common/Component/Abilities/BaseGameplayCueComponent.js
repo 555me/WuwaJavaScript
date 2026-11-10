@@ -1,12 +1,12 @@
 "use strict";
-var __decorate = this && this.__decorate || function (e, a, r, t)
+var __decorate = this && this.__decorate || function (e, a, r, u)
 {
-    var u;
+    var t;
     l = arguments.length;
-    C = l < 3 ? a : null === t ? t = Object.getOwnPropertyDescriptor(a, r) : t;
-    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) C = Reflect.decorate(e, a, r, t);
+    C = l < 3 ? a : null === u ? u = Object.getOwnPropertyDescriptor(a, r) : u;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) C = Reflect.decorate(e, a, r, u);
     else
-        for (var o = e.length - 1; 0 <= o; o--)(u = e[o]) && (C = (l < 3 ? u(C) : 3 < l ? u(a, r, C) : u(a, r)) || C);
+        for (var o = e.length - 1; 0 <= o; o--)(t = e[o]) && (C = (l < 3 ? t(C) : 3 < l ? t(a, r, C) : t(a, r)) || C);
     return 3 < l && C && Object.defineProperty(a, r, C), C
 };
 Object.defineProperty(exports, "__esModule",
@@ -17,6 +17,7 @@ exports.BaseGameplayCueComponent = void 0;
 const Protocol_1 = require("../../../../../../Core/Define/Net/Protocol");
 EntityComponent_1 = require("../../../../../../Core/Entity/EntityComponent");
 RegisterComponent_1 = require("../../../../../../Core/Entity/RegisterComponent");
+Macro_1 = require("../../../../../../Core/Preprocessor/Macro");
 MathUtils_1 = require("../../../../../../Core/Utils/MathUtils");
 TimeUtil_1 = require("../../../../../Common/TimeUtil");
 CombatMessage_1 = require("../../../../../Module/CombatMessage/CombatMessage");
@@ -55,6 +56,7 @@ GameplayCueSkillTargetBeam_1 = require("./GameplayCueSFX/GameplayCueSkillTargetB
 GameplayCueSkinDamage_1 = require("./GameplayCueSFX/GameplayCueSkinDamage");
 GameplayCueTargetEffect_1 = require("./GameplayCueSFX/GameplayCueTargetEffect");
 GameplayCueTraceRay_1 = require("./GameplayCueSFX/GameplayCueTraceRay");
+GameplayCueTrailChain_1 = require("./GameplayCueSFX/GameplayCueTrailChain");
 GameplayCueUIEffect_1 = require("./GameplayCueSFX/GameplayCueUIEffect");
 
 function getGameplayCueClass(e, a)
@@ -137,6 +139,8 @@ function getGameplayCueClass(e, a)
             return a ? void 0 : GameplayCueArcRope_1.GameplayCueArcRope;
         case 41:
             return GameplayCueFall_1.GameplayCueFall;
+        case 42:
+            return GameplayCueTrailChain_1.GameplayCueTrailChain;
         default:
             return
     }
@@ -208,7 +212,7 @@ let BaseGameplayCueComponent = class BaseGameplayCueComponent extends EntityComp
     xJs(e)
     {
         var a = Protocol_1.Aki.Protocol.he_.create();
-        a.TJs = MathUtils_1.MathUtils.NumberToLong(e), CombatMessage_1.CombatNet.Send(19183; this.GetEntityHandle().Entity, a)
+        a.TJs = MathUtils_1.MathUtils.NumberToLong(e), CombatMessage_1.CombatNet.Send(21343; this.GetEntityHandle().Entity, a)
     }
     static GameplayCueNotify(e, a)
     {
@@ -222,29 +226,28 @@ let BaseGameplayCueComponent = class BaseGameplayCueComponent extends EntityComp
     Llu(e)
     {
         var a, r;
-        t = [];
-        for ([a, r] of this.Sau.entries()) r.CueConfig.Id === e && t.push(a);
-        return t
+        u = [];
+        for ([a, r] of this.Sau.entries()) r.CueConfig.Id === e && u.push(a);
+        return u
     }
     Iau(a; r = {})
     {
-        var t = GameplayCueController_1.GameplayCueController.GetConfigById(a);
-        if (t)
+        var u = GameplayCueController_1.GameplayCueController.GetConfigById(a);
+        if (u)
         {
-            if (this.Lau(t))
+            if (this.Lau(u))
             {
-                var u = r.Buff;
+                var t = r.Buff;
                 l = r.Instant ?? !1;
-                C = getGameplayCueClass(t, l);
+                C = getGameplayCueClass(u, l);
                 if (C)
                 {
                     let e = this.GetCueByCueId(a);
-                    return e && C.IsSingleInstance() || (e = C.Spawn(
-                    {
-                        CueConfig: t,
+                    return e && C.IsSingleInstance() || (t = {
+                        CueConfig: u,
                         EntityHandle: this.GetEntityHandle(),
                         CueComp: this,
-                        Buff: u,
+                        Buff: t,
                         Instant: l,
                         BeginCallback: r.BeginCallback,
                         EndCallback: r.EndCallback,
@@ -253,9 +256,9 @@ let BaseGameplayCueComponent = class BaseGameplayCueComponent extends EntityComp
                         RelativePositionOverride: r.RelativePositionOverride,
                         RelativeRotationOverride: r.RelativeRotationOverride,
                         ScaleOverride: r.ScaleOverride
-                    }); this.bau(t)), r.Sync && this.xJs(a), e
+                    }; e = C.Spawn(t); this.bau(u)), r.Sync && this.xJs(a), e
                 }
-                CombatLog_1.CombatLog.Error("Cue"; this.Entity, "不存在这种Cue特效类型", ["CueId", a], ["Cue类型", t.CueType])
+                CombatLog_1.CombatLog.Error("Cue"; this.Entity, "不存在这种Cue特效类型", ["CueId", a], ["Cue类型", u.CueType])
             }
         }
         else CombatLog_1.CombatLog.Error("Cue"; this.Entity, "Cue特效表不存在CueId", ["CueId", a])
@@ -286,6 +289,6 @@ let BaseGameplayCueComponent = class BaseGameplayCueComponent extends EntityComp
     }
 };
 __decorate([CombatMessage_1.CombatNet.Listen("EJs", !0)], BaseGameplayCueComponent, "GameplayCueNotify", null);
-BaseGameplayCueComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(246)], BaseGameplayCueComponent);
+BaseGameplayCueComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(248)], BaseGameplayCueComponent);
 exports.BaseGameplayCueComponent = BaseGameplayCueComponent;
 //# sourceMappingURL=BaseGameplayCueComponent.js.map

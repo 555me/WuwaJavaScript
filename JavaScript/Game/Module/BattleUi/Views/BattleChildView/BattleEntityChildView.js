@@ -62,23 +62,23 @@ class BattleEntityChildView extends BattleChildView_1.BattleChildView
     }
     ListenForAttributeChanged(t, e, i)
     {
-        t = t.GetComponent(190);
+        t = t.GetComponent(191);
         t && (t.AddListener(e, i); this.GYe.set(e, i))
     }
     RemoveListenAttributeChanged(t, e, i)
     {
-        t = t.GetComponent(190);
+        t = t.GetComponent(191);
         t && (t.RemoveListener(e, i); this.GYe.delete(e))
     }
     kYe(t)
     {
-        var e = t.GetComponent(190);
+        var e = t.GetComponent(191);
         if (e)
             for (var [i, s] of this.GYe) e.RemoveListener(i, s)
     }
     ListenForTagCountChanged(e, i, s)
     {
-        e = e.GetComponent(225);
+        e = e.GetComponent(227);
         if (e)
         {
             let t = void 0;
@@ -97,7 +97,7 @@ class BattleEntityChildView extends BattleChildView_1.BattleChildView
     }
     ListenForTagSignificantChanged(t, e, i)
     {
-        var t = t.GetComponent(225);
+        var t = t.GetComponent(227);
         t && (t = t.ListenForTagAddOrRemove(e, i); this.i$e.push(t))
     }
     ListenForTagAddNewOrRemovedWithTag(t, e, i, s)

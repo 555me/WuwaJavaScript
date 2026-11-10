@@ -4,13 +4,25 @@ Object.defineProperty(exports, "__esModule",
     value: !0
 });
 exports.ActivitySoarController = void 0;
-const ControllerHolder_1 = require("../../../../Manager/ControllerHolder");
+const Protocol_1 = require("../../../../../Core/Define/Net/Protocol");
+EventDefine_1 = require("../../../../Common/Event/EventDefine");
+EventSystem_1 = require("../../../../Common/Event/EventSystem");
+ControllerHolder_1 = require("../../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../../Manager/ModelManager");
 ActivityControllerBase_1 = require("../../ActivityControllerBase");
 ActivitySoarData_1 = require("./ActivitySoarData");
 ActivitySoarSubView_1 = require("./View/ActivitySoarSubView");
 class ActivitySoarController extends ActivityControllerBase_1.ActivityControllerBase
 {
+    constructor()
+    {
+        super(...arguments);
+        this.dQM = 0;
+        this.DSe = (e, t) =>
+        {
+            e === this.dQM && (t === Protocol_1.Aki.Protocol.hTs.a3_ || t === Protocol_1.Aki.Protocol.hTs.Proto_Delete ? this.dQM = 0 : t === Protocol_1.Aki.Protocol.hTs.nvs && this.mQM(e))
+        }
+    }
     OnOpenView(e)
     {}
     OnGetIsOpeningActivityRelativeView()
@@ -29,10 +41,23 @@ class ActivitySoarController extends ActivityControllerBase_1.ActivityController
     {
         return new ActivitySoarData_1.ActivitySoarData
     }
+    OnAddEvents()
+    {
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnQuestStateChange; this.DSe)
+    }
+    OnRemoveEvents()
+    {
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnQuestStateChange; this.DSe);
+        this.dQM = 0
+    }
     OnActivityFirstUnlock(e)
     {
-        e = e.GetQuestId();
-        ModelManager_1.ModelManager.QuestNewModel.CheckQuestFinished(e) || ModelManager_1.ModelManager.QuestNewModel.IsTrackingQuest(e) || ControllerHolder_1.ControllerHolder.QuestNewController.RequestTrackQuest(e, !0, 2)
+        this.mQM(e.GetQuestId())
+    }
+    mQM(e)
+    {
+        var t = ModelManager_1.ModelManager.QuestNewModel;
+        t.CheckQuestFinished(e) || t.IsTrackingQuest(e) ? this.dQM = 0 : t.GetQuest(e) ? (this.dQM = 0, ControllerHolder_1.ControllerHolder.QuestNewController.RequestTrackQuest(e, !0, 2)) : this.dQM = e
     }
 }
 exports.ActivitySoarController = ActivitySoarController;

@@ -116,7 +116,7 @@ class LoginGateWayBatchDetection
     {
         this.u7C = TimerSystem_1.TimerSystem.Delay(() =>
         {
-            this.yiy() || (this.Nvr = 3)
+            this.Gry() || (this.Nvr = 3)
         }; this.d7C);
         var t = [];
         for (const s of this.b2p)
@@ -164,7 +164,7 @@ this.Nvr], ["测速详情:", t.join("\n")])
     {
         return 3 === this.Nvr
     }
-    yiy()
+    Gry()
     {
         for (const t of this.b2p)
             if (t.IsSuccess) return !0;

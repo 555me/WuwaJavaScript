@@ -51,31 +51,31 @@ let CharacterStateMachineNewComponent = class CharacterStateMachineNewComponent 
     static ChangeStateNotify(t, e, o)
     {
         o = MathUtils_1.MathUtils.LongToBigInt(o.$8n);
-        (t?.GetComponent(84))?.StateMachineGroup.HandleSwitch(e.$4n, e.J4n, e.z4n, o)
+        (t?.GetComponent(85))?.StateMachineGroup.HandleSwitch(e.$4n, e.J4n, e.z4n, o)
     }
     static ChangeStateConfirmNotify(t, e)
     {
-        (t?.GetComponent(84))?.StateMachineGroup.HandleChangeStateConfirm(e.$4n, e.Y4n)
+        (t?.GetComponent(85))?.StateMachineGroup.HandleChangeStateConfirm(e.$4n, e.Y4n)
     }
     static FsmResetNotify(t, e, o)
     {
         o = MathUtils_1.MathUtils.LongToBigInt(o.$8n);
-        (t?.GetComponent(84))?.StateMachineGroup.ResetStateMachine(e.Uys, o)
+        (t?.GetComponent(85))?.StateMachineGroup.ResetStateMachine(e.Uys, o)
     }
     static FsmBlackboardNotify(t, e)
     {
-        (t?.GetComponent(84))?.StateMachineGroup.HandleBlackboard(e)
+        (t?.GetComponent(85))?.StateMachineGroup.HandleBlackboard(e)
     }
     static FsmCustomBlackboardNotify(t, e)
     {
-        (t?.GetComponent(84))?.StateMachineGroup.HandleCustomBlackboard(e)
+        (t?.GetComponent(85))?.StateMachineGroup.HandleCustomBlackboard(e)
     }
     static FsmMontageDurationNotify(t, e)
     {
-        (t?.GetComponent(84))?.StateMachineGroup.SetMontagePredictEndParams(e.V7s, e.uwd)
+        (t?.GetComponent(85))?.StateMachineGroup.SetMontagePredictEndParams(e.V7s, e.uwd)
     }
 };
 CharacterStateMachineNewComponent.EventDrivenOn = !0, __decorate([CombatMessage_1.CombatNet.Listen("e3n", !0)], CharacterStateMachineNewComponent, "ChangeStateNotify", null), __decorate([CombatMessage_1.CombatNet.Listen("t3n", !0)], CharacterStateMachineNewComponent, "ChangeStateConfirmNotify", null), __decorate([CombatMessage_1.CombatNet.Listen("n3n", !0)], CharacterStateMachineNewComponent, "FsmResetNotify", null), __decorate([CombatMessage_1.CombatNet.Listen("h3n", !0)], CharacterStateMachineNewComponent, "FsmBlackboardNotify", null), __decorate([CombatMessage_1.CombatNet.Listen("I3n", !0)], CharacterStateMachineNewComponent, "FsmCustomBlackboardNotify", null), __decorate([CombatMessage_1.CombatNet.Listen("YXC", !0)], CharacterStateMachineNewComponent, "FsmMontageDurationNotify", null);
-CharacterStateMachineNewComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(84)], CharacterStateMachineNewComponent);
+CharacterStateMachineNewComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(85)], CharacterStateMachineNewComponent);
 exports.CharacterStateMachineNewComponent = CharacterStateMachineNewComponent;
 //# sourceMappingURL=CharacterStateMachineNewComponent.js.map

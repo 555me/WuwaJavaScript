@@ -49,7 +49,7 @@ class GeneralLogicTreeUtil
     static GetEntitySpeed(e)
     {
         let r = e?.Entity;
-        var t = e?.Entity?.GetComponent(250);
+        var t = e?.Entity?.GetComponent(252);
         t = (r = t && t.VehicleEntity ? t.VehicleEntity : r)?.GetComponent(1);
         return t ? t.SafeActorVelocityProxy ? t.SafeActorVelocityProxy.Size() : (Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 73, "GeneralLogicTreeUtil.GetEntitySpeed 获取速度时Actor无效", ["entityHandle", e], ["targetEntity", r]), 0) : 0
     }

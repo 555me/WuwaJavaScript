@@ -28,13 +28,13 @@ let SceneItemExploreInteractGroupComponent = SceneItemExploreInteractGroupCompon
     constructor()
     {
         super(...arguments);
-        this.YWy = [];
-        this.peS = [];
+        this.ErS = [];
+        this.W1S = [];
         this.Lo = void 0
     }
     GetInteractPoints()
     {
-        return this.YWy
+        return this.ErS
     }
     OnInitData(e)
     {
@@ -43,36 +43,36 @@ let SceneItemExploreInteractGroupComponent = SceneItemExploreInteractGroupCompon
     }
     OnStart()
     {
-        return this.zWy(), SceneInteractPointManager_1.SceneInteractPointManager.Register(this), !0
+        return this.IrS(), SceneInteractPointManager_1.SceneInteractPointManager.Register(this), !0
     }
     OnActivate()
     {
-        for (const e of this.peS) e.Activate()
+        for (const e of this.W1S) e.Activate()
     }
     OnEnd()
     {
         SceneInteractPointManager_1.SceneInteractPointManager.Unregister(this);
-        this.YWy.length = 0;
-        for (const e of this.peS) e.Dispose();
-        return !(this.peS.length = 0)
+        this.ErS.length = 0;
+        for (const e of this.W1S) e.Dispose();
+        return !(this.W1S.length = 0)
     }
-    zWy()
+    IrS()
     {
         var e = this.Lo?.ExploreSkillInteractList;
         if (e)
         {
-            this.YWy.length = 0;
-            this.peS.length = 0;
+            this.ErS.length = 0;
+            this.W1S.length = 0;
             var t = ModelManager_1.ModelManager.CreatureModel.GetEntityById(this.Entity.Id);
             if (t)
                 for (const r of e)
                 {
                     var n = r.Option;
-                    n.Type === IComponent_1.EExploreSkillInteractType.FoxJumpInteractPoint && n.PositionConfig.Type === IComponent_1.EFoxJumpInteractPointRelationType.PathDrivenSpawnedActor ? this.peS.push(new PathDrivenPlaceExploreInteractSource_1.PathDrivenPlaceExploreInteractSource(t, r, n.PositionConfig)) : (n = SceneInteractPointFactoryRegistry_1.SceneInteractPointFactoryRegistry.Create(new ExploreInteractPointContext_1.ExploreInteractPointContext(r, t))) && this.YWy.push(n)
+                    n.Type === IComponent_1.EExploreSkillInteractType.FoxJumpInteractPoint && n.PositionConfig.Type === IComponent_1.EFoxJumpInteractPointRelationType.PathDrivenSpawnedActor ? this.W1S.push(new PathDrivenPlaceExploreInteractSource_1.PathDrivenPlaceExploreInteractSource(t, r, n.PositionConfig)) : (n = SceneInteractPointFactoryRegistry_1.SceneInteractPointFactoryRegistry.Create(new ExploreInteractPointContext_1.ExploreInteractPointContext(r, t))) && this.ErS.push(n)
                 }
         }
     }
 };
-SceneItemExploreInteractGroupComponent = SceneItemExploreInteractGroupComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(168)], SceneItemExploreInteractGroupComponent);
+SceneItemExploreInteractGroupComponent = SceneItemExploreInteractGroupComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(169)], SceneItemExploreInteractGroupComponent);
 exports.SceneItemExploreInteractGroupComponent = SceneItemExploreInteractGroupComponent;
 //# sourceMappingURL=SceneItemExploreInteractGroupComponent.js.map

@@ -27,46 +27,46 @@ class DangoBrawlBackpackFight extends UiPanelBase_1.UiPanelBase
         this.ac = DangoBrawlDefine_1.EDangoBrawlFightState.Default;
         this.WinCount = -1;
         this.hFg = -1;
-        this.eBS = TickSystem_1.TickSystem.InvalidId;
-        this.tBS = 0;
-        this.iBS = !1;
-        this.fTM = -1n;
-        this.PLM = !1;
-        this.rBS = void 0;
-        this.oBS = void 0;
-        this.nBS = 1e4;
-        this.GrM = !0;
-        this.OrM = !1;
+        this.wjS = TickSystem_1.TickSystem.InvalidId;
+        this.LjS = 0;
+        this.PjS = !1;
+        this.Z5M = -1n;
+        this.$$M = !1;
+        this.bjS = void 0;
+        this.DjS = void 0;
+        this.AjS = 1e4;
+        this.nyM = !0;
+        this.syM = !1;
         this.$pt = void 0;
         this.$jm = i =>
         {};
         this.vK1 = i =>
         {
-            i === DangoBrawlDefine_1.DangoBrawlSeqKey.BaqckpackMatching && this.hBS()
+            i === DangoBrawlDefine_1.DangoBrawlSeqKey.BaqckpackMatching && this.xjS()
         };
-        this.gLM = (i, t) =>
+        this.D$M = (i, t) =>
         {
-            i && UE.KismetSystemLibrary.GetFrameCount() !== this.fTM && this._BS()
+            i && UE.KismetSystemLibrary.GetFrameCount() !== this.Z5M && this.GjS()
         };
-        this.uBS = (i, t, e) =>
+        this.OjS = (i, t, e) =>
         {
-            1 === t.TouchType && UE.KismetSystemLibrary.GetFrameCount() !== this.fTM && this._BS()
+            1 === t.TouchType && UE.KismetSystemLibrary.GetFrameCount() !== this.Z5M && this.GjS()
         };
         this.hfv = () =>
         {
             var i;
-            this.ac === DangoBrawlDefine_1.EDangoBrawlFightState.Matching ? this.cBS() : DangoBrawlViewManager_1.DangoBrawlViewManager.TryBlockIfHolding() || DangoBrawlViewManager_1.DangoBrawlViewManager.TryBlockIfLayerMode() || DangoBrawlViewManager_1.DangoBrawlViewManager.TryBlockIfThreeChoose() || DangoBrawlViewManager_1.DangoBrawlViewManager.TryBlockIfOverWeight() || DangoBrawlViewManager_1.DangoBrawlViewManager.TryBlockIfLayerMode() || (i = ModelManager_1.ModelManager.DangoBrawlModel.GetBattleManager(); this.dBS(i))
+            this.ac === DangoBrawlDefine_1.EDangoBrawlFightState.Matching ? this.qjS() : DangoBrawlViewManager_1.DangoBrawlViewManager.TryBlockIfHolding() || DangoBrawlViewManager_1.DangoBrawlViewManager.TryBlockIfLayerMode() || DangoBrawlViewManager_1.DangoBrawlViewManager.TryBlockIfThreeChoose() || DangoBrawlViewManager_1.DangoBrawlViewManager.TryBlockIfOverWeight() || DangoBrawlViewManager_1.DangoBrawlViewManager.TryBlockIfLayerMode() || (i = ModelManager_1.ModelManager.DangoBrawlModel.GetBattleManager(); this.FjS(i))
         };
-        this.qQv = () =>
+        this.mXv = () =>
         {
-            this.Ihy()
+            this.T1y()
         };
-        this.mBS = () =>
+        this.NjS = () =>
         {
             this.Og()
         }
     }
-    get gBS()
+    get VjS()
     {
         return this.GetButton(0)
     }
@@ -79,12 +79,12 @@ this.hfv]]
     OnStart()
     {
         var i = this.OpenParam;
-        void 0 !== i && (this.Wim = i; this.nBS = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetActivityConfigById(i.Id)?.StartFightDuringTime ?? this.nBS; this.Lio(); this.Owt(DangoBrawlDefine_1.EDangoBrawlFightState.Default); this.Og(); this.Ihy(); this.yWe())
+        void 0 !== i && (this.Wim = i; this.AjS = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetActivityConfigById(i.Id)?.StartFightDuringTime ?? this.AjS; this.Lio(); this.Owt(DangoBrawlDefine_1.EDangoBrawlFightState.Default); this.Og(); this.T1y(); this.yWe())
     }
     OnBeforeDestroy()
     {
-        this.fBS();
-        this.CBS();
+        this.HjS();
+        this.jjS();
         this.jyr();
         this.Nmt()
     }
@@ -94,15 +94,15 @@ this.hfv]]
     }
     IsFightBtnInteractive()
     {
-        return this.GrM && !this.OrM
+        return this.nyM && !this.syM
     }
     yWe()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlCostChanged; this.qQv), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlLoseCountChanged; this.mBS)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlCostChanged; this.mXv), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlLoseCountChanged; this.NjS)
     }
     Nmt()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlCostChanged; this.qQv), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlLoseCountChanged; this.mBS)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlCostChanged; this.mXv), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlLoseCountChanged; this.NjS)
     }
     Lio()
     {
@@ -115,33 +115,33 @@ this.hfv]]
         this.$pt?.Clear();
         this.$pt = void 0
     }
-    pBS()
+    $jS()
     {
-        this.PLM || (this.PLM = !0; this.fTM = UE.KismetSystemLibrary.GetFrameCount(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnInputAnyKey; this.gLM), ControllerHolder_1.ControllerHolder.InputDistributeController.BindTouch(InputMappingsDefine_1.touchIdMappings.Touch1; this.uBS))
+        this.$$M || (this.$$M = !0; this.Z5M = UE.KismetSystemLibrary.GetFrameCount(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnInputAnyKey; this.D$M), ControllerHolder_1.ControllerHolder.InputDistributeController.BindTouch(InputMappingsDefine_1.touchIdMappings.Touch1; this.OjS))
     }
-    fBS()
+    HjS()
     {
-        this.PLM && (this.PLM = !1; this.fTM = -1n, EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnInputAnyKey; this.gLM), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindTouch(InputMappingsDefine_1.touchIdMappings.Touch1; this.uBS))
+        this.$$M && (this.$$M = !1; this.Z5M = -1n, EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnInputAnyKey; this.D$M), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindTouch(InputMappingsDefine_1.touchIdMappings.Touch1; this.OjS))
     }
-    _BS()
+    GjS()
     {
         var i;
-        this.ac !== DangoBrawlDefine_1.EDangoBrawlFightState.Matching || (i = LguiEventSystemManager_1.LguiEventSystemManager.GetNowHitComponent(); this.vBS(i)) || this.cBS()
+        this.ac !== DangoBrawlDefine_1.EDangoBrawlFightState.Matching || (i = LguiEventSystemManager_1.LguiEventSystemManager.GetNowHitComponent(); this.WjS(i)) || this.qjS()
     }
-    cBS()
+    qjS()
     {
-        this.ac === DangoBrawlDefine_1.EDangoBrawlFightState.Matching && (this.iBS = !0; this.CBS(); this.tBS = 0; this.Owt(DangoBrawlDefine_1.EDangoBrawlFightState.Default); this.hBS(); this.rBS?.SetResult(void 0))
+        this.ac === DangoBrawlDefine_1.EDangoBrawlFightState.Matching && (this.PjS = !0; this.jjS(); this.LjS = 0; this.Owt(DangoBrawlDefine_1.EDangoBrawlFightState.Default); this.xjS(); this.bjS?.SetResult(void 0))
     }
-    hBS()
+    xjS()
     {
-        var i = this.oBS;
-        this.oBS = void 0, i?.SetResult(void 0)
+        var i = this.DjS;
+        this.DjS = void 0, i?.SetResult(void 0)
     }
-    vBS(i)
+    WjS(i)
     {
         if (void 0 !== i)
         {
-            var e = this.gBS?.GetRootComponent();
+            var e = this.VjS?.GetRootComponent();
             if (void 0 !== e)
             {
                 let t = i;
@@ -157,7 +157,7 @@ this.hfv]]
     Owt(i)
     {
         var t = this.ac;
-        this.ac = i, t !== DangoBrawlDefine_1.EDangoBrawlFightState.Matching && i === DangoBrawlDefine_1.EDangoBrawlFightState.Matching ? (this.pBS(); this.oBS = new CustomPromise_1.CustomPromise; this.$pt?.PlaySequencePurely(DangoBrawlDefine_1.DangoBrawlSeqKey.BaqckpackMatching)) : t === DangoBrawlDefine_1.EDangoBrawlFightState.Matching && i !== DangoBrawlDefine_1.EDangoBrawlFightState.Matching && (this.fBS(); i === DangoBrawlDefine_1.EDangoBrawlFightState.Default) && this.$pt?.PlaySequencePurely(DangoBrawlDefine_1.DangoBrawlSeqKey.BaqckpackReturn);
+        this.ac = i, t !== DangoBrawlDefine_1.EDangoBrawlFightState.Matching && i === DangoBrawlDefine_1.EDangoBrawlFightState.Matching ? (this.$jS(); this.DjS = new CustomPromise_1.CustomPromise; this.$pt?.PlaySequencePurely(DangoBrawlDefine_1.DangoBrawlSeqKey.BaqckpackMatching)) : t === DangoBrawlDefine_1.EDangoBrawlFightState.Matching && i !== DangoBrawlDefine_1.EDangoBrawlFightState.Matching && (this.HjS(); i === DangoBrawlDefine_1.EDangoBrawlFightState.Default) && this.$pt?.PlaySequencePurely(DangoBrawlDefine_1.DangoBrawlSeqKey.BaqckpackReturn);
         this.lfv(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlFightStateModify, i, t)
     }
     lfv()
@@ -195,53 +195,53 @@ this.hfv]]
     }
     SetFightBtnInteractive(i)
     {
-        this.GrM = i;
-        this.yBS()
+        this.nyM = i;
+        this.KjS()
     }
-    yBS()
+    KjS()
     {
-        var i = this.GrM && !this.OrM;
+        var i = this.nyM && !this.syM;
         this.GetSprite(7)?.SetUIActive(!i)
     }
-    async SBS()
+    async QjS()
     {
-        this.CBS();
-        this.tBS = 0;
-        this.iBS = !1;
+        this.jjS();
+        this.LjS = 0;
+        this.PjS = !1;
         this.cfv(0);
         const t = new CustomPromise_1.CustomPromise;
-        this.rBS = t;
-        this.eBS = TickSystem_1.TickSystem.Add(i =>
+        this.bjS = t;
+        this.wjS = TickSystem_1.TickSystem.Add(i =>
         {
-            this.MBS(i, t)
+            this.XjS(i, t)
         }, "DangoBrawlMatchingProgress", 0, !0, 0, !0)?.Id ?? TickSystem_1.TickSystem.InvalidId, await t.Promise;
-        this.rBS = void 0
+        this.bjS = void 0
     }
-    CBS()
+    jjS()
     {
-        this.eBS !== TickSystem_1.TickSystem.InvalidId && (TickSystem_1.TickSystem.Remove(this.eBS); this.eBS = TickSystem_1.TickSystem.InvalidId)
+        this.wjS !== TickSystem_1.TickSystem.InvalidId && (TickSystem_1.TickSystem.Remove(this.wjS); this.wjS = TickSystem_1.TickSystem.InvalidId)
     }
-    Ihy()
+    T1y()
     {
-        this.gBS?.SetSelfInteractive(!0);
+        this.VjS?.SetSelfInteractive(!0);
         var i = ModelManager_1.ModelManager.DangoBrawlModel.GetDataController()?.GetViewCost() ?? 0;
         i = (this.Wim.FightersServerData.GetSelfFighter()?.Cost ?? 0) < i;
-        this.gBS?.SetEnable(!i);
-        this.OrM = i;
-        this.yBS()
+        this.VjS?.SetEnable(!i);
+        this.syM = i;
+        this.KjS()
     }
-    MBS(i, t)
+    XjS(i, t)
     {
-        this.tBS += i;
-        let e = this.tBS / this.nBS;
-        1 <= e ? (e = 1; this.cfv(e); this.CBS(); t.SetResult(void 0)) : this.cfv(e)
+        this.LjS += i;
+        let e = this.LjS / this.AjS;
+        1 <= e ? (e = 1; this.cfv(e); this.jjS(); t.SetResult(void 0)) : this.cfv(e)
     }
-    async dBS(i)
+    async FjS(i)
     {
         var t;
-        this.iBS = !1;
-        this.Owt(DangoBrawlDefine_1.EDangoBrawlFightState.Matching), void 0 !== this.oBS && await this.oBS.Promise;
-        this.iBS || (await Promise.all([this.SBS(), i.LoadEntityResource()]); this.iBS) || (this.Owt(DangoBrawlDefine_1.EDangoBrawlFightState.Enter); t = i.NeedTrashTalk ? DangoBrawlDefine_1.EDangoBrawlFsmState.TrashTalkState : DangoBrawlDefine_1.EDangoBrawlFsmState.FightingState; i.GetBattleFsm()?.ChangeState(t); i.NeedTrashTalk = !1)
+        this.PjS = !1;
+        this.Owt(DangoBrawlDefine_1.EDangoBrawlFightState.Matching), void 0 !== this.DjS && await this.DjS.Promise;
+        this.PjS || (await Promise.all([this.QjS(), i.LoadEntityResource()]); this.PjS) || (this.Owt(DangoBrawlDefine_1.EDangoBrawlFightState.Enter); t = i.NeedTrashTalk ? DangoBrawlDefine_1.EDangoBrawlFsmState.TrashTalkState : DangoBrawlDefine_1.EDangoBrawlFsmState.FightingState; i.GetBattleFsm()?.ChangeState(t); i.NeedTrashTalk = !1)
     }
 }
 exports.DangoBrawlBackpackFight = DangoBrawlBackpackFight;

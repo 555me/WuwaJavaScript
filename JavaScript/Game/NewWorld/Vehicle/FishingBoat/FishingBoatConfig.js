@@ -20,10 +20,10 @@ class FishingBoatConfig extends GongduolaConfig_1.GongduolaConfig
     }
     SetBaseStateMoveConfig(t)
     {
-        var i = this.VehicleEntity?.GetComponent(270);
+        var i = this.VehicleEntity?.GetComponent(272);
         i && (i.TurningForceInputFactor = this.BaseTurningForceForwardFactor; i.MaxForwardThreshold = this.BaseMaxForwardThreshold; i.MaxRightThreshold = this.BaseMaxRightThreshold);
         let s = 1;
-        i = this.VehicleEntity?.GetComponent(190);
+        i = this.VehicleEntity?.GetComponent(191);
         i && (s = i.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.vVn), s /= CharacterAttributeTypes_1.PER_TEN_THOUSAND);
         this.fu_ = this.BaseMaxSpeed * s;
         t.MaxSpeed = this.fu_;

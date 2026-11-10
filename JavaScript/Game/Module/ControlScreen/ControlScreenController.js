@@ -131,7 +131,7 @@ ControlScreenController.OnRoleGoDown = e =>
 ControlScreenController.OnRemoveEntity = (e, n) =>
 {
     var t = n.Entity.GetComponent(0);
-    t?.Valid && t.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Player && ModelManager_1.ModelManager.PlayerInfoModel.GetId() === t.GetPlayerId() && ControlScreenController.Lqt(n)
+    t?.Valid && t.GetEntityType() === Protocol_1.Aki.Protocol.kks.zAS && ModelManager_1.ModelManager.PlayerInfoModel.GetId() === t.GetPlayerId() && ControlScreenController.Lqt(n)
 };
 ControlScreenController.OnCharCameraStateChanged = (e, n) =>
 {

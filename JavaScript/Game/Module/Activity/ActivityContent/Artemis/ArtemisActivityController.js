@@ -26,11 +26,11 @@ class ArtemisActivityController extends ActivityControllerBase_1.ActivityControl
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(15008; this.tef)
+        Net_1.Net.Register(21651; this.tef)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(15008)
+        Net_1.Net.UnRegister(21651)
     }
     OnOpenView(e)
     {}
@@ -54,9 +54,9 @@ class ArtemisActivityController extends ActivityControllerBase_1.ActivityControl
     {
         var e = Protocol_1.Aki.Protocol.XEm.create();
         e.w6n = t.GetCacheActivityId;
-        e.c5n = r, Net_1.Net.Call(15301, e; e =>
+        e.c5n = r, Net_1.Net.Call(26355, e; e =>
         {
-            i && i(void 0 === e || e.fMs !== Protocol_1.Aki.Protocol.Q4n.KRs), e && (e.fMs === Protocol_1.Aki.Protocol.Q4n.KRs ? (t?.SetRewardedIndex(r), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; t.GetCacheActivityId), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnArtemisStateRefresh)) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.fMs, 26895))
+            i && i(void 0 === e || e.fMs !== Protocol_1.Aki.Protocol.Q4n.KRs), e && (e.fMs === Protocol_1.Aki.Protocol.Q4n.KRs ? (t?.SetRewardedIndex(r), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; t.GetCacheActivityId), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnArtemisStateRefresh)) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.fMs, 18649))
         })
     }
 }(exports.ArtemisActivityController = ArtemisActivityController).CurrentDayIndex = 0;

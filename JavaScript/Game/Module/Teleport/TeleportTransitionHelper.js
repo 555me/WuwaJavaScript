@@ -288,7 +288,7 @@ this.TeleportContext.TransitionConfigId], ["Type", o.Type])
         ModelManager_1.ModelManager.GameModeModel.PlayTravelMp4 = !0, await LevelLoadingController_1.LevelLoadingController.WaitOpenLoading(19, 5, void 0, e.Mp4Path, () =>
         {
             var o = Protocol_1.Aki.Protocol.D$_.create();
-            o.x$_ = e.Mp4Path, Net_1.Net.Call(21234, o; o =>
+            o.x$_ = e.Mp4Path, Net_1.Net.Call(16124, o; o =>
             {
                 o && o.Cvs === Protocol_1.Aki.Protocol.Q4n.KRs || Log_1.Log.CheckInfo() && Log_1.Log.Info("TeleportMisc", 46, "传送过渡: 播放CG完成请求失败", ["ErrorCode", o.Cvs]);
                 this.TeleportContext.CgTeleportCompleted?.SetResult(!0)
@@ -353,7 +353,7 @@ this.TeleportContext.TransitionConfigId], ["Type", o.Type])
         ModelManager_1.ModelManager.GameModeModel.PlayTravelMp4 = !0, await LevelLoadingController_1.LevelLoadingController.WaitOpenLoading(19, 5, void 0, e.y5n, () =>
         {
             var o = Protocol_1.Aki.Protocol.D$_.create();
-            o.x$_ = e.y5n, Net_1.Net.Call(21234, o; o =>
+            o.x$_ = e.y5n, Net_1.Net.Call(16124, o; o =>
             {
                 o && o.Cvs === Protocol_1.Aki.Protocol.Q4n.KRs || Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 46, "播放CG完成请求失败", ["ErrorCode", o.Cvs]);
                 this.TeleportContext.CgTeleportCompleted?.SetResult(!0)
@@ -458,7 +458,7 @@ this.TeleportContext.TransitionConfigId], ["Type", o.Type])
                 t.E5n.S5n = o.CenterTextFlow.StateId;
                 break;
             case IAction_1.ETeleportTransitionType.Seamless:
-                if (t.p5n = Protocol_1.Aki.Protocol.p5n.Proto_Seamless, t.R$s = Protocol_1.Aki.Protocol.w$s.create(), t.R$s.ra1 = !!o.IsTeleportInPlace, t.R$s.oa1 = o.TransitionWeatherDaPath, t.R$s.D$s = o.EffectDaPath, t.R$s.A$s = o.LeastTime, t.R$s.U$s = o.EffectExpandTime, t.R$s.P$s = o.EffectCollapseTime, t.R$s.v0u = o.SceneEffectDaPath, t.R$s.ra1 = !!o.IsTeleportInPlace, null != o.IsNormalStreamingLoad && (t.R$s.dRy = o.IsNormalStreamingLoad), o.SeamlessTeleportFinishConfig && ((e = Protocol_1.Aki.Protocol.T0u.create()).S0u = !!o.SeamlessTeleportFinishConfig.IsNotStopScreenEffect; e.hIu = o.SeamlessTeleportFinishConfig.EffectExtraState ?? 0, t.R$s.y0u = e), t.R$s.cta = !!o.FloorSettings, o.FloorSettings && ((e = Protocol_1.Aki.Protocol.Eta.create()).Cta = o.FloorSettings.MaterialPath; e.mta = o.FloorSettings.MeshPath; e.gta = o.FloorSettings.Scale.X ?? 1; e.fta = o.FloorSettings.Scale.Y ?? 1; e.vta = o.FloorSettings.ShowTime; e.pta = o.FloorSettings.DisappearTime, t.R$s.dta = e), o.KeepMovementStates?.length)
+                if (t.p5n = Protocol_1.Aki.Protocol.p5n.Proto_Seamless, t.R$s = Protocol_1.Aki.Protocol.w$s.create(), t.R$s.ra1 = !!o.IsTeleportInPlace, t.R$s.oa1 = o.TransitionWeatherDaPath, t.R$s.D$s = o.EffectDaPath, t.R$s.A$s = o.LeastTime, t.R$s.U$s = o.EffectExpandTime, t.R$s.P$s = o.EffectCollapseTime, t.R$s.v0u = o.SceneEffectDaPath, t.R$s.ra1 = !!o.IsTeleportInPlace, null != o.IsNormalStreamingLoad && (t.R$s.kAy = o.IsNormalStreamingLoad), o.SeamlessTeleportFinishConfig && ((e = Protocol_1.Aki.Protocol.T0u.create()).S0u = !!o.SeamlessTeleportFinishConfig.IsNotStopScreenEffect; e.hIu = o.SeamlessTeleportFinishConfig.EffectExtraState ?? 0, t.R$s.y0u = e), t.R$s.cta = !!o.FloorSettings, o.FloorSettings && ((e = Protocol_1.Aki.Protocol.Eta.create()).Cta = o.FloorSettings.MaterialPath; e.mta = o.FloorSettings.MeshPath; e.gta = o.FloorSettings.Scale.X ?? 1; e.fta = o.FloorSettings.Scale.Y ?? 1; e.vta = o.FloorSettings.ShowTime; e.pta = o.FloorSettings.DisappearTime, t.R$s.dta = e), o.KeepMovementStates?.length)
                 {
                     var a = [];
                     for (const r of o.KeepMovementStates) "Kite" === r && a.push(Protocol_1.Aki.Protocol.xG1.Proto_Kite);

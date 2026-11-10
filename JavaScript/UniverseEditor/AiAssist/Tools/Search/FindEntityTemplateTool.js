@@ -9,7 +9,7 @@ class FindEntityTemplateTool
 {
     constructor(e)
     {
-        this.znS = e;
+        this.KgS = e;
         this.Definition = {
             Name: "find_entity_template",
             Description: "列出实体模板（可按名称/蓝图类型关键字过滤），返回 { TemplateId, Name, BlueprintType, EntityType }；专为 create_entity 准备 TemplateId 与 BlueprintType。",
@@ -42,7 +42,7 @@ class FindEntityTemplateTool
     {
         var t = "string" == typeof e.Keyword ? e.Keyword : void 0;
         e = (0, AiToolUtils_1.clampNumber)(e.MaxResults, 50, 1, 200);
-        t = this.znS.ListEntityTemplatesDetailed(t);
+        t = this.KgS.ListEntityTemplatesDetailed(t);
         i = t.length > e;
         return {
             Success: !0,

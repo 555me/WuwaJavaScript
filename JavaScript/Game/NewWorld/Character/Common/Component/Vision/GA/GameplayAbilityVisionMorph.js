@@ -33,15 +33,15 @@ class GameplayAbilityVisionMorph extends GameplayAbilityVisionBase_1.GameplayAbi
         this.g6c = void 0;
         this.VisionBuffComponent = void 0;
         this.fAr = void 0;
-        this.TSa = void 0;
+        this.VisionMoveComponent = void 0;
         this.VisionSkillComponent = void 0;
-        this.XZo = void 0;
+        this.WaitMorphTagRemoveTask = void 0;
         this.C6c = void 0;
-        this.rta = void 0;
-        this.pAr = !1;
-        this.vAr = !1;
-        this.zZo = !1;
-        this.ZZo = !1
+        this.CharacterHiddenTimer = void 0;
+        this.IsActivating = !1;
+        this.IsMorphing = !1;
+        this.Synchronized = !1;
+        this.PrintLog = !1
     }
     OnCreate()
     {
@@ -52,56 +52,56 @@ class GameplayAbilityVisionMorph extends GameplayAbilityVisionBase_1.GameplayAbi
     }
     OnDestroy()
     {
-        this.eer();
+        this.EndAllTask();
         this.VisionSkillComponent?.OnVisionAbilityDestroy();
         this.C6c?.EndTask()
     }
     OnTick(i)
     {
         var t, s, e;
-        this.zZo && (t = this.VisionActorComponent.ScaledHalfHeight - this.ActorComponent.ScaledHalfHeight, (s = GameplayAbilityVisionMisc_1.tempVector1).DeepCopy(this.VisionActorComponent.ActorLocationProxy); e = GameplayAbilityVisionMisc_1.tempVector2; this.MoveComponent.GravityUp.Multiply(t, e), s.SubtractionEqual(e); this.Wxr(this.ActorComponent.ActorLocationProxy, s) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 29, "变身OnTick过程穿墙，需打断幻象变身技能"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.VisionMorphInterrupt); this.SkillComponent.EndSkill(this.SkillComponent.CurrentSkill?.SkillId ?? 0, "GameplayAbilityVisionMorph.IsHit")) : (this.ActorComponent.SetActorLocationAndRotation(s.ToUeVector(); this.VisionActorComponent.ActorRotation, "GameplayAbilityVisionMorph.OnTick", !1); this.ZZo && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 29, "GameplayAbilityVisionMorph.OnTick设置位置", ["人的位置";
+        this.Synchronized && (t = this.VisionActorComponent.ScaledHalfHeight - this.ActorComponent.ScaledHalfHeight, (s = GameplayAbilityVisionMisc_1.tempVector1).DeepCopy(this.VisionActorComponent.ActorLocationProxy); e = GameplayAbilityVisionMisc_1.tempVector2; this.MoveComponent.GravityUp.Multiply(t, e), s.SubtractionEqual(e); this.Wxr(this.ActorComponent.ActorLocationProxy, s) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 29, "变身OnTick过程穿墙，需打断幻象变身技能"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.VisionMorphInterrupt); this.SkillComponent.EndSkill(this.SkillComponent.CurrentSkill?.SkillId ?? 0, "GameplayAbilityVisionMorph.IsHit")) : (this.ActorComponent.SetActorLocationAndRotation(s.ToUeVector(); this.VisionActorComponent.ActorRotation, "GameplayAbilityVisionMorph.OnTick", !1); this.PrintLog && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 29, "GameplayAbilityVisionMorph.OnTick设置位置", ["人的位置";
 this.ActorComponent.ActorLocationProxy], ["幻象的位置";
-this.VisionActorComponent.ActorLocationProxy]); this.ZZo = !1)))
+this.VisionActorComponent.ActorLocationProxy]); this.PrintLog = !1)))
     }
     OnActivateAbility()
     {
-        return !(this.pAr || !this.AU() || (this.pAr = !0; this.VisionData.空中能否释放 || this.SkillComponent.PlaySkillMontage(0, "", 0); this.aZo(!1); this.GameplayTagComponent.AddTag(GameplayAbilityVisionMisc_1.invincibleTag); this.BuffComponent.RemoveBuff(GameplayAbilityVisionMisc_1.ROLE_DODGE_FORBID_BUFF_ID, -1, "幻象变身技能激活时移除角色禁止闪避的Buff"); this.CueComponent.AddCue(GameplayAbilityVisionMisc_1.ROLE_HIDE_CUE_ID,
+        return !(this.IsActivating || !this.Init() || (this.IsActivating = !0; this.VisionData.空中能否释放 || this.SkillComponent.PlaySkillMontage(0, "", 0); this.SetCollision(!1); this.GameplayTagComponent.AddTag(GameplayAbilityVisionMisc_1.invincibleTag); this.BuffComponent.RemoveBuff(GameplayAbilityVisionMisc_1.ROLE_DODGE_FORBID_BUFF_ID, -1, "幻象变身技能激活时移除角色禁止闪避的Buff"); this.CueComponent.AddCue(GameplayAbilityVisionMisc_1.ROLE_HIDE_CUE_ID,
         {
             Sync: !0,
             Instant: !0
-        }); this.rta = TimerSystem_1.TimerSystem.Delay(() =>
+        }); this.CharacterHiddenTimer = TimerSystem_1.TimerSystem.Delay(() =>
         {
-            this.ier(!0)
-        }, GameplayAbilityVisionMisc_1.CHARACTER_HIDDEN_DELAY * (ModelManager_1.ModelManager.CharacterModel?.SelfCenteredTimeDilation ?? 1)); this.oer(), 0))
+            this.SetCharacterHidden(!0)
+        }, GameplayAbilityVisionMisc_1.CHARACTER_HIDDEN_DELAY * (ModelManager_1.ModelManager.CharacterModel?.SelfCenteredTimeDilation ?? 1)); this.MorphBegin(), 0))
     }
     OnEndAbility()
     {
-        return this.pAr && (this.pAr = !1; this.ner(!1); this.GameplayTagComponent.RemoveTag(GameplayAbilityVisionMisc_1.invincibleTag); this.GameplayTagComponent.RemoveTag(GameplayAbilityVisionMisc_1.morphTag)), !0
+        return this.IsActivating && (this.IsActivating = !1; this.MorphEnd(!1); this.GameplayTagComponent.RemoveTag(GameplayAbilityVisionMisc_1.invincibleTag); this.GameplayTagComponent.RemoveTag(GameplayAbilityVisionMisc_1.morphTag)), !0
     }
     HandlePress(i, t)
     {
         return !!this.VisionSkillComponent && this.VisionSkillComponent.HandlePress(i, t)
     }
-    AU()
+    Init()
     {
-        return this.PreInit(), !!this.VisionEntity.IsInit && !(this.NeedNoActive() && this.VisionEntity.Entity.Active || (this.NeedNoAi() && this.VisionEntity.Entity.GetComponent(53)?.IsEnabled() ? (CombatLog_1.CombatLog.Error("Skill"; this.VisionEntity.Entity, "变身幻象不能配置AI，请检查一下AI配置"), 1) : (this.VisionActorComponent = this.VisionEntity.Entity.GetComponent(3); this.g6c = this.VisionEntity.Entity.GetComponent(225); this.VisionBuffComponent = this.VisionEntity.Entity.GetComponent(192); this.fAr = this.VisionEntity.Entity.GetComponent(23); this.TSa = this.VisionEntity.Entity.GetComponent(196); this.VisionSkillComponent = this.VisionEntity.Entity.GetComponent(47); this.VisionSkillComponent.InitVisionSkill(this.EntityHandle, !0), 0)))
+        return this.PreInit(), !(!this.VisionEntity || !this.VisionEntity.IsInit || this.NeedNoActive() && this.VisionEntity.Entity.Active || (this.NeedNoAi() && this.VisionEntity.Entity.GetComponent(54)?.IsEnabled() ? (CombatLog_1.CombatLog.Error("Skill"; this.VisionEntity.Entity, "变身幻象不能配置AI，请检查一下AI配置"), 1) : (this.VisionActorComponent = this.VisionEntity.Entity.GetComponent(3); this.g6c = this.VisionEntity.Entity.GetComponent(227); this.VisionBuffComponent = this.VisionEntity.Entity.GetComponent(193); this.fAr = this.VisionEntity.Entity.GetComponent(23); this.VisionMoveComponent = this.VisionEntity.Entity.GetComponent(197); this.VisionSkillComponent = this.VisionEntity.Entity.GetComponent(48); this.VisionSkillComponent.InitVisionSkill(this.EntityHandle, !0; this.GetCheckVisionType()), 0)))
     }
-    aZo(i; t = this.VisionEntity)
+    SetCollision(i; t = this.VisionEntity)
     {
         t = t?.Entity?.GetComponent(3);
         t && (CollisionUtils_1.CollisionUtils.SetCollisionResponseToPawn(t.Actor.CapsuleComponent, 2, i ? 2 : 0), t.Actor.CapsuleComponent.IgnoreActorWhenMoving(this.ActorComponent.Actor, !i); this.ActorComponent.Actor.CapsuleComponent.IgnoreActorWhenMoving(t.Actor, !i))
     }
-    oer()
+    MorphBegin()
     {
-        this.vAr = !0;
-        this.TSa.SetForceSpeed(Vector_1.Vector.ZeroVectorProxy);
+        this.IsMorphing = !0;
+        this.VisionMoveComponent.SetForceSpeed(Vector_1.Vector.ZeroVectorProxy);
         this.SetVisionEnable(!0);
         var i = GameplayAbilityVisionMisc_1.tempVector1;
-        i = (this.MoveComponent.GravityUp.Multiply(this.VisionActorComponent.ScaledHalfHeight - this.ActorComponent.ScaledHalfHeight, i); this.VisionActorComponent.SetActorLocationAndRotation(this.ActorComponent.ActorLocation.op_Addition(i.ToUeVector()); this.ActorComponent.ActorRotation, "幻象变身出现位置", !1); this.ZZo = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 29, "GameplayAbilityVisionMorph.MorphBegin设置位置", ["人的位置";
+        i = (this.MoveComponent.GravityUp.Multiply(this.VisionActorComponent.ScaledHalfHeight - this.ActorComponent.ScaledHalfHeight, i); this.VisionActorComponent.SetActorLocationAndRotation(this.ActorComponent.ActorLocation.op_Addition(i.ToUeVector()); this.ActorComponent.ActorRotation, "幻象变身出现位置", !1); this.PrintLog = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 29, "GameplayAbilityVisionMorph.MorphBegin设置位置", ["人的位置";
 this.ActorComponent.ActorLocationProxy], ["幻象的位置";
-this.VisionActorComponent.ActorLocationProxy]); this.zZo = !0; this.GameplayTagComponent.AddTag(GameplayAbilityVisionMisc_1.morphTag); this.XZo || (this.XZo = this.GameplayTagComponent.ListenForTagAddOrRemove(GameplayAbilityVisionMisc_1.morphTag, (i, t) =>
+this.VisionActorComponent.ActorLocationProxy]); this.Synchronized = !0; this.GameplayTagComponent.AddTag(GameplayAbilityVisionMisc_1.morphTag); this.WaitMorphTagRemoveTask || (this.WaitMorphTagRemoveTask = this.GameplayTagComponent.ListenForTagAddOrRemove(GameplayAbilityVisionMisc_1.morphTag, (i, t) =>
         {
-            t || this.ner(!0)
+            t || this.MorphEnd(!0)
         })); this.VisionBuffComponent.AddBuff(GameplayAbilityVisionMisc_1.VISION_APPEAR_BUFF_ID,
         {
             InstigatorId: this.VisionBuffComponent.CreatureDataId,
@@ -116,16 +116,16 @@ this.VisionActorComponent.ActorLocationProxy]); this.zZo = !0; this.GameplayTagC
         }); this.SkillComponent.SkillTarget = this.VisionSkillComponent.SkillTarget; this.SkillComponent.SkillTargetSocket = this.VisionSkillComponent.SkillTargetSocket), RoleAudioController_1.RoleAudioController.PlayRoleAudio(this.Entity, 2001), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.VisionMorphBegin; this.VisionEntity; this.EntityHandle), EventSystem_1.EventSystem.EmitWithTargets([this.EntityHandle.Entity;
 this.VisionEntity.Entity], EventDefine_1.EEventName.VisionMorphBegin; this.VisionEntity; this.EntityHandle)
     }
-    ner(i)
+    MorphEnd(i)
     {
         var t, s;
-        this.vAr && (this.vAr = !1; this.eer(); this.NZo(); this.ier(!1); this.MoveComponent.SetForceSpeed(Vector_1.Vector.ZeroVectorProxy); t = this.rer(); s = () =>
+        this.IsMorphing && (this.IsMorphing = !1; this.EndAllTask(); this.PlayEndEffect(); this.SetCharacterHidden(!1); this.MoveComponent.SetForceSpeed(Vector_1.Vector.ZeroVectorProxy); t = this.FixMovementMode(); s = () =>
         {
             this.SkillComponent.EndSkill(this.SkillComponent.CurrentSkill?.SkillId ?? 0, "GameplayAbilityVisionMorph.MorphEnd")
         }, i && t ? this.SkillComponent.PlaySkillMontage(1, "", 0, s) : s(); this.VisionSkillComponent.OnMorphEnd(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.VisionMorphEnd; this.EntityHandle; this.VisionEntity), EventSystem_1.EventSystem.EmitWithTargets([this.EntityHandle.Entity;
 this.VisionEntity.Entity], EventDefine_1.EEventName.VisionMorphEnd; this.EntityHandle; this.VisionEntity))
     }
-    ier(i)
+    SetCharacterHidden(i)
     {
         i || (this.CueComponent.AddCue(GameplayAbilityVisionMisc_1.ROLE_APPEAR_CUE_ID,
         {
@@ -133,13 +133,13 @@ this.VisionEntity.Entity], EventDefine_1.EEventName.VisionMorphEnd; this.EntityH
             Instant: !0
         }), MathUtils_1.MathUtils.LookRotationUpFirst(this.ActorComponent.ActorForwardProxy; this.MoveComponent.GravityUp, GameplayAbilityVisionMisc_1.tempRotator); this.ActorComponent.SetActorRotation(GameplayAbilityVisionMisc_1.tempRotator.ToUeRotator(), "GameplayAbilityVisionMorph.SetCharacterHidden")), ControllerHolder_1.ControllerHolder.CreatureController.SetActorVisible(this.Entity, !i, !0, !0, "幻象变身技能隐藏角色", !0)
     }
-    eer()
+    EndAllTask()
     {
-        this.zZo = !1;
-        this.XZo && (this.XZo.EndTask(); this.XZo = void 0);
-        this.rta && TimerSystem_1.TimerSystem.Has(this.rta) && (TimerSystem_1.TimerSystem.Remove(this.rta); this.rta = void 0)
+        this.Synchronized = !1;
+        this.WaitMorphTagRemoveTask && (this.WaitMorphTagRemoveTask.EndTask(); this.WaitMorphTagRemoveTask = void 0);
+        this.CharacterHiddenTimer && TimerSystem_1.TimerSystem.Has(this.CharacterHiddenTimer) && (TimerSystem_1.TimerSystem.Remove(this.CharacterHiddenTimer); this.CharacterHiddenTimer = void 0)
     }
-    rer()
+    FixMovementMode()
     {
         var i = SkillUtils_1.SkillUtils.GetStaticLineTrace();
         t = this.ActorComponent.ActorLocationProxy;
@@ -148,7 +148,7 @@ this.VisionEntity.Entity], EventDefine_1.EEventName.VisionMorphEnd; this.EntityH
         s = (this.MoveComponent.GravityDirect.Multiply(s, e), e.AdditionEqual(t), TraceElementCommon_1.TraceElementCommon.SetStartLocation(i, t), TraceElementCommon_1.TraceElementCommon.SetEndLocation(i, e), TraceElementCommon_1.TraceElementCommon.LineTrace(i, "GameplayAbilityVisionMorph.FixMovementMode"));
         return s && i.HitResult.bBlockingHit
     }
-    NZo()
+    PlayEndEffect()
     {
         const i = this.VisionEntity;
         t = this.fAr;
@@ -181,7 +181,7 @@ this.VisionEntity.Entity], EventDefine_1.EEventName.VisionMorphEnd; this.EntityH
     }
     iba(i, t, s)
     {
-        this.pAr && this.GameplayTagComponent.RemoveTag(GameplayAbilityVisionMisc_1.invincibleTag), t?.Valid && (BulletController_1.BulletController.CreateBulletCustomTarget(t.Entity, GameplayAbilityVisionMisc_1.VISION_END_BULLET, void 0), s?.RemoveCueByHandle(i); this.SetVisionEnable(!1, t); this.aZo(!0, t))
+        this.IsActivating && this.GameplayTagComponent.RemoveTag(GameplayAbilityVisionMisc_1.invincibleTag), t?.Valid && (this.NeedPlayHuluBullet() && BulletController_1.BulletController.CreateBulletCustomTarget(t.Entity, GameplayAbilityVisionMisc_1.VISION_END_BULLET, void 0), s?.RemoveCueByHandle(i); this.SetVisionEnable(!1, t); this.SetCollision(!0, t))
     }
     SetVisionEnable(i; t = this.VisionEntity)
     {
@@ -195,10 +195,30 @@ this.VisionEntity.Entity], EventDefine_1.EEventName.VisionMorphEnd; this.EntityH
     {
         return !0
     }
+    NeedPlayHuluBullet()
+    {
+        return !0
+    }
     PreInit()
     {
         this.VisionEntity = PhantomUtil_1.PhantomUtil.GetSummonedEntity(this.VisionComponent.Entity, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantVision);
         this.VisionData = PhantomUtil_1.PhantomUtil.GetVisionData(this.VisionComponent.GetVisionId())
+    }
+    GetCheckVisionType()
+    {
+        return 0
+    }
+    CanInterruptMorph()
+    {
+        return !1
+    }
+    get IsMorphActivating()
+    {
+        return this.IsActivating
+    }
+    InterruptMorph()
+    {
+        this.VisionComponent.Entity.GetComponent(45)?.EndSkill(GameplayAbilityVisionMisc_1.VISION_MORPH_SKILL_ID, "GameplayAbilityVisionMorph.InterruptMorph")
     }
 }
 exports.GameplayAbilityVisionMorph = GameplayAbilityVisionMorph;

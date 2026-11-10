@@ -46,7 +46,7 @@ class TsInteractionUtils
     static HandleInteractionOptionNew(t, n)
     {
         if (this.q_i) n.OnInteractActionEnd && n.OnInteractActionEnd(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 37, "当前正在等待交互协议返回，无法继续发送交互请求");
-        else switch (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DynamicInteractServerResponse, t.Guid), 3 !== t.OptionType && Global_1.Global.BaseCharacter.CharacterActorComponent?.Entity?.GetComponent(76)?.CollectSampleAndSend(!0), t.DelayRemove ? 3 : t.OptionType)
+        else switch (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DynamicInteractServerResponse, t.Guid), 3 !== t.OptionType && Global_1.Global.BaseCharacter.CharacterActorComponent?.Entity?.GetComponent(77)?.CollectSampleAndSend(!0), t.DelayRemove ? 3 : t.OptionType)
         {
             case 0:
                 this.q_i = !0, n.HandleInteractRequest();
@@ -168,7 +168,7 @@ this.WaitOpenViewName]), !1;
                 t = ModelManager_1.ModelManager.CreatureModel.GetEntity(o);
                 if (t)
                 {
-                    t = t.Entity.GetComponent(217);
+                    t = t.Entity.GetComponent(219);
                     if (t)
                     {
                         t = t.GetInteractController();
@@ -256,6 +256,10 @@ i.GetPbDataId()], ["OptionIndex", r], ["CurDungeonId", o], ["TargetDungeonId", _
                     if (n?.HasExactTag(1325052483)) return r = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("InteractProhibitTips_Motor"), ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByItsType(9, void 0, void 0, [r]), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 94, "选项被锁定，不允许交互", ["OptionLockType", o], ["optionInstanceId", e]), !0
             }
         return !1
+    }
+    static IsScreenPositionInDetectShape(e, t, n, i)
+    {
+        return "Circle" !== i.Type || (i = Math.min(t, n) / 2 * i.RadiusRatio, (t = e.X - t / 2) * t + (t = e.Y - n / 2) * t <= i * i)
     }
 }
 exports.TsInteractionUtils = TsInteractionUtils, (_a = TsInteractionUtils).k_i = void 0;

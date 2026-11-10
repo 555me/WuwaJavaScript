@@ -11,18 +11,18 @@ class MotorcycleHookDetectRestriction
 {
     constructor(e)
     {
-        this.p0y = e;
-        this.v0y = !1;
-        this.y0y = new Set;
-        this.S0y = new Set(motorcycleHookSkillIdToType.values())
+        this.JSy = e;
+        this.ZSy = !1;
+        this.eMy = new Set;
+        this.tMy = new Set(motorcycleHookSkillIdToType.values())
     }
     SetDisabled(e, t)
     {
-        return this.v0y !== e && ((this.v0y = e) && this.M0y(t), Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 80, "[MotorcycleHookDetectRestriction] 设置钩锁探测禁用状态", ["Disabled", e], ["Reason", t]), !0)
+        return this.ZSy !== e && ((this.ZSy = e) && this.iMy(t), Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 80, "[MotorcycleHookDetectRestriction] 设置钩锁探测禁用状态", ["Disabled", e], ["Reason", t]), !0)
     }
     IsDisabled()
     {
-        return this.v0y || this.E0y()
+        return this.ZSy || this.rMy()
     }
     CanHandleSkillId(e)
     {
@@ -31,37 +31,37 @@ class MotorcycleHookDetectRestriction
     SetDisabledBySkillId(e, t, o)
     {
         var i = motorcycleHookSkillIdToType.get(e);
-        return i ? this.y0y.has(e) !== t && (t ? (this.y0y.add(e); this.S0y.delete(i); this.IsDisabled() ? this.M0y(o) : this.I0y(i, o)) : (this.y0y.delete(e); this.S0y.add(i)), Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 80, "[MotorcycleHookDetectRestriction] 设置技能钩锁探测禁用状态", ["SkillId", e], ["HookType", i], ["Disabled", t], ["AllDisabled";
-this.E0y()], ["Reason", o]), !0) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 80, "[MotorcycleHookDetectRestriction] 设置技能钩锁探测禁用状态失败, 技能Id未映射钩锁类型", ["SkillId", e], ["Disabled", t], ["Reason", o]), !1)
+        return i ? this.eMy.has(e) !== t && (t ? (this.eMy.add(e); this.tMy.delete(i); this.IsDisabled() ? this.iMy(o) : this.oMy(i, o)) : (this.eMy.delete(e); this.tMy.add(i)), Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 80, "[MotorcycleHookDetectRestriction] 设置技能钩锁探测禁用状态", ["SkillId", e], ["HookType", i], ["Disabled", t], ["AllDisabled";
+this.rMy()], ["Reason", o]), !0) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 80, "[MotorcycleHookDetectRestriction] 设置技能钩锁探测禁用状态失败, 技能Id未映射钩锁类型", ["SkillId", e], ["Disabled", t], ["Reason", o]), !1)
     }
     ClearSkillIdRestrictions(e)
     {
-        if (0 === this.y0y.size) return !1;
-        this.y0y.clear();
-        for (const t of motorcycleHookSkillIdToType.values()) this.S0y.add(t);
+        if (0 === this.eMy.size) return !1;
+        this.eMy.clear();
+        for (const t of motorcycleHookSkillIdToType.values()) this.tMy.add(t);
         return Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 80, "[MotorcycleHookDetectRestriction] 清空局部钩锁探测屏蔽", ["Reason", e]), !0
     }
     GetEnabledTypes()
     {
-        return this.S0y
+        return this.tMy
     }
     IsTypeDisabled(e)
     {
-        return !this.S0y.has(e)
+        return !this.tMy.has(e)
     }
-    E0y()
+    rMy()
     {
         for (const e of exports.motorcycleHookSkillIds)
-            if (!this.y0y.has(e)) return !1;
+            if (!this.eMy.has(e)) return !1;
         return !0
     }
-    M0y(e)
+    iMy(e)
     {
-        this.p0y()?.ClearDetectedTarget(e)
+        this.JSy()?.ClearDetectedTarget(e)
     }
-    I0y(e, t)
+    oMy(e, t)
     {
-        var o = this.p0y();
+        var o = this.JSy();
         (o?.FocusTarget)?.GetHookInteractType() === e && o?.ClearDetectedTarget(t)
     }
 }

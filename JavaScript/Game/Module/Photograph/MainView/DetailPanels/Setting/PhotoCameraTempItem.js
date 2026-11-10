@@ -15,9 +15,9 @@ class PhotoCameraTempItem extends GridProxyAbstract_1.GridProxyAbstract
         this.OnTemplateClick = t =>
         {};
         this.yil = void 0;
-        this.GIM = t =>
+        this.NVM = t =>
         {
-            this.OIM()
+            this.VVM()
         };
         this.sui = t =>
         {
@@ -37,14 +37,14 @@ this.sui]]
     OnStart()
     {
         this.GetExtendToggle(0).bLockStateOnSelect = !0;
-        this.yil.OnSwitchingModeChanged.add(this.GIM);
-        this.OIM()
+        this.yil.OnSwitchingModeChanged.add(this.NVM);
+        this.VVM()
     }
     OnBeforeDestroy()
     {
-        this.yil.OnSwitchingModeChanged.delete(this.GIM)
+        this.yil.OnSwitchingModeChanged.delete(this.NVM)
     }
-    OIM()
+    VVM()
     {
         this.GetExtendToggle(0)?.SetSelfInteractive(!this.yil.IsSwitchingMode)
     }

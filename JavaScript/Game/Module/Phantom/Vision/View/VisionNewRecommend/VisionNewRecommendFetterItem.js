@@ -40,9 +40,9 @@ this.N8e]]
     Refresh(e, t, r)
     {
         this.Mli.RefreshByData(e.BuildFetterItemDataList());
-        this.sty(e.GetUsageText())
+        this.Iiy(e.GetUsageText())
     }
-    sty(e)
+    Iiy(e)
     {
         this.GetText(2)?.SetText(e)
     }

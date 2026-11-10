@@ -74,7 +74,7 @@ this.ActionInfo.ActionId]); e = !0);
         else
         {
             var i = o.GetComponent(0).GetPbEntityInitData();
-            l = o.GetComponent(150);
+            l = o.GetComponent(151);
             let e = !1;
             n && i && (n = (0, IComponent_1.getComponent)(i?.ComponentsData, "SceneItemLifeCycleComponent"); e = Boolean(l && n?.DestroyStageConfig.PerformDuration)), e ? (r.set(t, l.StateTagId), LevelGeneralCommons_1.LevelGeneralCommons.ChangeToDestroyState(t), l.HandleDestroyState()) : ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(o, !1, "FlowActionSetEntityVisible.OnEntityReady")
         }

@@ -16,10 +16,12 @@ class TsTaskPlayBubble extends TsTaskAbortImmediatelyBase_1.default
         this.FlowListName = "";
         this.FlowId = 0;
         this.StateId = 0;
+        this.IsRangeFollowEntity = !1;
         this.IsInitTsVariables = !1;
         this.TsFlowListName = "";
         this.TsFlowId = 0;
-        this.TsStateId = 0
+        this.TsStateId = 0;
+        this.TsIsRangeFollowEntity = !1
     }
     Constructor()
     {
@@ -27,11 +29,12 @@ class TsTaskPlayBubble extends TsTaskAbortImmediatelyBase_1.default
         this.IsInitTsVariables = !1;
         this.TsFlowListName = "";
         this.TsFlowId = 0;
-        this.TsStateId = 0
+        this.TsStateId = 0;
+        this.TsIsRangeFollowEntity = !1
     }
     InitTsVariables()
     {
-        this.IsInitTsVariables && !GlobalData_1.GlobalData.IsPlayInEditor || (this.IsInitTsVariables = !0; this.TsFlowListName = this.FlowListName; this.TsFlowId = this.FlowId; this.TsStateId = this.StateId)
+        this.IsInitTsVariables && !GlobalData_1.GlobalData.IsPlayInEditor || (this.IsInitTsVariables = !0; this.TsFlowListName = this.FlowListName; this.TsFlowId = this.FlowId; this.TsStateId = this.StateId; this.TsIsRangeFollowEntity = this.IsRangeFollowEntity)
     }
     ReceiveExecuteAI(e, t)
     {
@@ -46,12 +49,12 @@ class TsTaskPlayBubble extends TsTaskAbortImmediatelyBase_1.default
                         FlowId: this.TsFlowId,
                         StateId: this.TsStateId
                     };
-                    const r = e.GetAiComp();
-                    if (r)
+                    const i = e.GetAiComp();
+                    if (i)
                     {
                         s = s.CreatureData.GetCreatureDataId();
-                        const i = this.CreateCharacterFlowData(s, o);
-                        i.Callback = () => r.RemoveBehaviorTreeBubble(i), r.AddBehaviorTreeBubble(i)
+                        const r = this.CreateCharacterFlowData(s, o);
+                        r.Callback = () => i.RemoveBehaviorTreeBubble(r), i.AddBehaviorTreeBubble(r)
                     }
                 }
                 else Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 51, "[TsTaskPlayBubble]无效的ActorComp", ["Type";
@@ -70,6 +73,7 @@ e.GetClass().GetName()]);
             EntityIds: [],
             Flow: t,
             WaitTime: 0,
+            IsRangeFollowEntity: this.TsIsRangeFollowEntity,
             RedDot: !1
         };
         o = new DynamicFlowController_1.DynamicFlowActorInfo;

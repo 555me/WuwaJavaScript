@@ -103,7 +103,7 @@ class MoveCheckInfo
 
 function checkObstacleDetectionTypeMatch(t, e)
 {
-    if (e === Protocol_1.Aki.Protocol.kks.Proto_Player) return t.MatchPlayer;
+    if (e === Protocol_1.Aki.Protocol.kks.zAS) return t.MatchPlayer;
     t = t.MatchTargetType;
     if (!t || !t.EntityLogicTypes.length) return !0;
     for (const o of t.EntityLogicTypes)
@@ -112,7 +112,7 @@ function checkObstacleDetectionTypeMatch(t, e)
         switch (o)
         {
             case ICommon_1.EEntityLogic.Npc:
-                t = e === Protocol_1.Aki.Protocol.kks.Proto_Npc;
+                t = e === Protocol_1.Aki.Protocol.kks.sDS;
                 break;
             case ICommon_1.EEntityLogic.Monster:
                 t = e === Protocol_1.Aki.Protocol.kks.Proto_Monster;

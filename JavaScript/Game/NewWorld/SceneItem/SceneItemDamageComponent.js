@@ -53,7 +53,7 @@ e.GetPbDataId()]), !0
     }
     OnStart()
     {
-        return this.Xln = this.Entity.GetComponent(172);
+        return this.Xln = this.Entity.GetComponent(173);
         this.Xln.RegisterComponent(this; this.Lo);
         this.$dn = e =>
         {
@@ -99,6 +99,6 @@ this.Entity.Valid]), LevelGamePlayController_1.LevelGamePlayController.ThrowDama
         return this.Lo?.HitBullet?.Type === IComponent_1.EHitBulletType.PlayerOrThrenodianAttack
     }
 };
-SceneItemDamageComponent = SceneItemDamageComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(165)], SceneItemDamageComponent);
+SceneItemDamageComponent = SceneItemDamageComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(166)], SceneItemDamageComponent);
 exports.SceneItemDamageComponent = SceneItemDamageComponent;
 //# sourceMappingURL=SceneItemDamageComponent.js.map

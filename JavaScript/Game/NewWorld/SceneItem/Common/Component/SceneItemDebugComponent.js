@@ -20,9 +20,9 @@ let SceneItemDebugComponent = class SceneItemDebugComponent extends EntityCompon
 {
     GetTagDebugStrings()
     {
-        return this.Entity.GetComponent(216).GetTagDebugStrings()
+        return this.Entity.GetComponent(218).GetTagDebugStrings()
     }
 };
-SceneItemDebugComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(143)], SceneItemDebugComponent);
+SceneItemDebugComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(144)], SceneItemDebugComponent);
 exports.SceneItemDebugComponent = SceneItemDebugComponent;
 //# sourceMappingURL=SceneItemDebugComponent.js.map

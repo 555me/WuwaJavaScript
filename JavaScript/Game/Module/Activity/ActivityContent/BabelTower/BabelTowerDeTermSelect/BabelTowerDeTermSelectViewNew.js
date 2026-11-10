@@ -29,7 +29,7 @@ class BabelTowerDeTermSelectViewNew extends UiViewBase_1.UiViewBase
         this.o60 = void 0;
         this.n60 = void 0;
         this.s60 = !1;
-        this.RhS = !1;
+        this.G0S = !1;
         this.f$v = new Map;
         this.ovc = () =>
         {
@@ -85,7 +85,7 @@ class BabelTowerDeTermSelectViewNew extends UiViewBase_1.UiViewBase
         };
         this.spv = () =>
         {
-            this.s60 ? this.xFv() : (this.dry(!1); this.CloseMe())
+            this.s60 ? this.xFv() : (this.Uoy(!1); this.CloseMe())
         };
         this.kFv = () =>
         {
@@ -100,7 +100,7 @@ class BabelTowerDeTermSelectViewNew extends UiViewBase_1.UiViewBase
         this.GFv = () =>
         {
             this.UiViewSequence.RemoveSequenceFinishEvent("Switch_Out"; this.GFv);
-            this.RhS = !1;
+            this.G0S = !1;
             this.s60 = !1;
             var t = this.OpenParam;
             t = ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerLevelConfig(t)?.IsDifficult ?? !1;
@@ -124,7 +124,7 @@ class BabelTowerDeTermSelectViewNew extends UiViewBase_1.UiViewBase
                 this.r60?.RefreshBuffList()
             }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t)
         };
-        this.dry = t =>
+        this.Uoy = t =>
         {
             var i = ModelManager_1.ModelManager.BabelTowerModel.GetSelectedDeTermList();
             e = ModelManager_1.ModelManager.BabelTowerModel.GetCurrentDeTermStar();
@@ -146,8 +146,8 @@ class BabelTowerDeTermSelectViewNew extends UiViewBase_1.UiViewBase
             i = this.OpenParam;
             t < ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerLevelConfig(i).PassStar ? ((t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(277)).FunctionMap.set(2, () =>
             {
-                this.dry(!0)
-            }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t)) : this.dry(!0)
+                this.Uoy(!0)
+            }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t)) : this.Uoy(!0)
         }
     }
     OnRegisterComponent()
@@ -295,7 +295,7 @@ this.Ud_]]
     }
     xFv()
     {
-        this.RhS || (this.RhS = !0; this.p$v(); this.n60?.ClearSelectionWithoutCallback(); this.r60?.RefreshBuffList(); this.o60?.RefreshBuffList(); this.o60?.RefreshStarNum(); this.GetItem(5)?.SetUIActive(!0); this.o60?.SetQuickSelectPanelVisible(!1); this.o60?.SetQuickSelectComponentsOpacity(-1); this.GetItem(6)?.SetUIActive(!1); this.UiViewSequence.RemoveSequenceFinishEvent("Switch_Out"; this.GFv); this.UiViewSequence.RemoveSequenceFinishEvent("Switch_Out"; this.qFv); this.UiViewSequence.StopSequenceByKey("Switch_In", !0, !0); this.PlayOrReplaySequence("Switch_Out"); this.UiViewSequence.AddSequenceFinishEvent("Switch_Out"; this.GFv, !0))
+        this.G0S || (this.G0S = !0; this.p$v(); this.n60?.ClearSelectionWithoutCallback(); this.r60?.RefreshBuffList(); this.o60?.RefreshBuffList(); this.o60?.RefreshStarNum(); this.GetItem(5)?.SetUIActive(!0); this.o60?.SetQuickSelectPanelVisible(!1); this.o60?.SetQuickSelectComponentsOpacity(-1); this.GetItem(6)?.SetUIActive(!1); this.UiViewSequence.RemoveSequenceFinishEvent("Switch_Out"; this.GFv); this.UiViewSequence.RemoveSequenceFinishEvent("Switch_Out"; this.qFv); this.UiViewSequence.StopSequenceByKey("Switch_In", !0, !0); this.PlayOrReplaySequence("Switch_Out"); this.UiViewSequence.AddSequenceFinishEvent("Switch_Out"; this.GFv, !0))
     }
     d60()
     {

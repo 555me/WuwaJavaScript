@@ -55,7 +55,7 @@ class GameplayCueTargetEffect extends GameplayCueEffect_1.GameplayCueEffect
         t = "";
         var r = this.EntityHandle.Entity?.GetComponent(36);
         i = this.EntityHandle.Entity?.GetComponent(3);
-        return r && i?.IsAutonomousProxy ? (e = r.GetCurrentTarget(); t = r.GetCurrentTargetSocketName()) : (i = this.EntityHandle.Entity?.GetComponent(45)) && (e = i.SkillTarget; t = i.SkillTargetSocket),
+        return r && i?.IsAutonomousProxy ? (e = r.GetCurrentTarget(); t = r.GetCurrentTargetSocketName()) : (i = this.EntityHandle.Entity?.GetComponent(46)) && (e = i.SkillTarget; t = i.SkillTargetSocket),
         {
             Target: e,
             TargetSocket: t
@@ -65,7 +65,7 @@ class GameplayCueTargetEffect extends GameplayCueEffect_1.GameplayCueEffect
     {
         let e = void 0;
         t = "";
-        var r = this.EntityHandle.Entity?.GetComponent(45);
+        var r = this.EntityHandle.Entity?.GetComponent(46);
         return r && (e = r.SkillTarget; t = r.SkillTargetSocket),
         {
             Target: e,

@@ -136,7 +136,7 @@ let VehicleMoveComponent = class VehicleMoveComponent extends EntityComponent_1.
     }
     OnStart()
     {
-        if (this.ActorComp = this.Entity.GetComponent(255); this.AnimComp = this.Entity.GetComponent(256); this.TagComponent = this.Entity.GetComponent(225); this.AudioComp = this.Entity.GetComponent(264); this.InitCreatureProperty(); this.UeMovementMgrComp = this.Entity.GetComponent(268); this.UeMovementDisableHandle = this.UeMovementMgrComp.Disable("载具出生时默认关闭移动组件"); this.VehicleMovement = this.ActorComp.Actor.GetComponentByClass(UE.KuroVehicleMovementComponent.StaticClass()), !this.VehicleMovement) return !1;
+        if (this.ActorComp = this.Entity.GetComponent(257); this.AnimComp = this.Entity.GetComponent(258); this.TagComponent = this.Entity.GetComponent(227); this.AudioComp = this.Entity.GetComponent(266); this.InitCreatureProperty(); this.UeMovementMgrComp = this.Entity.GetComponent(270); this.UeMovementDisableHandle = this.UeMovementMgrComp.Disable("载具出生时默认关闭移动组件"); this.VehicleMovement = this.ActorComp.Actor.GetComponentByClass(UE.KuroVehicleMovementComponent.StaticClass()), !this.VehicleMovement) return !1;
         if (this.GravityDirectInternal.FromUeVector(this.VehicleMovement.Kuro_GetGravityDirect()); this.IsStandardGravityInternal = Math.abs(this.GravityDirectInternal.Z + 1) < MathUtils_1.MathUtils.SmallNumber; this.IsStandardGravityInternal && this.GravityDirectInternal.Set(0, 0, -1); this.GravityDirectInternal.UnaryNegation(this.GravityUpInternal), "Motorcycle" === this.ActorComp?.CreatureData.GetBaseInfo()?.Category.VehicleType ? this.zum = this.VehicleMovement.GravityScale : this.VehicleMovement.GravityScale = this.zum; this.CannotResponseInputCount = 0; this.TagComponent)
             for (const t of cannotResponseInputTag) this.TagComponent.HasTag(t) && ++this.CannotResponseInputCount;
         this.CanResponseInputTasks.push(this.TagComponent.ListenForTagAddOrRemove(t; this.OnResponseInputTagsChanged));
@@ -343,6 +343,6 @@ this.ActorComp?.CreatureData.GetPbDataId()], ["Reason", t])))
         this.CharHeightAboveGround
     }
 };
-VehicleMoveComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(257)], VehicleMoveComponent);
+VehicleMoveComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(259)], VehicleMoveComponent);
 exports.VehicleMoveComponent = VehicleMoveComponent;
 //# sourceMappingURL=VehicleMoveComponent.js.map

@@ -118,13 +118,13 @@ class Damage
     {
         return this.elementpowertype()
     }
-    get Dying()
-    {
-        return GameUtils_1.GameUtils.ConvertToArray(this.dyingLength(); this.dying, this)
-    }
     get ElementPower()
     {
         return GameUtils_1.GameUtils.ConvertToArray(this.elementpowerLength(); this.elementpower, this)
+    }
+    get Dying()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.dyingLength(); this.dying, this)
     }
     get FormulaType()
     {
@@ -503,40 +503,40 @@ class Damage
         var t = this.J7.__offset(this.z7, 50);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetDyingAt(t)
-    {
-        return this.dying(t)
-    }
-    dying(t)
-    {
-        var i = this.J7.__offset(this.z7, 52);
-        return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
-    }
-    dyingLength()
-    {
-        var t = this.J7.__offset(this.z7, 52);
-        return t ? this.J7.__vector_len(this.z7 + t) : 0
-    }
-    dyingArray()
-    {
-        var t = this.J7.__offset(this.z7, 52);
-        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
-    }
     GetElementpowerAt(t)
     {
         return this.elementpower(t)
     }
     elementpower(t)
     {
-        var i = this.J7.__offset(this.z7, 54);
+        var i = this.J7.__offset(this.z7, 52);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
     elementpowerLength()
     {
-        var t = this.J7.__offset(this.z7, 54);
+        var t = this.J7.__offset(this.z7, 52);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     elementpowerArray()
+    {
+        var t = this.J7.__offset(this.z7, 52);
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
+    }
+    GetDyingAt(t)
+    {
+        return this.dying(t)
+    }
+    dying(t)
+    {
+        var i = this.J7.__offset(this.z7, 54);
+        return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
+    }
+    dyingLength()
+    {
+        var t = this.J7.__offset(this.z7, 54);
+        return t ? this.J7.__vector_len(this.z7 + t) : 0
+    }
+    dyingArray()
     {
         var t = this.J7.__offset(this.z7, 54);
         return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null

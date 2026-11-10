@@ -45,7 +45,7 @@ class TowerMergeHeadStateMonsterInfo
     {
         return this.AttributeComponent && (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 17, "[Tower合并怪物血条]重复添加监听", ["entityId";
 this.EntityHandle.Id]); this.RemoveListener());
-        this.AttributeComponent = this.EntityHandle.Entity.GetComponent(190);
+        this.AttributeComponent = this.EntityHandle.Entity.GetComponent(191);
         this.AttributeComponent ? (this.AttributeComponent.AddListener(CharacterAttributeTypes_1.EAttributeId.Proto_Life; this.hXe); this.AttributeComponent.AddListener(CharacterAttributeTypes_1.EAttributeId.l5n; this.lXe), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 17, "[Tower合并怪物血条]监听的实体不存在AttributeComponent", ["entityId";
 this.EntityHandle.Id]), !1)
     }

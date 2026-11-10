@@ -367,4 +367,5 @@ ModelManager.DollGrabModel = void 0;
 ModelManager.WriteLetterModel = void 0;
 ModelManager.GiantModel = void 0;
 ModelManager.ElementalCasketModel = void 0;
+ModelManager.PianoGameplayModel = void 0;
 //# sourceMappingURL=ModelManager.js.map

@@ -29,7 +29,7 @@ class TsAnimNotifyBase extends UE.KuroAnimNotify
     K2_NotifyConditionCheck(e, t)
     {
         var i;
-        return 0 === (this.AN执行的前提条件?.Num() ?? 0) || (e = e?.GetOwner()) instanceof TsBaseCharacter_1.default && !!(e = e.CharacterActorComponent?.Entity) && (i = e.GetComponent(45); e = {
+        return 0 === (this.AN执行的前提条件?.Num() ?? 0) || (e = e?.GetOwner()) instanceof TsBaseCharacter_1.default && !!(e = e.CharacterActorComponent?.Entity) && (i = e.GetComponent(46); e = {
             Entity: e,
             SkillComponent: i,
             Skill: i?.CurrentSkill

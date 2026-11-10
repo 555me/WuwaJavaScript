@@ -71,7 +71,7 @@ class MotorcycleMusicPlayerView extends UiViewBase_1.UiViewBase
         this.xCf = [];
         this.dGf = [];
         this.Rzf = void 0;
-        this.HCy = i =>
+        this.ISy = i =>
         {
             this.Rzf = void 0;
             this.sUm = -1;
@@ -285,11 +285,11 @@ this.QCu]]
     }
     OnAddEventListener()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMotorSwitchMusic; this.CUm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMotorMusicForceRefresh; this.HCy)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMotorSwitchMusic; this.CUm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMotorMusicForceRefresh; this.ISy)
     }
     OnRemoveEventListener()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMotorSwitchMusic; this.CUm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMotorMusicForceRefresh; this.HCy)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMotorSwitchMusic; this.CUm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMotorMusicForceRefresh; this.ISy)
     }
     async LoadCurveResource()
     {
@@ -477,7 +477,7 @@ this.QCu]]
     {
         return t !== ConfigManager_1.ConfigManager.MotorMusicPlayerConfig.GetFavoriteAlbumId() ? this.oUm.get(t) : this.ODm
     }
-    Yky(t)
+    z4y(t)
     {
         const i = ModelManager_1.ModelManager.MotorcycleMusicPlayerModel;
         return !!i.IsTimeLimitMusic(t) && !(ConfigManager_1.ConfigManager.PhonographConfig?.GetMusicById(t)?.Album ?? []).some(t => i.IsAlbumInTimeRange(t))
@@ -485,7 +485,7 @@ this.QCu]]
     PUm(t; i = !1; e = !1, s)
     {
         let r = this.oUm.get(t);
-        t === ConfigManager_1.ConfigManager.MotorMusicPlayerConfig.GetFavoriteAlbumId() && (i ? (r = Array.from(ModelManager_1.ModelManager.MotorcycleMusicPlayerModel.GetFavoriteMusicList()); this.ODm = r) : r = this.ODm; r = r?.filter(t => !this.Yky(t)); this.ODm = r, ModelManager_1.ModelManager.MotorcycleMusicPlayerModel.SetFavoriteMusicList(r ?? []));
+        t === ConfigManager_1.ConfigManager.MotorMusicPlayerConfig.GetFavoriteAlbumId() && (i ? (r = Array.from(ModelManager_1.ModelManager.MotorcycleMusicPlayerModel.GetFavoriteMusicList()); this.ODm = r) : r = this.ODm; r = r?.filter(t => !this.z4y(t)); this.ODm = r, ModelManager_1.ModelManager.MotorcycleMusicPlayerModel.SetFavoriteMusicList(r ?? []));
         t = (r = void 0 === r ? [] : r).map(t =>
         {
             return {

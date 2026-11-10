@@ -47,16 +47,16 @@ let AiAkiExcelProvider = class AiAkiExcelProvider
 {
     constructor(e, r)
     {
-        this.JnS = e;
-        this.DdS = r?.DataSource ?? (0, TableParserRegister_1.getTableParser)("ExcelToKeyPromptPair")
+        this.QgS = e;
+        this.gIS = r?.DataSource ?? (0, TableParserRegister_1.getTableParser)("ExcelToKeyPromptPair")
     }
     QueryFieldValues(e)
     {
-        const i = this.JnS.GetFieldSchemeByPath(e);
+        const i = this.QgS.GetFieldSchemeByPath(e);
         if (!i) throw new IAiAkiExcelService_1.AiAkiExcelFieldPathError(e.FieldPath);
         if (!(i instanceof AkiExcel_1.AkiExcelKeySelectorScheme)) throw new IAiAkiExcelService_1.AiAkiExcelUnsupportedFieldError(e.FieldPath);
         var r = Array.from(new Set([...e.IncludeFields ?? [], ...e.SearchFields ?? []]));
-        r = this.DdS.GetCandidateSnapshot(i.ExcelType, r, i.PromptCustomizer, i.KeyFilter ? (e, r) => i.KeyFilter(e, r, i) : void 0);
+        r = this.gIS.GetCandidateSnapshot(i.ExcelType, r, i.PromptCustomizer, i.KeyFilter ? (e, r) => i.KeyFilter(e, r, i) : void 0);
         const t = e.Keys ? new Set(e.Keys) : void 0;
         c = e.Keyword?.trim().toLowerCase();
         o = e.SearchFields ? new Set(e.SearchFields) : void 0;

@@ -124,6 +124,7 @@ exports.logAuthorInfo = {
     116: ["HYJ", !0],
     117: ["沈周立", !0],
     118: ["YY", !0],
-    119: ["LJK", !0]
+    119: ["ZHZ", !0],
+    120: ["LJK", !0]
 };
 //# sourceMappingURL=LogDefine.js.map

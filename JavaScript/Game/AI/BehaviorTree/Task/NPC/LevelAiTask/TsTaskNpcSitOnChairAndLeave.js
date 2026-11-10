@@ -85,7 +85,7 @@ this.MontagePath], ["Phase", t]); this.PhaseInternal = t)
         this.InitTsVariables();
         var s;
         h = t.AiController;
-        h ? (this.Entity = h.CharAiDesignComp.Entity; this.Character = this.Entity.GetComponent(3); this.MoveComp = this.Entity.GetComponent(50); this.AnimComp = this.Entity.GetComponent(195); this.MoveComp?.CharacterMovement?.IsValid() ? (h = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.TsChairEntityId); this.ChairController = h?.Entity?.GetComponent(217)?.GetSubEntityInteractLogicController(); this.ChairController && this.ChairController.IsSceneInteractionLoadCompleted() ? "" === this.TsMontagePath ? (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 51, "[TsTaskNpcSitOnChairAndLeave]无效的Montage路径", ["Type";
+        h ? (this.Entity = h.CharAiDesignComp.Entity; this.Character = this.Entity.GetComponent(3); this.MoveComp = this.Entity.GetComponent(51); this.AnimComp = this.Entity.GetComponent(196); this.MoveComp?.CharacterMovement?.IsValid() ? (h = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.TsChairEntityId); this.ChairController = h?.Entity?.GetComponent(219)?.GetSubEntityInteractLogicController(); this.ChairController && this.ChairController.IsSceneInteractionLoadCompleted() ? "" === this.TsMontagePath ? (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 51, "[TsTaskNpcSitOnChairAndLeave]无效的Montage路径", ["Type";
 t.GetClass().GetName()], ["PbDataId";
 this.Character.CreatureData.GetPbDataId()]); this.FinishExecute(!0)) : (this.ChairController.Possess(this.Entity); this.ChairController.IgnoreCollision(); this.IsPossessed = !0; h = this.Character.ActorLocationProxy; s = this.ChairController.GetSitLocation(); this.ChairSitPos.Set(s.X, s.Y, h.Z); this.ChairController.GetForwardDirection().Multiply(NEARBY_CHAIR_OFFSET; this.ChairNearbyPos); this.ChairNearbyPos.AdditionEqual(s); this.Phase = 1) : this.FinishExecute(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 51, "[TsTaskNpcSitOnChairAndLeave]MoveComp不合法", ["Type";
 t.GetClass().GetName()], ["PbDataId";
@@ -117,7 +117,7 @@ this.Phase])
     OnAbort()
     {
         var t;
-        3 === this.Phase ? this.MoveComp?.StopMoveNew() : 2 === this.Phase && (t = this.Entity?.GetComponent(52), -1 !== this.PlayingMontage) && (t?.VolatileMontageStopByLoad(3; this.PlayingMontage, 0); this.PlayingMontage = -1);
+        3 === this.Phase ? this.MoveComp?.StopMoveNew() : 2 === this.Phase && (t = this.Entity?.GetComponent(53), -1 !== this.PlayingMontage) && (t?.VolatileMontageStopByLoad(3; this.PlayingMontage, 0); this.PlayingMontage = -1);
         this.ReleaseChair()
     }
     OnClear()
@@ -138,7 +138,7 @@ this.TsMontagePath], ["endonBlendOut";
 this.TsEndOnBlendOut], ["skipLeave";
 this.TsSkipLeave], ["loopDuration";
 this.TsLoopDuration], ["repeatTimes";
-this.TsRepeatTimes]); t = this.Entity.GetComponent(52); this.PlayingMontage = t.VolatileMontagePlayByLoad(3; this.TsMontagePath, void 0, void 0; t =>
+this.TsRepeatTimes]); t = this.Entity.GetComponent(53); this.PlayingMontage = t.VolatileMontagePlayByLoad(3; this.TsMontagePath, void 0, void 0; t =>
         {
             t ? this.Phase = this.TsSkipLeave ? 4 : 3 : this.FinishExecute(!0)
         }; this.TsLoopDuration; this.TsRepeatTimes, !1, !1; this.TsEndOnBlendOut))

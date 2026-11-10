@@ -12,7 +12,7 @@ class DragContext
     constructor()
     {
         this.DragLayer = void 0;
-        this.kUS = void 0;
+        this.ljS = void 0;
         this.gh1 = void 0
     }
     Start()
@@ -21,19 +21,19 @@ class DragContext
     {
         this.DragLayer = void 0;
         this.gh1 = void 0;
-        this.kUS = void 0
+        this.ljS = void 0
     }
     GetHoveredItem()
     {
-        return this.kUS
+        return this.ljS
     }
     IsHovered(e, t)
     {
-        return this.kUS?.Source === e && this.kUS?.Id === t
+        return this.ljS?.Source === e && this.ljS?.Id === t
     }
     SetHoveredItem(e, t)
     {
-        this.IsHovered(e, t) || (this.kUS = Object.assign(new DangoBrawlInterface_1.DangoBrawlSelection,
+        this.IsHovered(e, t) || (this.ljS = Object.assign(new DangoBrawlInterface_1.DangoBrawlSelection,
         {
             Source: e,
             Id: t
@@ -42,11 +42,11 @@ class DragContext
     ClearHoveredItem()
     {
         var e;
-        void 0 !== this.kUS && (e = this.kUS.Source; this.kUS = void 0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlItemHoveredChange, 0, e))
+        void 0 !== this.ljS && (e = this.ljS.Source; this.ljS = void 0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlItemHoveredChange, 0, e))
     }
     ClearHoveredItemIfMatch(e, t)
     {
-        this.IsHovered(e, t) && (this.kUS = void 0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlItemHoveredChange, 0, e))
+        this.IsHovered(e, t) && (this.ljS = void 0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlItemHoveredChange, 0, e))
     }
     GetSelection()
     {

@@ -24,7 +24,7 @@ class NpcStopMontageAction extends GameplayAction_1.GameplayAction
     {
         var t;
         e = this.H4f;
-        e?.IsValid() && (t = this.sDe)?.IsInit && (t = t.Entity.GetComponent(52)) ? t.StopPerformMontage(2,
+        e?.IsValid() && (t = this.sDe)?.IsInit && (t = t.Entity.GetComponent(53)) ? t.StopPerformMontage(2,
         {
             Method: 0,
             Montage: e,

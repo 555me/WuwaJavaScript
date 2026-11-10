@@ -14,7 +14,7 @@ class InteractionLongPressButtonCoreFix extends InteractionLongPressButton_1.Int
     constructor()
     {
         super(...arguments);
-        this.qSS = void 0;
+        this.IkS = void 0;
         this.Qtt = void 0;
         this.eUl = !1
     }
@@ -31,12 +31,12 @@ class InteractionLongPressButtonCoreFix extends InteractionLongPressButton_1.Int
     }
     ResolveComponents()
     {
-        this.qSS = this.GetTexture(1);
+        this.IkS = this.GetTexture(1);
         this.SetupPressButton(this.GetButton(0))
     }
     SetProgress(t)
     {
-        this.qSS?.SetFillAmount(t)
+        this.IkS?.SetFillAmount(t)
     }
     RefreshKeyItem(t)
     {
@@ -52,7 +52,7 @@ class InteractionLongPressButtonCoreFix extends InteractionLongPressButton_1.Int
     OnBeforeDestroy()
     {
         super.OnBeforeDestroy();
-        this.qSS = void 0;
+        this.IkS = void 0;
         this.Qtt = void 0
     }
 }

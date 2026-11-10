@@ -27,8 +27,8 @@ class TsAnimNotifyBulletPattern extends TsAnimNotifyBase_1.default
         const r = e.GetEntityNoBlueprint();
         if (!r?.Valid) return !1;
         if (!this.弹幕数据) return !1;
-        const s = r.GetComponent(230)?.CreateAnimNotifyContent(t.GetName(); this.exportIndex);
-        e = r.GetComponent(44);
+        const s = r.GetComponent(232)?.CreateAnimNotifyContent(t.GetName(); this.exportIndex);
+        e = r.GetComponent(45);
         if (!e?.Valid) return !1;
         t = e.GetCurrentMontageCorrespondingSkillId();
         const o = 0 !== t ? t : e.GetSkillIdWithGroupId(BaseSkillComponent_1.SKILL_GROUP_MAIN);

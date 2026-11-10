@@ -76,7 +76,7 @@ this.Entity.Id], ["direction", e]), Vector_1.Vector.Create());
             s.DeepCopy(a), s.SubtractionEqual(r);
             var l = s.GetAbsMax() * _;
             if (l > ARROW_SEQUENCE_TOTAL_DISTANCE_METER) break;
-            if (this.Pgy(a, l, o)) break;
+            if (this.x0y(a, l, o)) break;
             if (this.zSv(a, e, i))
             {
                 o.HitWall = !0;
@@ -92,7 +92,7 @@ this.Entity.Id], ["wallPosition", i], ["targetDistanceMeter", o.TargetDistanceMe
     {
         return t.Addition(e, r), r.Z += 1, void 0 !== this.GameData.GetGrid(r)
     }
-    Pgy(t, e, r)
+    x0y(t, e, r)
     {
         var a = this.GameData.GetGrid(t);
         return a ? !!a.IsOccupied && (a = this.GameData.AllUnits.get(a.OccupiedUnitId)) instanceof WuWaGoRole_1.WuWaGoRole && (r.HitRole = a; r.TargetDistanceMeter = e, Log_1.Log.CheckInfo() && Log_1.Log.Info("WuWaGo", 19, "弓箭命中目标", ["trapId";
@@ -147,7 +147,7 @@ this.Entity.Id], ["targetDistanceMeter", t], ["flySpeed", e])
     }
     $A0()
     {
-        return this.Gp0.EntityHandle?.Entity?.GetComponent(222)
+        return this.Gp0.EntityHandle?.Entity?.GetComponent(224)
     }
     JSv(t)
     {

@@ -29,13 +29,13 @@ class BulletSpecialActionRegistry
     static AddSlot(t, e, i)
     {
         var o;
-        l = this.fly.get(t);
-        if (void 0 === e) return l instanceof Map ? void(Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 21, "该发射者已按RowName注册特殊子弹，不能再注册全量", ["modelId", t])) : void 0 === l ? void this.fly.set(t, [i]) : void this.Cly(l, i, t, e);
-        void 0 === l ? ((o = new Map).set(e, [i]); this.fly.set(t, o)) : l instanceof Map ? (o = l.get(e)) ? this.Cly(o, i, t, e) : l.set(e, [i]) : Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 21, "该发射者已注册全量特殊子弹，不能再按RowName注册", ["modelId", t], ["bulletRowName", e])
+        l = this.M_y.get(t);
+        if (void 0 === e) return l instanceof Map ? void(Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 21, "该发射者已按RowName注册特殊子弹，不能再注册全量", ["modelId", t])) : void 0 === l ? void this.M_y.set(t, [i]) : void this.E_y(l, i, t, e);
+        void 0 === l ? ((o = new Map).set(e, [i]); this.M_y.set(t, o)) : l instanceof Map ? (o = l.get(e)) ? this.E_y(o, i, t, e) : l.set(e, [i]) : Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 21, "该发射者已注册全量特殊子弹，不能再按RowName注册", ["modelId", t], ["bulletRowName", e])
     }
-    static Cly(t, e, i, o)
+    static E_y(t, e, i, o)
     {
-        if (this.ply.has(t)) Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 21, "特殊Action注册过晚：该替换集已被子弹配置使用，新增槽位不会生效", ["modelId", i], ["bulletRowName", o ?? ""], ["type", e.Type]);
+        if (this.I_y.has(t)) Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 21, "特殊Action注册过晚：该替换集已被子弹配置使用，新增槽位不会生效", ["modelId", i], ["bulletRowName", o ?? ""], ["type", e.Type]);
         else
         {
             for (const l of t)
@@ -45,33 +45,33 @@ class BulletSpecialActionRegistry
     }
     static GetOverrides(t, e)
     {
-        var i = this.fly.get(t);
+        var i = this.M_y.get(t);
         if (void 0 !== i)
         {
             if (i instanceof Map)
             {
                 var o = i.get(e);
                 if (!o) return;
-                const l = this.vly(o);
+                const l = this.T_y(o);
                 return l !== o && i.set(e, l), l
             }
-            const l = this.vly(i);
-            return l !== i && this.fly.set(t, l), l
+            const l = this.T_y(i);
+            return l !== i && this.M_y.set(t, l), l
         }
     }
-    static vly(t)
+    static T_y(t)
     {
-        if (!this.ply.has(t))
+        if (!this.I_y.has(t))
         {
             t.sort((t, e) => t.Type - e.Type);
-            for (const e of this.yly)
-                if (BulletSpecialActionRegistry.Sly(e, t)) return e;
-            this.yly.push(t);
-            this.ply.add(t)
+            for (const e of this.R_y)
+                if (BulletSpecialActionRegistry.w_y(e, t)) return e;
+            this.R_y.push(t);
+            this.I_y.add(t)
         }
         return t
     }
-    static Sly(e, i)
+    static w_y(e, i)
     {
         if (e.length !== i.length) return !1;
         for (let t = 0; t < e.length; t++)
@@ -82,7 +82,7 @@ class BulletSpecialActionRegistry
         }
         return !0
     }
-}(exports.BulletSpecialActionRegistry = BulletSpecialActionRegistry).fly = new Map;
-BulletSpecialActionRegistry.ply = new WeakSet;
-BulletSpecialActionRegistry.yly = [];
+}(exports.BulletSpecialActionRegistry = BulletSpecialActionRegistry).M_y = new Map;
+BulletSpecialActionRegistry.I_y = new WeakSet;
+BulletSpecialActionRegistry.R_y = [];
 //# sourceMappingURL=BulletSpecialActionRegistry.js.map

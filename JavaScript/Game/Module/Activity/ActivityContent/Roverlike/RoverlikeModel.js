@@ -32,7 +32,7 @@ class RoverlikeModel extends ModelBase_1.ModelBase
         this.ActionStack = void 0;
         this.ActionSubViewManager = void 0;
         this.HasNewSettle = !1;
-        this.pAy = [];
+        this.jqy = [];
         this.kLc = 0;
         this.YNv = 0
     }
@@ -121,19 +121,19 @@ this.w$v]))
     }
     EnqueueFloatText(e)
     {
-        for (const t of e) this.pAy.push(t)
+        for (const t of e) this.jqy.push(t)
     }
     get IsFloatTextEmpty()
     {
-        return this.pAy.length <= 0
+        return this.jqy.length <= 0
     }
     ShiftFloatText()
     {
-        return this.pAy.shift()
+        return this.jqy.shift()
     }
     ClearFloatText()
     {
-        this.pAy.length = 0
+        this.jqy.length = 0
     }
     UpdateReviveTimes(e, t)
     {

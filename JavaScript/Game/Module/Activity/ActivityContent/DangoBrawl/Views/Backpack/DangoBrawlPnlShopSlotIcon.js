@@ -30,13 +30,13 @@ class DangoBrawlPnlShopSlotIcon extends UiPanelBase_1.UiPanelBase
         this.ETt = DangoBrawlDefine_1.DangoBrawlConst.UnvalidId;
         this.wVi = DangoBrawlDefine_1.DangoBrawlConst.UnvalidId;
         this.aui = !1;
-        this.NOS = !1;
+        this.mYS = !1;
         this.bzt = !1;
         this.Twf = [];
         this.RTv = [];
         this.$pt = void 0;
-        this.VOS = void 0;
-        this.HOS = void 0;
+        this.gYS = void 0;
+        this.fYS = void 0;
         this.IsRefreshFxPlaying = void 0;
         this.OnDragBegin = void 0;
         this.OnDragEnd = void 0;
@@ -53,7 +53,7 @@ class DangoBrawlPnlShopSlotIcon extends UiPanelBase_1.UiPanelBase
         this.MR1 = i =>
         {
             var e = this.tbv();
-            void 0 === i || !DangoBrawlUtil_1.DangoBrawlUtil.IsValidDragInput(i) || this.jOS || void 0 === e || DangoBrawlViewManager_1.DangoBrawlViewManager.TryBlockIfLayerMode() || DangoBrawlViewManager_1.DangoBrawlViewManager.TryBlockIfHolding(this.MyUid) || DangoBrawlViewManager_1.DangoBrawlViewManager.TryBlockIfNoEnoughtCoin(e.MBs) || DangoBrawlViewManager_1.DangoBrawlViewManager.TryBlockIfThreeChoose() || (this.bzt = !0; this.wTv?.OnPointerBeginDrag(DangoBrawlDefine_1.EDragSourceKind.Shop, this, i.pointerPosition))
+            void 0 === i || !DangoBrawlUtil_1.DangoBrawlUtil.IsValidDragInput(i) || this.CYS || void 0 === e || DangoBrawlViewManager_1.DangoBrawlViewManager.TryBlockIfLayerMode() || DangoBrawlViewManager_1.DangoBrawlViewManager.TryBlockIfHolding(this.MyUid) || DangoBrawlViewManager_1.DangoBrawlViewManager.TryBlockIfNoEnoughtCoin(e.MBs) || DangoBrawlViewManager_1.DangoBrawlViewManager.TryBlockIfThreeChoose() || (this.bzt = !0; this.wTv?.OnPointerBeginDrag(DangoBrawlDefine_1.EDragSourceKind.Shop, this, i.pointerPosition))
         };
         this.Agt = i =>
         {
@@ -67,32 +67,32 @@ class DangoBrawlPnlShopSlotIcon extends UiPanelBase_1.UiPanelBase
         {
             var e = this.wTv?.GetContext();
             t = this.wTv?.GetInputPlatform();
-            this.jOS || t === DangoBrawlDefine_1.EInputPlatform.Mobile || DangoBrawlViewManager_1.DangoBrawlViewManager.TryBlockHoverEffect() || (this.HOS?.SetReason(DangoBrawlDefine_1.ECombineLineShowReason.Hover, !0); this.MyUid <= 0) || (e?.SetHoveredItem(DangoBrawlDefine_1.EDragSourceKind.Shop; this.MyUid); this.$OS(!0))
+            this.CYS || t === DangoBrawlDefine_1.EInputPlatform.Mobile || DangoBrawlViewManager_1.DangoBrawlViewManager.TryBlockHoverEffect() || (this.fYS?.SetReason(DangoBrawlDefine_1.ECombineLineShowReason.Hover, !0); this.MyUid <= 0) || (e?.SetHoveredItem(DangoBrawlDefine_1.EDragSourceKind.Shop; this.MyUid); this.pYS(!0))
         };
         this.sHm = i =>
         {
             var e = this.wTv?.GetContext();
-            this.jOS || (this.HOS?.SetReason(DangoBrawlDefine_1.ECombineLineShowReason.Hover, !1), e?.ClearHoveredItemIfMatch(DangoBrawlDefine_1.EDragSourceKind.Shop; this.MyUid), (e = e?.GetSelection())?.Source === DangoBrawlDefine_1.EDragSourceKind.Shop && e.Id === this.MyUid) || this.$OS(!1)
+            this.CYS || (this.fYS?.SetReason(DangoBrawlDefine_1.ECombineLineShowReason.Hover, !1), e?.ClearHoveredItemIfMatch(DangoBrawlDefine_1.EDragSourceKind.Shop; this.MyUid), (e = e?.GetSelection())?.Source === DangoBrawlDefine_1.EDragSourceKind.Shop && e.Id === this.MyUid) || this.pYS(!1)
         };
-        this.WOS = i =>
+        this.vYS = i =>
         {
             var e;
-            this.NOS || (0 < (e = this.MyUid) && void 0 !== this.HOS && (this.HOS.IsShowing ? this.m7?.RegisterLineOwner(e, this) : this.m7?.UnregisterLineOwner(e, this)); this.HOS?.RefreshAnglesAndPartners())
+            this.mYS || (0 < (e = this.MyUid) && void 0 !== this.fYS && (this.fYS.IsShowing ? this.m7?.RegisterLineOwner(e, this) : this.m7?.UnregisterLineOwner(e, this)); this.fYS?.RefreshAnglesAndPartners())
         };
-        this.KOS = () =>
+        this.yYS = () =>
         {
-            this.HOS?.RebuildShowing()
+            this.fYS?.RebuildShowing()
         };
-        this.QOS = (i, e) =>
+        this.SYS = (i, e) =>
         {
-            this.HOS?.RebuildShowing()
+            this.fYS?.RebuildShowing()
         };
-        this.XOS = (i, e) =>
+        this.MYS = (i, e) =>
         {
-            this.HOS?.RebuildShowing()
+            this.fYS?.RebuildShowing()
         }
     }
-    get jOS()
+    get CYS()
     {
         return this.IsRefreshFxPlaying?.() ?? !1
     }
@@ -104,7 +104,7 @@ class DangoBrawlPnlShopSlotIcon extends UiPanelBase_1.UiPanelBase
     {
         return ModelManager_1.ModelManager.DangoBrawlModel.GetViewRegistry()
     }
-    get YOS()
+    get EYS()
     {
         return this.GetTexture(10)
     }
@@ -115,45 +115,45 @@ class DangoBrawlPnlShopSlotIcon extends UiPanelBase_1.UiPanelBase
     OnStart()
     {
         this.yWe();
-        this.zOS()
+        this.IYS()
     }
     OnBeforeDestroy()
     {
-        this.JOS();
+        this.TYS();
         this.Nmt();
-        this.ZOS();
+        this.RYS();
         this.jyr()
     }
     yWe()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlBagUpdated; this.KOS), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlBackpackModified; this.QOS), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlBenchModified; this.QOS), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlBagOperated; this.XOS), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlShopRefreshed; this.KOS);
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlBagUpdated; this.yYS), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlBackpackModified; this.SYS), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlBenchModified; this.SYS), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlBagOperated; this.MYS), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlShopRefreshed; this.yYS);
         var i = this.GetExtendToggle(0);
         i = (void 0 !== i && (i.OnPointEnterCallBack.Bind(this.ki1), i.OnPointExitCallBack.Bind(this.sHm)); this.GetDraggable(4));
         void 0 !== i && (i.OnPointerUpCallBack.Bind(this.GFo), i.OnPointerBeginDragCallBack.Bind(this.MR1), i.OnPointerDragCallBack.Bind(this.Agt), i.OnPointerEndDragCallBack.Bind(this.ER1))
     }
     Nmt()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlBagUpdated; this.KOS), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlBackpackModified; this.QOS), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlBenchModified; this.QOS), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlBagOperated; this.XOS), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlShopRefreshed; this.KOS);
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlBagUpdated; this.yYS), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlBackpackModified; this.SYS), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlBenchModified; this.SYS), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlBagOperated; this.MYS), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlShopRefreshed; this.yYS);
         var i = this.GetExtendToggle(0);
         i = (void 0 !== i && (i.OnPointEnterCallBack.Unbind(), i.OnPointExitCallBack.Unbind()); this.GetDraggable(4));
         void 0 !== i && (i.OnPointerUpCallBack.Unbind(), i.OnPointerBeginDragCallBack.Unbind(), i.OnPointerDragCallBack.Unbind(), i.OnPointerEndDragCallBack.Unbind())
     }
     BindData(i, e, t)
     {
-        i <= 0 || (this.ETt = i; this.wVi = e; this.Wim = t; e = DangoBrawlUtil_1.DangoBrawlUtil.RotatePanelPosList(i, DangoBrawlDefine_1.EDangoBrawlRotate.Direction0); this.hki(e); this.YYl(e); this.Kbe(); this.qGt(); this.eqS(); this.kyr(); this.SetSelected(!1))
+        i <= 0 || (this.ETt = i; this.wVi = e; this.Wim = t; e = DangoBrawlUtil_1.DangoBrawlUtil.RotatePanelPosList(i, DangoBrawlDefine_1.EDangoBrawlRotate.Direction0); this.hki(e); this.YYl(e); this.Kbe(); this.qGt(); this.wYS(); this.kyr(); this.SetSelected(!1))
     }
-    eqS()
+    wYS()
     {
-        this.ZOS();
+        this.RYS();
         var i = this.GetItem(8);
         e = this.GetItem(7);
-        void 0 === i || void 0 === e ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("DangoBrawl", 109, "[ShopSlotIcon] InitCombineLines template or container null itemId=" + this.ETt) : (this.HOS = new DangoBrawlCombineGuideLineHost_1.DangoBrawlCombineGuideLineHost(this, DangoBrawlDefine_1.EDragSourceKind.Shop; this.Wim, i, e); this.m7?.RegisterLineOwner(this.MyUid, this); this.HOS.SetReason(DangoBrawlDefine_1.ECombineLineShowReason.Always, !DangoBrawlViewManager_1.DangoBrawlViewManager.TryBlockIfLayerMode(!1)))
+        void 0 === i || void 0 === e ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("DangoBrawl", 109, "[ShopSlotIcon] InitCombineLines template or container null itemId=" + this.ETt) : (this.fYS = new DangoBrawlCombineGuideLineHost_1.DangoBrawlCombineGuideLineHost(this, DangoBrawlDefine_1.EDragSourceKind.Shop; this.Wim, i, e); this.m7?.RegisterLineOwner(this.MyUid, this); this.fYS.SetReason(DangoBrawlDefine_1.ECombineLineShowReason.Always, !DangoBrawlViewManager_1.DangoBrawlViewManager.TryBlockIfLayerMode(!1)))
     }
-    ZOS()
+    RYS()
     {
-        this.m7?.UnregisterLineOwner(this.HOS?.GetCachedUid() ?? 0, this);
-        this.HOS?.Destroy();
-        this.HOS = void 0
+        this.m7?.UnregisterLineOwner(this.fYS?.GetCachedUid() ?? 0, this);
+        this.fYS?.Destroy();
+        this.fYS = void 0
     }
     kyr()
     {
@@ -169,10 +169,10 @@ class DangoBrawlPnlShopSlotIcon extends UiPanelBase_1.UiPanelBase
     SetSelected(i)
     {
         i ? this.$pt?.PlaySequencePurely(DangoBrawlDefine_1.DangoBrawlSeqKey.ItemDrop) : this.aui && this.$pt?.PlaySequencePurely(DangoBrawlDefine_1.DangoBrawlSeqKey.ItemUnSelect);
-        this.$OS(i);
+        this.pYS(i);
         this.aui = i
     }
-    $OS(i)
+    pYS(i)
     {
         var e;
         i && (e = DangoBrawlUtil_1.DangoBrawlUtil.RotateStarPanelPosList(this.ETt, DangoBrawlDefine_1.EDangoBrawlRotate.Direction0); this.obv(e));
@@ -245,15 +245,15 @@ class DangoBrawlPnlShopSlotIcon extends UiPanelBase_1.UiPanelBase
             {
                 const s = this.ETt;
                 var t = e.IconShopScale;
-                i = (i.SetRelativeScale3D(new UE.Vector(t, t, t)); this.YOS?.SetRelativeScale3D(new UE.Vector(t, t, t)), e.IconRaycast);
+                i = (i.SetRelativeScale3D(new UE.Vector(t, t, t)); this.EYS?.SetRelativeScale3D(new UE.Vector(t, t, t)), e.IconRaycast);
                 i && ResourceSystem_1.ResourceSystem.LoadAsync(i, UE.LGUIVertsData, (i, e) =>
                 {
                     void 0 !== i && i.IsValid() && s === this.ETt && (i = void 0 === i.SourceAsset ? "" : UE.KismetSystemLibrary.GetPathName(i.SourceAsset); this.SetTextureByPath(i; this.GetTexture(3), void 0; i =>
                     {
                         i && s === this.ETt && this.GetTexture(3)?.SetSizeFromTexture()
-                    }); this.SetTextureByPath(i; this.YOS, void 0; i =>
+                    }); this.SetTextureByPath(i; this.EYS, void 0; i =>
                     {
-                        i && s === this.ETt && this.YOS?.SetSizeFromTexture()
+                        i && s === this.ETt && this.EYS?.SetSizeFromTexture()
                     }))
                 })
             }
@@ -270,7 +270,7 @@ class DangoBrawlPnlShopSlotIcon extends UiPanelBase_1.UiPanelBase
     }
     ApplyLayerMode(i)
     {
-        this.HOS?.SetReason(DangoBrawlDefine_1.ECombineLineShowReason.Always, !i)
+        this.fYS?.SetReason(DangoBrawlDefine_1.ECombineLineShowReason.Always, !i)
     }
     tbv()
     {
@@ -288,7 +288,7 @@ class DangoBrawlPnlShopSlotIcon extends UiPanelBase_1.UiPanelBase
     }
     OnSell()
     {
-        this.ZOS();
+        this.RYS();
         this.jyr()
     }
     k9a(i)
@@ -303,14 +303,14 @@ class DangoBrawlPnlShopSlotIcon extends UiPanelBase_1.UiPanelBase
                 e = i?.pointerID === InputMappingsDefine_1.touchIdMappings.Touch1
         }!e || DangoBrawlViewManager_1.DangoBrawlViewManager.TryBlockIfLayerMode() || DangoBrawlViewManager_1.DangoBrawlViewManager.TryBlockIfHolding(this.MyUid) || this.wTv?.GetContext().ToggleSelection(DangoBrawlDefine_1.EDragSourceKind.Shop; this.MyUid)
     }
-    zOS()
+    IYS()
     {
-        this.JOS();
-        this.VOS = TimerSystem_1.GameplayTimerSystem.Forever(this.WOS, TimerSystem_1.MIN_TIME)
+        this.TYS();
+        this.gYS = TimerSystem_1.GameplayTimerSystem.Forever(this.vYS, TimerSystem_1.MIN_TIME)
     }
-    JOS()
+    TYS()
     {
-        void 0 !== this.VOS && (TimerSystem_1.GameplayTimerSystem.Remove(this.VOS); this.VOS = void 0)
+        void 0 !== this.gYS && (TimerSystem_1.GameplayTimerSystem.Remove(this.gYS); this.gYS = void 0)
     }
     get MyUid()
     {
@@ -339,12 +339,12 @@ class DangoBrawlPnlShopSlotIcon extends UiPanelBase_1.UiPanelBase
     OnDragSourceBegin()
     {
         this.OnDragBegin?.();
-        this.NOS = !0;
-        this.HOS?.SetReason(DangoBrawlDefine_1.ECombineLineShowReason.Always, !1)
+        this.mYS = !0;
+        this.fYS?.SetReason(DangoBrawlDefine_1.ECombineLineShowReason.Always, !1)
     }
     OnDragSourceEnd()
     {
-        this.NOS = !1, 0 < this.MyUid && (this.m7?.RegisterLineOwner(this.MyUid, this); this.HOS?.SetReason(DangoBrawlDefine_1.ECombineLineShowReason.Always, !DangoBrawlViewManager_1.DangoBrawlViewManager.TryBlockIfLayerMode(!1)));
+        this.mYS = !1, 0 < this.MyUid && (this.m7?.RegisterLineOwner(this.MyUid, this); this.fYS?.SetReason(DangoBrawlDefine_1.ECombineLineShowReason.Always, !DangoBrawlViewManager_1.DangoBrawlViewManager.TryBlockIfLayerMode(!1)));
         this.OnDragEnd?.()
     }
     GetOwnerUid()
@@ -361,11 +361,11 @@ class DangoBrawlPnlShopSlotIcon extends UiPanelBase_1.UiPanelBase
     }
     NotifyAsPartner(i, e)
     {
-        this.HOS?.SetPartnerReason(i, e)
+        this.fYS?.SetPartnerReason(i, e)
     }
     RefreshLineAngles()
     {
-        this.HOS?.RefreshAngles()
+        this.fYS?.RefreshAngles()
     }
 }
 exports.DangoBrawlPnlShopSlotIcon = DangoBrawlPnlShopSlotIcon;

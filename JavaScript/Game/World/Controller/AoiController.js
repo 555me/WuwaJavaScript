@@ -23,11 +23,11 @@ class AoiController extends ControllerBase_1.ControllerBase
 {
     static OnInit()
     {
-        return Net_1.Net.Register(24943, AoiController.Jgr), Net_1.Net.Register(22294, AoiController.zgr), Net_1.Net.Register(17657, AoiController.Zgr), Net_1.Net.Register(25185, AoiController.e0r), Net_1.Net.Register(17769, AoiController.t0r), Net_1.Net.Register(26875, AoiController.i0r), Net_1.Net.Register(25221, AoiController.o0r), !0
+        return Net_1.Net.Register(19141, AoiController.Jgr), Net_1.Net.Register(17978, AoiController.zgr), Net_1.Net.Register(17622, AoiController.Zgr), Net_1.Net.Register(20302, AoiController.e0r), Net_1.Net.Register(17927, AoiController.t0r), Net_1.Net.Register(23572, AoiController.i0r), Net_1.Net.Register(26170, AoiController.o0r), !0
     }
     static OnClear()
     {
-        return Net_1.Net.UnRegister(24943), Net_1.Net.UnRegister(22294), Net_1.Net.UnRegister(17657), Net_1.Net.UnRegister(25185), Net_1.Net.UnRegister(17769), Net_1.Net.UnRegister(26875), Net_1.Net.UnRegister(25221), !0
+        return Net_1.Net.UnRegister(19141), Net_1.Net.UnRegister(17978), Net_1.Net.UnRegister(17622), Net_1.Net.UnRegister(20302), Net_1.Net.UnRegister(17927), Net_1.Net.UnRegister(23572), Net_1.Net.UnRegister(26170), !0
     }
     static r0r(e, o, r)
     {
@@ -48,6 +48,11 @@ class AoiController extends ControllerBase_1.ControllerBase
                 }
                 else
                 {
+                    if (e.ZHn === Protocol_1.Aki.Protocol.rLs.F6n)
+                    {
+                        var l = ModelManager_1.ModelManager.CreatureModel.GetClientEntityInfo(e.v9n);
+                        if (l && l.IsClientEntity && !l.IsServerEntity) return void l.UpdateFlag(8)
+                    }
                     const i = ControllerHolder_1.ControllerHolder.CreatureController.CreateEntity(e, "AOI");
                     i?.Valid && (ModelManager_1.ModelManager.GameModeModel.MapDone ? ControllerHolder_1.ControllerHolder.CreatureController.LoadEntityAsync(i) : (e = (l = ModelManager_1.ModelManager.GameModeModel).LoadingPhase, l.PreAwakeEntityDuringLoad && 12 <= e && e <= 13 && ModelManager_1.ModelManager.CreatureModel.IsEntityNeedPreAwake(i) && ControllerHolder_1.ControllerHolder.CreatureController.LoadEntityAsync(i, void 0, !0)))
                 }
@@ -72,7 +77,7 @@ class AoiController extends ControllerBase_1.ControllerBase
     static AddMonsterSizeTag(e)
     {
         var o = e.GetComponent(0)?.GetMonsterComponent()?.FightConfigId;
-        const r = e.GetComponent(225);
+        const r = e.GetComponent(227);
         o && r?.Valid && (e = MonsterBattleConfById_1.configMonsterBattleConfById?.GetConfig(o)) && (o = MonsterSizeIdById_1.configMonsterSizeIdById?.GetConfig(e.MonsterSizeId)) && o.MonsterSizeTag?.forEach(e =>
         {
             r.AddTag(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e))
@@ -108,10 +113,24 @@ AoiController.e0r = (e, o) =>
 };
 AoiController.t0r = e =>
 {
-    for (const r of e.ZIs)
+    for (const l of e.ZIs)
     {
-        var o = MathUtils_1.MathUtils.LongToNumber(r.F4n);
-        ControllerHolder_1.ControllerHolder.CreatureController.RemoveEntity(o, "EntityRemoveNotify", r.h5n)
+        var o = MathUtils_1.MathUtils.LongToNumber(l.F4n);
+        r = ModelManager_1.ModelManager.CreatureModel.GetEntity(o);
+        if (r?.Valid)
+        {
+            r = r.Entity.GetComponent(0);
+            if (r.IsClientEntity)
+            {
+                var t = ModelManager_1.ModelManager.CreatureModel.GetClientEntityInfo(r.GetPbDataId());
+                if (t)
+                {
+                    t.RemoveFlag(8), ControllerHolder_1.ControllerHolder.CreatureController.TryRemoveClientEntity(r.GetPbDataId(), "[ClientEntity] EntityRemoveNotify");
+                    continue
+                }
+            }
+        }
+        ControllerHolder_1.ControllerHolder.CreatureController.RemoveEntity(o, "EntityRemoveNotify", l.h5n)
     }
 };
 AoiController.h0r = void 0;

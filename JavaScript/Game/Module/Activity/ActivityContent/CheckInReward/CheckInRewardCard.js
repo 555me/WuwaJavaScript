@@ -17,13 +17,13 @@ class CheckInRewardCard extends ActivitySubViewBase_1.ActivitySubViewBase
     {
         super(...arguments);
         this.Pe = void 0;
-        this.WwS = [];
+        this.v5S = [];
         this.OnClickAction = void 0;
-        this.KwS = "";
-        this.QwS = "";
-        this.XwS = "";
-        this.YwS = "";
-        this.zwS = [1, 2];
+        this.y5S = "";
+        this.S5S = "";
+        this.M5S = "";
+        this.E5S = "";
+        this.I5S = [1, 2];
         this.UFe = () =>
         {
             1 === this.Pe?.RewardState && this.OnClickAction?.()
@@ -38,12 +38,12 @@ this.UFe]]
     async OnBeforeStartAsync()
     {
         var i = [];
-        for (let e = 0; e < this.zwS.length; e++)
+        for (let e = 0; e < this.I5S.length; e++)
         {
             var t;
-            s = this.GetButton(this.zwS[e])?.GetOwner();
-            s ? (t = new CheckInRewardItem_1.CheckInRewardItem, (this.WwS[e] = t).OnClickAction = this.UFe, i.push(t.CreateThenShowByActorAsync(s))) : Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 114, "[ActivitySubViewCheckInReward] 签到按钮组件缺失", ["ComponentId";
-this.zwS[e]])
+            s = this.GetButton(this.I5S[e])?.GetOwner();
+            s ? (t = new CheckInRewardItem_1.CheckInRewardItem, (this.v5S[e] = t).OnClickAction = this.UFe, i.push(t.CreateThenShowByActorAsync(s))) : Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 114, "[ActivitySubViewCheckInReward] 签到按钮组件缺失", ["ComponentId";
+this.I5S[e]])
         }
         await Promise.all(i)
     }
@@ -51,43 +51,43 @@ this.zwS[e]])
     {
         this.Pe = e;
         this.sbi();
-        this.JwS();
-        this.ZwS()
+        this.T5S();
+        this.R5S()
     }
     sbi()
     {
         let e = 0;
-        for (const i of ConfigManager_1.ConfigManager.ActivityTimePointRewardConfig.GetTimePointRewardById(this.Pe.Id).Rewards) this.WwS[e++].Refresh(this.Pe, i.Item1, i.Item2)
+        for (const i of ConfigManager_1.ConfigManager.ActivityTimePointRewardConfig.GetTimePointRewardById(this.Pe.Id).Rewards) this.v5S[e++].Refresh(this.Pe, i.Item1, i.Item2)
     }
-    JwS()
+    T5S()
     {
         var e = this.Pe.CurrentCheckInCount;
         i = this.Pe.ConditionCount;
         e = e < i ? `<color=${CheckInRewardDefine_1.CheckInRewardDefine.TxtTimeMaskColor}>${e}</color>/` + i : `<color=${CheckInRewardDefine_1.CheckInRewardDefine.TxtTimeNormalColor}>${i}</color>/` + i;
         this.GetText(3).SetText(e)
     }
-    ZwS()
+    R5S()
     {
         switch (this.Pe?.RewardState)
         {
             case 0:
-                return this.eLS(!0, !1, !1, !1, !1);
-                this.WwS[0].SetTextIcon(this.QwS);
-                this.WwS[1].SetTextIcon(this.YwS);
+                return this.w5S(!0, !1, !1, !1, !1);
+                this.v5S[0].SetTextIcon(this.S5S);
+                this.v5S[1].SetTextIcon(this.E5S);
                 this.GetButton(5)?.SetSelfInteractive(!1), void LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), CheckInRewardDefine_1.CheckInRewardDefine.TxtRewardNormal);
             case 1:
-                return this.eLS(!1, !0, !1, !1, !0);
-                this.WwS[0].SetTextIcon(this.KwS);
-                this.WwS[1].SetTextIcon(this.XwS);
+                return this.w5S(!1, !0, !1, !1, !0);
+                this.v5S[0].SetTextIcon(this.y5S);
+                this.v5S[1].SetTextIcon(this.M5S);
                 this.GetButton(5)?.SetSelfInteractive(!0), void LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), CheckInRewardDefine_1.CheckInRewardDefine.TxtRewardReceive);
             case 2:
-                this.eLS(!1, !1, !0, !0, !1);
-                this.WwS[0].SetTextIcon(this.QwS);
-                this.WwS[1].SetTextIcon(this.YwS);
+                this.w5S(!1, !1, !0, !0, !1);
+                this.v5S[0].SetTextIcon(this.S5S);
+                this.v5S[1].SetTextIcon(this.E5S);
                 this.GetButton(5)?.SetSelfInteractive(!1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), CheckInRewardDefine_1.CheckInRewardDefine.TxtRewardFinished)
         }
     }
-    eLS(e, i, t, s, h)
+    w5S(e, i, t, s, h)
     {
         this.GetItem(6)?.SetUIActive(e);
         this.GetItem(7)?.SetUIActive(i);
@@ -97,7 +97,7 @@ this.zwS[e]])
     }
     SetItemTexturePath(e = 0)
     {
-        0 === e ? (this.KwS = CheckInRewardDefine_1.CheckInRewardDefine.TextIcon01Hor; this.QwS = CheckInRewardDefine_1.CheckInRewardDefine.TextIcon01Nor; this.XwS = CheckInRewardDefine_1.CheckInRewardDefine.TextIcon02Hor; this.YwS = CheckInRewardDefine_1.CheckInRewardDefine.TextIcon02Nor) : (this.KwS = CheckInRewardDefine_1.CheckInRewardDefine.TextIcon01Hor; this.QwS = CheckInRewardDefine_1.CheckInRewardDefine.TextIcon01Nor; this.XwS = CheckInRewardDefine_1.CheckInRewardDefine.TextIcon03Hor; this.YwS = CheckInRewardDefine_1.CheckInRewardDefine.TextIcon03Nor)
+        0 === e ? (this.y5S = CheckInRewardDefine_1.CheckInRewardDefine.TextIcon01Hor; this.S5S = CheckInRewardDefine_1.CheckInRewardDefine.TextIcon01Nor; this.M5S = CheckInRewardDefine_1.CheckInRewardDefine.TextIcon02Hor; this.E5S = CheckInRewardDefine_1.CheckInRewardDefine.TextIcon02Nor) : (this.y5S = CheckInRewardDefine_1.CheckInRewardDefine.TextIcon01Hor; this.S5S = CheckInRewardDefine_1.CheckInRewardDefine.TextIcon01Nor; this.M5S = CheckInRewardDefine_1.CheckInRewardDefine.TextIcon03Hor; this.E5S = CheckInRewardDefine_1.CheckInRewardDefine.TextIcon03Nor)
     }
 }
 exports.CheckInRewardCard = CheckInRewardCard;

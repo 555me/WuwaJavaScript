@@ -53,14 +53,14 @@ class TsTaskFindNearestInteractiveTarget extends TsTaskAbortImmediatelyBase_1.de
                 let t = !1;
                 switch (i.CreatureData.GetEntityType())
                 {
-                    case Protocol_1.Aki.Protocol.kks.Proto_Npc:
+                    case Protocol_1.Aki.Protocol.kks.sDS:
                     case Protocol_1.Aki.Protocol.kks.Proto_SceneItem:
                         t = !0;
                         break;
                     default:
                         t = !1
                 }
-                t && i.Entity.GetComponent(119)?.IsInit && (i = Vector_1.Vector.Dist(e.ActorLocationProxy, i.ActorLocationProxy)) < r && (r = i; s = o.Id)
+                t && i.Entity.GetComponent(120)?.IsInit && (i = Vector_1.Vector.Dist(e.ActorLocationProxy, i.ActorLocationProxy)) < r && (r = i; s = o.Id)
             } return s
     }
 }

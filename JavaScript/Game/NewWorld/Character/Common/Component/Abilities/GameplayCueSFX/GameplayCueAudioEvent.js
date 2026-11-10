@@ -15,7 +15,7 @@ class GameplayCueAudioEvent extends GameplayCueBase_1.GameplayCueBase
     }
     OnCreate()
     {
-        var e = this.EntityHandle.Entity?.GetComponent(57);
+        var e = this.EntityHandle.Entity?.GetComponent(58);
         e && 0 !== this.CueConfig.Parameters.length && (this.Zge = AudioSystem_1.AudioSystem.PostEvent(this.CueConfig.Parameters[0]; e.GetAkComponent()))
     }
     OnDestroy()

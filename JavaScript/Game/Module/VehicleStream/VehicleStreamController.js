@@ -23,11 +23,11 @@ class VehicleStreamController extends ControllerWithAssistantBase_1.ControllerWi
 {
     static OnRegisterNetEvent()
     {
-        super.OnRegisterNetEvent(), Net_1.Net.Register(28503, VehicleStreamController.nxm)
+        super.OnRegisterNetEvent(), Net_1.Net.Register(28943, VehicleStreamController.nxm)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(28503), super.OnUnRegisterNetEvent()
+        Net_1.Net.UnRegister(28943), super.OnUnRegisterNetEvent()
     }
     static OnAddEvents()
     {
@@ -40,7 +40,7 @@ class VehicleStreamController extends ControllerWithAssistantBase_1.ControllerWi
     static sxm(e, t)
     {
         var r = e.Entity.GetComponent(1);
-        o = e.Entity.GetComponent(359);
+        o = e.Entity.GetComponent(361);
         VehicleStreamController.RegisterVehicleAndLaunch(e.CreatureDataId, e.PbDataId, t.dAm, t.mAm, t.fom, t.gom, r.ActorLocationProxy, r.ActorRotationProxy; o.GetConfig().BasicConfig, "RoadNetworkEntityStartNavNotifyImp Enable")
     }
     static UnRegisterVehicleTeamMember(e)
@@ -50,7 +50,7 @@ class VehicleStreamController extends ControllerWithAssistantBase_1.ControllerWi
     static RegisterVehicleAndLaunch(e, t, r, o, a, i, n, l, c, m)
     {
         var s = ModelManager_1.ModelManager.CreatureModel.GetEntity(e);
-        return s?.Valid ? !!VehicleStreamController.RegisterVehicleTeamMember(e, t, r, o, a, i, n, l, c) && !!(t = s.Entity.GetComponent(359))?.LaunchVehicle() && (t.GetMoveSyncComponent()?.SetEnableMovementSync(!0, m), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("VehicleStream", 19, "无法获取对应实体", ["creatureDataId", e], ["enableMoveSyncReason", m]), !1)
+        return s?.Valid ? !!VehicleStreamController.RegisterVehicleTeamMember(e, t, r, o, a, i, n, l, c) && !!(t = s.Entity.GetComponent(361))?.LaunchVehicle() && (t.GetMoveSyncComponent()?.SetEnableMovementSync(!0, m), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("VehicleStream", 19, "无法获取对应实体", ["creatureDataId", e], ["enableMoveSyncReason", m]), !1)
     }
     static RegisterVehicleTeamMember(e, t, r, o, a, i, n, l, c)
     {
@@ -111,7 +111,7 @@ class VehicleStreamController extends ControllerWithAssistantBase_1.ControllerWi
         var o = Protocol_1.Aki.Protocol.lPm.create();
         o.F4n = e;
         o.dPm = t;
-        o.mPm = r, Net_1.Net.Send(24166, o)
+        o.mPm = r, Net_1.Net.Send(17914, o)
     }
 }(exports.VehicleStreamController = VehicleStreamController).kMf = () =>
 {

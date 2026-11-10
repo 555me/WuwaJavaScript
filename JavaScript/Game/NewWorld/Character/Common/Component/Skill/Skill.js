@@ -58,7 +58,7 @@ class Skill
         this.Gzo = !1;
         this.Nzo = void 0;
         this.kzo = [];
-        this.hIy = [];
+        this.oby = [];
         this.CIg = 0;
         this.Vzo = void 0;
         this.Hzo = void 0;
@@ -78,7 +78,7 @@ class Skill
         this.Hte = void 0;
         this.C51 = void 0;
         this.vHr = void 0;
-        this.Dzy = !1
+        this.ohS = !1
     }
     get MNc()
     {
@@ -115,7 +115,7 @@ class Skill
     }
     get SkillGenres()
     {
-        return this.hIy
+        return this.oby
     }
     get AbilityClass()
     {
@@ -152,11 +152,11 @@ class Skill
     Initialize(t, i, s)
     {
         this.cBe = s;
-        this.$zo = s.Entity.GetComponent(192);
-        this.Lie = s.Entity.GetComponent(225);
+        this.$zo = s.Entity.GetComponent(193);
+        this.Lie = s.Entity.GetComponent(227);
         this.Hte = s.Entity.GetComponent(3);
         this.C51 = s.Entity.GetComponent(27);
-        this.vHr = s.Entity.GetComponent(139);
+        this.vHr = s.Entity.GetComponent(140);
         this.bzo = t;
         this.Nzo = i;
         this.qzo = !1;
@@ -164,9 +164,9 @@ class Skill
         this.oGl = i.InterruptLevel;
         this.CIg = 0;
         s = s.GetFightDataTable(0, 2);
-        s && (this.Dzy = void 0 !== DataTableUtil_1.DataTableUtil.GetDataTableRow(s, t.toString()));
-        this.hIy.length = 0;
-        this.hIy.push(...SkillUtils_1.SkillUtils.GetSkillGenres(i));
+        s && (this.ohS = void 0 !== DataTableUtil_1.DataTableUtil.GetDataTableRow(s, t.toString()));
+        this.oby.length = 0;
+        this.oby.push(...SkillUtils_1.SkillUtils.GetSkillGenres(i));
         for (let t = i.SkillTag.Num() - 1; 0 <= t; t--)
         {
             var e = i.SkillTag.Get(t);
@@ -186,7 +186,7 @@ class Skill
         this.$zo = void 0;
         this.Lie = void 0;
         this.Nzo = void 0;
-        this.hIy.length = 0;
+        this.oby.length = 0;
         this.ActiveAbility = void 0;
         this.wzo = void 0;
         this.qzo = !1;
@@ -332,7 +332,7 @@ this.SkillName], ["索引", t])
             this.Wzo.push(s);
             let t = this.SkillInfo.ImmuneFallDamageTime;
             var s = this.SkillInfo.GroupId === BaseSkillComponent_1.SKILL_GROUP_MAIN;
-            this.cBe?.Entity && (this.cBe.Entity.GetComponent(0)?.IsRole() ?? !1) && s && !this.Dzy && (t = t < SPECIAL_SKILL_MIN_IMMUNE_FALL_DAMAGE_TIME ? SPECIAL_SKILL_MIN_IMMUNE_FALL_DAMAGE_TIME : t), s && 0 < t && (s = this.$zo.AddBuffLocal(CharacterBuffIds_1.buffId.FallImmune,
+            this.cBe?.Entity && (this.cBe.Entity.GetComponent(0)?.IsRole() ?? !1) && s && !this.ohS && (t = t < SPECIAL_SKILL_MIN_IMMUNE_FALL_DAMAGE_TIME ? SPECIAL_SKILL_MIN_IMMUNE_FALL_DAMAGE_TIME : t), s && 0 < t && (s = this.$zo.AddBuffLocal(CharacterBuffIds_1.buffId.FallImmune,
             {
                 InstigatorId: this.$zo.CreatureDataId,
                 Duration: t,
@@ -481,7 +481,7 @@ this.SkillId])
         if (i && 0 !== i)
         {
             i = ModelManager_1.ModelManager.CreatureModel?.GetEntity(i)?.Entity;
-            if ((i?.GetComponent(0))?.VisionServerEntityIds?.includes(t.GetCreatureDataId())) return i?.GetComponent(48)?.GetVisionId(0) ?? 0
+            if ((i?.GetComponent(0))?.VisionServerEntityIds?.includes(t.GetCreatureDataId())) return i?.GetComponent(49)?.GetVisionId(0) ?? 0
         }
         return 0
     }

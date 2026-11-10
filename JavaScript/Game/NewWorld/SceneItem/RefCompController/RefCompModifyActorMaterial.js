@@ -82,7 +82,7 @@ class RefCompModifyActorMaterial extends RefCompControllerBase_1.RefCompControll
                 break;
             case 1:
                 var r = Global_1.Global.BaseCharacter?.CharacterActorComponent;
-                r?.Valid && (e = r.Entity.CheckGetComponent(250)?.VehicleEntity?.Id)
+                r?.Valid && (e = r.Entity.CheckGetComponent(252)?.VehicleEntity?.Id)
         }
         if (!e) return !1;
         var o = ModelManager_1.ModelManager.GameSplineModel.LoadAndGetSplineComponent(t.SplineEntityId, e, 1);
@@ -129,7 +129,7 @@ class RefCompModifyActorMaterial extends RefCompControllerBase_1.RefCompControll
                 break;
             case 1:
                 var a = Global_1.Global.BaseCharacter?.CharacterActorComponent;
-                a?.Valid && (a = a.Entity.CheckGetComponent(250)?.VehicleEntity)?.Valid && (t = a.CheckGetComponent(255)?.ActorLocationProxy)
+                a?.Valid && (a = a.Entity.CheckGetComponent(252)?.VehicleEntity)?.Valid && (t = a.CheckGetComponent(257)?.ActorLocationProxy)
         }
         var o, i;
         return t && (r = t.ToUeVector(); o = e.D_FindInputKeyClosestToWorldLocation(r), 0 < (i = ModelManager_1.ModelManager.SundryModel.GetModuleDebugLevel("RefCompModifyActorMaterial")) && (UE.KismetSystemLibrary.D_DrawDebugSphere(e, r, 50 * i, 16, ColorUtils_1.ColorUtils.LinearGreen); r = e.D_GetLocationAtSplineInputKey(o, 1), UE.KismetSystemLibrary.D_DrawDebugSphere(e, r, 50 * i, 16, ColorUtils_1.ColorUtils.LinearRed)); r = e.GetDistanceAlongSplineAtSplineInputKey(o), 0 < (i = e.GetSplineLength())) ? r / i : 0

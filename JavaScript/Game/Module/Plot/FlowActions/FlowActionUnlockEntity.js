@@ -13,7 +13,7 @@ class FlowActionUnlockEntity extends FlowActionBase_1.FlowActionBase
     {
         for (const e of this.ActionInfo.Params.EntityIds)
         {
-            var o = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e)?.Entity?.GetComponent(216);
+            var o = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e)?.Entity?.GetComponent(218);
             o ? o.RemoveServerTagByIdLocal(-662723379, "FlowActionUnlockEntity") : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 32, "找不对对应的实体", ["pbDataId", e], ["actionId";
 this.ActionInfo.ActionId])
         }

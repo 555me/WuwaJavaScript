@@ -126,13 +126,13 @@ this.GetItem(5)]]);
     RefreshObtainList(e = !0)
     {
         var t = ModelManager_1.ModelManager.RoverlikeModel.ActionData.PopObtainParam();
-        t ? (this.Scg.length = 0; this.Scg.push(...this.Knv(t.Entries)); this.Smu(t.IsLose); this._Uv?.RefreshByData(this.Scg, !0); this.Ary(t.IsLose); this.mGe(t.IsLose, t.Entries), e ? this.kIy(t.IsLose) : this.UiViewSequence.StartSequenceName = t.IsLose ? "StartLose" : "StartGet") : this.CloseMe()
+        t ? (this.Scg.length = 0; this.Scg.push(...this.Knv(t.Entries)); this.Smu(t.IsLose); this._Uv?.RefreshByData(this.Scg, !0); this.Joy(t.IsLose); this.mGe(t.IsLose, t.Entries), e ? this.Qby(t.IsLose) : this.UiViewSequence.StartSequenceName = t.IsLose ? "StartLose" : "StartGet") : this.CloseMe()
     }
-    kIy(e)
+    Qby(e)
     {
         this.PlayOrReplaySequence(e ? "Lose" : "Get")
     }
-    Ary(e)
+    Joy(e)
     {
         var t = this.GetTexture(6);
         t = (t.SetChangeColor(e, t.changeColor); this.GetSprite(7));

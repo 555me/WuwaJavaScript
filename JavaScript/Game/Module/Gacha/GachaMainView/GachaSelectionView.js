@@ -32,7 +32,7 @@ class GachaSelectionView extends UiViewBase_1.UiViewBase
         this.tWt = () =>
         {
             var e = this.iWt;
-            this.R6y(e), GachaController_1.GachaController.GachaUsePoolRequest(this.Jjt.Id, e), UiManager_1.UiManager.CloseView("GachaSelectionView")
+            this.nXy(e), GachaController_1.GachaController.GachaUsePoolRequest(this.Jjt.Id, e), UiManager_1.UiManager.CloseView("GachaSelectionView")
         };
         this.oWt = e =>
         {
@@ -74,7 +74,7 @@ this.tWt]]
     {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GachaSelectionViewRefresh; this.oWt)
     }
-    R6y(e)
+    nXy(e)
     {
         var i;
         t = ConfigManager_1.ConfigManager.GachaConfig.GetGachaViewInfo(e);

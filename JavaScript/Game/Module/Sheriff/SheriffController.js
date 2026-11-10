@@ -37,7 +37,7 @@ class SheriffController extends ActivityControllerBase_1.ActivityControllerBase
         {
             ModelManager_1.ModelManager.SheriffModel.UpdateCriminalInfo(e.di0)
         };
-        this.nyy = e =>
+        this.RTy = e =>
         {
             ModelManager_1.ModelManager.SheriffModel.UpdateZoneItemCount(e.ui0, MathUtils_1.MathUtils.LongToNumber(e.n9n)), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshGoods, 0, ModelManager_1.ModelManager.SheriffModel.ShopId, 0)
         };
@@ -45,9 +45,9 @@ class SheriffController extends ActivityControllerBase_1.ActivityControllerBase
         {
             if (0 === this.ZoneConfigMap.size)
                 for (const i of ConfigManager_1.ConfigManager.SheriffConfig.GetZoneConfigAll()) this.ZoneConfigMap.set(i.AnomalyFuncId, i.Id);
-            this.ZoneConfigMap.has(e) && t && (t = new Protocol_1.Aki.Protocol.ei0; e = this.ZoneConfigMap.get(e); t.mi0 = [e], Net_1.Net.Call(17467, t; e =>
+            this.ZoneConfigMap.has(e) && t && (t = new Protocol_1.Aki.Protocol.ei0; e = this.ZoneConfigMap.get(e); t.mi0 = [e], Net_1.Net.Call(20973, t; e =>
             {
-                ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 25267) || ModelManager_1.ModelManager.SheriffModel.UpdateZoneInfo(e.gi0)
+                ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 25351) || ModelManager_1.ModelManager.SheriffModel.UpdateZoneInfo(e.gi0)
             }))
         }
     }
@@ -84,11 +84,11 @@ class SheriffController extends ActivityControllerBase_1.ActivityControllerBase
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(20999; this.rn0), Net_1.Net.Register(22065; this.on0), Net_1.Net.Register(28846; this.nyy)
+        Net_1.Net.Register(17753; this.rn0), Net_1.Net.Register(29606; this.on0), Net_1.Net.Register(18326; this.RTy)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(20999), Net_1.Net.UnRegister(22065), Net_1.Net.UnRegister(28846)
+        Net_1.Net.UnRegister(17753), Net_1.Net.UnRegister(29606), Net_1.Net.UnRegister(18326)
     }
     OpenAnalysisClueView(e)
     {
@@ -97,8 +97,8 @@ class SheriffController extends ActivityControllerBase_1.ActivityControllerBase
     async OnUiGameplayFinish(e, t, i)
     {
         var r = Protocol_1.Aki.Protocol.wJn.create();
-        e = (r.h5n = Protocol_1.Aki.Protocol.h3s.Proto_SheriffInference; r.a5n = "" + e; r.si0 = new Protocol_1.Aki.Protocol.Ci0; r.si0.ni0 = new Protocol_1.Aki.Protocol.fi0; r.si0.ni0.oi0 = t; r.si0.ni0.ax1 = i, await Net_1.Net.CallAsync(20564, r));
-        return !(!e || e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 18181), 1))
+        e = (r.h5n = Protocol_1.Aki.Protocol.h3s.Proto_SheriffInference; r.a5n = "" + e; r.si0 = new Protocol_1.Aki.Protocol.Ci0; r.si0.ni0 = new Protocol_1.Aki.Protocol.fi0; r.si0.ni0.oi0 = t; r.si0.ni0.ax1 = i, await Net_1.Net.CallAsync(24744, r));
+        return !(!e || e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 19566), 1))
     }
     ReadTerminalFirstOpenRedDot()
     {

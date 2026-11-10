@@ -25,7 +25,7 @@ class LevelConditionCheckEntityPerformanceType extends LevelGeneralBase_1.LevelC
         {
             n = EntitySystem_1.EntitySystem.Get(r.EntityId);
             if (!n) return !1;
-            r = n.GetComponent(150);
+            r = n.GetComponent(151);
             if (!r || !r.GetPerformanceStateTagId) return !1;
             i = r.GetPerformanceStateTagId
         }

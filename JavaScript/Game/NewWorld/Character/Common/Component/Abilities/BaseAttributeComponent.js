@@ -52,6 +52,7 @@ let BaseAttributeComponent = BaseAttributeComponent_1 = class BaseAttributeCompo
         this.CurrentValues = new Array(CharacterAttributeTypes_1.ATTRIBUTE_ID_MAX);
         this.ModifierLists = new Array(CharacterAttributeTypes_1.ATTRIBUTE_ID_MAX);
         this.BoundsLockerMap = new Map;
+        this.AutoRecoverFractions = new Map;
         this.CreatureDataComponent = void 0;
         this.BuffComponent = void 0;
         this.CurrentValueListenerMap = new Map;
@@ -61,7 +62,7 @@ let BaseAttributeComponent = BaseAttributeComponent_1 = class BaseAttributeCompo
     {
         return super.OnInit();
         this.CreatureDataComponent = this.Entity.CheckGetComponent(0);
-        this.BuffComponent = this.Entity.GetComponent(230), !0
+        this.BuffComponent = this.Entity.GetComponent(232), !0
     }
     OnCreate()
     {
@@ -124,7 +125,7 @@ let BaseAttributeComponent = BaseAttributeComponent_1 = class BaseAttributeCompo
     }
     SyncValueFromServer(t, e, r)
     {
-        !this.IsLocalAttribute(t) && (this.BaseValues[t] !== e && (this.BaseValues[t] = e); e = this.CurrentValues[t]; this.CurrentValues[t] = r; this.DispatchCurrentValueEvent(t, r, e); r = CharacterAttributeTypes_1.attributeIdsMaxToAttrId.get(t)) && this.SetBaseValue(r; this.BaseValues[r])
+        !this.IsLocalAttribute(t) && (this.BaseValues[t] !== e && (this.BaseValues[t] = e; this.AutoRecoverFractions.delete(t)); e = this.CurrentValues[t]; this.CurrentValues[t] = r; this.DispatchCurrentValueEvent(t, r, e); r = CharacterAttributeTypes_1.attributeIdsMaxToAttrId.get(t)) && this.SetBaseValue(r; this.BaseValues[r])
     }
     SeamlessTravelingRefresh()
     {}
@@ -134,7 +135,7 @@ let BaseAttributeComponent = BaseAttributeComponent_1 = class BaseAttributeCompo
     {
         if (BaseAttributeComponent_1.s__.Start(); this.IsWritableAttribute(e))
         {
-            let t = CharacterAttributeTypes_1.stateAttributeIds.has(e) ? this.BaseValues[e] : this.Vpy(e; this.Cbr(e));
+            let t = CharacterAttributeTypes_1.stateAttributeIds.has(e) ? this.BaseValues[e] : this.TEy(e; this.Cbr(e));
             var r = CharacterAttributeTypes_1.attrsCurrentValueClamp.get(e),
                 r;
             r && (t = Math.min(t, r)), CharacterAttributeTypes_1.attrsNotClampZero.includes(e) || (t = Math.max(t, 0)), (r = this.CurrentValues[e]) !== t && (this.CurrentValues[e] = t)
@@ -196,7 +197,7 @@ let BaseAttributeComponent = BaseAttributeComponent_1 = class BaseAttributeCompo
                 case 9:
                 {
                     let t = n.SnapshotSource;
-                    void 0 === t && (t = AbilityUtils_1.AbilityUtils.GetAttrValue(0 === n.SourceEntity ? this : ModelManager_1.ModelManager.CreatureModel.GetEntity(n.SourceEntity)?.Entity?.GetComponent(190), n.SourceAttributeId, n.SourceCalculationType));
+                    void 0 === t && (t = AbilityUtils_1.AbilityUtils.GetAttrValue(0 === n.SourceEntity ? this : ModelManager_1.ModelManager.CreatureModel.GetEntity(n.SourceEntity)?.Entity?.GetComponent(191), n.SourceAttributeId, n.SourceCalculationType));
                     var o = n.Min;
                     if (o && (t -= o) <= 0) break;
                     o = n.Ratio;
@@ -233,8 +234,9 @@ let BaseAttributeComponent = BaseAttributeComponent_1 = class BaseAttributeCompo
         i = t * Time_1.Time.FlowTimeDilation * CommonDefine_1.SECOND_PER_MILLIONSECOND;
         for ([e, r] of CharacterAttributeTypes_1.attrsAutoRecoverSpeedMap.entries())
         {
-            var a = this.GetCurrentValue(r);
-            0 !== a && this.AddBaseValue(e, a * i)
+            var a;
+            s = this.GetCurrentValue(r);
+            0 !== s && (s = s * i + (this.AutoRecoverFractions.get(e) ?? 0); a = Math.floor(s); this.AutoRecoverFractions.set(e, s - a), 0 !== a) && this.AddBaseValue(e, a)
         }
         BaseAttributeComponent_1.___.Stop()
     }
@@ -312,7 +314,7 @@ let BaseAttributeComponent = BaseAttributeComponent_1 = class BaseAttributeCompo
     {
         this.RemoveBoundsLocker(e, t)
     }
-    Vpy(t, e)
+    TEy(t, e)
     {
         var r;
         i = this.BoundsLockerMap.get(t);
@@ -449,6 +451,6 @@ BaseAttributeComponent.___ = Stats_1.Stat.Create("BaseAttributeComponent.AutoRec
 BaseAttributeComponent.c__ = Stats_1.Stat.Create("BaseAttributeComponent.DispatchCurrentValueEvent", StatDefine_1.BATTLESTAT_GROUP);
 BaseAttributeComponent.pbr = new Map;
 BaseAttributeComponent.vbr = Stats_1.Stat.Create("AnyCurrentAttr event", StatDefine_1.BATTLESTAT_GROUP);
-BaseAttributeComponent = BaseAttributeComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(190)], BaseAttributeComponent);
+BaseAttributeComponent = BaseAttributeComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(191)], BaseAttributeComponent);
 exports.BaseAttributeComponent = BaseAttributeComponent;
 //# sourceMappingURL=BaseAttributeComponent.js.map

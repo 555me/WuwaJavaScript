@@ -4,7 +4,7 @@ Object.defineProperty(exports, "__esModule",
     value: !0
 });
 exports.SearchObjectTool = void 0;
-const EditorObject_1 = require("../../../Common/Operation/EditorObject");
+const EditorObjectUid_1 = require("../../../Common/Operation/EditorObjectUid");
 AiToolUtils_1 = require("../Shared/AiToolUtils");
 ResponseUtil_1 = require("../Shared/ResponseUtil");
 OBJECT_MAX_RESULTS_DEFAULT = 20;
@@ -12,10 +12,10 @@ OBJECT_MAX_RESULTS_LIMIT = 100;
 OBJECT_SNIPPET_DEFAULT = 80;
 numberKeywordRegex = /^[0-9]+$/;
 numericUidBuilders = {
-    BehaviorTreeFragment: EditorObject_1.genBehaviorTreeFragmentUid,
-    CommonBt: EditorObject_1.genCommonBtUid,
-    Prefab: EditorObject_1.genPrefabUid,
-    Quest: EditorObject_1.genQuestUid
+    BehaviorTreeFragment: EditorObjectUid_1.genBehaviorTreeFragmentUid,
+    CommonBt: EditorObjectUid_1.genCommonBtUid,
+    Prefab: EditorObjectUid_1.genPrefabUid,
+    Quest: EditorObjectUid_1.genQuestUid
 };
 
 function buildPagination(e, t, r)
@@ -40,7 +40,7 @@ class SearchObjectTool
 {
     constructor(e)
     {
-        this.lsS = e;
+        this.nfS = e;
         this.Definition = {
             Name: "search_object",
             Description: descriptions.join(" "),
@@ -107,8 +107,8 @@ class SearchObjectTool
             }
         };
         var r = (0, AiToolUtils_1.clampNumber)(e.MaxResults, OBJECT_MAX_RESULTS_DEFAULT, 1, OBJECT_MAX_RESULTS_LIMIT);
-        o = (0, AiToolUtils_1.clampNumber)(e.Offset, 0, 0, Number.MAX_SAFE_INTEGER);
-        i = (0, AiToolUtils_1.clampNumber)(e.SnippetMaxLength, OBJECT_SNIPPET_DEFAULT, 0, 4096);
+        i = (0, AiToolUtils_1.clampNumber)(e.Offset, 0, 0, Number.MAX_SAFE_INTEGER);
+        o = (0, AiToolUtils_1.clampNumber)(e.SnippetMaxLength, OBJECT_SNIPPET_DEFAULT, 0, 4096);
         s = Array.isArray(e.ObjectTypes) ? e.ObjectTypes.map(e => String(e)) : void 0;
         a = numberKeywordRegex.test(t);
         let l = t;
@@ -142,25 +142,25 @@ class SearchObjectTool
             l = n(Number(t))
         }
         n = "boolean" == typeof e.WholeWord ? e.WholeWord : a;
-        e = this.lsS.SearchObjects(
+        e = this.nfS.SearchObjects(
         {
             Keyword: l,
             ObjectTypes: s,
             WholeWord: n,
             MaxResults: r,
-            Offset: o
+            Offset: i
         });
-        a = applySnippet(e.Items, i);
+        a = applySnippet(e.Items, o);
         s = {
             Items: a,
-            Pagination: buildPagination(a.length, e.Total, o)
+            Pagination: buildPagination(a.length, e.Total, i)
         };
-        return o + a.length < e.Total && (s.NextCallHint = {
+        return i + a.length < e.Total && (s.NextCallHint = {
             Message: "存在更多命中；请提高 Offset 继续翻页",
             ExampleParameters:
             {
                 Keyword: t,
-                Offset: o + a.length,
+                Offset: i + a.length,
                 MaxResults: r
             }
         }),

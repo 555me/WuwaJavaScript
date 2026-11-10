@@ -6,7 +6,6 @@ Object.defineProperty(exports, "__esModule",
 exports.TsEntityBase = exports.getTsEntityClass = void 0;
 const UE = require("ue");
 ue_1 = require("ue");
-Init_1 = require("../../Interface/Init");
 TS_ENTITY_PATH = "/Game/Aki/TypeScript/UniverseEditor/Common/TsEntity/TsEntityBase.TsEntityBase_C";
 let tsEntityClass = void 0;
 
@@ -32,7 +31,8 @@ class TsEntityBase extends UE.KuroEffectActor
     }
     ReceiveBeginPlay()
     {
-        super.ReceiveBeginPlay(), (0, Init_1.isUe5)() || this.K2_DestroyActor()
+        super.ReceiveBeginPlay();
+        this.K2_DestroyActor()
     }
 }
 exports.TsEntityBase = TsEntityBase;

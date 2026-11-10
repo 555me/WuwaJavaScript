@@ -211,9 +211,9 @@ class AiSchemeProvider
 {
     constructor(e)
     {
-        this.vnS = e?.TemplateMgr ?? EntityTemplateManager_1.EntityTemplateManager.Instance
+        this.ggS = e?.TemplateMgr ?? EntityTemplateManager_1.EntityTemplateManager.Instance
     }
-    xnS(e, t, r, a)
+    PgS(e, t, r, a)
     {
         if ("Entity" !== e || void 0 === r) return a();
         GlobalContext_1.globalContext.Push("EntityData", t), GlobalContext_1.globalContext.Push("LevelId", r);
@@ -232,15 +232,15 @@ class AiSchemeProvider
     }
     GetFieldSchemeByPath(e)
     {
-        return this.xnS(e.SchemeType, e.Value, e.LevelId, () => getSchemeByDataPath(e.Value, e.SchemeType, e.FieldPath))
+        return this.PgS(e.SchemeType, e.Value, e.LevelId, () => getSchemeByDataPath(e.Value, e.SchemeType, e.FieldPath))
     }
     GetFieldValue(e)
     {
-        return this.xnS(e.SchemeType, e.Value, e.LevelId, () => getValueByDataPath(e.Value, e.SchemeType, e.FieldPath))
+        return this.PgS(e.SchemeType, e.Value, e.LevelId, () => getValueByDataPath(e.Value, e.SchemeType, e.FieldPath))
     }
     TryGetFieldValue(e)
     {
-        return this.xnS(e.SchemeType, e.Value, e.LevelId, () => tryGetValueByDataPath(e.Value, e.SchemeType, e.FieldPath))
+        return this.PgS(e.SchemeType, e.Value, e.LevelId, () => tryGetValueByDataPath(e.Value, e.SchemeType, e.FieldPath))
     }
     SetFieldValue(e)
     {
@@ -251,7 +251,7 @@ class AiSchemeProvider
         const c = t[t.length - 1];
         u = (0, DataPathUtil_1.joinDataPath)(t.slice(0, -1));
         let y = !1;
-        t = this.xnS(n, e.Value, e.LevelId, () => (0, immer_1.default)(e.Value; e =>
+        t = this.PgS(n, e.Value, e.LevelId, () => (0, immer_1.default)(e.Value; e =>
         {
             SchemeRegistry_1.schemeRegistry.GetScheme(n).StartIterator(e, (e, t, r, a) =>
             {
@@ -323,7 +323,7 @@ class AiSchemeProvider
             if (void 0 === e.LevelId) throw new Error("AiSchemeProvider.Fix: SchemeType === Entity 时必须传入 LevelId");
             return fixEntityData(e.Value, e.LevelId)
         }
-        if ("EntityTemplate" === e.SchemeType) return fixEntityTemplateData(e.Value; this.vnS);
+        if ("EntityTemplate" === e.SchemeType) return fixEntityTemplateData(e.Value; this.ggS);
         var t = SchemeRegistry_1.schemeRegistry.GetScheme(e.SchemeType);
         e = (0, Util_1.deepCopyData)(e.Value);
         try

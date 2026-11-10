@@ -121,8 +121,8 @@ this.erl ? GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(this.erl) : "undef
     OnStart()
     {
         this.vsg = this.Entity.GetComponent(3);
-        this.Gs0 = this.Entity.GetComponent(225);
-        this.Os0 = this.Entity.GetComponent(192);
+        this.Gs0 = this.Entity.GetComponent(227);
+        this.Os0 = this.Entity.GetComponent(193);
         this.Fs0 = this.Entity.GetComponent(0);
         this.gri = CameraController_1.CameraController.MainModel.FightCamera.GetComponent(5);
         this.EffectPath = CommonParamById_1.configCommonParamById.GetStringConfig("ManipulateInteractEffectPath");
@@ -293,9 +293,9 @@ this.erl ? GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(this.erl) : "undef
         var t;
         e = this.SelectedTargetInternal?.CreatureDataId;
         void 0 !== e && (!(t = this.SelectedTargetInternal?.InteractActions) || t.length <= 0 ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 32, "[CharacterManipulateInteractComponent]请求执行的行为组为空", ["PbDataId";
-this.SelectedTargetInternal?.Entity.GetComponent(0)?.GetPbDataId()]) : ((t = Protocol_1.Aki.Protocol.Jhf.create()).F4n = MathUtils_1.MathUtils.NumberToLong(e), Net_1.Net.Call(25144, t; t =>
+this.SelectedTargetInternal?.Entity.GetComponent(0)?.GetPbDataId()]) : ((t = Protocol_1.Aki.Protocol.Jhf.create()).F4n = MathUtils_1.MathUtils.NumberToLong(e), Net_1.Net.Call(17369, t; t =>
         {
-            this.SelectedTargetInternal = void 0, t.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Cvs, 16e3)
+            this.SelectedTargetInternal = void 0, t.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Cvs, 19712)
         })))
     }
     GetTargetLocation()
@@ -317,7 +317,7 @@ this.SelectedTargetInternal?.Entity.GetComponent(0)?.GetPbDataId()]) : ((t = Pro
     }
     SetDataFromOldRole(t)
     {
-        t = t.Entity.GetComponent(74);
+        t = t.Entity.GetComponent(75);
         this.hHr = t.hHr;
         this.lHr(!0, "切换角色时继承目标并加上Tag")
     }
@@ -332,6 +332,6 @@ this.SelectedTargetInternal?.Entity.GetComponent(0)?.GetPbDataId()]) : ((t = Pro
     }
 };
 CharacterManipulateInteractComponent.dHr = !1;
-CharacterManipulateInteractComponent = CharacterManipulateInteractComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(74)], CharacterManipulateInteractComponent);
+CharacterManipulateInteractComponent = CharacterManipulateInteractComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(75)], CharacterManipulateInteractComponent);
 exports.CharacterManipulateInteractComponent = CharacterManipulateInteractComponent;
 //# sourceMappingURL=CharacterManipulateInteractComponent.js.map

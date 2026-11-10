@@ -5,8 +5,9 @@ Object.defineProperty(exports, "__esModule",
 });
 exports.AiToolRegistry = void 0;
 const Log_1 = require("../../Common/Misc/Log");
-EditorObject_1 = require("../../Common/Operation/EditorObject");
+EditorObjectUid_1 = require("../../Common/Operation/EditorObjectUid");
 Service_1 = require("../../Common/Service");
+IAiAppearanceBlueprintToolsProvider_1 = require("../ToolProviders/IAiAppearanceBlueprintToolsProvider");
 IAiCreateToolsProvider_1 = require("../ToolProviders/IAiCreateToolsProvider");
 IAiDeleteToolsProvider_1 = require("../ToolProviders/IAiDeleteToolsProvider");
 IAiIntrospectToolsProvider_1 = require("../ToolProviders/IAiIntrospectToolsProvider");
@@ -19,7 +20,7 @@ class AiToolRegistry
 {
     constructor()
     {
-        this.$nS = new Map, (0, Service_1.getInstantiationService)().InvokeFunction(r =>
+        this.NgS = new Map, (0, Service_1.getInstantiationService)().InvokeFunction(r =>
         {
             for (const e of [r.Get(IAiSearchToolsProvider_1.IAiSearchToolsProvider);
 r.Get(IAiReadToolsProvider_1.IAiReadToolsProvider);
@@ -28,22 +29,23 @@ r.Get(IAiCreateToolsProvider_1.IAiCreateToolsProvider);
 r.Get(IAiMutateToolsProvider_1.IAiMutateToolsProvider);
 r.Get(IAiDeleteToolsProvider_1.IAiDeleteToolsProvider);
 r.Get(IAiMetaToolsProvider_1.IAiMetaToolsProvider);
-r.Get(IAiIntrospectToolsProvider_1.IAiIntrospectToolsProvider)])
+r.Get(IAiIntrospectToolsProvider_1.IAiIntrospectToolsProvider);
+r.Get(IAiAppearanceBlueprintToolsProvider_1.IAiAppearanceBlueprintToolsProvider)])
                 for (const o of e.GetTools()) this.Register(o)
         })
     }
     Register(r)
     {
-        if (this.$nS.has(r.Definition.Name)) throw new Error(`AiToolRegistry: Tool ${r.Definition.Name} 已注册`);
-        this.$nS.set(r.Definition.Name, r)
+        if (this.NgS.has(r.Definition.Name)) throw new Error(`AiToolRegistry: Tool ${r.Definition.Name} 已注册`);
+        this.NgS.set(r.Definition.Name, r)
     }
     GetAllDefinitions()
     {
-        return Array.from(this.$nS.values()).map(r => r.Definition)
+        return Array.from(this.NgS.values()).map(r => r.Definition)
     }
-    Execute(r)
+    async Execute(r)
     {
-        var e = this.$nS.get(r.ToolName);
+        var e = this.NgS.get(r.ToolName);
         if (!e) return {
             Success: !1,
             Error:
@@ -52,8 +54,8 @@ r.Get(IAiIntrospectToolsProvider_1.IAiIntrospectToolsProvider)])
                 Message: `Tool ${r.ToolName} 不存在`
             }
         };
-        var o = this.WnS(e, r.Parameters);
-        i = this.KnS(e, o);
+        var o = this.VgS(e, r.Parameters);
+        i = this.HgS(e, o);
         if (i) return {
             Success: !1,
             Error:
@@ -65,7 +67,7 @@ r.Get(IAiIntrospectToolsProvider_1.IAiIntrospectToolsProvider)])
         i = Date.now();
         try
         {
-            var t = e.Execute(o, r.Context);
+            var t = await e.Execute(o, r.Context);
             return t.Metadata = {
                 ...t.Metadata ??
                 {
@@ -94,7 +96,7 @@ r.Get(IAiIntrospectToolsProvider_1.IAiIntrospectToolsProvider)])
     {
         let e = void 0;
         var o;
-        return r && ((o = (0, EditorObject_1.getEditorObjTypeByUid)(r)) ? e = {
+        return r && ((o = (0, EditorObjectUid_1.getEditorObjTypeByUid)(r)) ? e = {
             Uid: r,
             ObjectType: o
         } : (0, Log_1.warn)(`AiToolRegistry: 无法识别 uid ${r} 的类型，已创建空连接上下文`)),
@@ -104,7 +106,7 @@ r.Get(IAiIntrospectToolsProvider_1.IAiIntrospectToolsProvider)])
             SnapshotStack: []
         }
     }
-    KnS(r, e)
+    HgS(r, e)
     {
         var o, i;
         r = r.Definition.Parameters;
@@ -116,7 +118,7 @@ r.Get(IAiIntrospectToolsProvider_1.IAiIntrospectToolsProvider)])
             if (void 0 !== t && (i.Enum && !i.Enum.includes(t))) return `参数 ${o} 不在允许范围内`
         }
     }
-    WnS(r, e)
+    VgS(r, e)
     {
         var o, i;
         t = {
@@ -125,19 +127,19 @@ r.Get(IAiIntrospectToolsProvider_1.IAiIntrospectToolsProvider)])
         for ([o, i] of Object.entries(r.Definition.Parameters.Properties))
         {
             var s = t[o];
-            void 0 !== s && (t[o] = this.QnS(s, i))
+            void 0 !== s && (t[o] = this.jgS(s, i))
         }
         return t
     }
-    QnS(r, e)
+    jgS(r, e)
     {
         switch (e.Type)
         {
             case "any":
                 return r;
             case "array":
-                var o = this.XnS(r);
-                return Array.isArray(o) ? o.map(r => this.QnS(r, e.Items)) : r;
+                var o = this.$gS(r);
+                return Array.isArray(o) ? o.map(r => this.jgS(r, e.Items)) : r;
             case "boolean":
                 if ("string" == typeof r)
                 {
@@ -149,7 +151,7 @@ r.Get(IAiIntrospectToolsProvider_1.IAiIntrospectToolsProvider)])
             case "number":
                 return "string" != typeof r || "" === r.trim() ? r : (o = Number(r), Number.isFinite(o) ? o : r);
             case "object":
-                o = this.XnS(r);
+                o = this.$gS(r);
                 return void 0 === o || "object" != typeof o || Array.isArray(o) ? r : o;
             case "string":
                 return "number" == typeof r || "boolean" == typeof r ? String(r) : r;
@@ -157,7 +159,7 @@ r.Get(IAiIntrospectToolsProvider_1.IAiIntrospectToolsProvider)])
                 return r
         }
     }
-    XnS(r)
+    $gS(r)
     {
         if ("string" != typeof r) return r;
         try

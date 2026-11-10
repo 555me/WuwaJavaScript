@@ -9,16 +9,21 @@ DataCheckManager_1 = require("../../../EditorCommon/DataChecker/DataCheckManager
 Type_1 = require("../../../EditorCommon/Type");
 DataPathUtil_1 = require("../Shared/DataPathUtil");
 
-function toCheckItem(e)
+function toCheckItem(t)
 {
+    var e = t.FixTargets?.map(e => (
+    {
+        Uid: "object" === e.TargetType ? e.Uid : t.IdentifyData?.Uid
+    }));
     return {
-        Level: e.Level,
-        Type: e.Type?.toString(),
-        Description: e.Description,
-        FieldPath: (0, DataPathUtil_1.getCheckItemFieldPath)(e.EditorReference?.DataPath, e.ExtendedDataPath),
-        FilePath: e.FilePath,
-        CanAutoFix: Boolean(e.OnFix),
-        CheckResultId: e.Type && e.IdentifyData ? (0, CheckResultIdentity_1.getWarningIdentity)(e.Type, e.IdentifyData) : void 0
+        Level: t.Level,
+        Type: t.Type?.toString(),
+        Description: t.Description,
+        FieldPath: (0, DataPathUtil_1.getCheckItemFieldPath)(t.EditorReference?.DataPath, t.ExtendedDataPath),
+        FilePath: t.FilePath,
+        CanAutoFix: !!e?.length,
+        FixTargets: e,
+        CheckResultId: t.Type && t.IdentifyData ? (0, CheckResultIdentity_1.getWarningIdentity)(t.Type, t.IdentifyData) : void 0
     }
 }
 

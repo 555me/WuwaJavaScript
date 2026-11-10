@@ -9,9 +9,9 @@ class CreateFlowListTool
 {
     constructor(t, e, s)
     {
-        this.YnS = t;
-        this.znS = e;
-        this.JnS = s;
+        this.WgS = t;
+        this.KgS = e;
+        this.QgS = s;
         this.Definition = {
             Name: "create_flow_list",
             Description: "创建一个新的 FlowList 文件并返回其根对象信息。",
@@ -49,8 +49,8 @@ class CreateFlowListTool
         };
         try
         {
-            var s = this.YnS.CreateFlowList(t);
-            i = (0, AiToolUtils_1.validateObjectAfterChange)(s.Uid; this.znS; this.JnS);
+            var s = this.WgS.CreateFlowList(t);
+            i = (0, AiToolUtils_1.validateObjectAfterChange)(s.Uid; this.KgS; this.QgS);
             return {
                 Success: !0,
                 Data:
@@ -58,8 +58,8 @@ class CreateFlowListTool
                     Uid: s.Uid,
                     FlowListId: s.FlowList.Id,
                     Path: t,
-                    DisplayName: this.znS.GetDisplayName(s.Uid),
-                    FilePath: this.znS.GetFilePath(s.Uid),
+                    DisplayName: this.KgS.GetDisplayName(s.Uid),
+                    FilePath: this.KgS.GetFilePath(s.Uid),
                     Validation: i
                 },
                 Metadata:

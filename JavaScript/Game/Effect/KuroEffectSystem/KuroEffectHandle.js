@@ -6,6 +6,7 @@ Object.defineProperty(exports, "__esModule",
 exports.KuroEffectHandle = void 0;
 const cpp_1 = require("cpp");
 EntitySystem_1 = require("../../../Core/Entity/EntitySystem");
+Macro_1 = require("../../../Core/Preprocessor/Macro");
 EventDefine_1 = require("../../Common/Event/EventDefine");
 EventSystem_1 = require("../../Common/Event/EventSystem");
 EffectSystem_1 = require("../EffectSystem");

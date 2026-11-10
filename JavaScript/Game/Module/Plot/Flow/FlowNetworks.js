@@ -12,26 +12,26 @@ class FlowNetworks
 {
     static Register()
     {
-        Net_1.Net.Register(23786; this.m$i), Net_1.Net.Register(22237; this.d$i), Net_1.Net.Register(21461; this.C$i)
+        Net_1.Net.Register(25049; this.m$i), Net_1.Net.Register(29697; this.d$i), Net_1.Net.Register(21217; this.C$i)
     }
     static UnRegister()
     {
-        Net_1.Net.UnRegister(23786), Net_1.Net.UnRegister(22237), Net_1.Net.UnRegister(21461)
+        Net_1.Net.UnRegister(25049), Net_1.Net.UnRegister(29697), Net_1.Net.UnRegister(21217)
     }
     static RequestGmFinish()
     {
         var o = Protocol_1.Aki.Protocol.Gzn.create();
         o.VVn = 0;
-        o.P8n = "@skipflow", Net_1.Net.Call(27797, Protocol_1.Aki.Protocol.Gzn.create(o); o =>
+        o.P8n = "@skipflow", Net_1.Net.Call(28634, Protocol_1.Aki.Protocol.Gzn.create(o); o =>
         {})
     }
     static RequestAction(o, t, e)
     {
         var r = Protocol_1.Aki.Protocol.trs.create();
         r._Hn = o;
-        r.uHn = t, Net_1.Net.Call(21156, r; o =>
+        r.uHn = t, Net_1.Net.Call(22962, r; o =>
         {
-            e && e(o.Cvs), FlowNetworks.g$i(o.Cvs, 24390)
+            e && e(o.Cvs), FlowNetworks.g$i(o.Cvs, 29872)
         })
     }
     static RequestFlowEnd(t, o, e, r; l = !1)
@@ -57,15 +57,15 @@ class FlowNetworks
             }
         }
         _.CHn = s;
-        _.ZmM = l, Net_1.Net.Call(16032, _; o =>
+        _.KUM = l, Net_1.Net.Call(26672, _; o =>
         {
-            o ? (FlowNetworks.g$i(o.Cvs, 24390), r?.(t, o.Cvs)) : (ControllerHolder_1.ControllerHolder.FlowController.LogError("请求完成剧情时网络错误"), r?.(t, void 0))
+            o ? (FlowNetworks.g$i(o.Cvs, 29872), r?.(t, o.Cvs)) : (ControllerHolder_1.ControllerHolder.FlowController.LogError("请求完成剧情时网络错误"), r?.(t, void 0))
         })
     }
     static RequestFlowRestart(t)
     {
         var o = new Protocol_1.Aki.Protocol.Zis;
-        o._Hn = t, Net_1.Net.Call(24934, o; o =>
+        o._Hn = t, Net_1.Net.Call(24285, o; o =>
         {
             o ? o.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.FlowController.LogError("请求重启剧情失败", ["flowIncId", t]) : ControllerHolder_1.ControllerHolder.FlowController.LogError("请求重启剧情时网络错误", ["flowIncId", t])
         })
@@ -83,7 +83,7 @@ class FlowNetworks
             r.gqs = t.Z;
             r.fqs = e.Yaw;
             const l = o.FlowIncId;
-            Net_1.Net.Call(21021, r; o =>
+            Net_1.Net.Call(29398, r; o =>
             {
                 o ? o.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.FlowController.LogError("请求Seq最终位置失败", ["flowIncId", l]) : ControllerHolder_1.ControllerHolder.FlowController.LogError("请求Seq最终位置时网络错误", ["flowIncId", l])
             })
@@ -96,7 +96,7 @@ class FlowNetworks
     static RequestSafeTeleport(o, t)
     {
         var e = new Protocol_1.Aki.Protocol.G7s;
-        e._Hn = o, Net_1.Net.Call(16785, e; o =>
+        e._Hn = o, Net_1.Net.Call(20939, e; o =>
         {
             o && o.Cvs === Protocol_1.Aki.Protocol.Q4n.KRs ? t(!0) : (ControllerHolder_1.ControllerHolder.FlowController.LogError("请求服务器传送到剧情起始点失败"), t(!1))
         })

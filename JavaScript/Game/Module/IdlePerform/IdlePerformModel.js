@@ -85,29 +85,29 @@ class AiNoMoveData
         this.EntityId = 0;
         this.Wnr = Vector_1.Vector.Create();
         this.qHr = Rotator_1.Rotator.Create();
-        this.RDy = 0;
-        this.ClM = 0;
+        this.JGy = 0;
+        this.NTM = 0;
         this.EntityId = t;
-        this.RDy = ModelManager_1.ModelManager.GameModeModel.IsMulti ? TimeUtil_1.TimeUtil.GetServerTimeStamp() : Time_1.Time.WorldTime
+        this.JGy = ModelManager_1.ModelManager.GameModeModel.IsMulti ? TimeUtil_1.TimeUtil.GetServerTimeStamp() : Time_1.Time.WorldTime
     }
     Tick()
     {
         var t = EntitySystem_1.EntitySystem.Get(this.EntityId);
         e = t?.GetComponent(1);
-        return !!(t && e && e.Valid) && (!this.plM(t) && e.ActorLocationProxy.Equals(this.Wnr) && e.ActorRotationProxy.Equals(this.qHr) || (this.RDy = this.N8r()); this.Wnr.DeepCopy(e.ActorLocationProxy); this.qHr.DeepCopy(e.ActorRotationProxy), !0)
+        return !!(t && e && e.Valid) && (!this.VTM(t) && e.ActorLocationProxy.Equals(this.Wnr) && e.ActorRotationProxy.Equals(this.qHr) || (this.JGy = this.N8r()); this.Wnr.DeepCopy(e.ActorLocationProxy); this.qHr.DeepCopy(e.ActorRotationProxy), !0)
     }
     UpdateResetConditionMask(t)
     {
-        0 !== (this.ClM = t) && (t = EntitySystem_1.EntitySystem.Get(this.EntityId)) && this.plM(t) && this.ResetTime()
+        0 !== (this.NTM = t) && (t = EntitySystem_1.EntitySystem.Get(this.EntityId)) && this.VTM(t) && this.ResetTime()
     }
-    plM(t)
+    VTM(t)
     {
-        if (0 != (1 & this.ClM) && t.GetComponent(101)?.IsSitOnChairTaskRunning) return !0;
+        if (0 != (1 & this.NTM) && t.GetComponent(102)?.IsSitOnChairTaskRunning) return !0;
         return !1
     }
     ResetTime()
     {
-        this.RDy = this.N8r()
+        this.JGy = this.N8r()
     }
     N8r()
     {
@@ -115,7 +115,7 @@ class AiNoMoveData
     }
     GetNoMoveTime()
     {
-        return this.N8r() - this.RDy
+        return this.N8r() - this.JGy
     }
 }
 class AiSearchWanderPointData
@@ -142,40 +142,40 @@ class IdlePerformModel extends ModelBase_1.ModelBase
     constructor()
     {
         super(...arguments);
-        this.qpy = 0;
-        this.Opy = new Map;
-        this.wDy = new Map;
-        this.XKy = new Map
+        this.SEy = 0;
+        this.MEy = new Map;
+        this.ZGy = new Map;
+        this.MoS = new Map
     }
     AccumulateIdleTime(t)
     {
-        t <= 0 || (this.qpy += t)
+        t <= 0 || (this.SEy += t)
     }
     ResetIdleTime()
     {
-        this.qpy = 0
+        this.SEy = 0
     }
     GetIdleTime()
     {
-        return this.qpy
+        return this.SEy
     }
     IsIdle()
     {
-        return 0 < this.qpy
+        return 0 < this.SEy
     }
     OnInit()
     {
-        return this.qpy = 0;
-        this.Opy.clear();
-        this.wDy.clear();
-        this.XKy.clear(), !0
+        return this.SEy = 0;
+        this.MEy.clear();
+        this.ZGy.clear();
+        this.MoS.clear(), !0
     }
     OnClear()
     {
-        return this.qpy = 0;
-        this.Opy.clear();
-        this.wDy.clear();
-        this.XKy.clear(), !0
+        return this.SEy = 0;
+        this.MEy.clear();
+        this.ZGy.clear();
+        this.MoS.clear(), !0
     }
     OnTick(t)
     {
@@ -183,34 +183,34 @@ class IdlePerformModel extends ModelBase_1.ModelBase
     }
     StartGazeAwarenessCheckByEntityId(t, e, i, s, r; h = !1)
     {
-        this.Opy.has(t) ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 106, `[IdlePerform] 已经存在 EntityId=${t} 的注视感知数据，无法重复添加`) : (e = new IdleGazeAwarenessData(t, e, i, s, r, h); this.Opy.set(t, e))
+        this.MEy.has(t) ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 106, `[IdlePerform] 已经存在 EntityId=${t} 的注视感知数据，无法重复添加`) : (e = new IdleGazeAwarenessData(t, e, i, s, r, h); this.MEy.set(t, e))
     }
     StopGazeAwarenessCheckByEntityId(t)
     {
-        this.Opy.has(t) ? this.Opy.delete(t) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 106, `[IdlePerform] 不存在 EntityId=${t} 的注视感知数据，无法移除`)
+        this.MEy.has(t) ? this.MEy.delete(t) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 106, `[IdlePerform] 不存在 EntityId=${t} 的注视感知数据，无法移除`)
     }
     CheckGazeAwarenessByEntityId(t, e)
     {
-        var i = this.Opy.get(t);
+        var i = this.MEy.get(t);
         return i ? i.CheckPlayerGazeTime(e) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 106, `[IdlePerform] 不存在 EntityId=${t} 的注视感知数据，无法检查`), !1)
     }
     AccumulatePlayerGazeTime(t)
     {
         if (!(t <= 0))
-            for (const e of this.Opy.values()) e.Tick(t)
+            for (const e of this.MEy.values()) e.Tick(t)
     }
     TickAiNoMoveData()
     {
-        for (const t of this.wDy.values()) t.Tick() || this.wDy.delete(t.EntityId)
+        for (const t of this.ZGy.values()) t.Tick() || this.ZGy.delete(t.EntityId)
     }
     GetOrCreateAiNoMoveData(t)
     {
-        let e = this.wDy.get(t);
-        return e || (e = new AiNoMoveData(t); this.wDy.set(t, e), e.Tick()), e
+        let e = this.ZGy.get(t);
+        return e || (e = new AiNoMoveData(t); this.ZGy.set(t, e), e.Tick()), e
     }
     ResetAiNoMoveTime(t)
     {
-        var e = this.wDy.get(t);
+        var e = this.ZGy.get(t);
         e ? e.ResetTime() : Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 106, "[IdlePerform] AI无移动数据，无法重置", ["EntityId", t])
     }
     CheckAiNoMoveTime(t, e; i = 0)
@@ -221,25 +221,25 @@ class IdlePerformModel extends ModelBase_1.ModelBase
     }
     TickAiSearchWanderPointData()
     {
-        for (const e of this.XKy.keys())
+        for (const e of this.MoS.keys())
         {
             var t = EntitySystem_1.EntitySystem.Get(e);
-            t && t.Valid || (this.XKy.delete(e), Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 106, "[IdlePerform] AI搜索漫游点数据，实体已失效，移除数据", ["EntityId", e]))
+            t && t.Valid || (this.MoS.delete(e), Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 106, "[IdlePerform] AI搜索漫游点数据，实体已失效，移除数据", ["EntityId", e]))
         }
     }
     AddAiSearchedWanderPointId(t, e)
     {
-        let i = this.XKy.get(t);
-        i || (i = new AiSearchWanderPointData; this.XKy.set(t, i)), i.AddSearchedWanderPointId(e)
+        let i = this.MoS.get(t);
+        i || (i = new AiSearchWanderPointData; this.MoS.set(t, i)), i.AddSearchedWanderPointId(e)
     }
     ClearAiSearchedWanderPointIdSet(t)
     {
-        t = this.XKy.get(t);
+        t = this.MoS.get(t);
         t && t.ClearSearchedWanderPointIdSet()
     }
     HasAiSearchedWanderPointId(t, e)
     {
-        t = this.XKy.get(t);
+        t = this.MoS.get(t);
         return !!t && t.HasSearchedWanderPointId(e)
     }
 }

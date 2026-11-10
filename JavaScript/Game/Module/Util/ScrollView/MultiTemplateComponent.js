@@ -19,12 +19,12 @@ class MultiTemplateComponent
         this.uyf = new Map;
         this.cyf = [];
         this.cGo = void 0;
-        this.MLy = void 0;
+        this.yBy = void 0;
         this.xTt = t;
         for (var [i, n] of this.lyf = e) this._yf.set(i, []);
         n.SetUIActive(!1);
         e = t.GetOwner();
-        e && (this.MLy = e.GetComponentByClass(UE.UIInturnAnimController.StaticClass()));
+        e && (this.yBy = e.GetComponentByClass(UE.UIInturnAnimController.StaticClass()));
         this.cGo = new InTurnGridAppearAnimation_1.InTurnGridAppearAnimation(this);
         this.cGo.RegisterAnimController()
     }
@@ -166,7 +166,7 @@ this.ypt.length]), -1) : this.ypt[t].GetTemplateIndex()
     {}
     GetUiAnimController()
     {
-        return this.MLy
+        return this.yBy
     }
 }
 exports.MultiTemplateComponent = MultiTemplateComponent;

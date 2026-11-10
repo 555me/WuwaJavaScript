@@ -18,22 +18,22 @@ class PhotoDecorationPanel extends PhotoDetailPanelBase_1.PhotoDetailPanelBase
     constructor()
     {
         super(...arguments);
-        this.eJS = void 0;
-        this.tJS = void 0;
-        this.iJS = [];
-        this.rJS = void 0;
-        this.oJS = void 0;
-        this.nJS = !1;
-        this.sJS = () =>
+        this.TgM = void 0;
+        this.RgM = void 0;
+        this.wgM = [];
+        this.LgM = void 0;
+        this.PgM = void 0;
+        this.bgM = !1;
+        this.DgM = () =>
         {
-            this.nJS && this.zuM()
+            this.bgM && this.ObM()
         };
-        this.aJS = t =>
+        this.AgM = t =>
         {
-            if (!(t < 0 || t >= this.iJS.length))
+            if (!(t < 0 || t >= this.wgM.length))
             {
-                this.tJS?.SelectGridProxy(t);
-                var i = this.iJS[t];
+                this.RgM?.SelectGridProxy(t);
+                var i = this.wgM[t];
                 if (2 === i.DecoType)
                 {
                     if (i.IsDefault)
@@ -44,7 +44,7 @@ class PhotoDecorationPanel extends PhotoDetailPanelBase_1.PhotoDetailPanelBase
                 else 1 === i.DecoType && this.ViewModel.SetFrameId(i.Id)
             }
         };
-        this.hJS = t =>
+        this.UgM = t =>
         {
             if (1 === t)
             {
@@ -52,17 +52,17 @@ class PhotoDecorationPanel extends PhotoDetailPanelBase_1.PhotoDetailPanelBase
                 this.GetExtendToggle(4)?.SetToggleStateForce(0)
             }
         };
-        this.lJS = () =>
+        this.BgM = () =>
         {
             var t = new PhotoDecoItem_1.PhotoDecoItem;
-            return t.OnDecoClick = this.aJS, t
+            return t.OnDecoClick = this.AgM, t
         }
     }
     OnRegisterComponent()
     {
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UILoopScrollViewComponent], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIExtendToggle], [5, UE.UIItem], [6, UE.UIText], [7, UE.UIItem], [8, UE.UIText]];
         this.BtnBindInfo = [[4;
-this.hJS]]
+this.UgM]]
     }
     get TabLockPanelIndex()
     {
@@ -74,19 +74,19 @@ this.hJS]]
     }
     async OnBeforeStartAsync()
     {
-        this.eJS = new PhotoSubTabPanel_1.PhotoSubTabPanel;
-        this.eJS.OnSubTabClick = t =>
+        this.TgM = new PhotoSubTabPanel_1.PhotoSubTabPanel;
+        this.TgM.OnSubTabClick = t =>
         {
-            this.NzS(t)
-        }, await this.eJS.CreateThenShowByActorAsync(this.GetItem(0).GetOwner());
-        this.tJS = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(1); this.GetItem(2).GetOwner(); this.lJS), await this.VzS();
-        this.ViewModel.OnStickerRemoved.add(this.sJS)
+            this.cgM(t)
+        }, await this.TgM.CreateThenShowByActorAsync(this.GetItem(0).GetOwner());
+        this.RgM = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(1); this.GetItem(2).GetOwner(); this.BgM), await this.dgM();
+        this.ViewModel.OnStickerRemoved.add(this.DgM)
     }
     OnBeforeDestroy()
     {
-        this.ViewModel.OnStickerRemoved.delete(this.sJS), super.OnBeforeDestroy()
+        this.ViewModel.OnStickerRemoved.delete(this.DgM), super.OnBeforeDestroy()
     }
-    async VzS()
+    async dgM()
     {
         var t = [];
         i = ConfigManager_1.ConfigManager.PhotographConfig.GetPhotoTabConfigByType(6);
@@ -96,67 +96,67 @@ this.hJS]]
                 var e = ConfigManager_1.ConfigManager.PhotographConfig.GetPhotoSubTabConfigById(o);
                 e && t.push(e)
             }
-        await this.eJS.RefreshByDataAsync(t, !0), 0 < t.length && this.NzS(t[0], !1)
+        await this.TgM.RefreshByDataAsync(t, !0), 0 < t.length && this.cgM(t[0], !1)
     }
-    NzS(t; i = !0)
+    cgM(t; i = !0)
     {
-        this.eJS?.SelectByKey(t.Id);
+        this.TgM?.SelectByKey(t.Id);
         this.SetSubTabId(t.Id, i);
         i = t.Type;
-        this.nJS = 2 === i;
-        this.GetItem(3)?.SetUIActive(this.nJS);
-        this._JS(i)
+        this.bgM = 2 === i;
+        this.GetItem(3)?.SetUIActive(this.bgM);
+        this.xgM(i)
     }
-    async _JS(t)
+    async xgM(t)
     {
         t = 1 === t;
-        this.iJS = t ? this.uJS() : this.cJS();
-        this.tJS.ClearSelectInfo(), await this.tJS.RefreshByDataAsync(this.iJS, !1, !0), t ? this.dJS() : this.mJS()
+        this.wgM = t ? this.kgM() : this.GgM();
+        this.RgM.ClearSelectInfo(), await this.RgM.RefreshByDataAsync(this.wgM, !1, !0), t ? this.OgM() : this.qgM()
     }
-    dJS()
+    OgM()
     {
         var i = this.ViewModel.CurrentFrameId;
-        for (let t = 0; t < this.iJS.length; t++)
-            if (this.iJS[t].Id === i)
+        for (let t = 0; t < this.wgM.length; t++)
+            if (this.wgM[t].Id === i)
             {
-                this.tJS?.SelectGridProxy(t);
+                this.RgM?.SelectGridProxy(t);
                 break
             }
     }
-    mJS()
+    qgM()
     {
         var i = this.ViewModel.CurrentStickerId;
         if (0 < i)
-            for (let t = 0; t < this.iJS.length; t++)
-                if (this.iJS[t].Id === i) return void this.tJS?.SelectGridProxy(t);
-        this.zuM()
+            for (let t = 0; t < this.wgM.length; t++)
+                if (this.wgM[t].Id === i) return void this.RgM?.SelectGridProxy(t);
+        this.ObM()
     }
-    zuM()
+    ObM()
     {
-        for (let t = 0; t < this.iJS.length; t++)
-            if (this.iJS[t].IsDefault) return void this.tJS?.SelectGridProxy(t)
+        for (let t = 0; t < this.wgM.length; t++)
+            if (this.wgM[t].IsDefault) return void this.RgM?.SelectGridProxy(t)
     }
-    uJS()
+    kgM()
     {
-        if (!this.rJS)
+        if (!this.LgM)
         {
-            this.rJS = [];
+            this.LgM = [];
             var t = PhotoFrameAll_1.configPhotoFrameAll.GetConfigList();
             if (t)
-                for (const i of t) this.rJS.push(PhotoDecoData_1.PhotoDecoData.FromFrame(i))
+                for (const i of t) this.LgM.push(PhotoDecoData_1.PhotoDecoData.FromFrame(i))
         }
-        return this.rJS
+        return this.LgM
     }
-    cJS()
+    GgM()
     {
-        if (!this.oJS)
+        if (!this.PgM)
         {
-            this.oJS = [];
+            this.PgM = [];
             var t = PhotoStickerAll_1.configPhotoStickerAll.GetConfigList();
             if (t)
-                for (const i of t) this.oJS.push(PhotoDecoData_1.PhotoDecoData.FromSticker(i))
+                for (const i of t) this.PgM.push(PhotoDecoData_1.PhotoDecoData.FromSticker(i))
         }
-        return this.oJS
+        return this.PgM
     }
 }
 exports.PhotoDecorationPanel = PhotoDecorationPanel;

@@ -32,9 +32,9 @@ class TeleportMisc
         {
             s5n: o
         });
-        Net_1.Net.Call(29918, e; e =>
+        Net_1.Net.Call(24606, e; e =>
         {
-            GlobalData_1.GlobalData.World && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrPlayerIsTeleportCanNotDoTeleport && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (Log_1.Log.CheckError() && Log_1.Log.Error("TeleportMisc", 80, "传送: 传送点传送请求失败", ["teleportId", o], ["errorCode", e.Q4n]), e.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrSceneBlockSplitNotBlock && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24923)) : r?.())
+            GlobalData_1.GlobalData.World && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrPlayerIsTeleportCanNotDoTeleport && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (Log_1.Log.CheckError() && Log_1.Log.Error("TeleportMisc", 80, "传送: 传送点传送请求失败", ["teleportId", o], ["errorCode", e.Q4n]), e.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrSceneBlockSplitNotBlock && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29947)) : r?.())
         })
     }
     static ShowTeleportConfirmBox(e = () =>
@@ -55,9 +55,9 @@ class TeleportMisc
             r6n: r.InstId,
             A5n: r.EntityConfigId
         });
-        Net_1.Net.Call(16644, e; e =>
+        Net_1.Net.Call(20901, e; e =>
         {
-            GlobalData_1.GlobalData.World && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrPlayerIsTeleportCanNotDoTeleport && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && (Log_1.Log.CheckError() && Log_1.Log.Error("TeleportMisc", 80, "传送: 实体传送请求失败", ["instEntityTeleportId", o], ["instId", r.InstId], ["entityConfigId", r.EntityConfigId], ["errorCode", e.Q4n]), ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28666))
+            GlobalData_1.GlobalData.World && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrPlayerIsTeleportCanNotDoTeleport && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && (Log_1.Log.CheckError() && Log_1.Log.Error("TeleportMisc", 80, "传送: 实体传送请求失败", ["instEntityTeleportId", o], ["instId", r.InstId], ["entityConfigId", r.EntityConfigId], ["errorCode", e.Q4n]), ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25123))
         })
     }
     static BackToGameIfTargetPositionInvalid(e, o)

@@ -44,11 +44,11 @@ class TsSceneInteractBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrar
     }
     static IsAiDriver(t)
     {
-        return EntitySystem_1.EntitySystem.GetComponent(t, 53)?.IsAiDriver ?? !1
+        return EntitySystem_1.EntitySystem.GetComponent(t, 54)?.IsAiDriver ?? !1
     }
     static IsDropItem(t)
     {
-        return void 0 !== EntitySystem_1.EntitySystem.GetComponent(t, 166)
+        return void 0 !== EntitySystem_1.EntitySystem.GetComponent(t, 167)
     }
     static PickUpDropItem(t, e)
     {
@@ -57,7 +57,7 @@ class TsSceneInteractBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrar
     }
     static InteractSceneItem(t, e)
     {
-        EntitySystem_1.EntitySystem.GetComponent(e, 217)?.ExecuteInteractFromVision(t)
+        EntitySystem_1.EntitySystem.GetComponent(e, 219)?.ExecuteInteractFromVision(t)
     }
 }
 exports.default = TsSceneInteractBlueprintFunctionLibrary;

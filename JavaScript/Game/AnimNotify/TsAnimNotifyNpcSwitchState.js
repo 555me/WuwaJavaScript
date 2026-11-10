@@ -20,7 +20,7 @@ class TsAnimNotifyNpcSwitchState extends TsAnimNotifyBase_1.default
     K2_Notify(t, e)
     {
         t = t.GetOwner();
-        return t?.IsA(UE.TsBaseCharacter_C.StaticClass()) && "" !== this.StateName && "None" !== this.StateName && (t.CharacterActorComponent?.Entity.GetComponent(206))?.SwitchAnimState(
+        return t?.IsA(UE.TsBaseCharacter_C.StaticClass()) && "" !== this.StateName && "None" !== this.StateName && (t.CharacterActorComponent?.Entity.GetComponent(208))?.SwitchAnimState(
         {
             TargetStateName: this.StateName,
             Context: e.GetName() + ": AN",

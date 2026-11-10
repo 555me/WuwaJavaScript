@@ -18,33 +18,42 @@ class PhotoSelfieItemData
         this.MotionConfig = void 0;
         this.ExpressionConfig = void 0
     }
-    get YzS()
+    get SgM()
     {
         return 1 === this.SubTabType
     }
     get Icon()
     {
-        return (this.YzS ? this.MotionConfig : this.ExpressionConfig)?.Icon ?? ""
+        return (this.SgM ? this.MotionConfig : this.ExpressionConfig)?.Icon ?? ""
     }
     get Name()
     {
-        return (this.YzS ? this.MotionConfig : this.ExpressionConfig)?.Name ?? ""
+        return (this.SgM ? this.MotionConfig : this.ExpressionConfig)?.Name ?? ""
     }
     get RelativeItem()
     {
-        return (this.YzS ? this.MotionConfig : this.ExpressionConfig)?.RelativeItem ?? 0
+        return (this.SgM ? this.MotionConfig : this.ExpressionConfig)?.RelativeItem ?? 0
     }
     get IsDefault()
     {
-        return (this.YzS ? this.MotionConfig : this.ExpressionConfig)?.IsDefault ?? !1
+        return (this.SgM ? this.MotionConfig : this.ExpressionConfig)?.IsDefault ?? !1
     }
     get MontageConfigDtId()
     {
-        return (this.YzS ? this.MotionConfig : this.ExpressionConfig)?.MontageConfigDtId ?? 0
+        return (this.SgM ? this.MotionConfig : this.ExpressionConfig)?.MontageConfigDtId ?? 0
     }
     get MontageType()
     {
-        return this.YzS ? 0 : 1
+        return this.SgM ? 0 : 1
+    }
+    get SortId()
+    {
+        return (this.SgM ? this.MotionConfig : this.ExpressionConfig)?.SortId ?? 0
+    }
+    CompareTo(t)
+    {
+        var e = PhotoUnlockAnimPlayer_1.PhotoUnlockAnimPlayer.IsUnlockAnimationUnplayed(this.RelativeItem);
+        return e !== PhotoUnlockAnimPlayer_1.PhotoUnlockAnimPlayer.IsUnlockAnimationUnplayed(t.RelativeItem) || (e = PhotoUnlockAnimPlayer_1.PhotoUnlockAnimPlayer.IsUnlockByItem(this.RelativeItem)) !== PhotoUnlockAnimPlayer_1.PhotoUnlockAnimPlayer.IsUnlockByItem(t.RelativeItem) ? e ? -1 : 1 : this.SortId - t.SortId
     }
     static FromMotion(t)
     {
@@ -71,7 +80,7 @@ class PhotoSelfieItem extends GridProxyAbstract_1.GridProxyAbstract
         this.gQl = !0;
         this.OnSelfieClick = t =>
         {};
-        this.zzS = new PhotoUnlockAnimPlayer_1.PhotoUnlockAnimPlayer;
+        this.MgM = new PhotoUnlockAnimPlayer_1.PhotoUnlockAnimPlayer;
         this.N8e = t =>
         {
             1 === t && (this.gQl ? this.OnSelfieClick(this.GridIndex) : (this.EUt(!1, !1), 0 !== this.Pe.RelativeItem && ItemController_1.ItemController.OpenItemTipsByItemId(this.Pe.RelativeItem)))
@@ -96,7 +105,7 @@ this.N8e]]
         this.GetItem(6)?.SetUIActive(!s && !this.gQl);
         this.GetSprite(5)?.SetUIActive(!1);
         this.EUt(e, !1);
-        this.zzS.TryPlay(this.RootItem, t.RelativeItem)
+        this.MgM.TryPlay(this.RootItem, t.RelativeItem)
     }
     EUt(t, e)
     {
@@ -116,7 +125,7 @@ this.N8e]]
     }
     OnBeforeDestroy()
     {
-        this.zzS.Clear()
+        this.MgM.Clear()
     }
 }
 exports.PhotoSelfieItem = PhotoSelfieItem;

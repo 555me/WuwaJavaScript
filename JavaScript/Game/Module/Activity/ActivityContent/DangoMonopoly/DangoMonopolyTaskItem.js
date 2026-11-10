@@ -96,7 +96,7 @@ this.fGt]);
             case Protocol_1.Aki.Protocol.IPc.Proto_NotCompleted:
                 t.SetUIActive(!r), i.RootUIComp.SetUIActive(r);
                 break;
-            case Protocol_1.Aki.Protocol.IPc.Proto_Completed:
+            case Protocol_1.Aki.Protocol.IPc.IDS:
                 e.RootUIComp.SetUIActive(!0);
                 s.SetUIActive(!0);
                 break;

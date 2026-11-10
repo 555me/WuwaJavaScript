@@ -14,9 +14,9 @@ class MatchThreeScorePopView extends UiPanelBase_1.UiPanelBase
     constructor()
     {
         super(...arguments);
-        this.rWS = 0;
-        this.moM = 0;
-        this.oWS = e =>
+        this.L1M = 0;
+        this.kyM = 0;
+        this.P1M = e =>
         {
             e = "+" + e;
             this.GetText(0)?.SetText(e);
@@ -32,15 +32,15 @@ class MatchThreeScorePopView extends UiPanelBase_1.UiPanelBase
     {
         this.$pt = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem);
         this.pjv = new LguiIntTween_1.LguiIntTween;
-        this.pjv.BindUpdateTween(this.oWS)
+        this.pjv.BindUpdateTween(this.P1M)
     }
     SetContent(e, t, s, i)
     {
-        return i && this.rWS !== e ? this.pjv?.PlayTween(this.rWS, e, MatchThreeScorePopView.nWS) : (this.pjv?.KillTween(); this.oWS(e));
-        this.rWS = e;
-        this.sWS(t), !(s <= this.moM) && (i = 0 < this.moM; this.moM = s, i)
+        return i && this.L1M !== e ? this.pjv?.PlayTween(this.L1M, e, MatchThreeScorePopView.b1M) : (this.pjv?.KillTween(); this.P1M(e));
+        this.L1M = e;
+        this.D1M(t), !(s <= this.kyM) && (i = 0 < this.kyM; this.kyM = s, i)
     }
-    sWS(e)
+    D1M(e)
     {
         e && (e.Color1 && this.GetText(1)?.SetColor(UE.Color.FromHex(e.Color1)), e.Color2) && this.GetText(2)?.SetColor(UE.Color.FromHex(e.Color2))
     }
@@ -50,13 +50,13 @@ class MatchThreeScorePopView extends UiPanelBase_1.UiPanelBase
     }
     async OnShowAsyncImplementImplement()
     {
-        this.$pt && await this.PlayGradeSequenceAsync(this.moM)
+        this.$pt && await this.PlayGradeSequenceAsync(this.kyM)
     }
     async OnBeforeHideAsync()
     {
         this.pjv?.KillTween();
-        this.rWS = 0;
-        this.moM = 0;
+        this.L1M = 0;
+        this.kyM = 0;
         this.$pt && await this.$pt.PlaySequenceAsync("Close", new CustomPromise_1.CustomPromise)
     }
     OnBeforeDestroy()
@@ -64,5 +64,5 @@ class MatchThreeScorePopView extends UiPanelBase_1.UiPanelBase
         this.pjv?.Destroy();
         this.$pt?.Clear()
     }
-}(exports.MatchThreeScorePopView = MatchThreeScorePopView).nWS = .3;
+}(exports.MatchThreeScorePopView = MatchThreeScorePopView).b1M = .3;
 //# sourceMappingURL=MatchThreeScorePopView.js.map

@@ -25,17 +25,17 @@ class VisionNewRecommendPreviewView extends UiViewBase_1.UiViewBase
         super(...arguments);
         this.OpenParam = void 0;
         this.Qyi = void 0;
-        this.fty = void 0;
-        this.Cty = void 0;
-        this.pty = void 0;
-        this.vty = void 0;
+        this.xiy = void 0;
+        this.Biy = void 0;
+        this.kiy = void 0;
+        this.Giy = void 0;
         this.nvt = void 0;
-        this.yty = void 0;
-        this.Sty = void 0;
-        this.Mty = void 0;
-        this.Ety = !1;
-        this.Ity = !1;
-        this.ETy = void 0;
+        this.qiy = void 0;
+        this.Oiy = void 0;
+        this.Fiy = void 0;
+        this.Niy = !1;
+        this.Viy = !1;
+        this.iDy = void 0;
         this.Usa = () =>
         {
             this.CloseMe()
@@ -51,7 +51,7 @@ class VisionNewRecommendPreviewView extends UiViewBase_1.UiViewBase
         };
         this.OnClickApplyBtn = () =>
         {
-            this.OpenParam.Proxy.GetCurrentSelectRecommendInfo() && ControllerHolder_1.ControllerHolder.PhantomBattleController.ApplyRecommendEquip(this.OpenParam.Proxy.CurrentSelectRoleId; this.Mty, () =>
+            this.OpenParam.Proxy.GetCurrentSelectRecommendInfo() && ControllerHolder_1.ControllerHolder.PhantomBattleController.ApplyRecommendEquip(this.OpenParam.Proxy.CurrentSelectRoleId; this.Fiy, () =>
             {
                 this.CloseMe();
                 this.OpenParam.OnApplySuccess?.()
@@ -68,29 +68,29 @@ this.Usa]]
     {
         this.Fq();
         this.U3e();
-        this.Tty();
+        this.Hiy();
         var e = [];
-        this.fty = new VisionNewRecommendPreviewEquipItem_1.VisionNewRecommendPreviewEquipItem, e.push(this.fty.CreateThenShowByActorAsync(this.GetItem(3).GetOwner()));
-        this.Cty = new VisionNewRecommendPreviewEquipItem_1.VisionNewRecommendPreviewEquipItem, e.push(this.Cty.CreateThenShowByActorAsync(this.GetItem(4).GetOwner()));
-        this.pty = new VisionNewRecommendPreviewTopItem_1.VisionNewRecommendPreviewTopItem, e.push(this.pty.CreateThenShowByActorAsync(this.GetItem(5).GetOwner()));
-        this.vty = new VisionNewRecommendPreviewTopItem_1.VisionNewRecommendPreviewTopItem, e.push(this.vty.CreateThenShowByActorAsync(this.GetItem(6).GetOwner())), await Promise.all(e);
+        this.xiy = new VisionNewRecommendPreviewEquipItem_1.VisionNewRecommendPreviewEquipItem, e.push(this.xiy.CreateThenShowByActorAsync(this.GetItem(3).GetOwner()));
+        this.Biy = new VisionNewRecommendPreviewEquipItem_1.VisionNewRecommendPreviewEquipItem, e.push(this.Biy.CreateThenShowByActorAsync(this.GetItem(4).GetOwner()));
+        this.kiy = new VisionNewRecommendPreviewTopItem_1.VisionNewRecommendPreviewTopItem, e.push(this.kiy.CreateThenShowByActorAsync(this.GetItem(5).GetOwner()));
+        this.Giy = new VisionNewRecommendPreviewTopItem_1.VisionNewRecommendPreviewTopItem, e.push(this.Giy.CreateThenShowByActorAsync(this.GetItem(6).GetOwner())), await Promise.all(e);
         this.U5t();
-        this.Rty();
-        this.wty();
-        this.Lty();
-        this.bty();
+        this.jiy();
+        this.$iy();
+        this.Wiy();
+        this.Kiy();
         this.Ml_();
         this.X6d()
     }
     Fq()
     {
-        this.Sty = Array.from(ModelManager_1.ModelManager.PhantomBattleModel.GetBattleDataById(this.OpenParam.Proxy.CurrentSelectRoleId).GetIncrIdList());
-        this.Mty = ModelManager_1.ModelManager.VisionRecommendModel.GetRecommendEquipUniqueIdListNew(this.OpenParam.Proxy.CurrentSelectRoleId; this.OpenParam.Proxy.CurrentSelectFirstVisionMonsterId; this.OpenParam.Proxy.GetCurrentSelectRecommendInfo());
-        this.Ity = this.Sty.every(e => 0 === e) && this.Mty.every(e => 0 === e);
-        this.Ety = this.Pty(this.Sty; this.Mty);
-        this.ETy = this.xty(this.OpenParam.Proxy.CurrentSelectRoleId)
+        this.Oiy = Array.from(ModelManager_1.ModelManager.PhantomBattleModel.GetBattleDataById(this.OpenParam.Proxy.CurrentSelectRoleId).GetIncrIdList());
+        this.Fiy = ModelManager_1.ModelManager.VisionRecommendModel.GetRecommendEquipUniqueIdListNew(this.OpenParam.Proxy.CurrentSelectRoleId; this.OpenParam.Proxy.CurrentSelectFirstVisionMonsterId; this.OpenParam.Proxy.GetCurrentSelectRecommendInfo());
+        this.Viy = this.Oiy.every(e => 0 === e) && this.Fiy.every(e => 0 === e);
+        this.Niy = this.Qiy(this.Oiy; this.Fiy);
+        this.iDy = this.Jiy(this.OpenParam.Proxy.CurrentSelectRoleId)
     }
-    Pty(e, i)
+    Qiy(e, i)
     {
         if (e[0] !== i[0]) return !1;
         var t = e.slice(1).sort((e, i) => e - i);
@@ -101,8 +101,8 @@ this.Usa]]
     }
     X6d()
     {
-        this.yty = new ButtonItem_1.ButtonItem(this.GetItem(10));
-        this.Ity ? (this.yty?.SetActive(!1); this.GetButton(11).RootUIComp.SetUIActive(!0)) : this.Ety ? (this.yty.SetEnableClick(!1); this.yty.TrySetLocalTextNew("PhantomRecommend_Tips05")) : (this.yty.SetEnableClick(!0); this.yty.TrySetLocalTextNew("PhantomRecommend_Button05"); this.yty.SetFunction(this.OnClickApplyBtn))
+        this.qiy = new ButtonItem_1.ButtonItem(this.GetItem(10));
+        this.Viy ? (this.qiy?.SetActive(!1); this.GetButton(11).RootUIComp.SetUIActive(!0)) : this.Niy ? (this.qiy.SetEnableClick(!1); this.qiy.TrySetLocalTextNew("PhantomRecommend_Tips05")) : (this.qiy.SetEnableClick(!0); this.qiy.TrySetLocalTextNew("PhantomRecommend_Button05"); this.qiy.SetFunction(this.OnClickApplyBtn))
     }
     U3e()
     {
@@ -110,16 +110,16 @@ this.Usa]]
         this.Qyi.SetCloseCallBack(this.Usa);
         this.Qyi.SetHelpBtnActive(!1)
     }
-    Tty()
+    Hiy()
     {
         this.nvt = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(7); this.G1o)
     }
     U5t()
     {
-        var e = this.D9y();
+        var e = this.OJy();
         e && (this.lyl(e); this.tje(e))
     }
-    D9y()
+    OJy()
     {
         var e = this.OpenParam.Proxy.CurrentSelectRoleId;
         i = ModelManager_1.ModelManager.RoleSkinModel?.GetRoleSkinDataByRoleId(e);
@@ -134,12 +134,12 @@ this.Usa]]
     {
         this.GetText(2)?.SetText(ConfigManager_1.ConfigManager.RoleConfig.GetRoleName(e.Name))
     }
-    Rty()
+    jiy()
     {
-        var e = this.Aty();
-        this.fty?.Update(e)
+        var e = this.Xiy();
+        this.xiy?.Update(e)
     }
-    Aty()
+    Xiy()
     {
         var i = [void 0, void 0, void 0, void 0, void 0];
         for (let e = 0; e < 5; e++)
@@ -156,16 +156,16 @@ this.Usa]]
         }
         return i
     }
-    wty()
+    $iy()
     {
-        var e = this.Dty();
-        this.Cty?.Update(e)
+        var e = this.Yiy();
+        this.Biy?.Update(e)
     }
-    Dty()
+    Yiy()
     {
         if (!this.OpenParam.Proxy.GetCurrentSelectRecommendInfo()) return [];
         var e = [];
-        for (const t of this.Mty)
+        for (const t of this.Fiy)
         {
             var i = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(t);
             i && e.push(
@@ -179,15 +179,15 @@ this.Usa]]
         }
         return e
     }
-    Lty()
+    Wiy()
     {
-        this.pty?.Refresh(this.Uty(!1))
+        this.kiy?.Refresh(this.ziy(!1))
     }
-    bty()
+    Kiy()
     {
-        this.vty?.Refresh(this.Uty(!0))
+        this.Giy?.Refresh(this.ziy(!0))
     }
-    xty(e)
+    Jiy(e)
     {
         var i = new Set;
         e = ModelManager_1.ModelManager.VisionRecommendModel.GetRoleAllAttrRecommendInfo(e);
@@ -199,9 +199,9 @@ this.Usa]]
             }
         return i
     }
-    Uty(e)
+    ziy(e)
     {
-        var e = e ? this.Mty : this.Sty;
+        var e = e ? this.Fiy : this.Oiy;
         i = [];
         for (const o of this.CP_(ModelManager_1.ModelManager.VisionEquipGroupModel.GetVisionFetterDataByIncIdList(e)))
         {
@@ -225,21 +225,21 @@ this.Usa]]
     }
     Ml_()
     {
-        var e = this.Bty();
+        var e = this.Ziy();
         i = 0 < e.length;
         this.GetScrollViewWithScrollbar(7).RootUIComp.SetUIActive(i);
         this.GetItem(12).SetUIActive(!i);
         this.nvt?.RefreshByData(e)
     }
-    Bty()
+    Ziy()
     {
-        var e = this.tl_(this.Sty);
-        i = this.tl_(this.Mty);
+        var e = this.tl_(this.Oiy);
+        i = this.tl_(this.Fiy);
         return this.rl_(i, e), i.sort(this.dP_)
     }
     tl_(i)
     {
-        var t = this.ETy;
+        var t = this.iDy;
         r = new Array;
         o = i.length;
         for (let e = 0; e < o; e++)

@@ -387,7 +387,7 @@ this.Mnm(SEQUENCE_PATH_11, "F"), (new LevelFlowWaitSplineMoveAction_1.LevelFlowW
     }
     Lpm()
     {
-        var e = Global_1.Global.BaseCharacter.CharacterActorComponent.Entity.GetComponent(250);
+        var e = Global_1.Global.BaseCharacter.CharacterActorComponent.Entity.GetComponent(252);
         return e && e.VehicleEntity ? e.VehicleEntity.Id : ModelManager_1.ModelManager.CreatureModel.GetEntityIdByPbDataId(VEHICLE_PB_DATA_ID)
     }
     Inm(e, l, o, i)

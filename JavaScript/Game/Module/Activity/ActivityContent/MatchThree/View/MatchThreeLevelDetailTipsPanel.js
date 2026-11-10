@@ -19,17 +19,17 @@ class MatchThreeLevelDetailTipsPanel extends UiPanelBase_1.UiPanelBase
         super(...arguments);
         this.T8e = void 0;
         this.osa = void 0;
-        this.UWS = void 0;
+        this.o_M = void 0;
         this.CNe = void 0;
         this.x9l = 0;
         this.rOe = () =>
         {
             var e = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid;
-            return e.ShowReceivedCallBack = this.BWS, e
+            return e.ShowReceivedCallBack = this.n_M, e
         };
-        this.BWS = e => !!this.CNe && 0 < this.x9l && this.CNe.CheckChallengeComplete(this.x9l);
+        this.n_M = e => !!this.CNe && 0 < this.x9l && this.CNe.CheckChallengeComplete(this.x9l);
         this.p5t = () => this.osa?.();
-        this.dfv = () => this.UWS?.()
+        this.dfv = () => this.o_M?.()
     }
     OnRegisterComponent()
     {
@@ -48,7 +48,7 @@ this.dfv]]
     }
     SetLevelDetailCallback(e)
     {
-        this.UWS = e
+        this.o_M = e
     }
     Refresh(e, i)
     {
@@ -56,18 +56,18 @@ this.dfv]]
         this.x9l = e.CurrentLevelId;
         var t = i.GetLevelConfig(this.x9l);
         h = e.ChapterData.IsEndless;
-        this.xWS(h);
+        this.s_M(h);
         this.iHd(t; this.x9l);
         this.jqe(t);
-        this.kWS(e, i, h)
+        this.a_M(e, i, h)
     }
     iHd(e, i)
     {
         var t = e ? ActivityMatchThreeConfig_1.ActivityMatchThreeConfig.BuildLevelDetailTitle(e) : "";
         MatchThreeLevelDetailTipsPanel.rNt(this.GetText(0), t);
         this.BLl(e);
-        this.GWS(e, i);
-        this.OWS(i);
+        this.h_M(e, i);
+        this.l_M(i);
         this.GetButton(6)?.RootUIComp.SetUIActive(ActivityMatchThreeConfig_1.ActivityMatchThreeConfig.HasLevelEnvironments(i))
     }
     BLl(e)
@@ -75,13 +75,13 @@ this.dfv]]
         var i = this.GetText(11);
         i && ((e = e?.Description) ? LguiUtil_1.LguiUtil.TrySetLocalTextNew(i, e) : i.SetUIActive(!0))
     }
-    GWS(e, i)
+    h_M(e, i)
     {
         var t;
         h = this.GetText(4);
         h && (e?.EndLess ? (h.SetUIActive(!0), LguiUtil_1.LguiUtil.TrySetLocalTextNew(h, MatchThreeDefine_1.STAGE_GOAL_ENDLESS_TEXT_ID)) : !(e = ActivityMatchThreeConfig_1.ActivityMatchThreeConfig.GetGameplayConfig(i)) || e.Goal.length <= 0 || (e = (i = ActivityMatchThreeConfig_1.ActivityMatchThreeConfig.GetGoalConfig(e.Goal[0]))?.CondDesc, !i) || !e || i.Params.length <= 0 ? h.SetUIActive(!1) : (h.SetUIActive(!0); 2 === (t = i.CondType) || 3 === t ? LguiUtil_1.LguiUtil.TrySetLocalTextNew(h, e, i.Params[0], ActivityMatchThreeConfig_1.ActivityMatchThreeConfig.GetGoalPieceDisplayName(i)) : LguiUtil_1.LguiUtil.TrySetLocalTextNew(h, e, i.Params[0])))
     }
-    OWS(e)
+    l_M(e)
     {
         var i = this.GetText(5);
         i && ((e = ActivityMatchThreeConfig_1.ActivityMatchThreeConfig.GetLevelEnvironmentDescTextId(e)) ? LguiUtil_1.LguiUtil.TrySetLocalTextNew(i, e) : LguiUtil_1.LguiUtil.TrySetLocalTextNew(i, MatchThreeDefine_1.ENV_NO_EFFECT_TEXT_ID))
@@ -97,14 +97,14 @@ this.dfv]]
         this.T8e?.RefreshByData(e);
         this.GetScrollViewWithScrollbar(7)?.RootUIComp.SetUIActive(0 < e.length)
     }
-    kWS(e, i, t)
+    a_M(e, i, t)
     {
         t = !t && 0 < e.DifficultyIndex && !i.CheckChallengeComplete(e.ChapterData.NormalLevelId);
         this.GetButton(9)?.RootUIComp.SetUIActive(!t);
         i = this.GetItem(10);
-        i?.SetUIActive(t), t && MatchThreeLevelDetailTipsPanel.qWS(i)
+        i?.SetUIActive(t), t && MatchThreeLevelDetailTipsPanel.__M(i)
     }
-    static qWS(e)
+    static __M(e)
     {
         e = e?.GetOwner();
         if (e)
@@ -117,7 +117,7 @@ this.dfv]]
             }
         }
     }
-    xWS(e)
+    s_M(e)
     {
         var e = e ? MatchThreeDefine_1.LEVEL_DETAIL_INFO_TITLE_BG_ENDLESS : MatchThreeDefine_1.LEVEL_DETAIL_INFO_TITLE_BG_NORMAL;
         i = this.GetSprite(2);

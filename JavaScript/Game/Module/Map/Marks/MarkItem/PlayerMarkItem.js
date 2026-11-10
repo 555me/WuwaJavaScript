@@ -94,7 +94,7 @@ class PlayerMarkItem extends MarkItem_1.MarkItem
     PDc()
     {
         var e = ModelManager_1.ModelManager.SceneTeamModel.GetTeamPlayerData(this.PlayerId)?.GetCurrentGroup()?.GetCurrentRole()?.CreatureDataId;
-        e ? (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(e)?.Entity?.GetComponent(50)?.IsStandardGravity; this.MarkItemEntity.GamePlay.Gravity = e ? 1 : 2) : (e = ModelManager_1.ModelManager.WorldMapModel.IsGravityMap(this.MapId); this.MarkItemEntity.GamePlay.Gravity = e ? 1 : 0)
+        e ? (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(e)?.Entity?.GetComponent(51)?.IsStandardGravity; this.MarkItemEntity.GamePlay.Gravity = e ? 1 : 2) : (e = ModelManager_1.ModelManager.WorldMapModel.IsGravityMap(this.MapId); this.MarkItemEntity.GamePlay.Gravity = e ? 1 : 0)
     }
     CheckCanShowView()
     {

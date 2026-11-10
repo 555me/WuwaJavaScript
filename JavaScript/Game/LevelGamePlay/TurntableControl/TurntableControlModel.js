@@ -25,7 +25,7 @@ class TurntableControlModel extends ModelBase_1.ModelBase
     SetCurControllerEntity(t)
     {
         var t = EntitySystem_1.EntitySystem.Get(t);
-        e = t?.GetComponent(152);
+        e = t?.GetComponent(153);
         e || this.ClearCurControllerEntity();
         this.Vwe = t;
         this.Hwe = e

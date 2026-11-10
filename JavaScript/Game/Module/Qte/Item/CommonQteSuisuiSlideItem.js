@@ -27,15 +27,15 @@ class CommonQteSuisuiSlideItem extends CommonQteItemBase_1.CommonQteItemBase
         this.kMv = 0;
         this.GMv = 0;
         this.aXa = 0;
-        this.QWv = 0;
+        this.tKv = 0;
         this.Xcn = 0;
         this.qMv = 0;
         this.Fdd = 0;
         this.Wad = !1;
         this.bzt = !1;
         this.yOm = !1;
-        this.XWv = !1;
-        this.YWv = !1;
+        this.iKv = !1;
+        this.rKv = !1;
         this.OZu = void 0;
         this.$xt = t =>
         {
@@ -49,27 +49,27 @@ class CommonQteSuisuiSlideItem extends CommonQteItemBase_1.CommonQteItemBase
         };
         this.BZu = (t, i) =>
         {
-            this.zWv() && Info_1.Info.IsInGamepad() && (this.Fdd = i; this.Wad = 0 !== i; this.Kad(this.Wad))
+            this.oKv() && Info_1.Info.IsInGamepad() && (this.Fdd = i; this.Wad = 0 !== i; this.Kad(this.Wad))
         };
         this.JCo = t =>
         {
-            this.YWv || (this.qMv = this.Xcn)
+            this.rKv || (this.qMv = this.Xcn)
         };
         this.LSm = t =>
         {
-            this.YWv || (this.qMv = 0)
+            this.rKv || (this.qMv = 0)
         };
         this.w8i = t =>
         {
-            this.zWv() && (this.OZu = t.GetLocalPointInPlane(); this.Kad(!0))
+            this.oKv() && (this.OZu = t.GetLocalPointInPlane(); this.Kad(!0))
         };
         this.B8i = t =>
         {
-            this.zWv() && (1 < TouchFingerManager_1.TouchFingerManager.GetTouchFingerCount() ? this.OZu = void 0 : this.OZu && (t = t.GetLocalPointInPlane()) && (this.Fdd = t.X - this.OZu.X))
+            this.oKv() && (1 < TouchFingerManager_1.TouchFingerManager.GetTouchFingerCount() ? this.OZu = void 0 : this.OZu && (t = t.GetLocalPointInPlane()) && (this.Fdd = t.X - this.OZu.X))
         };
         this.b8i = t =>
         {
-            this.zWv() && (this.qMv = 0; this.OZu = void 0; this.Fdd = 0; this.Kad(!1))
+            this.oKv() && (this.qMv = 0; this.OZu = void 0; this.Fdd = 0; this.Kad(!1))
         }
     }
     OnRegisterComponent()
@@ -104,7 +104,7 @@ class CommonQteSuisuiSlideItem extends CommonQteItemBase_1.CommonQteItemBase
     }
     TryApplyQteUiConfig(t)
     {
-        t && (this.kMv = Math.max(0, t.LeftSlideLength); this.GMv = Math.max(0, t.RightSlideLength); this.aXa = t.LerpSpeed / CommonDefine_1.MILLIONSECOND_PER_SECOND; this.QWv = 0 < t.RewardSpeed ? t.RewardSpeed / CommonDefine_1.MILLIONSECOND_PER_SECOND : this.aXa; this.yOm = t.CheckByRealTimeInput; this.XWv = !!t.BackwardWhenFail; this.YWv = !1)
+        t && (this.kMv = Math.max(0, t.LeftSlideLength); this.GMv = Math.max(0, t.RightSlideLength); this.aXa = t.LerpSpeed / CommonDefine_1.MILLIONSECOND_PER_SECOND; this.tKv = 0 < t.RewardSpeed ? t.RewardSpeed / CommonDefine_1.MILLIONSECOND_PER_SECOND : this.aXa; this.yOm = t.CheckByRealTimeInput; this.iKv = !!t.BackwardWhenFail; this.rKv = !1)
     }
     OnPlayQteStart()
     {
@@ -138,13 +138,13 @@ class CommonQteSuisuiSlideItem extends CommonQteItemBase_1.CommonQteItemBase
     {
         t !== this.bzt && ((this.bzt = t) ? this.CommonQteContext?.Response() : this.CommonQteContext?.ResponseEnd())
     }
-    zWv()
+    oKv()
     {
-        return !this.YWv && this.IsValidInput() && this.HasBindAction
+        return !this.rKv && this.IsValidInput() && this.HasBindAction
     }
     OnTickQteItem(i)
     {
-        if (this.YWv) this.JWv(i);
+        if (this.rKv) this.nKv(i);
         else
         {
             var s = !this.bzt && Math.abs(this.Xcn) > MathUtils_1.MathUtils.SmallNumber;
@@ -154,7 +154,7 @@ class CommonQteSuisuiSlideItem extends CommonQteItemBase_1.CommonQteItemBase
             var h = this.FMv(this.Xcn);
             i = (this.CommonQteContext.SetDraggingInfo(h, 0); this.FMv(t));
             e = this.yOm ? i : h;
-            i = this.yOm && !this.XWv ? i : h;
+            i = this.yOm && !this.iKv ? i : h;
             h = this.CommonQteContext;
             if (h.IsPending())
             {
@@ -162,7 +162,7 @@ class CommonQteSuisuiSlideItem extends CommonQteItemBase_1.CommonQteItemBase
                 s = h.CheckDragComplete(e, 0);
                 if (s || h.CheckDragFail(i))
                 {
-                    if (!s) return this.XWv ? void this.ZWv() : (this.yOm && h.SetPreResult(!1), void h.QteFail());
+                    if (!s) return this.iKv ? void this.sKv() : (this.yOm && h.SetPreResult(!1), void h.QteFail());
                     this.yOm && h.SetPreResult(!0), h.CheckQteConditionAndDoSuccess()
                 }
             }
@@ -179,29 +179,29 @@ class CommonQteSuisuiSlideItem extends CommonQteItemBase_1.CommonQteItemBase
         t = this.OMv(t);
         return t < 0 ? this.kMv <= 0 ? CENTER_PROGRESS : MathUtils_1.MathUtils.Clamp(CENTER_PROGRESS + t / (2 * this.kMv), 0, CENTER_PROGRESS) : this.GMv <= 0 ? CENTER_PROGRESS : MathUtils_1.MathUtils.Clamp(CENTER_PROGRESS + t / (2 * this.GMv), CENTER_PROGRESS, 1)
     }
-    eKv(t)
+    aKv(t)
     {
         t = MathUtils_1.MathUtils.Clamp(t, 0, 1);
         return t < CENTER_PROGRESS ? 2 * (t - CENTER_PROGRESS) * this.kMv : 2 * (t - CENTER_PROGRESS) * this.GMv
     }
-    ZWv()
+    sKv()
     {
-        this.YWv = !0;
+        this.rKv = !0;
         this.Fdd = 0;
         this.Wad = !1;
         this.qMv = 0;
         this.OZu = void 0;
         this.Kad(!1)
     }
-    JWv(t)
+    nKv(t)
     {
         var i = this.FMv(this.Xcn);
         s = i < CENTER_PROGRESS ? this.kMv : this.GMv;
-        h = 0 < s ? this.QWv * CENTER_PROGRESS / s : 0;
+        h = 0 < s ? this.tKv * CENTER_PROGRESS / s : 0;
         let e = CENTER_PROGRESS;
-        e = 0 < this.QWv && 0 < s ? MathUtils_1.MathUtils.InterpConstantTo(i, CENTER_PROGRESS, t, h) : CENTER_PROGRESS;
-        this.Xcn = this.eKv(e);
-        this.CommonQteContext?.SetDraggingInfo(e, 0), Math.abs(e - CENTER_PROGRESS) <= MathUtils_1.MathUtils.SmallNumber && (this.Xcn = 0; this.YWv = !1; this.CommonQteContext?.SetDraggingInfo(CENTER_PROGRESS, 0); this.CommonQteContext?.StopMoveAudioAndSyncProgress())
+        e = 0 < this.tKv && 0 < s ? MathUtils_1.MathUtils.InterpConstantTo(i, CENTER_PROGRESS, t, h) : CENTER_PROGRESS;
+        this.Xcn = this.aKv(e);
+        this.CommonQteContext?.SetDraggingInfo(e, 0), Math.abs(e - CENTER_PROGRESS) <= MathUtils_1.MathUtils.SmallNumber && (this.Xcn = 0; this.rKv = !1; this.CommonQteContext?.SetDraggingInfo(CENTER_PROGRESS, 0); this.CommonQteContext?.StopMoveAudioAndSyncProgress())
     }
 }
 exports.CommonQteSuisuiSlideItem = CommonQteSuisuiSlideItem;

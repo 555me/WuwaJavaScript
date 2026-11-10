@@ -81,7 +81,7 @@ this.LastSavedPatrolData])
     }
     static get Dependencies()
     {
-        return [3, 53]
+        return [3, 54]
     }
     OnInitData(t)
     {
@@ -91,9 +91,9 @@ this.LastSavedPatrolData])
     OnStart()
     {
         return this.ActorComp = this.Entity.CheckGetComponent(3);
-        this.AiComp = this.Entity.CheckGetComponent(53);
-        this.PatrolComp = this.Entity.GetComponent(54);
-        this.PerformComp = this.Entity.GetComponent(52);
+        this.AiComp = this.Entity.CheckGetComponent(54);
+        this.PatrolComp = this.Entity.GetComponent(55);
+        this.PerformComp = this.Entity.GetComponent(53);
         this.AddEvents(), !0
     }
     OnActivate()
@@ -145,7 +145,7 @@ this.ActorComp?.CreatureData.GetPbDataId()], ["BTPath", t.Path], ["ParentNodeId"
 this.ActorComp?.CreatureData.GetPbDataId()], ["InstanceId", ModelManager_1.ModelManager.GameModeModel.InstanceDungeon.Id], ["SplineId";
 this.LastSavedPatrolData.SplineId], ["IsAiSpline";
 this.LastSavedPatrolIsAiSpline], ["PatrolData";
-this.LastSavedPatrolData]); t = this.ActorComp.CreatureData.GetCreatureDataId(), (e = Protocol_1.Aki.Protocol.DhC.create()).r6n = ModelManager_1.ModelManager.GameModeModel.InstanceDungeon.Id; e.OhC = this.LastSavedPatrolData.SplineId; e.GhC = this.LastSavedPatrolData.PointId; e.V4n = this.LastSavedPatrolData.Direction; e.F4n = MathUtils_1.MathUtils.NumberToLong(t); e.SRM = this.LastSavedPatrolIsAiSpline ? Protocol_1.Aki.Protocol.MRM.Proto_AiSpline : Protocol_1.Aki.Protocol.MRM.Proto_PathSpline, Net_1.Net.Call(28181, e, () =>
+this.LastSavedPatrolData]); t = this.ActorComp.CreatureData.GetCreatureDataId(), (e = Protocol_1.Aki.Protocol.DhC.create()).r6n = ModelManager_1.ModelManager.GameModeModel.InstanceDungeon.Id; e.OhC = this.LastSavedPatrolData.SplineId; e.GhC = this.LastSavedPatrolData.PointId; e.V4n = this.LastSavedPatrolData.Direction; e.F4n = MathUtils_1.MathUtils.NumberToLong(t); e.nHM = this.LastSavedPatrolIsAiSpline ? Protocol_1.Aki.Protocol.sHM.Proto_AiSpline : Protocol_1.Aki.Protocol.sHM.Proto_PathSpline, Net_1.Net.Call(24134, e, () =>
         {}))
     }
     SwitchTimetable(t; e = ""; i = !1)
@@ -211,6 +211,6 @@ this.ActorComp?.CreatureData.GetPbDataId()], ["EntityID";
 this.Entity.Id])
     }
 };
-NpcTimetableComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(205)], NpcTimetableComponent);
+NpcTimetableComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(207)], NpcTimetableComponent);
 exports.NpcTimetableComponent = NpcTimetableComponent;
 //# sourceMappingURL=NpcTimetableComponent.js.map

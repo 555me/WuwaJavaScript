@@ -121,7 +121,7 @@ class TowerDefenseEventController extends ControllerBase_1.ControllerBase
     }
     static InitMap()
     {
-        this.Tju(), Net_1.Net.Register(25839, TowerDefenseEventController.bJu), Net_1.Net.Register(22179, TowerDefenseEventController.Ded)
+        this.Tju(), Net_1.Net.Register(23425, TowerDefenseEventController.bJu), Net_1.Net.Register(18208, TowerDefenseEventController.Ded)
     }
     static OnWorldDone()
     {
@@ -130,7 +130,7 @@ class TowerDefenseEventController extends ControllerBase_1.ControllerBase
     }
     static OnWorldReset()
     {
-        this.IsWorldInit && (this.IsWorldInit = !1, Net_1.Net.UnRegister(25839), Net_1.Net.UnRegister(22179); this.nHu())
+        this.IsWorldInit && (this.IsWorldInit = !1, Net_1.Net.UnRegister(23425), Net_1.Net.UnRegister(18208); this.nHu())
     }
     static OnEntityRemoved(e, t)
     {
@@ -271,7 +271,7 @@ class TowerDefenseEventController extends ControllerBase_1.ControllerBase
             if (TrapDefenseBattleGuideManager_1.TrapDefenseBattleGuideManager.CheckCanExecuteAndShowFailTips("SpawnMonster"))
             {
                 var e = Protocol_1.Aki.Protocol.cFu.create();
-                e = await Net_1.Net.CallAsync(26107, e);
+                e = await Net_1.Net.CallAsync(16711, e);
                 if (e && e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs) return !0;
                 Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefenseEvent", 61, "开始战斗失败", ["errorCode", e?.Q4n])
             }
@@ -351,7 +351,7 @@ this.gku.PrefabPath]), !1) : (this.pku(), EventSystem_1.EventSystem.Emit(EventDe
     {
         var t = Protocol_1.Aki.Protocol.Dfu.create();
         r = (t.v9n = e.ConfigId, Protocol_1.Aki.Protocol.jfu.create());
-        r = (r.bPu = e.GridId; r.iPs = e.Coords.X; r.rPs = e.Coords.Y; r.Nfu = TowerDefenseEventUtility_1.TowerDefenseEventUtility.ConvertDegree2Direction(e.Degree); t.Vfu = r, await Net_1.Net.CallAsync(21336, t));
+        r = (r.bPu = e.GridId; r.iPs = e.Coords.X; r.rPs = e.Coords.Y; r.Nfu = TowerDefenseEventUtility_1.TowerDefenseEventUtility.ConvertDegree2Direction(e.Degree); t.Vfu = r, await Net_1.Net.CallAsync(17132, t));
         return r && r.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs && (e.Uid = MathUtils_1.MathUtils.LongToNumber(r.s5n)), r?.Q4n
     }
     static async UnOccupyTrap()
@@ -362,7 +362,7 @@ this.gku.PrefabPath]), !1) : (this.pku(), EventSystem_1.EventSystem.Emit(EventDe
     static async Sku(e)
     {
         var t = Protocol_1.Aki.Protocol.kfu.create();
-        e = (t.s5n = e.Uid, await Net_1.Net.CallAsync(15715, t));
+        e = (t.s5n = e.Uid, await Net_1.Net.CallAsync(20360, t));
         return e?.Q4n
     }
     static rPd()

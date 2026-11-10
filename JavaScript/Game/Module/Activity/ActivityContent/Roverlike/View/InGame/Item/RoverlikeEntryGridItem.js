@@ -33,11 +33,11 @@ class RoverlikeEntryGridItem extends MediumItemGrid_1.MediumItemGrid
     Refresh(t)
     {
         this.CollectData = t;
-        this.Nsy(t) ? (this.cMy(e = {
+        this.Xhy(t) ? (this.xwy(e = {
             Type: 4,
             Data: t,
             IsQualityHidden: !0
-        }); this.Apply(e)) : (this.Vsy(e = {
+        }); this.Apply(e)) : (this.Yhy(e = {
             Type: 4,
             Data: t
         }, t); this.Apply(e));
@@ -53,17 +53,17 @@ class RoverlikeEntryGridItem extends MediumItemGrid_1.MediumItemGrid
         t = t ? 1 : 0;
         this.GetItemGridExtendToggle().SetToggleState(t, !1)
     }
-    Nsy(t)
+    Xhy(t)
     {
         return t.ConfigId <= 0
     }
-    cMy(t)
+    xwy(t)
     {
         var e;
         i = ActivityControllerHolder_1.ActivityControllerHolder.RoverlikeActivityController?.GetCurrentActivityData()?.GetParamConfig();
         i && (e = this.GetSlotId?.(this.GridIndex) ?? 0) && (t.BottomTextId = i.SlotName.get(e); i = i.SlotEmptyIcon.get(e)) && (i.includes("Atlas") ? t.SpriteIconPath = i : t.IconPath = i)
     }
-    Vsy(t, e)
+    Yhy(t, e)
     {
         switch (e.Type)
         {

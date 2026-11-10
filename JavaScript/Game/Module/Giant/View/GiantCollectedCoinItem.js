@@ -30,9 +30,9 @@ class GiantCollectedCoinItem extends UiPanelBase_1.UiPanelBase
         var n = ConfigManager_1.ConfigManager.ItemConfig.GetConfig(this.ETt)?.Icon;
         void 0 !== n && this.SetTextureShowUntilLoaded(n; this.GetTexture(0));
         this.GetText(1)?.SetText("" + e.Count);
-        this.DMS()
+        this.C2S()
     }
-    DMS()
+    C2S()
     {
         var e = GiantDefine_1.GiantDefine.CollectedCoinQualityColorHex;
         e = e[GiantConfig_1.GiantConfig.GetItemQuality(this.ETt)] ?? e[e.length - 1];

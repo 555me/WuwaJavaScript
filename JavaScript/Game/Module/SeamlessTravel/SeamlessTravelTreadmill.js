@@ -179,7 +179,7 @@ this.FloorExtend], ["Path", e]); this.Floor.StaticMeshComponent.SetMobility(2); 
     LockActorMove()
     {
         var t;
-        this.ActorComp && this.IsLockMove && (this.ActorComp.Entity.GetComponent(51)?.SetGravityByPriority(0; this.LockOnGravityDirect, !0, -1, !0); this.ActorComp.ActorLocationProxy.Subtraction(this.LockOnLocation; this.TmpVector); t = Vector_1.Vector.DotProduct(this.TmpVector; this.LockOnGravityDirect); this.LockOnGravityDirect.Multiply(t; this.TmpVector); this.TmpVector.AdditionEqual(this.LockOnLocation); this.ActorComp.SetActorLocation(this.TmpVector.ToUeVector(), "万向跑步机锁定位置"))
+        this.ActorComp && this.IsLockMove && (this.ActorComp.Entity.GetComponent(52)?.SetGravityByPriority(0; this.LockOnGravityDirect, !0, -1, !0); this.ActorComp.ActorLocationProxy.Subtraction(this.LockOnLocation; this.TmpVector); t = Vector_1.Vector.DotProduct(this.TmpVector; this.LockOnGravityDirect); this.LockOnGravityDirect.Multiply(t; this.TmpVector); this.TmpVector.AdditionEqual(this.LockOnLocation); this.ActorComp.SetActorLocation(this.TmpVector.ToUeVector(), "万向跑步机锁定位置"))
     }
     AppearEffect(s)
     {

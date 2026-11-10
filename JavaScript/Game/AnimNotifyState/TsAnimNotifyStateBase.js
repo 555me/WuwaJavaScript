@@ -48,7 +48,7 @@ class TsAnimNotifyStateBase extends UE.KuroAnimNotifyState
         {
             var e;
             t = t.CharacterActorComponent?.Entity;
-            if (t) return e = t.GetComponent(45),
+            if (t) return e = t.GetComponent(46),
             {
                 Entity: t,
                 SkillComponent: e,

@@ -14,7 +14,7 @@ class PhotoSettingTabItem extends GridProxyAbstract_1.GridProxyAbstract
         this.Pe = void 0;
         this.OnSubTabClick = t =>
         {};
-        this.LZS = t =>
+        this.ZfM = t =>
         {
             1 === t && this.OnSubTabClick(this.Pe)
         }
@@ -23,7 +23,7 @@ class PhotoSettingTabItem extends GridProxyAbstract_1.GridProxyAbstract
     {
         this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UISprite], [2, UE.UIItem]];
         this.BtnBindInfo = [[0;
-this.LZS]]
+this.ZfM]]
     }
     OnStart()
     {

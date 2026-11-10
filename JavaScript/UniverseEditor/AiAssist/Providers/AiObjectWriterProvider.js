@@ -5,24 +5,13 @@ Object.defineProperty(exports, "__esModule",
 });
 exports.AiObjectWriterProvider = void 0;
 const Util_1 = require("../../Common/Misc/Util");
-EditorObject_1 = require("../../Common/Operation/EditorObject");
-Entity_1 = require("../../Common/Operation/Entity");
 EditorObjectRelationManager_1 = require("../../EditorCommon/EditorObjectRelationManager");
-FlowListManager_1 = require("../../EditorCommon/FlowListManager");
-EntityReferenceFixer_1 = require("../../EditorCommon/Operations/EntityReferenceFixer");
-FlowList_1 = require("../../EditorCommon/Operations/FlowList");
-LevelPlay_1 = require("../../EditorCommon/Operations/LevelPlay");
-Quest_1 = require("../../EditorCommon/Operations/Quest");
+EditorObjectWriter_1 = require("../../EditorCommon/Operations/EditorObjectWriter");
 class AiObjectWriterProvider
 {
-    constructor(e)
-    {
-        this.CnS = e?.FlowListMgr ?? FlowListManager_1.FlowListManager.Instance
-    }
     SaveObject(e, t)
     {
-        e = (0, Util_1.deepCopyData)(e);
-        this.AnS(e, t), EditorObjectRelationManager_1.editorObjectRelationManager.SaveEditorObject(e, t)
+        (0, EditorObjectWriter_1.saveEditorObjectWithReferenceUpdate)(e, t)
     }
     CreateSnapshot(e, t)
     {
@@ -39,54 +28,6 @@ class AiObjectWriterProvider
     RestoreSnapshot(e)
     {
         this.SaveObject(e.Data, e.ObjectUid)
-    }
-    AnS(e, t)
-    {
-        switch (e.ObjType)
-        {
-            case "Entity":
-                (0, EntityReferenceFixer_1.updateEntityReferenceAndChildren)(e, (0, Entity_1.getLevelIdByEntityUid)(t));
-                break;
-            case "LevelPlay":
-                LevelPlay_1.editorLevelPlayOp.UpdateReferenceAndChildren(e);
-                break;
-            case "Quest":
-                Quest_1.editorQuestOp.UpdateReferenceAndChildren(e);
-                break;
-            case "Flow":
-            case "FlowState":
-                this.UnS(e, t)
-        }
-    }
-    UnS(t, e)
-    {
-        var r = (0, EditorObject_1.getFlowListIdByUid)(e);
-        if (void 0 !== r)
-        {
-            r = this.CnS.GetById(r);
-            if (r)
-            {
-                var i = (0, Util_1.deepCopyData)(r);
-                if ("Flow" === t.ObjType)
-                {
-                    var o = i.Flows.findIndex(e => e.Id === t.Id);
-                    0 <= o && (i.Flows[o] = t), FlowList_1.flowListOp.UpdateReferenceAndChildren(i);
-                    const a = i.Flows.find(e => e.Id === t.Id);
-                    void(a && (t.Children = a.Children; t.Reference = a.Reference; t.WeakReference = a.WeakReference))
-                }
-                else
-                {
-                    const n = (0, EditorObject_1.getFlowIdByUid)(e);
-                    o = i.Flows.find(e => e.Id === n);
-                    e = o?.States.findIndex(e => e.Id === t.Id) ?? -1;
-                    o = (o && 0 <= e && (o.States[e] = t), FlowList_1.flowListOp.UpdateReferenceAndChildren(i), i.Flows.flatMap(e => e.States).find(e => e.Id === t.Id));
-                    o && (t._children = o._children; t._reference = o._reference);
-                    const a = i.Flows.find(e => e.Id === n);
-                    e = r.Flows.find(e => e.Id === n);
-                    a && e && (e.Children = a.Children; e.Reference = a.Reference; e.WeakReference = a.WeakReference)
-                }
-            }
-        }
     }
 }
 exports.AiObjectWriterProvider = AiObjectWriterProvider;

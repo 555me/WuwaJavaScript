@@ -32,15 +32,15 @@ class TowerDefenseLevelDetailPanel extends UiPanelBase_1.UiPanelBase
     {
         super(...arguments);
         this.yyn = 0;
-        this.jfy = void 0;
+        this.Myy = void 0;
         this.Hzs = void 0;
-        this.$fy = void 0;
+        this.Eyy = void 0;
         this.BZa = void 0;
-        this.WAy = void 0;
-        this.KAy = void 0;
-        this.Qxy = !1;
+        this.yOy = void 0;
+        this.SOy = void 0;
+        this.zNy = !1;
         this.c5a = 0;
-        this.Wfy = () =>
+        this.Iyy = () =>
         {
             var e;
             this.yyn <= 0 || (e = {
@@ -48,15 +48,15 @@ class TowerDefenseLevelDetailPanel extends UiPanelBase_1.UiPanelBase
                 InfoType: 0
             }, UiManager_1.UiManager.OpenView("InstanceDungeonMonsterPreView", e))
         };
-        this.Kfy = () =>
+        this.Tyy = () =>
         {
             var e;
             this.yyn <= 0 || ((e = new TowerDefenseRankViewModelV2_1.TowerDefenseRankViewModelV2).InstanceId = this.yyn, UiManager_1.UiManager.OpenView("TowerDefenseRankViewV2", e))
         };
-        this.Qfy = () =>
+        this.Ryy = () =>
         {
             var e;
-            this.yyn <= 0 || !this.m5a() || this.QAy() && (ModelManager_1.ModelManager.BattleTeamModel.Context.SetMultiEntry(!0); ModelManager_1.ModelManager.InstanceDungeonModel.InstanceContinue = !1, !ModelManager_1.ModelManager.GameModeModel.IsMulti || (e = ModelManager_1.ModelManager.OnlineModel.GetCurrentTeamSize()) <= 1 ? InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.StartMatchRequest(this.yyn) : e < ModelManager_1.ModelManager.OnlineModel.TeamMaxSize ? ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(327)).IsEscViewTriggerCallBack = !1, e.FunctionMap.set(2, () =>
+            this.yyn <= 0 || !this.m5a() || this.MOy() && (ModelManager_1.ModelManager.BattleTeamModel.Context.SetMultiEntry(!0); ModelManager_1.ModelManager.InstanceDungeonModel.InstanceContinue = !1, !ModelManager_1.ModelManager.GameModeModel.IsMulti || (e = ModelManager_1.ModelManager.OnlineModel.GetCurrentTeamSize()) <= 1 ? InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.StartMatchRequest(this.yyn) : e < ModelManager_1.ModelManager.OnlineModel.TeamMaxSize ? ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(327)).IsEscViewTriggerCallBack = !1, e.FunctionMap.set(2, () =>
             {
                 InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.StartMatchRequest(this.yyn, !0)
             }), e.FunctionMap.set(1, () =>
@@ -64,24 +64,24 @@ class TowerDefenseLevelDetailPanel extends UiPanelBase_1.UiPanelBase
                 InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.StartMatchRequest(this.yyn)
             }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)) : ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("CanNotMatching"))
         };
-        this.Xfy = () =>
+        this.wyy = () =>
         {
             var e;
-            if (!(this.yyn <= 0) && this.m5a()) return ModelManager_1.ModelManager.GameModeModel.IsMulti ? this.QAy() ? (ModelManager_1.ModelManager.BattleTeamModel.Context.SetMultiEntry(!0); ModelManager_1.ModelManager.InstanceDungeonModel.InstanceContinue = !1, ModelManager_1.ModelManager.InstanceDungeonEntranceModel.SetMatchingId(this.yyn), ModelManager_1.ModelManager.OnlineModel.GetCurrentTeamSize() <= 1 ? void InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.TeamChallengeRequest(this.yyn, !1) : ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(326)).IsEscViewTriggerCallBack = !1, e.FunctionMap.set(2, () =>
+            if (!(this.yyn <= 0) && this.m5a()) return ModelManager_1.ModelManager.GameModeModel.IsMulti ? this.MOy() ? (ModelManager_1.ModelManager.BattleTeamModel.Context.SetMultiEntry(!0); ModelManager_1.ModelManager.InstanceDungeonModel.InstanceContinue = !1, ModelManager_1.ModelManager.InstanceDungeonEntranceModel.SetMatchingId(this.yyn), ModelManager_1.ModelManager.OnlineModel.GetCurrentTeamSize() <= 1 ? void InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.TeamChallengeRequest(this.yyn, !1) : ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(326)).IsEscViewTriggerCallBack = !1, e.FunctionMap.set(2, () =>
             {
                 InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.TeamChallengeRequest(this.yyn, !0)
             }), e.FunctionMap.set(1, () =>
             {
                 InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.TeamChallengeRequest(this.yyn, !1)
-            }), void ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e))) : void 0 : void(this.XAy() && (ModelManager_1.ModelManager.BattleTeamModel.Context.SetMultiEntry(!1); ModelManager_1.ModelManager.InstanceDungeonModel.InstanceContinue = !1; ModelManager_1.ModelManager.InstanceDungeonEntranceModel.InstanceId = this.yyn, InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.ContinueEntranceFlow()))
+            }), void ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e))) : void 0 : void(this.EOy() && (ModelManager_1.ModelManager.BattleTeamModel.Context.SetMultiEntry(!1); ModelManager_1.ModelManager.InstanceDungeonModel.InstanceContinue = !1; ModelManager_1.ModelManager.InstanceDungeonEntranceModel.InstanceId = this.yyn, InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.ContinueEntranceFlow()))
         }
     }
     OnRegisterComponent()
     {
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIText], [2, UE.UIItem], [3, UE.UIText], [4, UE.UIButtonComponent], [5, UE.UIScrollViewWithScrollbarComponent], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UIScrollViewWithScrollbarComponent], [9, UE.UIItem], [10, UE.UIItem], [11, UE.UIScrollViewWithScrollbarComponent], [12, UE.UIItem], [13, UE.UIItem], [14, UE.UIButtonComponent], [15, UE.UIText], [16, UE.UIItem], [17, UE.UIText], [18, UE.UIItem], [19, UE.UIItem], [20, UE.UIItem]];
         this.BtnBindInfo = [[4;
-this.Wfy], [14;
-this.Kfy]]
+this.Iyy], [14;
+this.Tyy]]
     }
     async OnBeforeStartAsync()
     {
@@ -89,13 +89,13 @@ this.Kfy]]
     }
     OnStart()
     {
-        this.jfy = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(5), () => new TowerDefenseLevelDetailElementItem);
+        this.Myy = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(5), () => new TowerDefenseLevelDetailElementItem);
         this.Hzs = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(8), () => new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid);
-        this.$fy = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(11), () => new TowerDefenseLevelBossItem);
-        this.WAy = new ButtonItem_1.ButtonItem(this.GetItem(18));
-        this.WAy.SetFunction(this.Qfy);
-        this.KAy = new ButtonItem_1.ButtonItem(this.GetItem(19));
-        this.KAy.SetFunction(this.Xfy)
+        this.Eyy = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(11), () => new TowerDefenseLevelBossItem);
+        this.yOy = new ButtonItem_1.ButtonItem(this.GetItem(18));
+        this.yOy.SetFunction(this.Ryy);
+        this.SOy = new ButtonItem_1.ButtonItem(this.GetItem(19));
+        this.SOy.SetFunction(this.wyy)
     }
     RefreshItem(e)
     {
@@ -105,23 +105,23 @@ this.Kfy]]
         n = n ? TowerDefenceController_1.TowerDefenseController.CheckStageUnlockById(n.Id) : TowerDefenceController_1.TowerDefenseController.CheckIsInstanceUnlock(e);
         n = (this.Kdf(e, n), TowerDefenceController_1.TowerDefenseController.BuildRecommendLevelForInstanceDungeonEntranceData(e));
         this.GetItem(16)?.SetUIActive(0 < n.Level), 0 < n.Level && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(17), n.TextId, n.Level);
-        this.Yfy(e);
-        this.zfy(e);
-        this.Jfy(e);
-        this.Zfy(e)
+        this.Lyy(e);
+        this.byy(e);
+        this.Pyy(e);
+        this.Dyy(e)
     }
     Kdf(e, n)
     {
         this.GetItem(20)?.SetUIActive(!n);
-        this.YAy(e, n);
+        this.IOy(e, n);
         this.RefreshChallengeBtnMatchingState(), !n && this.BZa && (this.BZa.SetSpriteVisible(!0); this.BZa.SetButtonVisible(!1); n = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetUnlockConditionGroupHintText(e)) && this.BZa.SetTextByTextId(n)
     }
-    YAy(t, i)
+    IOy(t, i)
     {
         if (i)
-            if (ModelManager_1.ModelManager.GameModeModel.IsMulti && !ModelManager_1.ModelManager.OnlineModel.GetIsMyTeam()) this.Qxy = !1;
-        this.WAy?.SetUiActive(!1);
-        this.KAy?.SetUiActive(!1);
+            if (ModelManager_1.ModelManager.GameModeModel.IsMulti && !ModelManager_1.ModelManager.OnlineModel.GetIsMyTeam()) this.zNy = !1;
+        this.yOy?.SetUiActive(!1);
+        this.SOy?.SetUiActive(!1);
         else
         {
             i = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(t)?.OnlineType ?? InstOnlineType_1.InstOnlineType.Single;
@@ -129,36 +129,36 @@ this.Kfy]]
             let e = !1;
             n = !1;
             n = i === InstOnlineType_1.InstOnlineType.Single ? !(e = !1) : i === InstOnlineType_1.InstOnlineType.Multi ? (e = !0, t) : e = !0;
-            this.Qxy = n;
-            this.WAy?.SetUiActive(e);
-            this.KAy?.SetUiActive(n), n && t && this.KAy?.SetLocalTextNew("AbyssMPChallenge")
+            this.zNy = n;
+            this.yOy?.SetUiActive(e);
+            this.SOy?.SetUiActive(n), n && t && this.SOy?.SetLocalTextNew("AbyssMPChallenge")
         }
-        else this.Qxy = !1;
-        this.WAy?.SetUiActive(!1);
-        this.KAy?.SetUiActive(!1)
+        else this.zNy = !1;
+        this.yOy?.SetUiActive(!1);
+        this.SOy?.SetUiActive(!1)
     }
     RefreshChallengeBtnMatchingState()
     {
         var e = 1 === ModelManager_1.ModelManager.InstanceDungeonEntranceModel.GetMatchingState();
-        this.KAy?.SetUiActive(this.Qxy && !e);
-        this.WAy?.SetLocalTextNew(e ? "MultRacing_Button_Matching" : "MultRacing_Button_Match");
-        this.WAy?.SetEnableClick(!e);
-        this.KAy?.SetEnableClick(!e)
+        this.SOy?.SetUiActive(this.zNy && !e);
+        this.yOy?.SetLocalTextNew(e ? "MultRacing_Button_Matching" : "MultRacing_Button_Match");
+        this.yOy?.SetEnableClick(!e);
+        this.SOy?.SetEnableClick(!e)
     }
-    Yfy(e)
+    Lyy(e)
     {
         var n = ModelManager_1.ModelManager.TowerDefenseModel.RankData;
         this.GetItem(13)?.SetUIActive(!0), n.HasOwnRecord(e) ? (n = n.GetBestRecordText(e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(15), "ChallengeOL_Bestrecord", n)) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(15), "ChallengeOL_Norecord")
     }
-    Zfy(e)
+    Dyy(e)
     {
         var n = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetTowerDefenseInstanceByInstance(e)?.BossRush ?? !1;
         e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e);
         n = n ? e?.MonsterPreview ?? [] : [];
         this.GetItem(10)?.SetUIActive(0 < n.length);
-        this.$fy?.RefreshByData(n)
+        this.Eyy?.RefreshByData(n)
     }
-    Jfy(e)
+    Pyy(e)
     {
         e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetTowerDefenseInstanceByInstance(e)?.BossRush ?? !1 ? [] : TowerDefenceController_1.TowerDefenseController.BuildPhantomForInstanceDungeonEntranceData(e);
         this.GetItem(7)?.SetUIActive(0 < e.length);
@@ -168,7 +168,7 @@ this.Kfy]]
             e.SetExtendToggleEnable(!1)
         })
     }
-    zfy(e)
+    byy(e)
     {
         var e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e);
         n = e?.MonsterTips ?? "";
@@ -176,17 +176,17 @@ this.Kfy]]
         n = n.split("\n").filter(e => 0 < e.length);
         this.GetItem(2)?.SetUIActive(0 < n.length || e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), "PrefabTextItem_2611535427_Text");
         this.GetButton(4)?.RootUIComp?.SetUIActive(e);
-        this.jfy?.RefreshByData(n)
+        this.Myy?.RefreshByData(n)
     }
     m5a()
     {
         return !(this.c5a > TimeUtil_1.TimeUtil.GetServerTimeStamp() || (this.c5a = TimeUtil_1.TimeUtil.GetServerTimeStamp() + CLICK_INSTANCE_BEGIN_BUTTON_CD, 0))
     }
-    QAy()
+    MOy()
     {
         return !(!OnlineController_1.OnlineController.ShowTipsWhenOnlineDisabled() || (ModelManager_1.ModelManager.InstanceDungeonEntranceModel.CheckInstanceCanChallenge(this.yyn) ? RoleController_1.RoleController.IsInRoleTrial() ? (ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("TrialRoleDungeonsLimit"), 1) : ModelManager_1.ModelManager.FunctionModel.IsOpen(10021) ? ControllerHolder_1.ControllerHolder.InstanceDungeonController.IsForbidDungeon(this.yyn) && (ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("PhantomFormationEnterInstanceTip"), 1) : (ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("IsNotOpenOnline"), 1) : (ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("InstanceDungeonLackChallengeTimes"), 1)))
     }
-    XAy()
+    EOy()
     {
         return ModelManager_1.ModelManager.InstanceDungeonEntranceModel.CheckInstanceCanChallenge(this.yyn) ? RoleController_1.RoleController.IsInRoleTrial() ? (ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("TrialRoleDungeonsLimit"), !1) : !ControllerHolder_1.ControllerHolder.InstanceDungeonController.IsForbidDungeon(this.yyn) || (ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("PhantomFormationEnterInstanceTip"), !1) : (ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("InstanceDungeonLackChallengeTimes"), !1)
     }

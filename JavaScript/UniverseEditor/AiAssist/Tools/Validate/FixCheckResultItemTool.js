@@ -7,17 +7,27 @@ exports.FixCheckResultItemTool = void 0;
 const immer_1 = require("immer");
 Util_1 = require("../../../Common/Misc/Util");
 AiToolUtils_1 = require("../Shared/AiToolUtils");
+
+function resolveFixes(t, r)
+{
+    return (r.FixTargets ?? []).map(e => (
+    {
+        Uid: "object" === e.TargetType ? e.Uid : t,
+        Description: r.Description,
+        Target: e
+    }))
+}
 class FixCheckResultItemTool
 {
-    constructor(e, t, s, r)
+    constructor(e, t, r, s)
     {
-        this.znS = e;
-        this.asS = t;
-        this.JnS = s;
-        this.usS = r;
+        this.KgS = e;
+        this.rfS = t;
+        this.QgS = r;
+        this.afS = s;
         this.Definition = {
             Name: "fix_check_result_item",
-            Description: "执行当前 Scheme 检查项提供的精确 OnFix；CheckResultId 必须来自 get_object_check_result_by_uid",
+            Description: "执行当前 Scheme 检查项提供的精确修复，可能同时改动多个对象；CheckResultId 必须来自 get_object_check_result_by_uid",
             Category: "validate",
             Parameters:
             {
@@ -49,114 +59,137 @@ class FixCheckResultItemTool
             }
         }
     }
-    Execute(t, e)
+    Execute(e, t)
     {
-        var s = String(t.Uid ?? "");
-        const r = String(t.CheckResultId ?? "");
-        var i = this.usS(s);
+        var r = String(e.Uid ?? "");
+        const s = String(e.CheckResultId ?? "");
+        var i = this.afS(r);
         if (!i) return {
             Success: !1,
             Error:
             {
                 Code: "CHECK_RESULT_NOT_FOUND",
-                Message: `对象 ${s} 没有当前检查结果`
+                Message: `对象 ${r} 没有当前检查结果`
             }
         };
-        const c = i.Result.Items.find(e =>
+        var o = i.Result.Items.find(e =>
         {
             var t;
-            return !(!e.Type || !e.IdentifyData) && `${(t=e.IdentifyData).Uid}:${t.CheckPath}:${e.Type}:` + t.Index === r
+            return !(!e.Type || !e.IdentifyData) && `${(t=e.IdentifyData).Uid}:${t.CheckPath}:${e.Type}:` + t.Index === s
         });
-        if (!c) return {
+        if (!o) return {
             Success: !1,
             Error:
             {
                 Code: "CHECK_RESULT_ITEM_NOT_FOUND",
-                Message: "当前检查结果中不存在 " + r
+                Message: "当前检查结果中不存在 " + s
             }
         };
-        if (!c.OnFix) return {
+        i = resolveFixes(r, o);
+        if (0 === i.length) return {
             Success: !1,
             Error:
             {
                 Code: "CHECK_RESULT_ITEM_NOT_FIXABLE",
-                Message: `检查项 ${r} 不支持精确自动修复`
+                Message: `检查项 ${s} 不支持精确自动修复`
             }
         };
-        const o = c.EditorReference?.DataPath;
-        i = this.znS.GetObjectData(s);
-        if (!i || !this.znS.GetSchemeType(s)) return {
-            Success: !1,
-            Error:
-            {
-                Code: "NOT_FOUND",
-                Message: `对象 ${s} 不存在`
-            }
-        };
-        if (!o || void 0 === (0, Util_1.getValueByDataPath)(i, o)) return {
-            Success: !1,
-            Error:
-            {
-                Code: "FIX_TARGET_NOT_FOUND",
-                Message: "无法定位检查项修复目标: " + (o ?? "未知路径")
-            }
-        };
-        const u = {
-            Result: "nothing"
-        };
-        i = (0, immer_1.default)(i; e =>
+        const c = new Map;
+        i.forEach(e =>
         {
-            e = (0, Util_1.getValueByDataPath)(e, o);
-            u.Result = c.OnFix(e)
+            var t = c.get(e.Uid);
+            t ? t.push(e) : c.set(e.Uid, [e])
         });
-        if ("fixed" !== u.Result) return {
-            Success: !1,
-            Error:
-            {
-                Code: "FIX_NOT_APPLIED",
-                Message: "检查项自动修复未产生修改: " + u.Result
-            }
-        };
-        if (t.DryRun) return {
+        var a, n;
+        u = [];
+        for ([a, n] of c)
+        {
+            var d = this.FWM(o, a, n);
+            if (!d.Success) return d;
+            u.push(d.Applied)
+        }
+        r = u.map(e => e.Uid);
+        if (e.DryRun) return {
             Success: !0,
             Data:
             {
-                Result: u.Result,
-                Data: i,
-                CheckResultId: r
+                Result: "fixed",
+                Data: u[0]?.Data,
+                Targets: u.map(e => (
+                {
+                    Uid: e.Uid,
+                    Description: e.Descriptions.join("\n"),
+                    Data: e.Data
+                })),
+                CheckResultId: s
             },
             Metadata:
             {
                 ExecutionTimeMs: 0,
-                AffectedObjects: [s]
+                AffectedObjects: r
             }
         };
-        t = this.asS.CreateSnapshot(s, "fix_check_result_item:" + r);
-        e.SnapshotStack.push(t);
+        const _ = [];
         try
         {
-            this.asS.SaveObject(i, s);
-            var a = (0, AiToolUtils_1.validateObjectAfterChange)(s; this.znS; this.JnS);
+            u.forEach(e =>
+            {
+                _.push(this.rfS.CreateSnapshot(e.Uid, "fix_check_result_item:" + s))
+            })
+        }
+        catch (e)
+        {
+            return {
+                Success: !1,
+                Error:
+                {
+                    Code: "SNAPSHOT_FAILED",
+                    Message: "创建修复快照失败，未做任何修改: " + (e instanceof Error ? e.message : String(e))
+                }
+            }
+        }
+        _.forEach(e => t.SnapshotStack.push(e));
+        try
+        {
+            u.forEach(e =>
+            {
+                this.rfS.SaveObject(e.Data, e.Uid)
+            });
+            var l = u.map(e => (
+            {
+                Uid: e.Uid,
+                Validation: (0, AiToolUtils_1.validateObjectAfterChange)(e.Uid; this.KgS; this.QgS)
+            }));
             return {
                 Success: !0,
                 Data:
                 {
-                    Result: u.Result,
-                    Data: i,
-                    CheckResultId: r,
-                    Validation: a,
-                    SnapshotId: t.OperationId
+                    Result: "fixed",
+                    Data: u[0]?.Data,
+                    Targets: u.map(e => (
+                    {
+                        Uid: e.Uid,
+                        Description: e.Descriptions.join("\n")
+                    })),
+                    CheckResultId: s,
+                    Validation: l[0]?.Validation,
+                    Validations: l,
+                    SnapshotId: _[0]?.OperationId,
+                    SnapshotIds: _.map(e => e.OperationId)
                 },
                 Metadata:
                 {
                     ExecutionTimeMs: 0,
-                    AffectedObjects: [s]
+                    AffectedObjects: r
                 }
             }
         }
         catch (e)
         {
-            return this.asS.RestoreSnapshot(t),
+            return [..._].reverse().forEach(e =>
+            {
+                this.rfS.RestoreSnapshot(e)
+            }),
             {
                 Success: !1,
                 Error:
@@ -164,6 +197,59 @@ class FixCheckResultItemTool
                     Code: "MUTATION_FAILED",
                     Message: "检查项自动修复失败，已回滚: " + (e instanceof Error ? e.message : String(e))
                 }
+            }
+        }
+    }
+    FWM(i, e, o)
+    {
+        var t = this.KgS.GetObjectData(e);
+        if (!t || !this.KgS.GetSchemeType(e)) return {
+            Success: !1,
+            Error:
+            {
+                Code: "NOT_FOUND",
+                Message: `修复目标对象 ${e} 不存在`
+            }
+        };
+        const c = {
+            Result: "nothing"
+        };
+        var r;
+        t = (0, immer_1.default)(t; e =>
+        {
+            for (const s of o)
+            {
+                var t = s.Target;
+                r = "self" === t.TargetType ? i.EditorReference?.DataPath : void 0;
+                r = "object" === t.TargetType ? e : (0, Util_1.getValueByDataPath)(e, r ?? "");
+                if (void 0 === r) return c.Failed = s, void(c.Result = "canNotFixed");
+                if (c.Result = t.Apply(r), "fixed" !== c.Result) return void(c.Failed = s)
+            }
+        });
+        return c.Failed ? (r = c.Failed, "canNotFixed" === c.Result && "self" === r.Target.TargetType ?
+        {
+            Success: !1,
+            Error:
+            {
+                Code: "FIX_TARGET_NOT_FOUND",
+                Message: "无法定位检查项修复目标: " + (i.EditorReference?.DataPath ?? "未知路径")
+            }
+        } :
+        {
+            Success: !1,
+            Error:
+            {
+                Code: "FIX_NOT_APPLIED",
+                Message: `修复目标 ${e} (${r.Description}) 未产生修改: ` + c.Result
+            }
+        }) :
+        {
+            Success: !0,
+            Applied:
+            {
+                Uid: e,
+                Descriptions: Array.from(new Set(o.map(e => e.Description))),
+                Data: t
             }
         }
     }

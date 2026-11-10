@@ -12,15 +12,15 @@ class BattleUiSpecialRoleDataLittleFox extends BattleUiSpecialRoleDataBase_1.Bat
     constructor()
     {
         super(...arguments);
-        this.vgM = void 0;
-        this.ygM = (t, e) =>
+        this.EBM = void 0;
+        this.IBM = (t, e) =>
         {
-            this.RoleData && (e ? this.RoleData.SetOverrideRoleHeadIcon(this.vgM) : this.RoleData.SetOverrideRoleHeadIcon(void 0))
+            this.RoleData && (e ? this.RoleData.SetOverrideRoleHeadIcon(this.EBM) : this.RoleData.SetOverrideRoleHeadIcon(void 0))
         }
     }
     OnInit()
     {
-        this.RoleData && (this.vgM = CommonParamById_1.configCommonParamById.GetStringConfig("BlackWhiteFoxHeadIcon"); this.RoleData.ListenForTagSignificantChanged(blackWhiteStateTagId; this.ygM, !0))
+        this.RoleData && (this.EBM = CommonParamById_1.configCommonParamById.GetStringConfig("BlackWhiteFoxHeadIcon"); this.RoleData.ListenForTagSignificantChanged(blackWhiteStateTagId; this.IBM, !0))
     }
 }
 exports.BattleUiSpecialRoleDataLittleFox = BattleUiSpecialRoleDataLittleFox;

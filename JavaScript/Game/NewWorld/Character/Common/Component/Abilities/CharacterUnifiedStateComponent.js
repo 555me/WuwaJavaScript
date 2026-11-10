@@ -52,7 +52,7 @@ let CharacterUnifiedStateComponent = CharacterUnifiedStateComponent_1 = class Ch
         {
             FormationDataController_1.FormationDataController.MarkAggroDirty();
             var i;
-            a = t.CheckGetComponent(193);
+            a = t.CheckGetComponent(194);
             if (this.Okr = a.Okr, e) !notInheritMoveStateSet.has(a.MoveState) && CharacterUnifiedStateTypes_1.legalMoveStates.get(this.PositionState).has(a.MoveState) && this.SetMoveState(a.MoveState);
             else if (this.Gkr) switch (a.MoveState)
             {
@@ -153,6 +153,10 @@ let CharacterUnifiedStateComponent = CharacterUnifiedStateComponent_1 = class Ch
                             this.SetPositionState(CharacterUnifiedStateTypes_1.ECharPositionState.Floating);
                             this.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Floating);
                             break;
+                        case CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_FLOWER_FLYING:
+                            this.SetPositionState(CharacterUnifiedStateTypes_1.ECharPositionState.FlowerAllTerrain);
+                            this.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.FlowerFlying);
+                            break;
                         default:
                             this.SetPositionState(CharacterUnifiedStateTypes_1.ECharPositionState.Air)
                     }
@@ -172,14 +176,14 @@ let CharacterUnifiedStateComponent = CharacterUnifiedStateComponent_1 = class Ch
         this.OnAggroChanged = (t, e) =>
         {
             var i = e.CharActorComp.Entity.Id;
-            a = this.ActorComponent?.CreatureData.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Player;
+            a = this.ActorComponent?.CreatureData.GetEntityType() === Protocol_1.Aki.Protocol.kks.zAS;
             i = (t ? this.oWe.add(i) : this.oWe.delete(i); this.Entity.Id === ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Id);
             i && FormationDataController_1.FormationDataController.MarkAggroDirty(), a && FormationDataController_1.FormationDataController.RefreshFightState(), !this.IsInFighting && !FormationDataController_1.FormationDataController.GlobalIsInFight && t && a && (i = Vector_1.Vector.Dist(this.ActorComponent.ActorLocationProxy, e.CharActorComp.ActorLocationProxy), RoleAudioController_1.RoleAudioController.OnPlayerEnterFight(this.Entity, i))
         };
         this.OnInFight = t =>
         {
             this.Vkr(t);
-            this.Entity.GetComponent(195)?.SetAnimParamsInFight(t);
+            this.Entity.GetComponent(196)?.SetAnimParamsInFight(t);
             ModelManager_1.ModelManager.CombatMessageModel.AnyHateChange = !0
         };
         this.OnUpdateSceneTeam = () =>
@@ -203,9 +207,9 @@ let CharacterUnifiedStateComponent = CharacterUnifiedStateComponent_1 = class Ch
         return this.ActorComponent = this.Entity.GetComponent(3);
         this.qkr = this.Entity.GetComponent(23);
         this.bkr = this.Entity.CheckGetComponent(20);
-        this.TagComponent = this.Entity.CheckGetComponent(225);
-        this.o4o = this.Entity.CheckGetComponent(196);
-        this.Gkr = this.Entity.GetComponent(106);
+        this.TagComponent = this.Entity.CheckGetComponent(227);
+        this.o4o = this.Entity.CheckGetComponent(197);
+        this.Gkr = this.Entity.GetComponent(107);
         this.KHg = this.Entity.GetComponent(41);
         this.IsInGameInternal = !1;
         this.InitCharState(), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.RoleOnStateInherit; this.Nkr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharMovementModeChanged; this.Hqr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnDirectionStateChanged; this.Fkr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.AiHateAddOrRemove; this.OnAggroChanged), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.AiInFight; this.OnInFight), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUpdateSceneTeam; this.OnUpdateSceneTeam), !0
@@ -213,7 +217,7 @@ let CharacterUnifiedStateComponent = CharacterUnifiedStateComponent_1 = class Ch
     OnEnd()
     {
         return EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.RoleOnStateInherit; this.Nkr), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharMovementModeChanged; this.Hqr), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnDirectionStateChanged; this.Fkr), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.AiHateAddOrRemove; this.OnAggroChanged), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.AiInFight; this.OnInFight), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUpdateSceneTeam; this.OnUpdateSceneTeam);
-        this.Entity.GetComponent(0)?.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Player && FormationDataController_1.FormationDataController.MarkAggroDirty(), !0
+        this.Entity.GetComponent(0)?.GetEntityType() === Protocol_1.Aki.Protocol.kks.zAS && FormationDataController_1.FormationDataController.MarkAggroDirty(), !0
     }
     OnEnable()
     {
@@ -281,13 +285,13 @@ this.PositionState], ["MoveState", t]), !1) : (CombatLog_1.CombatLog.Info("Unifi
         this.CurrentAimType = t;
         this.ActorComponent.UseControllerRotation = !0;
         this.SetDirectionState(CharacterUnifiedStateTypes_1.ECharDirectionState.AimDirection);
-        this.Entity.GetComponent(71)?.OnEnterAimShoot()
+        this.Entity.GetComponent(72)?.OnEnterAimShoot()
     }
     ExitAimStatus()
     {
         this.ActorComponent.UseControllerRotation = !1;
         this.DirectionState !== CharacterUnifiedStateTypes_1.ECharDirectionState.AimDirection || this.Entity.GetComponent(36)?.TryRestoreLookAt() || this.SetDirectionState(CharacterUnifiedStateTypes_1.ECharDirectionState.FaceDirection);
-        this.Entity.GetComponent(71)?.OnExitAimShoot()
+        this.Entity.GetComponent(72)?.OnExitAimShoot()
     }
     SetDirectionStateHandle(t)
     {
@@ -428,10 +432,10 @@ this.PositionState], ["MoveState", t]), !1) : (CombatLog_1.CombatLog.Info("Unifi
     ExitHitState(t = "")
     {
         this.TagComponent.HasTag(-1503953470) && !this.TagComponent.HasTag(-648310348) && (this.KHg?.IsFloating ? this.KHg.ExitHitState() : this.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Other));
-        this.Entity.GetComponent(69).DeActiveStiff(t), ModelManager_1.ModelManager.GameModeModel.IsMulti && this.Entity.GetComponent(76).CollectSampleAndSend();
+        this.Entity.GetComponent(70).DeActiveStiff(t), ModelManager_1.ModelManager.GameModeModel.IsMulti && this.Entity.GetComponent(77).CollectSampleAndSend();
         this.ActorComponent.IsMoveAutonomousProxy && BaseHitComponent_1.BaseHitComponent.HitEndRequest(this.Entity);
-        t = this.Entity.GetComponent(63);
-        !t || 2 !== t.CurrentState && 4 !== t.CurrentState && 6 !== t.CurrentState || (this.Entity.GetComponent(63).ResetState(); this.ActorComponent.ResetMoveControlled("退出受击"))
+        t = this.Entity.GetComponent(64);
+        !t || 2 !== t.CurrentState && 4 !== t.CurrentState && 6 !== t.CurrentState || (this.Entity.GetComponent(64).ResetState(); this.ActorComponent.ResetMoveControlled("退出受击"))
     }
     e2r()
     {
@@ -476,7 +480,7 @@ this.PositionState], ["MoveState", t]), !1) : (CombatLog_1.CombatLog.Info("Unifi
         CharacterUnifiedStateComponent_1.n2r.Start();
         for (const a of ModelManager_1.ModelManager.SceneTeamModel.GetAllGroupEntities(e.W5n))
         {
-            var i = a.Entity?.GetComponent(193);
+            var i = a.Entity?.GetComponent(194);
             i?.RefreshFightState(e.iWn), i?.OnInFight(e.iWn)
         }
         e.W5n === ModelManager_1.ModelManager.CreatureModel.GetPlayerId() && FormationDataController_1.FormationDataController.NotifyInFight(e.iWn), CharacterUnifiedStateComponent_1.n2r.Stop()
@@ -503,8 +507,8 @@ this.PositionState], ["MoveState", t]), !1) : (CombatLog_1.CombatLog.Info("Unifi
     {
         if (this.s2r)
         {
-            this.PositionTagList = [-1898186757, 504239013, 40422668, 855966206, 1888918118, 485336017, 696962771, 1198017570];
-            this.MoveTagList = [-1867662364, 248240472, 498191540, -1625986130, 874657114, 316338736, 1781274524, -1756660346, 1453491643, -1515012024, -846247571, -1989694637, -1654460638, 2060652336, 2111364199, 756800494, 262865373, 31862857, -1973127492, -1504358738, -652371212, -648310348, 457513750, -1220068999, 84868970, 1785019708, 1502279607, 389944200, -2027866845, -959917199, 1552667325, 427266238, -1013665181, -158175522, -778097560, 1247739683, -351765627, 1592489318, 928922346];
+            this.PositionTagList = [-1898186757, 504239013, 40422668, 855966206, 1888918118, 485336017, 696962771, 1198017570, 1679835651, -1099231642];
+            this.MoveTagList = [-1867662364, 248240472, 498191540, -1625986130, 874657114, 316338736, 1781274524, -1756660346, 1453491643, -1515012024, -846247571, -1989694637, -1654460638, 2060652336, 2111364199, 756800494, 262865373, 31862857, -1973127492, -1504358738, -652371212, -648310348, 457513750, -1220068999, 84868970, 1785019708, 1502279607, 389944200, -2027866845, -959917199, 1552667325, 427266238, -1013665181, -158175522, -778097560, 1247739683, -351765627, 1592489318, 928922346, -1245668178, -236482044, -236482044, -1387043805];
             this.DirectionTagList = [-1150819426, 428837378, -1462404775, 1260125908, -1572157546];
             this.PositionSubStateTagList = [-1162654169, 1950824539, 1949638808, -418271966, -31348859];
             this.PositionEnumToTag = new Map;
@@ -540,6 +544,6 @@ CharacterUnifiedStateComponent.MoveEnumKeys = Object.values(CharacterUnifiedStat
 CharacterUnifiedStateComponent.DirectionEnumKeys = Object.values(CharacterUnifiedStateTypes_1.ECharDirectionState).filter(t => "number" == typeof t);
 CharacterUnifiedStateComponent.PositionSubStateEnumKeys = Object.values(CharacterUnifiedStateTypes_1.ECharPositionSubState).filter(t => "number" == typeof t);
 CharacterUnifiedStateComponent.s2r = !0, __decorate([CombatMessage_1.CombatNet.Listen("y3n", !1)], CharacterUnifiedStateComponent, "OnPlayerBattleStateChangeNotify", null);
-CharacterUnifiedStateComponent = CharacterUnifiedStateComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(193)], CharacterUnifiedStateComponent);
+CharacterUnifiedStateComponent = CharacterUnifiedStateComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(194)], CharacterUnifiedStateComponent);
 exports.CharacterUnifiedStateComponent = CharacterUnifiedStateComponent;
 //# sourceMappingURL=CharacterUnifiedStateComponent.js.map

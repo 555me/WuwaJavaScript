@@ -18,7 +18,7 @@ class DangoBrawlCombineEnsureLineItemButton extends UiPanelBase_1.UiPanelBase
     {
         super(...arguments);
         this.Wim = void 0;
-        this.QkS = void 0;
+        this.SKS = void 0;
         this.$jm = e =>
         {};
         this.vK1 = e =>
@@ -26,7 +26,7 @@ class DangoBrawlCombineEnsureLineItemButton extends UiPanelBase_1.UiPanelBase
         this.afv = () =>
         {
             var e, i, r, t, a;
-            DangoBrawlViewManager_1.DangoBrawlViewManager.TryBlockIfThreeChoose() || DangoBrawlViewManager_1.DangoBrawlViewManager.TryBlockIfCombineUniqueWeapon(this.QkS) || DangoBrawlViewManager_1.DangoBrawlViewManager.TryBlockIfLayerMode() || (ModelManager_1.ModelManager.DangoBrawlModel?.GetTouchController())?.IsFsmBlocking || ([e, i] = DangoBrawlCombineUtil_1.DangoBrawlCombineUtil.ComputeComposeTarget(this.QkS; this.Wim?.BagpackData); r = this.QkS.SourceItems.map(e => e.Uid); t = this.QkS.SourceItems.map(e => e.Source); a = DangoBrawlCombineUtil_1.DangoBrawlCombineUtil.ResolveMainUid(this.QkS; this.Wim?.BagpackData), ActivityControllerHolder_1.ActivityControllerHolder.ActivityDangoBrawlController.RequestShopCompose(a, r, t; this.QkS.ComposeId; this.QkS.ResultItemId, e, i))
+            DangoBrawlViewManager_1.DangoBrawlViewManager.TryBlockIfThreeChoose() || DangoBrawlViewManager_1.DangoBrawlViewManager.TryBlockIfCombineUniqueWeapon(this.SKS) || DangoBrawlViewManager_1.DangoBrawlViewManager.TryBlockIfLayerMode() || (ModelManager_1.ModelManager.DangoBrawlModel?.GetTouchController())?.IsFsmBlocking || ([e, i] = DangoBrawlCombineUtil_1.DangoBrawlCombineUtil.ComputeComposeTarget(this.SKS; this.Wim?.BagpackData); r = this.SKS.SourceItems.map(e => e.Uid); t = this.SKS.SourceItems.map(e => e.Source); a = DangoBrawlCombineUtil_1.DangoBrawlCombineUtil.ResolveMainUid(this.SKS; this.Wim?.BagpackData), ActivityControllerHolder_1.ActivityControllerHolder.ActivityDangoBrawlController.RequestShopCompose(a, r, t; this.SKS.ComposeId; this.SKS.ResultItemId, e, i))
         }
     }
     get Touch()
@@ -50,7 +50,7 @@ this.afv]]
     }
     Refresh(e)
     {
-        this.QkS = e;
+        this.SKS = e;
         var e = DangoBrawlViewManager_1.DangoBrawlViewManager.TryBlockIfCombineUniqueWeapon(e, !1);
         i = (this.GetItem(1)?.SetUIActive(!e); this.GetItem(2)?.SetUIActive(e); this.GetText(3));
         i?.SetChangeColor(e, i.changeColor);

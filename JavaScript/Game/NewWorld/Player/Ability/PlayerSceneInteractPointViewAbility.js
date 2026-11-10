@@ -25,57 +25,57 @@ class PlayerSceneInteractPointViewAbility extends LevelEntityAbilityBase_1.Level
         super(...arguments);
         this.InteractPoint = void 0;
         this.TargetLocation = void 0;
-        this.pvS = void 0
+        this.gAS = void 0
     }
     ShouldActivate(e)
     {
-        return this.kWy(e)
+        return this.lrS(e)
     }
     ShouldDeactivate(e)
     {
-        return !this.kWy(e)
+        return !this.lrS(e)
     }
     OnActivated(e)
     {
-        this.GWy(e);
-        this.qWy(this.vvS(e))
+        this._rS(e);
+        this.urS(this.fAS(e))
     }
     OnDeactivated(e)
     {
-        this.GWy(e);
-        this.OWy()
+        this._rS(e);
+        this.crS()
     }
     OnTick(e, t)
     {
-        this.GWy(e);
-        e = this.vvS(e);
-        void 0 !== this.pvS && this.pvS !== e ? (this.OWy(); this.qWy(e)) : this.InteractPoint && this.TargetLocation && (this.InteractPoint.UpdateTargetLocation(this.TargetLocation); this.InteractPoint.RefreshPosition())
+        this._rS(e);
+        e = this.fAS(e);
+        void 0 !== this.gAS && this.gAS !== e ? (this.crS(); this.urS(e)) : this.InteractPoint && this.TargetLocation && (this.InteractPoint.UpdateTargetLocation(this.TargetLocation); this.InteractPoint.RefreshPosition())
     }
-    kWy(e)
+    lrS(e)
     {
-        return 0 !== SceneInteractPointManager_1.SceneInteractPointManager.PointSize && void 0 !== e.GetComponent(113)?.GetBestInteractPoint()
+        return 0 !== SceneInteractPointManager_1.SceneInteractPointManager.PointSize && void 0 !== e.GetComponent(114)?.GetBestInteractPoint()
     }
-    yvS(e)
+    CAS(e)
     {
-        return e?.GetComponent(113)?.GetBestInteractPoint()
+        return e?.GetComponent(114)?.GetBestInteractPoint()
     }
-    vvS(e)
+    fAS(e)
     {
-        return this.yvS(e)?.GetInteractType() ?? 0
+        return this.CAS(e)?.GetInteractType() ?? 0
     }
-    GWy(e)
+    _rS(e)
     {
-        this.TargetLocation = this.yvS(e)?.GetLocation()
+        this.TargetLocation = this.CAS(e)?.GetLocation()
     }
-    async qWy(e)
+    async urS(e)
     {
         var t;
-        this.InteractPoint || (t = interactPointViewCreateInfos.get(e) ?? interactPointViewCreateInfos.get(0); this.pvS = e; this.InteractPoint = t.CreateView(); this.InteractPoint.UpdateTargetLocation(this.TargetLocation); e = UiLayer_1.UiLayer.GetBattleViewUnit(1), await this.InteractPoint.CreateThenShowByResourceIdAsync(t.ResourceId, e, !0))
+        this.InteractPoint || (t = interactPointViewCreateInfos.get(e) ?? interactPointViewCreateInfos.get(0); this.gAS = e; this.InteractPoint = t.CreateView(); this.InteractPoint.UpdateTargetLocation(this.TargetLocation); e = UiLayer_1.UiLayer.GetBattleViewUnit(1), await this.InteractPoint.CreateThenShowByResourceIdAsync(t.ResourceId, e, !0))
     }
-    OWy()
+    crS()
     {
         this.InteractPoint && (this.InteractPoint.Destroy(); this.InteractPoint = void 0);
-        this.pvS = void 0
+        this.gAS = void 0
     }
 }
 exports.PlayerSceneInteractPointViewAbility = PlayerSceneInteractPointViewAbility;

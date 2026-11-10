@@ -18,24 +18,24 @@ class DangoBrawlBattleBuffItem extends GridProxyAbstract_1.GridProxyAbstract
     {
         super(...arguments);
         this.OnClickBuff = void 0;
-        this.bsM = 0;
-        this.DsM = 0;
-        this.AsM = !1;
+        this.zMM = 0;
+        this.JMM = 0;
+        this.ZMM = !1;
         this.Hea = void 0;
-        this.UsM = void 0;
-        this.BsM = void 0;
-        this.xsM = () =>
+        this.eEM = void 0;
+        this.tEM = void 0;
+        this.iEM = () =>
         {
-            DangoBrawlBattleBuffItem.ksM() && this.AsM && (this.GsM(); this.UsM?.ShowTips(!1))
+            DangoBrawlBattleBuffItem.rEM() && this.ZMM && (this.oEM(); this.eEM?.ShowTips(!1))
         };
-        this.OsM = () =>
+        this.nEM = () =>
         {
-            DangoBrawlBattleBuffItem.ksM() && this.AsM && this.qsM()
+            DangoBrawlBattleBuffItem.rEM() && this.ZMM && this.sEM()
         };
         this.BT1 = () =>
         {
-            this.FsM();
-            this.OnClickBuff?.(this.bsM)
+            this.aEM();
+            this.OnClickBuff?.(this.zMM)
         }
     }
     OnRegisterComponent()
@@ -46,7 +46,7 @@ this.BT1]]
     }
     async OnBeforeStartAsync()
     {
-        await this.NsM()
+        await this.hEM()
     }
     OnStart()
     {
@@ -57,45 +57,45 @@ this.BT1]]
     }
     OnBeforeDestroy()
     {
-        this.VsM()
+        this.lEM()
     }
-    async NsM()
+    async hEM()
     {
-        this.UsM = new DangoBrawlSmallTips_1.DangoBrawlSmallTips, await this.UsM.CreateByActorAsync(this.GetItem(4).GetOwner());
-        this.UsM.SetUiActive(!1);
+        this.eEM = new DangoBrawlSmallTips_1.DangoBrawlSmallTips, await this.eEM.CreateByActorAsync(this.GetItem(4).GetOwner());
+        this.eEM.SetUiActive(!1);
         var t = this.GetButton(3);
-        t?.OnPointEnterCallBack.Bind(this.xsM), t?.OnPointExitCallBack.Bind(this.OsM)
+        t?.OnPointEnterCallBack.Bind(this.iEM), t?.OnPointExitCallBack.Bind(this.nEM)
     }
-    VsM()
+    lEM()
     {
-        this.GsM();
+        this.oEM();
         var t = this.GetButton(3);
         t?.OnPointEnterCallBack.Unbind(), t?.OnPointExitCallBack.Unbind()
     }
-    HsM(t)
+    _EM(t)
     {
-        this.AsM = t;
+        this.ZMM = t;
         this.GetTexture(0)?.SetUIActive(!t);
-        this.GetUiTextureTransitionComponent(1)?.RootUIComp?.SetUIActive(t), t || this.FsM()
+        this.GetUiTextureTransitionComponent(1)?.RootUIComp?.SetUIActive(t), t || this.aEM()
     }
-    jsM(t)
+    uEM(t)
     {
-        this.DsM = t;
+        this.JMM = t;
         this.GetText(2)?.SetText(t <= 0 ? "" : t.toString())
     }
     Refresh(t, i, e)
     {
         this.Hea?.StopCurrentSequence(!1, !0);
         this.SAt(t);
-        this.$sM(t)
+        this.cEM(t)
     }
     async SAt(t)
     {
-        this.bsM = t.ConfigId;
+        this.zMM = t.ConfigId;
         t = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetBuffConfigById(t.ConfigId);
-        void 0 !== t && (this.UsM?.Refresh(t.Name ?? "", t.Desc ?? ""), await this.WsM(t.GrayIcon, t.Icon, t.HoldIcon))
+        void 0 !== t && (this.eEM?.Refresh(t.Name ?? "", t.Desc ?? ""), await this.dEM(t.GrayIcon, t.Icon, t.HoldIcon))
     }
-    async WsM(t, i, e)
+    async dEM(t, i, e)
     {
         var s = this.GetTexture(0);
         a = this.GetUiTextureTransitionComponent(1);
@@ -104,7 +104,7 @@ this.SetTextureTransitionByPath(i, a, 0);
 this.SetTextureTransitionByPath(e, a, 1);
 this.SetTextureTransitionByPath(e, a, 2)])
     }
-    $sM(t)
+    cEM(t)
     {
         var i = t.Operation;
         if (void 0 !== i) switch (i)
@@ -112,60 +112,60 @@ this.SetTextureTransitionByPath(e, a, 2)])
             case 0:
                 break;
             case 1:
-                this.KsM(t);
+                this.mEM(t);
                 break;
             case 2:
-                this.QsM(t);
+                this.gEM(t);
                 break;
             case 3:
-                this.XsM()
+                this.fEM()
         }
-        else this.HsM(t.IsActivate);
-        this.jsM(t.FloorValue)
+        else this._EM(t.IsActivate);
+        this.uEM(t.FloorValue)
     }
-    KsM(t)
+    mEM(t)
     {
-        this.HsM(!0);
-        this.jsM(t.FloorValue);
-        this.Hea?.PlayLevelSequenceByName(DangoBrawlBattleBuffItem.YsM)
+        this._EM(!0);
+        this.uEM(t.FloorValue);
+        this.Hea?.PlayLevelSequenceByName(DangoBrawlBattleBuffItem.CEM)
     }
-    QsM(t)
+    gEM(t)
     {
-        var i = this.DsM;
+        var i = this.JMM;
         t = t.FloorValue;
-        this.jsM(t), i < t && this.Hea?.PlayLevelSequenceByName(DangoBrawlBattleBuffItem.zsM)
+        this.uEM(t), i < t && this.Hea?.PlayLevelSequenceByName(DangoBrawlBattleBuffItem.pEM)
     }
-    XsM()
+    fEM()
     {
-        this.HsM(!1);
-        this.jsM(0)
+        this._EM(!1);
+        this.uEM(0)
     }
     GetKey(t, i)
     {
         return t.ConfigId
     }
-    static ksM()
+    static rEM()
     {
         return !Info_1.Info.IsMobileInputModel()
     }
-    qsM()
+    sEM()
     {
-        this.GsM();
-        this.BsM = TimerSystem_1.TimerSystem.Delay(() =>
+        this.oEM();
+        this.tEM = TimerSystem_1.TimerSystem.Delay(() =>
         {
-            this.BsM = void 0;
-            this.UsM?.Hide()
+            this.tEM = void 0;
+            this.eEM?.Hide()
         }, DangoBrawlDefine_1.DangoBrawlConst.TipsHoverHideDelayMs)
     }
-    GsM()
+    oEM()
     {
-        this.BsM?.Remove();
-        this.BsM = void 0
+        this.tEM?.Remove();
+        this.tEM = void 0
     }
-    FsM()
+    aEM()
     {
-        this.GsM(), !0 === this.UsM?.GetActive() && this.UsM.Hide()
+        this.oEM(), !0 === this.eEM?.GetActive() && this.eEM.Hide()
     }
-}(exports.DangoBrawlBattleBuffItem = DangoBrawlBattleBuffItem).YsM = "BuffUp";
-DangoBrawlBattleBuffItem.zsM = "BuffStart";
+}(exports.DangoBrawlBattleBuffItem = DangoBrawlBattleBuffItem).CEM = "BuffUp";
+DangoBrawlBattleBuffItem.pEM = "BuffStart";
 //# sourceMappingURL=DangoBrawlBattleBuffItem.js.map

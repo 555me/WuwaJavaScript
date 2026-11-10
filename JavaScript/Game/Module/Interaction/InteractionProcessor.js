@@ -101,19 +101,19 @@ class LongPressInteractionProcessor extends InteractionProcessor
         this.QSp = void 0;
         this.XSp = void 0;
         this.YSp = void 0;
-        this.EWv = [];
-        this.KXv = void 0;
-        this.IWv = !1;
-        this.TWv = [];
-        this.QXv = void 0;
+        this.LWv = [];
+        this.VXv = void 0;
+        this.bWv = !1;
+        this.PWv = [];
+        this.HXv = void 0;
         this.uGv = void 0;
         this.cGv = void 0;
-        this.rxy = void 0;
-        this.sRS = void 0;
+        this.DFy = void 0;
+        this.D4S = void 0;
         this.dGv = !1;
-        this.JLM = !1;
-        this.ISS = void 0;
-        this.TSS = void 0;
+        this.QWM = !1;
+        this.lkS = void 0;
+        this._kS = void 0;
         this.sE0 = () =>
         {
             this.ntp = Math.max(0; this.ntp - TimerSystem_1.MIN_TIME);
@@ -126,7 +126,7 @@ class LongPressInteractionProcessor extends InteractionProcessor
             var t;
             this.IsPressing && (t = this.xXt; this.ntp += TimerSystem_1.MIN_TIME; this.xXt = MathUtils_1.MathUtils.Clamp(this.ntp / this.r1t, 0, 1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 80, "[LongPressInteractionProcessor] OnLongPressTick", ["Duration";
 this.r1t], ["Progress";
-this.xXt]); this.Entity && EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnInteractionLongPressProgressChange; this.xXt); this.aRS(t; this.xXt), 1 <= this.xXt) && (this.LSS(); this.JLM = !0, Log_1.Log.CheckInfo()) && Log_1.Log.Info("Interaction", 102, "[LongPress] 阶段=等待完成校验")
+this.xXt]); this.Entity && EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnInteractionLongPressProgressChange; this.xXt); this.U4S(t; this.xXt), 1 <= this.xXt) && (this.ckS(); this.QWM = !0, Log_1.Log.CheckInfo()) && Log_1.Log.Info("Interaction", 102, "[LongPress] 阶段=等待完成校验")
         };
         this.Yxn = i;
         this.r1t = e.PressDuration * TimeUtil_1.TimeUtil.InverseMillisecond;
@@ -135,8 +135,8 @@ this.xXt]); this.Entity && EventSystem_1.EventSystem.EmitWithTarget(this.Entity,
         this.oE0 = e.ResetFromCurrentProgress ?? !1;
         this.uGv = e.LongPressStartActions;
         this.cGv = e.LongPressInterruptedActions;
-        this.rxy = e.LongPressSuccessActions;
-        this.sRS = e.LongPressProgressActions, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 80, "[LongPressInteractionProcessor] Init")
+        this.DFy = e.LongPressSuccessActions;
+        this.D4S = e.LongPressProgressActions, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 80, "[LongPressInteractionProcessor] Init")
     }
     get StyleType()
     {
@@ -152,30 +152,30 @@ this.xXt]); this.Entity && EventSystem_1.EventSystem.EmitWithTarget(this.Entity,
     }
     ActivateRestriction(t, s)
     {
-        this.ISS === t && this.TSS === s || (this.ExitRestriction(); this.ISS = t, (this.TSS = s).Enter(t))
+        this.lkS === t && this._kS === s || (this.ExitRestriction(); this.lkS = t, (this._kS = s).Enter(t))
     }
     ExitRestriction()
     {
         var t, s;
-        this.TSS && (t = this.ISS; s = this.TSS; this.ISS = void 0; this.TSS = void 0, s.Exit(t))
+        this._kS && (t = this.lkS; s = this._kS; this.lkS = void 0; this._kS = void 0, s.Exit(t))
     }
     OnPress()
     {
-        !this.IWv || this.IsPressing || this.IsCompleteInternal || (Log_1.Log.CheckInfo() && Log_1.Log.Info("Interaction", 102, "[LongPress] 阶段=开始"); this.dGv = !0; this.mGv(this.uGv); this.IsPressing = !0; this.TSS?.Press(this.ISS); this.aE0(); this.oE0 || (this.ntp = 0; this.xXt = 0); this.git = TimerSystem_1.GameplayTimerSystem.Forever(this.sUf, TimerSystem_1.MIN_TIME); this.atp?.IsValid() && void 0 === this.htp && (this.htp = ControllerHolder_1.ControllerHolder.CameraController.PlayCameraShake(this.atp, ControllerHolder_1.ControllerHolder.CameraController.MainModel.ShakeModify, void 0, void 0, !0, !0)); this.eMp(); this.tMp(); this.YXv(); this.wWv(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 80, "[LongPressInteractionProcessor] OnPress"))
+        !this.bWv || this.IsPressing || this.IsCompleteInternal || (Log_1.Log.CheckInfo() && Log_1.Log.Info("Interaction", 102, "[LongPress] 阶段=开始"); this.dGv = !0; this.mGv(this.uGv); this.IsPressing = !0; this._kS?.Press(this.lkS); this.aE0(); this.oE0 || (this.ntp = 0; this.xXt = 0); this.git = TimerSystem_1.GameplayTimerSystem.Forever(this.sUf, TimerSystem_1.MIN_TIME); this.atp?.IsValid() && void 0 === this.htp && (this.htp = ControllerHolder_1.ControllerHolder.CameraController.PlayCameraShake(this.atp, ControllerHolder_1.ControllerHolder.CameraController.MainModel.ShakeModify, void 0, void 0, !0, !0)); this.eMp(); this.tMp(); this.$Xv(); this.AWv(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 80, "[LongPressInteractionProcessor] OnPress"))
     }
     OnRelease()
     {
-        this.JLM || (this.oE0 ? this.hE0() : this.OnReset(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 80, "[LongPressInteractionProcessor] OnRelease", ["Reset", !this.oE0]))
+        this.QWM || (this.oE0 ? this.hE0() : this.OnReset(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 80, "[LongPressInteractionProcessor] OnRelease", ["Reset", !this.oE0]))
     }
     hE0()
     {
         this.gGv();
-        this.RSS(), void 0 !== this.htp && (ControllerHolder_1.ControllerHolder.CameraController.StopCameraShake(this.htp); this.htp = void 0);
-        this.LSS();
+        this.ukS(), void 0 !== this.htp && (ControllerHolder_1.ControllerHolder.CameraController.StopCameraShake(this.htp); this.htp = void 0);
+        this.ckS();
         this.zSp();
         this.JSp();
-        this.XXv();
-        this.RWv();
+        this.jXv();
+        this.DWv();
         this.xXt <= 0 || this.r1t <= 0 || this.nE0 && TimerSystem_1.GameplayTimerSystem.Has(this.nE0) || (this.nE0 = TimerSystem_1.GameplayTimerSystem.Forever(this.sE0, TimerSystem_1.MIN_TIME))
     }
     aE0()
@@ -184,32 +184,32 @@ this.xXt]); this.Entity && EventSystem_1.EventSystem.EmitWithTarget(this.Entity,
     }
     OnReset()
     {
-        this.JLM = !1;
+        this.QWM = !1;
         this.gGv();
-        this.RSS();
+        this.ukS();
         this.ntp = 0;
         this.xXt = 0;
         this.Entity && EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnInteractionLongPressProgressChange, 0), void 0 !== this.htp && (ControllerHolder_1.ControllerHolder.CameraController.StopCameraShake(this.htp); this.htp = void 0);
-        this.LSS();
+        this.ckS();
         this.aE0();
         this.zSp();
         this.JSp();
-        this.XXv();
-        this.RWv()
+        this.jXv();
+        this.DWv()
     }
-    ZLM()
+    XWM()
     {
         var t = this.Entity;
         return !!t && ModelManager_1.ModelManager.InteractionModel.GetInteractEntityIds().includes(t.Id)
     }
     ResolvePendingSuccessAfterEntityUpdate()
     {
-        this.JLM && (this.ZLM() ? (this.JLM = !1; this.dGv = !1; this.TriggerComplete(); this.mGv(this.rxy); this.RSS(); this.LSS(), void 0 !== this.htp && (ControllerHolder_1.ControllerHolder.CameraController.StopCameraShake(this.htp); this.htp = void 0); this.zSp(); this.JSp(); this.XXv(); this.RWv(); this.ZSp(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Interaction", 102, "[LongPress] 阶段=完成校验通过")) : this.Reset())
+        this.QWM && (this.XWM() ? (this.QWM = !1; this.dGv = !1; this.TriggerComplete(); this.mGv(this.DFy); this.ukS(); this.ckS(), void 0 !== this.htp && (ControllerHolder_1.ControllerHolder.CameraController.StopCameraShake(this.htp); this.htp = void 0); this.zSp(); this.JSp(); this.jXv(); this.DWv(); this.ZSp(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Interaction", 102, "[LongPress] 阶段=完成校验通过")) : this.Reset())
     }
-    aRS(t, s)
+    U4S(t, s)
     {
-        if (this.sRS?.length)
-            for (const i of this.sRS)
+        if (this.D4S?.length)
+            for (const i of this.D4S)
             {
                 var e = i.Percentage / 100;
                 t < e && e <= s && this.mGv(i.Actions)
@@ -225,20 +225,20 @@ this.xXt]); this.Entity && EventSystem_1.EventSystem.EmitWithTarget(this.Entity,
     {
         this.dGv && (this.dGv = !1, Log_1.Log.CheckInfo() && Log_1.Log.Info("Interaction", 102, "[LongPress] 阶段=打断"); this.mGv(this.cGv))
     }
-    RSS()
+    ukS()
     {
-        this.IsPressing && (this.IsPressing = !1; this.TSS?.Release(this.ISS))
+        this.IsPressing && (this.IsPressing = !1; this._kS?.Release(this.lkS))
     }
-    LSS()
+    ckS()
     {
         this.git && TimerSystem_1.GameplayTimerSystem.Has(this.git) && (TimerSystem_1.GameplayTimerSystem.Remove(this.git); this.git = void 0)
     }
     async LoadAsset()
     {
         var t = [];
-        s = (t.push(this.LWv()); this.stp?.CameraShakeBpPath);
+        s = (t.push(this.UWv()); this.stp?.CameraShakeBpPath);
         s = (s && !StringUtils_1.StringUtils.IsEmpty(s) && t.push(this.ltp(s)); this.stp?.LongPressScreenEffect);
-        s = (s && !StringUtils_1.StringUtils.IsEmpty(s) && t.push(this.zXv(s)); this.stp?.GamePadVibration?.LongPressingEffect);
+        s = (s && !StringUtils_1.StringUtils.IsEmpty(s) && t.push(this.WXv(s)); this.stp?.GamePadVibration?.LongPressingEffect);
         s = (s && !StringUtils_1.StringUtils.IsEmpty(s) && t.push(this.iMp(s; t =>
         {
             this.XSp = t
@@ -281,60 +281,60 @@ this.xXt]); this.Entity && EventSystem_1.EventSystem.EmitWithTarget(this.Entity,
     {
         Info_1.Info.IsInGamepad() && this.XSp?.IsValid() && (GamepadController_1.GamepadController.StopKuroForceFeedback(this.XSp, void 0), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Interaction", 80, "[LongPressInteractionProcessor] StopLongPressingForceFeedback")
     }
-    async LWv()
+    async UWv()
     {
         var t = this.stp?.PlayEffects?.filter(t => !StringUtils_1.StringUtils.IsEmpty(t)) ?? [];
-        return 0 !== t.length && (this.IWv = !1; this.TWv.length = 0, await Promise.all(t.map(async t => this.bWv(t))));
-        this.IWv = !0
+        return 0 !== t.length && (this.bWv = !1; this.PWv.length = 0, await Promise.all(t.map(async t => this.xWv(t))));
+        this.bWv = !0
     }
-    async bWv(s)
+    async xWv(s)
     {
         const e = new CustomPromise_1.CustomPromise;
         return ResourceSystem_1.ResourceSystem.LoadAsync(s, UE.EffectModelBase; t =>
         {
-            t?.IsValid() ? this.TWv.push(t) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Interaction", 102, "[LongPressInteractionProcessor] 预加载特效DA失败", ["Path", s]);
+            t?.IsValid() ? this.PWv.push(t) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Interaction", 102, "[LongPressInteractionProcessor] 预加载特效DA失败", ["Path", s]);
             e.SetResult()
         }, 100), e.Promise
     }
-    async zXv(s)
+    async WXv(s)
     {
         const e = new CustomPromise_1.CustomPromise;
-        return this.QXv = void 0, ResourceSystem_1.ResourceSystem.LoadAsync(s, UE.EffectScreenPlayData_C; t =>
+        return this.HXv = void 0, ResourceSystem_1.ResourceSystem.LoadAsync(s, UE.EffectScreenPlayData_C; t =>
         {
-            t?.IsValid() ? this.QXv = t : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Interaction", 102, "长按交互屏幕特效预加载失败", ["EffectPath", s]);
+            t?.IsValid() ? this.HXv = t : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Interaction", 102, "长按交互屏幕特效预加载失败", ["EffectPath", s]);
             e.SetResult(!0)
         }, 102), e.Promise
     }
-    YXv()
+    $Xv()
     {
         var t;
         s = this.stp?.LongPressScreenEffect;
-        s && !StringUtils_1.StringUtils.IsEmpty(s) && (this.QXv?.IsValid() ? (t = ModelManager_1.ModelManager.ScreenEffectModel) ? (this.XXv(); this.KXv = t.PlayScreenEffect(s), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 102, "[LongPressInteractionProcessor] PlayLongPressingScreenEffect", ["ScreenEffect", s])) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Interaction", 102, "[LongPressInteractionProcessor] 屏幕特效未播放: ScreenEffectModel 不可用", ["ScreenEffect", s]) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Interaction", 102, "[LongPressInteractionProcessor] 屏幕特效资源未就绪，跳过播放", ["ScreenEffect", s]))
+        s && !StringUtils_1.StringUtils.IsEmpty(s) && (this.HXv?.IsValid() ? (t = ModelManager_1.ModelManager.ScreenEffectModel) ? (this.jXv(); this.VXv = t.PlayScreenEffect(s), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 102, "[LongPressInteractionProcessor] PlayLongPressingScreenEffect", ["ScreenEffect", s])) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Interaction", 102, "[LongPressInteractionProcessor] 屏幕特效未播放: ScreenEffectModel 不可用", ["ScreenEffect", s]) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Interaction", 102, "[LongPressInteractionProcessor] 屏幕特效资源未就绪，跳过播放", ["ScreenEffect", s]))
     }
-    XXv()
+    jXv()
     {
         var t;
-        void 0 !== this.KXv && ((t = ModelManager_1.ModelManager.ScreenEffectModel) ? (t.EndScreenEffect(this.KXv); this.KXv = void 0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 102, "[LongPressInteractionProcessor] StopLongPressingScreenEffect")) : this.KXv = void 0)
+        void 0 !== this.VXv && ((t = ModelManager_1.ModelManager.ScreenEffectModel) ? (t.EndScreenEffect(this.VXv); this.VXv = void 0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 102, "[LongPressInteractionProcessor] StopLongPressingScreenEffect")) : this.VXv = void 0)
     }
-    wWv()
+    AWv()
     {
         var t = this.stp?.PlayEffects;
         if (t?.length)
         {
-            this.RWv();
+            this.DWv();
             var s;
             e = Global_1.Global.BaseCharacter;
             if (e?.IsValid())
-                for (const i of t) StringUtils_1.StringUtils.IsEmpty(i) || (s = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, MathUtils_1.MathUtils.DefaultTransformDouble, i, "[LongPressInteractionProcessor] PlayEffects", new EffectContext_1.EffectContext(void 0, e)), EffectSystem_1.EffectSystem.IsValid(s) && (this.EWv.push(s), EffectSystem_1.EffectSystem.GetEffectActor(s)?.K2_AttachToActor(e, void 0, 2, 2, 2, !1)));
+                for (const i of t) StringUtils_1.StringUtils.IsEmpty(i) || (s = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, MathUtils_1.MathUtils.DefaultTransformDouble, i, "[LongPressInteractionProcessor] PlayEffects", new EffectContext_1.EffectContext(void 0, e)), EffectSystem_1.EffectSystem.IsValid(s) && (this.LWv.push(s), EffectSystem_1.EffectSystem.GetEffectActor(s)?.K2_AttachToActor(e, void 0, 2, 2, 2, !1)));
             else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Interaction", 102, "[LongPressInteractionProcessor] 播放长按特效失败: 取不到玩家")
         }
     }
-    RWv()
+    DWv()
     {
-        if (0 !== this.EWv.length)
+        if (0 !== this.LWv.length)
         {
-            for (const t of this.EWv) EffectSystem_1.EffectSystem.IsValid(t) && EffectSystem_1.EffectSystem.StopEffectById(t, "[LongPressInteractionProcessor] StopEffects", !1);
-            this.EWv.length = 0
+            for (const t of this.LWv) EffectSystem_1.EffectSystem.IsValid(t) && EffectSystem_1.EffectSystem.StopEffectById(t, "[LongPressInteractionProcessor] StopEffects", !1);
+            this.LWv.length = 0
         }
     }
     ZSp()

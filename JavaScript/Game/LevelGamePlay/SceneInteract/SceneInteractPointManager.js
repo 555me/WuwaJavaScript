@@ -12,34 +12,34 @@ class SceneInteractPointManager
     }
     static Register(t)
     {
-        if (!this.PWy.has(t))
+        if (!this.rrS.has(t))
         {
-            this.PWy.add(t);
+            this.rrS.add(t);
             var e = [];
             for (const s of t.GetInteractPoints())
             {
-                var i = this.DWy++;
+                var i = this.orS++;
                 this.Ijc.set(i, s);
-                this.AWy.set(s, i), e.push(i), s.Init()
+                this.nrS.set(s, i), e.push(i), s.Init()
             }
-            this.UWy.set(t, e)
+            this.srS.set(t, e)
         }
     }
     static Unregister(t)
     {
-        if (this.PWy.delete(t))
+        if (this.rrS.delete(t))
         {
-            var e = this.UWy.get(t);
+            var e = this.srS.get(t);
             if (e)
             {
                 for (const s of e)
                 {
                     var i = this.Ijc.get(s);
-                    i && (i.Clear(); this.AWy.delete(i));
+                    i && (i.Clear(); this.nrS.delete(i));
                     this.Ijc.delete(s);
-                    this.xWy(s)
+                    this.arS(s)
                 }
-                this.UWy.delete(t)
+                this.srS.delete(t)
             }
         }
     }
@@ -49,7 +49,7 @@ class SceneInteractPointManager
     }
     static GetSources()
     {
-        return this.PWy
+        return this.rrS
     }
     static GetPoint(t)
     {
@@ -57,35 +57,35 @@ class SceneInteractPointManager
     }
     static GetPointId(t)
     {
-        return this.AWy.get(t)
+        return this.nrS.get(t)
     }
     static AddPointRemovedListener(t)
     {
-        this.BWy.add(t)
+        this.hrS.add(t)
     }
     static RemovePointRemovedListener(t)
     {
-        this.BWy.delete(t)
+        this.hrS.delete(t)
     }
     static Clear()
     {
         for (var [t, e] of this.Ijc) e.Clear();
-        this.xWy(t);
-        this.PWy.clear();
+        this.arS(t);
+        this.rrS.clear();
         this.Ijc.clear();
-        this.AWy = new WeakMap;
-        this.UWy.clear();
-        this.BWy.clear();
-        this.DWy = 1
+        this.nrS = new WeakMap;
+        this.srS.clear();
+        this.hrS.clear();
+        this.orS = 1
     }
-    static xWy(t)
+    static arS(t)
     {
-        for (const e of this.BWy) e(t)
+        for (const e of this.hrS) e(t)
     }
-}(exports.SceneInteractPointManager = SceneInteractPointManager).DWy = 1;
-SceneInteractPointManager.PWy = new Set;
+}(exports.SceneInteractPointManager = SceneInteractPointManager).orS = 1;
+SceneInteractPointManager.rrS = new Set;
 SceneInteractPointManager.Ijc = new Map;
-SceneInteractPointManager.AWy = new WeakMap;
-SceneInteractPointManager.UWy = new Map;
-SceneInteractPointManager.BWy = new Set;
+SceneInteractPointManager.nrS = new WeakMap;
+SceneInteractPointManager.srS = new Map;
+SceneInteractPointManager.hrS = new Set;
 //# sourceMappingURL=SceneInteractPointManager.js.map

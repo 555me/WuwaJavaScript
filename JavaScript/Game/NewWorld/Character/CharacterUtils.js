@@ -29,8 +29,8 @@ class CharacterUtils
         if (r?.Valid)
         {
             var t = r.Entity.GetComponent(0);
-            n = r.Entity.GetComponent(45);
-            M = r.Entity.GetComponent(225);
+            n = r.Entity.GetComponent(46);
+            M = r.Entity.GetComponent(227);
             let e = void 0;
             r = t.GetMonsterComponent()?.FightConfigId;
             r = (r && (e = MonsterBattleConfById_1.configMonsterBattleConfById.GetConfig(r)); t.GetRoleId());

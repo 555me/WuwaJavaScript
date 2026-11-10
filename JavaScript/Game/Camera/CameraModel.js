@@ -116,10 +116,18 @@ class CameraModel extends ModelBase_1.ModelBase
     {
         return 0 < this.nw0.size
     }
+    DetachSeparateCameraModel(t)
+    {
+        if (t !== exports.MAIN_CAMERA)
+        {
+            var e = this.GetSeparateCameraModel(t);
+            if (e) return this.nw0.delete(t), e
+        }
+    }
     DestroySeparateCameraModel(t)
     {
-        var e;
-        t !== exports.MAIN_CAMERA && (e = this.GetSeparateCameraModel(t)) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 58, "[分屏相机][CameraModel]销毁分屏相机", ["cameraName", t]), e.Clear(); this.nw0.delete(t))
+        var e = this.DetachSeparateCameraModel(t);
+        e && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 58, "[分屏相机][CameraModel]销毁分屏相机", ["cameraName", t]), e.Clear())
     }
     OnInit()
     {

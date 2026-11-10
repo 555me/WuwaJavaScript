@@ -56,6 +56,6 @@ let EntityCapabilityHostComponent = class EntityCapabilityHostComponent extends 
         this.Em0.TickOutside(t)
     }
 };
-EntityCapabilityHostComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(377)], EntityCapabilityHostComponent);
+EntityCapabilityHostComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(379)], EntityCapabilityHostComponent);
 exports.EntityCapabilityHostComponent = EntityCapabilityHostComponent;
 //# sourceMappingURL=EntityCapabilityHostComponent.js.map

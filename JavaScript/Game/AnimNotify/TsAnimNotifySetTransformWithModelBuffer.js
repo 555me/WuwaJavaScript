@@ -24,7 +24,7 @@ class TsAnimNotifySetTransformWithModelBuffer extends TsAnimNotifyBase_1.default
     {
         var t, o, s;
         r = r.GetOwner();
-        return r instanceof TsBaseCharacter_1.default && (o = (t = r.CharacterActorComponent).Entity; r = r.D_GetTransform(); this.LocationKey && (s = ControllerHolder_1.ControllerHolder.BlackboardController.GetVectorValueByEntity(o.Id; this.LocationKey)) && r.SetLocation(WorldGlobal_1.WorldGlobal.ToUeVector(s)); this.RotatorKey && (s = ControllerHolder_1.ControllerHolder.BlackboardController.GetRotatorValueByEntity(o.Id; this.RotatorKey)) && r.SetRotation(WorldGlobal_1.WorldGlobal.ToUeRotator(s).Quaternion()), (s = o.GetComponent(195))?.Valid ? s.SetTransformWithModelBuffer(r; this.TimeLength) : t.SetActorTransform(r, "TsAnimNotifySetTransformWithModelBuffer", !0), !0)
+        return r instanceof TsBaseCharacter_1.default && (o = (t = r.CharacterActorComponent).Entity; r = r.D_GetTransform(); this.LocationKey && (s = ControllerHolder_1.ControllerHolder.BlackboardController.GetVectorValueByEntity(o.Id; this.LocationKey)) && r.SetLocation(WorldGlobal_1.WorldGlobal.ToUeVector(s)); this.RotatorKey && (s = ControllerHolder_1.ControllerHolder.BlackboardController.GetRotatorValueByEntity(o.Id; this.RotatorKey)) && r.SetRotation(WorldGlobal_1.WorldGlobal.ToUeRotator(s).Quaternion()), (s = o.GetComponent(196))?.Valid ? s.SetTransformWithModelBuffer(r; this.TimeLength) : t.SetActorTransform(r, "TsAnimNotifySetTransformWithModelBuffer", !0), !0)
     }
     GetNotifyName()
     {

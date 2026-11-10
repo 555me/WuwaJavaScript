@@ -12,7 +12,7 @@ DynamicFlowController_1 = require("../../../NewWorld/Character/Common/Component/
 BehaviorTreeDefines_1 = require("./BehaviorTreeDefines");
 class BehaviorTreeParamsUtils
 {
-    static OYv(e)
+    static XYv(e)
     {
         switch (e)
         {
@@ -195,7 +195,8 @@ class BehaviorTreeParamsUtils
         if (e) return {
             FlowListName: e.Flow.FlowListName,
             FlowId: e.Flow.FlowId ?? 0,
-            StateId: e.Flow.StateId ?? 0
+            StateId: e.Flow.StateId ?? 0,
+            IsRangeFollowEntity: e.IsRangeFollowEntity ?? !1
         }
     }
     static ParseTsTaskAddPlayBubbleParams(e, a)
@@ -206,6 +207,7 @@ class BehaviorTreeParamsUtils
             FlowListName: e.Flow.FlowListName,
             FlowId: e.Flow.FlowId ?? 0,
             StateId: e.Flow.StateId ?? 0,
+            IsRangeFollowEntity: e.IsRangeFollowEntity ?? !1,
             EnterRadius: t.MinRadius,
             LeaveRadius: t.MaxRadius,
             EnterHeight: t.MinHeight,
@@ -421,7 +423,7 @@ class BehaviorTreeParamsUtils
     {
         if (e)
         {
-            var t = this.OYv(e.Compare);
+            var t = this.XYv(e.Compare);
             if (void 0 !== t) return {
                 CheckType: t,
                 WeatherStateId: e.WeatherId
@@ -432,7 +434,7 @@ class BehaviorTreeParamsUtils
     {
         if (e)
         {
-            var t = this.OYv(e.Compare);
+            var t = this.XYv(e.Compare);
             if (void 0 !== t) return {
                 CheckType: t,
                 StartTime:
@@ -452,7 +454,7 @@ class BehaviorTreeParamsUtils
     {
         if (e)
         {
-            var t = this.OYv(e.Compare);
+            var t = this.XYv(e.Compare);
             if (void 0 !== t) return {
                 CheckType: t,
                 TimePeriod: e.TimePeriod
@@ -463,7 +465,7 @@ class BehaviorTreeParamsUtils
     {
         if (e)
         {
-            var t = this.OYv(e.Compare);
+            var t = this.XYv(e.Compare);
             if (void 0 !== t) return {
                 CheckType: t,
                 LevelPlayId: e.LevelId,
@@ -475,7 +477,7 @@ class BehaviorTreeParamsUtils
     {
         if (e)
         {
-            var t = this.OYv(e.Compare);
+            var t = this.XYv(e.Compare);
             if (void 0 !== t) return {
                 CheckType: t,
                 StatusEntityId: e.EntityId,
@@ -487,7 +489,7 @@ class BehaviorTreeParamsUtils
     {
         if (e)
         {
-            var t = this.OYv(e.Compare);
+            var t = this.XYv(e.Compare);
             if (void 0 !== t) return {
                 CheckType: t,
                 QuestId: e.QuestId,
@@ -505,7 +507,7 @@ class BehaviorTreeParamsUtils
             };
             if (e.Compare)
             {
-                e = this.OYv(e.Compare);
+                e = this.XYv(e.Compare);
                 if (void 0 === e) return;
                 t.CheckType = e
             }
@@ -516,7 +518,7 @@ class BehaviorTreeParamsUtils
     {
         if (e)
         {
-            var t = this.OYv(e.Compare);
+            var t = this.XYv(e.Compare);
             if (void 0 !== t) return {
                 CheckType: t,
                 SourcePbDataId: this.Sca(e.TargetA),
@@ -527,7 +529,7 @@ class BehaviorTreeParamsUtils
     }
     static ParseTsDecoratorVarCompareParams(e, a)
     {
-        var t = this.OYv(e.Compare);
+        var t = this.XYv(e.Compare);
         if (void 0 !== t)
         {
             var r = this.Eca(e.Var1, a);
@@ -556,78 +558,78 @@ class BehaviorTreeParseRegistry
 {
     constructor()
     {
-        this.FYv = new Map;
-        this.NYv = new Map;
-        this.VYv = new Map
+        this.YYv = new Map;
+        this.zYv = new Map;
+        this.JYv = new Map
     }
     static Instance()
     {
-        return this.cj || (this.cj = new BehaviorTreeParseRegistry; this.cj.HYv());
+        return this.cj || (this.cj = new BehaviorTreeParseRegistry; this.cj.ZYv());
         this.cj
     }
     RegisterNode(e, a)
     {
-        this.FYv.set(e, a)
+        this.YYv.set(e, a)
     }
     RegisterActionMapping(e, a)
     {
-        this.NYv.set(e, a)
+        this.zYv.set(e, a)
     }
     RegisterConditionMapping(e, a)
     {
-        this.VYv.set(e, a)
+        this.JYv.set(e, a)
     }
     GetNodeEntry(e)
     {
-        return this.FYv.get(e)
+        return this.YYv.get(e)
     }
     GetNodeByAction(e)
     {
-        return this.NYv.get(e)
+        return this.zYv.get(e)
     }
     GetNodeByCondition(e)
     {
-        return this.VYv.get(e)
+        return this.JYv.get(e)
     }
     GetClassPath(e)
     {
-        return this.FYv.get(e)?.classPath
+        return this.YYv.get(e)?.classPath
     }
     GetActionClassPath(e)
     {
-        e = this.NYv.get(e);
-        if (void 0 !== e) return this.FYv.get(e)?.classPath
+        e = this.zYv.get(e);
+        if (void 0 !== e) return this.YYv.get(e)?.classPath
     }
     GetConditionClassPath(e)
     {
-        e = this.VYv.get(e);
-        if (void 0 !== e) return this.FYv.get(e)?.classPath
+        e = this.JYv.get(e);
+        if (void 0 !== e) return this.YYv.get(e)?.classPath
     }
     ParseNode(e, a, t, r)
     {
-        var s = this.FYv.get(e);
+        var s = this.YYv.get(e);
         if (s) return s.parse(a, t, r);
         Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 51, "[BehaviorTreeParseRegistry] ParseNode 不支持的节点类型", ["Node", e], ["PbDataId", t.CurEntityInfo?.Id], ["StateId", t.StateId])
     }
     ParseAction(e, a, t, r)
     {
-        var s = this.NYv.get(e);
+        var s = this.zYv.get(e);
         if (void 0 !== s) return this.ParseNode(s, a, t, r);
         Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 51, "[BehaviorTreeParseRegistry] ParseAction 不支持的Action类型", ["Action", e], ["PbDataId", t.CurEntityInfo?.Id], ["StateId", t.StateId])
     }
     ParseCondition(e, a, t)
     {
-        var r = this.VYv.get(e);
+        var r = this.JYv.get(e);
         if (void 0 !== r) return this.ParseNode(r, a, t);
         Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 51, "[BehaviorTreeParseRegistry] ParseCondition 不支持的Condition类型", ["Condition", e], ["PbDataId", t.CurEntityInfo?.Id], ["StateId", t.StateId])
     }
-    HYv()
+    ZYv()
     {
-        this.jYv();
-        this.$Yv();
-        this.WYv()
+        this.ezv();
+        this.tzv();
+        this.izv()
     }
-    jYv()
+    ezv()
     {
         const s = BehaviorTreeParamsUtils;
         this.RegisterNode(0,
@@ -866,7 +868,7 @@ class BehaviorTreeParseRegistry
             {})
         })
     }
-    $Yv()
+    tzv()
     {
         this.RegisterActionMapping("Log", 0);
         this.RegisterActionMapping("SetVar", 5);
@@ -885,7 +887,7 @@ class BehaviorTreeParseRegistry
         this.RegisterActionMapping("EnableEntityLookAt", 20);
         this.RegisterActionMapping("DisableEntityLookAt", 21)
     }
-    WYv()
+    izv()
     {
         this.RegisterConditionMapping("CompareVar", 35);
         this.RegisterConditionMapping("CompareQuestState", 33);

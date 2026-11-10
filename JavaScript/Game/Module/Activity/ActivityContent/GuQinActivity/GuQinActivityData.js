@@ -22,20 +22,20 @@ class GuQinActivityData extends ActivityData_1.ActivityBaseData
     }
     PhraseEx(t)
     {
-        t = t.Vgy?.nAu;
+        t = t.W0y?.nAu;
         if (t)
             for (const i of t)
             {
                 var e = ConfigManager_1.ConfigManager.GuQinActivityConfig.GetGuQinActivityTaskById(i.s5n);
-                e && (this.R0S(i.s5n, e).TaskState = i.H6n)
+                e && (this._PS(i.s5n, e).TaskState = i.H6n)
             }
     }
-    R0S(t, e)
+    _PS(t, e)
     {
         var i = this.q6c.get(t);
-        return i || ((i = new GuQinActivityTaskData).Id = t; i.ActivityId = this.Id; this.q6c.set(t, i); this.L0S(Math.floor(e.OpenDay / 2)).TaskList.push(i)), i
+        return i || ((i = new GuQinActivityTaskData).Id = t; i.ActivityId = this.Id; this.q6c.set(t, i); this.uPS(Math.floor(e.OpenDay / 2)).TaskList.push(i)), i
     }
-    L0S(t)
+    uPS(t)
     {
         let e = this.Z30.get(t);
         return e || (e = new GuQinActivityTabData; this.Z30.set(t, e)), e

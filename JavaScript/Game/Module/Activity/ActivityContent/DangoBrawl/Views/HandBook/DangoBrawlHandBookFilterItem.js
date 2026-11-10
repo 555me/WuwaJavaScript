@@ -13,15 +13,15 @@ class DangoBrawlHandBookFilterItem extends UiPanelBase_1.UiPanelBase
     constructor()
     {
         super(...arguments);
-        this.NqS = () => this.OnClickFilter?.();
-        this.VqS = () => this.OnClickDelete?.()
+        this.mzS = () => this.OnClickFilter?.();
+        this.gzS = () => this.OnClickDelete?.()
     }
     OnRegisterComponent()
     {
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIItem], [2, UE.UIText], [3, UE.UIButtonComponent]];
         this.BtnBindInfo = [[0;
-this.NqS], [3;
-this.VqS]]
+this.mzS], [3;
+this.gzS]]
     }
     OnStart()
     {

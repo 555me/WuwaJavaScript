@@ -91,7 +91,7 @@ a.GetCapabilities()]))
         if (void 0 !== e && 0 !== e)
         {
             e = FormationDataController_1.FormationDataController.GetPlayerEntity(e);
-            if (void 0 !== e) return e.CheckGetComponent(377)
+            if (void 0 !== e) return e.CheckGetComponent(379)
         }
     }
     static IsActiveDragMovingLatched()

@@ -70,21 +70,21 @@ this.TargetIndex])) : t.UseNearestPoint && s ? this._zo() : this.lzo(0)
         let t = 0;
         var i;
         return this.szo ? this.azo ? t = (this.TargetIndex + 1) % this.MovePoint.length : this.ooe ? 0 === this.TargetIndex ? (this.ooe = !1; t = 0, Log_1.Log.CheckInfo() && Log_1.Log.Info("AI", 51, "往返式巡逻：回到起点", ["PbDataID";
-this.Hte.CreatureData.GetPbDataId()]), (i = Protocol_1.Aki.Protocol.Jes.create()).F4n = MathUtils_1.MathUtils.NumberToLong(this.Hte.CreatureData.GetCreatureDataId()); i.V4n = !0, Net_1.Net.Call(26382, i, () =>
+this.Hte.CreatureData.GetPbDataId()]), (i = Protocol_1.Aki.Protocol.Jes.create()).F4n = MathUtils_1.MathUtils.NumberToLong(this.Hte.CreatureData.GetCreatureDataId()); i.V4n = !0, Net_1.Net.Call(16389, i, () =>
         {})) : t = this.TargetIndex - 1 : this.TargetIndex === this.MovePoint.length - 1 ? (this.ooe = !0; t = this.MovePoint.length - 2, Log_1.Log.CheckInfo() && Log_1.Log.Info("AI", 51, "往返式巡逻：走到终点", ["PbDataID";
-this.Hte.CreatureData.GetPbDataId()]), (i = Protocol_1.Aki.Protocol.Jes.create()).F4n = MathUtils_1.MathUtils.NumberToLong(this.Hte.CreatureData.GetCreatureDataId()); i.V4n = !1, Net_1.Net.Call(26382, i, () =>
+this.Hte.CreatureData.GetPbDataId()]), (i = Protocol_1.Aki.Protocol.Jes.create()).F4n = MathUtils_1.MathUtils.NumberToLong(this.Hte.CreatureData.GetCreatureDataId()); i.V4n = !1, Net_1.Net.Call(16389, i, () =>
         {})) : t = this.TargetIndex + 1 : t = this.TargetIndex + 1, t
     }
-    OnArriveMovePoint()
+    OnArriveMovePoint(t = void 0)
     {
-        var t = this.TargetPoint; -
+        t = t ?? this.TargetPoint; -
         1 !== t?.Index && (t?.Actions && 0 < t.Actions.length && ControllerHolder_1.ControllerHolder.LevelGeneralController.ExecuteActionsNew(t.Actions, LevelGeneralContextDefine_1.EntityContext.Create(this.Hte.Entity.Id)), t?.Callback && t.Callback(), t?.IsHide) && this.czo(t)
     }
     czo(t)
     {
         this.Hte.SkeletalMesh?.SetVisibility(!t.IsHide);
         var i;
-        s = this.Hte.Entity.GetComponent(225);
+        s = this.Hte.Entity.GetComponent(227);
         s && (i = -841499802, t.IsHide ? s.HasTag(i) || s.AddTag(i) : s.HasTag(i) && s.RemoveTag(i))
     }
     UpdatePreIndex()

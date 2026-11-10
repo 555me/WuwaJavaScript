@@ -4,14 +4,14 @@ Object.defineProperty(exports, "__esModule",
     value: !0
 });
 exports.DeleteFlowStateTool = void 0;
-const EditorObject_1 = require("../../../Common/Operation/EditorObject");
+const EditorObjectUid_1 = require("../../../Common/Operation/EditorObjectUid");
 FlowListManager_1 = require("../../../EditorCommon/FlowListManager");
 AiToolUtils_1 = require("../Shared/AiToolUtils");
 class DeleteFlowStateTool
 {
     constructor(e, t)
     {
-        this.nsS = e;
+        this.tfS = e;
         this.Definition = {
             Name: "delete_flow_state",
             Description: "删除一个 FlowState；不会清理其他 State 中残留的引用。优先使用 Uid。",
@@ -49,19 +49,19 @@ class DeleteFlowStateTool
                 Description: "删除结果 { Uid, FlowListId, FlowId, StateId }"
             }
         };
-        this.CnS = t ?? FlowListManager_1.FlowListManager.Instance
+        this.dgS = t ?? FlowListManager_1.FlowListManager.Instance
     }
     Execute(e, t)
     {
         var o = "string" == typeof e.Uid && 0 < e.Uid.length ? e.Uid : void 0;
-        let r = void 0;
-        i = void 0;
+        let i = void 0;
+        r = void 0;
         s = void 0;
         if (void 0 !== o)
         {
-            var [d, l, a] = (0, EditorObject_1.getFlowStateIdByUid)(o);
-            r = d;
-            i = l;
+            var [d, l, a] = (0, EditorObjectUid_1.getFlowStateIdByUid)(o);
+            i = d;
+            r = l;
             s = a
         }
         else
@@ -72,11 +72,11 @@ class DeleteFlowStateTool
             if (l.Error) return l.Error;
             a = (0, AiToolUtils_1.parseOptionalNumber)(e.StateId, "StateId");
             if (a.Error) return a.Error;
-            r = d.Value;
-            i = l.Value;
+            i = d.Value;
+            r = l.Value;
             s = a.Value
         }
-        if (void 0 === r || void 0 === i || void 0 === s) return {
+        if (void 0 === i || void 0 === r || void 0 === s) return {
             Success: !1,
             Error:
             {
@@ -84,22 +84,22 @@ class DeleteFlowStateTool
                 Message: "需要提供 Uid，或同时提供 FlowListId、FlowId 与 StateId"
             }
         };
-        e = this.CnS.GetById(r);
+        e = this.dgS.GetById(i);
         if (!e) return {
             Success: !1,
             Error:
             {
                 Code: "NOT_FOUND",
-                Message: `流程列表 ${r} 不存在`
+                Message: `流程列表 ${i} 不存在`
             }
         };
-        d = e.Flows.find(e => e.Id === i);
+        d = e.Flows.find(e => e.Id === r);
         if (!d) return {
             Success: !1,
             Error:
             {
                 Code: "NOT_FOUND",
-                Message: `流程 ${i} 不存在于流程列表 ` + r
+                Message: `流程 ${r} 不存在于流程列表 ` + i
             }
         };
         if (!d.States.some(e => e.Id === s)) return {
@@ -107,12 +107,12 @@ class DeleteFlowStateTool
             Error:
             {
                 Code: "NOT_FOUND",
-                Message: `状态 ${s} 不存在于流程 ` + i
+                Message: `状态 ${s} 不存在于流程 ` + r
             }
         };
         try
         {
-            this.nsS.DeleteFlowState(r, i, s)
+            this.tfS.DeleteFlowState(i, r, s)
         }
         catch (e)
         {
@@ -125,14 +125,14 @@ class DeleteFlowStateTool
                 }
             }
         }
-        l = o ?? (0, EditorObject_1.genFlowStateUid)(r, i, s);
+        l = o ?? (0, EditorObjectUid_1.genFlowStateUid)(i, r, s);
         return {
             Success: !0,
             Data:
             {
                 Uid: l,
-                FlowListId: r,
-                FlowId: i,
+                FlowListId: i,
+                FlowId: r,
                 StateId: s
             },
             Metadata:

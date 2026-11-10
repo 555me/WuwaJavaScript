@@ -73,11 +73,11 @@ this.AnimComp?.Actor?.GetName() ?? "None"]); e = this.AnimComp?.Actor?.Mesh) && 
     }
     static get Dependencies()
     {
-        return [3, 225, 195]
+        return [3, 227, 196]
     }
     OnStart()
     {
-        if (super.OnStart(); this.TagComp = this.Entity.GetComponent(225); this.MorphComp = this.Entity.GetComponent(321), !RoleLinkedAnimInstComponent_1.cXm)
+        if (super.OnStart(); this.TagComp = this.Entity.GetComponent(227); this.MorphComp = this.Entity.GetComponent(323), !RoleLinkedAnimInstComponent_1.cXm)
         {
             RoleLinkedAnimInstComponent_1.cXm = !0;
             RoleLinkedAnimInstComponent_1.PreloadMap = new Map;
@@ -110,6 +110,6 @@ this.AnimComp?.Actor?.GetName() ?? "None"]); e = this.AnimComp?.Actor?.Mesh) && 
 RoleLinkedAnimInstComponent.cXm = !1;
 RoleLinkedAnimInstComponent.PreloadMap = void 0;
 RoleLinkedAnimInstComponent.ActivateMap = void 0;
-RoleLinkedAnimInstComponent = RoleLinkedAnimInstComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(115)], RoleLinkedAnimInstComponent);
+RoleLinkedAnimInstComponent = RoleLinkedAnimInstComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(116)], RoleLinkedAnimInstComponent);
 exports.RoleLinkedAnimInstComponent = RoleLinkedAnimInstComponent;
 //# sourceMappingURL=RoleLinkedAnimInstComponent.js.map

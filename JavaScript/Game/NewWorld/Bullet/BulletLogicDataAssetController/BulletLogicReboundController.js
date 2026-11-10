@@ -23,7 +23,7 @@ class BulletLogicReboundController extends BulletLogicController_1.BulletLogicCo
         super(t, e);
         this.n$t = void 0;
         this.a7o = void 0;
-        this.n$t = e.GetComponent(187);
+        this.n$t = e.GetComponent(188);
         this.a7o = this.Bullet.GetBulletInfo()
     }
     OnInit()
@@ -35,7 +35,7 @@ class BulletLogicReboundController extends BulletLogicController_1.BulletLogicCo
         var e = t.BulletDataMain.Logic.ReboundChannel;
         if (!((this.LogicController.ReboundBitMask & e) <= 0))
         {
-            this.LogicController.EffectRebound && UE.KismetSystemLibrary.IsValidSoftObjectReference(this.LogicController.EffectRebound) && (l = (e = t.Attacker).GetComponent(1)) && (e = e.GetComponent(69)) && (r = UE.KismetMathLibrary.Conv_VectorToVectorDouble(this.LogicController.PositionOffset); r = UE.KismetMathLibrary.D_TransformLocation(l.ActorTransform, r); l = UE.KismetMathLibrary.D_TransformRotation(l.ActorTransform; this.LogicController.RotationOffset); l = new UE.TransformDouble(l, r, Vector_1.Vector.OneVectorDouble), e.OnReboundSuccess(this.LogicController.EffectRebound, l, t.EffectInfo.DisablePostProcess));
+            this.LogicController.EffectRebound && UE.KismetSystemLibrary.IsValidSoftObjectReference(this.LogicController.EffectRebound) && (l = (e = t.Attacker).GetComponent(1)) && (e = e.GetComponent(70)) && (r = UE.KismetMathLibrary.Conv_VectorToVectorDouble(this.LogicController.PositionOffset); r = UE.KismetMathLibrary.D_TransformLocation(l.ActorTransform, r); l = UE.KismetMathLibrary.D_TransformRotation(l.ActorTransform; this.LogicController.RotationOffset); l = new UE.TransformDouble(l, r, Vector_1.Vector.OneVectorDouble), e.OnReboundSuccess(this.LogicController.EffectRebound, l, t.EffectInfo.DisablePostProcess));
             this.LogicController.ScreenShake && UE.KismetSystemLibrary.IsValidSoftClassReference(this.LogicController.ScreenShake) && CharacterUtils_1.CharacterUtils.CanCharacterMonsterOrSummonedDisplayEffect(this.a7o.AttackerHandle) && ResourceSystem_1.ResourceSystem.LoadAsync(this.LogicController.ScreenShake.ToAssetPathName(), UE.Class; t =>
             {
                 var e = Global_1.Global.CharacterCameraManager.D_GetCameraLocation();

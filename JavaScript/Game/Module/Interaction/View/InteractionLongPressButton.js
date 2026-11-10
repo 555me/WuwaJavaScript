@@ -13,19 +13,19 @@ class InteractionLongPressButton extends UiPanelBase_1.UiPanelBase
     constructor()
     {
         super(...arguments);
-        this.OSS = void 0;
+        this.EkS = void 0;
         this.rTt = void 0;
         this.vE0 = void 0;
         this.vtp = t =>
         {
             this.SetProgress(t)
         };
-        this.NWv = () =>
+        this.WWv = () =>
         {
             this.SetProgress(0);
             this.rTt?.(!0)
         };
-        this.VWv = () =>
+        this.KWv = () =>
         {
             this.SetProgress(0);
             this.rTt?.(!1)
@@ -42,14 +42,14 @@ class InteractionLongPressButton extends UiPanelBase_1.UiPanelBase
         this.ResolveComponents();
         this.SetProgress(0);
         this.SetActive(!1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 102, "[LongPressButton] OnStart", ["Class";
-this.constructor.name], ["ButtonResolved", !!this.OSS])
+this.constructor.name], ["ButtonResolved", !!this.EkS])
     }
     OnBeforeDestroy()
     {
-        this.OSS?.OnPointDownCallBack.Unbind();
-        this.OSS?.OnPointUpCallBack.Unbind();
-        this.OSS?.OnPointExitCallBack.Unbind();
-        this.OSS = void 0;
+        this.EkS?.OnPointDownCallBack.Unbind();
+        this.EkS?.OnPointUpCallBack.Unbind();
+        this.EkS?.OnPointExitCallBack.Unbind();
+        this.EkS = void 0;
         this.rTt = void 0;
         this.UnbindEntity()
     }
@@ -69,11 +69,11 @@ this.constructor.name], ["ButtonResolved", !!this.OSS])
     }
     SetupPressButton(t)
     {
-        this.OSS = t;
-        this.OSS?.SetSelfInteractive(!0);
-        this.OSS?.OnPointDownCallBack.Bind(this.NWv);
-        this.OSS?.OnPointUpCallBack.Bind(this.VWv);
-        this.OSS?.OnPointExitCallBack.Bind(this.VWv)
+        this.EkS = t;
+        this.EkS?.SetSelfInteractive(!0);
+        this.EkS?.OnPointDownCallBack.Bind(this.WWv);
+        this.EkS?.OnPointUpCallBack.Bind(this.KWv);
+        this.EkS?.OnPointExitCallBack.Bind(this.KWv)
     }
 }
 exports.InteractionLongPressButton = InteractionLongPressButton;

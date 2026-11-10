@@ -25,7 +25,7 @@ class BulletActionTimeScale extends BulletActionBase_1.BulletActionBase
     }
     OnExecute()
     {
-        if (this.BulletInfo.BulletDataMain.TimeScale.TimeScaleWithAttacker) this.kVo = this.BulletInfo.Attacker.GetComponent(139);
+        if (this.BulletInfo.BulletDataMain.TimeScale.TimeScaleWithAttacker) this.kVo = this.BulletInfo.Attacker.GetComponent(140);
         else
         {
             this.BulletInfo.TimeScaleList = new PriorityQueue_1.PriorityQueue(PawnTimeScaleComponent_1.PawnTimeScaleComponent.CompareScalePriority);
@@ -62,7 +62,7 @@ class BulletActionTimeScale extends BulletActionBase_1.BulletActionBase
             this.BulletInfo.TimeScaleMap.delete(s.Id)
         }
         this.BulletInfo.TimeScaleList.Empty ? this.OVo = 1 : this.OVo = this.BulletInfo.TimeScaleList.Top.CalculateTimeScale(), i *= this.OVo;
-        var r = this.BulletInfo.Attacker?.GetComponent(139)?.GetTopForeverTimeScale(0) ?? ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation;
+        var r = this.BulletInfo.Attacker?.GetComponent(140)?.GetTopForeverTimeScale(0) ?? ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation;
         this.OVo *= r;
         this.FVo === i && this.zUu === r || (this.FVo = i; this.zUu = r; this.BulletInfo.Actor.CustomTimeDilation = this.OVo, BulletStaticFunction_1.BulletStaticFunction.SetBulletEffectTimeScale(this.BulletInfo.EffectInfo, i, !0), EffectSystem_1.EffectSystem.SetAdditionTimeScale(15; this.BulletInfo.EffectInfo.Effect, r))
     }

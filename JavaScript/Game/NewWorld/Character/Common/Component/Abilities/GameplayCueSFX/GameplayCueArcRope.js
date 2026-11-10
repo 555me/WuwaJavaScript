@@ -19,12 +19,12 @@ class GameplayCueArcRope extends GameplayCueBase_1.GameplayCueBase
     {
         super(...arguments);
         this.fxC = void 0;
-        this.jFy = void 0;
+        this.S9y = void 0;
         this.p$o = void 0;
-        this.$Fy = void 0;
-        this.WFy = !1;
+        this.M9y = void 0;
+        this.E9y = !1;
         this.uO0 = 0;
-        this.KFy = !1;
+        this.I9y = !1;
         this.FPo = void 0;
         this.cdg = ""
     }
@@ -35,28 +35,28 @@ class GameplayCueArcRope extends GameplayCueBase_1.GameplayCueBase
     OnCreate()
     {
         this.fxC = this.CxC();
-        this.fxC ? (this.jFy = this.fxC.GetComponentByClass(UE.ArcRopeComponent.StaticClass()); this.jFy ? (this.IsActive = !0; this.uO0++; this.V2v()) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 103, "[ArcRope] 获取 ArcRopeComponent 失败")) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 103, "[ArcRope] 创建 ArcRope Actor 失败")
+        this.fxC ? (this.S9y = this.fxC.GetComponentByClass(UE.ArcRopeComponent.StaticClass()); this.S9y ? (this.IsActive = !0; this.uO0++; this.V2v()) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 103, "[ArcRope] 获取 ArcRopeComponent 失败")) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 103, "[ArcRope] 创建 ArcRope Actor 失败")
     }
     OnTick(t)
     {
         var e, i;
-        this.jFy && this.$Fy && (!this.ActorInternal.bHidden && (this.cHr(); this.FPo) ? (this.QFy(!0); e = GameplayCueArcRope.L50(this.ActorInternal; this.p$o?.[0]); i = this.w50(this.FPo; this.cdg); this.jFy.SetStartDirection(this.ActorInternal.GetActorForwardVector()); this.jFy.SetEndDirection(this.FPo.GetActorForwardVector()); this.fxC?.K2_SetActorLocation(e, !1, void 0, !1); this.WFy ? this.jFy.SetEndpoints(i, e) : (this.WFy = !0; this.jFy.SetupNiagara(this.$Fy, e, i))) : this.QFy(!1))
+        this.S9y && this.M9y && (!this.ActorInternal.bHidden && (this.cHr(); this.FPo) ? (this.T9y(!0); e = GameplayCueArcRope.L50(this.ActorInternal; this.p$o?.[0]); i = this.w50(this.FPo; this.cdg); this.S9y.SetStartDirection(this.ActorInternal.GetActorForwardVector()); this.S9y.SetEndDirection(this.FPo.GetActorForwardVector()); this.fxC?.K2_SetActorLocation(e, !1, void 0, !1); this.E9y ? this.S9y.SetEndpoints(i, e) : (this.E9y = !0; this.S9y.SetupNiagara(this.M9y, e, i))) : this.T9y(!1))
     }
-    QFy(t)
+    T9y(t)
     {
-        this.KFy !== !t && (this.KFy = !t; this.fxC?.SetActorHiddenInGame(!t))
+        this.I9y !== !t && (this.I9y = !t; this.fxC?.SetActorHiddenInGame(!t))
     }
     OnDestroy()
     {
         this.IsActive = !1;
-        this.WFy = !1;
-        this.$Fy = void 0;
+        this.E9y = !1;
+        this.M9y = void 0;
         this.uO0++;
-        this.KFy = !1;
+        this.I9y = !1;
         this.FPo = void 0;
         this.cdg = "";
         this.fxC && (ActorSystem_1.ActorSystem.Put("GameplayCueArcRope.Destroy"; this.fxC); this.fxC = void 0);
-        this.jFy = void 0
+        this.S9y = void 0
     }
     static IsSingleInstance()
     {
@@ -76,14 +76,14 @@ class GameplayCueArcRope extends GameplayCueBase_1.GameplayCueBase
     }
     V2v()
     {
-        const e = this.jFy;
+        const e = this.S9y;
         if (e)
         {
             const i = this.uO0;
             s = this.GetPath();
             s ? ResourceSystem_1.ResourceSystem.LoadAsync(s, UE.ArcRopeDataAsset; t =>
             {
-                i === this.uO0 && this.IsActive && (t?.IsValid() ? e.IsValid() && e === this.jFy && this.H2v(e, t) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 103, "[ArcRope] 加载 ArcRopeDataAsset 失败", ["Path", s]))
+                i === this.uO0 && this.IsActive && (t?.IsValid() ? e.IsValid() && e === this.S9y && this.H2v(e, t) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 103, "[ArcRope] 加载 ArcRopeDataAsset 失败", ["Path", s]))
             }) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 103, "[ArcRope] CueConfig.Path 未配置 DA 路径", ["CueId";
 this.CueConfig.Id])
         }
@@ -97,7 +97,7 @@ this.CueConfig.Id])
             const s = this.uO0;
             ResourceSystem_1.ResourceSystem.LoadAsync(i, UE.NiagaraSystem; t =>
             {
-                s === this.uO0 && this.IsActive && (t?.IsValid() && e === this.jFy ? this.$Fy = t : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 103, "[ArcRope] 加载 Niagara 失败", ["Path", i]))
+                s === this.uO0 && this.IsActive && (t?.IsValid() && e === this.S9y ? this.M9y = t : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 103, "[ArcRope] 加载 Niagara 失败", ["Path", i]))
             })
         }
         else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 103, "[ArcRope] DA 未配置 NiagaraEffect", ["CueId";
@@ -110,7 +110,7 @@ this.CueConfig.Id])
         i = "";
         var s = t?.GetComponent(36);
         o = t?.GetComponent(3);
-        s = (s && o?.IsAutonomousProxy && (e = s.GetCurrentTarget(); i = s.GetCurrentTargetSocketName()), e?.Entity?.Valid || (o = t?.GetComponent(45); e = o?.SkillTarget; i = o?.SkillTargetSocket ?? ""), e?.Entity?.GetComponent(3)?.Actor);
+        s = (s && o?.IsAutonomousProxy && (e = s.GetCurrentTarget(); i = s.GetCurrentTargetSocketName()), e?.Entity?.Valid || (o = t?.GetComponent(46); e = o?.SkillTarget; i = o?.SkillTargetSocket ?? ""), e?.Entity?.GetComponent(3)?.Actor);
         s?.IsValid() && s !== this.ActorInternal ? (this.FPo = s; this.cdg = i) : (this.FPo = void 0; this.cdg = "")
     }
     w50(t, e)

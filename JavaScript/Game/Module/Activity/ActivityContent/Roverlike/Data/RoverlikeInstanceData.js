@@ -32,7 +32,7 @@ class RoverlikeInstanceData
         this.qvv = new Map;
         this.RoleType = 0;
         this.zOg = new RoverlikeDialogLogic_1.RoverlikeDialogLogic;
-        this.pwy = new Map
+        this.UUy = new Map
     }
     get CurLayer()
     {
@@ -68,7 +68,7 @@ class RoverlikeInstanceData
         if (t.mOs)
             for (const o of t.mOs) this.qvv.set(o.w5n, Protocol_1.Aki.Protocol.mgv.Proto_RoverRogueGainItem);
         this.AQ.set(o.w5n, new RoverlikeGainEntry_1.RoverlikeGainEntry(o));
-        this.RoleType = t.qoy;
+        this.RoleType = t.asy;
         this.O9v(t.I5v)
     }
     O9v(t)
@@ -98,25 +98,25 @@ this.nCv + "/" + this.sCv])
         this._Cv.clear();
         this.uCv.clear();
         this.AQ.clear();
-        this.pwy.clear();
+        this.UUy.clear();
         this.StopAudio()
     }
     PlayBlessRoleVoice(t)
     {
         var e;
-        r = this.vwy(t);
+        r = this.xUy(t);
         void 0 !== r && (e = ConfigManager_1.ConfigManager.RoleFavorConfig.GetFavorWordConfigById(r)) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Roverlike", 38, "[俯视角肉鸽] 祝福角色语音播放", ["RoleId", t], ["VoiceId", r]); t = e.Voice, StringUtils_1.StringUtils.IsEmpty(t) || this.PlayAudio(t))
     }
-    vwy(t)
+    xUy(t)
     {
-        let e = this.pwy.get(t);
+        let e = this.UUy.get(t);
         if (!e || 0 === e.length)
         {
             var r = ConfigManager_1.ConfigManager.RoverlikeConfig.GetBlessRoleConfig(t)?.BlessVoice;
             if (!r || 0 === r.length) return;
             e = [];
             for (const i of r) e.push(i);
-            this.pwy.set(t, e)
+            this.UUy.set(t, e)
         }
         r = Math.floor(Math.random() * e.length);
         t = e[r];
@@ -145,7 +145,7 @@ this.nCv + "/" + this.sCv])
             o = this.Ovv(l, r);
             i?.set(l.w5n, o);
             this.qvv.set(l.w5n, r);
-            this.JTy(o)
+            this.nAy(o)
         }
         for (const c of t.CIc)
         {
@@ -154,16 +154,16 @@ this.nCv + "/" + this.sCv])
             a = s?.get(c.w5n);
             n = this.Ovv(c, n);
             s?.set(c.w5n, n);
-            this.Cuy(a, n)
+            this.mmy(a, n)
         }
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RoverlikeGainDataUpdate)
     }
-    JTy(t)
+    nAy(t)
     {
         var e;
         t.Type === Protocol_1.Aki.Protocol.mgv.Proto_RoverRogueGainBless && (e = ConfigManager_1.ConfigManager.RoverlikeConfig?.GetBlessConfig(t.ConfigId)) && !StringUtils_1.StringUtils.IsEmpty(e.TriggerRoleInfo) && UiManager_1.UiManager.OpenView("RoverlikeRoleBlessingTips", t)
     }
-    Cuy(t, e)
+    mmy(t, e)
     {
         t && e.Type === Protocol_1.Aki.Protocol.mgv.Proto_RoverRogueGainLootItem && e.ConfigId === t.ConfigId && (e = e).LootLv > t.LootLv && UiManager_1.UiManager.OpenView("RoverlikeLootTipsView", e)
     }
@@ -238,7 +238,7 @@ this.nCv + "/" + this.sCv])
         t = this.GetGainMapByType(t);
         return t ? t.size : 0
     }
-    static rLy(t, e)
+    static sBy(t, e)
     {
         switch (e)
         {
@@ -254,8 +254,8 @@ this.nCv + "/" + this.sCv])
     {
         t.sort((t, e) =>
         {
-            var r = RoverlikeInstanceData.rLy(t.ConfigId, t.Type);
-            i = RoverlikeInstanceData.rLy(e.ConfigId, e.Type);
+            var r = RoverlikeInstanceData.sBy(t.ConfigId, t.Type);
+            i = RoverlikeInstanceData.sBy(e.ConfigId, e.Type);
             return r !== i ? i - r : t.ItemRemainingRooms !== e.ItemRemainingRooms ? e.ItemRemainingRooms - t.ItemRemainingRooms : t.ConfigId - e.ConfigId
         })
     }
@@ -264,8 +264,8 @@ this.nCv + "/" + this.sCv])
         t = [...t];
         return t.sort((t, e) =>
         {
-            var r = RoverlikeInstanceData.rLy(t, o);
-            i = RoverlikeInstanceData.rLy(e, o);
+            var r = RoverlikeInstanceData.sBy(t, o);
+            i = RoverlikeInstanceData.sBy(e, o);
             return r !== i ? i - r : t - e
         }), t
     }

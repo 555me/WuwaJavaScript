@@ -64,19 +64,19 @@ class SceneItemCaptureController extends ControllerBase_1.ControllerBase
 {
     static CanQuickCollect(e)
     {
-        return !!(e && e.Valid && ("VisionItem" === e.GetComponent(336)?.GetEntityModelType() || (e = e.GetComponent(0)) && (PhotoCollectionCheck.IsValidTdCollect(e) || PhotoCollectionCheck.IsValidTdSoundBox(e) || PhotoCollectionCheck.IsValidTdDestructible(e))))
+        return !!(e && e.Valid && ("VisionItem" === e.GetComponent(338)?.GetEntityModelType() || (e = e.GetComponent(0)) && (PhotoCollectionCheck.IsValidTdCollect(e) || PhotoCollectionCheck.IsValidTdSoundBox(e) || PhotoCollectionCheck.IsValidTdDestructible(e))))
     }
     static IsVisible(e)
     {
         if (e && e.Valid)
         {
-            var t = e.GetComponent(163);
+            var t = e.GetComponent(164);
             if (t && 0 < t.GetEffectHandle())
             {
                 t = EffectSystem_1.EffectSystem.GetSureEffectActor(t.GetEffectHandle());
                 if (t && t.IsValid() && t.WasRecentlyRenderedOnScreen()) return !0
             }
-            t = e.GetComponent(222);
+            t = e.GetComponent(224);
             if (t)
             {
                 e = t.GetInteractionMainActor();

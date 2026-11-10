@@ -25,6 +25,7 @@ HotFixDownLoadView_1 = require("./HotFixDownLoadView");
 HotFixDownSubPackageDownLoadMobileClearPopView_1 = require("./HotFixDownSubPackageDownLoadMobileClearPopView");
 HotFixListenDeviceSwitchText_1 = require("./HotFixListenDeviceSwitchText");
 HotFixManager_1 = require("./HotFixManager");
+LauncherLogUploadView_1 = require("./LauncherLogUploadView");
 HotFixPopupUiView_1 = require("./HotFixPopupUiView");
 HotFixToolWindowView_1 = require("./HotFixToolWindowView");
 class HotFixUiView extends LaunchComponentsAction_1.LaunchComponentsAction
@@ -40,7 +41,8 @@ class HotFixUiView extends LaunchComponentsAction_1.LaunchComponentsAction
         this.Tyr = void 0;
         this.Cve = void 0;
         this.iNa = void 0;
-        this.p8y = void 0;
+        this.RYy = void 0;
+        this.ykM = void 0;
         this.xyr = "WutheringWave_";
         this.wyr = t =>
         {
@@ -152,21 +154,24 @@ class HotFixUiView extends LaunchComponentsAction_1.LaunchComponentsAction
     async LoadResourceAsync(t)
     {
         var i = await this.AttachElementAsyncFromPath(100, "/Game/Aki/UI/Module/HotFix/Prefab/UiView_HotFixPopup.UiView_HotFixPopup", HotFixPopupUiView_1.HotFixPopupUiView);
-        i = (this.p8y = i; this.SetConfirmationItemActive(!1), await this.AttachElementAsyncFromPath(101, "/Game/Aki/UI/Module/HotFix/Prefab/UiView_ToolPopup.UiView_ToolPopup", HotFixToolWindowView_1.HotFixToolWindowView));
+        i = (this.RYy = i; this.SetConfirmationItemActive(!1), await this.AttachElementAsyncFromPath(101, "/Game/Aki/UI/Module/HotFix/Prefab/UiView_ToolPopup.UiView_ToolPopup", HotFixToolWindowView_1.HotFixToolWindowView));
         i = (this.SetToolWindowActive(!1), await i.LoadAsync(t), await this.AttachElementAsyncFromPath(102, "/Game/Aki/UI/Module/HotFix/Prefab/UiView_Download.UiView_Download", HotFixDownLoadView_1.HotFixDownLoadView));
         t = (i.SetFreeSpaceTipsPopActiveCallBack = this.SetFreeSpaceTipsPopActive; i.SetClearSubPackagePopActiveCallBack = this.SetClearSubPackagePopActive; this.SetDownLoadActive(!1), await this.AttachElementAsyncFromPath(103, "/Game/Aki/UI/Module/HotFix/Prefab/UiView_DownloadMemory.UiView_DownloadMemory", HotFixDownLoadFreeSpaceTipsView_1.HotFixDownLoadFreeSpaceTipsView));
         t = (this.SetFreeSpaceTipsPopActive(!1); t.SetDownLoadActiveCallBack = this.SetDownLoadActive; t.SetClearSubPackagePopActiveCallBack = this.SetClearSubPackagePopActive, await this.AttachElementAsyncFromPath(104, "/Game/Aki/UI/Module/HotFix/Prefab/UiItem_ResourceCleanup.UiItem_ResourceCleanup", HotFixDownSubPackageDownLoadMobileClearPopView_1.HotFixDownSubPackageDownLoadMobileClearPopView));
         this.SetClearSubPackagePopActive(!1);
         t.ShowConfirmBox = this.ShowClearSubPackagePopConfirmBox, await t.OnInitTipsView();
         const o = await this.AttachElementAsyncFromPath(105, "/Game/Aki/UI/Module/HotFix/Prefab/UiView_HotFixPopup.UiView_HotFixPopup", HotFixChangeTierPopupView_1.HotFixChangeTierPopupView);
-        this.lHy(!1);
+        this.CZy(!1);
         o.SetDownLoadActiveCallBack = this.SetDownLoadActive;
         i.ShowChangeTierPopupCallBack = (t, i, e) =>
         {
             o.ShowChangeTier(t, i, e)
-        }, await this.Gyr()
+        };
+        t = await this.AttachElementAsyncFromPath(106, "/Game/Aki/UI/Module/HotFix/Prefab/UiView_LogUploadProgress.UiView_LogUploadProgress", LauncherLogUploadView_1.LauncherLogUploadView);
+        this.ykM = t;
+        this.SetLogUploadProgressActive(!1), await this.Gyr()
     }
-    lHy(t)
+    CZy(t)
     {
         this.GetElement(105).SetActive(t)
     }
@@ -415,11 +420,19 @@ class HotFixUiView extends LaunchComponentsAction_1.LaunchComponentsAction
     }
     SetUploadLogToggleActive(t)
     {
-        this.p8y?.SetUploadLogToggleActive(t)
+        this.RYy?.SetUploadLogToggleActive(t)
     }
     GetUploadLogToggleOn()
     {
-        return this.p8y?.GetUploadLogToggleOn() ?? !1
+        return this.RYy?.GetUploadLogToggleOn() ?? !1
+    }
+    SetLogUploadProgressActive(t)
+    {
+        this.ykM?.SetActive(t)
+    }
+    GetLogUploadProgressView()
+    {
+        return this.ykM
     }
 }
 exports.HotFixUiView = HotFixUiView;

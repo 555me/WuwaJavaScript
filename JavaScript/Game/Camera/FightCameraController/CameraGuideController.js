@@ -235,7 +235,7 @@ this.f_e]); this.p_e = 0; this.d_e = this.CurrentCameraArmLengthAddition; this.S
     Hqc()
     {
         var t;
-        return !!this.Camera.CharacterEntityHandle?.Valid && !!(t = this.Camera.CharacterEntityHandle.Entity.GetComponent(70))?.Valid && t.HasCameraInput()
+        return !!this.Camera.CharacterEntityHandle?.Valid && !!(t = this.Camera.CharacterEntityHandle.Entity.GetComponent(71))?.Valid && t.HasCameraInput()
     }
     CameraGuideFinishStaying()
     {

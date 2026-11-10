@@ -120,7 +120,7 @@ class PotatoSubController extends KscSubControllerBase_1.KscSubControllerBase
         var e;
         t = ModelManager_1.ModelManager.BulletModel.GetKuroBulletWorld();
         o = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity;
-        o?.Valid ? (e = o.Entity.GetComponent(3).ActorLocation, t?.EnableFlatGroundByAbovePoint(e); this.gAd = o; this.dZr = o.Entity.GetComponent(228); this.cBe = o.Entity.GetComponent(45)) : KscLog_1.KscLog.Warn("Common", 17, KscEnv_1.KscEnv.KscWorld, "Ksc找不到玩家角色,未设置地面坐标");
+        o?.Valid ? (e = o.Entity.GetComponent(3).ActorLocation, t?.EnableFlatGroundByAbovePoint(e); this.gAd = o; this.dZr = o.Entity.GetComponent(230); this.cBe = o.Entity.GetComponent(46)) : KscLog_1.KscLog.Warn("Common", 17, KscEnv_1.KscEnv.KscWorld, "Ksc找不到玩家角色,未设置地面坐标");
         this.j3 = TimerSystem_1.TimerSystem.Forever(e =>
         {
             this.gMp();
@@ -341,7 +341,7 @@ class PotatoSubController extends KscSubControllerBase_1.KscSubControllerBase
             var s = this.GetModel().GetKscEntityHandle(e);
             s?.Valid && (s = s.KscEntity?.GetSkillComp()?.AttrSet_?.Attrs_) && (s = s.Get(225) ?? 0) !== t && (this.GetModel().DamageMap.set(e, s), r[e] = s; a = !0)
         }
-        a && ((o = Protocol_1.Aki.Protocol.fgp.create()).Mgp = r, Net_1.Net.Send(26756, o))
+        a && ((o = Protocol_1.Aki.Protocol.fgp.create()).Mgp = r, Net_1.Net.Send(23335, o))
     }
     V7v()
     {

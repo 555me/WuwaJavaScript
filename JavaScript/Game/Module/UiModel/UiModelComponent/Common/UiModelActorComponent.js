@@ -199,13 +199,13 @@ let UiModelActorComponent = class UiModelActorComponent extends UiModelComponent
     bwr(e)
     {
         this.ChildMeshComponentList || (this.ChildMeshComponentList = []);
-        var t = this.r6y(e);
+        var t = this.WQy(e);
         i = t && 0 < t.ComponentName.length ? t.ComponentName : void 0;
         i = this.Uwr(void 0, i);
         e = (this.QN1(i, e); i.SetMasterPoseComponent(this.MainMeshComponent); this.ChildMeshComponentList.push(i); this.ChildMeshComponentList.length - 1);
-        return this.CharRenderingComponent.AddComponent("OtherCase" + e, i), t && !t.DefaultVisible && this.o6y(i, !1), i
+        return this.CharRenderingComponent.AddComponent("OtherCase" + e, i), t && !t.DefaultVisible && this.KQy(i, !1), i
     }
-    r6y(e)
+    WQy(e)
     {
         var t = this.ywr.ModelConfigId;
         if (!(t <= 0))
@@ -287,7 +287,7 @@ let UiModelActorComponent = class UiModelActorComponent extends UiModelComponent
         e.SetHiddenInGame(!t);
         e.SetComponentTickEnabled(t)
     }
-    o6y(e, t)
+    KQy(e, t)
     {
         e.SetVisibility(t)
     }
