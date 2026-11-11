@@ -86,7 +86,8 @@ exports.defaultEditorArgConfig = {
         IgnoreStartupCheck: "false",
         DisablePopEditorSaviorOnError: "false",
         DisableAutoStartServer: "false",
-        UseTemp: "false"
+        UseTemp: "false",
+        PipelineServerLogStamp: ""
     },
     function (e)
     {

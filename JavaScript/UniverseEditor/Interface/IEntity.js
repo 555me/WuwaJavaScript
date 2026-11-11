@@ -2014,7 +2014,8 @@ exports.entityDetailsAki = {
         Description: "附带击中效果的的场景子弹",
         EntityType: "可被击中的场景子弹(SceneBulletCanHit)",
         EntityLogic: "Item",
-        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "TriggerComponent", "RangeComponent", "SceneItemMovementComponent", "TargetGearComponent", "SceneBulletComponent", "SceneItemAttributeComponent", "LevelPrefabPerformComponent", "SceneItemLifeCycleComponent"]
+        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "TriggerComponent", "ClientTriggerComponent", "RangeComponent", "SceneItemMovementComponent", "TargetGearComponent", "SceneBulletComponent", "SceneItemAttributeComponent", "LevelPrefabPerformComponent", "SceneItemLifeCycleComponent"],
+        DefaultDisabledComponents: ["ClientTriggerComponent"]
     },
     SceneBulletTrigger:
     {
@@ -3487,16 +3488,6 @@ exports.entityDetailsAki = {
         EntityLogic: "Item",
         Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "NavMeshComponent"]
     },
-    DynamicLevelPlayRandomPoint:
-    {
-        Category: "场景类",
-        Owner: 7,
-        Status: "可使用",
-        Description: "动态玩法随机点位实体",
-        EntityType: "动态玩法随机点位(DynamicLevelPlayRandomPoint)",
-        EntityLogic: "ClientOnly",
-        Components: ["BaseInfoComponent", "DynamicLevelPlayRandomPointComponent"]
-    },
     Electricity:
     {
         Category: "机关玩法类",
@@ -3517,6 +3508,16 @@ exports.entityDetailsAki = {
         EntityLogic: "Item",
         Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "FrequencyPaintComponent", "RangeComponent", "TriggerComponent", "AttachTargetComponent", "SceneItemMovementComponent", "SceneItemLifeCycleComponent", "DestructibleItem", "TeleControl2", "ResetSelfPosComponent", "LevelPrefabPerformComponent"],
         DefaultDisabledComponents: ["TriggerComponent", "SceneItemMovementComponent", "SceneItemLifeCycleComponent", "DestructibleItem", "TeleControl2", "ResetSelfPosComponent", "LevelPrefabPerformComponent"]
+    },
+    TurntableConnectorGear:
+    {
+        Category: "机关玩法类",
+        Owner: 22,
+        Status: "开发中",
+        Description: "4.2转盘连线机关",
+        EntityType: "转盘连线机关(TurntableConnectorGear)",
+        EntityLogic: "Item",
+        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "TurntableConnectorComponent", "ConditionListenerComponent"]
     }
 };
 exports.entityDetails = {

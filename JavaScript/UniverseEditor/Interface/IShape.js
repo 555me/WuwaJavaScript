@@ -1,38 +1,38 @@
 "use strict";
 
-function checkInBox(e, o, p, r)
+function checkInBox(e, p, o, T)
 {
-    const T = (o.X ?? 0) + (e.X ?? 0);
-    t = (o.Y ?? 0) + (e.Y ?? 0);
-    i = (o.Z ?? 0) + (e.Z ?? 0);
-    var o = r.X ?? 0;
-    e = r.Y ?? 0;
-    r = r.Z ?? 0;
-    s = p.X ?? 0;
-    y = p.Y ?? 0;
-    p = p.Z ?? 0;
-    return !(T - o > s || T + o < s || t - e > y || t + e < y || i - r > p || i + r < p)
+    const r = (p.X ?? 0) + (e.X ?? 0);
+    t = (p.Y ?? 0) + (e.Y ?? 0);
+    s = (p.Z ?? 0) + (e.Z ?? 0);
+    var p = T.X ?? 0;
+    e = T.Y ?? 0;
+    T = T.Z ?? 0;
+    i = o.X ?? 0;
+    y = o.Y ?? 0;
+    o = o.Z ?? 0;
+    return !(r - p > i || r + p < i || t - e > y || t + e < y || s - T > o || s + T < o)
 }
 
-function checkInSphere(e, o, p, r)
+function checkInSphere(e, p, o, T)
 {
-    const T = (o.X ?? 0) + (e.X ?? 0);
-    t = (o.Y ?? 0) + (e.Y ?? 0);
-    i = (o.Z ?? 0) + (e.Z ?? 0);
-    o = (p.X ?? 0) - T;
-    e = (p.Y ?? 0) - t;
-    p = (p.Z ?? 0) - i;
-    return !(r * r < o * o + e * e + p * p)
+    const r = (p.X ?? 0) + (e.X ?? 0);
+    t = (p.Y ?? 0) + (e.Y ?? 0);
+    s = (p.Z ?? 0) + (e.Z ?? 0);
+    p = (o.X ?? 0) - r;
+    e = (o.Y ?? 0) - t;
+    o = (o.Z ?? 0) - s;
+    return !(T * T < p * p + e * e + o * o)
 }
 var ETipsActorType, ENoiseBubbleColor, ETipsActorColorType, ETipsActorTransformType;
 
 function pickShapeParam(e)
 {
-    var o = e.Type;
-    o = exports.shapeStructTemplates[o];
-    p = {};
-    for (const r of Object.keys(o)) p[r] = e[r];
-    return p
+    var p = e.Type;
+    p = exports.shapeStructTemplates[p];
+    o = {};
+    for (const T of Object.keys(p)) o[T] = e[T];
+    return o
 }
 Object.defineProperty(exports, "__esModule",
 {
@@ -60,7 +60,8 @@ exports.checkInSphere = checkInSphere,
         e[e.GraphPoint = 14] = "GraphPoint";
         e[e.GraphLine = 15] = "GraphLine";
         e[e.Spotlight = 16] = "Spotlight";
-        e[e.NoiseBubble = 17] = "NoiseBubble"
+        e[e.NoiseBubble = 17] = "NoiseBubble";
+        e[e.TurntableConnector = 18] = "TurntableConnector"
     }(ETipsActorType = exports.ETipsActorType || (exports.ETipsActorType = {})),
     function (e)
     {
@@ -211,6 +212,11 @@ exports.shapeStructTemplates = {
     {
         Color: ENoiseBubbleColor.Green,
         Type: ETipsActorType.NoiseBubble
+    },
+    [ETipsActorType.TurntableConnector]:
+    {
+        MeshPath: "",
+        Type: ETipsActorType.TurntableConnector
     }
 };
 exports.pickShapeParam = pickShapeParam;

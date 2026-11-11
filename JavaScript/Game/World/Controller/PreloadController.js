@@ -479,10 +479,10 @@ t.GetPbDataId()]), r.Stop()
                             var t = e.CreatureDataComponent;
                             if (e.SkillDataTable)
                             {
-                                const M = new Array;
-                                DataTableUtil_1.DataTableUtil.GetDataTableAllRowNamesFromTable(e.SkillDataTable, M);
+                                const v = new Array;
+                                DataTableUtil_1.DataTableUtil.GetDataTableAllRowNamesFromTable(e.SkillDataTable, v);
                                 var o = new Array;
-                                for (const D of M)
+                                for (const D of v)
                                 {
                                     var a = this.dpr(e, D);
                                     if (a)
@@ -520,10 +520,10 @@ t.GetPbDataId()]), r.Stop()
                                     var c = ResourceSystem_1.ResourceSystem.GetLoadedAsset(_, UE.DataTable);
                                     if (c)
                                     {
-                                        const M = new Array;
-                                        DataTableUtil_1.DataTableUtil.GetDataTableAllRowNamesFromTable(c, M);
+                                        const v = new Array;
+                                        DataTableUtil_1.DataTableUtil.GetDataTableAllRowNamesFromTable(c, v);
                                         var d = new Array;
-                                        for (const P of M)
+                                        for (const P of v)
                                         {
                                             var C = DataTableUtil_1.DataTableUtil.GetDataTableRow(c, P);
                                             if (C)
@@ -552,12 +552,12 @@ t.GetPbDataId()]), r.Stop()
                                     }
                                 }
                             }
-                            let M = void 0;
-                            if (t.GetEntityType() === Protocol_1.Aki.Protocol.kks.zAS ? M = s.GetRoleCommonSkillRowNames() : t.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Monster ? M = s.GetMonsterCommonSkillRowNames() : t.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Vision && (M = s.GetVisionCommonSkillRowNames()), M)
-                                for (const h of M)
+                            let v = void 0;
+                            if (t.GetEntityType() === Protocol_1.Aki.Protocol.kks.zAS ? v = s.GetRoleCommonSkillRowNames() : t.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Monster ? v = s.GetMonsterCommonSkillRowNames() : t.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Vision && (v = s.GetVisionCommonSkillRowNames()), v)
+                                for (const h of v)
                                 {
-                                    var v = this.dpr(e, h);
-                                    v && (this.CollectEntityAbility(e, v); this.CollectEntitySkillMontage(e, h, v))
+                                    var M = this.dpr(e, h);
+                                    M && (this.CollectEntityAbility(e, M); this.CollectEntitySkillMontage(e, h, M))
                                 }
                         }
                         static fpr(e, t)
@@ -681,14 +681,14 @@ t.GetPbDataId()]), r.Stop()
                                 if (A?.Num())
                                     for (let e = 0; e < A.Num();
                                         ++e) this.CollectAssetByCommonBulletBuff(t, Number(A.Get(e)));
-                                var M = n.命中后对在场上角色应用的GE的Id;
-                                if (M?.Num())
-                                    for (let e = 0; e < M.Num();
-                                        ++e) this.CollectAssetByCommonBulletBuff(t, Number(M.Get(e)));
-                                var v = n.受击对象进入应用的GE的Id;
+                                var v = n.命中后对在场上角色应用的GE的Id;
                                 if (v?.Num())
                                     for (let e = 0; e < v.Num();
-                                        ++e) this.CollectAssetByCommonBulletBuff(t, Number(v.Get(e)))
+                                        ++e) this.CollectAssetByCommonBulletBuff(t, Number(v.Get(e)));
+                                var M = n.受击对象进入应用的GE的Id;
+                                if (M?.Num())
+                                    for (let e = 0; e < M.Num();
+                                        ++e) this.CollectAssetByCommonBulletBuff(t, Number(M.Get(e)))
                             }
                             o.Stop(), e.Stop()
                         }
@@ -826,15 +826,15 @@ t.GetName()], ["RowStructName", t.RowStructName], ["BulletCount", r], ["ErrorInd
                                 for (let e = 0; e < A.Num();
                                     ++e)
                                 {
-                                    var M = A.Get(e);
-                                    M && d.push(M)
+                                    var v = A.Get(e);
+                                    v && d.push(v)
                                 }
-                            var v = l.命中后对在场上角色应用的GE的Id;
-                            if (v?.Num())
-                                for (let e = 0; e < v.Num();
+                            var M = l.命中后对在场上角色应用的GE的Id;
+                            if (M?.Num())
+                                for (let e = 0; e < M.Num();
                                     ++e)
                                 {
-                                    var D = v.Get(e);
+                                    var D = M.Get(e);
                                     D && d.push(D)
                                 }
                             var P = l.受击对象进入应用的GE的Id;
@@ -886,11 +886,18 @@ t.GetName()], ["RowStructName", t.RowStructName], ["BulletCount", r], ["ErrorInd
                                 }
                             a.Stop()
                         }
+                        static PJM(e, t)
+                        {
+                            var o = e.EffectDataAssetRef;
+                            a = o?.ToAssetPathName();
+                            t = t?.IsValid() ? t : GlobalData_1.GlobalData.World;
+                            return t?.IsValid() && 0 === UE.KuroRenderingRuntimeBPPluginBPLibrary.GetWorldFeatureLevel(t) ? (t = e.MobileEffectDataAssetRef?.ToAssetPathName())?.length && "None" !== t ? t : (t = o ? e.MobileEffectDataAssetOverrides?.Get(o)?.ToAssetPathName() : void 0) && "None" !== t ? t : a : a
+                        }
                         static Mpr(e, t, o)
                         {
                             if (t.NotifyStateClass?.IsValid())
                             {
-                                if (t.NotifyStateClass.IsA(UE.AnimNotifyStateEffect_C.StaticClass())) return (a = t.NotifyStateClass.EffectDataAssetRef?.ToAssetPathName()) && 0 !== a.length && "None" !== a ? void e.AddEffectAsset(a) : void 0;
+                                if (t.NotifyStateClass.IsA(UE.AnimNotifyStateEffect_C.StaticClass())) return a = t.NotifyStateClass, (a = PreloadController.PJM(a, GlobalData_1.GlobalData.World)) && 0 !== a.length && "None" !== a ? void e.AddEffectAsset(a) : void 0;
                                 if (t.NotifyStateClass.IsA(UE.TsAnimNotifyStateAddBuff_C.StaticClass())) return (a = t.NotifyStateClass).BuffId ? void o.push(a.BuffId) : void 0
                             }
                             var a;

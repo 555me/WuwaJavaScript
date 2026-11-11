@@ -32,22 +32,6 @@ class DirectTrainActivity
     {
         return this.skipquestcondition()
     }
-    get PrefabResource()
-    {
-        return this.prefabresource()
-    }
-    get RecommendQuestId()
-    {
-        return this.recommendquestid()
-    }
-    get RecommendQuestLinkList()
-    {
-        return GameUtils_1.GameUtils.ConvertToArray(this.recommendquestlinklistLength(); this.recommendquestlinklist, this)
-    }
-    get RecommendQuestLabel()
-    {
-        return this.recommendquestlabel()
-    }
     get SkipButton()
     {
         return this.skipbutton()
@@ -112,6 +96,22 @@ class DirectTrainActivity
     {
         return this.buttontext()
     }
+    get PrefabResource()
+    {
+        return this.prefabresource()
+    }
+    get RecommendQuestId()
+    {
+        return this.recommendquestid()
+    }
+    get RecommendQuestLinkList()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.recommendquestlinklistLength(); this.recommendquestlinklist, this)
+    }
+    get RecommendQuestLabel()
+    {
+        return this.recommendquestlabel()
+    }
     __init(t, i)
     {
         return this.z7 = t;
@@ -146,57 +146,21 @@ class DirectTrainActivity
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    prefabresource(t)
+    skipbutton(t)
     {
         var i = this.J7.__offset(this.z7, 14);
         i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    recommendquestid()
-    {
-        var t = this.J7.__offset(this.z7, 16);
-        return t ? this.J7.readInt32(this.z7 + t) : 0
-    }
-    GetRecommendquestlinklistAt(t)
-    {
-        return this.recommendquestlinklist(t)
-    }
-    recommendquestlinklist(t)
-    {
-        var i = this.J7.__offset(this.z7, 18);
-        return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
-    }
-    recommendquestlinklistLength()
-    {
-        var t = this.J7.__offset(this.z7, 18);
-        return t ? this.J7.__vector_len(this.z7 + t) : 0
-    }
-    recommendquestlinklistArray()
-    {
-        var t = this.J7.__offset(this.z7, 18);
-        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
-    }
-    recommendquestlabel(t)
-    {
-        var i = this.J7.__offset(this.z7, 20);
-        i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
-    }
-    skipbutton(t)
-    {
-        var i = this.J7.__offset(this.z7, 22);
-        i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
-    }
     skiptiptitle(t)
     {
-        var i = this.J7.__offset(this.z7, 24);
+        var i = this.J7.__offset(this.z7, 16);
         i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
     skiptipcontent(t)
     {
-        var i = this.J7.__offset(this.z7, 26);
+        var i = this.J7.__offset(this.z7, 18);
         i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
@@ -206,68 +170,68 @@ class DirectTrainActivity
     }
     limitinstanceid(t)
     {
-        var i = this.J7.__offset(this.z7, 28);
+        var i = this.J7.__offset(this.z7, 20);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
     limitinstanceidLength()
     {
-        var t = this.J7.__offset(this.z7, 28);
+        var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     limitinstanceidArray()
     {
-        var t = this.J7.__offset(this.z7, 28);
+        var t = this.J7.__offset(this.z7, 20);
         return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
     limitinstancetext(t)
     {
-        var i = this.J7.__offset(this.z7, 30);
+        var i = this.J7.__offset(this.z7, 22);
         i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
     openquestviewonconfirm()
     {
-        var t = this.J7.__offset(this.z7, 32);
+        var t = this.J7.__offset(this.z7, 24);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
     versiontitle(t)
     {
-        var i = this.J7.__offset(this.z7, 34);
+        var i = this.J7.__offset(this.z7, 26);
         i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
     showrecommend()
     {
-        var t = this.J7.__offset(this.z7, 36);
+        var t = this.J7.__offset(this.z7, 28);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
     entrypicmale(t)
     {
-        var i = this.J7.__offset(this.z7, 38);
+        var i = this.J7.__offset(this.z7, 30);
         i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
     entrypicfemale(t)
     {
-        var i = this.J7.__offset(this.z7, 40);
+        var i = this.J7.__offset(this.z7, 32);
         i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
     bgpicmale(t)
     {
-        var i = this.J7.__offset(this.z7, 42);
+        var i = this.J7.__offset(this.z7, 34);
         i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
     bgpicfemale(t)
     {
-        var i = this.J7.__offset(this.z7, 44);
+        var i = this.J7.__offset(this.z7, 36);
         i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
     subtitle(t)
     {
-        var i = this.J7.__offset(this.z7, 46);
+        var i = this.J7.__offset(this.z7, 38);
         i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
@@ -277,26 +241,62 @@ class DirectTrainActivity
     }
     highlightlist(t)
     {
-        var i = this.J7.__offset(this.z7, 48);
+        var i = this.J7.__offset(this.z7, 40);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
     highlightlistLength()
     {
-        var t = this.J7.__offset(this.z7, 48);
+        var t = this.J7.__offset(this.z7, 40);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     highlightlistArray()
     {
-        var t = this.J7.__offset(this.z7, 48);
+        var t = this.J7.__offset(this.z7, 40);
         return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
     lockhint(t)
     {
-        var i = this.J7.__offset(this.z7, 50);
+        var i = this.J7.__offset(this.z7, 42);
         i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
     buttontext(t)
+    {
+        var i = this.J7.__offset(this.z7, 44);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
+    prefabresource(t)
+    {
+        var i = this.J7.__offset(this.z7, 46);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
+    recommendquestid()
+    {
+        var t = this.J7.__offset(this.z7, 48);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    GetRecommendquestlinklistAt(t)
+    {
+        return this.recommendquestlinklist(t)
+    }
+    recommendquestlinklist(t)
+    {
+        var i = this.J7.__offset(this.z7, 50);
+        return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
+    }
+    recommendquestlinklistLength()
+    {
+        var t = this.J7.__offset(this.z7, 50);
+        return t ? this.J7.__vector_len(this.z7 + t) : 0
+    }
+    recommendquestlinklistArray()
+    {
+        var t = this.J7.__offset(this.z7, 50);
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
+    }
+    recommendquestlabel(t)
     {
         var i = this.J7.__offset(this.z7, 52);
         i = i ? this.J7.__string(this.z7 + i, t) : null;

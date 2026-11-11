@@ -130,6 +130,7 @@ exports.actionInterfaceMap = {
     PromptQuestChapterUI: void 0,
     FireBullet: void 0,
     FireBulletEffect: void 0,
+    SetAssistCharacterPos: void 0,
     SetPlayerPos: void 0,
     ClientSetPlayerPos: void 0,
     ClientPreEnableSubLevels: void 0,
@@ -428,16 +429,7 @@ exports.actionInterfaceMap = {
     SeasonWeatherSetRotationLock: void 0,
     SeasonWeatherChangeTo: void 0,
     SeasonWeatherUnlockSpecial: void 0,
-    DarkTideExecutePoisonCircle: void 0,
     DarkTideSetMapMarkState: void 0,
-    DarkTideSwitchStage: void 0,
-    DarkTideInteractPickUp: void 0,
-    DarkTideRecoverHpPotion: void 0,
-    DarkTideRaiseHpPotionLimit: void 0,
-    DarkTideRefreshBuff: void 0,
-    DarkTideApplyRewardEffect: void 0,
-    DarkTideReceiveChestReward: void 0,
-    DarkTideCreateDropBox: void 0,
     OverrideAbpAnimScheme: void 0,
     HandBookModifySystemProgress: void 0,
     ClientExecEntityPrefabAction: void 0,
@@ -1047,7 +1039,9 @@ exports.entityPrefabPerformanceConfig = {
     },
     "残像鱼":
     {
-        "跟随玩家": "关卡.Common.表现.鱼群.跟随玩家"
+        "待机": "关卡.Common.表现.鱼群.待机",
+        "跟随玩家": "关卡.Common.表现.鱼群.跟随玩家",
+        "样条巡逻": "关卡.Common.表现.鱼群.样条巡逻"
     }
 };
 exports.entityPrefabPerformanceTypes = Object.keys(exports.entityPrefabPerformanceConfig);

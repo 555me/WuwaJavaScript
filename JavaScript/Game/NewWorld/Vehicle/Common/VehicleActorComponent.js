@@ -112,7 +112,7 @@ this.CreatureDataInternal.GetPbDataId()])
     get ActorGravityDirectProxy()
     {
         var t;
-        return this.CachedGravityDirectTime < Time_1.Time.Frame && (this.CachedGravityDirectTime = Time_1.Time.Frame; this.VehicleMoveComp ? this.CachedActorGravityDirect.DeepCopy(this.VehicleMoveComp.GravityDirect) : (t = this.CreatureData.GetInitGravityDirection()) && this.CachedActorGravityDirect.FromConfigVector(t));
+        return this.CachedGravityDirectTime < Time_1.Time.Frame && (this.CachedGravityDirectTime = Time_1.Time.Frame; this.VehicleMoveComp ? this.CachedActorGravityDirect.DeepCopy(this.VehicleMoveComp.GravityDirect) : (t = this.CreatureData?.GetInitGravityDirection()) && this.CachedActorGravityDirect.FromConfigVector(t));
         this.CachedActorGravityDirect
     }
     OnInitData(t)

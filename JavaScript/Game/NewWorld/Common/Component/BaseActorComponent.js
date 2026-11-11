@@ -312,7 +312,7 @@ let BaseActorComponent = BaseActorComponent_1 = class BaseActorComponent extends
     get ActorGravityDirectProxy()
     {
         var t;
-        return this.CachedGravityDirectTime < Time_1.Time.Frame && (this.CachedGravityDirectTime = Time_1.Time.Frame; this.VehicleMoveComp ? this.CachedActorGravityDirect.DeepCopy(this.VehicleMoveComp.GravityDirect) : this.MoveComp ? this.CachedActorGravityDirect.DeepCopy(this.MoveComp.GravityDirect) : (t = this.CreatureData.GetInitGravityDirection()) && this.CachedActorGravityDirect.FromConfigVector(t));
+        return this.CachedGravityDirectTime < Time_1.Time.Frame && (this.CachedGravityDirectTime = Time_1.Time.Frame; this.VehicleMoveComp ? this.CachedActorGravityDirect.DeepCopy(this.VehicleMoveComp.GravityDirect) : this.MoveComp ? this.CachedActorGravityDirect.DeepCopy(this.MoveComp.GravityDirect) : (t = this.CreatureData?.GetInitGravityDirection()) && this.CachedActorGravityDirect.FromConfigVector(t));
         this.CachedActorGravityDirect
     }
     get ActorGravityDirection()

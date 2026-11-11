@@ -223,9 +223,9 @@ exports.componentMap = {
     NoiseRemovalComponent: void 0,
     SceneTextComponent: void 0,
     NavMeshComponent: void 0,
-    DynamicLevelPlayRandomPointComponent: void 0,
     DynamicLevelPlayComponent: void 0,
-    FrequencyPaintComponent: void 0
+    FrequencyPaintComponent: void 0,
+    TurntableConnectorComponent: void 0
 };
 exports.componentInterfaceMap = exports.componentMap;
 exports.componentList = Object.keys(exports.componentInterfaceMap).sort();

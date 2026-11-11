@@ -112,7 +112,7 @@ class RecordMoveSum
     {
         var e = new Array;
         e.push(this.ConfigId.toFixed()), e.push(this.Name), e.push(this.TargetUniqueId.toFixed());
-        for (let t = 0; t < 25; t++)
+        for (let t = 0; t < 15; t++)
         {
             var r = this.RecordNum.get(t);
             e.push(r ? r.toFixed() : "0")
@@ -137,7 +137,7 @@ class RecordDamageSum
     {
         var e = new Array;
         e.push(this.ConfigId.toFixed()), e.push(this.Name), e.push(this.DamageSourceConfigId.toFixed()), e.push(this.SourceName), e.push(this.SourceUniqueId.toFixed()), e.push(this.TotalDamage.toFixed());
-        for (let t = 0; t < 25; t++)
+        for (let t = 0; t < 15; t++)
         {
             var r = this.RecordDamage.get(t);
             e.push(r ? r.toFixed() : "0")
@@ -148,7 +148,7 @@ class RecordDamageSum
     {
         var e = new Array;
         e.push(this.ConfigId.toFixed()), e.push(this.Name), e.push(this.UniqueId.toFixed()), e.push(this.DamageSourceConfigId.toFixed()), e.push(this.SourceName), e.push(this.TotalDamage.toFixed());
-        for (let t = 0; t < 25; t++)
+        for (let t = 0; t < 15; t++)
         {
             var r = this.RecordDamage.get(t);
             e.push(r ? r.toFixed() : "0")

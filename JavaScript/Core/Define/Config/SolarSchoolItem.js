@@ -68,6 +68,10 @@ class SolarSchoolItem
     {
         return GameUtils_1.GameUtils.ConvertToArray(this.favorrolelistLength(); this.favorrolelist, this)
     }
+    get DailyMax()
+    {
+        return this.dailymax()
+    }
     __init(t, i)
     {
         return this.z7 = t;
@@ -178,6 +182,11 @@ class SolarSchoolItem
     {
         var t = this.J7.__offset(this.z7, 30);
         return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
+    }
+    dailymax()
+    {
+        var t = this.J7.__offset(this.z7, 32);
+        return t ? this.J7.readInt32(this.z7 + t) : 99
     }
 }
 exports.SolarSchoolItem = SolarSchoolItem;
