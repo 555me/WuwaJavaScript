@@ -183,7 +183,7 @@ class QuestFailedBehaviorNode extends BehaviorNodeBase_1.BehaviorNodeBase
                 C9n: MathUtils_1.MathUtils.BigIntToLong(this.TreeIncId),
                 b5n: this.NodeId,
                 g9n: e
-            }), Net_1.Net.Call(15909, t; e =>
+            }), Net_1.Net.Call(27744, t; e =>
             {
                 switch (e.BEs)
                 {
@@ -192,7 +192,7 @@ class QuestFailedBehaviorNode extends BehaviorNodeBase_1.BehaviorNodeBase
                     case Protocol_1.Aki.Protocol.Q4n.Proto_ErrBehaviorTreeNotFound:
                         break;
                     default:
-                        ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 27480)
+                        ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 15149)
                 }
             }))
         };
@@ -213,9 +213,9 @@ class QuestFailedBehaviorNode extends BehaviorNodeBase_1.BehaviorNodeBase
                 C9n: MathUtils_1.MathUtils.BigIntToLong(this.TreeIncId),
                 b5n: this.NodeId
             });
-            Net_1.Net.Call(29936, e; e =>
+            Net_1.Net.Call(18693, e; e =>
             {
-                e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 19981)
+                e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 26415)
             })
         };
         this.NodeType = "QuestFailed"
@@ -263,7 +263,7 @@ class QuestFailedBehaviorNode extends BehaviorNodeBase_1.BehaviorNodeBase
         var e;
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBattleStateChanged; this.Zpe);
         this.B$t(!0);
-        this.A$t = !0, Net_1.Net.Register(20617; e =>
+        this.A$t = !0, Net_1.Net.Register(20995; e =>
         {
             e = Number(MathUtils_1.MathUtils.LongToBigInt(e.dps));
             this.R$t = 0 !== e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSneakFoundChange; this.R$t, e)
@@ -272,15 +272,15 @@ class QuestFailedBehaviorNode extends BehaviorNodeBase_1.BehaviorNodeBase
         {
             d9n: e,
             C9n: MathUtils_1.MathUtils.BigIntToLong(this.TreeIncId)
-        }), Net_1.Net.Call(27089, e; e =>
+        }), Net_1.Net.Call(27422, e; e =>
         {
-            e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 16525)
+            e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 25213)
         }))
     }
     O$t()
     {
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SneakEnd), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnBattleStateChanged; this.Zpe) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBattleStateChanged; this.Zpe);
-        this.A$t && (Net_1.Net.UnRegister(20617); this.A$t = !1)
+        this.A$t && (Net_1.Net.UnRegister(20995); this.A$t = !1)
     }
     N$t()
     {

@@ -18,18 +18,18 @@ class DangoBrawlOutBackpackBagItem extends DangoBrawlOutBackpackItemBase_1.Dango
     {
         super(...arguments);
         this.RTv = [];
-        this.dQS = [];
+        this.flM = [];
         this.U1a = void 0
     }
-    get PXS()
+    get A1M()
     {
         return this.GetTexture(18)
     }
-    get bXS()
+    get U1M()
     {
         return this.GetTexture(24)
     }
-    get TeM()
+    get LmM()
     {
         return this.GetItem(17)
     }
@@ -50,7 +50,7 @@ class DangoBrawlOutBackpackBagItem extends DangoBrawlOutBackpackItemBase_1.Dango
     }
     CollectIconTextures(t)
     {
-        super.CollectIconTextures(t), void 0 !== this.PXS && t.push(this.PXS), void 0 !== this.bXS && t.push(this.bXS)
+        super.CollectIconTextures(t), void 0 !== this.A1M && t.push(this.A1M), void 0 !== this.U1M && t.push(this.U1M)
     }
     async OnBeforeStartAsync()
     {
@@ -58,20 +58,20 @@ class DangoBrawlOutBackpackBagItem extends DangoBrawlOutBackpackItemBase_1.Dango
         this.GetItem(13)?.SetUIActive(!1);
         this.GetItem(9)?.SetUIActive(!1);
         this.GetItem(12)?.SetUIActive(!1);
-        this.lOM(), await this.Yry()
+        this.vXM(), await this.Yry()
     }
     RefreshView()
     {
         super.RefreshView();
         this.RGt();
-        this.rXS();
+        this.s1M();
         this.SetSelected(!1)
     }
     ResetOnInit()
     {
         this.SetStarsContentActive(!1);
         this.SetBlurContentActive(!1);
-        this.lOM(), super.ResetOnInit()
+        this.vXM(), super.ResetOnInit()
     }
     SetSelected(t, i)
     {
@@ -87,10 +87,10 @@ class DangoBrawlOutBackpackBagItem extends DangoBrawlOutBackpackItemBase_1.Dango
         var t;
         void 0 === this.U1a || void 0 === this.MyItemData || this.MyItemData.MyConfigId <= 0 || void 0 !== (t = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetDangoBrawlItemById(this.MyItemData.MyConfigId)) && (t = t.Cost; this.U1a.SetUiActive(0 < t); this.U1a.SetCostNum(t))
     }
-    rXS()
+    s1M()
     {
         var t;
-        void 0 === this.TeM || void 0 === this.MyItemData || this.MyItemData.MyConfigId <= 0 || void 0 !== (t = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetDangoBrawlItemById(this.MyItemData.MyConfigId)) && this.TeM.SetUIActive(t.IsSpeItem)
+        void 0 === this.LmM || void 0 === this.MyItemData || this.MyItemData.MyConfigId <= 0 || void 0 !== (t = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetDangoBrawlItemById(this.MyItemData.MyConfigId)) && this.LmM.SetUIActive(t.IsSpeItem)
     }
     SetStarsContentActive(t)
     {
@@ -98,24 +98,24 @@ class DangoBrawlOutBackpackBagItem extends DangoBrawlOutBackpackItemBase_1.Dango
     }
     ShowStarsDisplay(t; i = !0)
     {
-        this.GetItem(10)?.SetUIActive(!1), !t || (this.MyItemData?.StarPanelPosList.length ?? 0) <= 0 ? this.SetStarsContentActive(!1) : (this.SetStarsContentActive(!0); this.ReM(i))
+        this.GetItem(10)?.SetUIActive(!1), !t || (this.MyItemData?.StarPanelPosList.length ?? 0) <= 0 ? this.SetStarsContentActive(!1) : (this.SetStarsContentActive(!0); this.PmM(i))
     }
     ShowStarsDisplayWithFill(t)
     {
-        this.GetItem(10)?.SetUIActive(!1), (this.MyItemData?.StarPanelPosList.length ?? 0) <= 0 ? this.SetStarsContentActive(!1) : (this.SetStarsContentActive(!0); this.weM(t))
+        this.GetItem(10)?.SetUIActive(!1), (this.MyItemData?.StarPanelPosList.length ?? 0) <= 0 ? this.SetStarsContentActive(!1) : (this.SetStarsContentActive(!0); this.bmM(t))
     }
-    async ReM(t)
+    async PmM(t)
     {
-        await this.rJS();
+        await this.scM();
         this.obv(t)
     }
-    async weM(t)
+    async bmM(t)
     {
-        await this.rJS();
+        await this.scM();
         var i = this.obv(!1);
         void 0 !== this.MyItemData && 0 !== i.length && DangoBrawlStarUtil_1.DangoBrawlStarUtil.RefreshStarFillByOutLayout(this.RTv, i; this.MyItemData, t)
     }
-    async rJS()
+    async scM()
     {
         this.GetItem(10)?.SetUIActive(!1);
         var t = (this.MyItemData?.StarPanelPosList.length ?? 0) - this.RTv.length;
@@ -156,31 +156,31 @@ class DangoBrawlOutBackpackBagItem extends DangoBrawlOutBackpackItemBase_1.Dango
     }
     ShowBlurGridsDisplay(t)
     {
-        this.SetBlurContentActive(t), t && (this.LeM(); this.mQS())
+        this.SetBlurContentActive(t), t && (this.DmM(); this.ClM())
     }
-    LeM()
+    DmM()
     {
         var t = this.MyItemData?.PanelPosList.length ?? 0;
         i = this.GetItem(13);
         s = this.GetItem(12);
         if (!(void 0 === i || void 0 === s || t <= 0))
-            for (i.SetUIActive(!1); this.dQS.length < t;)
+            for (i.SetUIActive(!1); this.flM.length < t;)
             {
                 var a = LguiUtil_1.LguiUtil.CopyItem(i, s);
                 if (void 0 === a) break;
                 a.SetUIActive(!1);
-                this.dQS.push(a)
+                this.flM.push(a)
             }
     }
-    mQS()
+    ClM()
     {
         if (void 0 !== this.MyItemData)
         {
             var i = this.MyItemData.PanelPosList;
-            for (let t = 0; t < this.dQS.length; t++)
+            for (let t = 0; t < this.flM.length; t++)
             {
                 var s = t < i.length;
-                this.dQS[t].SetUIActive(s), s && (s = i[t]; this.dQS[t].SetUIRelativeLocation(new UE.Vector(s.ColIndex * this.OutGridSize, -s.RowIndex * this.OutGridSize, 0)))
+                this.flM[t].SetUIActive(s), s && (s = i[t]; this.flM[t].SetUIRelativeLocation(new UE.Vector(s.ColIndex * this.OutGridSize, -s.RowIndex * this.OutGridSize, 0)))
             }
         }
     }
@@ -188,7 +188,7 @@ class DangoBrawlOutBackpackBagItem extends DangoBrawlOutBackpackItemBase_1.Dango
     {
         this.RefreshQualityFx(this.GetItem(21); this.GetItem(22); this.GetUiNiagara(26))
     }
-    lOM()
+    vXM()
     {
         this.GetItem(21)?.SetUIActive(!1);
         this.GetItem(22)?.SetUIActive(!1);

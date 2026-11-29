@@ -59,10 +59,10 @@ class MoonSignInController extends ActivityControllerBase_1.ActivityControllerBa
     static MoonPhaseRandomRequest(t)
     {
         var e = Protocol_1.Aki.Protocol.eid.create();
-        Net_1.Net.Call(15067, e; e =>
+        Net_1.Net.Call(20962, e; e =>
         {
             var n;
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18392) : (n = this.GetData(), e.j7n && n && (n.HaveSelectMoonPhaseSelectList.push(e.j7n), n.SelectMoonPhaseList.push(e.j7n.nid); n.CurrentMoonId = e.j7n.nid); n = {
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16645) : (n = this.GetData(), e.j7n && n && (n.HaveSelectMoonPhaseSelectList.push(e.j7n), n.SelectMoonPhaseList.push(e.j7n.nid); n.CurrentMoonId = e.j7n.nid); n = {
                 MoonId: e.j7n.nid,
                 Wishing: !0
             }, UiManager_1.UiManager.OpenView("MoonSignInDetailView", n), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, t)))
@@ -71,9 +71,9 @@ class MoonSignInController extends ActivityControllerBase_1.ActivityControllerBa
     static MoonPhaseRewardRequest(n)
     {
         var e = Protocol_1.Aki.Protocol.iid.create();
-        Net_1.Net.Call(21365, e; e =>
+        Net_1.Net.Call(29572, e; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 15018), (e = MoonSignInController.GetData()) && (e.MoonGrandReward = !0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MoonSignRewardRefresh), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, n))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19983), (e = MoonSignInController.GetData()) && (e.MoonGrandReward = !0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MoonSignRewardRefresh), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, n))
         })
     }
 }(exports.MoonSignInController = MoonSignInController).LOe = 0;

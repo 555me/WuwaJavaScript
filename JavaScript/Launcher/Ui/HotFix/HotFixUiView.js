@@ -42,7 +42,7 @@ class HotFixUiView extends LaunchComponentsAction_1.LaunchComponentsAction
         this.Cve = void 0;
         this.iNa = void 0;
         this.RYy = void 0;
-        this.ykM = void 0;
+        this.JQM = void 0;
         this.xyr = "WutheringWave_";
         this.wyr = t =>
         {
@@ -168,7 +168,7 @@ class HotFixUiView extends LaunchComponentsAction_1.LaunchComponentsAction
             o.ShowChangeTier(t, i, e)
         };
         t = await this.AttachElementAsyncFromPath(106, "/Game/Aki/UI/Module/HotFix/Prefab/UiView_LogUploadProgress.UiView_LogUploadProgress", LauncherLogUploadView_1.LauncherLogUploadView);
-        this.ykM = t;
+        this.JQM = t;
         this.SetLogUploadProgressActive(!1), await this.Gyr()
     }
     CZy(t)
@@ -428,11 +428,11 @@ class HotFixUiView extends LaunchComponentsAction_1.LaunchComponentsAction
     }
     SetLogUploadProgressActive(t)
     {
-        this.ykM?.SetActive(t)
+        this.JQM?.SetActive(t)
     }
     GetLogUploadProgressView()
     {
-        return this.ykM
+        return this.JQM
     }
 }
 exports.HotFixUiView = HotFixUiView;

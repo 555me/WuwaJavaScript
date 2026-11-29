@@ -167,7 +167,7 @@ this.sDe.Id]), ControllerHolder_1.ControllerHolder.SplineMoveTaskController.EndE
     {
         var i = this.OPt?.SplineEntityId;
         o = this.sDe?.Entity;
-        i && (o = o && o.GetComponent(259)) ? (o.MoveAlongPath(
+        i && (o = o && o.GetComponent(261)) ? (o.MoveAlongPath(
         {
             SplineId: i,
             SimulateRotation: this.OPt?.IsFollowStrictly,
@@ -182,9 +182,9 @@ this.sDe.Id]), ControllerHolder_1.ControllerHolder.SplineMoveTaskController.EndE
         this.sDe && EventSystem_1.EventSystem.HasWithTarget(this.sDe, EventDefine_1.EEventName.RemoveEntity; this.zpe) && EventSystem_1.EventSystem.RemoveWithTarget(this.sDe, EventDefine_1.EEventName.RemoveEntity; this.zpe);
         var e;
         t = ModelManager_1.ModelManager.CreatureModel.GetCreatureDataIdByPbDataId(this.E0);
-        !this.YLe && t && ((e = Protocol_1.Aki.Protocol.f1s.create()).F4n = MathUtils_1.MathUtils.NumberToLong(t), Net_1.Net.Call(19428, e; e =>
+        !this.YLe && t && ((e = Protocol_1.Aki.Protocol.f1s.create()).F4n = MathUtils_1.MathUtils.NumberToLong(t), Net_1.Net.Call(26829, e; e =>
         {
-            e && e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 21885)
+            e && e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 18703)
         }))
     }
     LogExecuteInfo()

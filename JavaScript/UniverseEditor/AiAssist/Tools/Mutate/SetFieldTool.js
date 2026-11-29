@@ -11,9 +11,9 @@ class SetFieldTool
 {
     constructor(e, i, t)
     {
-        this.KgS = e;
-        this.rfS = i;
-        this.QgS = t;
+        this.UvS = e;
+        this.HvS = i;
+        this.xvS = t;
         this.Definition = {
             Name: "set_field",
             Description: "设置对象字段值",
@@ -52,8 +52,8 @@ class SetFieldTool
     {
         var t = String(e.Uid ?? "");
         s = String(e.FieldPath ?? "");
-        r = this.KgS.GetObjectData(t);
-        o = this.KgS.GetSchemeType(t);
+        r = this.UvS.GetObjectData(t);
+        o = this.UvS.GetSchemeType(t);
         if (!r || !o) return {
             Success: !1,
             Error:
@@ -63,8 +63,8 @@ class SetFieldTool
             }
         };
         var a = (0, AiToolUtils_1.resolveSchemeLevelId)(t, o);
-        c = (0, AiToolUtils_1.checkObjectByUid)(t, o, r; this.QgS);
-        l = this.QgS.GetFieldValue(
+        c = (0, AiToolUtils_1.checkObjectByUid)(t, o, r; this.xvS);
+        l = this.xvS.GetFieldValue(
         {
             ObjectUid: t,
             SchemeType: o,
@@ -72,11 +72,11 @@ class SetFieldTool
             FieldPath: s,
             LevelId: a
         });
-        h = this.rfS.CreateSnapshot(t, "set_field:" + s);
+        h = this.HvS.CreateSnapshot(t, "set_field:" + s);
         i.SnapshotStack.push(h);
         try
         {
-            var d = this.QgS.SetFieldValue(
+            var d = this.xvS.SetFieldValue(
             {
                 ObjectUid: t,
                 SchemeType: o,
@@ -85,8 +85,8 @@ class SetFieldTool
                 NewValue: e.NewValue,
                 LevelId: a
             });
-            u = (this.rfS.SaveObject(d, t), (0, AiToolUtils_1.validateObjectAfterChange)(t; this.KgS; this.QgS));
-            return (0, AiToolUtils_1.hasNewValidationErrors)(c, u) ? (this.rfS.RestoreSnapshot(h),
+            u = (this.HvS.SaveObject(d, t), (0, AiToolUtils_1.validateObjectAfterChange)(t; this.UvS; this.xvS));
+            return (0, AiToolUtils_1.hasNewValidationErrors)(c, u) ? (this.HvS.RestoreSnapshot(h),
             {
                 Success: !1,
                 Error:
@@ -114,13 +114,13 @@ class SetFieldTool
         }
         catch (e)
         {
-            return this.rfS.RestoreSnapshot(h), e instanceof IAiSchemeService_1.AiFieldPathNotFoundError ?
+            return this.HvS.RestoreSnapshot(h), e instanceof IAiSchemeService_1.AiFieldPathNotFoundError ?
             {
                 Success: !1,
                 Error:
                 {
                     Code: "FIELD_PATH_NOT_FOUND",
-                    Message: ((i = (0, DataPathUtil_1.normalizeDataPath)(s)) !== s ? this.QgS.TryGetFieldValue(
+                    Message: ((i = (0, DataPathUtil_1.normalizeDataPath)(s)) !== s ? this.xvS.TryGetFieldValue(
                     {
                         ObjectUid: t,
                         SchemeType: o,

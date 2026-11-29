@@ -73,6 +73,10 @@ class AiHate
     {
         return this.swornhatredtag()
     }
+    get SyncFrom()
+    {
+        return this.syncfrom()
+    }
     __init(t, e)
     {
         return this.z7 = t;
@@ -158,6 +162,11 @@ class AiHate
         var e = this.J7.__offset(this.z7, 32);
         e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+    }
+    syncfrom()
+    {
+        var t = this.J7.__offset(this.z7, 34);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
     }
 }
 exports.AiHate = AiHate;

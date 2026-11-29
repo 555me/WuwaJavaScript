@@ -53,7 +53,7 @@ class LoginServerController extends UiControllerBase_1.UiControllerBase
             const r = e.replace(/^https?:\/\//, "").split("/")[0].split(":")[0];
             LoginGatewayController_1.LoginGatewayController.ResolveHostToIp(r).then(e =>
             {
-                "" === e ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("KuroSdk", 28, "GAR域名解析失败", ["domain", r]) : (LoginServerController.PkM = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 28, "尝试ping GAR", ["ipAddress", e]), UE.KuroStaticLibrary.IcmpPing(e, ICMP_TIME_OUT, LoginServerController.IcmpPingCallBack))
+                "" === e ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("KuroSdk", 28, "GAR域名解析失败", ["domain", r]) : (LoginServerController.nXM = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 28, "尝试ping GAR", ["ipAddress", e]), UE.KuroStaticLibrary.IcmpPing(e, ICMP_TIME_OUT, LoginServerController.IcmpPingCallBack))
             })
         }
     }
@@ -69,10 +69,10 @@ class LoginServerController extends UiControllerBase_1.UiControllerBase
     }
     static OnClear()
     {
-        return LoginServerController.IcmpPingCallBack && ((0, puerts_1.releaseManualReleaseDelegate)(LoginServerController.D3t); LoginServerController.IcmpPingCallBack = void 0), !(LoginServerController.PkM = "")
+        return LoginServerController.IcmpPingCallBack && ((0, puerts_1.releaseManualReleaseDelegate)(LoginServerController.D3t); LoginServerController.IcmpPingCallBack = void 0), !(LoginServerController.nXM = "")
     }
 }(exports.LoginServerController = LoginServerController).IcmpPingCallBack = void 0;
-LoginServerController.PkM = "";
+LoginServerController.nXM = "";
 LoginServerController.yEi = () =>
 {
     ModelManager_1.ModelManager.LoginServerModel.CurrentSelectServerData && ModelManager_1.ModelManager.LoginServerModel.SaveFirstLogin(ModelManager_1.ModelManager.LoginModel.GetSdkLoginConfig()?.Uid ?? "", ModelManager_1.ModelManager.LoginServerModel.CurrentSelectServerData)
@@ -88,7 +88,7 @@ LoginServerController.TEi = (e, r, o, n, l, t, i) =>
 LoginServerController.D3t = (e, r) =>
 {
     var o;
-    e === LoginServerController.PkM ? (LoginServerController.PkM = "", (o = new LoginDefine_1.GARPingResult).IpAddress = e; o.Time = r; o = JSON.stringify(o); ModelManager_1.ModelManager.LoginModel.GarPingResults = o, Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 28, "IcmpGARCallBack", ["ipAddress", e], ["time", r])) : (ControllerHolder_1.ControllerHolder.KuroSdkController.GetIfGlobalSdk() && ModelManager_1.ModelManager.LoginServerModel.RefreshIpPing(e, r), Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 28, "IcmpCallBack", ["ipAddress", e], ["time", r]))
+    e === LoginServerController.nXM ? (LoginServerController.nXM = "", (o = new LoginDefine_1.GARPingResult).IpAddress = e; o.Time = r; o = JSON.stringify(o); ModelManager_1.ModelManager.LoginModel.GarPingResults = o, Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 28, "IcmpGARCallBack", ["ipAddress", e], ["time", r])) : (ControllerHolder_1.ControllerHolder.KuroSdkController.GetIfGlobalSdk() && ModelManager_1.ModelManager.LoginServerModel.RefreshIpPing(e, r), Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 28, "IcmpCallBack", ["ipAddress", e], ["time", r]))
 };
 LoginServerController.LEi = (e, r, o) =>
 {

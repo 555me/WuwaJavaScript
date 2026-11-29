@@ -12,15 +12,15 @@ class FloatingSubtitle2dCloseGuard
     constructor()
     {
         this.ujr = void 0;
-        this.l7M = 0;
-        this._7M = () =>
+        this.t1E = 0;
+        this.i1E = () =>
         {
             var i = this.ujr;
             if (i?.IsValid())
             {
                 i = i.GetCurrentTime();
                 i = (i.Time.FrameNumber.Value + i.Time.SubFrame) * i.Rate.Denominator / i.Rate.Numerator;
-                if (!(1e-6 < Math.abs(i - this.l7M)))
+                if (!(1e-6 < Math.abs(i - this.t1E)))
                 {
                     this.Stop();
                     const e = UiManager_1.UiManager.GetViewByName("PlotArtWord2dView");
@@ -38,7 +38,7 @@ class FloatingSubtitle2dCloseGuard
     }
     Start(i, a, _)
     {
-        if (this.Stop(); this.u7M(_.LevelSequencePath) && _.Mark && "loop" !== _.PlayMode)
+        if (this.Stop(); this.r1E(_.LevelSequencePath) && _.Mark && "loop" !== _.PlayMode)
         {
             a = a.GetMovieScene();
             i = i.GetPlayer();
@@ -53,16 +53,16 @@ class FloatingSubtitle2dCloseGuard
                     t = Math.max(t, s.FrameNumber.Value);
                     s.Label === _.Mark && void 0 === e && (e = s.FrameNumber.Value)
                 }
-                void 0 !== e && e === t && (a = a.TickResolution; this.l7M = t * a.Denominator / a.Numerator, (this.ujr = i).OnPause.Add(this._7M))
+                void 0 !== e && e === t && (a = a.TickResolution; this.t1E = t * a.Denominator / a.Numerator, (this.ujr = i).OnPause.Add(this.i1E))
             }
         }
     }
     Stop()
     {
-        this.ujr?.IsValid() && this.ujr.OnPause.Remove(this._7M);
+        this.ujr?.IsValid() && this.ujr.OnPause.Remove(this.i1E);
         this.ujr = void 0
     }
-    u7M(i)
+    r1E(i)
     {
         switch (i)
         {

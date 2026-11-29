@@ -20,16 +20,16 @@ class BlackboardController extends ControllerBase_1.ControllerBase
 {
     static OnInit()
     {
-        return Net_1.Net.Register(23585, BlackboardController.g0r), Net_1.Net.Register(17963, BlackboardController.f0r), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RemoveCreatureDataComponentCache; this.p0r), !0
+        return Net_1.Net.Register(29270, BlackboardController.g0r), Net_1.Net.Register(17617, BlackboardController.f0r), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RemoveCreatureDataComponentCache; this.p0r), !0
     }
     static OnClear()
     {
-        return Net_1.Net.UnRegister(23585), Net_1.Net.UnRegister(17963), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RemoveCreatureDataComponentCache; this.p0r), !0
+        return Net_1.Net.UnRegister(29270), Net_1.Net.UnRegister(17617), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RemoveCreatureDataComponentCache; this.p0r), !0
     }
     static v0r(t)
     {
         var o = Protocol_1.Aki.Protocol.OJn.create();
-        o.C6n = t, Net_1.Net.Call(22945, o; t =>
+        o.C6n = t, Net_1.Net.Call(21911, o; t =>
         {})
     }
     static M0r(t, o)
@@ -41,7 +41,7 @@ class BlackboardController extends ControllerBase_1.ControllerBase
     {
         let r = this.PendingBlackboardParams.get(t);
         r = r || new Map;
-        for (const a of o) ConfigManager_1.ConfigManager.AiConfig.CheckBlackboardWhiteList(a.Z4n) && r.set(a.Z4n, a);
+        for (const a of o) ConfigManager_1.ConfigManager.AiConfig.CheckBlackboardWhiteList(a.Z4n) && (CombatLog_1.CombatLog.Debug("Ai", t, "请求修改黑板值", ["k", a.Z4n], ["v", a[a.e5n]]), r.set(a.Z4n, a));
         0 < r.size && this.PendingBlackboardParams.set(t, r)
     }
     static GetIntValueByWorld(t)

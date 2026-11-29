@@ -25,45 +25,45 @@ class ElementalFieldCameraBlockController extends ControllerBase_1.ControllerBas
     static qFt()
     {
         this.yig.clear();
-        this.u6M.clear();
-        this.c6M.length = 0;
-        this.d6M = !1
+        this.uhE.clear();
+        this.chE.length = 0;
+        this.dhE = !1
     }
     static RegisterTarget(e)
     {
         this.yig.add(e);
-        this.d6M ? (this.u6M.delete(e); this.c6M.push(e)) : this.u6M.add(e)
+        this.dhE ? (this.uhE.delete(e); this.chE.push(e)) : this.uhE.add(e)
     }
     static UnregisterTarget(e)
     {
-        this.yig.delete(e) && this.u6M.delete(e)
+        this.yig.delete(e) && this.uhE.delete(e)
     }
     static get IsCameraInField()
     {
-        return this.d6M
+        return this.dhE
     }
     static OnTick(e)
     {
-        this.m6M();
-        0 === this.yig.size ? 0 < this.c6M.length && (this.c6M.length = 0) : this.g6M()
+        this.mhE();
+        0 === this.yig.size ? 0 < this.chE.length && (this.chE.length = 0) : this.ghE()
     }
-    static m6M()
+    static mhE()
     {
-        var e = this.f6M();
+        var e = this.fhE();
         if (e)
         {
-            e = this.C6M(e);
-            if (e !== this.d6M)
+            e = this.ChE(e);
+            if (e !== this.dhE)
             {
-                this.d6M = e;
-                this.u6M.clear();
-                this.c6M.length = 0;
-                for (const t of this.yig) this.c6M.push(t);
-                e && this.g6M(this.c6M.length)
+                this.dhE = e;
+                this.uhE.clear();
+                this.chE.length = 0;
+                for (const t of this.yig) this.chE.push(t);
+                e && this.ghE(this.chE.length)
             }
         }
     }
-    static C6M(e)
+    static ChE(e)
     {
         var t = ModelManager_1.ModelManager.ElementalCasketModel?.PlayerFieldSphere;
         if (t?.Enabled)
@@ -77,22 +77,22 @@ class ElementalFieldCameraBlockController extends ControllerBase_1.ControllerBas
         }
         return ControllerHolder_1.ControllerHolder.ElementalFieldVolumeController.IsLocationInAnyField(e, ElementalCasketDefine_1.elementalFieldCameraBlockElementalType)
     }
-    static g6M(e = ElementalCasketDefine_1.ELEMENTAL_FIELD_CAMERA_BLOCK_APPLY_BATCH)
+    static ghE(e = ElementalCasketDefine_1.ELEMENTAL_FIELD_CAMERA_BLOCK_APPLY_BATCH)
     {
         let t = e;
-        for (var r = this.d6M; 0 < t && 0 < this.c6M.length;)
+        for (var r = this.dhE; 0 < t && 0 < this.chE.length;)
         {
-            var i = this.c6M.pop();
-            this.yig.has(i) && !this.u6M.has(i) && (t--, i.ApplyCameraBlock(r)) && this.u6M.add(i)
+            var i = this.chE.pop();
+            this.yig.has(i) && !this.uhE.has(i) && (t--, i.ApplyCameraBlock(r)) && this.uhE.add(i)
         }
     }
-    static f6M()
+    static fhE()
     {
         var e = ModelManager_1.ModelManager.CameraModel?.MainModel;
         if (e?.CurrentCameraActor?.IsValid()) return e.CameraLocation
     }
 }(exports.ElementalFieldCameraBlockController = ElementalFieldCameraBlockController).yig = new Set;
-ElementalFieldCameraBlockController.d6M = !1;
-ElementalFieldCameraBlockController.u6M = new Set;
-ElementalFieldCameraBlockController.c6M = [];
+ElementalFieldCameraBlockController.dhE = !1;
+ElementalFieldCameraBlockController.uhE = new Set;
+ElementalFieldCameraBlockController.chE = [];
 //# sourceMappingURL=ElementalFieldCameraBlockController.js.map

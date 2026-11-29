@@ -164,11 +164,11 @@ class LevelFlowResourceManager
                         if (s)
                         {
                             var s = s.GetEntityType();
-                            if (s !== Protocol_1.Aki.Protocol.kks.zAS && s !== Protocol_1.Aki.Protocol.kks.HI_) Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 59, "Entity不是Character或Vehicle", ["EntityId", t]);
+                            if (s !== Protocol_1.Aki.Protocol.kks.X4S && s !== Protocol_1.Aki.Protocol.kks.HI_) Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 59, "Entity不是Character或Vehicle", ["EntityId", t]);
                             else
                             {
                                 let e = void 0;
-                                e = s === Protocol_1.Aki.Protocol.kks.HI_ ? (s = i.Entity.GetComponent(257), GameplayCueHookCommonItem_1.GameplayCueHookCommonItem.Spawn(s.Actor, FNameUtil_1.FNameUtil.GetDynamicFName(a.Socket), r.D_K2_GetActorLocation(), a.Resources)) : (s = i.Entity.GetComponent(3), GameplayCueHookCommonItem_1.GameplayCueHookCommonItem.Spawn(s.Actor, FNameUtil_1.FNameUtil.GetDynamicFName(a.Socket), r.D_K2_GetActorLocation(), a.Resources));
+                                e = s === Protocol_1.Aki.Protocol.kks.HI_ ? (s = i.Entity.GetComponent(259), GameplayCueHookCommonItem_1.GameplayCueHookCommonItem.Spawn(s.Actor, FNameUtil_1.FNameUtil.GetDynamicFName(a.Socket), r.D_K2_GetActorLocation(), a.Resources)) : (s = i.Entity.GetComponent(3), GameplayCueHookCommonItem_1.GameplayCueHookCommonItem.Spawn(s.Actor, FNameUtil_1.FNameUtil.GetDynamicFName(a.Socket), r.D_K2_GetActorLocation(), a.Resources));
                                 this.v1m.set(t, e);
                                 this.y1m.set(t, r)
                             }

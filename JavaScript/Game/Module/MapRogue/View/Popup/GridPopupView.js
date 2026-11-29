@@ -126,9 +126,18 @@ this.sO1]]
         {
             StringUtils_1.StringUtils.IsEmpty(o.Icon) || this.SetSpriteByPath(o.Icon, e, !1), LguiUtil_1.LguiUtil.SetLocalTextNew(t, o.Title);
             this.Description.SetDescriptionByTextId(o.Desc);
-            e = this.Vm.GetSubTxtInfo();
-            t = (e && i.SetText(e); i.SetUIActive(!StringUtils_1.StringUtils.IsEmpty(e)), n.RootUIComp.SetUIActive(this.Vm.HasBtnDetail); this.Vm.EventAvailable());
-            if (this.ConditionBar.SetUiActive(!t), !t)
+            var e = this.Vm.GetSubTxtInfo();
+            i = (e && i.SetText(e); i.SetUIActive(!StringUtils_1.StringUtils.IsEmpty(e)), n.RootUIComp.SetUIActive(this.Vm.HasBtnDetail), Macro_1.NOT_SHIPPING_ENVIRONMENT && ModelManager_1.ModelManager.MapRogueModel.GetDebugMode() && (i = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(o.Title); e = this.Vm.GameInfo.GetGridPos(this.Vm.GridData.GridIndex); t.SetText(i + ` // (${e.X},${e.Y})`); n = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(o.Desc); t = `
+                
+GridId: ${this.Vm.GridData.GridId}   GridIndex: ${this.Vm.GridData.GridIndex} 
+                
+EventId: ${this.Vm.GridData.GridEventId}   EventType: ${this.Vm.GridData.EventType}
+                
+ConditionId: ${this.Vm.GridData.ConditionInfo?.s5n??0}   Progress (${this.Vm.GridData.ConditionInfo?.lMs} / ${this.Vm.GridData.ConditionInfo?.j6n})
+                
+IsUnlock: ${this.Vm.GridData.IsUnlock()}
+                `; this.Description.SetDescriptionByText(n + t)); this.Vm.EventAvailable());
+            if (this.ConditionBar.SetUiActive(!i), !i)
             {
                 switch (this.ConditionBar.SetButtonVisible(!1); this.Vm.GameInfo.MoveState)
                 {
@@ -137,8 +146,8 @@ this.sO1]]
                     case 3:
                         return void this.ConditionBar.SetTextByTextId("RogueRes_Block_UnableMove_Event")
                 }
-                i = this.Vm.GridData.ConditionInfo;
-                i && this.ConditionBar.SetTextByTextId(o.CondText, i.lMs.toString(), i.j6n.toString())
+                e = this.Vm.GridData.ConditionInfo;
+                e && this.ConditionBar.SetTextByTextId(o.CondText, e.lMs.toString(), e.j6n.toString())
             }
         }
     }

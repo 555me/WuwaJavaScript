@@ -23,7 +23,7 @@ let RolePartyComponent = class RolePartyComponent extends EntityComponent_1.Enti
     OnStart()
     {
         var e = this.Entity.GetComponent(0);
-        t = this.Entity.CheckGetComponent(227);
+        t = this.Entity.CheckGetComponent(229);
         o = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e.GetRoleId());
         o = ConfigManager_1.ConfigManager.InfluenceConfig.GetInfluenceConfig(o.PartyId);
         if (o)
@@ -33,6 +33,6 @@ e.GetRoleId()]);
         return !0
     }
 };
-RolePartyComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(312)], RolePartyComponent);
+RolePartyComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(314)], RolePartyComponent);
 exports.RolePartyComponent = RolePartyComponent;
 //# sourceMappingURL=RolePartyComponent.js.map

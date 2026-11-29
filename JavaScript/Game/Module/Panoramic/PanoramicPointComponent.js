@@ -253,6 +253,6 @@ this.xe]), 1))
         this.DestroyShowSpotEvent()
     }
 };
-PanoramicPointComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(363)], PanoramicPointComponent);
+PanoramicPointComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(365)], PanoramicPointComponent);
 exports.PanoramicPointComponent = PanoramicPointComponent;
 //# sourceMappingURL=PanoramicPointComponent.js.map

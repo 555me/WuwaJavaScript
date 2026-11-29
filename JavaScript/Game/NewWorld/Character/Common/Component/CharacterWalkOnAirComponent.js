@@ -86,7 +86,7 @@ let CharacterWalkOnAirComponent = CharacterWalkOnAirComponent_1 = class Characte
     OnStart()
     {
         this.Hte = this.Entity.GetComponent(3);
-        var t = this.Entity.GetComponent(227);
+        var t = this.Entity.GetComponent(229);
         return !!t?.Valid && (this.Iz1 = this.Hte.Actor; this.Lie = t, !!this.Entity.GetComponent(197)?.Valid) && (this.k_(); this.mBe = this.Entity.GetComponent(194), !0)
     }
     k_()
@@ -109,10 +109,11 @@ let CharacterWalkOnAirComponent = CharacterWalkOnAirComponent_1 = class Characte
     }
     Rz1()
     {
-        0 < this.Ez1.length || (this.thu = 0; this.nhu(0); this.ehu[0]?.SetCollisionEnabled(1); this.nhu(1); this.ehu[1]?.SetCollisionEnabled(0))
+        0 < this.Ez1.length || (CombatLog_1.CombatLog.Debug("Move"; this.Entity, "WalkOnAir CreateAirFloor"); this.thu = 0; this.nhu(0); this.ehu[0]?.SetCollisionEnabled(1); this.nhu(1); this.ehu[1]?.SetCollisionEnabled(0))
     }
     Tz1(t)
     {
+        CombatLog_1.CombatLog.Debug("Move"; this.Entity, "WalkOnAir SetIsWalkOnAir", ["bStart", t]);
         t === this.Mz1 ? t && this.wz1() : (this.Mz1 = t) ? (this.wz1(); this.ehu[this.thu]?.SetCollisionEnabled(1); this.mBe.SetPositionSubState(CharacterUnifiedStateTypes_1.ECharPositionSubState.WalkOnAir)) : (this.ehu[this.thu]?.SetCollisionEnabled(0); this.mBe.SetPositionSubState(CharacterUnifiedStateTypes_1.ECharPositionSubState.None))
     }
     wz1(t = !1)

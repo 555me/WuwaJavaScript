@@ -27,11 +27,11 @@ class ActivityBlackCoastController extends ActivityControllerBase_1.ActivityCont
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(25531; this.Pja)
+        Net_1.Net.Register(24214; this.Pja)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(25531)
+        Net_1.Net.UnRegister(24214)
     }
     OnAddEvents()
     {
@@ -73,10 +73,10 @@ class ActivityBlackCoastController extends ActivityControllerBase_1.ActivityCont
     {
         var o = new Protocol_1.Aki.Protocol.hf_;
         o.w6n = t;
-        o.Bja = e, Net_1.Net.Call(26746, o; t =>
+        o.Bja = e, Net_1.Net.Call(17762, o; t =>
         {
             if (t)
-                if (t.fMs !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.fMs, 28050);
+                if (t.fMs !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.fMs, 15194);
                 else
                     for (const e of this.wja()) e.SetProgressRewardDataGot(t.rM_)
         })
@@ -84,10 +84,10 @@ class ActivityBlackCoastController extends ActivityControllerBase_1.ActivityCont
     static RequestTaskReward(o, r)
     {
         var t = new Protocol_1.Aki.Protocol.sf_;
-        t.gps = r, Net_1.Net.Call(23757, t; t =>
+        t.gps = r, Net_1.Net.Call(24224, t; t =>
         {
             if (t)
-                if (t.fMs !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.fMs, 20483);
+                if (t.fMs !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.fMs, 15065);
                 else
                     for (const e of this.wja()) e.SetTaskRewardGot(o, r)
         })

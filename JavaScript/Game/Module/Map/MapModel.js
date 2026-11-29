@@ -54,7 +54,7 @@ class MapModel extends ModelBase_1.ModelBase
         this.HonamiScanMarkInfo = new Map;
         this.Wcl = void 0;
         this.Qcl = void 0;
-        this.kdM = new Map;
+        this.VwM = new Map;
         this.MapLifeEventListenerTriggerMap = void 0;
         this.Qcc = [];
         this.Tj1 = new Set;
@@ -118,7 +118,7 @@ class MapModel extends ModelBase_1.ModelBase
         this.PDi.clear();
         this.Wcl.clear();
         this.Qcl.clear();
-        this.kdM.clear();
+        this.VwM.clear();
         this.of1.clear();
         this.rQd.clear();
         this.EDi = void 0;
@@ -775,32 +775,32 @@ class MapModel extends ModelBase_1.ModelBase
         this.Wcl.clear();
         for (const t of e) this.UpdateBoxSlotInfo(t)
     }
-    static GdM(e, t, r)
+    static HwM(e, t, r)
     {
         return e + `_${t}_` + r
     }
     FullUpdateTreasureChestCount(e)
     {
-        this.kdM.clear();
-        for (const t of e) this.kdM.set(MapModel.GdM(t.s6n, t.CVn, t._uS), t);
+        this.VwM.clear();
+        for (const t of e) this.VwM.set(MapModel.HwM(t.s6n, t.CVn, t.igS), t);
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnTreasureChestCountChanged, void 0)
     }
     IncrementTreasureChestCount(e, t, r)
     {
         const i = new Set;
-        for (const n of t) i.add(MapModel.GdM(Protocol_1.Aki.Protocol.cuS.Proto_Instance, n, e));
-        for (const o of r) i.add(MapModel.GdM(Protocol_1.Aki.Protocol.cuS.Suc, o, e));
+        for (const n of t) i.add(MapModel.HwM(Protocol_1.Aki.Protocol.ogS.Proto_Instance, n, e));
+        for (const o of r) i.add(MapModel.HwM(Protocol_1.Aki.Protocol.ogS.Suc, o, e));
         for (const s of i)
         {
-            var a = this.kdM.get(s);
-            a && a.uuS++
+            var a = this.VwM.get(s);
+            a && a.rgS++
         }
-        t = this.GetCurTreasureChestCountList().some(e => i.has(MapModel.GdM(e.s6n, e.CVn, e._uS)));
+        t = this.GetCurTreasureChestCountList().some(e => i.has(MapModel.HwM(e.s6n, e.CVn, e.igS)));
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnTreasureChestCountChanged, t ? e : void 0)
     }
     GetTreasureChestCount(e, t, r)
     {
-        return this.kdM.get(MapModel.GdM(e, t, r))
+        return this.VwM.get(MapModel.HwM(e, t, r))
     }
     GetTreasureChestCountList(e, t)
     {
@@ -814,14 +814,14 @@ class MapModel extends ModelBase_1.ModelBase
     }
     GetCurTreasureChestCountList()
     {
-        const t = this.OdM();
-        return t ? this.GetTreasureChestCountList(t.TargetType, t.TargetId).filter(e => t.StatTypes.includes(e._uS)) : []
+        const t = this.jwM();
+        return t ? this.GetTreasureChestCountList(t.TargetType, t.TargetId).filter(e => t.StatTypes.includes(e.igS)) : []
     }
-    OdM()
+    jwM()
     {
         if (ModelManager_1.ModelManager.WorldMapModel.IsPlayerInInstanceDungeon()) return (e = ModelManager_1.ModelManager.GameModeModel.InstanceDungeon) && 0 !== e.Id && 0 !== e.TreasureChestStatTypes.length ?
         {
-            TargetType: Protocol_1.Aki.Protocol.cuS.Proto_Instance,
+            TargetType: Protocol_1.Aki.Protocol.ogS.Proto_Instance,
             TargetId: e.Id,
             StatTypes: e.TreasureChestStatTypes
         } : void 0;
@@ -831,7 +831,7 @@ class MapModel extends ModelBase_1.ModelBase
             {
                 var t = ConfigManager_1.ConfigManager.AreaConfig.GetAreaInfo(r)?.TreasureChestStatTypes ?? [];
                 if (0 < t.length) return {
-                    TargetType: Protocol_1.Aki.Protocol.cuS.Suc,
+                    TargetType: Protocol_1.Aki.Protocol.ogS.Suc,
                     TargetId: r,
                     StatTypes: t
                 }

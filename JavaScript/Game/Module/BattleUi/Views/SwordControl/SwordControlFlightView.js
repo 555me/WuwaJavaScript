@@ -24,14 +24,14 @@ class SwordControlFlightView extends UiViewBase_1.UiViewBase
         this.Vpy = void 0;
         this.Hpy = void 0;
         this.Wst = void 0;
-        this.WmS = void 0;
+        this.RpS = void 0;
         this.lgu = () =>
         {
             this.Hwc()
         };
-        this.KmS = (t, i) =>
+        this.LpS = (t, i) =>
         {
-            this.QmS(!i)
+            this.wpS(!i)
         }
     }
     OnRegisterComponent()
@@ -61,7 +61,7 @@ class SwordControlFlightView extends UiViewBase_1.UiViewBase
         this.Vpy = void 0;
         this.Hpy?.Destroy();
         this.Hpy = void 0;
-        this.XmS(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiCurRoleDataChanged; this.lgu);
+        this.bpS(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiCurRoleDataChanged; this.lgu);
         this.Wst = void 0
     }
     OnBeforeShow()
@@ -75,25 +75,25 @@ class SwordControlFlightView extends UiViewBase_1.UiViewBase
     Hwc()
     {
         var t = ModelManager_1.ModelManager.BattleUiModel.GetCurRoleData();
-        this.Wst !== t && (this.XmS(); this.Wst = t; this.YmS());
-        this.zmS()
+        this.Wst !== t && (this.bpS(); this.Wst = t; this.PpS());
+        this.DpS()
     }
-    YmS()
+    PpS()
     {
         var t = this.Wst?.GameplayTagComponent;
-        t && (this.WmS = t.ListenForTagAddOrRemove(HIDE_ATTACK_BTN_TAG_ID; this.KmS))
+        t && (this.RpS = t.ListenForTagAddOrRemove(HIDE_ATTACK_BTN_TAG_ID; this.LpS))
     }
-    XmS()
+    bpS()
     {
-        this.WmS?.EndTask();
-        this.WmS = void 0
+        this.RpS?.EndTask();
+        this.RpS = void 0
     }
-    zmS()
+    DpS()
     {
         var t = this.Wst?.GameplayTagComponent?.HasTag(HIDE_ATTACK_BTN_TAG_ID) ?? !1;
-        this.QmS(!t)
+        this.wpS(!t)
     }
-    QmS(t)
+    wpS(t)
     {
         this.GetItem(2)?.SetUIActive(t)
     }

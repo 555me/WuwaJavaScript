@@ -14,11 +14,11 @@ var EBagComponents;
 }(EBagComponents = exports.EBagComponents || (exports.EBagComponents = {}));
 class DangoBrawlOutBackpackBag extends DangoBrawlOutBackpackItemBase_1.DangoBrawlOutBackpackItemBase
 {
-    get PXS()
+    get A1M()
     {
         return this.GetTexture(EBagComponents.SprIconMask02)
     }
-    get bXS()
+    get U1M()
     {
         return this.GetTexture(EBagComponents.SprIconMask03)
     }
@@ -30,7 +30,7 @@ class DangoBrawlOutBackpackBag extends DangoBrawlOutBackpackItemBase_1.DangoBraw
     }
     CollectIconTextures(e)
     {
-        super.CollectIconTextures(e), void 0 !== this.PXS && e.push(this.PXS), void 0 !== this.bXS && e.push(this.bXS)
+        super.CollectIconTextures(e), void 0 !== this.A1M && e.push(this.A1M), void 0 !== this.U1M && e.push(this.U1M)
     }
 }
 exports.DangoBrawlOutBackpackBag = DangoBrawlOutBackpackBag;

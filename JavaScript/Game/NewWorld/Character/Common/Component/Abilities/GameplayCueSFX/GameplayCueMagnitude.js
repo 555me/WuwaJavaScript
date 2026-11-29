@@ -171,8 +171,8 @@ this.CueConfig.Id]), !1)
     iqi()
     {
         this.$te = this.EntityHandle.Entity.GetComponent(191);
-        this.m1t = this.EntityHandle.Entity.GetComponent(232);
-        this.Xte = this.EntityHandle.Entity.GetComponent(227)
+        this.m1t = this.EntityHandle.Entity.GetComponent(234);
+        this.Xte = this.EntityHandle.Entity.GetComponent(229)
     }
 }
 exports.GameplayCueMagnitude = GameplayCueMagnitude;

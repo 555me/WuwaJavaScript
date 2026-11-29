@@ -20,6 +20,10 @@ class ExploreRouletteType
     {
         return this.sortid()
     }
+    get ShowInAssemblyView()
+    {
+        return this.showinassemblyview()
+    }
     get ShowInPad()
     {
         return this.showinpad()
@@ -36,14 +40,14 @@ class ExploreRouletteType
     {
         return this.tabicon()
     }
-    __init(t, e)
+    __init(t, s)
     {
         return this.z7 = t;
-        this.J7 = e, this
+        this.J7 = s, this
     }
-    static getRootAsExploreRouletteType(t, e)
+    static getRootAsExploreRouletteType(t, s)
     {
-        return (e || new ExploreRouletteType).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new ExploreRouletteType).__init(t.readInt32(t.position()) + t.position(), t)
     }
     id()
     {
@@ -55,27 +59,32 @@ class ExploreRouletteType
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    showinpad()
+    showinassemblyview()
     {
         var t = this.J7.__offset(this.z7, 8);
+        return !t || !!this.J7.readInt8(this.z7 + t)
+    }
+    showinpad()
+    {
+        var t = this.J7.__offset(this.z7, 10);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
     unlockfuncid()
     {
-        var t = this.J7.__offset(this.z7, 10);
+        var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     tabname(t)
     {
-        var e = this.J7.__offset(this.z7, 12);
-        e = e ? this.J7.__string(this.z7 + e, t) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        var s = this.J7.__offset(this.z7, 14);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
     tabicon(t)
     {
-        var e = this.J7.__offset(this.z7, 14);
-        e = e ? this.J7.__string(this.z7 + e, t) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        var s = this.J7.__offset(this.z7, 16);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
 }
 exports.ExploreRouletteType = ExploreRouletteType;

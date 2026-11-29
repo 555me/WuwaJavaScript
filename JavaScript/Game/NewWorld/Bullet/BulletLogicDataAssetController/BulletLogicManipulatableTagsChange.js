@@ -20,7 +20,7 @@ class BulletLogicManipulatableTagsChange extends BulletLogicController_1.BulletL
             var t = t.Entity;
             e = t?.GetComponent(175);
             r = this.Parameter;
-            l = t?.GetComponent(218);
+            l = t?.GetComponent(220);
             if (e && this.CheckCondition(t) && l)
             {
                 var o = r.AddTags.GameplayTags;
@@ -43,7 +43,7 @@ class BulletLogicManipulatableTagsChange extends BulletLogicController_1.BulletL
     CheckCondition(t)
     {
         var e = this.Parameter;
-        r = t?.GetComponent(218);
+        r = t?.GetComponent(220);
         if (!r) return !1;
         var l = e.ExistTagsCondition.GameplayTags;
         o = l.Num();

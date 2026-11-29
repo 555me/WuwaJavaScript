@@ -23,10 +23,10 @@ class DangoBrawlChooseCardView extends UiViewBase_1.UiViewBase
     constructor(e)
     {
         super(e);
-        this.zYS = -1;
-        this.WRM = new Array(3).fill(void 0);
+        this.euM = -1;
+        this.Q3M = new Array(3).fill(void 0);
         this.IEu = [];
-        this.KRM = [2, 7, 8];
+        this.X3M = [2, 7, 8];
         this.xQu = void 0;
         this.X8u = void 0;
         this.Y5i = () =>
@@ -34,24 +34,24 @@ class DangoBrawlChooseCardView extends UiViewBase_1.UiViewBase
             var e = Object.assign(new DangoBrawlCardItem_1.DangoBrawlCardItem,
             {
                 ClickCardCallBack: this.ZW1,
-                ClickCardHyperlinkCallBack: this.ezS
+                ClickCardHyperlinkCallBack: this.ruM
             });
             return e.BindCanToggleExecuteChange(this.A5e), e
         };
-        this.tzS = e =>
+        this.ouM = e =>
         {
-            e < 0 || e >= this.WRM.length || (this.izS(); this.QRM(e))
+            e < 0 || e >= this.Q3M.length || (this.nuM(); this.Y3M(e))
         };
         this.ZW1 = e =>
         {
             var t;
-            this.zYS !== e && (t = 0 <= this.zYS && this.zYS < this.WRM.length ? this.WRM[this.zYS] : void 0; this.zYS = e, t?.SetToggleState(!1, !1))
+            this.euM !== e && (t = 0 <= this.euM && this.euM < this.Q3M.length ? this.Q3M[this.euM] : void 0; this.euM = e, t?.SetToggleState(!1, !1))
         };
-        this.ezS = (e, t) =>
+        this.ruM = (e, t) =>
         {
-            this.rzS(e, t)
+            this.suM(e, t)
         };
-        this.iWS = e =>
+        this.naM = e =>
         {
             UiManager_1.UiManager.OpenView("DangoBrawlCombineView", Object.assign(new DangoBrawlInterface_1.DangoBrawlCombineViewOpenData,
             {
@@ -62,12 +62,12 @@ class DangoBrawlChooseCardView extends UiViewBase_1.UiViewBase
                 ShowSelfIntoOther: !0
             }))
         };
-        this.A5e = e => e !== this.zYS;
+        this.A5e = e => e !== this.euM;
         this.p5t = () =>
         {
-            this.zYS < 0 ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("DangoBrawlTips001") : (this.X8u?.SetTipsVisible(!1), ActivityControllerHolder_1.ActivityControllerHolder.ActivityDangoBrawlController.RequestEventSelect(this.zYS), (0 <= this.zYS && this.zYS < this.WRM.length ? this.WRM[this.zYS] : void 0)?.PlayChooseSeq(); this.CloseMe())
+            this.euM < 0 ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("DangoBrawlTips001") : (this.X8u?.SetTipsVisible(!1), ActivityControllerHolder_1.ActivityControllerHolder.ActivityDangoBrawlController.RequestEventSelect(this.euM), (0 <= this.euM && this.euM < this.Q3M.length ? this.Q3M[this.euM] : void 0)?.PlayChooseSeq(); this.CloseMe())
         };
-        this.ozS = () =>
+        this.auM = () =>
         {
             this.Hide()
         };
@@ -75,12 +75,12 @@ class DangoBrawlChooseCardView extends UiViewBase_1.UiViewBase
         {
             this.X8u?.SetTipsVisible(!1)
         };
-        this._yM = () =>
+        this.mxM = () =>
         {
             this.Show()
         }
     }
-    get e8S()
+    get otM()
     {
         return ModelManager_1.ModelManager.DangoBrawlModel?.GetDataController()
     }
@@ -89,42 +89,42 @@ class DangoBrawlChooseCardView extends UiViewBase_1.UiViewBase
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIHorizontalLayout], [2, UE.UIItem], [7, UE.UIItem], [8, UE.UIItem], [3, UE.UIButtonComponent], [4, UE.UIButtonComponent], [6, UE.UIButtonComponent], [5, UE.UIItem]];
         this.BtnBindInfo = [[3;
 this.p5t], [4;
-this.ozS], [6;
+this.auM], [6;
 this.D1c]]
     }
     async OnBeforeStartAsync()
     {
-        this.e8S?.SetViewIsInThreeChoose(!0), await Promise.all(this.PLg());
+        this.otM?.SetViewIsInThreeChoose(!0), await Promise.all(this.PLg());
         this.X8u = new DangoBrawlItemTipsBase_1.DangoBrawlItemTipsBase;
         this.X8u.SetMaskAttach(this.GetButton(6));
-        this.X8u.OnCombineInfoClick = this.iWS;
+        this.X8u.OnCombineInfoClick = this.naM;
         this.GetButton(6)?.RootUIComp.SetUIActive(!1);
         this.Qh_(), await this.X8u.CreateThenShowByActorAsync(this.GetItem(5).GetOwner());
-        this.X8u.SetTipsVisible(!1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlThreeChooseRecover; this._yM), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlChooseCardRefresh; this.tzS)
+        this.X8u.SetTipsVisible(!1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlThreeChooseRecover; this.mxM), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlChooseCardRefresh; this.ouM)
     }
     OnBeforeShow()
     {
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlThreeChooseStateChanged, !0);
-        this.azS(!0)
+        this._uM(!0)
     }
     OnBeforeHide()
     {
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlThreeChooseStateChanged, !1);
-        this.azS(!1)
+        this._uM(!1)
     }
     OnBeforeDestroy()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlThreeChooseRecover; this._yM), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlChooseCardRefresh; this.tzS);
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlThreeChooseRecover; this.mxM), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlChooseCardRefresh; this.ouM);
         this.X8u?.SetTipsVisible(!1);
-        this.e8S?.SetViewIsInThreeChoose(!1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlThreeChooseClosed)
+        this.otM?.SetViewIsInThreeChoose(!1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlThreeChooseClosed)
     }
     PLg()
     {
         var t = [];
-        for (let e = 0; e < this.WRM.length; e++)
+        for (let e = 0; e < this.Q3M.length; e++)
         {
             var i = this.Y5i();
-            this.WRM[e] = i, t.push(i.CreateThenShowByActorAsync(this.GetItem(this.KRM[e]).GetOwner()))
+            this.Q3M[e] = i, t.push(i.CreateThenShowByActorAsync(this.GetItem(this.X3M[e]).GetOwner()))
         }
         return t
     }
@@ -142,26 +142,26 @@ this.D1c]]
     }
     BWu()
     {
-        this.izS();
-        for (let e = 0; e < this.WRM.length; e++) this.QRM(e)
+        this.nuM();
+        for (let e = 0; e < this.Q3M.length; e++) this.Y3M(e)
     }
-    QRM(e)
+    Y3M(e)
     {
-        var t = this.WRM[e];
-        void 0 !== t && (e < this.IEu.length ? (t.GetRootItem()?.SetUIActive(!0), t.Refresh(this.IEu[e]; this.zYS === e, e)) : t.GetRootItem()?.SetUIActive(!1))
+        var t = this.Q3M[e];
+        void 0 !== t && (e < this.IEu.length ? (t.GetRootItem()?.SetUIActive(!0), t.Refresh(this.IEu[e]; this.euM === e, e)) : t.GetRootItem()?.SetUIActive(!1))
     }
-    izS()
+    nuM()
     {
         this.IEu.splice(0);
         var e = ActivityControllerHolder_1.ActivityControllerHolder.ActivityDangoBrawlController.MyActivityData?.EventSelectServerData.CardInfos;
         if (void 0 !== e)
             for (const t of e) this.IEu.push(new DangoBrawlCardItemData_1.DangoBrawlCardItemData(t.CardId, t.RemainRefreshCount))
     }
-    azS(e)
+    _uM(e)
     {
         this.xQu?.SetEnableUiBlur(e)
     }
-    async rzS(e, t)
+    async suM(e, t)
     {
         void 0 !== this.X8u && (await this.X8u.Refresh(Object.assign(new DangoBrawlInterface_1.DangoBrawlItemTipsData,
         {

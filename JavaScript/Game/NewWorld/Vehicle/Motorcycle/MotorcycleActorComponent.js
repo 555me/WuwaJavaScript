@@ -109,6 +109,6 @@ this.CreatureData?.GetCreatureDataId()]), !1
 MotorcycleActorComponent.TmpRotator = Rotator_1.Rotator.Create();
 MotorcycleActorComponent.TmpQuat2 = Quat_1.Quat.Create();
 MotorcycleActorComponent.TmpQuat3 = Quat_1.Quat.Create();
-MotorcycleActorComponent = MotorcycleActorComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(274)], MotorcycleActorComponent);
+MotorcycleActorComponent = MotorcycleActorComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(276)], MotorcycleActorComponent);
 exports.MotorcycleActorComponent = MotorcycleActorComponent;
 //# sourceMappingURL=MotorcycleActorComponent.js.map

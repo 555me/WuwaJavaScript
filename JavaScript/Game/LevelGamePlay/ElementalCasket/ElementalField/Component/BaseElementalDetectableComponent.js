@@ -41,9 +41,9 @@ let BaseElementalDetectableComponent = class BaseElementalDetectableComponent ex
     OnActivate()
     {
         var e = this.Entity.GetComponent(0).GetPbEntityInitData();
-        e ? (e = (0, IComponent_1.getComponent)(e.ComponentsData, "ElementalEffectComponent")) ? this.VbS(e) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 49, "元素机关配置缺失，初始化失败") : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 49, "元素机关初始化失败")
+        e ? (e = (0, IComponent_1.getComponent)(e.ComponentsData, "ElementalEffectComponent")) ? this.lOS(e) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 49, "元素机关配置缺失，初始化失败") : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 49, "元素机关初始化失败")
     }
-    VbS(e)
+    lOS(e)
     {
         try
         {
@@ -100,6 +100,6 @@ this.Entity.Id], ["error", e]))
         return !(this.OwnedShapes = void 0)
     }
 };
-BaseElementalDetectableComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(385)], BaseElementalDetectableComponent);
+BaseElementalDetectableComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(387)], BaseElementalDetectableComponent);
 exports.BaseElementalDetectableComponent = BaseElementalDetectableComponent;
 //# sourceMappingURL=BaseElementalDetectableComponent.js.map

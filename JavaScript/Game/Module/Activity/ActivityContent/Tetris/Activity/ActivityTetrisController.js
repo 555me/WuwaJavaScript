@@ -35,9 +35,9 @@ class ActivityTetrisController extends ActivityControllerBase_1.ActivityControll
     }
     static SendCompleteRequest(e, t)
     {
-        Net_1.Net.Call(25007, e; e =>
+        Net_1.Net.Call(23472, e; e =>
         {
-            e && (e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 28305), t) && t()
+            e && (e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 20251), t) && t()
         })
     }
     static GetRedPointShow()

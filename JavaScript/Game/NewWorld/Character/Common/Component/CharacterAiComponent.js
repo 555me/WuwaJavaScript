@@ -2,13 +2,13 @@
 var CharacterAiComponent_1;
 __decorate = this && this.__decorate || function (t, e, i, o)
 {
-    var r;
-    s = arguments.length;
-    h = s < 3 ? e : null === o ? o = Object.getOwnPropertyDescriptor(e, i) : o;
+    var s;
+    r = arguments.length;
+    h = r < 3 ? e : null === o ? o = Object.getOwnPropertyDescriptor(e, i) : o;
     if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) h = Reflect.decorate(t, e, i, o);
     else
-        for (var n = t.length - 1; 0 <= n; n--)(r = t[n]) && (h = (s < 3 ? r(h) : 3 < s ? r(e, i, h) : r(e, i)) || h);
-    return 3 < s && h && Object.defineProperty(e, i, h), h
+        for (var n = t.length - 1; 0 <= n; n--)(s = t[n]) && (h = (r < 3 ? s(h) : 3 < r ? s(e, i, h) : s(e, i)) || h);
+    return 3 < r && h && Object.defineProperty(e, i, h), h
 };
 Object.defineProperty(exports, "__esModule",
 {
@@ -42,6 +42,7 @@ CombatLog_1 = require("../../../../Utils/CombatLog");
 BlackboardController_1 = require("../../../../World/Controller/BlackboardController");
 BaseActorComponent_1 = require("../../../Common/Component/BaseActorComponent");
 DEFAULT_LEVELAI_AIC_PATH = "/Game/Aki/AI/AINPC/Common/AIC_CommonNPC.AIC_CommonNPC_C";
+PLAYER_CONTROL_AI_DISABLE_KEY = "玩家主控权";
 tmpVector = Vector_1.Vector.Create();
 class PathLineSegment
 {
@@ -112,8 +113,8 @@ let CharacterAiComponent = CharacterAiComponent_1 = class CharacterAiComponent e
             this.MFr?.OnSkillEnd()
         };
         this.CurrentAiBehaviorTree = void 0;
-        this.qVM = 0;
-        this.TTS = void 0;
+        this.asE = 0;
+        this.TUS = void 0;
         this.UFr = void 0;
         this.Nza = (t, e) =>
         {
@@ -132,7 +133,7 @@ let CharacterAiComponent = CharacterAiComponent_1 = class CharacterAiComponent e
                     BlackboardController_1.BlackboardController.SetStringValueByEntity(this.Entity.Id, t, e.nTs)
             }
         };
-        this.aHM = void 0;
+        this.dcE = void 0;
         this.OnEntityWasRecentlyRenderedOnScreenChange = t =>
         {
             this.TsAiController?.渲染状态改变时(t)
@@ -176,7 +177,7 @@ this.Hte.Actor?.GetName()], ["AIController", t?.GetName()]), !0
     OnStart()
     {
         var t;
-        return this.MFr.SetAiDesignComp(this), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSkillEnd; this.bJe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ChangeMode; this.AiController.OnChangeMode), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.EntityCampModify; this.AiController.OnEntityCampModified), ModelManager_1.ModelManager.GameModeModel.IsMulti && (t = this.Entity.GetComponent(0).GetEntityType() === Protocol_1.Aki.Protocol.kks.sDS; this.Hte.SetAutonomous(!1, t));
+        return this.MFr.SetAiDesignComp(this), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSkillEnd; this.bJe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ChangeMode; this.AiController.OnChangeMode), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.EntityCampModify; this.AiController.OnEntityCampModified), ModelManager_1.ModelManager.GameModeModel.IsMulti && (t = this.Entity.GetComponent(0).GetEntityType() === Protocol_1.Aki.Protocol.kks.oVS; this.Hte.SetAutonomous(!1, t));
         this.xFr();
         this.HatredInitLocation.FromUeVector(this.Hte.GetInitLocation() ?? Vector_1.Vector.ZeroVectorProxy), !0
     }
@@ -197,8 +198,8 @@ this.Hte.Actor?.GetName()], ["AIController", t?.GetName()]), !0
     }
     OnEnd()
     {
-        return this.jht = !1, ++this.qVM;
-        this.TTS = void 0, EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSkillEnd; this.bJe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ChangeMode; this.AiController.OnChangeMode), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.EntityCampModify; this.AiController.OnEntityCampModified), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.EntityVarUpdate; this.Nza) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.EntityVarUpdate; this.Nza);
+        return this.jht = !1, ++this.asE;
+        this.TUS = void 0, EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSkillEnd; this.bJe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ChangeMode; this.AiController.OnChangeMode), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.EntityCampModify; this.AiController.OnEntityCampModified), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.EntityVarUpdate; this.Nza) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.EntityVarUpdate; this.Nza);
         this.DisableAi("CharacterAiComponent OnEnd");
         this.RemoveTsAiController();
         this.MFr?.Clear();
@@ -215,7 +216,8 @@ this.Hte.Actor?.GetName()], ["AIController", t?.GetName()]), !0
         var e;
         i = this.Hte.CreatureData;
         o = i.GetPbEntityInitData();
-        i.IsAutoRole() ? (e = i.GetAutoRoleConfig(); t = e ? e.AiId : 0) : o?.ComponentsData && (e = (0, IComponent_1.getComponent)(o.ComponentsData, "AiComponent"))?.AiId && !e.Disabled && (t = e.AiId, e.InitBlackBoard) && i.SetBlackboardsByConfig(e.InitBlackBoard), t ? this.LoadAiConfigs(t) : this.TryInitAndSetLevelAiBehaviorTree() || this.DisableAi("Ai Config")
+        s = i.GetRoleConfig();
+        i.IsAutoRole() ? (e = i.GetAutoRoleConfig(); t = e ? e.AiId : 0) : o?.ComponentsData && (e = (0, IComponent_1.getComponent)(o.ComponentsData, "AiComponent"))?.AiId && !e.Disabled && (t = e.AiId, e.InitBlackBoard) && i.SetBlackboardsByConfig(e.InitBlackBoard), (t = !t && s ? s.DefaultAiConfig : t) ? this.LoadAiConfigs(t) : this.TryInitAndSetLevelAiBehaviorTree() || this.DisableAi("Ai Config")
     }
     OnTick(t)
     {
@@ -231,7 +233,7 @@ this.Hte.Actor?.GetName()], ["AIController", t?.GetName()]), !0
     LoadAiConfigs(t)
     {
         var e;
-        t ? this.MFr.AiBase?.Id !== t && (e = this.Hte.CreatureData.GetEntityType() === Protocol_1.Aki.Protocol.kks.sDS; this.MFr.LoadAiConfigs(t, e); this.MFr.AiBase ? (this.EFr.has("Ai Config") && this.EnableAi("Ai Config"); this.GFr()) : this.DisableAi("Ai Config")) : this.DisableAi("Ai Config")
+        t ? this.MFr.AiBase?.Id !== t && (e = this.Hte.CreatureData.GetEntityType() === Protocol_1.Aki.Protocol.kks.oVS; this.MFr.LoadAiConfigs(t, e); this.MFr.AiBase ? (this.EFr.has("Ai Config") && this.EnableAi("Ai Config"); this.GFr()) : this.DisableAi("Ai Config")) : this.DisableAi("Ai Config")
     }
     GFr()
     {
@@ -277,8 +279,8 @@ this.Hte.Actor?.GetName()], ["AIController", t?.GetName()]), !0
         {
             if (CombatLog_1.CombatLog.Info("Ai"; this.Entity, "CharacterAiComponent.SetUeController", ["reason", e]), CharacterAiComponent_1.NFr.Start(); this.AiController?.AiConditionEvents.Clear(); this.AiController?.AiPerceptionEvents.Clear(!0); this.AiController?.AiLevelVarEvents.Clear(); this.RemoveTsAiController(); this.vFr = t; this.vFr.InitAiController(this); this.yFr && t.SetAiHateConfig(this.yFr), 0 < this.sW1.size)
                 for (var [i, o] of this.sW1) t.AiController.AiPerception.AddOrRemoveAiSense(i, o);
-            this.aW1 || t.AiController.AiPerception.SetAiSenseEnableWithoutForbidAllSense(!1), t.Possess(this.Hte.Actor);
-            this.jht && this.BFr(), CharacterAiComponent_1.NFr.Stop()
+            this.aW1 || t.AiController.AiPerception.SetAiSenseEnableWithoutForbidAllSense(!1);
+            this.IsEnabled() ? (t.Possess(this.Hte.Actor); this.jht && this.BFr()) : CombatLog_1.CombatLog.Info("Ai"; this.Entity, "CharacterAiComponent.SetUeController， Ai Component is disable", ["reason", e]), CharacterAiComponent_1.NFr.Stop()
         }
         else CombatLog_1.CombatLog.Info("Ai"; this.Entity, "CharacterAiComponent.SetUeController，controller is not TsAiController", ["reason", e])
     }
@@ -354,30 +356,30 @@ this.Mne], ["Key", t]); this.ClearBehaviorTreeBubble()) : (e = this.DisableAiHan
     {
         this.mRa = t
     }
-    RTS(t)
+    RUS(t)
     {
         var e;
-        this.CurrentAiBehaviorTree === t && (e = this.TTS; this.TTS = void 0, e) && BehaviorTreeDefines_1.BehaviorTreeDefines.TryGetBtPathFromOverrideConfig(e) === t && CommonBtRuntimeHelper_1.CommonBtRuntimeHelper.TryInitCommonBehaviorTree(this.Entity, e)
+        this.CurrentAiBehaviorTree === t && (e = this.TUS; this.TUS = void 0, e) && BehaviorTreeDefines_1.BehaviorTreeDefines.TryGetBtPathFromOverrideConfig(e) === t && CommonBtRuntimeHelper_1.CommonBtRuntimeHelper.TryInitCommonBehaviorTree(this.Entity, e)
     }
     OFr(i, o)
     {
         if (i && this.jht && this.vFr)
         {
-            const r = this.vFr;
+            const s = this.vFr;
             Log_1.Log.CheckInfo() && Log_1.Log.Info("AI", 30, "准备加载行为树AI", ["Id";
 this.MFr?.CharActorComp?.CreatureData.GetPbDataId()], ["Path", i], ["LoadId", o]), ResourceSystem_1.ResourceSystem.LoadAsync(i, UE.BehaviorTree; t =>
             {
                 var e;
-                this.qVM !== o ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "行为树加载请求已过期，不运行行为树", ["Id";
+                this.asE !== o ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "行为树加载请求已过期，不运行行为树", ["Id";
 this.Hte?.CreatureData.GetPbDataId()], ["Path", i], ["LoadId", o], ["CurrentLoadId";
-this.qVM]) : this.jht && this.CurrentAiBehaviorTree === i && this.vFr === r && (t?.IsValid() ? (this.vFr.SetupBehaviorTree(t) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("AI", 30, "开始运行行为树AI", ["Id";
+this.asE]) : this.jht && this.CurrentAiBehaviorTree === i && this.vFr === s && (t?.IsValid() ? this.IsEnabled() && this.IsActorUnderControl() && (this.vFr.SetupBehaviorTree(t) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("AI", 30, "开始运行行为树AI", ["Id";
 this.MFr.CharActorComp.CreatureData.GetPbDataId()], ["TreeName";
-t.GetName()], ["LoadId", o]); this.TFr = this.vFr.BrainComponent; this.TFr?.SetComponentTickEnabled(!1); this.RTS(i), Log_1.Log.CheckInfo() && Log_1.Log.Info("BehaviorTree", 118, "[OnRunBehaviorTree链路] CharacterAiComponent派发事件", ["EntityName";
+t.GetName()], ["LoadId", o]); this.TFr = this.vFr.BrainComponent; this.TFr?.SetComponentTickEnabled(!1); this.RUS(i), Log_1.Log.CheckInfo() && Log_1.Log.Info("BehaviorTree", 118, "[OnRunBehaviorTree链路] CharacterAiComponent派发事件", ["EntityName";
 this.Hte?.Actor?.GetName()], ["EntityId";
 this.Entity.Id], ["PbDataId";
 this.Hte?.CreatureData.GetPbDataId()], ["BehaviorTree";
 t.GetName()]), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnRunBehaviorTree), GlobalData_1.GlobalData.IsPlayInEditor && (e = this.MFr.CharActorComp.Actor.TsCharacterDebugComponent) && (e.BehaviorTree = t); this.jht) && this.wFr(); this.dbd.clear()) : (Log_1.Log.CheckError() && Log_1.Log.Error("AI", 51, "加载行为树AI资源失败", ["PbDataId";
-this.MFr.CharActorComp.CreatureData.GetPbDataId()], ["Path", i]); this.TTS = void 0))
+this.MFr.CharActorComp.CreatureData.GetPbDataId()], ["Path", i]); this.TUS = void 0))
             })
         }
     }
@@ -401,13 +403,13 @@ this.MFr.CharActorComp.CreatureData.GetPbDataId()], ["Path", i]); this.TTS = voi
             o && t.ChangeHatred(o.Id, 0, h.Z8n)
         }
         for (const n of e.tVn.TSs) this.MFr.SetCoolDownTime(n.j4n, MathUtils_1.MathUtils.LongToNumber(n.W4n), !1, "切换控制权");
-        var r = this.Entity.GetComponent(3);
-        if (r.IsAutonomousProxy !== i)
+        var s = this.Entity.GetComponent(3);
+        if (s.IsAutonomousProxy !== i)
         {
             let t = i;
-            var s = this.Entity.GetComponent(64);
-            !s || 2 !== s.CurrentState && 4 !== s.CurrentState || (t = r.IsMoveAutonomousProxy);
-            r.SetAutonomous(i, t), i && this.TsAiController?.获取控制权时();
+            var r = this.Entity.GetComponent(64);
+            !r || 2 !== r.CurrentState && 4 !== r.CurrentState || (t = s.IsMoveAutonomousProxy);
+            s.SetAutonomous(i, t), i && this.TsAiController?.获取控制权时();
             this.MFr.OnSwitchControl(i, e.W5n), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.CharSwitchControl, i), i && this.SFr.OnControl()
         }
         else this.MFr.SetControllerPlayerId(e.W5n)
@@ -420,11 +422,11 @@ this.MFr.CharActorComp.CreatureData.GetPbDataId()], ["Path", i]); this.TTS = voi
     static AiHateNotify(t, e)
     {
         var i = t.GetComponent(54).MFr.AiHateList;
-        for (const r of e.ISs)
+        for (const s of e.ISs)
         {
-            var o = MathUtils_1.MathUtils.LongToNumber(r.F4n);
+            var o = MathUtils_1.MathUtils.LongToNumber(s.F4n);
             o = ModelManager_1.ModelManager.CreatureModel.GetEntity(o);
-            o && i.ChangeHatred(o.Id, 0, r.Z8n)
+            o && i.ChangeHatred(o.Id, 0, s.Z8n)
         }
     }
     TrySetLevelAiController()
@@ -486,8 +488,8 @@ this.MFr.CharActorComp.CreatureData.GetPbDataId()], ["Path", i]); this.TTS = voi
                 if (i)
                 {
                     var o = (0, IVar_1.getVarTypeByIndex)(e.iTs);
-                    for (const r of i.Vars)
-                        if (t === r.Name) return !!r.IsClient && r.Type === o
+                    for (const s of i.Vars)
+                        if (t === s.Name) return !!s.IsClient && s.Type === o
                 }
             }
         }
@@ -495,15 +497,15 @@ this.MFr.CharActorComp.CreatureData.GetPbDataId()], ["Path", i]); this.TTS = voi
     }
     AddBehaviorTreeBubble(t)
     {
-        return !!ControllerHolder_1.ControllerHolder.DynamicFlowController.AddDynamicFlow(t) && (this.aHM = t, !0)
+        return !!ControllerHolder_1.ControllerHolder.DynamicFlowController.AddDynamicFlow(t) && (this.dcE = t, !0)
     }
     RemoveBehaviorTreeBubble(t)
     {
-        this.aHM === t && (this.aHM = void 0), ControllerHolder_1.ControllerHolder.DynamicFlowController.GetDynamicFlowByMasterActorInfo(t.MasterInfo) === t && ControllerHolder_1.ControllerHolder.DynamicFlowController.RemoveDynamicFlow(t.MasterInfo)
+        this.dcE === t && (this.dcE = void 0), ControllerHolder_1.ControllerHolder.DynamicFlowController.GetDynamicFlowByMasterActorInfo(t.MasterInfo) === t && ControllerHolder_1.ControllerHolder.DynamicFlowController.RemoveDynamicFlow(t.MasterInfo)
     }
     ClearBehaviorTreeBubble()
     {
-        var t = this.aHM;
+        var t = this.dcE;
         t && this.RemoveBehaviorTreeBubble(t)
     }
     TrySetLevelAIBehaviorTree()
@@ -519,12 +521,12 @@ this.MFr.CharActorComp.CreatureData.GetPbDataId()], ["Path", i]); this.TTS = voi
     {
         var e;
         t && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "切换AI行为树", ["Id";
-this.MFr?.CharActorComp?.CreatureData.GetPbDataId()], ["Path", t]); this.CurrentAiBehaviorTree !== t && this.ClearBehaviorTreeBubble(); this.CurrentAiBehaviorTree = t; e = ++this.qVM; this.jht) && this.vFr && this.OFr(t, e)
+this.MFr?.CharActorComp?.CreatureData.GetPbDataId()], ["Path", t]); this.CurrentAiBehaviorTree !== t && this.ClearBehaviorTreeBubble(); this.CurrentAiBehaviorTree = t; e = ++this.asE; this.jht) && this.vFr && this.OFr(t, e)
     }
     ChangeAiBehaviorTreeByCommonBt(t)
     {
         var e = BehaviorTreeDefines_1.BehaviorTreeDefines.TryGetBtPathFromOverrideConfig(t);
-        return !!e && (this.TTS = t; this.ChangeAiBehaviorTree(e), !0)
+        return !!e && (this.TUS = t; this.ChangeAiBehaviorTree(e), !0)
     }
     ResetAiBehaviorTree()
     {
@@ -532,7 +534,7 @@ this.MFr?.CharActorComp?.CreatureData.GetPbDataId()], ["Path", t]); this.Current
 this.MFr?.CharActorComp?.CreatureData.GetPbDataId()]);
         this.ClearBehaviorTreeBubble();
         this.CurrentAiBehaviorTree = void 0;
-        this.TTS = void 0, ++this.qVM;
+        this.TUS = void 0, ++this.asE;
         this.jht && this.vFr && this.BFr()
     }
     ResetRandomNodes(e, i)
@@ -540,18 +542,18 @@ this.MFr?.CharActorComp?.CreatureData.GetPbDataId()]);
         var o = this.TFr;
         if (o && o instanceof UE.BehaviorTreeComponent)
         {
-            var r = UE.KuroAILibrary.GetCurrentRootNode(o);
-            if (r)
+            var s = UE.KuroAILibrary.GetCurrentRootNode(o);
+            if (s)
             {
-                let t = this.dbd.get(r);
-                if (t || (t = new Map; this.dbd.set(r, t); this.mbd(r, t)), void 0 === e)
-                    for (const s of t.values())
-                        for (const h of s) UE.KuroAILibrary.ResetRandomNode(o, h, i);
+                let t = this.dbd.get(s);
+                if (t || (t = new Map; this.dbd.set(s, t); this.mbd(s, t)), void 0 === e)
+                    for (const r of t.values())
+                        for (const h of r) UE.KuroAILibrary.ResetRandomNode(o, h, i);
                 else
                 {
-                    r = t.get(e);
-                    if (r)
-                        for (const n of r) UE.KuroAILibrary.ResetRandomNode(o, n, i)
+                    s = t.get(e);
+                    if (s)
+                        for (const n of s) UE.KuroAILibrary.ResetRandomNode(o, n, i)
                 }
             }
         }
@@ -567,8 +569,8 @@ this.MFr?.CharActorComp?.CreatureData.GetPbDataId()]);
         if (e instanceof UE.BTCompositeNode)
             for (let t = 0; t < e.Children.Num(); t++)
             {
-                var r = e.Children.Get(t);
-                r.ChildComposite && this.mbd(r.ChildComposite, i)
+                var s = e.Children.Get(t);
+                s.ChildComposite && this.mbd(s.ChildComposite, i)
             }
     }
     InitPathMovePoints(i)
@@ -606,6 +608,23 @@ this.MFr?.CharActorComp?.CreatureData.GetPbDataId()]);
         let i = MathUtils_1.MathUtils.LargeNumber;
         for (const o of this.Rmp) i = o.FindNearestLocation(t, e, i);
         return !0
+    }
+    SetAiEnableByPlayerControl(t)
+    {
+        var e = this.Entity.GetComponent(0);
+        e.IsRole() && !e.IsAutoRole() && (t ? this.EnableAi(PLAYER_CONTROL_AI_DISABLE_KEY) : this.DisableAi(PLAYER_CONTROL_AI_DISABLE_KEY))
+    }
+    PerformPossess()
+    {
+        this.IsEnabled() && !this.IsActorUnderControl() && (this.CheckAndInitTsAiController(); this.SwitchControl(!0); this.BFr())
+    }
+    HasAiConfig()
+    {
+        return !this.EFr.has("Ai Config")
+    }
+    IsActorUnderControl()
+    {
+        return this.Hte.Actor.GetController() === this.TsAiController
     }
 };
 CharacterAiComponent.NFr = Stats_1.Stat.Create("SetUeController");

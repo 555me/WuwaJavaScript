@@ -19,25 +19,25 @@ class AiObjectCreatorProvider
 {
     constructor(e)
     {
-        this.ugS = e?.QuestMgr ?? QuestManager_1.QuestManager.Instance;
-        this.cgS = e?.LevelPlayMgr ?? LevelPlayManager_1.LevelPlayManager.Instance;
-        this.dgS = e?.FlowListMgr ?? FlowListManager_1.FlowListManager.Instance;
-        this.mgS = e?.LdmHub ?? LevelDataManager_1.LevelDataManagerHub.Instance;
-        this.ggS = e?.TemplateMgr ?? EntityTemplateManager_1.EntityTemplateManager.Instance;
-        this.fgS = e?.BundleMgr ?? EntityBundleManager_1.EntityBundleManager.Instance;
-        this.CgS = e?.BtFragmentMgr ?? BehaviorTreeFragmentManager_1.BehaviorTreeFragmentManager.Instance;
-        this.pgS = e?.EntityIdGenHub ?? EntityIdGeneratorHub_1.EntityIdGeneratorHub.Instance
+        this.zpS = e?.QuestMgr ?? QuestManager_1.QuestManager.Instance;
+        this.JpS = e?.LevelPlayMgr ?? LevelPlayManager_1.LevelPlayManager.Instance;
+        this.ZpS = e?.FlowListMgr ?? FlowListManager_1.FlowListManager.Instance;
+        this.evS = e?.LdmHub ?? LevelDataManager_1.LevelDataManagerHub.Instance;
+        this.tvS = e?.TemplateMgr ?? EntityTemplateManager_1.EntityTemplateManager.Instance;
+        this.ivS = e?.BundleMgr ?? EntityBundleManager_1.EntityBundleManager.Instance;
+        this.rvS = e?.BtFragmentMgr ?? BehaviorTreeFragmentManager_1.BehaviorTreeFragmentManager.Instance;
+        this.ovS = e?.EntityIdGenHub ?? EntityIdGeneratorHub_1.EntityIdGeneratorHub.Instance
     }
     CreateQuest(e, t)
     {
-        var r = this.ugS.GetQuestListItemByPath(e);
+        var r = this.zpS.GetQuestListItemByPath(e);
         r = r ? (0, Util_1.deepCopyData)(r.QuestList) :
         {
             Quests: []
         };
         if (r.Quests.some(e => e.Id === t.Id)) throw new Error(`CreateQuest: 任务 ${t.Id} 已存在于 ` + e);
         return r.Quests.push(t);
-        this.ugS.SaveQuestList(r, e),
+        this.zpS.SaveQuestList(r, e),
         {
             Uid: (0, EditorObject_1.genQuestUid)(t.Id),
             Id: t.Id
@@ -45,14 +45,14 @@ class AiObjectCreatorProvider
     }
     CreateLevelPlay(e, t)
     {
-        var r = this.cgS.GetLevelPlayListItemByPath(e);
+        var r = this.JpS.GetLevelPlayListItemByPath(e);
         r = r ? (0, Util_1.deepCopyData)(r.PlayList) :
         {
             LevelPlays: []
         };
         if (r.LevelPlays.some(e => e.Id === t.Id)) throw new Error(`CreateLevelPlay: 玩法 ${t.Id} 已存在于 ` + e);
         return r.LevelPlays.push(t);
-        this.cgS.SaveLevelPlayList(r, e),
+        this.JpS.SaveLevelPlayList(r, e),
         {
             Uid: (0, EditorObject_1.genLevelPlayUidByObj)(t),
             Id: t.Id
@@ -60,8 +60,8 @@ class AiObjectCreatorProvider
     }
     CreateEntityTemplate(e, t)
     {
-        t = void 0 !== t ? this.ggS.GetTemplateById(t)?.BlueprintType : void 0;
-        e = this.ggS.AddTemplateBySourceId(e, t);
+        t = void 0 !== t ? this.tvS.GetTemplateById(t)?.BlueprintType : void 0;
+        e = this.tvS.AddTemplateBySourceId(e, t);
         return {
             Uid: (0, EditorObject_1.genEntityTemplateUid)(e.BlueprintType),
             Template: e
@@ -69,7 +69,7 @@ class AiObjectCreatorProvider
     }
     CreateEntity(e, t, r)
     {
-        var i = this.mgS.GetLevelDataManagerById(e);
+        var i = this.evS.GetLevelDataManagerById(e);
         if (i) return i.AddEntityData(t.Id, t, r),
         {
             Uid: (0, EditorObject_1.genEntityUid)(e, t.Id),
@@ -79,11 +79,11 @@ class AiObjectCreatorProvider
     }
     GenEntityId(e)
     {
-        return this.pgS.GenOneByLevel(e)
+        return this.ovS.GenOneByLevel(e)
     }
     GenEntityComponentsData(e, t)
     {
-        return this.ggS.GenTemplateComponentsDataOnAdded(e, t)
+        return this.tvS.GenTemplateComponentsDataOnAdded(e, t)
     }
     GenEntityPath(e, t, r)
     {
@@ -91,9 +91,9 @@ class AiObjectCreatorProvider
     }
     QueryEntityNameNumberInLevel(e, t)
     {
-        t = this.mgS.GetLevelDataManagerById(t);
+        t = this.evS.GetLevelDataManagerById(t);
         if (!t) return 1;
-        var r = this.ggS.GetClassNameByBpType(e);
+        var r = this.tvS.GetClassNameByBpType(e);
         if (!r) return 1;
         var t = t.GetAllEntitiesByBlueprintType(e);
         i = new Set;
@@ -115,8 +115,8 @@ class AiObjectCreatorProvider
     }
     CreateFlowList(e)
     {
-        var t = this.dgS.Create();
-        return this.dgS.GenNewFlowListFile(e, t),
+        var t = this.ZpS.Create();
+        return this.ZpS.GenNewFlowListFile(e, t),
         {
             Uid: (0, EditorObject_1.genFlowUid)(t.Id, 0),
             FlowList: t
@@ -124,12 +124,12 @@ class AiObjectCreatorProvider
     }
     CreateFlow(e)
     {
-        var t = this.dgS.GetById(e);
+        var t = this.ZpS.GetById(e);
         if (!t) throw new Error(`CreateFlow: 流程列表 ${e} 不存在`);
         var r;
-        i = this.dgS.GetPathById(e);
-        if (i) return r = this.dgS.CreateFlow(t), t.Flows.push(r);
-        this.dgS.Save(t, i),
+        i = this.ZpS.GetPathById(e);
+        if (i) return r = this.ZpS.CreateFlow(t), t.Flows.push(r);
+        this.ZpS.Save(t, i),
         {
             Uid: (0, EditorObject_1.genFlowUid)(e, r.Id),
             Flow: r
@@ -140,14 +140,14 @@ class AiObjectCreatorProvider
     {
         if (!Number.isFinite(e) || e <= 0) throw new Error("CreateFlowState: flowListId 非法：" + e);
         if (!Number.isFinite(t) || t <= 0) throw new Error(`CreateFlowState: flowId 非法：${t}（必须 > 0，即指向具体的 Flow）`);
-        var r = this.dgS.GetById(e);
+        var r = this.ZpS.GetById(e);
         if (!r) throw new Error(`CreateFlowState: 流程列表 ${e} 不存在`);
         var i = r.Flows.find(e => e.Id === t);
         if (!i) throw new Error(`CreateFlowState: 流程 ${t} 不存在于流程列表 ` + e);
         var a;
-        o = this.dgS.GetPathById(e);
+        o = this.ZpS.GetPathById(e);
         if (o) return a = Flow_1.editorFlowOp.CreateState(i), i.States.push(a);
-        this.dgS.Save(r, o),
+        this.ZpS.Save(r, o),
         {
             Uid: (0, EditorObject_1.genFlowStateUid)(e, t, a.Id),
             State: a
@@ -156,7 +156,7 @@ class AiObjectCreatorProvider
     }
     CreateEntityBundle(e)
     {
-        e = this.fgS.GenBundle(e);
+        e = this.ivS.GenBundle(e);
         return {
             Uid: (0, EditorObject_1.genPrefabUid)(e.PrefabId),
             Bundle: e
@@ -164,8 +164,8 @@ class AiObjectCreatorProvider
     }
     CreateBehaviorTreeFragment(e, t)
     {
-        t = this.CgS.CreateDefaultFragment(t);
-        return this.CgS.Add(t, e),
+        t = this.rvS.CreateDefaultFragment(t);
+        return this.rvS.Add(t, e),
         {
             Uid: (0, EditorObject_1.genBehaviorTreeFragmentUid)(t.Id),
             Fragment: t

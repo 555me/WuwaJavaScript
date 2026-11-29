@@ -69,9 +69,9 @@ class CyberPunkTrialRolePanel extends UiPanelBase_1.UiPanelBase
         this.kHp = () =>
         {
             var e;
-            RoleTrialInfoById_1.configRoleTrialInfoById.GetConfig(this.PWt) && ((e = new Protocol_1.Aki.Protocol.xus).Q6n = this.PWt, Net_1.Net.Call(22659, e; e =>
+            RoleTrialInfoById_1.configRoleTrialInfoById.GetConfig(this.PWt) && ((e = new Protocol_1.Aki.Protocol.xus).Q6n = this.PWt, Net_1.Net.Call(20636, e; e =>
             {
-                e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 26824) : (e = ModelManager_1.ModelManager.ActivityModel.GetActivityById(this.Ba0)) && (e.SetRewardStateByRoleId(this.PWt, 2); this._Oe(); this.KGt(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnTrialRoleDataChanged; this.PWt), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.ka0)))
+                e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20491) : (e = ModelManager_1.ModelManager.ActivityModel.GetActivityById(this.Ba0)) && (e.SetRewardStateByRoleId(this.PWt, 2); this._Oe(); this.KGt(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnTrialRoleDataChanged; this.PWt), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.ka0)))
             }))
         };
         this.qHp = () =>

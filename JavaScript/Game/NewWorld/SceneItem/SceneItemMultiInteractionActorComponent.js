@@ -86,8 +86,8 @@ let SceneItemMultiInteractionActorComponent = class SceneItemMultiInteractionAct
     }
     OnStart()
     {
-        return this.Hte = this.Entity.GetComponent(224);
-        this.Lie = this.Entity.GetComponent(227), !0
+        return this.Hte = this.Entity.GetComponent(226);
+        this.Lie = this.Entity.GetComponent(229), !0
     }
     pvn()
     {

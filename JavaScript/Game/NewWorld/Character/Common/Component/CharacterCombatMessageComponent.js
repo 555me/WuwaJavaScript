@@ -28,10 +28,10 @@ let CharacterCombatMessageComponent = class CharacterCombatMessageComponent exte
     {
         super(...arguments);
         this.B4r = new Queue_1.Queue(MESSAGE_BUFFER_MAX_SIZE);
-        this.b$M = !1;
+        this.vmE = !1;
         this.b4r = () =>
         {
-            if (!this.b$M)
+            if (!this.vmE)
                 for (; 0 < this.B4r.Size;)
                 {
                     var e = this.B4r.Front;
@@ -48,12 +48,12 @@ let CharacterCombatMessageComponent = class CharacterCombatMessageComponent exte
     FlushPendingMessagesBeforeMorph()
     {
         var t = this.Entity;
-        if (t?.IsInit && t.Active && !t.IsEnd && !this.b$M)
+        if (t?.IsInit && t.Active && !t.IsEnd && !this.vmE)
         {
             var o = this.B4r.Size;
             if (0 !== o)
             {
-                this.b$M = !0;
+                this.vmE = !0;
                 try
                 {
                     CombatLog_1.CombatLog.Info("Message", t, "变身前按序执行缓冲消息", ["Count", o]);
@@ -66,7 +66,7 @@ let CharacterCombatMessageComponent = class CharacterCombatMessageComponent exte
                 }
                 finally
                 {
-                    this.b$M = !1
+                    this.vmE = !1
                 }
             }
         }
@@ -74,7 +74,7 @@ let CharacterCombatMessageComponent = class CharacterCombatMessageComponent exte
     AddToQueue(e, t, o, s)
     {
         this.B4r.Push([t, e, o, s]);
-        this.B4r.Size >= MESSAGE_BUFFER_MAX_SIZE && !this.b$M && (CombatLog_1.CombatLog.Warn("Message"; this.Entity, "战斗消息缓冲满了", ["IsInit";
+        this.B4r.Size >= MESSAGE_BUFFER_MAX_SIZE && !this.vmE && (CombatLog_1.CombatLog.Warn("Message"; this.Entity, "战斗消息缓冲满了", ["IsInit";
 this.Entity.IsInit], ["Active";
 this.Entity.Active]); t = this.B4r.Pop(); this.q4r(t))
     }

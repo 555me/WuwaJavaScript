@@ -31,128 +31,128 @@ let PhotoCameraEffectComponent = class PhotoCameraEffectComponent extends PhotoC
     {
         super(...arguments);
         this.ege = void 0;
-        this.SVS = new Map;
-        this.MVS = new Map;
-        this.rDM = new Map;
-        this.IVS = 0;
-        this.TVS = 0;
-        this.RVS = 0;
-        this.hOM = 0;
-        this.wVS = void 0;
-        this.LVS = 0;
-        this.cNM = 0;
-        this.dNM = !1;
-        this.mNM = 0;
-        this.SNM = -1;
-        this.MNM = !1
+        this.TJS = new Map;
+        this.RJS = new Map;
+        this.F6M = new Map;
+        this.LJS = 0;
+        this.PJS = 0;
+        this.bJS = 0;
+        this.mXM = 0;
+        this.DJS = void 0;
+        this.AJS = 0;
+        this.deE = 0;
+        this.meE = !1;
+        this.geE = 0;
+        this.MeE = -1;
+        this.EeE = !1
     }
     OnInit()
     {
-        this.ENM();
+        this.IeE();
         this.ege = ActorSystem_1.ActorSystem.Spawn(UE.BP_CameraEffect_C.StaticClass(), new UE.TransformDouble, void 0);
         this.ege ? Log_1.Log.CheckInfo() && Log_1.Log.Info("PhotoCamera", 72, "拍照效果组件:BP_CameraEffect 创建完成") : Log_1.Log.CheckError() && Log_1.Log.Error("PhotoCamera", 72, "拍照效果组件:BP_CameraEffect 创建失败")
     }
     OnDestroy()
     {
-        this.TNM();
-        this.PVS();
+        this.ReE();
+        this.UJS();
         this.ResetFrame();
-        this.RNM();
+        this.weE();
         this.ege && (UE.KuroActorManager.DestroyActor(this.ege); this.ege = void 0);
-        this.SVS.clear();
-        this.MVS.clear();
-        this.rDM.clear();
-        this.IVS = 0;
-        this.TVS = 0;
-        this.RVS = 0;
-        this.hOM = 0;
-        this.wVS = void 0, Log_1.Log.CheckInfo() && Log_1.Log.Info("PhotoCamera", 72, "拍照效果组件:已销毁 BP_CameraEffect")
+        this.TJS.clear();
+        this.RJS.clear();
+        this.F6M.clear();
+        this.LJS = 0;
+        this.PJS = 0;
+        this.bJS = 0;
+        this.mXM = 0;
+        this.DJS = void 0, Log_1.Log.CheckInfo() && Log_1.Log.Info("PhotoCamera", 72, "拍照效果组件:已销毁 BP_CameraEffect")
     }
     SelectWind(t, e, o, i)
     {
-        if (this.IVS = t, i) return Log_1.Log.CheckInfo() && Log_1.Log.Info("PhotoCamera", 72, "拍照效果组件:选中默认风向,风力归零", ["windId", t]);
-        this.bVS(e, 0), 0;
-        let h = this.SVS.get(t);
-        return void 0 === h && (h = o; this.SVS.set(t, h)), Log_1.Log.CheckInfo() && Log_1.Log.Info("PhotoCamera", 72, "拍照效果组件:选中风向", ["windId", t], ["direction", e], ["strength", h]);
-        this.bVS(e, h), h
+        if (this.LJS = t, i) return Log_1.Log.CheckInfo() && Log_1.Log.Info("PhotoCamera", 72, "拍照效果组件:选中默认风向,风力归零", ["windId", t]);
+        this.BJS(e, 0), 0;
+        let h = this.TJS.get(t);
+        return void 0 === h && (h = o; this.TJS.set(t, h)), Log_1.Log.CheckInfo() && Log_1.Log.Info("PhotoCamera", 72, "拍照效果组件:选中风向", ["windId", t], ["direction", e], ["strength", h]);
+        this.BJS(e, h), h
     }
     SetWindStrength(t)
     {
-        this.SVS.set(this.IVS, t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhotoCamera", 72, "拍照效果组件:风力变更", ["windId";
-this.IVS], ["strength", t]);
-        this.DVS(void 0, t / 100)
+        this.TJS.set(this.LJS, t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhotoCamera", 72, "拍照效果组件:风力变更", ["windId";
+this.LJS], ["strength", t]);
+        this.xJS(void 0, t / 100)
     }
-    bVS(t, e)
+    BJS(t, e)
     {
-        this.DVS(t, e / 100)
+        this.xJS(t, e / 100)
     }
-    DVS(t, e)
+    xJS(t, e)
     {
         this.ege?.IsValid() ? (void 0 !== t && (this.ege["全局风方向"] = t), void 0 !== e && (this.ege["全局风强度"] = e); this.ege.UpdateWindFieldDirectoin()) : Log_1.Log.CheckError() && Log_1.Log.Error("PhotoCamera", 72, "拍照效果组件:风向写入失败,BP_CameraEffect 无效")
     }
     SelectAtmosphere(t, e, o, i)
     {
-        if (this.TVS = t, i || 0 === e) return Log_1.Log.CheckInfo() && Log_1.Log.Info("PhotoCamera", 72, "拍照效果组件:选中无氛围,关闭集群特效", ["atmosphereId", t], ["effectType", e]);
-        this.PVS(), 0;
-        let h = this.MVS.get(t);
-        return void 0 === h && (h = o; this.MVS.set(t, h)), Log_1.Log.CheckInfo() && Log_1.Log.Info("PhotoCamera", 72, "拍照效果组件:选中氛围", ["atmosphereId", t], ["effectType", e], ["strength", h]);
-        this.AVS(h / 100);
-        this.UVS(e), h
+        if (this.PJS = t, i || 0 === e) return Log_1.Log.CheckInfo() && Log_1.Log.Info("PhotoCamera", 72, "拍照效果组件:选中无氛围,关闭集群特效", ["atmosphereId", t], ["effectType", e]);
+        this.UJS(), 0;
+        let h = this.RJS.get(t);
+        return void 0 === h && (h = o; this.RJS.set(t, h)), Log_1.Log.CheckInfo() && Log_1.Log.Info("PhotoCamera", 72, "拍照效果组件:选中氛围", ["atmosphereId", t], ["effectType", e], ["strength", h]);
+        this.kJS(h / 100);
+        this.GJS(e), h
     }
     SetAtmosphereStrength(t)
     {
-        this.MVS.set(this.TVS, t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhotoCamera", 72, "拍照效果组件:氛围密度变更", ["atmosphereId";
-this.TVS], ["strength", t]);
-        this.AVS(t / 100)
+        this.RJS.set(this.PJS, t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhotoCamera", 72, "拍照效果组件:氛围密度变更", ["atmosphereId";
+this.PJS], ["strength", t]);
+        this.kJS(t / 100)
     }
-    UVS(t)
+    GJS(t)
     {
         this.ege?.IsValid() ? t < 0 || 8 < t ? (Log_1.Log.CheckError() && Log_1.Log.Error("PhotoCamera", 72, "拍照效果组件:氛围配表集群特效类型非法", ["atmosphereId";
-this.TVS], ["effectType", t]); this.LVS = 0) : (0 !== this.LVS && (Log_1.Log.CheckInfo() && Log_1.Log.Info("PhotoCamera", 72, "拍照效果组件:切换前关闭旧集群特效", ["oldEffectType";
-this.LVS]); this.ege.SetNiagaraEffect(0)); this.ege.SetNiagaraEffect(t); this.LVS = t, Log_1.Log.CheckInfo() && Log_1.Log.Info("PhotoCamera", 72, "拍照效果组件:集群特效已开启", ["effectType", t], ["index", t])) : Log_1.Log.CheckError() && Log_1.Log.Error("PhotoCamera", 72, "拍照效果组件:集群特效开启失败,BP_CameraEffect 无效", ["effectType", t])
+this.PJS], ["effectType", t]); this.AJS = 0) : (0 !== this.AJS && (Log_1.Log.CheckInfo() && Log_1.Log.Info("PhotoCamera", 72, "拍照效果组件:切换前关闭旧集群特效", ["oldEffectType";
+this.AJS]); this.ege.SetNiagaraEffect(0)); this.ege.SetNiagaraEffect(t); this.AJS = t, Log_1.Log.CheckInfo() && Log_1.Log.Info("PhotoCamera", 72, "拍照效果组件:集群特效已开启", ["effectType", t], ["index", t])) : Log_1.Log.CheckError() && Log_1.Log.Error("PhotoCamera", 72, "拍照效果组件:集群特效开启失败,BP_CameraEffect 无效", ["effectType", t])
     }
-    PVS()
+    UJS()
     {
         var t;
-        0 !== this.LVS && (t = this.LVS; this.LVS = 0; this.ege?.IsValid() ? (this.ege.SetNiagaraEffect(0), Log_1.Log.CheckInfo() && Log_1.Log.Info("PhotoCamera", 72, "拍照效果组件:集群特效已关闭", ["effectType", t])) : Log_1.Log.CheckError() && Log_1.Log.Error("PhotoCamera", 72, "拍照效果组件:集群特效关闭失败,BP_CameraEffect 无效", ["effectType", t]))
+        0 !== this.AJS && (t = this.AJS; this.AJS = 0; this.ege?.IsValid() ? (this.ege.SetNiagaraEffect(0), Log_1.Log.CheckInfo() && Log_1.Log.Info("PhotoCamera", 72, "拍照效果组件:集群特效已关闭", ["effectType", t])) : Log_1.Log.CheckError() && Log_1.Log.Error("PhotoCamera", 72, "拍照效果组件:集群特效关闭失败,BP_CameraEffect 无效", ["effectType", t]))
     }
-    AVS(t)
+    kJS(t)
     {
         this.ege?.IsValid() ? (this.ege["集群特效密度"] = t, Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhotoCamera", 72, "拍照效果组件:集群特效密度已写入", ["density01", t])) : Log_1.Log.CheckError() && Log_1.Log.Error("PhotoCamera", 72, "拍照效果组件:集群特效密度写入失败,BP_CameraEffect 无效")
     }
     SelectLight(t)
     {
-        return this.hOM = t.Id;
+        return this.mXM = t.Id;
         this.ApplyLight(t)
     }
     ApplyLight(t)
     {
-        this.RVS = t.Id;
-        this.wVS = t;
-        let e = this.rDM.get(t.Id);
-        return void 0 === e && (e = t.Direction; this.rDM.set(t.Id, e)), Log_1.Log.CheckInfo() && Log_1.Log.Info("PhotoCamera", 72, "拍照效果组件:应用灯光", ["lightId", t.Id], ["isDefault", t.IsDefault], ["direction", e], ["userSelectedLightId";
-this.hOM]);
-        this.BVS(t, e), Math.trunc(e)
+        this.bJS = t.Id;
+        this.DJS = t;
+        let e = this.F6M.get(t.Id);
+        return void 0 === e && (e = t.Direction; this.F6M.set(t.Id, e)), Log_1.Log.CheckInfo() && Log_1.Log.Info("PhotoCamera", 72, "拍照效果组件:应用灯光", ["lightId", t.Id], ["isDefault", t.IsDefault], ["direction", e], ["userSelectedLightId";
+this.mXM]);
+        this.OJS(t, e), Math.trunc(e)
     }
     GetUserSelectedLightId()
     {
-        return this.hOM
+        return this.mXM
     }
     GetCurrentLightId()
     {
-        return this.RVS
+        return this.bJS
     }
     GetCurrentLightDirection()
     {
-        return this.rDM.get(this.RVS) ?? 0
+        return this.F6M.get(this.bJS) ?? 0
     }
     SetLightDirection(t)
     {
-        this.rDM.set(this.RVS, t);
-        this.wVS ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhotoCamera", 72, "拍照效果组件:灯光方向变更", ["lightId";
-this.RVS], ["direction", t]); this.BVS(this.wVS, t)) : Log_1.Log.CheckError() && Log_1.Log.Error("PhotoCamera", 72, "拍照效果组件:灯光方向变更失败,尚未选中灯光", ["direction", t])
+        this.F6M.set(this.bJS, t);
+        this.DJS ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhotoCamera", 72, "拍照效果组件:灯光方向变更", ["lightId";
+this.bJS], ["direction", t]); this.OJS(this.DJS, t)) : Log_1.Log.CheckError() && Log_1.Log.Error("PhotoCamera", 72, "拍照效果组件:灯光方向变更失败,尚未选中灯光", ["direction", t])
     }
-    BVS(t, e)
+    OJS(t, e)
     {
         this.ege?.IsValid() ? (this.ege["角色光照方向(水平)"] = e; this.ege["角色光照亮部Hue"] = t.HighlightHue; this.ege["角色光照亮部Saturation"] = t.HighlightSaturation; this.ege["角色光照亮部Value"] = t.HighlightValue; this.ege["角色光照暗部Hue"] = t.ShadowHue; this.ege["角色光照暗部Saturation"] = t.ShadowSaturation; this.ege["角色光照暗部Value"] = t.ShadowValue; this.ege["角色光照边缘光Hue"] = t.RimLightHue; this.ege["角色光照边缘光Saturation"] = t.RimLightSaturation; this.ege["角色光照边缘光Value"] = t.RimLightValue; this.ege.UpdateCharacterLight(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhotoCamera", 72, "拍照效果组件:角色光照已写入", ["lightId", t.Id], ["direction", e])) : Log_1.Log.CheckError() && Log_1.Log.Error("PhotoCamera", 72, "拍照效果组件:角色光照写入失败,BP_CameraEffect 无效", ["lightId", t.Id])
     }
@@ -218,17 +218,17 @@ this.RVS], ["direction", t]); this.BVS(this.wVS, t)) : Log_1.Log.CheckError() &&
     }
     GetCurrentWindId()
     {
-        return this.IVS
+        return this.LJS
     }
     GetCurrentAtmosphereId()
     {
-        return this.TVS
+        return this.PJS
     }
     SelectWeather(e, t)
     {
-        if (this.cNM = t ? 0 : e, t) Log_1.Log.CheckInfo() && Log_1.Log.Info("PhotoCamera", 72, "拍照效果组件:选中默认天气,清空PPV天气DA");
-        this.wNM();
-        this.PNM(void 0);
+        if (this.deE = t ? 0 : e, t) Log_1.Log.CheckInfo() && Log_1.Log.Info("PhotoCamera", 72, "拍照效果组件:选中默认天气,清空PPV天气DA");
+        this.LeE();
+        this.beE(void 0);
         else
         {
             t = ConfigManager_1.ConfigManager.WeatherModuleConfig.GetWeatherConfig(e);
@@ -236,11 +236,11 @@ this.RVS], ["direction", t]); this.BVS(this.wVS, t)) : Log_1.Log.CheckError() &&
             {
                 const o = t.DAPath;
                 Log_1.Log.CheckInfo() && Log_1.Log.Info("PhotoCamera", 72, "拍照效果组件:选中天气", ["weatherId", e], ["daPath", o]);
-                this.wNM();
-                this.mNM = ResourceSystem_1.ResourceSystem.LoadAsync(o, UE.KuroWeatherDataAsset; t =>
+                this.LeE();
+                this.geE = ResourceSystem_1.ResourceSystem.LoadAsync(o, UE.KuroWeatherDataAsset; t =>
                 {
-                    this.mNM = 0, t?.IsValid() ? this.cNM !== e ? Log_1.Log.CheckInfo() && Log_1.Log.Info("PhotoCamera", 72, "拍照效果组件:天气DA加载完成但已切走,丢弃", ["loadedWeatherId", e], ["currentWeatherId";
-this.cNM]) : this.PNM(t) : Log_1.Log.CheckError() && Log_1.Log.Error("PhotoCamera", 72, "拍照效果组件:天气DA加载失败", ["weatherId", e], ["daPath", o])
+                    this.geE = 0, t?.IsValid() ? this.deE !== e ? Log_1.Log.CheckInfo() && Log_1.Log.Info("PhotoCamera", 72, "拍照效果组件:天气DA加载完成但已切走,丢弃", ["loadedWeatherId", e], ["currentWeatherId";
+this.deE]) : this.beE(t) : Log_1.Log.CheckError() && Log_1.Log.Error("PhotoCamera", 72, "拍照效果组件:天气DA加载失败", ["weatherId", e], ["daPath", o])
                 }, 100, "Ui.WeatherUi")
             }
             else Log_1.Log.CheckError() && Log_1.Log.Error("PhotoCamera", 72, "拍照效果组件:天气配表缺失", ["weatherId", e])
@@ -248,45 +248,45 @@ this.cNM]) : this.PNM(t) : Log_1.Log.CheckError() && Log_1.Log.Error("PhotoCamer
     }
     GetCurrentWeatherId()
     {
-        return this.cNM
+        return this.deE
     }
-    PNM(t)
+    beE(t)
     {
         t || ModelManager_1.ModelManager.WeatherModel.GetWorldWeatherActor().RestorePostProcessWeight();
-        this.ege?.IsValid() ? (this.ege.SetPPVWeatherDA(t), t && ModelManager_1.ModelManager.WeatherModel.GetWorldWeatherActor().SuppressPostProcessWeight(); this.dNM || (this.ege.SetPPVPriority(PPV_WEATHER_PRIORITY); this.dNM = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("PhotoCamera", 72, "拍照效果组件:PPV优先级已设置", ["priority", PPV_WEATHER_PRIORITY]))) : Log_1.Log.CheckError() && Log_1.Log.Error("PhotoCamera", 72, "拍照效果组件:天气写入失败,BP_CameraEffect 无效")
+        this.ege?.IsValid() ? (this.ege.SetPPVWeatherDA(t), t && ModelManager_1.ModelManager.WeatherModel.GetWorldWeatherActor().SuppressPostProcessWeight(); this.meE || (this.ege.SetPPVPriority(PPV_WEATHER_PRIORITY); this.meE = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("PhotoCamera", 72, "拍照效果组件:PPV优先级已设置", ["priority", PPV_WEATHER_PRIORITY]))) : Log_1.Log.CheckError() && Log_1.Log.Error("PhotoCamera", 72, "拍照效果组件:天气写入失败,BP_CameraEffect 无效")
     }
-    wNM()
+    LeE()
     {
-        0 !== this.mNM && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.mNM); this.mNM = 0)
+        0 !== this.geE && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.geE); this.geE = 0)
     }
-    RNM()
+    weE()
     {
-        this.wNM();
-        this.cNM = 0;
-        this.PNM(void 0);
-        this.dNM = !1, Log_1.Log.CheckInfo() && Log_1.Log.Info("PhotoCamera", 72, "拍照效果组件:天气已复位,PPV天气DA已清空")
+        this.LeE();
+        this.deE = 0;
+        this.beE(void 0);
+        this.meE = !1, Log_1.Log.CheckInfo() && Log_1.Log.Info("PhotoCamera", 72, "拍照效果组件:天气已复位,PPV天气DA已清空")
     }
-    ENM()
+    IeE()
     {
         var t;
-        this.MNM || ((t = this.DNM()) ? (this.SNM = TimeOfDayModel_1.TodDayTime.ConvertToHour(ModelManager_1.ModelManager.TimeOfDayModel.GameTime.Second); t.bEnableUpdateTimeTick = !1, t.UpdateTimeOnce(this.SNM); this.MNM = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("PhotoCamera", 72, "拍照效果组件:已接管时间,关闭GI时间Tick", ["hour";
-this.SNM])) : Log_1.Log.CheckError() && Log_1.Log.Error("PhotoCamera", 72, "拍照效果组件:时间接管失败,BP_GlobalGI 取不到"))
+        this.EeE || ((t = this.AeE()) ? (this.MeE = TimeOfDayModel_1.TodDayTime.ConvertToHour(ModelManager_1.ModelManager.TimeOfDayModel.GameTime.Second); t.bEnableUpdateTimeTick = !1, t.UpdateTimeOnce(this.MeE); this.EeE = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("PhotoCamera", 72, "拍照效果组件:已接管时间,关闭GI时间Tick", ["hour";
+this.MeE])) : Log_1.Log.CheckError() && Log_1.Log.Error("PhotoCamera", 72, "拍照效果组件:时间接管失败,BP_GlobalGI 取不到"))
     }
     SetPhotoTime(t)
     {
-        var e = this.DNM();
-        e ? (this.SNM = t, e.UpdateTimeOnce(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhotoCamera", 72, "拍照效果组件:时间已变更", ["hour", t])) : Log_1.Log.CheckError() && Log_1.Log.Error("PhotoCamera", 72, "拍照效果组件:时间写入失败,BP_GlobalGI 取不到", ["hour", t])
+        var e = this.AeE();
+        e ? (this.MeE = t, e.UpdateTimeOnce(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhotoCamera", 72, "拍照效果组件:时间已变更", ["hour", t])) : Log_1.Log.CheckError() && Log_1.Log.Error("PhotoCamera", 72, "拍照效果组件:时间写入失败,BP_GlobalGI 取不到", ["hour", t])
     }
     GetPhotoTime()
     {
-        return 0 <= this.SNM ? this.SNM : TimeOfDayModel_1.TodDayTime.ConvertToHour(ModelManager_1.ModelManager.TimeOfDayModel.GameTime.Second)
+        return 0 <= this.MeE ? this.MeE : TimeOfDayModel_1.TodDayTime.ConvertToHour(ModelManager_1.ModelManager.TimeOfDayModel.GameTime.Second)
     }
-    TNM()
+    ReE()
     {
         var t;
-        this.MNM && (this.MNM = !1; this.SNM = -1, (t = this.DNM()) ? (t.bEnableUpdateTimeTick = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("PhotoCamera", 72, "拍照效果组件:已交回时间控制权,恢复GI时间Tick")) : Log_1.Log.CheckError() && Log_1.Log.Error("PhotoCamera", 72, "拍照效果组件:时间还原失败,BP_GlobalGI 取不到"))
+        this.EeE && (this.EeE = !1; this.MeE = -1, (t = this.AeE()) ? (t.bEnableUpdateTimeTick = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("PhotoCamera", 72, "拍照效果组件:已交回时间控制权,恢复GI时间Tick")) : Log_1.Log.CheckError() && Log_1.Log.Error("PhotoCamera", 72, "拍照效果组件:时间还原失败,BP_GlobalGI 取不到"))
     }
-    DNM()
+    AeE()
     {
         return UE.KuroGISystem.GetKuroGISystem(GlobalData_1.GlobalData.World.GetWorld())?.GetKuroGlobalGIActor()
     }

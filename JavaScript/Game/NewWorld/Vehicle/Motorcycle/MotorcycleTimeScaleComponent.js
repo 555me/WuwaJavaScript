@@ -33,7 +33,7 @@ let MotorcycleTimeScaleComponent = class MotorcycleTimeScaleComponent extends Pa
     }
     OnStart()
     {
-        return !!super.OnStart() && (this.J81 = ControllerHolder_1.ControllerHolder.EffectAudioController.CheckInSpecialInstanceDungeon(); this.VehiclePerformComp = this.Entity.GetComponent(261), !0)
+        return !!super.OnStart() && (this.J81 = ControllerHolder_1.ControllerHolder.EffectAudioController.CheckInSpecialInstanceDungeon(); this.VehiclePerformComp = this.Entity.GetComponent(263), !0)
     }
     OnEnd()
     {
@@ -60,7 +60,7 @@ let MotorcycleTimeScaleComponent = class MotorcycleTimeScaleComponent extends Pa
         i = 0;
         o = 1;
         r = 1;
-        var s = this.VehiclePerformComp?.Driver?.GetComponent(198);
+        var s = this.VehiclePerformComp?.Driver?.GetComponent(201);
         if (s) this.FreezeTimeScaleInternal = s.FreezeTimeScale;
         t = s.CurrentTimeScale;
         o = s.LastAkCompTimeScale;
@@ -94,6 +94,6 @@ this.Entity.Id], ["newScale", t], ["oldScale";
 this.TimeScaleInternal], ["sourceType", i]); this.TimeScaleInternal = t; this.Entity.SetTimeDilation(this.TimeDilation))
     }
 };
-MotorcycleTimeScaleComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(286)], MotorcycleTimeScaleComponent);
+MotorcycleTimeScaleComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(288)], MotorcycleTimeScaleComponent);
 exports.MotorcycleTimeScaleComponent = MotorcycleTimeScaleComponent;
 //# sourceMappingURL=MotorcycleTimeScaleComponent.js.map

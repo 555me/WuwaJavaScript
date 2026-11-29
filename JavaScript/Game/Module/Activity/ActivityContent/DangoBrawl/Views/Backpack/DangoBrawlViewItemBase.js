@@ -29,31 +29,31 @@ class DangoBrawlViewItemBase extends DangoBrawlItemViewBase_1.DangoBrawlItemView
         this.SourceKind = void 0;
         this.VisualState = void 0;
         this.FlyToGoldTween = void 0;
-        this.xYS = void 0;
-        this.kYS = e =>
+        this.O_M = void 0;
+        this.q_M = e =>
         {
             this.OnDangoBrawlLayerModeChanged(e)
         };
-        this.qYS = e =>
+        this.V_M = e =>
         {
             this.OnPointerUp(e)
         };
-        this.FYS = e =>
+        this.H_M = e =>
         {
             this.OnBeginDrag(e)
         };
-        this.NYS = e =>
+        this.j_M = e =>
         {
             this.OnDrag(e)
         };
-        this.VYS = e =>
+        this.$_M = e =>
         {
             this.OnEndDrag(e)
         };
-        this.u4M = () =>
+        this.NiE = () =>
         {
             var e = this.ActData.ConsumeRoundGiveCoinDelta(this.MyUid);
-            e <= 0 || this.HYS(e)
+            e <= 0 || this.W_M(e)
         }
     }
     get Touch()
@@ -75,27 +75,27 @@ class DangoBrawlViewItemBase extends DangoBrawlItemViewBase_1.DangoBrawlItemView
     async OnBeforeStartAsync()
     {
         this.RefreshView();
-        this.jYS()
+        this.K_M()
     }
     OnBeforeDestroy()
     {
         super.OnBeforeDestroy();
         this.Touch?.GetContext().ClearHoveredItemIfMatch(this.SourceKind; this.Uid);
-        this.xYS?.SetResult(void 0);
+        this.O_M?.SetResult(void 0);
         this.FlyToGoldTween?.Destroy();
         this.FlyToGoldTween = void 0;
-        this.xYS = void 0;
-        this.$YS()
+        this.O_M = void 0;
+        this.Q_M()
     }
-    jYS()
+    K_M()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlLayerModeChanged; this.kYS), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlRoundStartEffectsReady; this.u4M);
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlLayerModeChanged; this.q_M), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlRoundStartEffectsReady; this.NiE);
         var e = this.GetDraggable(DangoBrawlItemViewBase_1.EBaseComponents.Dragable);
-        void 0 !== e && (e.OnPointerUpCallBack.Bind(this.qYS), e.OnPointerBeginDragCallBack.Bind(this.FYS), e.OnPointerDragCallBack.Bind(this.NYS), e.OnPointerEndDragCallBack.Bind(this.VYS))
+        void 0 !== e && (e.OnPointerUpCallBack.Bind(this.V_M), e.OnPointerBeginDragCallBack.Bind(this.H_M), e.OnPointerDragCallBack.Bind(this.j_M), e.OnPointerEndDragCallBack.Bind(this.$_M))
     }
-    $YS()
+    Q_M()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlLayerModeChanged; this.kYS), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlRoundStartEffectsReady; this.u4M);
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlLayerModeChanged; this.q_M), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlRoundStartEffectsReady; this.NiE);
         var e = this.GetDraggable(DangoBrawlItemViewBase_1.EBaseComponents.Dragable);
         void 0 !== e && (e.OnPointerUpCallBack.Unbind(), e.OnPointerBeginDragCallBack.Unbind(), e.OnPointerDragCallBack.Unbind(), e.OnPointerEndDragCallBack.Unbind())
     }
@@ -151,13 +151,13 @@ class DangoBrawlViewItemBase extends DangoBrawlItemViewBase_1.DangoBrawlItemView
     SetVisual(e, i; t = !1)
     {
         i = i ? this.VisualState | e : this.VisualState & ~e;
-        i === this.VisualState && !t || (e = this.VisualState; this.VisualState = i; this.WYS(e))
+        i === this.VisualState && !t || (e = this.VisualState; this.VisualState = i; this.X_M(e))
     }
     HasVisual(e)
     {
         return 0 != (this.VisualState & e)
     }
-    WYS(e = DangoBrawlDefine_1.EItemVisualState.None)
+    X_M(e = DangoBrawlDefine_1.EItemVisualState.None)
     {
         var i = 0 != (e & DangoBrawlDefine_1.EItemVisualState.InLayerMode);
         t = this.HasVisual(DangoBrawlDefine_1.EItemVisualState.InLayerMode);
@@ -199,8 +199,8 @@ class DangoBrawlViewItemBase extends DangoBrawlItemViewBase_1.DangoBrawlItemView
             s = t.GetLGUISpaceAbsolutePosition();
             const h = s.X - n.X;
             D = s.Y - n.Y;
-            g = (a.SetUIRelativeLocation(new UE.Vector(r, o, 0)); a.SetUIActive(!0); this.SequencePlayer?.PlaySequence(i); this.xYS?.SetResult(void 0); this.FlyToGoldTween?.Destroy(); this.FlyToGoldTween = new LguiFloatTween_1.LguiFloatTween, new CustomPromise_1.CustomPromise);
-            this.xYS = g;
+            g = (a.SetUIRelativeLocation(new UE.Vector(r, o, 0)); a.SetUIActive(!0); this.SequencePlayer?.PlaySequence(i); this.O_M?.SetResult(void 0); this.FlyToGoldTween?.Destroy(); this.FlyToGoldTween = new LguiFloatTween_1.LguiFloatTween, new CustomPromise_1.CustomPromise);
+            this.O_M = g;
             this.FlyToGoldTween.BindUpdateTween(e =>
             {
                 var i;
@@ -208,7 +208,7 @@ class DangoBrawlViewItemBase extends DangoBrawlItemViewBase_1.DangoBrawlItemView
             });
             this.FlyToGoldTween.BindCompleteTween(() =>
             {
-                this.xYS = void 0;
+                this.O_M = void 0;
                 g.SetResult(void 0)
             });
             this.FlyToGoldTween.PlayTween(0, 1, e), await g.Promise
@@ -218,7 +218,7 @@ class DangoBrawlViewItemBase extends DangoBrawlItemViewBase_1.DangoBrawlItemView
     {
         this.OnDragSourceEnd(), await this.PlayFlyToGoldAsync(e, i)
     }
-    async HYS(e)
+    async W_M(e)
     {
         var i = this.Registry?.GetBackpackView();
         t = i?.BeginGiveCoinHold() ?? 0;

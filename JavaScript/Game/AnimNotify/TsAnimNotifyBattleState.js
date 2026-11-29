@@ -19,7 +19,7 @@ class TsAnimNotifyBattleState extends TsAnimNotifyBase_1.default
     K2_Notify(t, e)
     {
         var t = t.GetOwner();
-        return t instanceof TsBaseCharacter_1.default && (t = (t?.CharacterActorComponent?.Entity).GetComponent(227); this.取消无敌) && t && t.RemoveTag(501201e3), !0
+        return t instanceof TsBaseCharacter_1.default && (t = (t?.CharacterActorComponent?.Entity).GetComponent(229); this.取消无敌) && t && t.RemoveTag(501201e3), !0
     }
     GetNotifyName()
     {

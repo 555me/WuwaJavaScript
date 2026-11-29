@@ -26,7 +26,7 @@ class TsAnimNotifyStateSpecialSkillCodeEvent extends TsAnimNotifyStateBase_1.def
             t = t.CharacterActorComponent?.Entity;
             if (t)
             {
-                t = t.GetComponent(294);
+                t = t.GetComponent(296);
                 if (t?.Valid) return t
             }
         }

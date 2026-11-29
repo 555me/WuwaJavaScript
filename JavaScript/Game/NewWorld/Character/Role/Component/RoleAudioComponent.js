@@ -318,6 +318,6 @@ this.ActorComp?.CreatureData.GetPbDataId()], ["Event", ROLE_GO_DOWN_FINISH_EVENT
 };
 RoleAudioComponent.IYt = 0;
 RoleAudioComponent.LHo = Vector_1.Vector.Create();
-RoleAudioComponent = RoleAudioComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(211)], RoleAudioComponent);
+RoleAudioComponent = RoleAudioComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(213)], RoleAudioComponent);
 exports.RoleAudioComponent = RoleAudioComponent;
 //# sourceMappingURL=RoleAudioComponent.js.map

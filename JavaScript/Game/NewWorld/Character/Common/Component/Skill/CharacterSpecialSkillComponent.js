@@ -1,26 +1,28 @@
 "use strict";
 var __decorate = this && this.__decorate || function (i, l, e, a)
 {
-    var S;
-    c = arguments.length;
-    t = c < 3 ? l : null === a ? a = Object.getOwnPropertyDescriptor(l, e) : a;
-    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) t = Reflect.decorate(i, l, e, a);
+    var t;
+    S = arguments.length;
+    o = S < 3 ? l : null === a ? a = Object.getOwnPropertyDescriptor(l, e) : a;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) o = Reflect.decorate(i, l, e, a);
     else
-        for (var n = i.length - 1; 0 <= n; n--)(S = i[n]) && (t = (c < 3 ? S(t) : 3 < c ? S(l, e, t) : S(l, e)) || t);
-    return 3 < c && t && Object.defineProperty(l, e, t), t
+        for (var n = i.length - 1; 0 <= n; n--)(t = i[n]) && (o = (S < 3 ? t(o) : 3 < S ? t(l, e, o) : t(l, e)) || o);
+    return 3 < S && o && Object.defineProperty(l, e, o), o
 };
 Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
 exports.CharacterSpecialSkillComponent = void 0;
-const Protocol_1 = require("../../../../../../Core/Define/Net/Protocol");
+const Log_1 = require("../../../../../../Core/Common/Log");
+Protocol_1 = require("../../../../../../Core/Define/Net/Protocol");
 EntityComponent_1 = require("../../../../../../Core/Entity/EntityComponent");
 RegisterComponent_1 = require("../../../../../../Core/Entity/RegisterComponent");
 ConfigManager_1 = require("../../../../../Manager/ConfigManager");
 ModelManager_1 = require("../../../../../Manager/ModelManager");
 RoleDefine_1 = require("../../../../../Module/RoleUi/RoleDefine");
 CombatLog_1 = require("../../../../../Utils/CombatLog");
+CodeAbilityConfig_1 = require("./CodeAbility/CodeAbilityConfig");
 CodeFunctionBase_1 = require("./SpecialSkill/CodeFunction/CodeFunctionBase");
 SpecialSkillAimisi_1 = require("./SpecialSkill/SpecialSkillAimisi");
 SpecialSkillAnimalFox_1 = require("./SpecialSkill/SpecialSkillAnimalFox");
@@ -47,7 +49,11 @@ let CharacterSpecialSkillComponent = class CharacterSpecialSkillComponent extend
     constructor()
     {
         super(...arguments);
-        this.SpecialSkill = void 0
+        this.SpecialSkill = void 0;
+        this.UqM = new Map;
+        this.BqM = new Set;
+        this.xqM = [];
+        this.kqM = !1
     }
     OnStart()
     {
@@ -68,19 +74,31 @@ let CharacterSpecialSkillComponent = class CharacterSpecialSkillComponent extend
     }
     OnEnd()
     {
-        return this.SpecialSkill?.OnEnd(), !0
+        this.SpecialSkill?.OnEnd();
+        this.kqM = !0;
+        for (const i of [...this.UqM.values()]) i.End("ComponentEnd");
+        return 0 < this.UqM.size && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 18, "[CodeAbility]组件结束后仍残留未注销的 CodeAbility（生命周期Bug）", ["Count";
+this.UqM.size]); this.UqM.clear()), !0
     }
     OnTick(i)
     {
-        this.SpecialSkill?.OnTick(i)
+        if (this.SpecialSkill?.OnTick(i), 0 !== this.UqM.size)
+        {
+            this.xqM.length = 0;
+            for (const l of this.UqM.values()) this.xqM.push(l);
+            for (const e of this.xqM) this.UqM.get(e.AbilityName) === e && e.Tick(i);
+            this.xqM.length = 0
+        }
     }
     OnEnable()
     {
-        this.SpecialSkill?.OnEnable()
+        this.SpecialSkill?.OnEnable();
+        for (const i of [...this.UqM.values()]) i.Enable()
     }
     OnDisable()
     {
-        this.SpecialSkill?.OnDisable()
+        this.SpecialSkill?.OnDisable();
+        for (const i of [...this.UqM.values()]) i.Disable("ComponentDisable")
     }
     static SetOptimizeEnable(i, l)
     {
@@ -89,6 +107,37 @@ let CharacterSpecialSkillComponent = class CharacterSpecialSkillComponent extend
     ExecuteCodeFunction(i, l)
     {
         return this.SpecialSkill ? this.SpecialSkill.ExecuteCodeFunction(i, l) : (0, CodeFunctionBase_1.createCodeFunctionFailureResult)("实体未配置SpecialSkill")
+    }
+    BeginCodeAbility(i, l; e = -1)
+    {
+        return this.GqM(i, l, e)
+    }
+    EndCodeAbility(i, l)
+    {
+        i = this.UqM.get(i);
+        i && i.End(l)
+    }
+    UnregisterCodeAbility(i)
+    {
+        this.UqM.get(i.AbilityName) === i && this.UqM.delete(i.AbilityName)
+    }
+    GqM(i, l, e)
+    {
+        if (this.kqM) return Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 18, "[CodeAbility]组件销毁中，拒绝创建 CodeAbility", ["abilityName", i]), !1;
+        if (this.BqM.has(i)) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 18, "[CodeAbility]同名 CodeAbility 正在 Begin，拒绝重入", ["abilityName", i]), !1;
+        var a = (0; CodeAbilityConfig_1.GetCodeAbilityConstructor)(i);
+        if (!a) return Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 18, "[CodeAbility]未注册的 CodeAbility, 请检查 CodeAbilityConfig.ts", ["abilityName", i]), !1;
+        this.BqM.add(i), CombatLog_1.CombatLog.Debug("Skill"; this.Entity, "BeginCodeAbility", ["abilityName", i]);
+        try
+        {
+            var t;
+            S = a.Spawn(this, i);
+            return (S.SetSourceSkill(e), S.Init(l)) ? ((t = this.UqM.get(i)) && t.End("RepeatedBegin"), S.Begin() ? (this.UqM.set(i, S), !0) : (CombatLog_1.CombatLog.Debug("Skill"; this.Entity, "CodeAbility Begin失败", ["abilityName", i]), !1)) : (CombatLog_1.CombatLog.Debug("Skill"; this.Entity, "CodeAbility Init失败", ["abilityName", i]), !1)
+        }
+        finally
+        {
+            this.BqM.delete(i)
+        }
     }
     DispatchCodeAnimNotify(i, l)
     {
@@ -119,6 +168,6 @@ let CharacterSpecialSkillComponent = class CharacterSpecialSkillComponent extend
         this.SpecialSkill?.OnCodeSkillInterrupt(i)
     }
 };
-CharacterSpecialSkillComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(294)], CharacterSpecialSkillComponent);
+CharacterSpecialSkillComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(296)], CharacterSpecialSkillComponent);
 exports.CharacterSpecialSkillComponent = CharacterSpecialSkillComponent;
 //# sourceMappingURL=CharacterSpecialSkillComponent.js.map

@@ -59,6 +59,10 @@ let SceneItemMovementSyncComponent = class SceneItemMovementSyncComponent extend
         r = ModelManager_1.ModelManager.CreatureModel?.GetPlayerId();
         t = r === t;
         r = o && r === e;
+        CombatLog_1.CombatLog.Debug("Move"; this.Entity, "设置移动主控", ["creatureId";
+this.CreatureDataComp?.GetCreatureDataId()], ["entityId";
+this.Entity.Id], ["pbDataId";
+this.CreatureDataComp?.GetPbDataId()], ["移动主控玩家", e], ["hasAuthority", r], ["oldHasAuthority", t]);
         this.ActorComp?.SetAutonomous(this.ActorComp.IsAutonomousProxy, r);
         this.SetEnableMovementSync(o, "SceneItemManipulatableComponent.SetAutonomousId"), t != r && EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemSwitchMoveControl, r)
     }
@@ -148,7 +152,7 @@ this.CreatureDataComp?.GetPbDataId()], ["stateType", e], ["stateId", t], ["reaso
         return (n.Z4n = e) !== ESceneItemParamKey.Proto_SceneItemBBKey_ManipulatableState ? (Log_1.Log.CheckError() && Log_1.Log.Error("Level", 20, "[ModifyState] 未知的黑板值字段", ["creatureId";
 this.CreatureDataComp?.GetCreatureDataId()], ["entityId";
 this.Entity.Id], ["pbDataId";
-this.CreatureDataComp?.GetPbDataId()], ["stateType", e], ["stateId", t], ["reason", o]), !1) : (n.V8n = t; n.e5n = "V8n"; r.C6n = [n], Net_1.Net.Call(15059, r, () =>
+this.CreatureDataComp?.GetPbDataId()], ["stateType", e], ["stateId", t], ["reason", o]), !1) : (n.V8n = t; n.e5n = "V8n"; r.C6n = [n], Net_1.Net.Call(18489, r, () =>
         {}); this.CollectSampleAndSend(!0), !0)
     }
 };

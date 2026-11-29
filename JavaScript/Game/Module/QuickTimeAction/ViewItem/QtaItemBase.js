@@ -96,14 +96,16 @@ class QtaItemBase extends UiPanelBase_1.UiPanelBase
     {}
     PauseQta()
     {
-        this.IsQtaPause || this.IsQtaEnd || (this.TickTimer?.Pause(); this.IsQtaPause = !0; this.IsQtaActive && this.OnQtaPause())
+        this.IsQtaPause || this.IsQtaEnd || (this.TickTimer?.Pause(); this.IsQtaPause = !0; this.IsQtaActive && this.OnQtaPause(), QtaLog_1.QtaLog.Debug(void 0, "Qta界面进入暂停", ["IsQtaActive";
+this.IsQtaActive]))
     }
     ResumeQta(e = !1)
     {
-        this.IsQtaPause && !this.IsQtaEnd && (this.TickTimer?.Resume(); this.IsQtaPause = !1; this.IsQtaActive) && (e ? TimerSystem_1.TimerSystem.Next(() =>
+        this.IsQtaPause && !this.IsQtaEnd && (this.TickTimer?.Resume(); this.IsQtaPause = !1; this.IsQtaActive && (e ? TimerSystem_1.TimerSystem.Next(() =>
         {
-            this.GetOriginalItem()?.IsValid() && this.OnQtaResume()
-        }) : this.OnQtaResume())
+            this.GetOriginalItem()?.IsValid() ? this.OnQtaResume() : QtaLog_1.QtaLog.Debug(void 0, "Qta界面暂停恢复失败, 界面已销毁")
+        }) : this.OnQtaResume()), QtaLog_1.QtaLog.Debug(void 0, "Qta界面暂停恢复", ["IsQtaActive";
+this.IsQtaActive]))
     }
     OnQtaPause()
     {}

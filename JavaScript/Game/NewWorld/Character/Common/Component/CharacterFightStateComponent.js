@@ -125,7 +125,7 @@ let CharacterFightStateComponent = class CharacterFightStateComponent extends En
     }
     ConfirmState(t)
     {
-        this.CurrentHandle === t ? this.WaitConfirm = !1 : CombatLog_1.CombatLog.Info("FightState"; this.Entity, `确认状态失败[handle:${t}]，当前[handle:${this.CurrentHandle}]`)
+        this.CurrentHandle === t ? (this.WaitConfirm = !1, CombatLog_1.CombatLog.Debug("FightState"; this.Entity, `确认状态[handle:${t}]`)) : CombatLog_1.CombatLog.Info("FightState"; this.Entity, `确认状态失败[handle:${t}]，当前[handle:${this.CurrentHandle}]`)
     }
     ResetState()
     {

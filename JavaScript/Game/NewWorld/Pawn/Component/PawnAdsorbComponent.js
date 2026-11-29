@@ -100,7 +100,7 @@ t.GetOwnerId()], ["PbDataId:";
 t.GetPbDataId()]), !1;
         this.Mne = t.GetPbDataId();
         t = t.GetBaseInfo();
-        if (this.Qsn = t.OnlineInteractType ?? 0; this.wsn = this.Entity.GetComponent(218), !this.wsn) return Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 30, "[PawnAdsorbComponent.OnStart] 吸收组件初始化失败 LevelTagComponent Undefined", ["EntityConfigID:";
+        if (this.Qsn = t.OnlineInteractType ?? 0; this.wsn = this.Entity.GetComponent(220), !this.wsn) return Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 30, "[PawnAdsorbComponent.OnStart] 吸收组件初始化失败 LevelTagComponent Undefined", ["EntityConfigID:";
 this.Mne]), !1;
         this.wsn.HasTag(-662723379) && (this.Rjt = !0);
         t = (this.Ksn = 0, IComponent_1.getComponent)(i.ComponentsData, "InteractComponent");
@@ -128,7 +128,7 @@ this.Mne]), !1;
         i.g8n.Roll = s.Roll;
         i.g8n.Yaw = s.Yaw;
         i.J8n = Time_1.Time.NowSeconds, t.iVn.push(i);
-        t.K8n = CombatMessage_1.CombatNet.CreateCombatCommon(this.Hte.CreatureData.GetCreatureDataId()), Net_1.Net.Send(20741, t)
+        t.K8n = CombatMessage_1.CombatNet.CreateCombatCommon(this.Hte.CreatureData.GetCreatureDataId()), Net_1.Net.Send(21477, t)
     }
     OnEnd()
     {

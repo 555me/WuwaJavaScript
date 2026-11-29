@@ -27,8 +27,8 @@ class RedDotSystem
 {
     static PushToEventQueue(t, e, s)
     {
-        var i = s + e;
-        this.gcm.has(i) || (this.zah?.RedDotName === s && this.zah?.Id === e ? Log_1.Log.CheckError() && Log_1.Log.Error("RedDot", 70, "红点处理存在循环调用, 详情见堆栈", ["红点名", s]) : (t = this.GetRedDotEventData(t, e, s); e = this.xrl.AddTail(t); this.gcm.set(i, e)))
+        var o = s + e;
+        this.gcm.has(o) || (this.zah?.RedDotName === s && this.zah?.Id === e ? Log_1.Log.CheckError() && Log_1.Log.Error("RedDot", 70, "红点处理存在循环调用, 详情见堆栈", ["红点名", s]) : (t = this.GetRedDotEventData(t, e, s); e = this.xrl.AddTail(t); this.gcm.set(o, e)))
     }
     static PopRedDotEventData(t, e)
     {
@@ -55,19 +55,20 @@ class RedDotSystem
                 let t = e;
                 for (; 0 < this.wrl && 0 < t;)
                 {
-                    var s = cpp_1.KuroTime.GetMicroseconds64();
-                    s = (this.Prl(), cpp_1.KuroTime.GetMicroseconds64() - s);
-                    this.wrl -= s, t--
+                    var s;
+                    o = cpp_1.KuroTime.GetMicroseconds64();
+                    o = (this.Prl(), cpp_1.KuroTime.GetMicroseconds64() - o);
+                    this.wrl -= o, t--, Macro_1.NOT_SHIPPING_ENVIRONMENT && (s = this.Jah[this.Jah.length - 1]; this.IsOpenLogCallTime && Log_1.Log.CheckInfo() && Log_1.Log.Info("RedDot", 70, "红点处理", ["名称", s.RedDotName], ["参数", s.Id], ["消耗us", o]), o > TICK_TOTAL_TIME) && Log_1.Log.CheckError() && Log_1.Log.Error("RedDot", 70, "红点处理耗时过长", ["名称", s.RedDotName], ["参数", s.Id], ["耗时us", o])
                 }
-                cpp_1.FKuroPerfSightHelper.PostValueFloat1("RedDot", "RedDotCostPerFrame", (TICK_TOTAL_TIME - this.wrl) / 1e3);
+                Macro_1.NOT_SHIPPING_ENVIRONMENT && this.IsOpenLogCallTime && Log_1.Log.CheckInfo() && Log_1.Log.Info("RedDot", 70, "红点处理", ["个数统计", e - t], ["总耗时us", TICK_TOTAL_TIME - this.wrl]), cpp_1.FKuroPerfSightHelper.PostValueFloat1("RedDot", "RedDotCostPerFrame", (TICK_TOTAL_TIME - this.wrl) / 1e3);
                 this.wrl = TICK_TOTAL_TIME
             }
         }
     }
     static GetRedDotEventData(t, e, s)
     {
-        var i;
-        return 0 < this.Jah.length ? ((i = this.Jah.pop()).Event = t; i.Id = e; i.RedDotName = s, i) : new RedDotEventData(t, e, s)
+        var o;
+        return 0 < this.Jah.length ? ((o = this.Jah.pop()).Event = t; o.Id = e; o.RedDotName = s, o) : new RedDotEventData(t, e, s)
     }
 }(exports.RedDotSystem = RedDotSystem).xrl = new List_1.default(new RedDotEventData(t =>
 {}, 0, ""));

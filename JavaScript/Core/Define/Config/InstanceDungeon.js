@@ -172,6 +172,10 @@ class InstanceDungeon
     {
         return this.entitylevel()
     }
+    get CurveId()
+    {
+        return this.curveid()
+    }
     get RecommendLevel()
     {
         return GameUtils_1.GameUtils.ConvertToMap(this.recommendlevelLength(); this.recommendlevelKey; this.recommendlevelValue, this)
@@ -753,18 +757,23 @@ class InstanceDungeon
         var t = this.J7.__offset(this.z7, 80);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
+    curveid()
+    {
+        var t = this.J7.__offset(this.z7, 82);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
     GetRecommendlevelAt(t, i)
     {
         return this.recommendlevel(t)
     }
     recommendlevel(t, i)
     {
-        var s = this.J7.__offset(this.z7, 82);
+        var s = this.J7.__offset(this.z7, 84);
         return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t); this.J7) : null
     }
     recommendlevelLength()
     {
-        var t = this.J7.__offset(this.z7, 82);
+        var t = this.J7.__offset(this.z7, 84);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     GetRecommendroleAt(t)
@@ -773,17 +782,17 @@ class InstanceDungeon
     }
     recommendrole(t)
     {
-        var i = this.J7.__offset(this.z7, 84);
+        var i = this.J7.__offset(this.z7, 86);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
     recommendroleLength()
     {
-        var t = this.J7.__offset(this.z7, 84);
+        var t = this.J7.__offset(this.z7, 86);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     recommendroleArray()
     {
-        var t = this.J7.__offset(this.z7, 84);
+        var t = this.J7.__offset(this.z7, 86);
         return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
     GetRecommendrolebottomAt(t)
@@ -792,17 +801,17 @@ class InstanceDungeon
     }
     recommendrolebottom(t)
     {
-        var i = this.J7.__offset(this.z7, 86);
+        var i = this.J7.__offset(this.z7, 88);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
     recommendrolebottomLength()
     {
-        var t = this.J7.__offset(this.z7, 86);
+        var t = this.J7.__offset(this.z7, 88);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     recommendrolebottomArray()
     {
-        var t = this.J7.__offset(this.z7, 86);
+        var t = this.J7.__offset(this.z7, 88);
         return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
     GetRecommendelementAt(t)
@@ -811,22 +820,22 @@ class InstanceDungeon
     }
     recommendelement(t)
     {
-        var i = this.J7.__offset(this.z7, 88);
+        var i = this.J7.__offset(this.z7, 90);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
     recommendelementLength()
     {
-        var t = this.J7.__offset(this.z7, 88);
+        var t = this.J7.__offset(this.z7, 90);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     recommendelementArray()
     {
-        var t = this.J7.__offset(this.z7, 88);
+        var t = this.J7.__offset(this.z7, 90);
         return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
     shareattri()
     {
-        var t = this.J7.__offset(this.z7, 90);
+        var t = this.J7.__offset(this.z7, 92);
         return t ? this.J7.readInt32(this.z7 + t) : 1
     }
     GetFightinfodttypeAt(t)
@@ -835,22 +844,22 @@ class InstanceDungeon
     }
     fightinfodttype(t)
     {
-        var i = this.J7.__offset(this.z7, 92);
+        var i = this.J7.__offset(this.z7, 94);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
     fightinfodttypeLength()
     {
-        var t = this.J7.__offset(this.z7, 92);
+        var t = this.J7.__offset(this.z7, 94);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     fightinfodttypeArray()
     {
-        var t = this.J7.__offset(this.z7, 92);
+        var t = this.J7.__offset(this.z7, 94);
         return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
     savedays()
     {
-        var t = this.J7.__offset(this.z7, 94);
+        var t = this.J7.__offset(this.z7, 96);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     GetLimitviewnameAt(t)
@@ -859,13 +868,13 @@ class InstanceDungeon
     }
     limitviewname(t, i)
     {
-        var s = this.J7.__offset(this.z7, 96);
+        var s = this.J7.__offset(this.z7, 98);
         s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
     limitviewnameLength()
     {
-        var t = this.J7.__offset(this.z7, 96);
+        var t = this.J7.__offset(this.z7, 98);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     GetFunclimitAt(t)
@@ -874,42 +883,42 @@ class InstanceDungeon
     }
     funclimit(t)
     {
-        var i = this.J7.__offset(this.z7, 98);
+        var i = this.J7.__offset(this.z7, 100);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
     funclimitLength()
     {
-        var t = this.J7.__offset(this.z7, 98);
+        var t = this.J7.__offset(this.z7, 100);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     funclimitArray()
     {
-        var t = this.J7.__offset(this.z7, 98);
+        var t = this.J7.__offset(this.z7, 100);
         return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
     canuseitem()
     {
-        var t = this.J7.__offset(this.z7, 100);
+        var t = this.J7.__offset(this.z7, 102);
         return t ? this.J7.readInt32(this.z7 + t) : 1
     }
     gameplaymode()
     {
-        var t = this.J7.__offset(this.z7, 102);
+        var t = this.J7.__offset(this.z7, 104);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     guidetype()
     {
-        var t = this.J7.__offset(this.z7, 104);
+        var t = this.J7.__offset(this.z7, 106);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     guidevalue()
     {
-        var t = this.J7.__offset(this.z7, 106);
+        var t = this.J7.__offset(this.z7, 108);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     settlebuttontype()
     {
-        var t = this.J7.__offset(this.z7, 108);
+        var t = this.J7.__offset(this.z7, 110);
         return t ? this.J7.readInt32(this.z7 + t) : 1
     }
     GetSubtitleAt(t, i)
@@ -918,17 +927,17 @@ class InstanceDungeon
     }
     subtitle(t, i)
     {
-        var s = this.J7.__offset(this.z7, 110);
+        var s = this.J7.__offset(this.z7, 112);
         return s ? (i || new DicIntString_1.DicIntString).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t); this.J7) : null
     }
     subtitleLength()
     {
-        var t = this.J7.__offset(this.z7, 110);
+        var t = this.J7.__offset(this.z7, 112);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     viewmapid()
     {
-        var t = this.J7.__offset(this.z7, 112);
+        var t = this.J7.__offset(this.z7, 114);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     GetRendersettingsAt(t, i)
@@ -937,42 +946,42 @@ class InstanceDungeon
     }
     rendersettings(t, i)
     {
-        var s = this.J7.__offset(this.z7, 114);
+        var s = this.J7.__offset(this.z7, 116);
         return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t); this.J7) : null
     }
     rendersettingsLength()
     {
-        var t = this.J7.__offset(this.z7, 114);
+        var t = this.J7.__offset(this.z7, 116);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     isfogfullunlock()
     {
-        var t = this.J7.__offset(this.z7, 116);
+        var t = this.J7.__offset(this.z7, 118);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
     mapmarkfilterrule()
     {
-        var t = this.J7.__offset(this.z7, 118);
+        var t = this.J7.__offset(this.z7, 120);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     mapshowmode()
     {
-        var t = this.J7.__offset(this.z7, 120);
+        var t = this.J7.__offset(this.z7, 122);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     dungeonmaptrackswitch()
     {
-        var t = this.J7.__offset(this.z7, 122);
+        var t = this.J7.__offset(this.z7, 124);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     relatedquestid()
     {
-        var t = this.J7.__offset(this.z7, 124);
+        var t = this.J7.__offset(this.z7, 126);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     subpackageid()
     {
-        var t = this.J7.__offset(this.z7, 126);
+        var t = this.J7.__offset(this.z7, 128);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     GetSubpackageidlistAt(t)
@@ -981,27 +990,27 @@ class InstanceDungeon
     }
     subpackageidlist(t)
     {
-        var i = this.J7.__offset(this.z7, 128);
+        var i = this.J7.__offset(this.z7, 130);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
     subpackageidlistLength()
     {
-        var t = this.J7.__offset(this.z7, 128);
+        var t = this.J7.__offset(this.z7, 130);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     subpackageidlistArray()
     {
-        var t = this.J7.__offset(this.z7, 128);
+        var t = this.J7.__offset(this.z7, 130);
         return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
     isexitonlineteam()
     {
-        var t = this.J7.__offset(this.z7, 130);
+        var t = this.J7.__offset(this.z7, 132);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
     enterbuff()
     {
-        var t = this.J7.__offset(this.z7, 132);
+        var t = this.J7.__offset(this.z7, 134);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     GetTreasurecheststattypesAt(t)
@@ -1010,49 +1019,49 @@ class InstanceDungeon
     }
     treasurecheststattypes(t)
     {
-        var i = this.J7.__offset(this.z7, 134);
+        var i = this.J7.__offset(this.z7, 136);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
     treasurecheststattypesLength()
     {
-        var t = this.J7.__offset(this.z7, 134);
+        var t = this.J7.__offset(this.z7, 136);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     treasurecheststattypesArray()
     {
-        var t = this.J7.__offset(this.z7, 134);
+        var t = this.J7.__offset(this.z7, 136);
         return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
     subinstancetitle(t)
     {
-        var i = this.J7.__offset(this.z7, 136);
+        var i = this.J7.__offset(this.z7, 138);
         i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
     autoleavetime()
     {
-        var t = this.J7.__offset(this.z7, 138);
+        var t = this.J7.__offset(this.z7, 140);
         return t ? this.J7.readInt32(this.z7 + t) : 300
     }
     limittime()
     {
-        var t = this.J7.__offset(this.z7, 140);
+        var t = this.J7.__offset(this.z7, 142);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     leavewaittime()
     {
-        var t = this.J7.__offset(this.z7, 142);
+        var t = this.J7.__offset(this.z7, 144);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     failtips(t)
     {
-        var i = this.J7.__offset(this.z7, 144);
+        var i = this.J7.__offset(this.z7, 146);
         i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
     verifycreaturegen()
     {
-        var t = this.J7.__offset(this.z7, 146);
+        var t = this.J7.__offset(this.z7, 148);
         return !t || !!this.J7.readInt8(this.z7 + t)
     }
     GetDifficultylevelAt(t)
@@ -1061,17 +1070,17 @@ class InstanceDungeon
     }
     difficultylevel(t)
     {
-        var i = this.J7.__offset(this.z7, 148);
+        var i = this.J7.__offset(this.z7, 150);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
     difficultylevelLength()
     {
-        var t = this.J7.__offset(this.z7, 148);
+        var t = this.J7.__offset(this.z7, 150);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     difficultylevelArray()
     {
-        var t = this.J7.__offset(this.z7, 148);
+        var t = this.J7.__offset(this.z7, 150);
         return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
     GetDifficultydescAt(t)
@@ -1080,13 +1089,13 @@ class InstanceDungeon
     }
     difficultydesc(t, i)
     {
-        var s = this.J7.__offset(this.z7, 150);
+        var s = this.J7.__offset(this.z7, 152);
         s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
     difficultydescLength()
     {
-        var t = this.J7.__offset(this.z7, 150);
+        var t = this.J7.__offset(this.z7, 152);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     GetDropAt(t)
@@ -1095,38 +1104,38 @@ class InstanceDungeon
     }
     drop(t)
     {
-        var i = this.J7.__offset(this.z7, 152);
+        var i = this.J7.__offset(this.z7, 154);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
     dropLength()
     {
-        var t = this.J7.__offset(this.z7, 152);
+        var t = this.J7.__offset(this.z7, 154);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     dropArray()
     {
-        var t = this.J7.__offset(this.z7, 152);
+        var t = this.J7.__offset(this.z7, 154);
         return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
     entercount()
     {
-        var t = this.J7.__offset(this.z7, 154);
+        var t = this.J7.__offset(this.z7, 156);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     enterconditiongroup()
     {
-        var t = this.J7.__offset(this.z7, 156);
+        var t = this.J7.__offset(this.z7, 158);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     icontagpath(t)
     {
-        var i = this.J7.__offset(this.z7, 158);
+        var i = this.J7.__offset(this.z7, 160);
         i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
     canrechallenge()
     {
-        var t = this.J7.__offset(this.z7, 160);
+        var t = this.J7.__offset(this.z7, 162);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
 }

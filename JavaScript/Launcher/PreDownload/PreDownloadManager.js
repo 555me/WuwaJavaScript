@@ -128,7 +128,7 @@ class PreDownloadManager
     {
         this.rwi = "";
         this.Ggc = 0;
-        this.d2M = void 0;
+        this.bWM = void 0;
         this.Lo = void 0;
         this.Fgc = new Set;
         this.Ngc = new Set;
@@ -138,7 +138,7 @@ class PreDownloadManager
         this.Hgc = void 0;
         this.$gc = !1;
         this.Wgc = void 0;
-        this.G2S = void 0;
+        this.x9S = void 0;
         this.lgc = [];
         this.AT1 = 0n;
         this.$Sr = 0n
@@ -265,8 +265,8 @@ class PreDownloadManager
     }
     async GetPreDownloadTierVersionCfg()
     {
-        this.G2S = void 0;
-        var o = this.O2S();
+        this.x9S = void 0;
+        var o = this.B9S();
         if (o)
         {
             var i = `${this.Lo.MixUri}/${this.rwi}/config_${o.toLowerCase()}.json`;
@@ -280,11 +280,11 @@ class PreDownloadManager
             }
             if (!e) return LauncherLog_1.LauncherLog.Error("预下载分级配置拉取失败", ["tier", o]), !1;
             if (e.PackageVersion !== RemoteConfig_1.RemoteInfo.PreVerConfig.PackageVersion) return LauncherLog_1.LauncherLog.Error("预下载分级配置母包版本与common不一致", ["tier", o], ["tierPkg", e.PackageVersion], ["pkg", RemoteConfig_1.RemoteInfo.PreVerConfig.PackageVersion]), !1;
-            this.G2S = e, LauncherLog_1.LauncherLog.Info("预下载分级配置拉取成功", ["tier", o])
+            this.x9S = e, LauncherLog_1.LauncherLog.Info("预下载分级配置拉取成功", ["tier", o])
         }
         return !0
     }
-    O2S()
+    B9S()
     {
         if (RemoteConfig_1.RemoteInfo.IsResourceQualityTierEnabled()) return (0, LauncherDeviceTierLib_1.TierToLabel)(RemoteConfig_1.RemoteInfo.ActiveTier) || void 0
     }
@@ -315,14 +315,14 @@ class PreDownloadManager
                             _ = new ResPackageInfo_1.ResPackageInfo(l, new ResVersionInfo_1.LanguageVersionInfo(o, o, _.IndexSha1, m.AudioCode), !0);
                             f.add(m.AudioCode), e.push(_)
                         } for ([s, h] of RemoteConfig_1.RemoteInfo.PreVerConfig.ResVersions) s.startsWith("Option_") && (c = s.replace("Option_", ""); u = "" !== (d = new ResPackageInfo_1.ResPackageInfo(l, new ResVersionInfo_1.OptionalDownloadVersionInfo(o, o, h.IndexSha1, c), !0)).ResourceVersionInfo.RecordVersion; L = !ResPackageInfo_1.ResPackageInfo.OptionalDownLoadInfo.has(c), u || L ? (LauncherLog_1.LauncherLog.Info("add optional download pre download ver info", ["packName", c], ["downloaded", u], ["isNewBlock", L]), e.push(d)) : LauncherLog_1.LauncherLog.Info("skip optional pre download (未下过且非新增)", ["packName", c]));
-                    var g = this.G2S ? this.O2S() : void 0;
-                    if (g && this.G2S)
+                    var g = this.x9S ? this.B9S() : void 0;
+                    if (g && this.x9S)
                     {
                         var p, w, v, D;
-                        a = this.G2S.ResVersions.get("resource");
+                        a = this.x9S.ResVersions.get("resource");
                         P = (a && e.push(new ResPackageInfo_1.ResPackageInfo(l, new ResVersionInfo_1.TierResourceVersionInfo(o, o, a.IndexSha1, g), !0)), new Set);
-                        for (const R of r) P.has(R.AudioCode) || (p = this.G2S.ResVersions.get(R.AudioCode)) && (P.add(R.AudioCode), e.push(new ResPackageInfo_1.ResPackageInfo(l, new ResVersionInfo_1.TierLanguageVersionInfo(o, o, p.IndexSha1, R.AudioCode, g), !0)));
-                        for ([w, v] of this.G2S.ResVersions) w.startsWith("Option_") && (D = w.replace("Option_", ""), e.push(new ResPackageInfo_1.ResPackageInfo(l, new ResVersionInfo_1.TierOptionalDownloadVersionInfo(o, o, v.IndexSha1, D, g), !0)));
+                        for (const R of r) P.has(R.AudioCode) || (p = this.x9S.ResVersions.get(R.AudioCode)) && (P.add(R.AudioCode), e.push(new ResPackageInfo_1.ResPackageInfo(l, new ResVersionInfo_1.TierLanguageVersionInfo(o, o, p.IndexSha1, R.AudioCode, g), !0)));
+                        for ([w, v] of this.x9S.ResVersions) w.startsWith("Option_") && (D = w.replace("Option_", ""), e.push(new ResPackageInfo_1.ResPackageInfo(l, new ResVersionInfo_1.TierOptionalDownloadVersionInfo(o, o, v.IndexSha1, D, g), !0)));
                         LauncherLog_1.LauncherLog.Info("预下载已追加当前档位的分级包", ["tier", g])
                     }
                     var t = new UrlPrefixDownload_1.UrlPrefixDownload;
@@ -386,11 +386,11 @@ this.Ggc]);
                 LauncherLog_1.LauncherLog.Info("pre download begin ...");
                 var e;
                 o = {};
-                this.d2M = o;
+                this.bWM = o;
                 this.Ggc = 2, LauncherStorageLib_1.LauncherStorageLib.SetDeviceSaved(LauncherStorageLib_1.ELauncherStorageDeviceKey.PreDownloadState, "1");
                 try
                 {
-                    if (e = await this.Wgc.DownloadFiles(this.lgc; this.$Sr, !0); this.d2M !== o) LauncherLog_1.LauncherLog.Info("pre download run retired, skip all state writeback.", ["success", e]);
+                    if (e = await this.Wgc.DownloadFiles(this.lgc; this.$Sr, !0); this.bWM !== o) LauncherLog_1.LauncherLog.Info("pre download run retired, skip all state writeback.", ["success", e]);
                     else if (e)
                     {
                         if (this.Ggc = 3, LauncherLog_1.LauncherLog.Info("pre download complete."), LauncherStorageLib_1.LauncherStorageLib.SetDeviceSaved(LauncherStorageLib_1.ELauncherStorageDeviceKey.PreDownloadState, ""), LauncherStorageLib_1.LauncherStorageLib.SetDeviceSaved(LauncherStorageLib_1.ELauncherStorageDeviceKey.PreDownloadRecord, RemoteConfig_1.RemoteInfo.PreVerConfig.PackageVersion))
@@ -407,7 +407,7 @@ this.Ggc]);
                 catch (e)
                 {
                     LauncherLog_1.LauncherLog.Info("notify pre catch err.");
-                    this.d2M === o && (this.Ggc = 1), e instanceof Error && LauncherLog_1.LauncherLog.ErrorWithStack("预下载资源失败", e)
+                    this.bWM === o && (this.Ggc = 1), e instanceof Error && LauncherLog_1.LauncherLog.ErrorWithStack("预下载资源失败", e)
                 }
             }
         else LauncherLog_1.LauncherLog.Error("pre download updater is not exist")

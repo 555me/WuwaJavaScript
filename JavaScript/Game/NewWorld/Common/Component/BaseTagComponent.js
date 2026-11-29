@@ -1,14 +1,14 @@
 "use strict";
 var BaseTagComponent_1;
-__decorate = this && this.__decorate || function (t, e, a, n)
+__decorate = this && this.__decorate || function (e, t, a, n)
 {
     var o;
     s = arguments.length;
-    r = s < 3 ? e : null === n ? n = Object.getOwnPropertyDescriptor(e, a) : n;
-    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) r = Reflect.decorate(t, e, a, n);
+    r = s < 3 ? t : null === n ? n = Object.getOwnPropertyDescriptor(t, a) : n;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) r = Reflect.decorate(e, t, a, n);
     else
-        for (var i = t.length - 1; 0 <= i; i--)(o = t[i]) && (r = (s < 3 ? o(r) : 3 < s ? o(e, a, r) : o(e, a)) || r);
-    return 3 < s && r && Object.defineProperty(e, a, r), r
+        for (var i = e.length - 1; 0 <= i; i--)(o = e[i]) && (r = (s < 3 ? o(r) : 3 < s ? o(t, a, r) : o(t, a)) || r);
+    return 3 < s && r && Object.defineProperty(t, a, r), r
 };
 Object.defineProperty(exports, "__esModule",
 {
@@ -32,12 +32,12 @@ class TagSwitchedTask
         this.B7 = void 0;
         this.Xte = void 0
     }
-    StartTask(t, e, a, n)
+    StartTask(e, t, a, n)
     {
-        this.Qor = t;
-        this.B7 = e;
+        this.Qor = e;
+        this.B7 = t;
         this.Xte = a;
-        this.Xte?.AddTagAddOrRemoveListener(this.Qor, e, n)
+        this.Xte?.AddTagAddOrRemoveListener(this.Qor, t, n)
     }
     EndTask()
     {
@@ -52,10 +52,10 @@ class TagChangedTask
         this.B7 = void 0;
         this.Xte = void 0
     }
-    StartTask(t, e, a, n)
+    StartTask(e, t, a, n)
     {
-        this.Qor = t;
-        this.B7 = e;
+        this.Qor = e;
+        this.B7 = t;
         this.Xte = a;
         this.Xte?.AddTagChangedListener(this.Qor; this.B7, n)
     }
@@ -76,135 +76,152 @@ let BaseTagComponent = BaseTagComponent_1 = class BaseTagComponent extends Entit
     }
     OnInit()
     {
-        return this.TagContainer.AddAnyTagListener((t, e, a, n) =>
+        return this.TagContainer.AddAnyTagListener((e, t, a, n) =>
         {
-            this.OnAnyTagChanged(t, e, a, n)
+            this.OnAnyTagChanged(e, t, a, n)
         }), !0
     }
     OnStart()
     {
-        var t = this.Entity.GetComponent(0);
-        let e = void 0;
-        return (e = (t?.IsVehicle() ? this.Entity.GetComponent(257) : this.Entity.GetComponent(3))?.Actor?.AbilitySystemComponent)?.IsValid() && this.TagContainer.BindTsTagContainer(e), !0
+        var e = this.Entity.GetComponent(0);
+        let t = void 0;
+        return (t = (e?.IsVehicle() ? this.Entity.GetComponent(259) : this.Entity.GetComponent(3))?.Actor?.AbilitySystemComponent)?.IsValid() && this.TagContainer.BindTsTagContainer(t), !0
     }
     OnEnd()
     {
         return this.TagContainer.Clear(), !0
     }
-    Emit(t, e, ...a)
+    Emit(e, t, ...a)
     {
-        if (void 0 !== t && void 0 !== e)
+        if (void 0 !== e && void 0 !== t)
         {
-            var n = GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(t);
-            for (const o of [...e]) try
+            var n = GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(e);
+            for (const o of [...t]) try
             {
                 o(...a)
             }
-            catch (t)
+            catch (e)
             {
-                t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Event", 20, "tag事件回调执行异常", t, ["tag", n], ["error", t.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Event", 20, "tag事件回调执行异常", ["tag", n], ["error", t])
+                e instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Event", 20, "tag事件回调执行异常", e, ["tag", n], ["error", e.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Event", 20, "tag事件回调执行异常", ["tag", n], ["error", e])
             }
         }
     }
-    AddTag(t)
+    AddTag(e)
     {
-        void 0 !== t && this.TagContainer.AddExactTag(1, t)
+        void 0 !== e && this.TagContainer.AddExactTag(1, e)
     }
-    RemoveTag(t)
+    RemoveTag(e)
     {
-        return void 0 !== t && (this.TagContainer.RemoveTag(1, t); this.TagContainer.RemoveTag(4, t), !0)
+        return void 0 !== e && (this.TagContainer.RemoveTag(1, e); this.TagContainer.RemoveTag(4, e), !0)
     }
-    HasTag(t)
+    HasTag(e)
     {
-        return this.TagContainer.ContainsTag(t)
+        return this.TagContainer.ContainsTag(e)
     }
-    HasExactTag(t)
+    HasExactTag(e)
     {
-        return this.TagContainer.ContainsExactTag(t)
+        return this.TagContainer.ContainsExactTag(e)
     }
-    HasAnyTag(t)
+    HasAnyTag(e)
     {
-        for (const e of t)
-            if (this.HasTag(e)) return !0;
+        for (const t of e)
+            if (this.HasTag(t)) return !0;
         return !1
     }
-    HasAnyTagContainer(t)
+    HasAnyTagContainer(e)
     {
-        var e = t.GameplayTags;
-        for (let t = e.Num() - 1; 0 <= t;
-            --t)
-            if (this.HasTag(e.Get(t).TagId)) return !0;
+        var t = e.GameplayTags;
+        for (let e = t.Num() - 1; 0 <= e;
+            --e)
+            if (this.HasTag(t.Get(e).TagId)) return !0;
         return !1
     }
-    HasAllTag(t)
+    HasAllTag(e)
     {
-        for (const e of t)
-            if (!this.HasTag(e)) return !1;
+        for (const t of e)
+            if (!this.HasTag(t)) return !1;
         return !0
     }
-    GetTagCount(t)
+    GetTagCount(e)
     {
-        return void 0 === t ? 0 : this.TagContainer.GetTagCount(t)
+        return void 0 === e ? 0 : this.TagContainer.GetTagCount(e)
     }
-    ListenForTagAddOrRemove(t, e, a)
+    ListenForTagAddOrRemove(e, t, a)
     {
         var n;
-        if (void 0 !== t && e) return (n = new TagSwitchedTask).StartTask(t, e, this, a), n;
-        Log_1.Log.CheckError() && Log_1.Log.Error("Character", 20, "回调函数添加失败", ["tag", GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(t)])
+        if (void 0 !== e && t) return (n = new TagSwitchedTask).StartTask(e, t, this, a), n;
+        Log_1.Log.CheckError() && Log_1.Log.Error("Character", 20, "回调函数添加失败", ["tag", GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(e)])
     }
-    HasTagAddOrRemoveListener(t, e)
+    HasTagAddOrRemoveListener(e, t)
     {
-        t = this.TagSwitchedCallbacks.get(t);
-        return !!t && t?.has(e)
+        e = this.TagSwitchedCallbacks.get(e);
+        return !!e && e?.has(t)
     }
-    AddTagAddOrRemoveListener(e, a, t)
+    AddTagAddOrRemoveListener(t, a, e)
     {
-        if (void 0 !== e && a)
+        if (void 0 !== t && a)
         {
-            let t = this.TagSwitchedCallbacks.get(e);
-            t || this.TagSwitchedCallbacks.set(e; t = new Set), t.has(a) ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 20, "重复添加回调函数", ["tag", GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(e)], ["callbackName", a.name]) : t.add(a)
+            let e = this.TagSwitchedCallbacks.get(t);
+            e || this.TagSwitchedCallbacks.set(t; e = new Set), e.has(a) ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 20, "重复添加回调函数", ["tag", GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(t)], ["callbackName", a.name]) : e.add(a)
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("Character", 20, "回调函数添加失败", ["tag", GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(e)], ["callbackName", a?.name])
+        else Log_1.Log.CheckError() && Log_1.Log.Error("Character", 20, "回调函数添加失败", ["tag", GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(t)], ["callbackName", a?.name])
     }
-    RemoveTagAddOrRemoveListener(t, e)
+    RemoveTagAddOrRemoveListener(e, t)
     {
-        t = this.TagSwitchedCallbacks.get(t);
-        t && t.delete(e)
+        e = this.TagSwitchedCallbacks.get(e);
+        e && e.delete(t)
     }
-    ListenForTagAnyCountChanged(t, e)
+    ListenForTagAnyCountChanged(e, t)
     {
         var a;
-        if (void 0 !== t && e) return (a = new TagChangedTask).StartTask(t, e, this), a;
-        Log_1.Log.CheckError() && Log_1.Log.Error("Character", 20, "回调函数添加失败", ["tag", GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(t)])
+        if (void 0 !== e && t) return (a = new TagChangedTask).StartTask(e, t, this), a;
+        Log_1.Log.CheckError() && Log_1.Log.Error("Character", 20, "回调函数添加失败", ["tag", GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(e)])
     }
-    AddTagChangedListener(e, a, t)
+    AddTagChangedListener(t, a, n)
     {
-        if (void 0 !== e && a)
+        if (void 0 !== t && a)
         {
-            let t = this.TagChangedCallbacks.get(e);
-            t || this.TagChangedCallbacks.set(e; t = new Set), t.has(a) ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 20, "重复添加回调函数", ["tag", GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(e)], ["callbackName", a.name]) : t.add(a)
+            let e = this.TagChangedCallbacks.get(t);
+            e || this.TagChangedCallbacks.set(t; e = new Set), e.has(a) ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 20, "重复添加回调函数", ["tag", GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(t)], ["callbackName", a.name]) : this.AddTagChangedListenerInEditor(e, t, a, n) || e.add(a)
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("Character", 20, "回调函数添加失败", ["tag", GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(e)])
+        else Log_1.Log.CheckError() && Log_1.Log.Error("Character", 20, "回调函数添加失败", ["tag", GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(t)])
     }
-    RemoveTagChangedListener(t, e)
+    AddTagChangedListenerInEditor(e, t, a, n)
     {
-        t = this.TagChangedCallbacks.get(t);
-        t && t.delete(e)
+        let o = n ?? BaseTagComponent_1.Rc_.get(t);
+        o || BaseTagComponent_1.Rc_.set(t; o = Stats_1.Stat.Create(`TagEvent.Changed(${t})`));
+        n = (...e) =>
+        {
+            o?.Start(), a?.(...e), o?.Stop()
+        };
+        let s = this.Ac_.get(t);
+        return s || this.Ac_.set(t; s = new Map), s.set(a, n), e.add(n), !0
+    }
+    RemoveTagChangedListener(e, t)
+    {
+        var a = this.TagChangedCallbacks.get(e);
+        a && (this.RemoveTagChangedListenerInEditor(a, e, t), a.delete(t))
+    }
+    RemoveTagChangedListenerInEditor(e, t, a)
+    {
+        var n;
+        o = this.Ac_.get(t);
+        return !!o && !!(n = o.get(a)) && (e.delete(n), o.delete(a); 0 === o.size && this.Ac_.delete(t), !0)
     }
     GetTagDebugStrings()
     {
         return this.TagContainer?.GetDebugString() ?? ""
     }
-    OnAnyTagChanged(t, e, a, n)
+    OnAnyTagChanged(e, t, a, n)
     {
         var o;
-        BaseTagComponent_1.Pc_.Start(), void 0 !== t && a !== e && (BaseTagComponent_1.wc_.Start(), 0 < a != (o = 0 < e) && this.Emit(t; this.TagSwitchedCallbacks.get(t), t, o); this.Emit(t; this.TagChangedCallbacks.get(t), e, t, n, a), BaseTagComponent_1.wc_.Stop(), BaseTagComponent_1.Dc_.Start(), (o = GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(t)) && EventSystem_1.EventSystem.EmitWithTarget(o, EventDefine_1.EEventName.OnGlobalGameplayTagChanged; this.Entity.Id, t, a, e), BaseTagComponent_1.Dc_.Stop(); this.Entity.GetComponent(232)?.OnTagChanged(t)), BaseTagComponent_1.Pc_.Stop()
+        BaseTagComponent_1.Pc_.Start(), void 0 !== e && a !== t && (BaseTagComponent_1.wc_.Start(), 0 < a != (o = 0 < t) && this.Emit(e; this.TagSwitchedCallbacks.get(e), e, o); this.Emit(e; this.TagChangedCallbacks.get(e), t, e, n, a), BaseTagComponent_1.wc_.Stop(), BaseTagComponent_1.Dc_.Start(), (o = GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(e)) && EventSystem_1.EventSystem.EmitWithTarget(o, EventDefine_1.EEventName.OnGlobalGameplayTagChanged; this.Entity.Id, e, a, t), BaseTagComponent_1.Dc_.Stop(); this.Entity.GetComponent(234)?.OnTagChanged(e)), BaseTagComponent_1.Pc_.Stop()
     }
 };
 BaseTagComponent.Rc_ = new Map;
 BaseTagComponent.Pc_ = Stats_1.Stat.Create("BaseTagComponent.OnAnyTagChanged");
 BaseTagComponent.wc_ = Stats_1.Stat.Create("BaseTagComponent.OnAnyTagChanged.Callbacks");
-BaseTagComponent.Dc_ = Stats_1.Stat.Create("BaseTagComponent.OnAnyTagChanged.OnGlobalGameplayTagChanged");
-BaseTagComponent = BaseTagComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(227)], BaseTagComponent);
+BaseTagComponent.Dc_ = Stats_1.Stat.Create("BaseTagComponent.OnAnyTagChanged.OnGlobalGameplayTagChanged"), __decorate([Macro_1.MethodPruner], BaseTagComponent.prototype, "AddTagChangedListenerInEditor", null), __decorate([Macro_1.MethodPruner], BaseTagComponent.prototype, "RemoveTagChangedListenerInEditor", null);
+BaseTagComponent = BaseTagComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(229)], BaseTagComponent);
 exports.BaseTagComponent = BaseTagComponent;
 //# sourceMappingURL=BaseTagComponent.js.map

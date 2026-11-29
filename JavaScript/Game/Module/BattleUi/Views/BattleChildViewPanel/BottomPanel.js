@@ -262,7 +262,7 @@ this.nQd()]);
         if (e?.Entity)
         {
             let t = e.Entity.GetComponent(193)?.GetBuffByHandle(i);
-            return t || (e = e.Entity.GetComponent(212); t = e?.GetFormationBuffComp()?.GetBuffByHandle(i)), t
+            return t || (e = e.Entity.GetComponent(214); t = e?.GetFormationBuffComp()?.GetBuffByHandle(i)), t
         }
     }
     cQ0(t, e)

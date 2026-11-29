@@ -82,7 +82,7 @@ class ConfigOverrideConditionListener
         return (ModelManager_1.ModelManager.SceneTeamModel?.GetTeamEntities() ?? []).some(e =>
         {
             var t;
-            e = e.Entity?.GetComponent(227);
+            e = e.Entity?.GetComponent(229);
             return !!e && (t = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(i), e.HasTag(t))
         })
     }

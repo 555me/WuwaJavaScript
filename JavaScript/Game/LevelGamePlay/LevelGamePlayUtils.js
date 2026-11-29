@@ -332,7 +332,7 @@ class LevelGamePlayUtils
             i = a.GetComponent(46);
             n = a.GetComponent(3);
             o = a.GetComponent(71);
-            s = a.GetComponent(227);
+            s = a.GetComponent(229);
             a = a.GetComponent(197);
             l = [-1697149502, -541178966, -542518289, -732810197, -1802431900, -1752099043, 581080458, -469423249, -2140742267, -1013832153];
             if (e)

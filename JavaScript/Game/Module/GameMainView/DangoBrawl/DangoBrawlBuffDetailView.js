@@ -18,104 +18,104 @@ class DangoBrawlBuffDetailView extends UiViewBase_1.UiViewBase
     constructor(t)
     {
         super(t);
-        this.QyM = [1, 2];
+        this.JxM = [1, 2];
         this.WOo = void 0;
-        this.XyM = void 0;
-        this.YyM = void 0;
-        this.zyM = [];
-        this.JyM = void 0;
+        this.ZxM = void 0;
+        this.ekM = void 0;
+        this.tkM = [];
+        this.ikM = void 0;
         this.e_c = void 0;
-        this.ZyM = () =>
+        this.rkM = () =>
         {
             var t = new DangoBrawlBattleBuffDetailTogItem_1.DangoBrawlBattleBuffDetailTogItem;
-            return t.OnClickType = this.eSM, t
+            return t.OnClickType = this.okM, t
         };
-        this.eSM = t =>
+        this.okM = t =>
         {
-            this.YyM = t;
-            this.JyM?.SelectGridProxy(this.tSM(t));
-            this.FXC(t; this.iSM(t))
+            this.ekM = t;
+            this.ikM?.SelectGridProxy(this.nkM(t));
+            this.FXC(t; this.skM(t))
         };
-        this.rSM = () =>
+        this.akM = () =>
         {
             this.UiViewSequence?.PlaySequence("Switch_Blue");
-            this.oSM(0)
+            this.hkM(0)
         };
-        this.nSM = () =>
+        this.lkM = () =>
         {
             this.UiViewSequence?.PlaySequence("Switch_Red");
-            this.oSM(1)
+            this.hkM(1)
         }
     }
-    tSM(t)
+    nkM(t)
     {
-        t = this.QyM.indexOf(t);
+        t = this.JxM.indexOf(t);
         return 0 <= t ? t : 0
     }
-    sSM(t)
+    _kM(t)
     {
         return (0 === t ? this.WOo.SelfSide : this.WOo.OpponentSide).BuffDetailDataList
     }
-    aSM(i)
+    ukM(i)
     {
-        return this.zyM.filter(t =>
+        return this.tkM.filter(t =>
         {
             t = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetBuffConfigById(t.BaseData.ConfigId);
             return void 0 !== t && t.BuffType === i && t.IsShow
         })
     }
-    iSM(t)
+    skM(t)
     {
-        return this.aSM(t).findIndex(t => t.IsSelected)
+        return this.ukM(t).findIndex(t => t.IsSelected)
     }
     OnRegisterComponent()
     {
         this.ComponentRegisterInfos = [[0, UE.UIHorizontalLayout], [1, UE.UIItem], [2, UE.UIScrollViewWithScrollbarComponent], [3, UE.UIVerticalLayout], [4, UE.UIItem], [5, UE.UIButtonComponent], [6, UE.UITexture], [7, UE.UIText], [8, UE.UIButtonComponent], [9, UE.UITexture], [10, UE.UIText]];
         this.BtnBindInfo = [[5;
-this.rSM], [8;
-this.nSM]]
+this.akM], [8;
+this.lkM]]
     }
     async OnBeforeStartAsync()
     {
         this.WOo = this.OpenParam;
-        this.XyM = this.WOo.InitialSide;
-        this.YyM = this.WOo.JumpBuffType;
-        this.zyM = this.sSM(this.XyM);
-        this.JyM = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(0); this.ZyM; this.GetItem(1).GetOwner());
+        this.ZxM = this.WOo.InitialSide;
+        this.ekM = this.WOo.JumpBuffType;
+        this.tkM = this._kM(this.ZxM);
+        this.ikM = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(0); this.rkM; this.GetItem(1).GetOwner());
         this.e_c = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(2), () => new DangoBrawlBattleBuffDetailItem_1.DangoBrawlBattleBuffDetailItem; this.GetItem(4).GetOwner());
-        this.hSM();
-        this.lSM();
+        this.ckM();
+        this.dkM();
         var t = this.WOo.JumpBuffType;
-        await Promise.all([this.JyM.RefreshByDataAsync(this.QyM)]);
-        this.JyM.SelectGridProxy(this.tSM(t));
-        this.FXC(t; this.iSM(t))
+        await Promise.all([this.ikM.RefreshByDataAsync(this.JxM)]);
+        this.ikM.SelectGridProxy(this.nkM(t));
+        this.FXC(t; this.skM(t))
     }
     OnBeforeShow()
     {
         this.ChildPopView?.SetTitleByTextIdAndArg(DangoBrawlDefine_1.EDangoBrawlTextKey.BuffDetailTitle)
     }
-    hSM()
+    ckM()
     {
         var t = this.WOo.SelfSide;
         i = this.WOo.OpponentSide;
         t.RoleIcon && this.SetTextureByPath(t.RoleIcon; this.GetTexture(6)), t.RoleNameKey && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), t.RoleNameKey), i.RoleIcon && this.SetTextureByPath(i.RoleIcon; this.GetTexture(9)), i.RoleNameKey && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(10), i.RoleNameKey)
     }
-    lSM()
+    dkM()
     {
-        var t = 0 === this.XyM;
+        var t = 0 === this.ZxM;
         this.GetButton(5)?.RootUIComp?.SetUIActive(!t);
         this.GetButton(8)?.RootUIComp?.SetUIActive(t)
     }
-    oSM(t)
+    hkM(t)
     {
-        this.XyM !== t && (this.XyM = t; this.zyM = this.sSM(t); this.lSM(); this.FXC(this.YyM; this.iSM(this.YyM)))
+        this.ZxM !== t && (this.ZxM = t; this.tkM = this._kM(t); this.dkM(); this.FXC(this.ekM; this.skM(this.ekM)))
     }
     FXC(t; i = -1)
     {
-        t = this.aSM(t);
-        this._SM(t, i)
+        t = this.ukM(t);
+        this.mkM(t, i)
     }
-    async _SM(t; i = -1)
+    async mkM(t; i = -1)
     {
         await this.e_c.RefreshByDataAsync(t), i < 0 || void 0 !== (t = this.e_c.GetItemByIndex(i)) && this.e_c.LateScrollTo(t)
     }

@@ -6,7 +6,7 @@ var __decorate = this && this.__decorate || function (t, i, e, s)
     a = o < 3 ? i : null === s ? s = Object.getOwnPropertyDescriptor(i, e) : s;
     if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) a = Reflect.decorate(t, i, e, s);
     else
-        for (var r = t.length - 1; 0 <= r; r--)(h = t[r]) && (a = (o < 3 ? h(a) : 3 < o ? h(i, e, a) : h(i, e)) || a);
+        for (var n = t.length - 1; 0 <= n; n--)(h = t[n]) && (a = (o < 3 ? h(a) : 3 < o ? h(i, e, a) : h(i, e)) || a);
     return 3 < o && a && Object.defineProperty(i, e, a), a
 };
 Object.defineProperty(exports, "__esModule",
@@ -153,7 +153,7 @@ let CharacterWeaponComponent = class CharacterWeaponComponent extends EntityComp
         this.I3r = (t, i) =>
         {
             var e, s;
-            t?.Valid ? (e = t.GetComponent(90); this.vQr(); this.CheckAndHangWeapons(!1), (i ? (this.MQr(0), this) : (this.MQr(0); t = (i = t.GetComponent(227)).HasTag(this.oQr); s = this.Lie.HasTag(this.oQr); this.SyncParagliding(e, t || s), t && !s && (i.RemoveTag(this.oQr); this.Lie.AddTag(this.oQr)), e)).OpenParagliding(!1); this.SoarWing && e.SoarWing && (this.$gl(); this.SoarWing.GetAnimInstance()?.SyncAnimStates(e.SoarWing.GetAnimInstance()))) : this.OpenParagliding(!1)
+            t?.Valid ? (e = t.GetComponent(90); this.vQr(); this.CheckAndHangWeapons(!1), (i ? (this.MQr(0), this) : (this.MQr(0); t = (i = t.GetComponent(229)).HasTag(this.oQr); s = this.Lie.HasTag(this.oQr); this.SyncParagliding(e, t || s), t && !s && (i.RemoveTag(this.oQr); this.Lie.AddTag(this.oQr)), e)).OpenParagliding(!1); this.SoarWing && e.SoarWing && (this.$gl(); this.SoarWing.GetAnimInstance()?.SyncAnimStates(e.SoarWing.GetAnimInstance()))) : this.OpenParagliding(!1)
         };
         this.EQr = (t, i) =>
         {
@@ -259,7 +259,7 @@ this.SoarWing?.SkeletalMesh?.GetName()], ["NewClass", t?.GetName()])
     }
     OnStart()
     {
-        if (this.ActorComp = this.Entity.CheckGetComponent(3); this.oRe = this.Entity.GetComponent(196); this.Lie = this.Entity.GetComponent(227); this.y5r = this.Entity.GetComponent(58); this.I5r = this.Entity.GetComponent(194); this.Xjt = this.ActorComp.CreatureData.GetEntityType() === Protocol_1.Aki.Protocol.kks.zAS; this.zKr = this.Xjt || 4 === this.ActorComp.CreatureData.GetBaseInfo()?.Category.MonsterMatchType || !!ConcomitantWeaponHelper_1.ConcomitantWeaponHelper.GetConcomitantWeaponSubMeshNames(this.Entity); this.iQr = 0; this.AiItemMarkId = 0, !this.ActorComp) return !1;
+        if (this.ActorComp = this.Entity.CheckGetComponent(3); this.oRe = this.Entity.GetComponent(196); this.Lie = this.Entity.GetComponent(229); this.y5r = this.Entity.GetComponent(58); this.I5r = this.Entity.GetComponent(194); this.Xjt = this.ActorComp.CreatureData.GetEntityType() === Protocol_1.Aki.Protocol.kks.X4S; this.zKr = this.Xjt || 4 === this.ActorComp.CreatureData.GetBaseInfo()?.Category.MonsterMatchType || !!ConcomitantWeaponHelper_1.ConcomitantWeaponHelper.GetConcomitantWeaponSubMeshNames(this.Entity); this.iQr = 0; this.AiItemMarkId = 0, !this.ActorComp) return !1;
         this.Sba();
         this.PQr();
         this.xQr();
@@ -598,26 +598,26 @@ this.ActorComp?.CreatureData.GetRoleId()], ["weaponId", t.zys ?? void 0], ["Weap
             BuffIds: i
         }
     }
-    C_l(r; t = [])
+    C_l(n; t = [])
     {
-        if (r.length !== this.QKr.CharacterWeapons.length) return Log_1.Log.CheckError() && Log_1.Log.Error("Character", 58, "角色配置武器失败 蓝图武器component数量与配置数量不配置", ["Id";
-this.tQr], ["ModelIds", r]), !1;
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 4, "开始设置武器模型", ["modelIds", r]);
-        let n = 1;
+        if (n.length !== this.QKr.CharacterWeapons.length) return Log_1.Log.CheckError() && Log_1.Log.Error("Character", 58, "角色配置武器失败 蓝图武器component数量与配置数量不配置", ["Id";
+this.tQr], ["ModelIds", n]), !1;
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 4, "开始设置武器模型", ["modelIds", n]);
+        let r = 1;
         for (let t = 0; t < this.iQr;
-            ++t) this.ActorComp.Actor.CharRenderingComponent.RemoveComponentByCase(n), n += 1;
+            ++t) this.ActorComp.Actor.CharRenderingComponent.RemoveComponentByCase(r), r += 1;
         let i = 0;
         this.Jsh = !1, 0 < this.rc_.size && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 4, "设置武器模型过期，丢弃此次"); this.rc_.forEach(t =>
         {
             ResourceSystem_1.ResourceSystem.CancelAsyncLoad(t)
         }); this.rc_.clear());
-        for (const _ of r)
+        for (const _ of n)
         {
             this.Jsh = this.Jsh || noHideEffectWeaponIds.has(_);
             const f = this.QKr.CharacterWeapons[i].Mesh;
             if (f instanceof UE.SkeletalMeshComponent)
             {
-                const n = 1 + i;
+                const r = 1 + i;
                 c = ModelUtil_1.ModelUtil.GetModelConfig(_);
                 var e;
                 c && (e = ResourceSystem_1.ResourceSystem.LoadAsync(c.网格体.ToAssetPathName(), UE.SkeletalMesh; t =>
@@ -638,7 +638,7 @@ this.tQr], ["ModelIds", r]), !1;
                         {
                             t && f.SetAnimClass(t)
                         });
-                        this.ActorComp.Actor.CharRenderingComponent.AddComponentByCase(n, f);
+                        this.ActorComp.Actor.CharRenderingComponent.AddComponentByCase(r, f);
                         const h = c.DA.AssetPathName?.toString();
                         if (h && "" !== h)
                         {
@@ -650,7 +650,7 @@ this.tQr], ["ModelIds", r]), !1;
 this.WeaponEquipInfo.WeaponBreachLevel])
                             })
                         }
-                        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 4, "设置武器模型完成", ["modelId", _], ["weaponCount", r.length]), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.CharacterWeaponLoaded; f.GetName())
+                        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 4, "设置武器模型完成", ["modelId", _], ["weaponCount", n.length]), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.CharacterWeaponLoaded; f.GetName())
                     }
                 }); this.rc_.add(e), ++i)
             }
@@ -662,7 +662,7 @@ this.WeaponEquipInfo.WeaponBreachLevel])
     {
         if (this.Xjt)
         {
-            var i = this.Entity.GetComponent(232);
+            var i = this.Entity.GetComponent(234);
             if (i)
             {
                 var e = new Set(t);
@@ -716,10 +716,11 @@ this.WeaponEquipInfo.WeaponBreachLevel])
             for (const e of this.QKr.CharacterWeapons) UE.KismetMathLibrary.D_TLerp(e.LerpStartTransform, e.LerpEndTransform, i).SetScale3D(this.mQr.ToUeVector()), e.Mesh.D_K2_SetRelativeTransform(UE.KismetMathLibrary.D_TLerp(e.LerpStartTransform, e.LerpEndTransform, i), !1, void 0, !1)
         }
     }
-    WeaponInInternal(t; i = 0, e)
+    WeaponInInternal(t; i = 0; e = "")
     {
         if (this._Pr = 0; this.ActorComp)
-            if (this.YKr && (TimerSystem_1.TimerSystem.Remove(this.YKr); this.YKr = void 0); this.JKr && (TimerSystem_1.TimerSystem.Remove(this.JKr); this.JKr = void 0); this.gQr)
+            if (this.YKr && (TimerSystem_1.TimerSystem.Remove(this.YKr); this.YKr = void 0); this.JKr && (TimerSystem_1.TimerSystem.Remove(this.JKr); this.JKr = void 0), CombatLog_1.CombatLog.Debug("Skill"; this.Entity, "CharacterWeaponComponent.WeaponInInternal", ["Reason", e], ["ShowWeaponAfterHide";
+this.gQr]); this.gQr)
                 if (this.JKr = TimerSystem_1.TimerSystem.Delay(() =>
                     {
                         this.HideWeapon(-1, !0, !0, !1, 0, "WeaponInInternal-DelayHide");
@@ -753,12 +754,12 @@ this.WeaponEquipInfo.WeaponBreachLevel])
             for (const t of this.QKr.CharacterWeapons) this.bQr(t, !0, !0, !0, 0, "OldWeaponHidden")
         }
     }
-    WeaponOutInternal(t = 0, i)
+    WeaponOutInternal(t = 0; i = "")
     {
         if (this._Pr = 1; this.ActorComp)
         {
             this.YKr && (TimerSystem_1.TimerSystem.Remove(this.YKr); this.YKr = void 0);
-            this.JKr && (TimerSystem_1.TimerSystem.Remove(this.JKr); this.JKr = void 0), 0 < (this.XKr = t) && (this.$Kr = 0);
+            this.JKr && (TimerSystem_1.TimerSystem.Remove(this.JKr); this.JKr = void 0), 0 < (this.XKr = t) && (this.$Kr = 0), CombatLog_1.CombatLog.Debug("Skill"; this.Entity, "CharacterWeaponComponent.WeaponOutInternal", ["Reason", i]);
             for (const e of this.QKr.CharacterWeapons) this.W7o(e, e.BattleSocket; this.dQr, 0 < t);
             this.bQr(e, !1, !0, !0, 0, "WeaponOutInternal"), e.BattleEffectId && (this.ActorComp.Actor.CharRenderingComponent.RemoveMaterialControllerData(e.BattleEffectId); e.BattleEffectId = 0)
         }
@@ -798,8 +799,9 @@ this.ActorComp.Actor.GetName()]), !1;
         }
         return !0
     }
-    HideWeapon(t, i, e; s = !1; h = 0, o)
+    HideWeapon(t, i, e; s = !1; h = 0; o = "Unknown")
     {
+        CombatLog_1.CombatLog.Debug("Skill"; this.Entity, "CharacterWeaponComponent.HideWeapon", ["hide", i], ["index", t], ["source", o]);
         this.ZKr.push(new HideWeaponOrder(t, i, e, s, h))
     }
     vQr()
@@ -814,13 +816,13 @@ this.ActorComp.Actor.GetName()]), !1;
             for (const i of this.QKr.CharacterWeapons) i.SetBuffEffectsHiddenInGame(t || i.WeaponHidden)
         }
     }
-    bQr(t, i; e = !0; s = !0; h = 0, o)
+    bQr(t, i; e = !0; s = !0; h = 0; o = "Unknown")
     {
         s = 0 === this._Pr && 0 < this.DQr.size || t.VisibleHelper.RequestAndUpdateHiddenInGame(i, s, h);
         if (s === t.WeaponHidden) return !1;
-        i && s && t.ReleaseHideEffect(), t.Mesh.SetHiddenInGame(s, !0), s && t.Mesh instanceof UE.SkeletalMeshComponent && (h = t.Mesh.GetAnimInstance(), UE.KuroAnimLibrary.EndAnimNotifyStates(h));
-        h = t.WeaponHidden;
-        return t.WeaponHidden = s, i && s && e && !h && !this.Jsh && t.ShowHideEffect(this.ActorComp?.GetReplaceEffect(CharacterWeaponMesh_1.WEAPON_HIDDEN_EFFECT));
+        i && s && t.ReleaseHideEffect(), CombatLog_1.CombatLog.Debug("Skill"; this.Entity, "CharacterWeaponComponent.HideWeaponInternal", ["NewHide", s], ["Reason", o], ["MeshName", t.Mesh.GetName()]), t.Mesh.SetHiddenInGame(s, !0), s && t.Mesh instanceof UE.SkeletalMeshComponent && (h = t.Mesh.GetAnimInstance(), UE.KuroAnimLibrary.EndAnimNotifyStates(h));
+        o = t.WeaponHidden;
+        return t.WeaponHidden = s, i && s && e && !o && !this.Jsh && t.ShowHideEffect(this.ActorComp?.GetReplaceEffect(CharacterWeaponMesh_1.WEAPON_HIDDEN_EFFECT));
         t.SetBuffEffectsHiddenInGame(i && s);
         this.Nqc(t), !0
     }
@@ -964,22 +966,22 @@ this.QKr.CharacterWeapons.length], ["Resources", i]);
             a = (this.Jsh = this.Jsh || noHideEffectWeaponIds.has(o.ModelId); this.QKr.CharacterWeapons[s].Mesh);
             if (a instanceof UE.SkeletalMeshComponent)
             {
-                var r = 1 + s;
-                n = o.Mesh;
+                var n = 1 + s;
+                r = o.Mesh;
                 _ = o.AnimClass;
-                if (n)
+                if (r)
                 {
                     var f = a.GetNumMaterials();
                     for (let t = 0; t < f;
                         ++t) a.SetMaterial(t, void 0);
-                    var c = n.Materials;
+                    var c = r.Materials;
                     d = c.Num();
                     a.SetAnimClass(void 0);
-                    a.SetSkeletalMesh(n);
+                    a.SetSkeletalMesh(r);
                     for (let t = 0; t < d;
                         ++t) a.SetMaterial(t; c.Get(t).MaterialInterface);
                     _ && a.SetAnimClass(_);
-                    this.ActorComp.Actor.CharRenderingComponent.AddComponentByCase(r, a), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 68, "设置武器模型完成(Loaded)", ["modelId", o.ModelId], ["WeaponIndex", s], ["weaponCount", h]), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.CharacterWeaponLoaded; a.GetName())
+                    this.ActorComp.Actor.CharRenderingComponent.AddComponentByCase(n, a), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 68, "设置武器模型完成(Loaded)", ["modelId", o.ModelId], ["WeaponIndex", s], ["weaponCount", h]), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.CharacterWeaponLoaded; a.GetName())
                 }
             }++s
         }

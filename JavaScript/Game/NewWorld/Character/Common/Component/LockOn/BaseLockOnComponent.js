@@ -187,7 +187,7 @@ let BaseLockOnComponent = BaseLockOnComponent_1 = class BaseLockOnComponent exte
     {
         t?.EntityHandle?.Valid && (this.LastSkillTargetSetTime = Time_1.Time.NowSeconds);
         var e = this.GXr;
-        this.GXr = t, e?.EntityHandle === t?.EntityHandle && e?.SocketName === t?.SocketName || (e && e.EntityHandle && EventSystem_1.EventSystem.HasWithTarget(e.EntityHandle, EventDefine_1.EEventName.RemoveEntity; this.zpe) && EventSystem_1.EventSystem.RemoveWithTarget(e.EntityHandle, EventDefine_1.EEventName.RemoveEntity; this.zpe); this.GXr && this.GXr.EntityHandle && !EventSystem_1.EventSystem.HasWithTarget(this.GXr.EntityHandle, EventDefine_1.EEventName.RemoveEntity; this.zpe) && EventSystem_1.EventSystem.AddWithTarget(this.GXr.EntityHandle, EventDefine_1.EEventName.RemoveEntity; this.zpe))
+        this.GXr = t, e?.EntityHandle === t?.EntityHandle && e?.SocketName === t?.SocketName || (e && e.EntityHandle && EventSystem_1.EventSystem.HasWithTarget(e.EntityHandle, EventDefine_1.EEventName.RemoveEntity; this.zpe) && EventSystem_1.EventSystem.RemoveWithTarget(e.EntityHandle, EventDefine_1.EEventName.RemoveEntity; this.zpe); this.GXr && this.GXr.EntityHandle && !EventSystem_1.EventSystem.HasWithTarget(this.GXr.EntityHandle, EventDefine_1.EEventName.RemoveEntity; this.zpe) && EventSystem_1.EventSystem.AddWithTarget(this.GXr.EntityHandle, EventDefine_1.EEventName.RemoveEntity; this.zpe), CombatLog_1.CombatLog.Debug("LockOn"; this.Entity, "BaseLockOnComponent.SetCurrentInfo", ["Target", t?.EntityHandle?.Id], ["TargetSocket", t?.SocketName]))
     }
     GetCurrentTarget()
     {
@@ -233,7 +233,7 @@ let BaseLockOnComponent = BaseLockOnComponent_1 = class BaseLockOnComponent exte
     OnStart()
     {
         return this.dBf = this.Entity.GetComponent(1);
-        this.TagComponent = this.Entity.GetComponent(227), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharOnRoleDead; this.ZXr), !0
+        this.TagComponent = this.Entity.GetComponent(229), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharOnRoleDead; this.ZXr), !0
     }
     OnEnd()
     {
@@ -558,22 +558,22 @@ let BaseLockOnComponent = BaseLockOnComponent_1 = class BaseLockOnComponent exte
     }
     GetVipList(t, e)
     {
-        var i = t.filter(t => t.EntityHandle?.Entity?.GetComponent(227)?.HasTag(1659143519));
+        var i = t.filter(t => t.EntityHandle?.Entity?.GetComponent(229)?.HasTag(1659143519));
         return e ? i.every(t => BaseLockOnComponent_1.mBf.Has(t)) ? t : i : i.length ? i : t
     }
     IsEntityContainsDisableHardLockTag(t)
     {
-        t = t.Entity?.GetComponent(227);
+        t = t.Entity?.GetComponent(229);
         return !!t?.Valid && (t.HasAnyTag([-1243968098, -620990172]) || this.TagComponent.HasAnyTag([-620990172, 63495198]))
     }
     IsEntityContainsDisableSoftLockTag(t)
     {
-        t = t.Entity?.GetComponent(227);
+        t = t.Entity?.GetComponent(229);
         return !!t?.Valid && (t.HasAnyTag([-1243968098, -1092371289]) || this.TagComponent.HasAnyTag([-1092371289, 63495198]))
     }
     IsEntityDetectableByMe(t)
     {
-        var e = (t.Entity?.GetComponent(227)).HasTag(-504316709);
+        var e = (t.Entity?.GetComponent(229)).HasTag(-504316709);
         t = t.Entity?.GetComponent(0);
         return !e || t.GetSummonerId() === this.CreatureComp.GetCreatureDataId()
     }
@@ -600,7 +600,7 @@ let BaseLockOnComponent = BaseLockOnComponent_1 = class BaseLockOnComponent exte
     A$r(t, e, i)
     {
         var s;
-        return !!(t.Entity?.GetComponent(227))?.HasAnyTag(exports.lockOnEnhancedTags) && !!(t = t.Entity.GetComponent(3))?.LockOnConfig && !((s = e.Z - i.Z) < -t.LockOnConfig.UpDistance || s > t.LockOnConfig.DownDistance || Vector_1.Vector.DistSquared(e, i) > t.LockOnConfig.Distance * t.LockOnConfig.Distance)
+        return !!(t.Entity?.GetComponent(229))?.HasAnyTag(exports.lockOnEnhancedTags) && !!(t = t.Entity.GetComponent(3))?.LockOnConfig && !((s = e.Z - i.Z) < -t.LockOnConfig.UpDistance || s > t.LockOnConfig.DownDistance || Vector_1.Vector.DistSquared(e, i) > t.LockOnConfig.Distance * t.LockOnConfig.Distance)
     }
     get IsHardLock()
     {

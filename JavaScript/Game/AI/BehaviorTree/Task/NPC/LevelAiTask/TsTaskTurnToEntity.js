@@ -21,6 +21,7 @@ class TsTaskTurnToEntity extends TsTaskAbortImmediatelyBase_1.default
         super(...arguments);
         this.TurnMode = 0;
         this.TargetEntityId = 0;
+        this.TargetBlackboardKey = "";
         this.TargetPos = new UE.Vector;
         this.TurnSpeed = 180;
         this.UseLookAtForSmallAngle = !1;
@@ -56,7 +57,7 @@ class TsTaskTurnToEntity extends TsTaskAbortImmediatelyBase_1.default
         this.InitTsVariables();
         var s, e, r;
         h = t.AiController;
-        h ? (s = (h = h.CharAiDesignComp.Entity).GetComponent(0), h?.Valid ? (this.Character = h.GetComponent(3), (e = h.GetComponent(51)?.CharacterMovement)?.IsValid() ? (MathUtils_1.MathUtils.CommonTempVector.Reset(); this.SightTarget = void 0; this.GetTurnToPosition(MathUtils_1.MathUtils.CommonTempVector) && (r = h.GetComponent(209), (r = this.TsUseLookAtForSmallAngle && !!r && NpcTurnToLookAtUtils_1.NpcTurnToLookAtUtils.ShouldUseLookAtForSmallAngle(this.Character, MathUtils_1.MathUtils.CommonTempVector)) || (this.MovementMode = e.MovementMode; e.MovementMode = 1), 1 !== NpcTurnToLookAtUtils_1.NpcTurnToLookAtUtils.TurnToTargetOrLookAtForSmallAngle(h; this.Character, MathUtils_1.MathUtils.CommonTempVector; this.TsTurnSpeed, !1, 0, r; this.SightTarget ?? Vector_1.Vector.Create(MathUtils_1.MathUtils.CommonTempVector))) || this.FinishExecute(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelAi", 51, "[TsTaskTurnToEntity]无效的CharacterMovement", ["PbDataId";
+        h ? (s = (h = h.CharAiDesignComp.Entity).GetComponent(0), h?.Valid ? (this.Character = h.GetComponent(3), (e = h.GetComponent(51)?.CharacterMovement)?.IsValid() ? (MathUtils_1.MathUtils.CommonTempVector.Reset(); this.SightTarget = void 0; this.GetTurnToPosition(MathUtils_1.MathUtils.CommonTempVector) && (r = h.GetComponent(211), (r = this.TsUseLookAtForSmallAngle && !!r && NpcTurnToLookAtUtils_1.NpcTurnToLookAtUtils.ShouldUseLookAtForSmallAngle(this.Character, MathUtils_1.MathUtils.CommonTempVector)) || (this.MovementMode = e.MovementMode; e.MovementMode = 1), 1 !== NpcTurnToLookAtUtils_1.NpcTurnToLookAtUtils.TurnToTargetOrLookAtForSmallAngle(h; this.Character, MathUtils_1.MathUtils.CommonTempVector; this.TsTurnSpeed, !1, 0, r; this.SightTarget ?? Vector_1.Vector.Create(MathUtils_1.MathUtils.CommonTempVector))) || this.FinishExecute(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelAi", 51, "[TsTaskTurnToEntity]无效的CharacterMovement", ["PbDataId";
 s.GetPbDataId()]); this.FinishExecute(!0))) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelAi", 30, "执行转向动作时实体不存在:", ["PbDataId";
 s.GetPbDataId()]); this.FinishExecute(!0))) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "错误的Controller类型", ["Type";
 t.GetClass().GetName()]); this.FinishExecute(!0))

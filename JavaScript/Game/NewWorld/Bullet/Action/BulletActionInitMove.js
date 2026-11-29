@@ -47,7 +47,7 @@ class BulletActionInitMove extends BulletActionBase_1.BulletActionBase
         this.Z5o = void 0;
         this.eVo = void 0;
         this.tVo = !1;
-        this.s$M = !1
+        this.jdE = !1
     }
     get iVo()
     {
@@ -71,7 +71,7 @@ class BulletActionInitMove extends BulletActionBase_1.BulletActionBase
         this.Z5o = void 0;
         this.eVo = void 0;
         this.tVo = !1;
-        this.s$M = !1
+        this.jdE = !1
     }
     OnExecute()
     {
@@ -80,7 +80,7 @@ class BulletActionInitMove extends BulletActionBase_1.BulletActionBase
         var l = (this.Pe = e).Move;
         o = e.Obstacle;
         i = this.BulletInfo.MoveInfo;
-        if (this.I7M()) BulletController_1.BulletController.DestroyBullet(this.BulletInfo.BulletEntityId, !1);
+        if (this.o1E()) BulletController_1.BulletController.DestroyBullet(this.BulletInfo.BulletEntityId, !1);
         else
         {
             i.BulletSpeedRatio = 1;
@@ -98,7 +98,7 @@ class BulletActionInitMove extends BulletActionBase_1.BulletActionBase
             this.BulletInfo.ApplyCacheLocationAndRotation()
         }
     }
-    I7M()
+    o1E()
     {
         return 10 === this.Pe.Move.TrackTarget && !this.BulletInfo.BulletInitParams.InitTargetLocation && (Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 21, "子弹追踪目标为外部传入坐标, 但是没有传入目标坐标", ["Id";
 this.BulletInfo.BulletEntityId], ["BulletRowName";
@@ -290,15 +290,15 @@ this.BulletInfo?.GetActorLocation()], ...BulletLog_1.BulletLog.ToPairs(this.Bull
     }
     aVo()
     {
-        this.s$M = !1;
+        this.jdE = !1;
         var t, e, l;
         o = this.Pe.Aimed;
         i = this.Pe.Move;
-        o.AimedCtrlDir || 3 === i.FollowType || 5 === i.Trajectory || 4 === i.Trajectory || (t = (o = this.BulletInfo).MoveInfo; e = this.Pe.Base; this.TVo(t.BeginSpeedRotator); l = BulletPool_1.BulletPool.CreateRotator(), i.InitVelocityRot.IsNearlyZero() || (l.FromUeRotator(t.BeginSpeedRotator), MathUtils_1.MathUtils.ComposeRotator(i.InitVelocityRot, l, t.BeginSpeedRotator)), (i = o.BulletInitParams.BeginRotatorOffset) && ((o = BulletPool_1.BulletPool.CreateRotator()).FromUeRotator(i), l.FromUeRotator(t.BeginSpeedRotator), MathUtils_1.MathUtils.ComposeRotator(o, l, t.BeginSpeedRotator), BulletPool_1.BulletPool.RecycleRotator(o)), e.StickGround && !e.IgnoreGradient ? (this.s$M = !0, BulletPool_1.BulletPool.RecycleRotator(l)) : (BulletPool_1.BulletPool.RecycleRotator(l); this.a$M()))
+        o.AimedCtrlDir || 3 === i.FollowType || 5 === i.Trajectory || 4 === i.Trajectory || (t = (o = this.BulletInfo).MoveInfo; e = this.Pe.Base; this.TVo(t.BeginSpeedRotator); l = BulletPool_1.BulletPool.CreateRotator(), i.InitVelocityRot.IsNearlyZero() || (l.FromUeRotator(t.BeginSpeedRotator), MathUtils_1.MathUtils.ComposeRotator(i.InitVelocityRot, l, t.BeginSpeedRotator)), (i = o.BulletInitParams.BeginRotatorOffset) && ((o = BulletPool_1.BulletPool.CreateRotator()).FromUeRotator(i), l.FromUeRotator(t.BeginSpeedRotator), MathUtils_1.MathUtils.ComposeRotator(o, l, t.BeginSpeedRotator), BulletPool_1.BulletPool.RecycleRotator(o)), e.StickGround && !e.IgnoreGradient ? (this.jdE = !0, BulletPool_1.BulletPool.RecycleRotator(l)) : (BulletPool_1.BulletPool.RecycleRotator(l); this.$dE()))
     }
-    a$M()
+    $dE()
     {
-        this.s$M = !1;
+        this.jdE = !1;
         var t = this.BulletInfo;
         e = t.MoveInfo;
         l = this.Pe.Base;
@@ -307,7 +307,7 @@ this.BulletInfo?.GetActorLocation()], ...BulletLog_1.BulletLog.ToPairs(this.Bull
         t.SetActorRotation(e.BeginSpeedRotator), BulletConstant_1.BulletConstant.OpenMoveLog && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 21, "BulletActionInitMove OnStartSpeedRotator", ["Rot";
 t.GetActorRotation()], ...BulletLog_1.BulletLog.ToPairs(t))
     }
-    h$M(t, e)
+    WdE(t, e)
     {
         var l = this.Pe.Base.StickGroundAngleLimit;
         return !(l <= 0 || l >= MathCommon_1.MathCommon.FlatAngle) && t.DotProduct(e) < Math.cos(l * MathCommon_1.MathCommon.DegToRad)
@@ -605,7 +605,7 @@ this.BulletInfo.ActorComponent.NeedDetach])) : (e.IsOnBaseMovement = !0, (o = l.
                     }
                 }
             }
-            BulletPool_1.BulletPool.RecycleVector(u), BulletPool_1.BulletPool.RecycleVector(C), l ? (t = t && this.h$M(_, h) ? !1 : t) || _.FromUeVector(h) : (B.FromUeVector(h), (s?.Valid ? (B.MultiplyEqual(s.ScaledHalfHeight), s.ActorLocationProxy) : (B.MultiplyEqual(i.Size.Z); i.GetActorLocation())).Subtraction(B, _); i.SetActorLocation(_), _.FromUeVector(h)), t ? (e = BulletPool_1.BulletPool.CreateRotator(), MathUtils_1.MathUtils.LookRotationUpFirst(Vector_1.Vector.ForwardVectorProxy, _, e); i.SetActorRotation(e), 0 !== i.AttackerActorComp.ActorRotationProxy.Yaw && (e.Set(0, i.AttackerActorComp.ActorRotationProxy.Yaw, 0), i.AddBulletLocalRotator(e.ToUeRotator())), BulletPool_1.BulletPool.RecycleRotator(e)) : this.s$M && this.a$M(), BulletPool_1.BulletPool.RecycleVector(B), BulletPool_1.BulletPool.RecycleVector(_)
+            BulletPool_1.BulletPool.RecycleVector(u), BulletPool_1.BulletPool.RecycleVector(C), l ? (t = t && this.WdE(_, h) ? !1 : t) || _.FromUeVector(h) : (B.FromUeVector(h), (s?.Valid ? (B.MultiplyEqual(s.ScaledHalfHeight), s.ActorLocationProxy) : (B.MultiplyEqual(i.Size.Z); i.GetActorLocation())).Subtraction(B, _); i.SetActorLocation(_), _.FromUeVector(h)), t ? (e = BulletPool_1.BulletPool.CreateRotator(), MathUtils_1.MathUtils.LookRotationUpFirst(Vector_1.Vector.ForwardVectorProxy, _, e); i.SetActorRotation(e), 0 !== i.AttackerActorComp.ActorRotationProxy.Yaw && (e.Set(0, i.AttackerActorComp.ActorRotationProxy.Yaw, 0), i.AddBulletLocalRotator(e.ToUeRotator())), BulletPool_1.BulletPool.RecycleRotator(e)) : this.jdE && this.$dE(), BulletPool_1.BulletPool.RecycleVector(B), BulletPool_1.BulletPool.RecycleVector(_)
         }
     }
     p3c()
@@ -673,9 +673,9 @@ this.BulletInfo.ActorComponent.NeedDetach])) : (e.IsOnBaseMovement = !0, (o = l.
                     }
                 }
             }
-            o ? (t = t && this.h$M(r, Vector_1.Vector.UpVectorProxy) ? !1 : t) || r.FromUeVector(Vector_1.Vector.UpVectorProxy) : (n?.Valid ? (r.FromUeVector(n.ActorLocationProxy), r.Z -= n.ScaledHalfHeight) : (r.FromUeVector(_.GetActorLocation()), r.Z -= _.Size.Z); _.SetActorLocation(r), r.FromUeVector(Vector_1.Vector.UpVectorProxy));
+            o ? (t = t && this.WdE(r, Vector_1.Vector.UpVectorProxy) ? !1 : t) || r.FromUeVector(Vector_1.Vector.UpVectorProxy) : (n?.Valid ? (r.FromUeVector(n.ActorLocationProxy), r.Z -= n.ScaledHalfHeight) : (r.FromUeVector(_.GetActorLocation()), r.Z -= _.Size.Z); _.SetActorLocation(r), r.FromUeVector(Vector_1.Vector.UpVectorProxy));
             e = BulletPool_1.BulletPool.CreateRotator();
-            t ? (MathUtils_1.MathUtils.LookRotationUpFirst(Vector_1.Vector.ForwardVectorProxy, r, e); _.SetActorRotation(e), 0 !== _.AttackerActorComp.ActorRotationProxy.Yaw && (e.Set(0, _.AttackerActorComp.ActorRotationProxy.Yaw, 0), _.AddBulletLocalRotator(e.ToUeRotator()))) : this.s$M && this.a$M(), BulletPool_1.BulletPool.RecycleVector(r), BulletPool_1.BulletPool.RecycleVector(a), BulletPool_1.BulletPool.RecycleRotator(e)
+            t ? (MathUtils_1.MathUtils.LookRotationUpFirst(Vector_1.Vector.ForwardVectorProxy, r, e); _.SetActorRotation(e), 0 !== _.AttackerActorComp.ActorRotationProxy.Yaw && (e.Set(0, _.AttackerActorComp.ActorRotationProxy.Yaw, 0), _.AddBulletLocalRotator(e.ToUeRotator()))) : this.jdE && this.$dE(), BulletPool_1.BulletPool.RecycleVector(r), BulletPool_1.BulletPool.RecycleVector(a), BulletPool_1.BulletPool.RecycleRotator(e)
         }
     }
     HY(t)

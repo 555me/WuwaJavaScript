@@ -18,7 +18,7 @@ const Protocol_1 = require("../../../../../Core/Define/Net/Protocol");
 EntityComponent_1 = require("../../../../../Core/Entity/EntityComponent");
 var EAttributeId = Protocol_1.Aki.Protocol.Vks;
 const RegisterComponent_1 = require("../../../../../Core/Entity/RegisterComponent");
-energyAttrIds = [EAttributeId.EFS, EAttributeId.Proto_EnergyMax];
+energyAttrIds = [EAttributeId.qQS, EAttributeId.Proto_EnergyMax];
 let RoleEnergyComponent = class RoleEnergyComponent extends EntityComponent_1.EntityComponent
 {
     constructor()
@@ -46,7 +46,7 @@ let RoleEnergyComponent = class RoleEnergyComponent extends EntityComponent_1.En
     RefreshStarScarMaterial()
     {
         var t, e;
-        this.Rud && (t = this.$te.GetCurrentValue(EAttributeId.EFS); e = this.$te.GetCurrentValue(EAttributeId.Proto_EnergyMax); this.n$t.Actor?.CharRenderingComponent.SetStarScarEnergy(t / e))
+        this.Rud && (t = this.$te.GetCurrentValue(EAttributeId.qQS); e = this.$te.GetCurrentValue(EAttributeId.Proto_EnergyMax); this.n$t.Actor?.CharRenderingComponent.SetStarScarEnergy(t / e))
     }
     SetEnableRefreshStarScarByEnergy(t)
     {

@@ -39,80 +39,80 @@ let PhotoCameraLogicComponent = PhotoCameraLogicComponent_1 = class PhotoCameraL
         this.Tz = Vector_1.Vector.Create();
         this.Gue = Rotator_1.Rotator.Create();
         this.N3g = Quat_1.Quat.Create();
-        this.xVS = Quat_1.Quat.Create();
-        this.kVS = Rotator_1.Rotator.Create();
+        this.qJS = Quat_1.Quat.Create();
+        this.FJS = Rotator_1.Rotator.Create();
         this.F7a = Quat_1.Quat.Create();
-        this.GVS = Quat_1.Quat.Create();
-        this.OVS = Quat_1.Quat.Create();
-        this.qVS = Quat_1.Quat.Create();
-        this.FVS = Vector_1.Vector.Create();
-        this.NVS = Vector_1.Vector.Create();
-        this.VVS = Vector_1.Vector.Create();
-        this.HVS = Vector_1.Vector.Create();
-        this.jVS = Vector_1.Vector.Create();
+        this.NJS = Quat_1.Quat.Create();
+        this.VJS = Quat_1.Quat.Create();
+        this.HJS = Quat_1.Quat.Create();
+        this.jJS = Vector_1.Vector.Create();
+        this.$JS = Vector_1.Vector.Create();
+        this.WJS = Vector_1.Vector.Create();
+        this.KJS = Vector_1.Vector.Create();
+        this.QJS = Vector_1.Vector.Create();
         this.bon = Vector_1.Vector.Create();
-        this.$VS = Vector_1.Vector.Create();
-        this.WVS = Rotator_1.Rotator.Create();
-        this.KVS = Rotator_1.Rotator.Create();
-        this.QVS = Rotator_1.Rotator.Create();
+        this.XJS = Vector_1.Vector.Create();
+        this.YJS = Rotator_1.Rotator.Create();
+        this.zJS = Rotator_1.Rotator.Create();
+        this.JJS = Rotator_1.Rotator.Create();
         this.Uuy = 0;
         this.xuy = 0;
         this.Buy = 0
     }
     OnActivate()
     {
-        this.XVS()
+        this.ZJS()
     }
     OnCharacterChanged()
     {
-        this.XVS()
+        this.ZJS()
     }
     OnModeChangeStart(t, i)
     {
-        this.XVS();
+        this.ZJS();
         var s = this.Host.CurrentConfig;
         s && (this.kuy(s, !0); this.Guy())
     }
     OnModeChangeFinish(t, i)
     {
-        this.YVS()
+        this.eZS()
     }
-    XVS()
+    ZJS()
     {
         GravityUtils_1.GravityUtils.GetBaseQuatInGravityForActor(this.Host?.Character?.CharacterActorComponent; this.N3g);
-        this.N3g.Inverse(this.xVS)
+        this.N3g.Inverse(this.qJS)
     }
     OnTick(t)
     {
         var i, s;
         h = this.Host.CurrentConfig;
-        h && (i = this.Host.GetComponent(1)?.GetSnapshot()) && (s = h.CommonConfig, h.IsOpenDebugChangeConfigPreview && this.Host.VirtualCamera.PivotToCameraOffset.FromUeVector(s.InitPosition); this.quy(h, i, t); this.Ouy(h, i, t); this.Fuy(s, i, t); this.Nuy(s); this.Guy(); this.YVS())
+        h && (i = this.Host.GetComponent(1)?.GetSnapshot()) && (s = h.CommonConfig, h.IsOpenDebugChangeConfigPreview && this.Host.VirtualCamera.PivotToCameraOffset.FromUeVector(s.InitPosition); this.quy(h, i, t); this.Ouy(h, i, t); this.Fuy(s, i, t); this.Nuy(s); this.Guy(); this.eZS())
     }
     kuy(t, i)
     {
         var s = t.CommonConfig;
         h = this.Host.VirtualCamera;
-        i = (h.MoveOffset.Set(0, 0, 0); h.Fov = s.InitFov; this.zVS(s.InitRotation.Z), i && s.IsInheritPrevModeCamera);
-        i = (i && this.JVS(s), i ? this.Host.InheritedEntryPose : void 0);
+        i = (h.MoveOffset.Set(0, 0, 0); h.Fov = s.InitFov; this.tZS(s.InitRotation.Z), i && s.IsInheritPrevModeCamera);
+        i = (i && this.iZS(s), i ? this.Host.InheritedEntryPose : void 0);
         i ? (h.PivotToCameraOffset.Set(-i.ArmLength, 0, 0); this.Uuy = i.Pitch; this.xuy = i.Yaw) : (h.PivotToCameraOffset.FromUeVector(s.InitPosition); this.Uuy = s.InitRotation.X; this.xuy = s.InitRotation.Y);
-        this.ZVS(t);
+        this.rZS(t);
         this.Nuy(s)
     }
-    JVS(t)
+    iZS(t)
     {
         var i, s, h;
-        this.Host.InheritedEntryPose || (i = this.Host.PendingInheritWorldLocation) && (s = this.Host.VirtualCamera; this.Uuy = 0; this.xuy = 0; this.Nuy(t), s.Pivot.Subtraction(i; this.$VS); i = this.$VS.Size(), MathUtils_1.MathUtils.IsNearlyZero(i) ? Log_1.Log.CheckError() && Log_1.Log.Error("PhotoCamera", 72, "拍照继承位姿:偏移后与轴心重合,退回DA初值") : (this.$VS.Rotation(this.WVS), GravityUtils_1.GravityUtils.GetRotatorInGravity(this.WVS; this.xVS; this.KVS), GravityUtils_1.GravityUtils.GetRotatorInGravity(s.PivotRotation; this.xVS; this.QVS); s = Rotator_1.Rotator.NormalizeAxis(this.KVS.Pitch - this.QVS.Pitch); h = Rotator_1.Rotator.NormalizeAxis(this.KVS.Yaw - this.QVS.Yaw); s = MathUtils_1.MathUtils.Clamp(s, t.PitchRange.X, t.PitchRange.Y); h = MathUtils_1.MathUtils.IsNearlyEqual(t.YawRange.Y - t.YawRange.X, 360) ? h : MathUtils_1.MathUtils.Clamp(h, t.YawRange.X, t.YawRange.Y); this.Host.SetInheritedEntryPose(
+        this.Host.InheritedEntryPose || (i = this.Host.PendingInheritWorldLocation) && (s = this.Host.VirtualCamera; this.Uuy = 0; this.xuy = 0; this.Nuy(t), s.Pivot.Subtraction(i; this.XJS); i = this.XJS.Size(), MathUtils_1.MathUtils.IsNearlyZero(i) ? Log_1.Log.CheckError() && Log_1.Log.Error("PhotoCamera", 72, "拍照继承位姿:偏移后与轴心重合,退回DA初值") : (this.XJS.Rotation(this.YJS), GravityUtils_1.GravityUtils.GetRotatorInGravity(this.YJS; this.qJS; this.zJS), GravityUtils_1.GravityUtils.GetRotatorInGravity(s.PivotRotation; this.qJS; this.JJS); s = Rotator_1.Rotator.NormalizeAxis(this.zJS.Pitch - this.JJS.Pitch); h = Rotator_1.Rotator.NormalizeAxis(this.zJS.Yaw - this.JJS.Yaw); s = MathUtils_1.MathUtils.Clamp(s, t.PitchRange.X, t.PitchRange.Y); h = MathUtils_1.MathUtils.IsNearlyEqual(t.YawRange.Y - t.YawRange.X, 360) ? h : MathUtils_1.MathUtils.Clamp(h, t.YawRange.X, t.YawRange.Y); this.Host.SetInheritedEntryPose(
         {
             ArmLength: i,
             Pitch: s,
             Yaw: h
         })))
     }
-    ZVS(t)
+    rZS(t)
     {
         var i, s;
         h = this.Host.PendingLens;
-        h && (s = t.CommonConfig, (i = this.Host.VirtualCamera).Fov = MathUtils_1.MathUtils.Clamp(h.Fov, s.FovRange.X, s.FovRange.Y); this.Uuy = MathUtils_1.MathUtils.Clamp(h.Pitch, s.PitchRange.X, s.PitchRange.Y); this.xuy = MathUtils_1.MathUtils.IsNearlyEqual(s.YawRange.Y - s.YawRange.X, 360) ? h.Yaw : MathUtils_1.MathUtils.Clamp(h.Yaw, s.YawRange.X, s.YawRange.Y); this.zVS(MathUtils_1.MathUtils.Clamp(h.Roll, s.RollRange.X, s.RollRange.Y)), 0 !== t.Type && 3 !== t.Type || (s = t.MoveConfig, i.MoveOffset.Set(MathUtils_1.MathUtils.Clamp(h.MoveOffsetX, s.ForwardAndBackDistanceRange.X, s.ForwardAndBackDistanceRange.Y), MathUtils_1.MathUtils.Clamp(h.MoveOffsetY, s.LeftAndRightDistanceRange.X, s.LeftAndRightDistanceRange.Y), MathUtils_1.MathUtils.Clamp(h.MoveOffsetZ, s.UpAndDownDistanceRange.X, s.UpAndDownDistanceRange.Y))))
+        h && (s = t.CommonConfig, (i = this.Host.VirtualCamera).Fov = MathUtils_1.MathUtils.Clamp(h.Fov, s.FovRange.X, s.FovRange.Y); this.Uuy = MathUtils_1.MathUtils.Clamp(h.Pitch, s.PitchRange.X, s.PitchRange.Y); this.xuy = MathUtils_1.MathUtils.IsNearlyEqual(s.YawRange.Y - s.YawRange.X, 360) ? h.Yaw : MathUtils_1.MathUtils.Clamp(h.Yaw, s.YawRange.X, s.YawRange.Y); this.tZS(MathUtils_1.MathUtils.Clamp(h.Roll, s.RollRange.X, s.RollRange.Y)), 0 !== t.Type && 3 !== t.Type || (s = t.MoveConfig, i.MoveOffset.Set(MathUtils_1.MathUtils.Clamp(h.MoveOffsetX, s.ForwardAndBackDistanceRange.X, s.ForwardAndBackDistanceRange.Y), MathUtils_1.MathUtils.Clamp(h.MoveOffsetY, s.LeftAndRightDistanceRange.X, s.LeftAndRightDistanceRange.Y), MathUtils_1.MathUtils.Clamp(h.MoveOffsetZ, s.UpAndDownDistanceRange.X, s.UpAndDownDistanceRange.Y))))
     }
     GetLensState()
     {
@@ -136,19 +136,19 @@ let PhotoCameraLogicComponent = PhotoCameraLogicComponent_1 = class PhotoCameraL
         var t = this.Host.CurrentConfig;
         t && (this.kuy(t, !1); this.Guy())
     }
-    zVS(t)
+    tZS(t)
     {
         MathUtils_1.MathUtils.IsNearlyEqual(this.Buy, t) || (this.Buy = t; this.Host.NotifyTiltRollChanged(t))
     }
     SetTiltRoll(t)
     {
         var i = this.Host.CurrentConfig;
-        i && (i = i.CommonConfig; this.zVS(MathUtils_1.MathUtils.Clamp(t, i.RollRange.X, i.RollRange.Y)))
+        i && (i = i.CommonConfig; this.tZS(MathUtils_1.MathUtils.Clamp(t, i.RollRange.X, i.RollRange.Y)))
     }
     ResetTiltRoll()
     {
         var t = this.Host.CurrentConfig;
-        t && this.zVS(t.CommonConfig.InitRotation.Z)
+        t && this.tZS(t.CommonConfig.InitRotation.Z)
     }
     quy(t, i, s)
     {
@@ -162,7 +162,7 @@ let PhotoCameraLogicComponent = PhotoCameraLogicComponent_1 = class PhotoCameraL
         let a = e;
         MathUtils_1.MathUtils.IsNearlyEqual(h.YawRange.Y - h.YawRange.X, 360) || (a = MathUtils_1.MathUtils.Clamp(e, h.YawRange.X, h.YawRange.Y));
         this.xuy = a, 2 !== t.Type && 1 !== t.Type || this.Vuy(e - a);
-        this.zVS(MathUtils_1.MathUtils.Clamp(this.Buy + i.Roll * h.RollRotateSpeed * s, h.RollRange.X, h.RollRange.Y))
+        this.tZS(MathUtils_1.MathUtils.Clamp(this.Buy + i.Roll * h.RollRotateSpeed * s, h.RollRange.X, h.RollRange.Y))
     }
     Vuy(t)
     {
@@ -182,15 +182,15 @@ let PhotoCameraLogicComponent = PhotoCameraLogicComponent_1 = class PhotoCameraL
         s?.IsValid() && (i = FNameUtil_1.FNameUtil.GetDynamicFName(t.CenterLocationSocketName) ?? CharacterNameDefines_1.CharacterNameDefines.ROOT, s.Mesh?.IsValid() ? h.Pivot.FromUeVector(s.Mesh.D_GetSocketLocation(i)) : h.Pivot.FromUeVector(s.D_K2_GetActorLocation()), h.PivotRotation.FromUeRotator(s.K2_GetActorRotation()));
         this.Lz.FromUeVector(t.InitCenterOffset), h.PivotRotation.Quaternion(this.az);
         this.az.RotateVector(this.Lz; this.Tz), h.Pivot.AdditionEqual(this.Tz);
-        this.e5S(h.PivotRotation), h.PivotRotation.Quaternion(this.az);
+        this.oZS(h.PivotRotation), h.PivotRotation.Quaternion(this.az);
         this.az.RotateVector(h.MoveOffset; this.Tz), h.CameraCenter.DeepCopy(h.Pivot), h.CameraCenter.AdditionEqual(this.Tz)
     }
-    e5S(t)
+    oZS(t)
     {
-        GravityUtils_1.GravityUtils.GetRotatorInGravity(t; this.xVS; this.kVS);
-        this.kVS.Pitch += this.Uuy;
-        this.kVS.Yaw += this.xuy;
-        this.kVS.Roll += this.Buy, GravityUtils_1.GravityUtils.GetRotatorInNormal(this.kVS; this.N3g, t)
+        GravityUtils_1.GravityUtils.GetRotatorInGravity(t; this.qJS; this.FJS);
+        this.FJS.Pitch += this.Uuy;
+        this.FJS.Yaw += this.xuy;
+        this.FJS.Roll += this.Buy, GravityUtils_1.GravityUtils.GetRotatorInNormal(this.FJS; this.N3g, t)
     }
     Guy()
     {
@@ -198,35 +198,35 @@ let PhotoCameraLogicComponent = PhotoCameraLogicComponent_1 = class PhotoCameraL
         t.PivotRotation.Quaternion(this.az);
         this.az.RotateVector(t.PivotToCameraOffset, t.DesiredWorldLocation), t.DesiredWorldLocation.AdditionEqual(t.CameraCenter), t.DesiredWorldRotation.DeepCopy(t.PivotRotation)
     }
-    YVS()
+    eZS()
     {
         var t, i, s, h, e, a;
         o = this.Host.CurrentConfig;
-        !o || !(o = o.CompositionConfig) || !o.Enable || o.BaseAspectRatio <= 0 || (t = this.t5S()) <= 0 || (MathUtils_1.MathUtils.IsNearlyEqual(t, o.BaseAspectRatio, PhotoCameraLogicComponent_1.i5S) ? this.Host.IsDebugEnable && Log_1.Log.CheckInfo() && Log_1.Log.Info("PhotoCamera", 72, "拍照构图补偿:未生效(等于基准宽高比)", ["aspect", t.toFixed(4)]) : (i = this.Host.VirtualCamera).Fov <= 0 || (this.NVS.FromUeVector(o.AnchorOffset), i.DesiredWorldRotation.Quaternion(this.F7a); this.F7a.RotateVector(this.NVS; this.VVS), i.Pivot.Addition(this.VVS; this.FVS); this.FVS.Subtraction(i.DesiredWorldLocation; this.HVS); this.F7a.UnRotateVector(this.HVS; this.jVS); this.jVS.X < o.MinAnchorDistance ? Log_1.Log.CheckInfo() && Log_1.Log.Info("PhotoCamera", 72, "拍照构图补偿:锚点距离过近或在相机身后，已跳过", ["anchorDistance";
-this.jVS.X.toFixed(2)], ["minAnchorDistance", o.MinAnchorDistance.toFixed(2)]) : (s = this.jVS.Y / this.jVS.X; e = Math.tan(MathUtils_1.MathUtils.VerticalFovToHorizontally(i.Fov, o.BaseAspectRatio) / 2 * MathUtils_1.MathUtils.DegToRad); h = Math.tan(MathUtils_1.MathUtils.VerticalFovToHorizontally(i.Fov, t) / 2 * MathUtils_1.MathUtils.DegToRad), MathUtils_1.MathUtils.IsNearlyZero(e) || MathUtils_1.MathUtils.IsNearlyZero(h) || (e = s / e; a = Math.atan(e * h); a = (Math.atan(s) - a) * MathUtils_1.MathUtils.RadToDeg; a = MathUtils_1.MathUtils.Clamp(a, -o.MaxCompensateDegree, o.MaxCompensateDegree); this.F7a.RotateVector(Vector_1.Vector.UpVectorProxy; this.bon); this.r5S(this.bon, a, i.DesiredWorldRotation); this.Host.IsDebugEnable && this.o5S(i, t, s, h, a, e)))))
+        !o || !(o = o.CompositionConfig) || !o.Enable || o.BaseAspectRatio <= 0 || (t = this.nZS()) <= 0 || (MathUtils_1.MathUtils.IsNearlyEqual(t, o.BaseAspectRatio, PhotoCameraLogicComponent_1.sZS) ? this.Host.IsDebugEnable && Log_1.Log.CheckInfo() && Log_1.Log.Info("PhotoCamera", 72, "拍照构图补偿:未生效(等于基准宽高比)", ["aspect", t.toFixed(4)]) : (i = this.Host.VirtualCamera).Fov <= 0 || (this.$JS.FromUeVector(o.AnchorOffset), i.DesiredWorldRotation.Quaternion(this.F7a); this.F7a.RotateVector(this.$JS; this.WJS), i.Pivot.Addition(this.WJS; this.jJS); this.jJS.Subtraction(i.DesiredWorldLocation; this.KJS); this.F7a.UnRotateVector(this.KJS; this.QJS); this.QJS.X < o.MinAnchorDistance ? Log_1.Log.CheckInfo() && Log_1.Log.Info("PhotoCamera", 72, "拍照构图补偿:锚点距离过近或在相机身后，已跳过", ["anchorDistance";
+this.QJS.X.toFixed(2)], ["minAnchorDistance", o.MinAnchorDistance.toFixed(2)]) : (s = this.QJS.Y / this.QJS.X; e = Math.tan(MathUtils_1.MathUtils.VerticalFovToHorizontally(i.Fov, o.BaseAspectRatio) / 2 * MathUtils_1.MathUtils.DegToRad); h = Math.tan(MathUtils_1.MathUtils.VerticalFovToHorizontally(i.Fov, t) / 2 * MathUtils_1.MathUtils.DegToRad), MathUtils_1.MathUtils.IsNearlyZero(e) || MathUtils_1.MathUtils.IsNearlyZero(h) || (e = s / e; a = Math.atan(e * h); a = (Math.atan(s) - a) * MathUtils_1.MathUtils.RadToDeg; a = MathUtils_1.MathUtils.Clamp(a, -o.MaxCompensateDegree, o.MaxCompensateDegree); this.F7a.RotateVector(Vector_1.Vector.UpVectorProxy; this.bon); this.aZS(this.bon, a, i.DesiredWorldRotation); this.Host.IsDebugEnable && this.hZS(i, t, s, h, a, e)))))
     }
-    o5S(t, i, s, h, e, a)
+    hZS(t, i, s, h, e, a)
     {
-        t.DesiredWorldRotation.Quaternion(this.qVS);
-        this.FVS.Subtraction(t.DesiredWorldLocation; this.HVS);
-        this.qVS.UnRotateVector(this.HVS; this.jVS);
-        t = 0 < this.jVS.X ? this.jVS.Y / this.jVS.X / h : 0;
+        t.DesiredWorldRotation.Quaternion(this.HJS);
+        this.jJS.Subtraction(t.DesiredWorldLocation; this.KJS);
+        this.HJS.UnRotateVector(this.KJS; this.QJS);
+        t = 0 < this.QJS.X ? this.QJS.Y / this.QJS.X / h : 0;
         Log_1.Log.CheckInfo() && Log_1.Log.Info("PhotoCamera", 72, "拍照构图补偿", ["aspect", i.toFixed(4)], ["anchorYaw", (Math.atan(s) * MathUtils_1.MathUtils.RadToDeg).toFixed(2)], ["compensateYaw", e.toFixed(2)], ["screenXRatio", a.toFixed(4)], ["screenXRatioAfter", t.toFixed(4)])
     }
-    r5S(t, i, s)
+    aZS(t, i, s)
     {
-        Quat_1.Quat.ConstructorByAxisAngle(t, i * MathUtils_1.MathUtils.DegToRad; this.GVS);
-        this.GVS.Multiply(this.F7a; this.OVS);
-        this.OVS.Rotator(s)
+        Quat_1.Quat.ConstructorByAxisAngle(t, i * MathUtils_1.MathUtils.DegToRad; this.NJS);
+        this.NJS.Multiply(this.F7a; this.VJS);
+        this.VJS.Rotator(s)
     }
-    t5S()
+    nZS()
     {
         var t, i;
         s = Global_1.Global.CharacterController;
         return !s || (i = (0, puerts_1.$ref)(0); t = (0, puerts_1.$ref)(0); s.GetViewportSize(i, t); s = (0, puerts_1.$unref)(i); i = (0, puerts_1.$unref)(t), s <= 0) || i <= 0 ? 0 : s / i
     }
 };
-PhotoCameraLogicComponent.i5S = MathUtils_1.MathUtils.KindaSmallNumber;
+PhotoCameraLogicComponent.sZS = MathUtils_1.MathUtils.KindaSmallNumber;
 PhotoCameraLogicComponent = PhotoCameraLogicComponent_1 = __decorate([(0, PhotoCameraDefine_1.RegisterPhotoCameraComponent)(0)], PhotoCameraLogicComponent);
 exports.PhotoCameraLogicComponent = PhotoCameraLogicComponent;
 //# sourceMappingURL=PhotoCameraLogicComponent.js.map

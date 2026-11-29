@@ -14,21 +14,21 @@ class DangoBrawlMobileAdapter
 {
     constructor(e)
     {
-        this.Q8S = e;
+        this.JtM = e;
         this.Platform = DangoBrawlDefine_1.EInputPlatform.Mobile;
-        this.z8S = (e, t) =>
+        this.tiM = (e, t) =>
         {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("DangoBrawl", 109, `charsiew : [旋转/Touch2] touchType=${t.TouchType} draggingUid=` + (this.Q8S.DraggingUid ?? "null"));
-            0 === t.TouchType && void 0 !== this.Q8S.DraggingUid && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlRotateRequest; this.Q8S.DraggingUid)
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("DangoBrawl", 109, `charsiew : [旋转/Touch2] touchType=${t.TouchType} draggingUid=` + (this.JtM.DraggingUid ?? "null"));
+            0 === t.TouchType && void 0 !== this.JtM.DraggingUid && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlRotateRequest; this.JtM.DraggingUid)
         }
     }
     Start()
     {
-        InputDistributeController_1.InputDistributeController.BindTouch(InputMappingsDefine_1.touchIdMappings.Touch2; this.z8S)
+        InputDistributeController_1.InputDistributeController.BindTouch(InputMappingsDefine_1.touchIdMappings.Touch2; this.tiM)
     }
     Stop()
     {
-        InputDistributeController_1.InputDistributeController.UnBindTouch(InputMappingsDefine_1.touchIdMappings.Touch2; this.z8S)
+        InputDistributeController_1.InputDistributeController.UnBindTouch(InputMappingsDefine_1.touchIdMappings.Touch2; this.tiM)
     }
     OnTick(e)
     {}
@@ -38,15 +38,15 @@ class DangoBrawlMobileAdapter
     }
     async OnPointerBeginDrag(e, t, n)
     {
-        return this.Q8S.BeginDrag(e, t, n)
+        return this.JtM.BeginDrag(e, t, n)
     }
     OnPointerDrag(e)
     {
-        this.Q8S.UpdateDrag(e)
+        this.JtM.UpdateDrag(e)
     }
     async OnPointerEndDrag(e)
     {
-        return this.Q8S.EndDrag(e)
+        return this.JtM.EndDrag(e)
     }
 }
 exports.DangoBrawlMobileAdapter = DangoBrawlMobileAdapter;

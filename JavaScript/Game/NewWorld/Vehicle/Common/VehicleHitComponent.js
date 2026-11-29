@@ -31,9 +31,9 @@ let VehicleHitComponent = class VehicleHitComponent extends BaseHitComponent_1.B
     }
     OnStart()
     {
-        this.Hte = this.Entity.GetComponent(257);
+        this.Hte = this.Entity.GetComponent(259);
         this.Qr_ = this.Entity.GetComponent(21);
-        this.ph_ = this.Entity.GetComponent(261);
+        this.ph_ = this.Entity.GetComponent(263);
         this.vHr = this.Entity.GetComponent(140);
         var t = this.Hte?.Actor.CharRenderingComponent;
         return t && (this.hXs = new BaseHitComponent_1.OnHitMaterialAction(t; this.vHr)), !0
@@ -85,6 +85,6 @@ let VehicleHitComponent = class VehicleHitComponent extends BaseHitComponent_1.B
         }
     }
 };
-VehicleHitComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(316)], VehicleHitComponent);
+VehicleHitComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(318)], VehicleHitComponent);
 exports.VehicleHitComponent = VehicleHitComponent;
 //# sourceMappingURL=VehicleHitComponent.js.map

@@ -1,14 +1,14 @@
 "use strict";
 var BaseMoveComponent_1;
-__decorate = this && this.__decorate || function (t, i, e, s)
+__decorate = this && this.__decorate || function (t, i, s, e)
 {
     var h;
     o = arguments.length;
-    r = o < 3 ? i : null === s ? s = Object.getOwnPropertyDescriptor(i, e) : s;
-    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) r = Reflect.decorate(t, i, e, s);
+    r = o < 3 ? i : null === e ? e = Object.getOwnPropertyDescriptor(i, s) : e;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) r = Reflect.decorate(t, i, s, e);
     else
-        for (var a = t.length - 1; 0 <= a; a--)(h = t[a]) && (r = (o < 3 ? h(r) : 3 < o ? h(i, e, r) : h(i, e)) || r);
-    return 3 < o && r && Object.defineProperty(i, e, r), r
+        for (var a = t.length - 1; 0 <= a; a--)(h = t[a]) && (r = (o < 3 ? h(r) : 3 < o ? h(i, s, r) : h(i, s)) || r);
+    return 3 < o && r && Object.defineProperty(i, s, r), r
 };
 Object.defineProperty(exports, "__esModule",
 {
@@ -57,7 +57,7 @@ DEFAULT_AIR_CONTROL = .05;
 WALK_OFF_LEDGE_DELAY_FRAME = 1;
 class VelocityAddition
 {
-    constructor(t, i, e, s, h, o, r)
+    constructor(t, i, s, e, h, o, r)
     {
         this.ElapsedTime = -0;
         this.Duration = -0;
@@ -70,8 +70,8 @@ class VelocityAddition
         this.ElapsedTime = 0;
         this.Duration = t;
         this.Velocity = i;
-        this.CurveFloat = e;
-        this.MovementMode = s;
+        this.CurveFloat = s;
+        this.MovementMode = e;
         this.VelocityCurveType = h;
         this.VelocityCurveMin = o;
         this.VelocityCurveMax = r
@@ -95,12 +95,12 @@ class VelocityAddition
 }
 class GravityScale
 {
-    constructor(t = 0; i = 0; e = 0; s = 0; h = 0; o = 0; r = !1; a = !1)
+    constructor(t = 0; i = 0; s = 0; e = 0; h = 0; o = 0; r = !1; a = !1)
     {
         this.ScaleUp = t;
         this.ScaleDown = i;
-        this.ScaleTop = e;
-        this.VelocityTop = s;
+        this.ScaleTop = s;
+        this.VelocityTop = e;
         this.Duration = h;
         this.ElapsedTime = o;
         this.ForceVelocityZero = r;
@@ -167,7 +167,7 @@ let BaseMoveComponent = BaseMoveComponent_1 = class BaseMoveComponent extends En
         this.NeedRootMotionWhenAttached = !1;
         this.CanMoveWithDistanceInternal = !0;
         this.CanMoveFromInputInternal = !0;
-        this.iwS = new Set;
+        this.xkS = new Set;
         this.DeltaTimeSeconds = 0;
         this.JumpUpRate = 1;
         this.ConfigChainLengthSquared = -1;
@@ -185,7 +185,14 @@ let BaseMoveComponent = BaseMoveComponent_1 = class BaseMoveComponent extends En
         this.TmpVector2 = Vector_1.Vector.Create();
         this.TmpQuat = Quat_1.Quat.Create();
         this.TmpQuat2 = Quat_1.Quat.Create();
+        this.TmpQuat3 = Quat_1.Quat.Create();
+        this.TmpQuat4 = Quat_1.Quat.Create();
+        this.TmpQuat5 = Quat_1.Quat.Create();
         this.TmpRotator = Rotator_1.Rotator.Create();
+        this.TmpRotator2 = Rotator_1.Rotator.Create();
+        this.TmpRotator3 = Rotator_1.Rotator.Create();
+        this.XtE = Rotator_1.Rotator.Create();
+        this.YtE = Rotator_1.Rotator.Create();
         this.PreviousAimYaw = 0;
         this.AimYawRate = 0;
         this.RootMotionRotationBlendFromSpeed = -1;
@@ -224,7 +231,7 @@ let BaseMoveComponent = BaseMoveComponent_1 = class BaseMoveComponent extends En
         this.DebugMovementSetting = void 0;
         this.UseDebugMovementSetting = !1;
         this.WalkOffCount = 0;
-        this.E4S = 0;
+        this.fzS = 0;
         this.CannotResponseInputCount = 0;
         this.CapsuleOffset = void 0;
         this.SphereTrace = void 0;
@@ -250,8 +257,8 @@ let BaseMoveComponent = BaseMoveComponent_1 = class BaseMoveComponent extends En
         };
         this.OnMoveStateChange = (t, i) =>
         {
-            var e = this.UnifiedStateComponent?.DirectionState;
-            this.ResetMovementSetting(e);
+            var s = this.UnifiedStateComponent?.DirectionState;
+            this.ResetMovementSetting(s);
             this.ResetMaxSpeed(i);
             this.ResetCharacterMovementInfo(i)
         };
@@ -281,8 +288,8 @@ let BaseMoveComponent = BaseMoveComponent_1 = class BaseMoveComponent extends En
     }
     ClampOffsetByChain(t)
     {
-        var i, e, s;
-        return this.ConfigChainLengthSquared < 0 || (i = Math.sqrt(this.ConfigChainLengthSquared); s = this.TYv; this.ActorComp.ActorLocationProxy.Addition(t, s); e = this.RYv; this.ChainCenter.Subtraction(s, e), GravityUtils_1.GravityUtils.ConvertToPlanarVectorForActor(this.ActorComp, e), (s = e.SizeSquared()) > this.ConfigChainLengthSquared && (s = Math.sqrt(s), e.MultiplyEqual((s - i) / s), t.AdditionEqual(e))), t
+        var i, s, e;
+        return this.ConfigChainLengthSquared < 0 || (i = Math.sqrt(this.ConfigChainLengthSquared); e = this.TYv; this.ActorComp.ActorLocationProxy.Addition(t, e); s = this.RYv; this.ChainCenter.Subtraction(e, s), GravityUtils_1.GravityUtils.ConvertToPlanarVectorForActor(this.ActorComp, s), (e = s.SizeSquared()) > this.ConfigChainLengthSquared && (e = Math.sqrt(e), s.MultiplyEqual((e - i) / e), t.AdditionEqual(s))), t
     }
     SetForceSpeed(t)
     {
@@ -312,19 +319,19 @@ let BaseMoveComponent = BaseMoveComponent_1 = class BaseMoveComponent extends En
     {
         this.SetGravityDirectWithoutRotateByNumber(t.X, t.Y, t.Z)
     }
-    SetGravityDirectWithoutRotateByNumber(t, i, e)
+    SetGravityDirectWithoutRotateByNumber(t, i, s)
     {
         this.TmpVector.X = t;
         this.TmpVector.Y = i;
-        this.TmpVector.Z = e;
+        this.TmpVector.Z = s;
         this.TmpVector.Normalize() && !this.GravityDirectInternal.Equals(this.TmpVector) && (this.IsStandardGravityInternal = MathUtils_1.MathUtils.IsNearlyEqual(this.TmpVector.Z, -1); this.IsStandardGravityInternal ? this.GravityDirectInternal.Set(0, 0, -1) : this.GravityDirectInternal.DeepCopy(this.TmpVector); this.GravityDirectInternal.UnaryNegation(this.GravityUpInternal); this.CharacterMovement && this.CharacterMovement.Kuro_SetGravityDirect(this.GravityDirectInternal.ToUeVectorOld()); this.ActorComp.ResetGravityRelatedCachedTime(), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.CharGravityDirectChanged; this.GravityDirect; this.IsStandardGravity), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.AnyCharGravityDirectChanged; this.Entity; this.GravityDirect; this.IsStandardGravity))
     }
-    SetGravityDirectByNumber(t, i, e; s = !0; h = -1)
+    SetGravityDirectByNumber(t, i, s; e = !0; h = -1)
     {
         this.TmpVector.X = t;
         this.TmpVector.Y = i;
-        this.TmpVector.Z = e;
-        this.TmpVector.Normalize() && !this.GravityDirectInternal.Equals(this.TmpVector) && (t = 0 < h ? h : Math.acos(Vector_1.Vector.DotProduct(this.GravityDirectInternal; this.TmpVector)) / Math.PI * 500, Quat_1.Quat.FindBetween(this.GravityDirectInternal; this.TmpVector; this.TmpQuat); this.IsStandardGravityInternal = MathUtils_1.MathUtils.IsNearlyEqual(this.TmpVector.Z, -1); this.IsStandardGravityInternal ? this.GravityDirectInternal.Set(0, 0, -1) : this.GravityDirectInternal.DeepCopy(this.TmpVector); this.GravityDirectInternal.UnaryNegation(this.GravityUpInternal); this.CharacterMovement && (this.CharacterMovement.Kuro_SetGravityDirect(this.GravityDirectInternal.ToUeVectorOld()), s) && this.UnifiedStateComponent?.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Ground && this.ActorComp?.Actor.KuroSetMovementMode(
+        this.TmpVector.Z = s;
+        this.TmpVector.Normalize() && !this.GravityDirectInternal.Equals(this.TmpVector) && (t = 0 < h ? h : Math.acos(Vector_1.Vector.DotProduct(this.GravityDirectInternal; this.TmpVector)) / Math.PI * 500, Quat_1.Quat.FindBetween(this.GravityDirectInternal; this.TmpVector; this.TmpQuat); this.IsStandardGravityInternal = MathUtils_1.MathUtils.IsNearlyEqual(this.TmpVector.Z, -1); this.IsStandardGravityInternal ? this.GravityDirectInternal.Set(0, 0, -1) : this.GravityDirectInternal.DeepCopy(this.TmpVector); this.GravityDirectInternal.UnaryNegation(this.GravityUpInternal); this.CharacterMovement && (this.CharacterMovement.Kuro_SetGravityDirect(this.GravityDirectInternal.ToUeVectorOld()), e) && this.UnifiedStateComponent?.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Ground && this.ActorComp?.Actor.KuroSetMovementMode(
         {
             Mode: 3,
             Context: "[BaseMoveComponent.SetGravityDirectByNumber]"
@@ -505,7 +512,7 @@ this.ActorComp.Actor.GetName()], ["Offset", t])
     {
         switch (this.ActorComp.CreatureData.GetEntityType())
         {
-            case Protocol_1.Aki.Protocol.kks.zAS:
+            case Protocol_1.Aki.Protocol.kks.X4S:
                 this.CharacterMovement.bKuroAutoActiveNav = !1;
                 this.CharacterMovement.bKuroStillBlockInNav = !0;
                 this.CharacterMovement.bProjectNavMeshWalking = !1;
@@ -518,7 +525,7 @@ this.ActorComp.Actor.GetName()], ["Offset", t])
                 this.CharacterMovement.bProjectNavMeshWalking = !1;
                 this.IsInputDrivenCharacter = !1;
                 break;
-            case Protocol_1.Aki.Protocol.kks.sDS:
+            case Protocol_1.Aki.Protocol.kks.oVS:
                 this.CharacterMovement.bKuroAutoActiveNav = !1;
                 this.CharacterMovement.bKuroStillBlockInNav = !1;
                 this.CharacterMovement.bProjectNavMeshWalking = !1;
@@ -608,10 +615,10 @@ this.RootMotionRotationBlendFromSpeed.toFixed(2)])) : this.RootMotionRotationBle
     {
         return this.IsLockedRotation
     }
-    SmoothCharacterRotation(t, i, e; s = !1; h = "Movement.SmoothCharacterRotation"; o = !0)
+    SmoothCharacterRotation(t, i, s; e = !1; h = "Movement.SmoothCharacterRotation"; o = !0)
     {
         var r;
-        this.IsLockedRotation || (r = this.ActorComp.ActorRotationProxy).Equals2(t) || (this.IsStandardGravity ? (this.TmpRotator.DeepCopy(t), MathUtils_1.MathUtils.RotatorInterpConstantTo(r; this.TmpRotator, e, (o ? this.SpeedScaled(i) : i) * this.TurnRate; this.TmpRotator)) : (this.TmpRotator.DeepCopy(t), GravityUtils_1.GravityUtils.RotatorInterpConstantToForActor(this.ActorComp, r; this.TmpRotator, e, (o ? this.SpeedScaled(i) : i) * this.TurnRate; this.TmpRotator)); t = 1 < this.Entity.GetTickInterval(); this.CaptureFacingMode ? (this.CapturedFacingRotator.DeepCopy(this.TmpRotator); this.HasCapturedFacing = !0) : t && this.AnimComp?.Valid && this.ActorComp.Owner.WasRecentlyRenderedOnScreen() ? (r = this.AnimComp.GetMeshTransform(); this.ActorComp.SetActorRotationWithPriority(this.TmpRotator.ToUeRotator(), h, 0, s); this.AnimComp.SetModelBuffer(r, e * MathUtils_1.MathUtils.SecondToMillisecond * ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation)) : this.ActorComp.SetActorRotationWithPriority(this.TmpRotator.ToUeRotator(), h, 0, s))
+        this.IsLockedRotation || (r = this.ActorComp.ActorRotationProxy).Equals2(t) || (this.IsStandardGravity ? (this.TmpRotator.DeepCopy(t), MathUtils_1.MathUtils.RotatorInterpConstantTo(r; this.TmpRotator, s, (o ? this.SpeedScaled(i) : i) * this.TurnRate; this.TmpRotator)) : (this.TmpRotator.DeepCopy(t), GravityUtils_1.GravityUtils.RotatorInterpConstantToForActor(this.ActorComp, r; this.TmpRotator, s, (o ? this.SpeedScaled(i) : i) * this.TurnRate; this.TmpRotator)); t = 1 < this.Entity.GetTickInterval(); this.CaptureFacingMode ? (this.CapturedFacingRotator.DeepCopy(this.TmpRotator); this.HasCapturedFacing = !0) : t && this.AnimComp?.Valid && this.ActorComp.Owner.WasRecentlyRenderedOnScreen() ? (r = this.AnimComp.GetMeshTransform(); this.ActorComp.SetActorRotationWithPriority(this.TmpRotator.ToUeRotator(), h, 0, e); this.AnimComp.SetModelBuffer(r, s * MathUtils_1.MathUtils.SecondToMillisecond * ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation)) : this.ActorComp.SetActorRotationWithPriority(this.TmpRotator.ToUeRotator(), h, 0, e))
     }
     ApplyForceSpeedAndRecordSpeed()
     {
@@ -623,33 +630,33 @@ this.RootMotionRotationBlendFromSpeed.toFixed(2)])) : this.RootMotionRotationBle
     }
     SetAddMoveWorldSpeedWithMesh(t, i)
     {
-        var e;
-        t ? (e = this.VelocityAdditionMapByMesh.get(t) ?? 0, (e = this.SetAddMoveWorld(i, -1, void 0, e)) && this.VelocityAdditionMapByMesh.set(t, e)) : Log_1.Log.CheckError() && Log_1.Log.Error("Game", 14, "[CharacterMoveComponent.SetAddMoveWorldSpeedWithMesh] 叠加位移失败，mesh为空")
+        var s;
+        t ? (s = this.VelocityAdditionMapByMesh.get(t) ?? 0, (s = this.SetAddMoveWorld(i, -1, void 0, s)) && this.VelocityAdditionMapByMesh.set(t, s)) : Log_1.Log.CheckError() && Log_1.Log.Error("Game", 14, "[CharacterMoveComponent.SetAddMoveWorldSpeedWithMesh] 叠加位移失败，mesh为空")
     }
-    SetAddMoveWithMesh(t, i, e, s)
+    SetAddMoveWithMesh(t, i, s, e)
     {
         var h;
-        t ? (h = this.VelocityAdditionMapByMesh.get(t) ?? 0; i = this.ActorComp.ActorRotation.RotateVectorDouble(i), (h = this.SetAddMoveWorld(i, e, s, h)) && this.VelocityAdditionMapByMesh.set(t, h)) : Log_1.Log.CheckError() && Log_1.Log.Error("Game", 14, "[CharacterMoveComponent.SetAddMoveWithMesh] 叠加位移失败，mesh为空")
+        t ? (h = this.VelocityAdditionMapByMesh.get(t) ?? 0; i = this.ActorComp.ActorRotation.RotateVectorDouble(i), (h = this.SetAddMoveWorld(i, s, e, h)) && this.VelocityAdditionMapByMesh.set(t, h)) : Log_1.Log.CheckError() && Log_1.Log.Error("Game", 14, "[CharacterMoveComponent.SetAddMoveWithMesh] 叠加位移失败，mesh为空")
     }
-    SetAddMoveWorld(t, i, e, s, h; o = 0; r = 0; a = 1)
+    SetAddMoveWorld(t, i, s, e, h; o = 0; r = 0; a = 1)
     {
         if (!t) return Log_1.Log.CheckError() && Log_1.Log.Error("Game", 14, "[CharacterMoveComponent.SetAddMoveWorldNew] 叠加位移失败，速度为空"), 0;
         if (GlobalData_1.GlobalData.IsPlayInEditor && (a <= r || MathUtils_1.MathUtils.Clamp(r, 0, 1) !== r || MathUtils_1.MathUtils.Clamp(a, 0, 1) !== a)) return Log_1.Log.CheckError() && Log_1.Log.Error("Game", 21, "速度曲线配置错误", ["Min", r], ["Max", a]), 0;
         let n = void 0;
-        if (s && (n = this.VelocityAdditionMap.get(s))) return t.ContainsNaN() && Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 6, "SetAddMoveWorld Contains NaN", ["speed", t]);
+        if (e && (n = this.VelocityAdditionMap.get(e))) return t.ContainsNaN() && Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 6, "SetAddMoveWorld Contains NaN", ["speed", t]);
         n.ElapsedTime = 0;
         n.Velocity = t;
         n.Duration = i;
-        n.CurveFloat = e;
-        n.MovementMode = h, s;
-        n = new VelocityAddition(i, t, e, h ?? 0, o, r, a);
-        s = ++this.VelocityAdditionIncId;
-        return this.VelocityAdditionMap.set(s, n), s
+        n.CurveFloat = s;
+        n.MovementMode = h, e;
+        n = new VelocityAddition(i, t, s, h ?? 0, o, r, a);
+        e = ++this.VelocityAdditionIncId;
+        return this.VelocityAdditionMap.set(e, n), e
     }
-    SetAddMoveWorldWithMesh(t, i, e, s)
+    SetAddMoveWorldWithMesh(t, i, s, e)
     {
         var h;
-        t ? (h = this.VelocityAdditionMapByMesh.get(t) ?? 0, (h = this.SetAddMoveWorld(i, e, s, h)) && this.VelocityAdditionMapByMesh.set(t, h)) : Log_1.Log.CheckError() && Log_1.Log.Error("Game", 14, "[CharacterMoveComponent.SetAddMoveWorldWithMesh] 叠加位移失败，mesh为空")
+        t ? (h = this.VelocityAdditionMapByMesh.get(t) ?? 0, (h = this.SetAddMoveWorld(i, s, e, h)) && this.VelocityAdditionMapByMesh.set(t, h)) : Log_1.Log.CheckError() && Log_1.Log.Error("Game", 14, "[CharacterMoveComponent.SetAddMoveWorldWithMesh] 叠加位移失败，mesh为空")
     }
     StopAddMove(t)
     {
@@ -682,19 +689,19 @@ this.Entity.Id], ["Velocity";
 this.CharacterMovement.Velocity.Z], ["GravityScale";
 this.CharacterMovement.GravityScale])))
     }
-    GetAndConsumeAddMove(t, i, e)
+    GetAndConsumeAddMove(t, i, s)
     {
-        if (i.Reset(), e.Reset(); this.AddMoveOffset && (this.TmpVector.FromUeVector(this.AddMoveOffset), i.AdditionEqual(this.TmpVector); this.AddMoveOffset = void 0); this.AddMoveRotation.IsNearlyZero() || (e.DeepCopy(this.AddMoveRotation); this.AddMoveRotation.Reset()), 0 !== this.VelocityAdditionMap.size)
+        if (i.Reset(), s.Reset(); this.AddMoveOffset && (this.TmpVector.FromUeVector(this.AddMoveOffset), i.AdditionEqual(this.TmpVector); this.AddMoveOffset = void 0); this.AddMoveRotation.IsNearlyZero() || (s.DeepCopy(this.AddMoveRotation); this.AddMoveRotation.Reset()), 0 !== this.VelocityAdditionMap.size)
         {
             BaseMoveComponent_1.VelocityAdditionTotal.Reset();
-            for (var [s, h] of this.VelocityAdditionMap)
+            for (var [e, h] of this.VelocityAdditionMap)
             {
                 var o;
-                if (0 <= h.Duration && h.ElapsedTime >= h.Duration) this.VelocityAdditionMap.delete(s);
-                else if (h.MovementMode && this.CharacterMovement.CustomMovementMode !== h.MovementMode) this.VelocityAdditionMap.delete(s);
+                if (0 <= h.Duration && h.ElapsedTime >= h.Duration) this.VelocityAdditionMap.delete(e);
+                else if (h.MovementMode && this.CharacterMovement.CustomMovementMode !== h.MovementMode) this.VelocityAdditionMap.delete(e);
                 else if (h.ElapsedTime += t, !(0 < this.PauseLocks.size))
-                    if (this.VelocityVector.FromUeVector(h.Velocity), 0 !== h.VelocityCurveType ? (o = h.VelocityCurveFunc(0 < h.Duration ? h.ElapsedTime / h.Duration : 1); this.VelocityVector.FromUeVector(h.Velocity); this.VelocityVector.MultiplyEqual(o)) : h.CurveFloat?.IsValid() && this.VelocityVector.MultiplyEqual(h.CurveFloat.GetFloatValue(0 < h.Duration ? h.ElapsedTime / h.Duration : 1)), 0 < h.Duration && h.ElapsedTime > h.Duration && (o = h.ElapsedTime - h.Duration; this.VelocityVector.MultiplyEqual((t - o) / t)), BaseMoveComponent_1.VelocityAdditionTotal.AdditionEqual(this.VelocityVector); this.VelocityVector.ContainsNaN()) return Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 6, "VelocityVector NaN", ["key", s], ["VelocityVector";
-this.VelocityVector], ["velocityAddition.Velocity", h.Velocity], ["deltaTimeSeconds", t]), void this.VelocityAdditionMap.delete(s)
+                    if (this.VelocityVector.FromUeVector(h.Velocity), 0 !== h.VelocityCurveType ? (o = h.VelocityCurveFunc(0 < h.Duration ? h.ElapsedTime / h.Duration : 1); this.VelocityVector.FromUeVector(h.Velocity); this.VelocityVector.MultiplyEqual(o)) : h.CurveFloat?.IsValid() && this.VelocityVector.MultiplyEqual(h.CurveFloat.GetFloatValue(0 < h.Duration ? h.ElapsedTime / h.Duration : 1)), 0 < h.Duration && h.ElapsedTime > h.Duration && (o = h.ElapsedTime - h.Duration; this.VelocityVector.MultiplyEqual((t - o) / t)), BaseMoveComponent_1.VelocityAdditionTotal.AdditionEqual(this.VelocityVector); this.VelocityVector.ContainsNaN()) return Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 6, "VelocityVector NaN", ["key", e], ["VelocityVector";
+this.VelocityVector], ["velocityAddition.Velocity", h.Velocity], ["deltaTimeSeconds", t]), void this.VelocityAdditionMap.delete(e)
             }
             BaseMoveComponent_1.VelocityAdditionTotal.Multiply(t, BaseMoveComponent_1.VelocityAdditionDestination), BaseMoveComponent_1.VelocityAdditionDestination.ContainsNaN() ? Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 6, "VelocityAdditionDestination NaN", ["VelocityAdditionDestination", BaseMoveComponent_1.VelocityAdditionDestination], ["VelocityAdditionTotal", BaseMoveComponent_1.VelocityAdditionTotal], ["deltaTimeSeconds", t]) : i.AdditionEqual(BaseMoveComponent_1.VelocityAdditionDestination)
         }
@@ -706,8 +713,8 @@ this.VelocityVector], ["velocityAddition.Velocity", h.Velocity], ["deltaTimeSeco
         this.TmpVector.DeepCopy(this.ActorComp.FloorLocation), GravityUtils_1.GravityUtils.AddZnInGravityForActor(this.ActorComp; this.TmpVector; this.ActorComp.ScaledRadius), TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.SphereTrace; this.TmpVector), GravityUtils_1.GravityUtils.AddZnInGravityForActor(this.ActorComp; this.TmpVector, -t), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.SphereTrace; this.TmpVector);
         this.SphereTrace.Radius = this.ActorComp.ScaledRadius;
         var i = TraceElementCommon_1.TraceElementCommon.SphereTrace(this.SphereTrace, PROFILE_KEY);
-        e = this.SphereTrace.HitResult;
-        return i && e.bBlockingHit ? this.CharHeightAboveGround = e.TimeArray.Get(0) * t : this.CharHeightAboveGround = t;
+        s = this.SphereTrace.HitResult;
+        return i && s.bBlockingHit ? this.CharHeightAboveGround = s.TimeArray.Get(0) * t : this.CharHeightAboveGround = t;
         this.CharHeightAboveGround
     }
     GetHeightAboveWater(t = HEIGHT_DETECT)
@@ -717,8 +724,8 @@ this.VelocityVector], ["velocityAddition.Velocity", h.Velocity], ["deltaTimeSeco
         this.TmpVector.DeepCopy(this.ActorComp.FloorLocation), GravityUtils_1.GravityUtils.AddZnInGravityForActor(this.ActorComp; this.TmpVector; this.ActorComp.ScaledRadius), TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.WaterSphereTrace; this.TmpVector), GravityUtils_1.GravityUtils.AddZnInGravityForActor(this.ActorComp; this.TmpVector, -t), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.WaterSphereTrace; this.TmpVector);
         this.WaterSphereTrace.Radius = this.ActorComp.ScaledRadius;
         var i = TraceElementCommon_1.TraceElementCommon.SphereTrace(this.WaterSphereTrace, PROFILE_KEY);
-        e = this.WaterSphereTrace.HitResult;
-        return i && e.bBlockingHit ? this.CharHeightAboveWater = e.TimeArray.Get(0) * t : this.CharHeightAboveWater = t;
+        s = this.WaterSphereTrace.HitResult;
+        return i && s.bBlockingHit ? this.CharHeightAboveWater = s.TimeArray.Get(0) * t : this.CharHeightAboveWater = t;
         this.CharHeightAboveWater
     }
     IsInAir()
@@ -750,9 +757,9 @@ this.VelocityVector], ["velocityAddition.Velocity", h.Velocity], ["deltaTimeSeco
     {
         this.IsFallingIntoWater = t
     }
-    MoveCharacter(t, i; e = "")
+    MoveCharacter(t, i; s = "")
     {
-        1 === this.CharacterMovement?.MovementMode || 2 === this.CharacterMovement?.MovementMode ? (t.DivisionEqual(i); this.ActorComp.KuroMoveAlongFloor(t.ToUeVectorOld(), i, e || "MoveCharacter")) : this.ActorComp.AddActorWorldOffset(t.ToUeVector(), e || "MoveCharacter", !0);
+        1 === this.CharacterMovement?.MovementMode || 2 === this.CharacterMovement?.MovementMode ? (t.DivisionEqual(i); this.ActorComp.KuroMoveAlongFloor(t.ToUeVectorOld(), i, s || "MoveCharacter")) : this.ActorComp.AddActorWorldOffset(t.ToUeVector(), s || "MoveCharacter", !0);
         this.ActorComp.ResetAllCachedTime()
     }
     SetWalkOffLedgeRecord(t)
@@ -765,7 +772,7 @@ this.VelocityVector], ["velocityAddition.Velocity", h.Velocity], ["deltaTimeSeco
     }
     SetPerchWalkOffLedgeRecord(t)
     {
-        t ? 0 == --this.E4S && (this.CharacterMovement.bKuroUsePerchEdgeDirection = !1) : 1 == ++this.E4S && (this.CharacterMovement.bKuroUsePerchEdgeDirection = !0);
+        t ? 0 == --this.fzS && (this.CharacterMovement.bKuroUsePerchEdgeDirection = !1) : 1 == ++this.fzS && (this.CharacterMovement.bKuroUsePerchEdgeDirection = !0);
         this.SetWalkOffLedgeRecord(t)
     }
     LerpMaxAcceleration()
@@ -784,6 +791,25 @@ this.VelocityVector], ["velocityAddition.Velocity", h.Velocity], ["deltaTimeSeco
     {
         !this.UnifiedStateComponent || this.UnifiedStateComponent.MoveState !== CharacterUnifiedStateTypes_1.ECharMoveState.Glide && this.UnifiedStateComponent.MoveState !== CharacterUnifiedStateTypes_1.ECharMoveState.Slide || this.SmoothCharacterRotation(this.ActorComp.InputRotatorProxy, TsBaseRoleConfig_1.tsBaseRoleConfig.SmoothCharacterRotationSpeed; this.DeltaTimeSeconds, !1, "Movement.UpdateInAirRotation")
     }
+    UpdateLevitationRotation(t, i, s; e = !1; h = "Movement.SmoothCharacterRotation"; o = !0; r = !1)
+    {
+        var a = this.YtE;
+        a.DeepCopy(this.ActorComp.ActorRotationProxy);
+        this.XtE.DeepCopy(t);
+        this.ztE(this.XtE, a), r || (GravityUtils_1.GravityUtils.GetBaseQuatInGravityForActor(this.ActorComp; this.TmpQuat); this.TmpQuat.Inverse(this.TmpQuat2), GravityUtils_1.GravityUtils.GetRotInInverseQuat(a; this.TmpQuat2; this.TmpRotator2), GravityUtils_1.GravityUtils.GetRotInInverseQuat(this.XtE; this.TmpQuat2; this.TmpRotator); this.TmpRotator2.Pitch = 0; this.TmpRotator2.Yaw = this.TmpRotator.Yaw; this.TmpRotator2.Roll = 0, GravityUtils_1.GravityUtils.GetRotatorInNormal(this.TmpRotator2; this.TmpQuat; this.TmpRotator2); this.SmoothCharacterRotation(this.TmpRotator2, i, s, e, h, o))
+    }
+    ztE(t, i)
+    {
+        GravityUtils_1.GravityUtils.GetBaseQuatInGravityForActor(this.ActorComp; this.TmpQuat);
+        this.TmpQuat.Inverse(this.TmpQuat2), GravityUtils_1.GravityUtils.GetRotInInverseQuat(i; this.TmpQuat2; this.TmpRotator2), GravityUtils_1.GravityUtils.GetRotInInverseQuat(t; this.TmpQuat2; this.TmpRotator);
+        this.TmpRotator.Quaternion(this.TmpQuat3);
+        this.TmpRotator2.Quaternion(this.TmpQuat4);
+        this.TmpQuat4.Inverse(this.TmpQuat4);
+        this.TmpQuat4.Multiply(this.TmpQuat3; this.TmpQuat5);
+        this.TmpQuat5.Rotator(this.TmpRotator3);
+        this.TmpRotator3.Roll = 0;
+        this.AnimComp?.SetExtraBlendSpaceFacingRotation(this.TmpRotator3)
+    }
     UpdateUsingControllerRotation()
     {
         this.SmoothCharacterRotation(this.ActorComp.InputRotatorProxy, ROTATION_AIM; this.DeltaTimeSeconds, !1, "Movement.UpdateGroundedRotation.ROTATION_AIM")
@@ -791,17 +817,17 @@ this.VelocityVector], ["velocityAddition.Velocity", h.Velocity], ["deltaTimeSeco
     UpdateBaseMovement()
     {
         var i = this.ActorComp.Actor.BasedMovement;
-        e = i?.MovementBase?.GetOwner();
-        this.H__ === e || !(this.H__ = e) || e instanceof TsBaseCharacter_1.default || 2 !== i?.MovementBase?.Mobility || TickSystem_1.TickSystem.AddTickPrerequisiteActor(0, e, 2);
+        s = i?.MovementBase?.GetOwner();
+        this.H__ === s || !(this.H__ = s) || s instanceof TsBaseCharacter_1.default || 2 !== i?.MovementBase?.Mobility || TickSystem_1.TickSystem.AddTickPrerequisiteActor(0, s, 2);
         let t = !1;
-        e = BasePlatform_1.BasePlatformController.GetBasePlatformByBasedMovementInfo(i);
-        if (this.HasBaseMovement === i.bRelativeRotation && this.BasePlatform === e || (this.HasBaseMovement = i.bRelativeRotation; this.BasePlatform = e; t = !0); this.HasBaseMovement && 2 === i?.MovementBase?.Mobility)
+        s = BasePlatform_1.BasePlatformController.GetBasePlatformByBasedMovementInfo(i);
+        if (this.HasBaseMovement === i.bRelativeRotation && this.BasePlatform === s || (this.HasBaseMovement = i.bRelativeRotation; this.BasePlatform = s; t = !0); this.HasBaseMovement && 2 === i?.MovementBase?.Mobility)
         {
-            var s = this.CharacterMovement.BaseDeltaQuat;
-            this.DeltaBaseMovementQuat.FromUeQuat(s);
+            var e = this.CharacterMovement.BaseDeltaQuat;
+            this.DeltaBaseMovementQuat.FromUeQuat(e);
             this.DeltaBaseMovementOffset = new UE.VectorDouble(this.CharacterMovement.BaseDeltaPosition);
             let t = void 0;
-            t = MathUtils_1.MathUtils.IsNearlyZero(this.DeltaTimeSeconds) ? new UE.VectorDouble(0, 0, 0) : this.DeltaBaseMovementOffset.op_Division(this.DeltaTimeSeconds * ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation), e && !e.IsDeltaBaseSpeedNeedZ && (t.Z = 0);
+            t = MathUtils_1.MathUtils.IsNearlyZero(this.DeltaTimeSeconds) ? new UE.VectorDouble(0, 0, 0) : this.DeltaBaseMovementOffset.op_Division(this.DeltaTimeSeconds * ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation), s && !s.IsDeltaBaseSpeedNeedZ && (t.Z = 0);
             this.DeltaBaseMovementSpeed ? MathUtils_1.MathUtils.LerpVector(this.DeltaBaseMovementSpeed, t, BASE_MOVEMENT_VELOCITY_RATE; this.DeltaBaseMovementSpeed) : this.DeltaBaseMovementSpeed = t, (3e3 < Math.abs(this.DeltaBaseMovementSpeed.X) || 3e3 < Math.abs(this.DeltaBaseMovementSpeed.Y) || 3e3 < Math.abs(this.DeltaBaseMovementSpeed.Z)) && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Movement", 6, "异常惯性速度", ["Speed";
 this.DeltaBaseMovementSpeed], ["BasedMovement", i.MovementBase.GetOwner()?.GetName()]);
             this.HasDeltaBaseMovementData = !0
@@ -825,15 +851,15 @@ this.DeltaBaseMovementSpeed], ["BasedMovement", i.MovementBase.GetOwner()?.GetNa
     }
     AddInputMovementLock(t)
     {
-        this.iwS.add(t)
+        this.xkS.add(t)
     }
     RemoveInputMovementLock(t)
     {
-        this.iwS.delete(t)
+        this.xkS.delete(t)
     }
     CanApplyInputMovement()
     {
-        return 0 === this.iwS.size
+        return 0 === this.xkS.size
     }
     CanMove()
     {
@@ -901,7 +927,7 @@ this.DeltaBaseMovementSpeed], ["BasedMovement", i.MovementBase.GetOwner()?.GetNa
         return super.OnClear();
         this.RootMotionAfterTickId !== TickSystem_1.TickSystem.InvalidId && (TickSystem_1.TickSystem.Remove(this.RootMotionAfterTickId); this.RootMotionAfterTickId = TickSystem_1.TickSystem.InvalidId);
         this.uha = !1;
-        this.iwS.clear();
+        this.xkS.clear();
         this.cha = 0;
         this.RootMotionRotationBlendFromSpeed = -1;
         this.RootMotionRotationBlendElapsed = 0;

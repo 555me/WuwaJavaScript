@@ -45,7 +45,7 @@ class TsAnimNotifyReSkillEvent extends TsAnimNotifyBase_1.default
         {
             let s = n.GetEntityNoBlueprint();
             if (!s?.Valid) return !1;
-            var o = s.GetComponent(232)?.CreateAnimNotifyContent(r.GetName(); this.exportIndex);
+            var o = s.GetComponent(234)?.CreateAnimNotifyContent(r.GetName(); this.exportIndex);
             l = this.GetInitTransform(n);
             if (this.使用召唤者子弹)
             {

@@ -53,16 +53,16 @@ class DangoBrawlRewardsView extends UiTickViewBase_1.UiTickViewBase
         this.Q0g = () =>
         {
             var t = new DangoBrawlGiftItem;
-            return t.ReceiveCallback = this.XeM, t
+            return t.ReceiveCallback = this.JmM, t
         };
-        this.XeM = () =>
+        this.JmM = () =>
         {
             this.Og()
         };
         this.Og = () =>
         {
             this.apg();
-            this.YeM();
+            this.ZmM();
             this.NOu()
         };
         this.lPe = () =>
@@ -102,18 +102,18 @@ this.UOe]]
     {
         this.lpg();
         this.wsc();
-        this.zeM()
+        this.egM()
     }
     wsc()
     {
         this.B7t = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2); this.Hwn; this.GetItem(3).GetOwner());
-        this.mFi = this.JeM();
+        this.mFi = this.tgM();
         this.B7t.RefreshByData(this.mFi, () =>
         {
             this.B7t?.GetLayoutItemByIndex(0)?.SetToggleSelect(!0, !0)
         })
     }
-    JeM()
+    tgM()
     {
         var t = [];
         for (const i of ConfigManager_1.ConfigManager.DangoBrawlConfig.GetRewardTabConfigList()) t.push(Object.assign(new DangoBrawlInterface_1.DangoBrawlRewardTabData(i.Id, i.Name ?? ""),
@@ -133,12 +133,12 @@ this.UOe]]
         let e = t ? () => this.npg?.ScrollToTop(0) : void 0;
         this.npg?.RefreshByData(i, e, !0)
     }
-    zeM()
+    egM()
     {
         this.W0g = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(8); this.Q0g);
         this.Afl = this.GetSprite(7).GetWidth()
     }
-    YeM()
+    ZmM()
     {
         var t = this.oQv.GetCurrentMilestone();
         i = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetAllDangoBrawlScoreAwardConfig();
@@ -190,7 +190,7 @@ this.UOe]]
     {
         this.tEC()
     }
-    ZeM()
+    igM()
     {
         for (const t of this.mFi) t.CanReceive = this.oQv.IsTaskHasRedDot(t.Id)
     }
@@ -198,7 +198,7 @@ this.UOe]]
     {
         if (void 0 !== this.B7t)
         {
-            this.ZeM();
+            this.igM();
             var i = this.B7t.GetLayoutItemList();
             for (let t = 0; t < i.length && t < this.mFi.length; t++) i[t].SetRedDotVisible(this.mFi[t].CanReceive)
         }

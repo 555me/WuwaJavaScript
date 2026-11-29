@@ -28,6 +28,7 @@ GongduolaSummonModel_1 = require("../LevelGamePlay/GongduolaSummon/GongduolaSumm
 GravityFlipModel_1 = require("../LevelGamePlay/GravityFlip/GravityFlipModel");
 QteHourglassModel_1 = require("../LevelGamePlay/Hourglass/QteHourglassModel");
 ItemInspectModel_1 = require("../LevelGamePlay/ItemInspect/ItemInspectModel");
+JellyfishFollowShooterModel_1 = require("../LevelGamePlay/Jellyfish/FollowShooter/JellyfishFollowShooterModel");
 LevelEffectModel_1 = require("../LevelGamePlay/LevelEffect/LevelEffectModel");
 LevelGamePlayModel_1 = require("../LevelGamePlay/LevelGamePlayModel");
 LevelGeneralModel_1 = require("../LevelGamePlay/LevelGeneralModel");
@@ -357,11 +358,11 @@ AoiModel_1 = require("../World/Model/AoiModel");
 AttachToActorModel_1 = require("../World/Model/AttachToActorModel");
 BlackboardModel_1 = require("../World/Model/BlackboardModel");
 CreatureModel_1 = require("../World/Model/CreatureModel");
-SceneOpacityModel_1 = require("../World/Model/SceneOpacityModel");
 DamageModel_1 = require("../World/Model/DamageModel");
 GameModeModel_1 = require("../World/Model/GameModeModel");
 PreloadModel_1 = require("../World/Model/PreloadModel");
 PreloadModelNew_1 = require("../World/Model/PreloadModelNew");
+SceneOpacityModel_1 = require("../World/Model/SceneOpacityModel");
 SubLevelModel_1 = require("../World/Model/SubLevelModel");
 TraceElementModel_1 = require("../World/Model/TraceElementModel");
 WorldDebugModel_1 = require("../World/Model/WorldDebugModel");
@@ -732,7 +733,8 @@ class ModelManagerCreator
         ModelManager_1.ModelManager.FightPhotoModel = new FightPhotoModel_1.FightPhotoModel, ModelManager_1.ModelManager.Add(ModelManager_1.ModelManager.FightPhotoModel);
         ModelManager_1.ModelManager.DangoBrawlModel = new DangoBrawlModel_1.DangoBrawlModel, ModelManager_1.ModelManager.Add(ModelManager_1.ModelManager.DangoBrawlModel);
         ModelManager_1.ModelManager.ElementalCasketModel = new ElementalCasketModel_1.ElementalCasketModel, ModelManager_1.ModelManager.Add(ModelManager_1.ModelManager.ElementalCasketModel);
-        ModelManager_1.ModelManager.PianoGameplayModel = new PianoGameplayModel_1.PianoGameplayModel, ModelManager_1.ModelManager.Add(ModelManager_1.ModelManager.PianoGameplayModel), ModelManager_1.ModelManager.Init(), Info_1.Info.IsPlayInEditor && TestModuleBridge_1.TestModuleBridge.TryGetTestModuleExports().then(e =>
+        ModelManager_1.ModelManager.PianoGameplayModel = new PianoGameplayModel_1.PianoGameplayModel, ModelManager_1.ModelManager.Add(ModelManager_1.ModelManager.PianoGameplayModel);
+        ModelManager_1.ModelManager.JellyfishFollowShooterModel = new JellyfishFollowShooterModel_1.JellyfishFollowShooterModel, ModelManager_1.ModelManager.Add(ModelManager_1.ModelManager.JellyfishFollowShooterModel), ModelManager_1.ModelManager.Init(), Info_1.Info.IsPlayInEditor && TestModuleBridge_1.TestModuleBridge.TryGetTestModuleExports().then(e =>
         {
             e && e.KuroDemoInteractModel && (ModelManager_1.ModelManager.KuroDemoInteractModel = new e.KuroDemoInteractModel, ModelManager_1.ModelManager.Add(ModelManager_1.ModelManager.KuroDemoInteractModel), ModelManager_1.ModelManager.KuroDemoInteractModel.Init())
         }), !0
@@ -978,7 +980,8 @@ class ModelManagerCreator
         ModelManager_1.ModelManager.WuWaGoModel = void 0;
         ModelManager_1.ModelManager.SeasonModel = void 0;
         ModelManager_1.ModelManager.QuestMultiLineModel = void 0;
-        ModelManager_1.ModelManager.WriteLetterModel = void 0, !(ModelManager_1.ModelManager.ElementalCasketModel = void 0)
+        ModelManager_1.ModelManager.WriteLetterModel = void 0;
+        ModelManager_1.ModelManager.ElementalCasketModel = void 0, !(ModelManager_1.ModelManager.JellyfishFollowShooterModel = void 0)
     }
 }
 exports.ModelManagerCreator = ModelManagerCreator;

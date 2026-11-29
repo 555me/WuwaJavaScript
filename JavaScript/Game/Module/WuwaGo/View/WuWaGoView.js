@@ -175,11 +175,11 @@ this.Kfy]]
     }
     OnAfterShow()
     {
-        ModelManager_1.ModelManager.BattleUiModel.ChildViewData.AddBattleUiCommonChildVisibleReason(3), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildVisible(8, 19, !1, !0, WuWaGoView.RlS), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActiveBattleView)
+        ModelManager_1.ModelManager.BattleUiModel.ChildViewData.AddBattleUiCommonChildVisibleReason(3), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildVisible(8, 19, !1, !0, WuWaGoView.NuS), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActiveBattleView)
     }
     OnAfterHide()
     {
-        ModelManager_1.ModelManager.BattleUiModel.ChildViewData.RemoveBattleUiCommonChildVisibleReason(3), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildVisible(8, 19, !0, !0, WuWaGoView.RlS)
+        ModelManager_1.ModelManager.BattleUiModel.ChildViewData.RemoveBattleUiCommonChildVisibleReason(3), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildVisible(8, 19, !0, !0, WuWaGoView.NuS)
     }
     OnAddEventListener()
     {
@@ -382,7 +382,7 @@ this.PlaySequenceAsync("Talk_Out", !0)])
         }
     }
 }(exports.WuWaGoView = WuWaGoView).TPv = 500;
-WuWaGoView.RlS = 1;
+WuWaGoView.NuS = 1;
 WuWaGoView.IPv = .3;
 WuWaGoView.EPv = .15;
 //# sourceMappingURL=WuWaGoView.js.map

@@ -119,6 +119,6 @@ this.Entity.Id]), !1))
         return e && (t = Rotator_1.Rotator.Create(e.Rot?.Y ?? 0, e.Rot?.Z ?? 0, e.Rot?.X ?? 0).Quaternion(); r.Set(Vector_1.Vector.Create(e.Pos.X ?? 0, e.Pos.Y ?? 0, e.Pos.Z ?? 0), t, Vector_1.Vector.Create(e.Scale?.X ?? 1, e.Scale?.Y ?? 1, e.Scale?.Z ?? 1))), r
     }
 };
-SceneItemGraphComponent = SceneItemGraphComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(388)], SceneItemGraphComponent);
+SceneItemGraphComponent = SceneItemGraphComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(391)], SceneItemGraphComponent);
 exports.SceneItemGraphComponent = SceneItemGraphComponent;
 //# sourceMappingURL=SceneItemGraphComponent.js.map

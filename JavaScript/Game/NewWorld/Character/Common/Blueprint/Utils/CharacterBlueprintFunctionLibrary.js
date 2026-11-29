@@ -150,7 +150,7 @@ class CharacterBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     static DetachFromHost(t, e, r)
     {
         var t = EntitySystem_1.EntitySystem.Get(t);
-        t?.Valid && (t = t.GetComponent(199))?.Valid && t.DetachFromHost(e, r, !0)
+        t?.Valid && (t = t.GetComponent(202))?.Valid && t.DetachFromHost(e, r, !0)
     }
     static GetCharacterGravityDirect()
     {
@@ -244,13 +244,13 @@ class CharacterBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     {
         var e;
         t = EntitySystem_1.EntitySystem.Get(t);
-        return t?.Valid && (e = (t = t.GetComponent(259))?.VehicleMovement, t?.Valid) && e?.IsValid() ? "Mode: " + CharacterUtils_1.CharacterUtils.GetVehicleMovementModeName(e.MovementMode) + ", " : ""
+        return t?.Valid && (e = (t = t.GetComponent(261))?.VehicleMovement, t?.Valid) && e?.IsValid() ? "Mode: " + CharacterUtils_1.CharacterUtils.GetVehicleMovementModeName(e.MovementMode) + ", " : ""
     }
     static GetVehicleMovementStateInfo(t)
     {
         t = EntitySystem_1.EntitySystem.Get(t);
         if (!t?.Valid) return "";
-        t = t.GetComponent(259);
+        t = t.GetComponent(261);
         if (!t?.Valid || !t.VehicleMovement?.IsValid()) return "";
         let e = "";
         return t instanceof MotorcycleMoveComponent_1.MotorcycleMoveComponent && (e = ", Drifting: " + (t.DriftingState ? "true" : "false")), "IsMoving: " + (t.IsMoving ? "true" : "false") + ", IsStandardGravity: " + (t.IsStandardGravity ? "true" : "false") + e

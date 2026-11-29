@@ -29,11 +29,11 @@ let AiAppearanceBlueprintToolsProvider = class AiAppearanceBlueprintToolsProvide
 {
     constructor(e)
     {
-        this.UQM = e
+        this.k0E = e
     }
     GetTools()
     {
-        return [new CreateAppearanceBlueprintTool_1.CreateAppearanceBlueprintTool(this.UQM), new UpdateAppearanceBlueprintTool_1.UpdateAppearanceBlueprintTool(this.UQM), new DeleteAppearanceBlueprintTool_1.DeleteAppearanceBlueprintTool(this.UQM)]
+        return [new CreateAppearanceBlueprintTool_1.CreateAppearanceBlueprintTool(this.k0E), new UpdateAppearanceBlueprintTool_1.UpdateAppearanceBlueprintTool(this.k0E), new DeleteAppearanceBlueprintTool_1.DeleteAppearanceBlueprintTool(this.k0E)]
     }
 };
 AiAppearanceBlueprintToolsProvider = __decorate([__param(0, IAiAppearanceBlueprintService_1.IAiAppearanceBlueprintService)], AiAppearanceBlueprintToolsProvider);

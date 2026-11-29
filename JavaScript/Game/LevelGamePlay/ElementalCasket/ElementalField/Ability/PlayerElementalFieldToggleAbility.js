@@ -13,72 +13,72 @@ class PlayerElementalFieldToggleAbility extends LevelEntityAbilityBase_1.LevelEn
     {
         super(...arguments);
         this.vhf = new InputLayerHelper_1.InputLayerHelper;
-        this.nSS = 0;
-        this.sSS = void 0;
-        this.aSS = !1;
-        this.hSS = 0;
-        this.lSS = void 0;
+        this.YRS = 0;
+        this.zRS = void 0;
+        this.JRS = !1;
+        this.ZRS = 0;
+        this.eLS = void 0;
         this.nlt = 0;
-        this._SS = void 0;
-        this.uSS = !1;
-        this.cSS = !1;
-        this.B3S = !1;
-        this.dSS = (t, i) =>
+        this.tLS = void 0;
+        this.iLS = !1;
+        this.rLS = !1;
+        this.hYS = !1;
+        this.oLS = (t, i) =>
         {
-            this.uSS = i
+            this.iLS = i
         }
     }
     ShouldActivate(t)
     {
-        return !t.GetComponent(383).IsBlockElemental
+        return !t.GetComponent(385).IsBlockElemental
     }
     ShouldDeactivate(t)
     {
-        return t.GetComponent(383).IsBlockElemental
+        return t.GetComponent(385).IsBlockElemental
     }
     OnActivated(t)
     {
         this.vhf.Init(8);
         this.vhf.AddInputLayer();
-        var i = t.GetComponent(383);
-        this.sSS = i.FieldElementType;
-        this.aSS = i.FieldOpened;
-        this.mSS(t; this.sSS; this.aSS);
-        this.gSS(t, void 0 !== ModelManager_1.ModelManager.ElementalCasketModel.PlayerElementalCoreData?.ElementalType);
-        this.fSS();
-        this.k3S(t)
+        var i = t.GetComponent(385);
+        this.zRS = i.FieldElementType;
+        this.JRS = i.FieldOpened;
+        this.nLS(t; this.zRS; this.JRS);
+        this.sLS(t, void 0 !== ModelManager_1.ModelManager.ElementalCasketModel.PlayerElementalCoreData?.ElementalType);
+        this.aLS();
+        this.lYS(t)
     }
     OnTick(t, i)
     {
-        var e = t.GetComponent(383);
+        var e = t.GetComponent(385);
         s = e.FieldOpened;
         e = e.FieldElementType;
-        e === this.sSS && s === this.aSS || (this.sSS = e; this.aSS = s; this.mSS(t, e, s));
-        this.gSS(t, void 0 !== ModelManager_1.ModelManager.ElementalCasketModel.PlayerElementalCoreData?.ElementalType);
-        this.fSS();
-        this.k3S(t)
+        e === this.zRS && s === this.JRS || (this.zRS = e; this.JRS = s; this.nLS(t, e, s));
+        this.sLS(t, void 0 !== ModelManager_1.ModelManager.ElementalCasketModel.PlayerElementalCoreData?.ElementalType);
+        this.aLS();
+        this.lYS(t)
     }
     OnDeactivated(t)
     {
         this.vhf.Clear();
-        this.mSS(t, void 0, !1);
-        this.sSS = void 0;
-        this.aSS = !1, 0 !== this.hSS && (t.GetComponent(227)?.RemoveTag(this.hSS); this.hSS = 0);
-        this.lSS = void 0;
-        this._SS?.EndTask();
-        this._SS = void 0;
+        this.nLS(t, void 0, !1);
+        this.zRS = void 0;
+        this.JRS = !1, 0 !== this.ZRS && (t.GetComponent(229)?.RemoveTag(this.ZRS); this.ZRS = 0);
+        this.eLS = void 0;
+        this.tLS?.EndTask();
+        this.tLS = void 0;
         this.nlt = 0;
-        this.uSS = !1;
-        t = t.GetComponent(227);
-        this.cSS && (t?.RemoveTag(1625828053); this.cSS = !1);
-        this.B3S && (t?.RemoveTag(-855906961); this.B3S = !1)
+        this.iLS = !1;
+        t = t.GetComponent(229);
+        this.rLS && (t?.RemoveTag(1625828053); this.rLS = !1);
+        this.hYS && (t?.RemoveTag(-855906961); this.hYS = !1)
     }
-    mSS(t, i, e)
+    nLS(t, i, e)
     {
-        i = void 0 === i ? 0 : this.ySS(i, e);
-        this.nSS !== i && (e = t.GetComponent(227)) && (0 !== this.nSS && e.RemoveTag(this.nSS), 0 !== i && e.AddTag(i); this.nSS = i)
+        i = void 0 === i ? 0 : this._LS(i, e);
+        this.YRS !== i && (e = t.GetComponent(229)) && (0 !== this.YRS && e.RemoveTag(this.YRS), 0 !== i && e.AddTag(i); this.YRS = i)
     }
-    ySS(t, i)
+    _LS(t, i)
     {
         switch (t)
         {
@@ -92,27 +92,27 @@ class PlayerElementalFieldToggleAbility extends LevelEntityAbilityBase_1.LevelEn
                 return 0
         }
     }
-    gSS(t, i)
+    sLS(t, i)
     {
         var e;
-        this.lSS !== i && (i = (this.lSS = i) ? 1737808833 : -1127848891; this.hSS !== i) && (e = t.GetComponent(227)) && (0 !== this.hSS && e.RemoveTag(this.hSS), e.AddTag(i); this.hSS = i)
+        this.eLS !== i && (i = (this.eLS = i) ? 1737808833 : -1127848891; this.ZRS !== i) && (e = t.GetComponent(229)) && (0 !== this.ZRS && e.RemoveTag(this.ZRS), e.AddTag(i); this.ZRS = i)
     }
-    fSS()
+    aLS()
     {
         var t = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Entity;
         i = t?.Id ?? 0;
-        this.nlt !== i && (this._SS?.EndTask(); this._SS = void 0; this.nlt = i; i = t?.GetComponent(227); this.uSS = i?.HasTag(t = -1942665030) ?? !1; this._SS = i?.ListenForTagAddOrRemove(t; this.dSS))
+        this.nlt !== i && (this.tLS?.EndTask(); this.tLS = void 0; this.nlt = i; i = t?.GetComponent(229); this.iLS = i?.HasTag(t = -1942665030) ?? !1; this.tLS = i?.ListenForTagAddOrRemove(t; this.oLS))
     }
-    k3S(i)
+    lYS(i)
     {
-        i = i.GetComponent(227);
+        i = i.GetComponent(229);
         if (i)
         {
-            var e = !this.uSS;
-            this.cSS !== e && (e ? i.AddTag(1625828053) : i.RemoveTag(1625828053); this.cSS = e);
+            var e = !this.iLS;
+            this.rLS !== e && (e ? i.AddTag(1625828053) : i.RemoveTag(1625828053); this.rLS = e);
             let t = !1;
-            this.uSS && void 0 !== ModelManager_1.ModelManager.ElementalCasketModel.PlayerElementalCoreData && (e = (ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity)?.GetComponent(75)?.GetCurrentTarget?.Entity; t = e?.GetComponent(391)?.HasElementalCore() ?? !1);
-            this.B3S !== t && (t ? i.AddTag(-855906961) : i.RemoveTag(-855906961); this.B3S = t)
+            this.iLS && void 0 !== ModelManager_1.ModelManager.ElementalCasketModel.PlayerElementalCoreData && (e = (ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity)?.GetComponent(75)?.GetCurrentTarget?.Entity; t = e?.GetComponent(394)?.HasElementalCore() ?? !1);
+            this.hYS !== t && (t ? i.AddTag(-855906961) : i.RemoveTag(-855906961); this.hYS = t)
         }
     }
 }

@@ -13,6 +13,7 @@ class TsTaskKeepFollowing extends TsTaskAbortImmediatelyBase_1.default
     {
         super(...arguments);
         this.DataAssetPath = void 0;
+        this.LeaderTargetBlackboardKey = "";
         this.IsInitTsVariables = !1;
         this.TsDataAssetPath = "";
         this.HasStarted = !1;

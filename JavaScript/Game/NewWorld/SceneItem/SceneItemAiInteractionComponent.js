@@ -36,7 +36,7 @@ let SceneItemAiInteractionComponent = class SceneItemAiInteractionComponent exte
     }
     static get Dependencies()
     {
-        return [224]
+        return [226]
     }
     OnStart()
     {

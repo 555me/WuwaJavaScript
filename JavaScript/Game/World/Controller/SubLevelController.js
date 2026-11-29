@@ -46,11 +46,11 @@ class SubLevelController extends ControllerWithAssistantBase_1.ControllerWithAss
     }
     static OnRegisterNetEvent()
     {
-        super.OnRegisterNetEvent(), Net_1.Net.Register(22107, SubLevelController.b0r), Net_1.Net.Register(21860, SubLevelController.q0r)
+        super.OnRegisterNetEvent(), Net_1.Net.Register(21459, SubLevelController.b0r), Net_1.Net.Register(17495, SubLevelController.q0r)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(22107), Net_1.Net.UnRegister(21860), super.OnUnRegisterNetEvent()
+        Net_1.Net.UnRegister(21459), Net_1.Net.UnRegister(17495), super.OnUnRegisterNetEvent()
     }
     static RegisterAssistant()
     {
@@ -150,7 +150,7 @@ class SubLevelController extends ControllerWithAssistantBase_1.ControllerWithAss
     }
     static async Dfr(e, o, r)
     {
-        r?.(), Global_1.Global.BaseCharacter || (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 3, "SubLevelController:等待加载编队(开始)"), await ModelManager_1.ModelManager.SceneTeamModel.LoadTeamPromise?.Promise, Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 3, "SubLevelController:等待加载编队(完成)")), e && (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 3, "SubLevelController.切换子关卡:设置玩家位置、地面修正(开始)", ["Location", e]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TeleportStart, !0), EventSystem_1.EventSystem.EmitWithTarget(Global_1.Global.BaseCharacter.CharacterActorComponent.Entity, EventDefine_1.EEventName.TeleportStartEntity, !0), ControllerHolder_1.ControllerHolder.GameModeController.FixBornLocation(e, !1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TeleportComplete), Log_1.Log.CheckInfo()) && Log_1.Log.Info("GameMode", 3, "SubLevelController.切换子关卡:设置玩家位置、地面修正(结束)", ["修正后的Location", Global_1.Global.BaseCharacter.CharacterActorComponent.ActorLocationProxy]), o && (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 3, "SubLevelController.切换子关卡:设置玩家旋转(开始)", ["Rotator", o]), Global_1.Global.BaseCharacter.CharacterActorComponent.SetInputRotator(o), Global_1.Global.BaseCharacter.CharacterActorComponent.SetActorRotation(WorldGlobal_1.WorldGlobal.ToUeRotator(o), "SubLevelController.切换子关卡:设置玩家旋转", !1), ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent.SetRotation(CameraUtility_1.CameraUtility.GetCameraDefaultFocusUeRotator()), Log_1.Log.CheckInfo()) && Log_1.Log.Info("GameMode", 3, "SubLevelController.切换子关卡:设置玩家旋转(结束)", ["Rotator", Global_1.Global.BaseCharacter.CharacterActorComponent.ActorRotationProxy])
+        r?.(), Global_1.Global.BaseCharacter || (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 3, "SubLevelController:等待加载编队(开始)"), await ModelManager_1.ModelManager.SceneTeamModel.LoadTeamPromise?.Promise, Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 3, "SubLevelController:等待加载编队(完成)")), e && (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 3, "SubLevelController.切换子关卡:设置玩家位置、地面修正(开始)", ["Location", e]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TeleportStart, !0), EventSystem_1.EventSystem.EmitWithTarget(Global_1.Global.BaseCharacter.CharacterActorComponent.Entity, EventDefine_1.EEventName.TeleportStartEntity, !0), ControllerHolder_1.ControllerHolder.GameModeController.FixBornLocation(e, !1), EventSystem_1.EventSystem.EmitWithTarget(Global_1.Global.BaseCharacter.CharacterActorComponent.Entity, EventDefine_1.EEventName.TeleportChangeLocation), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TeleportComplete), Log_1.Log.CheckInfo()) && Log_1.Log.Info("GameMode", 3, "SubLevelController.切换子关卡:设置玩家位置、地面修正(结束)", ["修正后的Location", Global_1.Global.BaseCharacter.CharacterActorComponent.ActorLocationProxy]), o && (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 3, "SubLevelController.切换子关卡:设置玩家旋转(开始)", ["Rotator", o]), Global_1.Global.BaseCharacter.CharacterActorComponent.SetInputRotator(o), Global_1.Global.BaseCharacter.CharacterActorComponent.SetActorRotation(WorldGlobal_1.WorldGlobal.ToUeRotator(o), "SubLevelController.切换子关卡:设置玩家旋转", !1), ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent.SetRotation(CameraUtility_1.CameraUtility.GetCameraDefaultFocusUeRotator()), Log_1.Log.CheckInfo()) && Log_1.Log.Info("GameMode", 3, "SubLevelController.切换子关卡:设置玩家旋转(结束)", ["Rotator", Global_1.Global.BaseCharacter.CharacterActorComponent.ActorRotationProxy])
     }
     static async PreloadSubLevel(e)
     {

@@ -43,37 +43,37 @@ let AiCreateToolsProvider = class AiCreateToolsProvider
 {
     constructor(e, t, r, i, o, a, s)
     {
-        this.WgS = e;
-        this.KgS = t;
-        this.rfS = r;
-        this.tfS = i;
-        this.QgS = o;
-        this.XgS = a;
-        this.GetTools = () => [new CreateEntityTool_1.CreateEntityTool(this.WgS; this.KgS; this.rfS; this.tfS; this.QgS; this.XgS,
+        this.AvS = e;
+        this.UvS = t;
+        this.HvS = r;
+        this.NvS = i;
+        this.xvS = o;
+        this.BvS = a;
+        this.GetTools = () => [new CreateEntityTool_1.CreateEntityTool(this.AvS; this.UvS; this.HvS; this.NvS; this.xvS; this.BvS,
         {
-            LdmHub: this.mgS,
-            TemplateMgr: this.ggS,
-            EntityIdGenHub: this.pgS
-        }), new CreateQuestTool_1.CreateQuestTool(this.WgS; this.KgS; this.QgS; this.YgS; this.zgS; this.JgS; this.eXn), new CreateLevelPlayTool_1.CreateLevelPlayTool(this.WgS; this.KgS; this.QgS; this.YgS; this.ZgS; this.JgS; this.eXn), new CreateFlowListTool_1.CreateFlowListTool(this.WgS; this.KgS; this.QgS), new CreateFlowTool_1.CreateFlowTool(this.WgS; this.KgS; this.QgS), new CreateFlowStateTool_1.CreateFlowStateTool(this.WgS; this.KgS; this.QgS)];
-        this.YgS = e =>
+            LdmHub: this.evS,
+            TemplateMgr: this.tvS,
+            EntityIdGenHub: this.ovS
+        }), new CreateQuestTool_1.CreateQuestTool(this.AvS; this.UvS; this.xvS; this.kvS; this.GvS; this.OvS; this.eXn), new CreateLevelPlayTool_1.CreateLevelPlayTool(this.AvS; this.UvS; this.xvS; this.kvS; this.qvS; this.OvS; this.eXn), new CreateFlowListTool_1.CreateFlowListTool(this.AvS; this.UvS; this.xvS), new CreateFlowTool_1.CreateFlowTool(this.AvS; this.UvS; this.xvS), new CreateFlowStateTool_1.CreateFlowStateTool(this.AvS; this.UvS; this.xvS)];
+        this.kvS = e =>
         {
             return "string" == typeof e && 0 < (e = e.trim()).length ? e : void 0
         };
-        this.zgS = e => this.ugS.QuestListItems.map(e => (
+        this.GvS = e => this.zpS.QuestListItems.map(e => (
         {
             Path: e.Path,
             Label: e.Path,
             Source: "QuestManager",
             Description: e.Path
         }));
-        this.ZgS = e => this.cgS.LevelPlayLists.map(e => (
+        this.qvS = e => this.JpS.LevelPlayLists.map(e => (
         {
             Path: e.Path,
             Label: e.Name || e.Path,
             Source: "LevelPlayManager",
             Description: e.Path
         }));
-        this.JgS = (e, t, r, i) => (
+        this.OvS = (e, t, r, i) => (
         {
             Success: !1,
             Error:
@@ -89,11 +89,11 @@ let AiCreateToolsProvider = class AiCreateToolsProvider
             }
         });
         this.eXn = () => (0, Util_1.getWorkspaceBranch)();
-        this.ugS = s?.QuestMgr ?? QuestManager_1.QuestManager.Instance;
-        this.cgS = s?.LevelPlayMgr ?? LevelPlayManager_1.LevelPlayManager.Instance;
-        this.mgS = s?.LdmHub ?? LevelDataManager_1.LevelDataManagerHub.Instance;
-        this.ggS = s?.TemplateMgr ?? EntityTemplateManager_1.EntityTemplateManager.Instance;
-        this.pgS = s?.EntityIdGenHub ?? EntityIdGeneratorHub_1.EntityIdGeneratorHub.Instance
+        this.zpS = s?.QuestMgr ?? QuestManager_1.QuestManager.Instance;
+        this.JpS = s?.LevelPlayMgr ?? LevelPlayManager_1.LevelPlayManager.Instance;
+        this.evS = s?.LdmHub ?? LevelDataManager_1.LevelDataManagerHub.Instance;
+        this.tvS = s?.TemplateMgr ?? EntityTemplateManager_1.EntityTemplateManager.Instance;
+        this.ovS = s?.EntityIdGenHub ?? EntityIdGeneratorHub_1.EntityIdGeneratorHub.Instance
     }
 };
 AiCreateToolsProvider = __decorate([__param(0, IAiObjectCreatorService_1.IAiObjectCreatorService), __param(1, IAiObjectReaderService_1.IAiObjectReaderService), __param(2, IAiObjectWriterService_1.IAiObjectWriterService), __param(3, IAiObjectDeleterService_1.IAiObjectDeleterService), __param(4, IAiSchemeService_1.IAiSchemeService), __param(5, IAiEditorContextService_1.IAiEditorContextService)], AiCreateToolsProvider);

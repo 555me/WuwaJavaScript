@@ -63,6 +63,7 @@ TURN_RATIO = .04;
 WATCH_CAMERA_TIME = 1e3;
 WATCH_CAMERA_TIME_2 = 3e3;
 HEAD_INTERP_SPEED = 5;
+SIGHT_FOLLOW_CAMERA_TAG_ID = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName("功能.动画.视线跟随相机");
 FIND_SIGHT_TARGET_ITEM_PERIOD = 1e3;
 SIGHT_TARGET_ITEM_DISTANCE_THREAHOLD = 2e3;
 SQUARE_SIGHT_TARGET_ITEM_DISTANCE_THREAHOLD = SIGHT_TARGET_ITEM_DISTANCE_THREAHOLD * SIGHT_TARGET_ITEM_DISTANCE_THREAHOLD;
@@ -152,10 +153,10 @@ let CharacterAnimationComponent = CharacterAnimationComponent_1 = class Characte
         this.o3r = Vector_1.Vector.Create();
         this.r3r = 0;
         this.n3r = Vector_1.Vector.Create();
-        this._VS = Vector_1.Vector.Create();
-        this.TbM = Vector_1.Vector.Create();
-        this.uVS = !1;
-        this.cVS = !1;
+        this.lJS = Vector_1.Vector.Create();
+        this.z5M = Vector_1.Vector.Create();
+        this._JS = !1;
+        this.uJS = !1;
         this.s3r = void 0;
         this.iym = void 0;
         this.OMf = !1;
@@ -185,6 +186,7 @@ let CharacterAnimationComponent = CharacterAnimationComponent_1 = class Characte
         this.Wnr = Vector_1.Vector.Create();
         this.Kxr = Vector_1.Vector.Create();
         this.m3r = Vector_1.Vector.Create();
+        this.JtE = Rotator_1.Rotator.Create();
         this.d3r = -1;
         this.C3r = 0;
         this.g3r = 0;
@@ -215,7 +217,7 @@ let CharacterAnimationComponent = CharacterAnimationComponent_1 = class Characte
         this.I3r = (t, i) =>
         {
             var s;
-            t?.Valid && (s = t.GetComponent(196))?.Valid && (i ? this.T3r() : t.GetComponent(227)?.HasTag(715234113) || ((i = this.Mesh.GetAnimInstance()) !== (t = this.GetAnimInstance()) && i.SyncAnimStates(void 0); this.SpecialAnimInstance && this.SpecialAnimInstance.CurrentSkeleton?.IsValid() && this.SpecialAnimInstance?.SyncAnimStates(void 0), s.SpecialAnimInstance && s.SpecialAnimInstance.CurrentSkeleton?.IsValid() && s.SpecialAnimInstance?.SyncAnimStates(void 0), UE.KuroStaticLibrary.IsObjectClassByName(t, CharacterNameDefines_1.CharacterNameDefines.ABP_BASEROLE) && UE.KuroStaticLibrary.IsObjectClassByName(s.MainAnimInstanceInternal, CharacterNameDefines_1.CharacterNameDefines.ABP_BASEROLE) ? (t.替换角色时同步动作数据(s.MainAnimInstance); this.lCa(t)) : t?.SyncAnimStates(void 0), (i = this.Entity.GetComponent(57))?.ClearOrders(), i?.AnimationStateInitPush(); this.T3r()))
+            t?.Valid && (s = t.GetComponent(196))?.Valid && (i ? this.T3r() : t.GetComponent(229)?.HasTag(715234113) || ((i = this.Mesh.GetAnimInstance()) !== (t = this.GetAnimInstance()) && i.SyncAnimStates(void 0); this.SpecialAnimInstance && this.SpecialAnimInstance.CurrentSkeleton?.IsValid() && this.SpecialAnimInstance?.SyncAnimStates(void 0), s.SpecialAnimInstance && s.SpecialAnimInstance.CurrentSkeleton?.IsValid() && s.SpecialAnimInstance?.SyncAnimStates(void 0), UE.KuroStaticLibrary.IsObjectClassByName(t, CharacterNameDefines_1.CharacterNameDefines.ABP_BASEROLE) && UE.KuroStaticLibrary.IsObjectClassByName(s.MainAnimInstanceInternal, CharacterNameDefines_1.CharacterNameDefines.ABP_BASEROLE) ? (t.替换角色时同步动作数据(s.MainAnimInstance); this.lCa(t)) : t?.SyncAnimStates(void 0), (i = this.Entity.GetComponent(57))?.ClearOrders(), i?.AnimationStateInitPush(); this.T3r()))
         };
         this.L3r = () =>
         {
@@ -282,7 +284,8 @@ let CharacterAnimationComponent = CharacterAnimationComponent_1 = class Characte
             }
         };
         this.TDC = !1;
-        this.RDC = void 0
+        this.RDC = void 0;
+        this.TmE = void 0
     }
     static get Dependencies()
     {
@@ -371,11 +374,12 @@ this.Entity.Id]); this.g3r = void 0; this.p3r = -1)
     OnClear()
     {
         var t, i;
-        return UE.KuroStaticLibrary.IsObjectClassByName(this.MainAnimInstanceInternal, CharacterNameDefines_1.CharacterNameDefines.ABP_BASEROLE) && (t = this.MainAnimInstanceInternal.LogicParams) && (this.MontageManager.StopMontage(
+        return this.SetQuadrupedControl(void 0);
+        this.ResetExtraBlendSpaceFacingRotation(), UE.KuroStaticLibrary.IsObjectClassByName(this.MainAnimInstanceInternal, CharacterNameDefines_1.CharacterNameDefines.ABP_BASEROLE) && (t = this.MainAnimInstanceInternal.LogicParams) && (this.MontageManager.StopMontage(
         {
             Method: 0,
             BlendOutTime: 0
-        }); this.MainAnimInstanceInternal.SyncAnimStates(void 0); i = UE.KuroStaticLibrary.GetDefaultObject(t.GetClass()); t.AccelerationRef = Vector_1.Vector.Create(i.AccelerationRef).ToUeVectorOld(); t.AcceptedNewBeHitRef = i.AcceptedNewBeHitRef; t.BattleIdleTimeRef = i.BattleIdleTimeRef; t.BeHitAnimRef = i.BeHitAnimRef; t.BeHitDirectRef = Vector_1.Vector.Create(i.BeHitDirectRef).ToUeVectorOld(); t.BeHitLocationRef = Vector_1.Vector.Create(i.BeHitLocationRef).ToUeVectorOld(); t.BeHitSocketNameRef = FNameUtil_1.FNameUtil.EMPTY; t.CharCameraStateRef = i.CharCameraStateRef; t.CharMoveStateRef = i.CharMoveStateRef; t.CharPositionStateRef = i.CharPositionStateRef; t.ClimbInfoRef = i.ClimbInfoRef; t.ClimbOnWallAngleRef = i.ClimbOnWallAngleRef; t.ClimbStateRef = i.ClimbStateRef; t.DegMovementSlopeRef = i.DegMovementSlopeRef; t.DoubleHitInAirRef = i.DoubleHitInAirRef; t.EnterFkRef = i.EnterFkRef; t.GroundedTimeRef = i.GroundedTimeRef; t.HasMoveInputRef = i.HasMoveInputRef; t.InputDirectRef = Vector_1.Vector.Create(i.InputDirectRef).ToUeVectorOld(); t.InputRotatorRef = i.InputRotatorRef; t.IsFallingIntoWaterRef = i.IsFallingIntoWaterRef; t.IsJumpRef = i.IsJumpRef; t.IsMovingRef = i.IsMovingRef; t.JumpUpRateRef = i.JumpUpRateRef; t.RagQuitStateRef = i.RagQuitStateRef; t.SightDirectRef = Vector_1.Vector.Create(i.SightDirectRef).ToUeVectorOld(); t.SlideForwardRef = Vector_1.Vector.Create(i.SlideForwardRef).ToUeVectorOld(); t.SlideStandModeRef = i.SlideStandModeRef; t.SlideSwitchThisFrameRef = i.SlideSwitchThisFrameRef; t.SpeedRef = i.SpeedRef; t.SprintSwimOffsetLerpSpeedRef = i.SprintSwimOffsetLerpSpeedRef; t.SprintSwimOffsetRef = i.SprintSwimOffsetRef), !0
+        }); this.MainAnimInstanceInternal.SyncAnimStates(void 0); i = UE.KuroStaticLibrary.GetDefaultObject(t.GetClass()); t.AccelerationRef = Vector_1.Vector.Create(i.AccelerationRef).ToUeVectorOld(); t.AcceptedNewBeHitRef = i.AcceptedNewBeHitRef; t.BattleIdleTimeRef = i.BattleIdleTimeRef; t.BeHitAnimRef = i.BeHitAnimRef; t.BeHitDirectRef = Vector_1.Vector.Create(i.BeHitDirectRef).ToUeVectorOld(); t.BeHitLocationRef = Vector_1.Vector.Create(i.BeHitLocationRef).ToUeVectorOld(); t.BeHitSocketNameRef = FNameUtil_1.FNameUtil.EMPTY; t.CharCameraStateRef = i.CharCameraStateRef; t.CharMoveStateRef = i.CharMoveStateRef; t.CharPositionStateRef = i.CharPositionStateRef; t.ClimbInfoRef = i.ClimbInfoRef; t.ClimbOnWallAngleRef = i.ClimbOnWallAngleRef; t.ClimbStateRef = i.ClimbStateRef; t.DegMovementSlopeRef = i.DegMovementSlopeRef; t.DoubleHitInAirRef = i.DoubleHitInAirRef; t.EnterFkRef = i.EnterFkRef; t.GroundedTimeRef = i.GroundedTimeRef; t.HasMoveInputRef = i.HasMoveInputRef; t.InputDirectRef = Vector_1.Vector.Create(i.InputDirectRef).ToUeVectorOld(); t.InputRotatorRef = i.InputRotatorRef; t.ExtraFaceBSRotatorRef = i.ExtraFaceBSRotatorRef; t.IsFallingIntoWaterRef = i.IsFallingIntoWaterRef; t.IsJumpRef = i.IsJumpRef; t.IsMovingRef = i.IsMovingRef; t.JumpUpRateRef = i.JumpUpRateRef; t.RagQuitStateRef = i.RagQuitStateRef; t.SightDirectRef = Vector_1.Vector.Create(i.SightDirectRef).ToUeVectorOld(); t.SlideForwardRef = Vector_1.Vector.Create(i.SlideForwardRef).ToUeVectorOld(); t.SlideStandModeRef = i.SlideStandModeRef; t.SlideSwitchThisFrameRef = i.SlideSwitchThisFrameRef; t.SpeedRef = i.SpeedRef; t.SprintSwimOffsetLerpSpeedRef = i.SprintSwimOffsetLerpSpeedRef; t.SprintSwimOffsetRef = i.SprintSwimOffsetRef), !0
     }
     OnInit()
     {
@@ -391,7 +395,7 @@ this.Entity.Id]); this.g3r = void 0; this.p3r = -1)
 this.Entity.Id]), !1;
         if (this.ActorComp.Actor.Mesh.SkeletalMesh)
         {
-            if (this.Actor = this.ActorComp.Actor; this.Mesh = this.Actor.Mesh; this.Gce = this.Entity.GetComponent(51); this.bre = this.Entity.GetComponent(54); this.Lie = this.Entity.GetComponent(227); this.zFr = this.Entity.GetComponent(90); this.ph_ = this.Entity.GetComponent(53); this.c8g = this.Entity.GetComponent(41); this.uwl = this.Entity.GetComponent(252); this.EDa = this.Mesh?.KuroAnimInstanceLod ?? 0; this.Mesh && (this.Mesh.KuroLodMask = ModelManager_1.ModelManager.CreatureModel.KuroLodMask), Info_1.Info.EnableForceTick || (this.ZFr = this.Actor.GetComponentByClass(UE.KuroCharacterAnimationComponent.StaticClass()); this.ZFr?.IsValid() || (this.ZFr = this.Actor.AddComponentByClass(UE.KuroCharacterAnimationComponent.StaticClass(), !1, new UE.Transform, !1)); this.ZFr.SetComponentTickEnabled(!0)); this.GetAnimInstanceFromMesh(), !this.MainAnimInstanceInternal) return Log_1.Log.CheckError() && Log_1.Log.Error("Character", 6, "缺少MainAnimInstance", ["Entity";
+            if (this.Actor = this.ActorComp.Actor; this.Mesh = this.Actor.Mesh; this.Gce = this.Entity.GetComponent(51); this.bre = this.Entity.GetComponent(54); this.Lie = this.Entity.GetComponent(229); this.zFr = this.Entity.GetComponent(90); this.ph_ = this.Entity.GetComponent(53); this.c8g = this.Entity.GetComponent(41); this.uwl = this.Entity.GetComponent(254); this.EDa = this.Mesh?.KuroAnimInstanceLod ?? 0; this.Mesh && (this.Mesh.KuroLodMask = ModelManager_1.ModelManager.CreatureModel.KuroLodMask), Info_1.Info.EnableForceTick || (this.ZFr = this.Actor.GetComponentByClass(UE.KuroCharacterAnimationComponent.StaticClass()); this.ZFr?.IsValid() || (this.ZFr = this.Actor.AddComponentByClass(UE.KuroCharacterAnimationComponent.StaticClass(), !1, new UE.Transform, !1)); this.ZFr.SetComponentTickEnabled(!0)); this.GetAnimInstanceFromMesh(), !this.MainAnimInstanceInternal) return Log_1.Log.CheckError() && Log_1.Log.Error("Character", 6, "缺少MainAnimInstance", ["Entity";
 this.Entity.Id], ["pbDataId";
 this.ActorComp.CreatureData.GetPbDataId()]), !1;
             if (this.InitBaseInfo(); this.Ore(); this.CheckNpcAnimationAssets(); this.Mesh.DoesSocketExist(CharacterAnimationComponent_1.CameraPosition) ? (this.v3r = 0; this.M3r.FromUeVector(this.Mesh.D_GetSocketTransform(CharacterAnimationComponent_1.CameraPosition, 1).GetLocation())) : this.Mesh.DoesSocketExist(CharacterAnimationComponent_1.HitCase) ? this.v3r = 1 : this.v3r = 2; this.ActorComp.IsRoleAndCtrlByMe)
@@ -430,7 +434,7 @@ this.BufferOriginTransform]); this.h3r.Set(0, 0, -this.ActorComp.ScaledHalfHeigh
         this.dFe = this.ActorComp.CreatureData.GetRoleId();
         this.SightDirect.DeepCopy(Vector_1.Vector.RightVectorProxy);
         this.SightDirect2.DeepCopy(Vector_1.Vector.RightVectorProxy);
-        i === Protocol_1.Aki.Protocol.kks.zAS ? this.IsPlayer = !0 : this.IsPlayer = !1;
+        i === Protocol_1.Aki.Protocol.kks.X4S ? this.IsPlayer = !0 : this.IsPlayer = !1;
         this.w3r()
     }
     GetAnimInstanceFromMesh()
@@ -505,7 +509,7 @@ i.GetAnimInstance()?.GetMainAnimsDebugText()]), 0 < this.ri_ && (this.ri_ = this
         this.Mesh && (this.Mesh.bBanMontage = !0), 0 <= this.p3r && (this.ActorComp.EnableActor(this.g3r), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Character", 58, "人物上场隐藏一帧 【组件Disable 隐藏结束】", ["Entity:";
 this.Entity.Id]);
         this.p3r = -1;
-        this.Entity.GetComponent(209)?.AnyIdleLoopMontagePlaying || (this.MainAnimInstanceInternal?.IsValid() && (this.MainAnimInstanceInternal.Montage_Stop(0); this.vJ.AddHoldEntity("CharacterAnimationComponent.OnDisable"); 0 === this.B$a) && (this.B$a = TickProcessSystem_1.TickProcessSystem.RegisterOnceTickProcess(5, !0; this.OnPostEndAnimNotify)); this.SightDirect.DeepCopy(Vector_1.Vector.RightVectorProxy); this.SightDirect2.DeepCopy(Vector_1.Vector.RightVectorProxy)), super.OnDisable(t)
+        this.Entity.GetComponent(211)?.AnyIdleLoopMontagePlaying || (this.MainAnimInstanceInternal?.IsValid() && (this.MainAnimInstanceInternal.Montage_Stop(0); this.vJ.AddHoldEntity("CharacterAnimationComponent.OnDisable"); 0 === this.B$a) && (this.B$a = TickProcessSystem_1.TickProcessSystem.RegisterOnceTickProcess(5, !0; this.OnPostEndAnimNotify)); this.SightDirect.DeepCopy(Vector_1.Vector.RightVectorProxy); this.SightDirect2.DeepCopy(Vector_1.Vector.RightVectorProxy)), super.OnDisable(t)
     }
     yDa()
     {
@@ -679,7 +683,7 @@ this.ActorComp?.Actor.GetName()], ["timeLength", i]))
     }
     b3r(t)
     {
-        this.EnableSightDirectInternal && !this.cVS && (this.IsPlayer ? this.ActorComp.IsAutonomousProxy ? this.N3r(t) && this.O3r(t) : (this.k3r(this.n3r); this.O3r(t)) : (!this.ph_?.IsInPlot && ModelManager_1.ModelManager.PerformModel.HasSightTarget(this.Entity.Id) ? this.eX_(this.n3r) : this.Uwm(this.h3r) ? this.F3r(this.n3r) : this.V3r(this.n3r); this.Cif(t); this.O3r(t)))
+        this.EnableSightDirectInternal && !this.uJS && (this.Lie?.HasTag(SIGHT_FOLLOW_CAMERA_TAG_ID) && this.Actor?.GetController() && Global_1.Global.IsControlledCharacter(this.Actor) ? this.itE() : this.IsPlayer ? this.ActorComp.IsAutonomousProxy ? this.N3r(t) && this.O3r(t) : (this.k3r(this.n3r); this.O3r(t)) : (!this.ph_?.IsInPlot && ModelManager_1.ModelManager.PerformModel.HasSightTarget(this.Entity.Id) ? this.eX_(this.n3r) : this.Uwm(this.h3r) ? this.F3r(this.n3r) : this.V3r(this.n3r); this.Cif(t); this.O3r(t)))
     }
     N3r(t)
     {
@@ -852,37 +856,46 @@ this.Gce.CanResponseInput()], ["Delta", t]); this.SightDirect.Set(0, 1, 0); this
         t.FromUeVector(Global_1.Global.CharacterCameraManager.GetActorForwardVector());
         this.j3r(t)
     }
-    KoS(t)
+    itE()
     {
-        return !(!this.uVS || (this.Kxr.DeepCopy(this._VS); this.m3r.DeepCopy(this.TbM); this.Kxr.Subtraction(this.m3r, t), t.ContainsNaN()) || t.IsNearlyZero() || (t.Normalize(); this.j3r(t), t.ContainsNaN()))
+        var t = Global_1.Global.CharacterCameraManager;
+        this.Mesh?.IsValid() && t?.IsValid() && (this.n3r.FromUeVector(t.GetCameraRotation().VectorDouble()); this.az.FromUeQuat(this.Mesh.K2_GetComponentQuaternion()); this.SetSightFollowCameraDirection(this.n3r; this.az))
+    }
+    SetSightFollowCameraDirection(t, i)
+    {
+        return !(t.ContainsNaN() || t.IsNearlyZero() || (i.Inverse(this.KJ); this.KJ.RotateVector(t; this.n3r); this.n3r.ContainsNaN()) || !this.n3r.Normalize()) && (this.SightDirect.DeepCopy(this.n3r); this.SightDirect2.DeepCopy(this.SightDirect); this.SightDirectIsEqual = !0)
+    }
+    nhS(t)
+    {
+        return !(!this._JS || (this.Kxr.DeepCopy(this.lJS); this.m3r.DeepCopy(this.z5M); this.Kxr.Subtraction(this.m3r, t), t.ContainsNaN()) || t.IsNearlyZero() || (t.Normalize(); this.j3r(t), t.ContainsNaN()))
     }
     EnableSelfieSight()
     {
-        this.uVS = !1;
-        this.cVS = !0
+        this._JS = !1;
+        this.uJS = !0
     }
     DisableSelfieSight()
     {
-        this.uVS = !1;
-        this.cVS = !1
+        this._JS = !1;
+        this.uJS = !1
     }
     SetSelfieCameraWorldLocation(t)
     {
         var i;
-        this.Mesh && (i = this.Mesh.D_GetSocketLocation(CharacterNameDefines_1.CharacterNameDefines.BIP_001_HEAD); this._VS.DeepCopy(t); this.TbM.FromUeVector(i); this.uVS = !0)
+        this.Mesh && (i = this.Mesh.D_GetSocketLocation(CharacterNameDefines_1.CharacterNameDefines.BIP_001_HEAD); this.lJS.DeepCopy(t); this.z5M.FromUeVector(i); this._JS = !0)
     }
     ClearSelfieCameraWorldLocation()
     {
-        this.uVS = !1
+        this._JS = !1
     }
     GetSightDirectForLogicParams()
     {
-        var t = this.cVS;
-        return this.dVS(), [this.SightDirect, t]
+        var t = this.uJS;
+        return this.cJS(), [this.SightDirect, t]
     }
-    dVS()
+    cJS()
     {
-        this.cVS && this.Mesh && this.KoS(this.n3r) && (this.az.FromUeQuat(this.Mesh.K2_GetComponentQuaternion()); this.az.Inverse(this.az); this.az.RotateVector(this.n3r; this.n3r); this.n3r.ContainsNaN() || (this.SightDirect.DeepCopy(this.n3r); this.SightDirect2.DeepCopy(this.n3r); this.SightDirectIsEqual = !0))
+        this.uJS && this.Mesh && this.nhS(this.n3r) && (this.az.FromUeQuat(this.Mesh.K2_GetComponentQuaternion()); this.az.Inverse(this.az); this.az.RotateVector(this.n3r; this.n3r); this.n3r.ContainsNaN() || (this.SightDirect.DeepCopy(this.n3r); this.SightDirect2.DeepCopy(this.n3r); this.SightDirectIsEqual = !0))
     }
     K3r(t)
     {
@@ -898,7 +911,7 @@ this.Gce.CanResponseInput()], ["Delta", t]); this.SightDirect.Set(0, 1, 0); this
     GetRandomStandActionIndex()
     {
         var t, i, s;
-        return this.ActorComp.CreatureData.GetEntityType() !== Protocol_1.Aki.Protocol.kks.zAS || !(t = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(this.dFe)) || !(t = t.GetFavorData()) || !(t = t.GetUnlockActionIndexList()) || (i = t.length) <= 1 ? 1 : (s = Math.random() * i, (s = Math.floor(s)) <= i - 1 ? t[s] : t[i - 1])
+        return this.ActorComp.CreatureData.GetEntityType() !== Protocol_1.Aki.Protocol.kks.X4S || !(t = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(this.dFe)) || !(t = t.GetFavorData()) || !(t = t.GetUnlockActionIndexList()) || (i = t.length) <= 1 ? 1 : (s = Math.random() * i, (s = Math.floor(s)) <= i - 1 ? t[s] : t[i - 1])
     }
     j3r(t)
     {
@@ -907,7 +920,7 @@ this.Gce.CanResponseInput()], ["Delta", t]); this.SightDirect.Set(0, 1, 0); this
     HideBone(t, i; s = !0)
     {
         CombatLog_1.CombatLog.Info("Animation"; this.Entity, "骨骼隐藏", ["boneName", t], ["hide", i], ["sync", s]);
-        this.Mesh.IsBoneHiddenByName(t) !== i && (i ? this.Mesh.HideBoneByName(t, 0) : this.Mesh.UnHideBoneByName(t); this.zFr?.HideWeaponsWhenHideBones(i, t), ModelManager_1.ModelManager.GameModeModel.IsMulti) && this.ActorComp.IsAutonomousProxy && s && ((s = Protocol_1.Aki.Protocol.Me_.create()).nWn = Protocol_1.Aki.Protocol.nWn.create(); s.nWn.sWn = t.toString(); s.nWn.aWn = !i, CombatMessage_1.CombatNet.Send(20838; this.Entity, s))
+        this.Mesh.IsBoneHiddenByName(t) !== i && (i ? this.Mesh.HideBoneByName(t, 0) : this.Mesh.UnHideBoneByName(t); this.zFr?.HideWeaponsWhenHideBones(i, t), ModelManager_1.ModelManager.GameModeModel.IsMulti) && this.ActorComp.IsAutonomousProxy && s && ((s = Protocol_1.Aki.Protocol.Me_.create()).nWn = Protocol_1.Aki.Protocol.nWn.create(); s.nWn.sWn = t.toString(); s.nWn.aWn = !i, CombatMessage_1.CombatNet.Send(21566; this.Entity, s))
     }
     static BoneVisibleChangeNotify(t, i)
     {}
@@ -933,11 +946,11 @@ this.Gce.CanResponseInput()], ["Delta", t]); this.SightDirect.Set(0, 1, 0); this
         for (let t = 0; t < o.Num(); t++) o.Get(t).SetAnimUpdateRateParameters(r);
         switch ((0, puerts_1.$unref)(r); this.ActorComp.CreatureData.GetEntityType())
         {
-            case Protocol_1.Aki.Protocol.kks.zAS:
+            case Protocol_1.Aki.Protocol.kks.X4S:
                 this.DefaultVisibilityBasedAnimTickOption = 0;
                 break;
             case Protocol_1.Aki.Protocol.kks.Proto_Monster:
-                var a = this.Entity.GetComponent(245);
+                var a = this.Entity.GetComponent(247);
                 a = this.Entity.GetComponent(0).GetSummonerId() || a?.Valid;
                 this.DefaultVisibilityBasedAnimTickOption = a ? 1 : 3;
                 break;
@@ -945,7 +958,7 @@ this.Gce.CanResponseInput()], ["Delta", t]); this.SightDirect.Set(0, 1, 0); this
                 this.DefaultVisibilityBasedAnimTickOption = 1;
                 break;
             default:
-                Protocol_1.Aki.Protocol.kks.sDS;
+                Protocol_1.Aki.Protocol.kks.oVS;
                 this.DefaultVisibilityBasedAnimTickOption = 3
         }
         this.RefreshAnimOptimization()
@@ -1047,7 +1060,7 @@ this.Gce.CanResponseInput()], ["Delta", t]); this.SightDirect.Set(0, 1, 0); this
     d6_()
     {
         var t, i, s;
-        this.AnimLogicParamsSetter && (t = this.MainAnimInstanceRole?.LogicParams) && (i = this.AnimLogicParamsSetter; t.InputDirectRef = i.InputDirect.ToUeVectorOld(); t.InputRotatorRef = i.InputRotator.ToUeRotator(); t.AccelerationRef = i.Acceleration.ToUeVectorOld(); t.IsMovingRef = i.IsMoving; t.HasMoveInputRef = i.HasMoveInput; t.SpeedRef = i.Speed; t.IsJumpRef = i.IsJump; t.GroundedTimeRef = i.GroundedTime; t.IsFallingIntoWaterRef = i.IsFallingIntoWater; t.JumpUpRateRef = i.JumpUpRate; t.ForceExitStateStopRef = i.ForceExitStateStop, (s = this.Entity.GetComponent(38))?.Valid && (t.ClimbInfoRef = s.GetClimbInfoNew(); t.ClimbStateRef = s.GetClimbStateNew()); t.ClimbOnWallAngleRef = i.ClimbOnWallAngle; t.SprintSwimOffsetRef = i.SprintSwimOffset; t.SprintSwimOffsetLerpSpeedRef = i.SprintSwimOffsetLerpSpeed; t.SlideForwardRef = i.SlideForward.ToUeVectorOld(); t.SlideSwitchThisFrameRef = i.SlideSwitchThisFrame; t.SlideStandModeRef = i.SlideStandMode; t.bIsInSplineMove = i.IsInSplineMove; t.CharMoveStateRef = i.CharMoveState; t.CharPositionStateRef = i.CharPositionState; t.CharCameraStateRef = i.CharCameraState; t.bSitDown = i.SitDown; t.SitDownType = i.SitDownType; t.SitDownDirect = i.SitDownDirect; t.StandUpDirect = i.StandUpDirect; t.LeftHandIKTargetCS = i.LeftHandIkTarget.ToUeIkTarget(); t.RightHandIKTargetCS = i.RightHandIkTarget.ToUeIkTarget(); t.RagQuitStateRef = i.RagQuitState; t.IsDriver = i.IsDriver; t.IsOnVehicle = i.IsOnVehicle; t.IsOnVehicleWithOther = i.IsOnVehicleWithOther; t.VehicleType = i.VehicleType; t.IsLeavingVehicle = i.IsLeavingVehicle)
+        this.AnimLogicParamsSetter && (t = this.MainAnimInstanceRole?.LogicParams) && (i = this.AnimLogicParamsSetter; t.InputDirectRef = i.InputDirect.ToUeVectorOld(); t.InputRotatorRef = i.InputRotator.ToUeRotator(); t.AccelerationRef = i.Acceleration.ToUeVectorOld(); t.IsMovingRef = i.IsMoving; t.HasMoveInputRef = i.HasMoveInput; t.SpeedRef = i.Speed; t.IsJumpRef = i.IsJump; t.GroundedTimeRef = i.GroundedTime; t.IsFallingIntoWaterRef = i.IsFallingIntoWater; t.JumpUpRateRef = i.JumpUpRate; t.ForceExitStateStopRef = i.ForceExitStateStop, (s = this.Entity.GetComponent(38))?.Valid && (t.ClimbInfoRef = s.GetClimbInfoNew(); t.ClimbStateRef = s.GetClimbStateNew()); t.ClimbOnWallAngleRef = i.ClimbOnWallAngle; t.SprintSwimOffsetRef = i.SprintSwimOffset; t.SprintSwimOffsetLerpSpeedRef = i.SprintSwimOffsetLerpSpeed; t.SlideForwardRef = i.SlideForward.ToUeVectorOld(); t.SlideSwitchThisFrameRef = i.SlideSwitchThisFrame; t.SlideStandModeRef = i.SlideStandMode; t.bIsInSplineMove = i.IsInSplineMove; t.CharMoveStateRef = i.CharMoveState; t.CharPositionStateRef = i.CharPositionState; t.CharCameraStateRef = i.CharCameraState; t.bSitDown = i.SitDown; t.SitDownType = i.SitDownType; t.SitDownDirect = i.SitDownDirect; t.StandUpDirect = i.StandUpDirect; t.LeftHandIKTargetCS = i.LeftHandIkTarget.ToUeIkTarget(); t.RightHandIKTargetCS = i.RightHandIkTarget.ToUeIkTarget(); t.RagQuitStateRef = i.RagQuitState; t.IsDriver = i.IsDriver; t.IsOnVehicle = i.IsOnVehicle; t.IsOnVehicleWithOther = i.IsOnVehicleWithOther; t.VehicleType = i.VehicleType; t.IsLeavingVehicle = i.IsLeavingVehicle; this.TmE) && AnimController_1.AnimController.UpdateQuadrupedAnimInfo(this, !0)
     }
     GetAnimInstance()
     {
@@ -1085,6 +1098,27 @@ this.Gce.CanResponseInput()], ["Delta", t]); this.SightDirect.Set(0, 1, 0); this
     {
         return this.TDC || this.LDC();
         this.RDC
+    }
+    SetExtraBlendSpaceFacingRotation(t)
+    {
+        this.JtE.DeepCopy(t)
+    }
+    ResetExtraBlendSpaceFacingRotation()
+    {
+        this.JtE.Reset()
+    }
+    GetExtraBlendSpaceFacingRotation()
+    {
+        return this.Lie?.HasTag(-670273120) || this.ResetExtraBlendSpaceFacingRotation();
+        this.JtE
+    }
+    get QuadrupedControl()
+    {
+        return this.TmE
+    }
+    SetQuadrupedControl(t)
+    {
+        this.TmE !== t && (this.TmE = t, AnimController_1.AnimController.UpdateQuadrupedAnimInfo(this, !0))
     }
 };
 CharacterAnimationComponent.CameraPosition = new UE.FName("CameraPosition");

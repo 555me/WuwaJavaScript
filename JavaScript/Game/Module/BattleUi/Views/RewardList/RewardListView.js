@@ -21,27 +21,27 @@ class RewardListView extends BattleVisibleChildView_1.BattleVisibleChildView
         super(...arguments);
         this.s4e = void 0;
         this.$pt = void 0;
-        this.AcM = void 0;
+        this.xRM = void 0;
         this.Hje = () =>
         {
             this.CollapseToDefault()
         };
-        this.UcM = e =>
+        this.kRM = e =>
         {
             var t = void 0 !== e && this.IsEnable && this.BaseVisible;
-            this.BcM(t), t ? (this.AcM = e; this.xcM()) : this.kcM()
+            this.GRM(t), t ? (this.xRM = e; this.ORM()) : this.qRM()
         };
         this.AIf = (e, t) =>
         {
-            "Show" === e && "NumChange" === t && this.kcM(this.AcM)
+            "Show" === e && "NumChange" === t && this.qRM(this.xRM)
         };
-        this.GcM = e =>
+        this.FRM = e =>
         {
-            "Show" === e ? void 0 !== this.AcM && this.OcM() : "Hide" === e && this.CollapseToDefault()
+            "Show" === e ? void 0 !== this.xRM && this.NRM() : "Hide" === e && this.CollapseToDefault()
         };
-        this.qcM = e =>
+        this.VRM = e =>
         {
-            1 !== e ? this.OcM() : (this.AcM = void 0; this.xcM())
+            1 !== e ? this.NRM() : (this.xRM = void 0; this.ORM())
         }
     }
     Initialize()
@@ -50,7 +50,7 @@ class RewardListView extends BattleVisibleChildView_1.BattleVisibleChildView
         this.InitChildType(4);
         this.SetVisible(1, !1);
         this.$pt = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem);
-        this.$pt.BindSequenceCloseEvent(this.GcM);
+        this.$pt.BindSequenceCloseEvent(this.FRM);
         this.Ore()
     }
     async InitializeAsync()
@@ -70,7 +70,7 @@ class RewardListView extends BattleVisibleChildView_1.BattleVisibleChildView
     {
         this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UIItem], [2, UE.UIVerticalLayout], [3, UE.UIItem]];
         this.BtnBindInfo = [[0;
-this.qcM]]
+this.VRM]]
     }
     ShowBattleVisibleChildView(e = !1)
     {
@@ -83,11 +83,11 @@ this.qcM]]
     }
     CollapseToDefault()
     {
-        this.AcM = void 0;
-        this.FcM();
-        this.NcM();
-        this.kcM();
-        this.BcM()
+        this.xRM = void 0;
+        this.HRM();
+        this.jRM();
+        this.qRM();
+        this.GRM()
     }
     OnHideBattleChildView()
     {
@@ -95,51 +95,51 @@ this.qcM]]
     }
     Ore()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnTreasureChestCountChanged; this.UcM), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ChangeArea; this.Hje);
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnTreasureChestCountChanged; this.kRM), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ChangeArea; this.Hje);
         this.GetItem(1)?.GetOwner()?.OnSequencePlayEvent.Bind(this.AIf)
     }
     kre()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnTreasureChestCountChanged; this.UcM), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ChangeArea; this.Hje);
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnTreasureChestCountChanged; this.kRM), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ChangeArea; this.Hje);
         this.GetItem(1)?.GetOwner()?.OnSequencePlayEvent.Unbind()
     }
-    kcM(i)
+    qRM(i)
     {
         const s = ModelManager_1.ModelManager.MapModel.GetCurTreasureChestCountList();
-        this.s4e?.RefreshByData(s.map((e, t) => new TreasureChestRowData(e; t === s.length - 1; e._uS === i)))
+        this.s4e?.RefreshByData(s.map((e, t) => new TreasureChestRowData(e; t === s.length - 1; e.igS === i)))
     }
-    BcM(e = !1)
+    GRM(e = !1)
     {
         var t = ModelManager_1.ModelManager.MapModel.GetCurTreasureChestCountList();
-        i = t.some(e => e.uuS < e.dvs);
+        i = t.some(e => e.rgS < e.dvs);
         this.SetVisible(1, 0 < t.length && (e || i))
     }
-    xcM()
+    ORM()
     {
-        this.FcM();
-        this.VcM();
+        this.HRM();
+        this.$RM();
         this.$pt?.PlayLevelSequenceByName("Show")
     }
-    OcM()
+    NRM()
     {
-        this.FcM();
+        this.HRM();
         this.$pt?.PlayLevelSequenceByName("Hide")
     }
-    FcM()
+    HRM()
     {
-        this.HcM("Show");
-        this.HcM("Hide")
+        this.WRM("Show");
+        this.WRM("Hide")
     }
-    HcM(e)
+    WRM(e)
     {
         this.$pt?.IsPlayingSequence(e) && this.$pt.StopSequenceByKey(e)
     }
-    VcM()
+    $RM()
     {
         this.GetItem(1)?.SetUIActive(!0);
         this.EUt(1)
     }
-    NcM()
+    jRM()
     {
         this.GetItem(1)?.SetUIActive(!1);
         this.EUt(0)
@@ -170,8 +170,8 @@ class TreasureChestCountItem extends GridProxyAbstract_1.GridProxyAbstract
     Refresh(e, t, i)
     {
         var s = this.GetSprite(0);
-        h = MapDefine_1.treasureChestIconResourceId.get(e.Count._uS);
-        h = (s && h && this.SetSpriteByPath(ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(h), s, !1); this.GetText(1)?.SetText(e.Count.uuS + "/" + e.Count.dvs); this.GetSprite(2)?.SetUIActive(!e.IsLast); this.GetUiNiagara(3));
+        h = MapDefine_1.treasureChestIconResourceId.get(e.Count.igS);
+        h = (s && h && this.SetSpriteByPath(ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(h), s, !1); this.GetText(1)?.SetText(e.Count.rgS + "/" + e.Count.dvs); this.GetSprite(2)?.SetUIActive(!e.IsLast); this.GetUiNiagara(3));
         h?.SetUIActive(e.Gained), e.Gained && h?.ActivateSystem(!0)
     }
 }

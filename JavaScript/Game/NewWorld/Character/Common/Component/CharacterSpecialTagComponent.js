@@ -122,7 +122,7 @@ let CharacterSpecialTagComponent = class CharacterSpecialTagComponent extends En
     }
     OnStart()
     {
-        return this.Lie = this.Entity.GetComponent(227), !0
+        return this.Lie = this.Entity.GetComponent(229), !0
     }
     OnTick(t)
     {
@@ -151,6 +151,6 @@ let CharacterSpecialTagComponent = class CharacterSpecialTagComponent extends En
         this.Vsg.has(t) && (this.Vsg.get(t).Clear(); this.Vsg.delete(t))
     }
 };
-CharacterSpecialTagComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(228)], CharacterSpecialTagComponent);
+CharacterSpecialTagComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(230)], CharacterSpecialTagComponent);
 exports.CharacterSpecialTagComponent = CharacterSpecialTagComponent;
 //# sourceMappingURL=CharacterSpecialTagComponent.js.map

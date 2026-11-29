@@ -105,10 +105,10 @@ let SceneItemJigsawItemComponent = SceneItemJigsawItemComponent_1 = class SceneI
     }
     OnStart()
     {
-        return this.Hte = this.Entity.GetComponent(224);
+        return this.Hte = this.Entity.GetComponent(226);
         this.CreatureDataComp = this.Entity.GetComponent(0);
         this.fcn = this.Entity.GetComponent(178);
-        this.Lie = this.Entity.GetComponent(218);
+        this.Lie = this.Entity.GetComponent(220);
         this.Lie?.AddTagAddOrRemoveListener(793256493; this.gIe);
         this.Lie?.AddTagAddOrRemoveListener(741712776; this.gIe);
         this.Lie?.AddTagAddOrRemoveListener(1488947861; this.gIe), !0

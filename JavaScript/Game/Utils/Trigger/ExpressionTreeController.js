@@ -16,21 +16,22 @@ class ExpressionTreeController extends ControllerBase_1.ControllerBase
         var r = ModelManager_1.ModelManager.ExpressionModel?.Get(e.Id);
         return r || ((r = new ExpressionTree_1.ExpressionTree).Parse("结算" + e.Id, e.Condition, e.ConstVariables), ModelManager_1.ModelManager.ExpressionModel?.Add(e.Id, r), r)
     }
-    static DoDamageExpression(e, r, t)
+    static DoDamageExpression(e, r, a)
     {
+        CombatLog_1.CombatLog.Debug("Damage", a, "执行结算表达式", ["结算id", r.Id], ["formula", r.Condition], ["Attacker", a.Id]);
         this.GMm.Start();
         r = this.GetDamageExpression(r);
         this.GMm.Stop();
         this.FMm.Start(), r.Evaluate(e,
         {
-            Attacker: t
+            Attacker: a
         });
         this.FMm.Stop()
     }
-    static GetEffectDamageId(e, t)
+    static GetEffectDamageId(e, a)
     {
-        var a = ModelManager_1.ModelManager.DamageModel?.GetDamageConfigById(e);
-        if (a?.Condition)
+        var t = ModelManager_1.ModelManager.DamageModel?.GetDamageConfigById(e);
+        if (t?.Condition)
         {
             let r = 0;
             return ExpressionTreeController.DoDamageExpression(
@@ -40,7 +41,7 @@ class ExpressionTreeController extends ControllerBase_1.ControllerBase
                 {
                     r = e
                 }
-            }, a, t), r
+            }, t, a), CombatLog_1.CombatLog.Debug("Damage", a, "结算替换", ["原结算id", e], ["replaceDamageId", r]), r
         }
         return e
     }

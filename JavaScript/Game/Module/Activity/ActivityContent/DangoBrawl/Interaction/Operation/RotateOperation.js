@@ -38,35 +38,35 @@ class RollbackOnCancelAdapter
 {
     constructor(a, t)
     {
-        this.l7S = void 0;
-        this._7S = void 0;
-        this.l7S = a;
-        this._7S = t
+        this.diM = void 0;
+        this.miM = void 0;
+        this.diM = a;
+        this.miM = t
     }
     get Kind()
     {
-        return this.l7S.Kind
+        return this.diM.Kind
     }
     async Build(a)
     {
-        return this.l7S.Build(a)
+        return this.diM.Build(a)
     }
     async Commit(a, t, o; e = void 0)
     {
-        return this.l7S.Commit(a, t, o, e)
+        return this.diM.Commit(a, t, o, e)
     }
     Cancel(a, t)
     {
-        this._7S();
-        this.l7S.Cancel(a, t)
+        this.miM();
+        this.diM.Cancel(a, t)
     }
     ApplyLocal(a, t, o)
     {
-        return this.l7S.ApplyLocal(a, t, o)
+        return this.diM.ApplyLocal(a, t, o)
     }
     BuildServerOpInfo(a, t)
     {
-        return this.l7S.BuildServerOpInfo(a, t)
+        return this.diM.BuildServerOpInfo(a, t)
     }
 }
 exports.RollbackOnCancelAdapter = RollbackOnCancelAdapter;
@@ -127,13 +127,13 @@ class RotateOperation
     }
     static lZo(a)
     {
-        return `[Rotate.${a}]#` + RotateOperation.u7S
+        return `[Rotate.${a}]#` + RotateOperation.giM
     }
     static async vYl(a)
     {
-        return ++RotateOperation.u7S, void 0 === RotateOperation.wTv ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("DangoBrawl", 109, `[Rotate.Dispatch]#${RotateOperation.u7S} TouchController 为空 uid=` + a), !1) : (AudioSystem_1.AudioSystem.PostEvent(DangoBrawlDefine_1.DangoBrawlAudioEvent.BackpackItemRotate); RotateOperation.wTv.DraggingUid === a ? RotateOperation.c7S(a, RotateOperation.wTv) : RotateOperation.wTv.GetInteractionFsm().IsSticky() && RotateOperation.wTv.FsmSourceUid === a ? (RotateOperation.wTv.RotateSticky(), !0) : RotateOperation.wTv.IsFsmBlocking && RotateOperation.wTv.FsmSourceUid === a ? RotateOperation.wTv.FsmPayLoadSource === DangoBrawlDefine_1.EDragSourceKind.Bag ? RotateOperation.d7S(a, RotateOperation.wTv) : RotateOperation.m7S(RotateOperation.wTv) : RotateOperation.g7S(a, RotateOperation.wTv))
+        return ++RotateOperation.giM, void 0 === RotateOperation.wTv ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("DangoBrawl", 109, `[Rotate.Dispatch]#${RotateOperation.giM} TouchController 为空 uid=` + a), !1) : (AudioSystem_1.AudioSystem.PostEvent(DangoBrawlDefine_1.DangoBrawlAudioEvent.BackpackItemRotate); RotateOperation.wTv.DraggingUid === a ? RotateOperation.fiM(a, RotateOperation.wTv) : RotateOperation.wTv.GetInteractionFsm().IsSticky() && RotateOperation.wTv.FsmSourceUid === a ? (RotateOperation.wTv.RotateSticky(), !0) : RotateOperation.wTv.IsFsmBlocking && RotateOperation.wTv.FsmSourceUid === a ? RotateOperation.wTv.FsmPayLoadSource === DangoBrawlDefine_1.EDragSourceKind.Bag ? RotateOperation.CiM(a, RotateOperation.wTv) : RotateOperation.piM(RotateOperation.wTv) : RotateOperation.viM(a, RotateOperation.wTv))
     }
-    static async c7S(a, t)
+    static async fiM(a, t)
     {
         var o = t.DraggingVisual;
         if (void 0 === o) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("DangoBrawl", 109, RotateOperation.lZo(DangoBrawlDefine_1.EDragSourceKind.Bag) + " DraggingVisual 为空 uid=" + a), !1;
@@ -171,7 +171,7 @@ class RotateOperation
                     })))
                 }
             }
-            RotateOperation.f7S(i, l, o), RotateOperation.C7S(l, o)
+            RotateOperation.yiM(i, l, o), RotateOperation.SiM(l, o)
         }
         else
         {
@@ -180,7 +180,7 @@ class RotateOperation
         }
         return t.RotateDrag(), Promise.resolve(!1)
     }
-    static async g7S(a, t)
+    static async viM(a, t)
     {
         var o = RotateOperation.lZo(DangoBrawlDefine_1.EDragSourceKind.Bag);
         e = t.Data.BagpackData;
@@ -202,12 +202,12 @@ class RotateOperation
                         var l, g;
                         n = n.Visual;
                         s = r.MyLastAnchor;
-                        r = RotateOperation.p7S(r, n, r.MyRotation);
-                        if (RotateOperation.f7S(r.ToRotate, r.Snapshots, n), RotateOperation.C7S(r.Snapshots, n), RotateOperation.v7S(n, r.NewLeftTop), DangoBrawlPlaceUtil_1.DangoBrawlPlaceUtil.EvaluateMode(e, n, r.NewLeftTop, r.ToRotate) === DangoBrawlPlaceUtil_1.EDangoBrawlPlaceMode.Direct) return t.GetHighlight().Clear(), (g = (l = await t.TryCommit(i, n, r.Target, s)) === DangoBrawlDefine_1.EPlaceResult.Success) || Log_1.Log.CheckWarn() && Log_1.Log.Warn("DangoBrawl", 109, o + ` Commit 失败 uid=${a} result=` + l), g;
+                        r = RotateOperation.MiM(r, n, r.MyRotation);
+                        if (RotateOperation.yiM(r.ToRotate, r.Snapshots, n), RotateOperation.SiM(r.Snapshots, n), RotateOperation.EiM(n, r.NewLeftTop), DangoBrawlPlaceUtil_1.DangoBrawlPlaceUtil.EvaluateMode(e, n, r.NewLeftTop, r.ToRotate) === DangoBrawlPlaceUtil_1.EDangoBrawlPlaceMode.Direct) return t.GetHighlight().Clear(), (g = (l = await t.TryCommit(i, n, r.Target, s)) === DangoBrawlDefine_1.EPlaceResult.Success) || Log_1.Log.CheckWarn() && Log_1.Log.Warn("DangoBrawl", 109, o + ` Commit 失败 uid=${a} result=` + l), g;
                         for (const c of r.Snapshots) e.RemoveItemData(c.Item.MyUid, !1);
                         for (const _ of r.Snapshots) _.Item.MyRotation = _.NewRotate;
                         _.Item.MyLeftTopPos = _.NewPos;
-                        o = RotateOperation.y7S(i, r.Snapshots);
+                        o = RotateOperation.IiM(i, r.Snapshots);
                         t.GetInteractionFsm().EnterHolding(o, n, s, r.Target, n.DraggableItem);
                         t.GetHighlight().Update(n, r.Target)
                     }
@@ -216,7 +216,7 @@ class RotateOperation
         }
         return !1
     }
-    static async d7S(a, t)
+    static async CiM(a, t)
     {
         var o = RotateOperation.lZo(DangoBrawlDefine_1.EDragSourceKind.Bag);
         e = t.GetInteractionFsm();
@@ -232,13 +232,13 @@ class RotateOperation
                 if (void 0 === n) Log_1.Log.CheckWarn() && Log_1.Log.Warn("DangoBrawl", 109, o + " Holding BagpackData 为空 uid=" + a);
                 else
                 {
-                    RotateOperation.S7S(r, n);
-                    i = RotateOperation.p7S(i, r.Visual, i.MyRotation);
-                    if (RotateOperation.f7S(i.ToRotate, i.Snapshots, r.Visual), RotateOperation.C7S(i.Snapshots, r.Visual), RotateOperation.v7S(r.Visual, i.NewLeftTop), DangoBrawlPlaceUtil_1.DangoBrawlPlaceUtil.EvaluateMode(n, r.Visual, i.NewLeftTop, i.ToRotate) === DangoBrawlPlaceUtil_1.EDangoBrawlPlaceMode.Direct)
-                        if (RotateOperation.M7S(n, i.Snapshots))
+                    RotateOperation.TiM(r, n);
+                    i = RotateOperation.MiM(i, r.Visual, i.MyRotation);
+                    if (RotateOperation.yiM(i.ToRotate, i.Snapshots, r.Visual), RotateOperation.SiM(i.Snapshots, r.Visual), RotateOperation.EiM(r.Visual, i.NewLeftTop), DangoBrawlPlaceUtil_1.DangoBrawlPlaceUtil.EvaluateMode(n, r.Visual, i.NewLeftTop, i.ToRotate) === DangoBrawlPlaceUtil_1.EDangoBrawlPlaceMode.Direct)
+                        if (RotateOperation.RiM(n, i.Snapshots))
                         {
                             e = e.ExitBlocking();
-                            if (void 0 !== e) return RotateOperation.E7S(t, e, i.Target, o);
+                            if (void 0 !== e) return RotateOperation.wiM(t, e, i.Target, o);
                             Log_1.Log.CheckWarn() && Log_1.Log.Warn("DangoBrawl", 109, o + " Holding ExitBlocking 失败 uid=" + a);
                             for (const l of i.Snapshots) n.RemoveItemData(l.Item.MyUid, !1)
                         }
@@ -259,11 +259,11 @@ class RotateOperation
         }
         return !1
     }
-    static async m7S(a)
+    static async piM(a)
     {
         var t = a.GetInteractionFsm();
         o = t.GetPayLoad();
-        if (void 0 === o || void 0 === o.LastTarget?.Bag) Log_1.Log.CheckWarn() && Log_1.Log.Warn("DangoBrawl", 109, `[Rotate.NonBag]#${RotateOperation.u7S} 早返回: entry=${void 0!==o} lastTarget=${void 0!==o?.LastTarget} bagNull=${void 0===o?.LastTarget?.Bag} uid=` + o?.Visual?.SourceUid);
+        if (void 0 === o || void 0 === o.LastTarget?.Bag) Log_1.Log.CheckWarn() && Log_1.Log.Warn("DangoBrawl", 109, `[Rotate.NonBag]#${RotateOperation.giM} 早返回: entry=${void 0!==o} lastTarget=${void 0!==o?.LastTarget} bagNull=${void 0===o?.LastTarget?.Bag} uid=` + o?.Visual?.SourceUid);
         else
         {
             var e = RotateOperation.lZo(o.Visual.Source);
@@ -277,20 +277,20 @@ class RotateOperation
                 l = DangoBrawlUtil_1.DangoBrawlUtil.GetRotatedLeftTopPos(l, i, n, r);
                 i = o.LastTarget.Bag;
                 r = (i.Rotate = n; i.LeftTopPos = l; o.LastTarget.Bag = i; o.Visual.Rotate = n, o.Visual.DraggableItem?.MyItemData instanceof DangoBrawlBackpackItemData_1.DangoBrawlBackpackItemData ? o.Visual.DraggableItem?.MyItemData : void 0);
-                i = (r instanceof DangoBrawlBackpackItemData_1.DangoBrawlBackpackItemData && (r.MyRotation = n), o.Visual.DraggableItem?.SetDraggableRotation(n), RotateOperation.v7S(o.Visual, l), a.Data.BagpackData);
-                if (void 0 !== i && DangoBrawlPlaceUtil_1.DangoBrawlPlaceUtil.EvaluateMode(i, o.Visual, l, n) === DangoBrawlPlaceUtil_1.EDangoBrawlPlaceMode.Direct) return r = o.LastTarget, void 0 === (i = t.ExitBlocking()) ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("DangoBrawl", 109, e + " ExitBlocking 失败 uid=" + o.Visual.SourceUid); a.GetHighlight().Update(o.Visual, o.LastTarget), !1) : RotateOperation.E7S(a, i, r, e);
+                i = (r instanceof DangoBrawlBackpackItemData_1.DangoBrawlBackpackItemData && (r.MyRotation = n), o.Visual.DraggableItem?.SetDraggableRotation(n), RotateOperation.EiM(o.Visual, l), a.Data.BagpackData);
+                if (void 0 !== i && DangoBrawlPlaceUtil_1.DangoBrawlPlaceUtil.EvaluateMode(i, o.Visual, l, n) === DangoBrawlPlaceUtil_1.EDangoBrawlPlaceMode.Direct) return r = o.LastTarget, void 0 === (i = t.ExitBlocking()) ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("DangoBrawl", 109, e + " ExitBlocking 失败 uid=" + o.Visual.SourceUid); a.GetHighlight().Update(o.Visual, o.LastTarget), !1) : RotateOperation.wiM(a, i, r, e);
                 a.GetHighlight().Update(o.Visual, o.LastTarget)
             }
         }
         return !1
     }
-    static async E7S(a, t, o, e)
+    static async wiM(a, t, o, e)
     {
         var o = await a.TryCommit(t.Adapter, t.Visual, o, t.LastSucAnchor);
         r = o === DangoBrawlDefine_1.EPlaceResult.Success;
         return r || Log_1.Log.CheckWarn() && Log_1.Log.Warn("DangoBrawl", 109, `${e} Commit 失败 uid=${t.Visual.SourceUid} result=` + o), a.ReleaseHoldingSourceView(t.SourceView), r
     }
-    static p7S(a, t, o)
+    static MiM(a, t, o)
     {
         var e = DangoBrawlUtil_1.DangoBrawlUtil.NextRotate(o);
         r = DangoBrawlUtil_1.DangoBrawlUtil.GetRotatedLeftTopPos(a.MyLeftTopPos, o, e, a.MyConfigId);
@@ -331,7 +331,7 @@ class RotateOperation
         });
         return new RotatePlan(e, r, i, t)
     }
-    static f7S(a, t, o)
+    static yiM(a, t, o)
     {
         o.Rotate = a, o.DraggableItem?.SetDraggableRotation(a);
         for (let a = 1; a < t.length; a++)
@@ -345,7 +345,7 @@ class RotateOperation
                 }
         }
     }
-    static C7S(t, o)
+    static SiM(t, o)
     {
         if (!(t.length <= 1))
         {
@@ -363,14 +363,14 @@ class RotateOperation
             }
         }
     }
-    static v7S(a, t)
+    static EiM(a, t)
     {
         var o, e, r;
         i = (RotateOperation.wTv?.GetBagDropZoneExtra())?.GetGridContainer();
         n = a.DraggableItem?.GetDraggableRootItem();
         void 0 !== i && i.IsValid() && void 0 !== n && n.IsValid() ? (o = DangoBrawlDefine_1.DangoBrawlConst.GridSize; o = DangoBrawlUtil_1.DangoBrawlUtil.PanelPosToLguiTopLeft(i, o, t); t = n.GetWidth(); e = n.GetHeight(); r = a.DragAnchorOffset, a.MoveTo(new UE.Vector2D(o.X + .5 * t + r.X, o.Y - .5 * e - r.Y))) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("DangoBrawl", 109, `${RotateOperation.lZo(a.Source)} 视觉对齐失败 uid=${a.SourceUid} container=${void 0===i?"null":"ok"} root=` + (void 0 === n ? "null" : "ok"))
     }
-    static S7S(a, t)
+    static TiM(a, t)
     {
         var o = a.LastTarget?.Bag;
         if (void 0 !== o)
@@ -419,11 +419,11 @@ class RotateOperation
                         NewRotate: c.MyRotation
                     })), t.RemoveItemData(D, !1); c.MyLeftTopPos = _)
                 }
-                a.Adapter = RotateOperation.y7S(a.Adapter, s)
+                a.Adapter = RotateOperation.IiM(a.Adapter, s)
             }
         }
     }
-    static y7S(a, o)
+    static IiM(a, o)
     {
         return new RollbackOnCancelAdapter(a, () =>
         {
@@ -436,7 +436,7 @@ class RotateOperation
             }
         })
     }
-    static M7S(a, t)
+    static RiM(a, t)
     {
         var o = [];
         for (const n of t)
@@ -460,5 +460,5 @@ class RotateOperation
         }
         return !0
     }
-}(exports.RotateOperation = RotateOperation).u7S = 0;
+}(exports.RotateOperation = RotateOperation).giM = 0;
 //# sourceMappingURL=RotateOperation.js.map

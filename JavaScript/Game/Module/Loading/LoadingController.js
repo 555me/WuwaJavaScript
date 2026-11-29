@@ -36,11 +36,11 @@ class LoadingController extends UiControllerBase_1.UiControllerBase
     }
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(113, LoadingController.Svi), Net_1.Net.Register(28553, LoadingController.k9M)
+        Net_1.Net.Register(113, LoadingController.Svi), Net_1.Net.Register(21195, LoadingController.SuE)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(113), Net_1.Net.UnRegister(28553)
+        Net_1.Net.UnRegister(113), Net_1.Net.UnRegister(21195)
     }
     static OnAddEvents()
     {
@@ -152,7 +152,7 @@ class LoadingController extends UiControllerBase_1.UiControllerBase
     static async RequestLoadingConfigAsync()
     {
         var e = new Protocol_1.Aki.Protocol.oqc;
-        e = await Net_1.Net.CallAsync(15203, e, 3e3);
+        e = await Net_1.Net.CallAsync(24984, e, 3e3);
         return e ? (ModelManager_1.ModelManager.LoadingModel?.SetLoadingConfig(e.sqc), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Loading", 64, "RequestLoadingConfigAsync无有效返回"), !1)
     }
 }
@@ -160,11 +160,11 @@ exports.LoadingController = LoadingController, (_a = LoadingController).Svi = e 
 {
     EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnLoadingNetDataDone)
 };
-LoadingController.k9M = e =>
+LoadingController.SuE = e =>
 {
-    ModelManager_1.ModelManager.LoginModel.ServerUniverseEditorVersion = e.zNM;
+    ModelManager_1.ModelManager.LoginModel.ServerUniverseEditorVersion = e.otE;
     var o = BaseConfigController_1.BaseConfigController.GetConfigVersion("UniverseEditorVersion");
-    LoginModel_1.LoginModel.IsConfigVersionMismatch(o, e.zNM) && Log_1.Log.CheckError() && Log_1.Log.Error("Login", 120, "客户端与服务端配置版本不一致", ["ClientUniverseEditor", o], ["ServerUniverseEditor", e.zNM])
+    LoginModel_1.LoginModel.IsConfigVersionMismatch(o, e.otE) && Log_1.Log.CheckError() && Log_1.Log.Error("Login", 120, "客户端与服务端配置版本不一致", ["ClientUniverseEditor", o], ["ServerUniverseEditor", e.otE])
 };
 LoadingController.nye = () =>
 {

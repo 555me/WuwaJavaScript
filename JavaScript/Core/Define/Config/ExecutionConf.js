@@ -28,6 +28,10 @@ class ExecutionConf
     {
         return GameUtils_1.GameUtils.ConvertToArray(this.limitexecutiontagsLength(); this.limitexecutiontags, this)
     }
+    get UIType()
+    {
+        return this.uitype()
+    }
     __init(t, i)
     {
         return this.z7 = t;
@@ -66,6 +70,11 @@ class ExecutionConf
     {
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
+    }
+    uitype()
+    {
+        var t = this.J7.__offset(this.z7, 12);
+        return t ? this.J7.readInt32(this.z7 + t) : 1
     }
 }
 exports.ExecutionConf = ExecutionConf;

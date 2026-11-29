@@ -194,7 +194,7 @@ this.BulletInfo.BulletRowName]); l.Y = 90), i ? BulletCollisionUtil_1.BulletColl
     {
         var t;
         i = BulletPatternComponent_1.BulletPatternComponent.GetKuroFastCollisionAlgorithm();
-        i && this.BulletInfo.AttackerHandle?.EntityType === Protocol_1.Aki.Protocol.kks.zAS && this.BulletInfo.BulletDataMain.Logic.CanCounterAttack && ((t = new BulletKuroFastCollisionInfo_1.BulletKuroFastCollisionInfo).RegisterCollision(this.BulletInfo, i), (this.BulletInfo.KuroFastCollisionInfo = t).WorldBulletComponent) && ((i = this.BulletInfo.CollisionInfo).ActiveDelayMs <= 0 && i.ActiveLengthMs <= 0 ? t.SetWorldBulletComponentEnable(!0) : ControllerHolder_1.ControllerHolder.BulletController.AddSimpleAction(this.BulletInfo, 19))
+        i && this.BulletInfo.AttackerHandle?.EntityType === Protocol_1.Aki.Protocol.kks.X4S && this.BulletInfo.BulletDataMain.Logic.CanCounterAttack && ((t = new BulletKuroFastCollisionInfo_1.BulletKuroFastCollisionInfo).RegisterCollision(this.BulletInfo, i), (this.BulletInfo.KuroFastCollisionInfo = t).WorldBulletComponent) && ((i = this.BulletInfo.CollisionInfo).ActiveDelayMs <= 0 && i.ActiveLengthMs <= 0 ? t.SetWorldBulletComponentEnable(!0) : ControllerHolder_1.ControllerHolder.BulletController.AddSimpleAction(this.BulletInfo, 19))
     }
     SetCollisionIgnoreChannels(t)
     {

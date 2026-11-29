@@ -35,18 +35,18 @@ class PhotoRightPanel extends UiPanelBase_1.UiPanelBase
     {
         super(...arguments);
         this.yil = void 0;
-        this.pCM = !1;
-        this.vCM = e =>
+        this.IDM = !1;
+        this.TDM = e =>
         {
-            var e = this.yCM(e);
+            var e = this.RDM(e);
             t = this.ldy();
             t && (t.VirtualCamera.Fov = e);
-            this.SCM(e)
+            this.wDM(e)
         };
-        this.MCM = () =>
+        this.LDM = () =>
         {
             this.yil.FovInputValue = 0, ControllerHolder_1.ControllerHolder.InputDistributeController.InputAxis(InputMappingsDefine_1.axisMappings.PhotoFov, 0);
-            this.SCM(this.ldy()?.VirtualCamera.Fov ?? 0)
+            this.wDM(this.ldy()?.VirtualCamera.Fov ?? 0)
         };
         this._dy = () =>
         {
@@ -57,9 +57,9 @@ class PhotoRightPanel extends UiPanelBase_1.UiPanelBase
         {
             for (const e of this.yil.OnRequestClose) e()
         };
-        this.RCM = () =>
+        this.ADM = () =>
         {
-            this.pCM || this.yil.IsSwitchingMode || (this.pCM = !0; this.wCM())
+            this.IDM || this.yil.IsSwitchingMode || (this.IDM = !0; this.UDM())
         };
         this.jtu = () =>
         {
@@ -67,52 +67,52 @@ class PhotoRightPanel extends UiPanelBase_1.UiPanelBase
             this.udy();
             for (const e of this.yil.OnCameraReset) e()
         };
-        this.LCM = () =>
+        this.BDM = () =>
         {
             for (const e of this.yil.OnRequestHideUi) e()
         };
-        this.PCM = e =>
+        this.xDM = e =>
         {
-            this.bCM(e, 0)
+            this.kDM(e, 0)
         };
-        this.DCM = e =>
+        this.GDM = e =>
         {
-            1 !== e || ModelManager_1.ModelManager.FunctionModel.IsOpen(10160) ? this.bCM(e, 1) : (ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("ConditionGroup_13000273_Description"); this.cdy(this.yil.CurrentMode))
+            1 !== e || ModelManager_1.ModelManager.FunctionModel.IsOpen(10160) ? this.kDM(e, 1) : (ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("ConditionGroup_13000273_Description"); this.cdy(this.yil.CurrentMode))
         };
-        this.ACM = e =>
+        this.ODM = e =>
         {
-            this.bCM(e, 2)
+            this.kDM(e, 2)
         };
-        this.UCM = e =>
+        this.qDM = e =>
         {
-            this.BCM(1 === e ? 3 : 0)
+            this.FDM(1 === e ? 3 : 0)
         }
     }
     OnRegisterComponent()
     {
         this.ComponentRegisterInfos = [[0, UE.UISliderComponent], [1, UE.UIText], [2, UE.UIButtonComponent], [3, UE.UIButtonComponent], [4, UE.UIExtendToggle], [5, UE.UIExtendToggle], [6, UE.UIButtonComponent], [7, UE.UIButtonComponent], [8, UE.UIButtonComponent], [9, UE.UIButtonComponent], [10, UE.UIExtendToggle], [11, UE.UIExtendToggle], [12, UE.UIExtendToggle], [13, UE.UIItem], [14, UE.UIItem]];
         this.BtnBindInfo = [[4;
-this.UCM], [10;
-this.PCM], [11;
-this.DCM], [12;
-this.ACM], [8;
+this.qDM], [10;
+this.xDM], [11;
+this.GDM], [12;
+this.ODM], [8;
 this.lPe], [9;
-this.RCM], [6;
+this.ADM], [6;
 this.jtu], [7;
-this.LCM]]
+this.BDM]]
     }
     OnStart()
     {
         this.GetExtendToggle(10).bLockStateOnSelect = !0;
         this.GetExtendToggle(11).bLockStateOnSelect = !0;
         this.GetExtendToggle(12).bLockStateOnSelect = !0;
-        this.GetSlider(0).OnValueChangeCb.Bind(this.vCM);
+        this.GetSlider(0).OnValueChangeCb.Bind(this.TDM);
         this.GetButton(2).OnPointDownCallBack.Bind(() => this.yil.FovInputValue = FOV_AXIS_VALUE);
-        this.GetButton(2).OnPointUpCallBack.Bind(this.MCM);
-        this.GetButton(2).OnPointCancelCallBack.Bind(this.MCM);
+        this.GetButton(2).OnPointUpCallBack.Bind(this.LDM);
+        this.GetButton(2).OnPointCancelCallBack.Bind(this.LDM);
         this.GetButton(3).OnPointDownCallBack.Bind(() => this.yil.FovInputValue = -FOV_AXIS_VALUE);
-        this.GetButton(3).OnPointUpCallBack.Bind(this.MCM);
-        this.GetButton(3).OnPointCancelCallBack.Bind(this.MCM);
+        this.GetButton(3).OnPointUpCallBack.Bind(this.LDM);
+        this.GetButton(3).OnPointCancelCallBack.Bind(this.LDM);
         this.ldy()?.SetModeChangedCallback(this._dy);
         this.cdy(this.yil.CurrentMode);
         this.udy()
@@ -122,14 +122,14 @@ this.LCM]]
         var e;
         t = this.ldy();
         i = t?.CurrentConfig;
-        i && ((e = this.GetSlider(0)).SetMinValue(i.CommonConfig.FovRange.X, !1, !1); e.SetMaxValue(i.CommonConfig.FovRange.Y, !1, !1); e.SetValue(this.yCM(t.VirtualCamera.Fov), !1); this.SCM(t.VirtualCamera.Fov))
+        i && ((e = this.GetSlider(0)).SetMinValue(i.CommonConfig.FovRange.X, !1, !1); e.SetMaxValue(i.CommonConfig.FovRange.Y, !1, !1); e.SetValue(this.RDM(t.VirtualCamera.Fov), !1); this.wDM(t.VirtualCamera.Fov))
     }
-    yCM(e)
+    RDM(e)
     {
         var t = this.ldy()?.CurrentConfig?.CommonConfig.FovRange;
         return t ? PhotoCameraUtil_1.PhotoCameraUtil.ReverseFovByRange(e, t.X, t.Y) : e
     }
-    SCM(e)
+    wDM(e)
     {
         this.GetText(1).SetText(Math.round(e).toString())
     }
@@ -160,18 +160,18 @@ this.LCM]]
     {
         var e, t;
         i = this.ldy();
-        i && (i = i.VirtualCamera.Fov; e = this.yCM(i); t = this.GetSlider(0), Math.abs(t.GetValue() - e) < FOV_SYNC_TOLERANCE || (t.SetValue(e, !1); this.SCM(i)))
+        i && (i = i.VirtualCamera.Fov; e = this.RDM(i); t = this.GetSlider(0), Math.abs(t.GetValue() - e) < FOV_SYNC_TOLERANCE || (t.SetValue(e, !1); this.wDM(i)))
     }
-    bCM(e, t)
+    kDM(e, t)
     {
         if (1 !== e) return this.yil.IsSwitchingMode ? void 0 : void this.cdy(this.yil.CurrentMode);
-        this.BCM(t)
+        this.FDM(t)
     }
-    BCM(e)
+    FDM(e)
     {
-        this.xCM(e)
+        this.NDM(e)
     }
-    async xCM(e)
+    async NDM(e)
     {
         if (!this.yil.IsSwitchingMode)
         {
@@ -185,7 +185,7 @@ this.LCM]]
                 else
                 {
                     this.yil.SetSwitchingMode(!0);
-                    this.GNM(!1);
+                    this.NeE(!1);
                     try
                     {
                         UiLayer_1.UiLayer.SetShowMaskLayer(MODE_SWITCH_MASK_TAG, !0);
@@ -194,19 +194,19 @@ this.LCM]]
                         s = this.yil.PlaySwitchModeAnimAsync(e);
                         h = await (1 === e ? PhotoSelfieTeamHelper_1.PhotoSelfieTeamHelper.EnterSelfPortrait() : Promise.resolve(!0));
                         await s;
-                        this.ldy() && (h ? (o = this.GCM(t, i, e), await t.SwitchMode(e, o); 1 === i && 1 !== e && await PhotoSelfieTeamHelper_1.PhotoSelfieTeamHelper.ExitSelfPortrait()) : this.cdy(i), await this.yil.WaitSwitchModeAnimEndAsync(e))
+                        this.ldy() && (h ? (o = this.HDM(t, i, e), await t.SwitchMode(e, o); 1 === i && 1 !== e && await PhotoSelfieTeamHelper_1.PhotoSelfieTeamHelper.ExitSelfPortrait()) : this.cdy(i), await this.yil.WaitSwitchModeAnimEndAsync(e))
                     }
                     finally
                     {
                         UiLayer_1.UiLayer.SetShowMaskLayer(MODE_SWITCH_MASK_TAG, !1);
                         this.yil.SetSwitchingMode(!1);
-                        this.GNM(!0)
+                        this.NeE(!0)
                     }
                 }
             }
         }
     }
-    GNM(e)
+    NeE(e)
     {
         this.GetExtendToggle(10)?.SetSelfInteractive(e);
         this.GetExtendToggle(11)?.SetSelfInteractive(e);
@@ -214,19 +214,19 @@ this.LCM]]
         this.GetExtendToggle(4)?.SetSelfInteractive(e);
         this.GetButton(9)?.SetSelfInteractive(e)
     }
-    GCM(e, t, i)
+    HDM(e, t, i)
     {
-        this.OCM(e);
+        this.jDM(e);
         var r = ControllerHolder_1.ControllerHolder.PhotoSnapshotController.GetSessionSnapshot(ConfigManager_1.ConfigManager.PhotographConfig.GetPhotoModeIdByType(i));
-        return e.SetPendingLens(this.qCM(i) ? void 0 : r?.GetPendingLens());
+        return e.SetPendingLens(this.$DM(i) ? void 0 : r?.GetPendingLens());
         this.cdy(i), ControllerHolder_1.ControllerHolder.PhotographController.ResetUnsupportedFunction(t, i), ControllerHolder_1.ControllerHolder.PhotographController.ApplyModeSetupOptions(i, r?.Options), r?.Apply();
         this.yil.SetMode(i), r?.Template?.TemplateDaPath
     }
-    qCM(e)
+    $DM(e)
     {
         return 3 === e
     }
-    OCM(e)
+    jDM(e)
     {
         var t = e.CurrentMode;
         void 0 === t || e.IsInheritMode || (e = ConfigManager_1.ConfigManager.PhotographConfig.GetPhotoModeIdByType(t), ControllerHolder_1.ControllerHolder.PhotoSnapshotController.GetOrCreateSessionSnapshot(e).Capture())
@@ -234,15 +234,15 @@ this.LCM]]
     cdy(e)
     {
         var t = 0 === e || 3 === e;
-        i = (this.GetExtendToggle(10)?.SetToggleState(this.TCM(t)); this.GetExtendToggle(11)?.SetToggleState(this.TCM(1 === e)); this.GetExtendToggle(12)?.SetToggleState(this.TCM(2 === e)); this.GetExtendToggle(4));
-        i?.SetToggleState(this.TCM(3 === e)), i?.RootUIComp.SetUIActive(t);
+        i = (this.GetExtendToggle(10)?.SetToggleState(this.DDM(t)); this.GetExtendToggle(11)?.SetToggleState(this.DDM(1 === e)); this.GetExtendToggle(12)?.SetToggleState(this.DDM(2 === e)); this.GetExtendToggle(4));
+        i?.SetToggleState(this.DDM(3 === e)), i?.RootUIComp.SetUIActive(t);
         this.GetExtendToggle(5)?.RootUIComp.SetUIActive(!1)
     }
-    TCM(e)
+    DDM(e)
     {
         return e ? 1 : 0
     }
-    async wCM()
+    async UDM()
     {
         let e = void 0;
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhotographViewCaptureMode, !0, !1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPreparePhotoScreenShot, !1);
@@ -258,10 +258,10 @@ this.LCM]]
         finally
         {
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhotographViewCaptureMode, !1, !1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPreparePhotoScreenShot, !0);
-            this.pCM = !1
+            this.IDM = !1
         }
-        Net_1.Net.Send(27304, Protocol_1.Aki.Protocol._Zn.create());
-        this.YwM(), UiManager_1.UiManager.OpenView("PhotoSaveView",
+        Net_1.Net.Send(27667, Protocol_1.Aki.Protocol._Zn.create());
+        this.eVM(), UiManager_1.UiManager.OpenView("PhotoSaveView",
         {
             ScreenShot: !1,
             PrepareFullScreenShot: !0,
@@ -278,27 +278,27 @@ this.LCM]]
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnScreenShotDone)
         })
     }
-    YwM()
+    eVM()
     {
         var e, t, i;
         r = (ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity)?.Entity?.GetComponent(0);
-        r && (e = Global_1.Global.BaseCharacter?.CharacterActorComponent?.ActorLocationProxy) && (t = ModelManager_1.ModelManager.AreaModel?.AreaInfo, (i = new LogReportDefine_1.PhotographTakePhotoLogData).i_area_id = t?.AreaId ?? 0; i.i_father_area_id = t?.Father ?? 0; i.f_pos_x = e.X; i.f_pos_y = e.Y; i.f_pos_z = e.Z; i.i_role_id = r.GetRoleId(); i.i_mode = ConfigManager_1.ConfigManager.PhotographConfig.GetPhotoModeIdByType(this.yil.CurrentMode); i.i_rotate = this.zwM(7); i.i_zoom = this.zwM(3); i.f_radius = ModelManager_1.ModelManager.PhotographModel.GetPhotographOption(5) ?? 0; i.f_focus_distance = ModelManager_1.ModelManager.PhotographModel.GetPhotographOption(4) ?? 0; i.i_line = this.zwM(10); i.i_hide = 0 < this.zwM(0) ? 0 : 1; i.i_face = this.zwM(2); i.i_camera = this.yil.CurrentTemplateId; i.i_action = this.JwM(); i.i_expression = this.yil.CurrentExpressionId; i.i_filter = ModelManager_1.ModelManager.MenuModel.FilterSettingIdCache; i.i_filter_intensity = this.ZwM(i.i_filter); i.i_light = this.yil.CurrentLightId; i.i_light_direction = this.yil.CurrentLightDirection; i.s_time = this.eLM(); i.i_weather = this.yil.CurrentWeatherId; i.i_wind = this.yil.CurrentWindId; i.i_wind_intensity = this.yil.CurrentWindStrength; i.i_vibe = this.yil.CurrentAtmosphereId; i.i_frame = this.yil.CurrentFrameId; i.i_watermark = this.yil.CurrentStickerId, LogReportController_1.LogReportController.LogReport(i))
+        r && (e = Global_1.Global.BaseCharacter?.CharacterActorComponent?.ActorLocationProxy) && (t = ModelManager_1.ModelManager.AreaModel?.AreaInfo, (i = new LogReportDefine_1.PhotographTakePhotoLogData).i_area_id = t?.AreaId ?? 0; i.i_father_area_id = t?.Father ?? 0; i.f_pos_x = e.X; i.f_pos_y = e.Y; i.f_pos_z = e.Z; i.i_role_id = r.GetRoleId(); i.i_mode = ConfigManager_1.ConfigManager.PhotographConfig.GetPhotoModeIdByType(this.yil.CurrentMode); i.i_rotate = this.tVM(7); i.i_zoom = this.tVM(3); i.f_radius = ModelManager_1.ModelManager.PhotographModel.GetPhotographOption(5) ?? 0; i.f_focus_distance = ModelManager_1.ModelManager.PhotographModel.GetPhotographOption(4) ?? 0; i.i_line = this.tVM(10); i.i_hide = 0 < this.tVM(0) ? 0 : 1; i.i_face = this.tVM(2); i.i_camera = this.yil.CurrentTemplateId; i.i_action = this.iVM(); i.i_expression = this.yil.CurrentExpressionId; i.i_filter = ModelManager_1.ModelManager.MenuModel.FilterSettingIdCache; i.i_filter_intensity = this.rVM(i.i_filter); i.i_light = this.yil.CurrentLightId; i.i_light_direction = this.yil.CurrentLightDirection; i.s_time = this.oVM(); i.i_weather = this.yil.CurrentWeatherId; i.i_wind = this.yil.CurrentWindId; i.i_wind_intensity = this.yil.CurrentWindStrength; i.i_vibe = this.yil.CurrentAtmosphereId; i.i_frame = this.yil.CurrentFrameId; i.i_watermark = this.yil.CurrentStickerId, LogReportController_1.LogReportController.LogReport(i))
     }
-    JwM()
+    iVM()
     {
         var e = ConfigManager_1.ConfigManager.PhotographConfig.GetPhotoModeConfigByType(this.yil.CurrentMode);
         return e ? 2 === e.MotionSelectMode ? this.yil.CurrentSelfieMotionId : ModelManager_1.ModelManager.PhotographModel.MontageId : 0
     }
-    zwM(e)
+    tVM(e)
     {
         return Math.trunc(ModelManager_1.ModelManager.PhotographModel.GetPhotographOption(e) ?? 0)
     }
-    ZwM(e)
+    rVM(e)
     {
         e = ModelManager_1.ModelManager.MenuModel.FilterSettingValuesCache.get(e);
         return !e || e.length <= 2 ? 0 : Math.round(100 * e[2])
     }
-    eLM()
+    oVM()
     {
         var e = ModelManager_1.ModelManager.TimeOfDayModel.GameTime.Second;
         return Math.floor(TimeOfDayModel_1.TodDayTime.ConvertToHour(e)).toString().padStart(2, "0") + ":00"

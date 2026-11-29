@@ -5,7 +5,7 @@ Object.defineProperty(exports, "__esModule",
 });
 exports.getWorkspaceBranch = exports.setWorkspaceBranch = exports.RUNTIME = void 0;
 exports.RUNTIME = "aki";
-let workspaceBranch = "branch_3.8";
+let workspaceBranch = "branch_4.0";
 
 function setWorkspaceBranch(e)
 {

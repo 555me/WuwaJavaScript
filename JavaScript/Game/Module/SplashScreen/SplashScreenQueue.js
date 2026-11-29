@@ -28,9 +28,14 @@ class SplashScreenQueue
         if (this.IsSplashScreenTaskRunning()) Log_1.Log.CheckInfo() && Log_1.Log.Info("SplashScreenTask", 72, "有其他开屏任务正在进行中");
         else if (this.TaskQueue && 0 !== this.TaskQueue.length)
         {
+            if (Macro_1.NOT_SHIPPING_ENVIRONMENT && ModelManager_1.ModelManager.SundryModel.IsBlockTips)
+            {
+                var s = this.TaskQueue[0];
+                if (0 === s.Type) return void(Log_1.Log.CheckDebug() && Log_1.Log.Debug("SplashScreenTask", 72, "配置开屏任务被屏蔽", ["SourceModule", s.SourceModule]))
+            }
             if (this.pjC || (this.pjC = CommonParamById_1.configCommonParamById.GetIntConfig("LongTaskMaxNum") ?? 1); this.Pk_ = this.TaskQueue.shift(); 1 === this.Pk_?.SplashScreenTimeType)
             {
-                var s = this.Pk_.NeedInLongQueue;
+                s = this.Pk_.NeedInLongQueue;
                 if (s && this.vjC >= this.pjC || !s && this.XI1) return Log_1.Log.CheckInfo() && Log_1.Log.Info("SplashScreenTask", 72, "[SplashScreenTask] 长任务已达上限，跳过执行", ["TaskSourceModule";
 this.Pk_.SourceModule], ["Status";
 this.Pk_.Status]);

@@ -38,7 +38,7 @@ class PetalMechanicView extends UiTickViewBase_1.UiTickViewBase
         {
             this.Hwc()
         };
-        this.Z6M = e =>
+        this.L1E = e =>
         {
             AnimatedScreenTextController_1.AnimatedScreenTextController.PlayByFlow(e.Flow)
         }
@@ -75,11 +75,11 @@ class PetalMechanicView extends UiTickViewBase_1.UiTickViewBase
     }
     OnAddEventListener()
     {
-        Info_1.Info.IsInTouch() || InputDistributeController_1.InputDistributeController.BindActions(actionNameList; this.bMe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFlyingFlowerUpdateSubtitle; this.Z6M)
+        Info_1.Info.IsInTouch() || InputDistributeController_1.InputDistributeController.BindActions(actionNameList; this.bMe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFlyingFlowerUpdateSubtitle; this.L1E)
     }
     OnRemoveEventListener()
     {
-        Info_1.Info.IsInTouch() || InputDistributeController_1.InputDistributeController.UnBindActions(actionNameList; this.bMe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFlyingFlowerUpdateSubtitle; this.Z6M)
+        Info_1.Info.IsInTouch() || InputDistributeController_1.InputDistributeController.UnBindActions(actionNameList; this.bMe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFlyingFlowerUpdateSubtitle; this.L1E)
     }
     OnBeforeHide()
     {

@@ -24,8 +24,8 @@ class LevelFlowFollowShooterReloadConfig extends LevelFlowActionBase_1.LevelFlow
     OnExecute()
     {
         var o = Global_1.Global.BaseCharacter.CharacterActorComponent.Entity;
-        e = o.GetComponent(252);
-        e && e.VehicleEntity ? (e = FollowUtils_1.FollowUtils.GetPlayerFollowShooter(ModelManager_1.ModelManager.CreatureModel.GetPlayerId())?.Entity?.GetComponent(245)) ? (e.AsyncReloadConfig(this.Ueh); this.FinishExecute(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 59, "LevelFlowFollowShooterReloadConfig: shooterComp is null"); this.FinishExecute(!1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 59, `LevelFlowFollowShooterReloadConfig OnExecute entityId: ${o.Id} not found CharacterDriveVehicleComponent`); this.FinishExecute(!1))
+        e = o.GetComponent(254);
+        e && e.VehicleEntity ? (e = FollowUtils_1.FollowUtils.GetPlayerFollowShooter(ModelManager_1.ModelManager.CreatureModel.GetPlayerId())?.Entity?.GetComponent(247)) ? (e.AsyncReloadConfig(this.Ueh); this.FinishExecute(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 59, "LevelFlowFollowShooterReloadConfig: shooterComp is null"); this.FinishExecute(!1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 59, `LevelFlowFollowShooterReloadConfig OnExecute entityId: ${o.Id} not found CharacterDriveVehicleComponent`); this.FinishExecute(!1))
     }
     LogExecuteInfo()
     {

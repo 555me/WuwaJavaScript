@@ -23,8 +23,8 @@ class QuantumDiffusionConditionListener extends CustomConditionListener_1.Custom
     {
         var e;
         t = ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
-        t = ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(t)?.GetComponent(247);
-        return !!t && !!(e = t.GetFollower())?.IsInit && !!t.IsFollowerEnable() && (e.Entity.GetComponent(227)?.HasTag(-377889495) ?? !1)
+        t = ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(t)?.GetComponent(249);
+        return !!t && !!(e = t.GetFollower())?.IsInit && !!t.IsFollowerEnable() && (e.Entity.GetComponent(229)?.HasTag(-377889495) ?? !1)
     }
     SetListenerEnable(e)
     {

@@ -13,8 +13,8 @@ class MusicSubtitleManager
 {
     static Play(t)
     {
-        if (this.OGS || void 0 !== this.qGS) Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 27, "[MusicSubtitle] 已有音乐字幕正在播放或打开界面，忽略重复请求", ["Event";
-this.OGS?.Event]);
+        if (this.OHS || void 0 !== this.qHS) Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 27, "[MusicSubtitle] 已有音乐字幕正在播放或打开界面，忽略重复请求", ["Event";
+this.OHS?.Event]);
         else
         {
             const e = (0, AudioSystem_1.parseAudioEventPath)(t.AkEvent);
@@ -22,7 +22,7 @@ this.OGS?.Event]);
             {
                 var i = cpp_1.KuroTime.GetMilliseconds64();
                 const s = {
-                    RequestId: ++this.FGS,
+                    RequestId: ++this.FHS,
                     MusicSubtitleGroupTag: t.MusicSubtitleGroupTag,
                     Event: e,
                     Handle: AudioSystem_1.INVALID_AUDIO_EVENT_VALUE,
@@ -31,20 +31,20 @@ this.OGS?.Event]);
                     HasHandledDuration: !1,
                     Listener: void 0
                 };
-                this.OGS = s, Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "[MusicSubtitle] 音乐字幕请求开始", ["time", i]);
+                this.OHS = s, Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "[MusicSubtitle] 音乐字幕请求开始", ["time", i]);
                 s.Handle = AudioSystem_1.AudioSystem.PostEvent(e, void 0,
                 {
                     CallbackHandler: t =>
                     {
-                        this.NGS(s, t)
+                        this.NHS(s, t)
                     },
                     CallbackMask: 9
                 });
-                s.Handle === AudioSystem_1.INVALID_AUDIO_EVENT_VALUE ? (this.OGS = void 0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "[MusicSubtitle] 音乐字幕播放失败", ["akEvent", e])) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Audio", 57, "[MusicSubtitle][Game.Action] PostEvent", ["Event", e]); i = {
+                s.Handle === AudioSystem_1.INVALID_AUDIO_EVENT_VALUE ? (this.OHS = void 0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "[MusicSubtitle] 音乐字幕播放失败", ["akEvent", e])) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Audio", 57, "[MusicSubtitle][Game.Action] PostEvent", ["Event", e]); i = {
                     RequestId: s.RequestId
-                }; this.qGS = s.RequestId, UiManager_1.UiManager.OpenView("MusicSubtitleView", i; t =>
+                }; this.qHS = s.RequestId, UiManager_1.UiManager.OpenView("MusicSubtitleView", i; t =>
                 {
-                    this.qGS === s.RequestId && (this.qGS = void 0), t || this.OGS !== s || (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "[MusicSubtitle] 音乐字幕界面打开失败", ["akEvent", e]); this.Stop(s.RequestId))
+                    this.qHS === s.RequestId && (this.qHS = void 0), t || this.OHS !== s || (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "[MusicSubtitle] 音乐字幕界面打开失败", ["akEvent", e]); this.Stop(s.RequestId))
                 }))
             }
             else Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 27, "[MusicSubtitle] 音乐字幕配置错误", ["MusicSubtitleGroupTag", t.MusicSubtitleGroupTag], ["AkEvent", t.AkEvent])
@@ -52,26 +52,26 @@ this.OGS?.Event]);
     }
     static GetMusicSubtitleGroupTag(t)
     {
-        return this.VGS(t)?.MusicSubtitleGroupTag
+        return this.VHS(t)?.MusicSubtitleGroupTag
     }
     static AttachView(t, i)
     {
-        t = this.VGS(t);
-        return !!t && (t.Listener = i, t.HasHandledDuration && this.HGS(t), !0)
+        t = this.VHS(t);
+        return !!t && (t.Listener = i, t.HasHandledDuration && this.HHS(t), !0)
     }
     static DetachView(t, i)
     {
-        t = this.VGS(t);
+        t = this.VHS(t);
         t?.Listener === i && (t.Listener = void 0)
     }
     static GetSourcePlayPosition(t)
     {
-        t = this.VGS(t);
+        t = this.VHS(t);
         if (t) return AudioSystem_1.AudioSystem.GetSourcePlayPosition(t.Handle)
     }
     static Seek(t, i)
     {
-        t = this.VGS(t);
+        t = this.VHS(t);
         t && AudioSystem_1.AudioSystem.SeekOnEvent(t.Event, i,
         {
             Handle: t.Handle
@@ -79,26 +79,26 @@ this.OGS?.Event]);
     }
     static Stop(t)
     {
-        t = this.VGS(t);
-        t && (this.OGS = void 0; t.Listener = void 0, AudioSystem_1.AudioSystem.ExecuteAction(t.Handle, 0))
+        t = this.VHS(t);
+        t && (this.OHS = void 0; t.Listener = void 0, AudioSystem_1.AudioSystem.ExecuteAction(t.Handle, 0))
     }
-    static VGS(t)
+    static VHS(t)
     {
-        var i = this.OGS;
+        var i = this.OHS;
         return i?.RequestId === t ? i : void 0
     }
-    static NGS(t, i)
+    static NHS(t, i)
     {
         var e;
-        this.OGS === t && (0 === i ? (this.OGS = void 0; e = t.Listener; t.Listener = void 0, e?.OnAudioEnd(t.Event)) : 3 !== i || t.HasHandledDuration || (t.HasHandledDuration = !0; t.AudioStartTime = cpp_1.KuroTime.GetMilliseconds64(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "[MusicSubtitle] 音乐字幕正式开始", ["delayTime", t.AudioStartTime - t.RequestTime]); this.HGS(t)))
+        this.OHS === t && (0 === i ? (this.OHS = void 0; e = t.Listener; t.Listener = void 0, e?.OnAudioEnd(t.Event)) : 3 !== i || t.HasHandledDuration || (t.HasHandledDuration = !0; t.AudioStartTime = cpp_1.KuroTime.GetMilliseconds64(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "[MusicSubtitle] 音乐字幕正式开始", ["delayTime", t.AudioStartTime - t.RequestTime]); this.HHS(t)))
     }
-    static HGS(t)
+    static HHS(t)
     {
         var i;
         e = t.Listener;
         e && void 0 !== t.AudioStartTime && (i = AudioSystem_1.AudioSystem.GetSourcePlayPosition(t.Handle) ?? cpp_1.KuroTime.GetMilliseconds64() - t.AudioStartTime, e.OnAudioStart(i > AUDIO_START_SYNC_THRESHOLD ? i : 0, t.Event))
     }
-}(exports.MusicSubtitleManager = MusicSubtitleManager).OGS = void 0;
-MusicSubtitleManager.qGS = void 0;
-MusicSubtitleManager.FGS = 0;
+}(exports.MusicSubtitleManager = MusicSubtitleManager).OHS = void 0;
+MusicSubtitleManager.qHS = void 0;
+MusicSubtitleManager.FHS = 0;
 //# sourceMappingURL=MusicSubtitleManager.js.map

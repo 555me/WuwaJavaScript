@@ -15,18 +15,42 @@ class UpdateReportEvent
     }
     Start(t, e)
     {
-        e = e ? `${this.kgc}-${e}_${t.s_step_id}_start` : `${this.kgc}_${t.s_step_id}_start`;
-        t.s_step_id = e, HotPatchLogReport_1.HotPatchLogReport.Report(t)
+        var r = t.s_step_id;
+        e = e ? this.kgc + `-${e}_${r}_start` : this.kgc + `_${r}_start`;
+        try
+        {
+            t.s_step_id = e, HotPatchLogReport_1.HotPatchLogReport.Report(t)
+        }
+        finally
+        {
+            t.s_step_id = r
+        }
     }
     End(t, e)
     {
-        e = e ? `${this.kgc}-${e}_${t.s_step_id}_end` : `${this.kgc}_${t.s_step_id}_end`;
-        t.s_step_id = e, HotPatchLogReport_1.HotPatchLogReport.Report(t)
+        var r = t.s_step_id;
+        e = e ? this.kgc + `-${e}_${r}_end` : this.kgc + `_${r}_end`;
+        try
+        {
+            t.s_step_id = e, HotPatchLogReport_1.HotPatchLogReport.Report(t)
+        }
+        finally
+        {
+            t.s_step_id = r
+        }
     }
     Event(t, e)
     {
-        e = e ? `${this.kgc}-${e}_${t.s_step_id}_event` : `${this.kgc}_${t.s_step_id}_event`;
-        t.s_step_id = e, HotPatchLogReport_1.HotPatchLogReport.Report(t)
+        var r = t.s_step_id;
+        e = e ? this.kgc + `-${e}_${r}_event` : this.kgc + `_${r}_event`;
+        try
+        {
+            t.s_step_id = e, HotPatchLogReport_1.HotPatchLogReport.Report(t)
+        }
+        finally
+        {
+            t.s_step_id = r
+        }
     }
 }
 exports.UpdateReportEvent = UpdateReportEvent;
@@ -41,21 +65,21 @@ class UpdateUiEvent
     {
         await this.Ogc.WaitFrame(t)
     }
-    async ShowInfo(t, e; o = !1)
+    async ShowInfo(t, e; r = !1)
     {
-        o ? await this.Ogc.ShowInfo(t, e; this.lZo) : await this.Ogc.ShowInfo(t, e)
+        r ? await this.Ogc.ShowInfo(t, e; this.lZo) : await this.Ogc.ShowInfo(t, e)
     }
-    async UpdateProgress(t, e, o, ...r)
+    async UpdateProgress(t, e, r, ...a)
     {
-        await this.Ogc.UpdateProgress(t, e, o, ...r)
+        await this.Ogc.UpdateProgress(t, e, r, ...a)
     }
-    async UpdatePatchDownProgress(t, e, o, r, a, i)
+    async UpdatePatchDownProgress(t, e, r, a, o, i)
     {
-        await this.Ogc.UpdatePatchDownProgress(t, e, o, r, a, i)
+        await this.Ogc.UpdatePatchDownProgress(t, e, r, a, o, i)
     }
-    async ShowDialog(t, e, o, r, a, i, ...s)
+    async ShowDialog(t, e, r, a, o, i, ...s)
     {
-        return this.Ogc.ShowDialog(t, e, o, r, a, i, ...s)
+        return this.Ogc.ShowDialog(t, e, r, a, o, i, ...s)
     }
     TryShowNoticeWindowOnce(t, e)
     {
@@ -69,7 +93,7 @@ class UpdateUiEvent
     {
         throw new Error("旧接口，新版的的不实现，不会进来这里，若进来，有异常！")
     }
-    UpdatePatchProgress(t, e, o, r)
+    UpdatePatchProgress(t, e, r, a)
     {}
 }
 exports.UpdateUiEvent = UpdateUiEvent;

@@ -1,5 +1,15 @@
 "use strict";
 var _a;
+__decorate = this && this.__decorate || function (e, t, n, r)
+{
+    var i;
+    o = arguments.length;
+    l = o < 3 ? t : null === r ? r = Object.getOwnPropertyDescriptor(t, n) : r;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) l = Reflect.decorate(e, t, n, r);
+    else
+        for (var s = e.length - 1; 0 <= s; s--)(i = e[s]) && (l = (o < 3 ? i(l) : 3 < o ? i(t, n, l) : i(t, n)) || l);
+    return 3 < o && l && Object.defineProperty(t, n, l), l
+};
 Object.defineProperty(exports, "__esModule",
 {
     value: !0
@@ -93,24 +103,24 @@ class LevelGeneralController extends ControllerBase_1.ControllerBase
         }
         else
         {
-            var s = new Array;
-            this.PUe.set(e, s);
+            var l = new Array;
+            this.PUe.set(e, l);
             let t = i;
             for (let e = i - 1; -
                 1 < e; e--)
             {
-                var l;
+                var s;
                 a = n[e];
-                a.Disabled ? --t : Info_1.Info.IsPlayInEditor && a.EdLocalDisabled ? --t : ((l = EventTempData.Create()).EventType = a.Name || a.Params.constructor.name; l.EventParamsNew = a.Params; l.IsAsync = a.Async ?? !1; 1 === r.Type && (l.EventEntityId = r.EntityId); l.Context = r; l.ActionIndex = --t; l.ActionId = a.ActionId ?? 0, s.push(l))
+                a.Disabled ? --t : Info_1.Info.IsPlayInEditor && a.EdLocalDisabled ? --t : ((s = EventTempData.Create()).EventType = a.Name || a.Params.constructor.name; s.EventParamsNew = a.Params; s.IsAsync = a.Async ?? !1; 1 === r.Type && (s.EventEntityId = r.EntityId); s.Context = r; s.ActionIndex = --t; s.ActionId = a.ActionId ?? 0, l.push(s))
             }
             this.HandleNextAction(e)
         }
     }
-    static ExecuteActionsByServerNotify(r, i, e, o, s, l, n, a)
+    static ExecuteActionsByServerNotify(r, i, e, o, l, s, n, a)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Level", 7, "开始执行行为组", ["PlayerId", e], ["SessionId", o], ["StartIndex", s], ["EndIndex", l]);
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Level", 7, "开始执行行为组", ["PlayerId", e], ["SessionId", o], ["StartIndex", l], ["EndIndex", s]);
         var v = r.length;
-        if (v <= s || v <= l) this.HandleFinishActions(e, o, s, `行为组开始节点超过数组上限  StartIndex：${s}，EndIndex：${l}，ActionsLen：` + v);
+        if (v <= l || v <= s) this.HandleFinishActions(e, o, l, `行为组开始节点超过数组上限  StartIndex：${l}，EndIndex：${s}，ActionsLen：` + v);
         else
         {
             if (this.LevelEventLogOpen)
@@ -133,14 +143,14 @@ class LevelGeneralController extends ControllerBase_1.ControllerBase
                 {
                     n = "无法JSON序列化的Actions"
                 }
-                Log_1.Log.CheckInfo() && Log_1.Log.Info("Level", 7, "开始执行行为组", ["PlayerId", e], ["SessionId", o], ["StartIndex", s], ["EndIndex", l], ["Context", t], ["Actions", n])
+                Log_1.Log.CheckInfo() && Log_1.Log.Info("Level", 7, "开始执行行为组", ["PlayerId", e], ["SessionId", o], ["StartIndex", l], ["EndIndex", s], ["Context", t], ["Actions", n])
             }
             v = o;
             a && this.xUe.set(v, a);
-            this.Cih.set(v, n), n && this.$ih.set(v, s);
+            this.Cih.set(v, n), n && this.$ih.set(v, l);
             let t = this.PUe.get(v);
             if (t)
-                for (let e = s; e <= l; e++)
+                for (let e = l; e <= s; e++)
                 {
                     var _ = r[e];
                     h = EventTempData.Create();
@@ -157,7 +167,7 @@ class LevelGeneralController extends ControllerBase_1.ControllerBase
             {
                 t = new Array;
                 this.PUe.set(v, t);
-                for (let e = l; e >= s; e--)
+                for (let e = s; e >= l; e--)
                 {
                     var d = r[e];
                     C = EventTempData.Create();
@@ -171,7 +181,7 @@ class LevelGeneralController extends ControllerBase_1.ControllerBase
                     C.SessionId = o, t.push(C)
                 }
                 a = new Array;
-                a.push(e), a.push(o), a.push(s);
+                a.push(e), a.push(o), a.push(l);
                 this.wUe.set(v, a);
                 this.HandleNextAction(v)
             }
@@ -207,9 +217,9 @@ class LevelGeneralController extends ControllerBase_1.ControllerBase
             }
             this.PUe.delete(e)
         }
-        var s;
-        l = this.wUe.get(e);
-        a = (l && (a = `PlayerId：${l[0]} SessionId：${l[1]} StartIndex：` + l[2], Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 7, "行为组执行失败，准备删除", ["ContextArray", a]); this.wUe.delete(e); a = l[0]; s = l[1]; l = l[2]; this.HandleFinishActions(a, s, l, "行为:" + t + " 执行失败")); this.xUe.get(e));
+        var l;
+        s = this.wUe.get(e);
+        a = (s && (a = `PlayerId：${s[0]} SessionId：${s[1]} StartIndex：` + s[2], Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 7, "行为组执行失败，准备删除", ["ContextArray", a]); this.wUe.delete(e); a = s[0]; l = s[1]; s = s[2]; this.HandleFinishActions(a, l, s, "行为:" + t + " 执行失败")); this.xUe.get(e));
         a && (a(n ? 3 : 2); this.xUe.delete(e)), LevelEventCenter_1.LevelEventCenter.RemoveEventGroup(e), Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelEvent", 7, "行为组执行失败（定位问题专用日志，不是报错信息）", ["Msg", t])
     }
     static HandleFinishActions(e, t, n, r)
@@ -232,12 +242,12 @@ class LevelGeneralController extends ControllerBase_1.ControllerBase
             t = !1;
             if (o.Relation)
             {
-                for (const s of o.GroupId)
-                    if ((e = ConditionById_1.configConditionById.GetConfig(s)) && (t = this.HandleCondition(e, r, n, ...i))) return t
+                for (const l of o.GroupId)
+                    if ((e = ConditionById_1.configConditionById.GetConfig(l)) && (t = this.HandleCondition(e, r, n, ...i))) return t
             }
             else
-                for (const l of o.GroupId)
-                    if ((e = ConditionById_1.configConditionById.GetConfig(l)) && !(t = this.HandleCondition(e, r, n, ...i))) return t;
+                for (const s of o.GroupId)
+                    if ((e = ConditionById_1.configConditionById.GetConfig(s)) && !(t = this.HandleCondition(e, r, n, ...i))) return t;
             return t
         }
         return e
@@ -252,8 +262,8 @@ class LevelGeneralController extends ControllerBase_1.ControllerBase
                 if (!(i = this.HUe(o, t, n, r))) return i
         }
         else
-            for (const s of e.Conditions)
-                if (i = this.HUe(s, t, n, r)) return i;
+            for (const l of e.Conditions)
+                if (i = this.HUe(l, t, n, r)) return i;
         return i
     }
     static kUe(e, t)
@@ -306,8 +316,7 @@ class LevelGeneralController extends ControllerBase_1.ControllerBase
     {
         return LevelGeneralBaseFrameScheduler_1.LevelGeneralBaseFrameScheduler.ClearActionFrameScheduler(), !0
     }
-}
-exports.LevelGeneralController = LevelGeneralController, (_a = LevelGeneralController).IsTickEvenPausedInternal = !0;
+}(_a = LevelGeneralController).IsTickEvenPausedInternal = !0;
 LevelGeneralController.qDa = void 0;
 LevelGeneralController.NUe = 0;
 LevelGeneralController.LevelEventLogOpen = !1;
@@ -341,7 +350,8 @@ LevelGeneralController.GUe = (e, t, n) =>
 LevelGeneralController.zfi = e =>
 {
     LevelGeneralBaseFrameScheduler_1.LevelGeneralBaseFrameScheduler.OnSettingFrameRateChanged(e)
-};
+}, __decorate([(0, Stats_1.statDecorator)("LevelGeneralController.HandleCondition")], LevelGeneralController, "HandleCondition", null);
+exports.LevelGeneralController = LevelGeneralController;
 class EventTempData
 {
     constructor()

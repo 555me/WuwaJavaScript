@@ -12,7 +12,7 @@ class KurotatoWeaponSmallItemGrid extends LoopScrollSmallItemGrid_1.LoopScrollSm
     constructor(t = !1)
     {
         super();
-        this.qhS = t;
+        this.J_S = t;
         this.Data = void 0;
         this.GridIndex = 0;
         this.q6e = void 0;
@@ -25,7 +25,7 @@ class KurotatoWeaponSmallItemGrid extends LoopScrollSmallItemGrid_1.LoopScrollSm
     {
         var t;
         super.OnRegisterComponent();
-        this.qhS && (0 <= (t = this.ComponentRegisterInfos.findIndex(t => 11 === t[0])) ? this.ComponentRegisterInfos[t] = [11, UE.UINiagara] : this.ComponentRegisterInfos.push([11, UE.UINiagara]))
+        this.J_S && (0 <= (t = this.ComponentRegisterInfos.findIndex(t => 11 === t[0])) ? this.ComponentRegisterInfos[t] = [11, UE.UINiagara] : this.ComponentRegisterInfos.push([11, UE.UINiagara]))
     }
     OnStart()
     {

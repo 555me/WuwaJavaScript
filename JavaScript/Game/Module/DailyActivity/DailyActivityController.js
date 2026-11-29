@@ -20,11 +20,11 @@ class DailyActivityController extends UiControllerBase_1.UiControllerBase
     }
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(20096, DailyActivityController.Ukt), Net_1.Net.Register(17669, DailyActivityController.Akt), Net_1.Net.Register(22746, DailyActivityController.Pkt)
+        Net_1.Net.Register(28216, DailyActivityController.Ukt), Net_1.Net.Register(15025, DailyActivityController.Akt), Net_1.Net.Register(17062, DailyActivityController.Pkt)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(20096), Net_1.Net.UnRegister(17669), Net_1.Net.UnRegister(22746)
+        Net_1.Net.UnRegister(28216), Net_1.Net.UnRegister(15025), Net_1.Net.UnRegister(17062)
     }
     static OnAddEvents()
     {
@@ -37,26 +37,26 @@ class DailyActivityController extends UiControllerBase_1.UiControllerBase
     static async RequestDailyActivityData()
     {
         var e = Protocol_1.Aki.Protocol.tss.create();
-        e = await Net_1.Net.CallAsync(19066, e);
+        e = await Net_1.Net.CallAsync(20713, e);
         return !!e && (ModelManager_1.ModelManager.DailyActivityModel.RefreshDailyActivityData(e.Bxs), !0)
     }
     static async RequestDailyActivityTaskRewardAsync(e)
     {
         var t = Protocol_1.Aki.Protocol.sss.create();
-        e = (t.B6n = e, await Net_1.Net.CallAsync(29864, t));
+        e = (t.B6n = e, await Net_1.Net.CallAsync(18666, t));
         if (e)
         {
             if (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs) return !0;
-            ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23181)
+            ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 17331)
         }
         return !1
     }
     static RequestDailyActivityReward(e, t)
     {
         var r;
-        0 === e.length ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("DailyActivity", 38, "RequestDailyActivityReward GoalIds is empty") : ((r = Protocol_1.Aki.Protocol.hss.create()).BVn = e, Net_1.Net.Call(24082, r; e =>
+        0 === e.length ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("DailyActivity", 38, "RequestDailyActivityReward GoalIds is empty") : ((r = Protocol_1.Aki.Protocol.hss.create()).BVn = e, Net_1.Net.Call(20597, r; e =>
         {
-            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.DailyActivityModel.RefreshActivityInfo(e.BVn), t?.()) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 15626))
+            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.DailyActivityModel.RefreshActivityInfo(e.BVn), t?.()) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19798))
         }))
     }
 }(exports.DailyActivityController = DailyActivityController).xkt = () =>

@@ -17,9 +17,9 @@ class DangoBrawlCombineEnsureLineItem extends UiPanelBase_1.UiPanelBase
     {
         super(...arguments);
         this.Wim = void 0;
-        this.dKS = void 0;
+        this.fhM = void 0;
         this.e0t = void 0;
-        this.mKS = []
+        this.ChM = []
     }
     OnRegisterComponent()
     {
@@ -28,32 +28,32 @@ class DangoBrawlCombineEnsureLineItem extends UiPanelBase_1.UiPanelBase
     async OnBeforeStartAsync()
     {
         var i = this.OpenParam instanceof ActivityDangoBrawlData_1.ActivityDangoBrawlData ? this.OpenParam : void 0;
-        i instanceof ActivityDangoBrawlData_1.ActivityDangoBrawlData && (this.Wim = i), await Promise.all([this.gKS()]);
+        i instanceof ActivityDangoBrawlData_1.ActivityDangoBrawlData && (this.Wim = i), await Promise.all([this.phM()]);
         this.GetItem(2)?.SetUIActive(!1)
     }
     Refresh(i)
     {
-        this.dKS = i;
+        this.fhM = i;
         this.ZGe();
         this.owd()
     }
-    fKS(i)
+    vhM(i)
     {
-        i = this.dKS.UidToLgui.get(i);
+        i = this.fhM.UidToLgui.get(i);
         if (void 0 !== i) return i
     }
-    CKS(i, t)
+    yhM(i, t)
     {
         var e;
         void 0 !== this.RootItem && this.RootItem.IsValid() ? (e = this.RootItem.GetLGUISpaceAbsolutePosition(); i.SetUIRelativeLocation(new UE.Vector(t.X - e.X, t.Y - e.Y, 0))) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("DangoBrawl", 109, "[CombineEnsureLine] SetChildLocalByLgui: RootItem invalid")
     }
-    static pKS(i, t)
+    static ShM(i, t)
     {
         var e = t.X - i.X;
         t = t.Y - i.Y;
         return Math.sqrt(e * e + t * t)
     }
-    async gKS()
+    async phM()
     {
         this.e0t = new DangoBrawlCombineEnsureLineItemButton_1.DangoBrawlCombineEnsureLineItemButton, await this.e0t.CreateThenShowByActorAsync(this.GetItem(0).GetOwner(); this.Wim)
     }
@@ -61,39 +61,39 @@ class DangoBrawlCombineEnsureLineItem extends UiPanelBase_1.UiPanelBase
     {
         var i;
         t = this.e0t?.GetRootItem();
-        void 0 !== t && t.IsValid() && void 0 !== this.RootItem && this.RootItem.IsValid() && (void 0 === (i = this.fKS(this.dKS.MainUid)) ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("DangoBrawl", 109, "[CombineEnsureLine] RefreshButton: mainLgui null", ["mainUid";
-this.dKS.MainUid]); t.SetUIActive(!1)) : (this.CKS(t, i); this.e0t?.Refresh(this.dKS.Row); t.SetUIActive(!0)))
+        void 0 !== t && t.IsValid() && void 0 !== this.RootItem && this.RootItem.IsValid() && (void 0 === (i = this.vhM(this.fhM.MainUid)) ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("DangoBrawl", 109, "[CombineEnsureLine] RefreshButton: mainLgui null", ["mainUid";
+this.fhM.MainUid]); t.SetUIActive(!1)) : (this.yhM(t, i); this.e0t?.Refresh(this.fhM.Row); t.SetUIActive(!0)))
     }
     owd()
     {
         if (void 0 !== this.RootItem && this.RootItem.IsValid())
         {
-            var t = this.dKS.Edges ?? [];
-            this.vKS(t.length);
-            for (const i of this.mKS) i.SetUIActive(!1);
-            for (let i = 0; i < t.length && !(i >= this.mKS.length); i++)
+            var t = this.fhM.Edges ?? [];
+            this.MhM(t.length);
+            for (const i of this.ChM) i.SetUIActive(!1);
+            for (let i = 0; i < t.length && !(i >= this.ChM.length); i++)
             {
                 var e, o;
-                s = this.mKS[i];
-                s.IsValid() && (e = this.fKS(t[i][0]); o = this.fKS(t[i][1]), void 0 === e || void 0 === o ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("DangoBrawl", 109, "[CombineEnsureLine] RefreshLines: endpoint null", ["fromUid", t[i][0]], ["toUid", t[i][1]], ["fromNull", void 0 === e], ["toNull", void 0 === o]); s.SetUIActive(!1)) : (this.yKS(s, e, o); s.SetUIActive(!0)))
+                s = this.ChM[i];
+                s.IsValid() && (e = this.vhM(t[i][0]); o = this.vhM(t[i][1]), void 0 === e || void 0 === o ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("DangoBrawl", 109, "[CombineEnsureLine] RefreshLines: endpoint null", ["fromUid", t[i][0]], ["toUid", t[i][1]], ["fromNull", void 0 === e], ["toNull", void 0 === o]); s.SetUIActive(!1)) : (this.EhM(s, e, o); s.SetUIActive(!0)))
             }
         }
     }
-    yKS(i, t, e)
+    EhM(i, t, e)
     {
-        this.CKS(i, t);
-        i.SetWidth(DangoBrawlCombineEnsureLineItem.pKS(t, e));
+        this.yhM(i, t);
+        i.SetWidth(DangoBrawlCombineEnsureLineItem.ShM(t, e));
         i.SetUIRelativeRotation(new UE.Rotator(0, DangoBrawlCombineUtil_1.DangoBrawlCombineUtil.CalcCombineLineAngleDeg(t, e), 0))
     }
-    vKS(i)
+    MhM(i)
     {
         var t = this.GetItem(2);
         if (void 0 !== t && void 0 !== this.RootItem && this.RootItem.IsValid())
-            for (; this.mKS.length < i;)
+            for (; this.ChM.length < i;)
             {
                 var e = LguiUtil_1.LguiUtil.CopyItem(t; this.RootItem);
                 e.SetUIActive(!1);
-                this.mKS.push(e)
+                this.ChM.push(e)
             }
     }
 }

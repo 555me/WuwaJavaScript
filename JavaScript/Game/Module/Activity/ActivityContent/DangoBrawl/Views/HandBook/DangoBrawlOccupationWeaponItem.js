@@ -16,7 +16,7 @@ class DangoBrawlOccupationWeaponItem extends GridProxyAbstract_1.GridProxyAbstra
     {
         super(...arguments);
         this.Pe = void 0;
-        this.dQS = [];
+        this.flM = [];
         this.N8e = t => this.OnClickToggleBack?.(this.GridIndex; this.Pe)
     }
     get ItemData()
@@ -35,7 +35,7 @@ this.N8e]]
     }
     OnBeforeDestroy()
     {
-        this.dQS.length = 0
+        this.flM.length = 0
     }
     Refresh(t)
     {
@@ -46,9 +46,9 @@ this.N8e]]
         this.SetTextureByPath(e.IconHandBook, i);
         i.SetRelativeScale3D(new UE.Vector(e.IconOccupationScale2, e.IconOccupationScale2, e.IconOccupationScale2));
         this.GetItem(9)?.SetUIActive(e.IsSpeItem);
-        this.mQS(DangoBrawlUtil_1.DangoBrawlUtil.RotatePanelPosList(t.WeaponId, DangoBrawlDefine_1.EDangoBrawlRotate.Direction0))
+        this.ClM(DangoBrawlUtil_1.DangoBrawlUtil.RotatePanelPosList(t.WeaponId, DangoBrawlDefine_1.EDangoBrawlRotate.Direction0))
     }
-    mQS(e)
+    ClM(e)
     {
         var i = this.GetSprite(3);
         r = this.GetItem(2);
@@ -62,12 +62,12 @@ this.N8e]]
             {
                 var h = e[t];
                 h = a.op_Addition(new UE.Vector(h.ColIndex * s, -h.RowIndex * s, 0)).op_Addition(o);
-                l = this.dQS[t] ?? LguiUtil_1.LguiUtil.CopyItem(i, r);
-                this.dQS[t] || this.dQS.push(l);
+                l = this.flM[t] ?? LguiUtil_1.LguiUtil.CopyItem(i, r);
+                this.flM[t] || this.flM.push(l);
                 l.SetUIActive(!0);
                 l.SetUIRelativeLocation(h)
             }
-            for (let t = e.length; t < this.dQS.length; t++) this.dQS[t].SetUIActive(!1)
+            for (let t = e.length; t < this.flM.length; t++) this.flM[t].SetUIActive(!1)
         }
     }
     OnSelected(t)

@@ -19,8 +19,8 @@ class DangoBrawlShopStateTips extends UiViewBase_1.UiViewBase
     }
     OnBeforeShow()
     {
-        this.LYS();
-        this.PYS()
+        this.D_M();
+        this.A_M()
     }
     OnAfterShow()
     {
@@ -30,13 +30,13 @@ class DangoBrawlShopStateTips extends UiViewBase_1.UiViewBase
     {
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlShopStateTipsClosed)
     }
-    LYS()
+    D_M()
     {
         var e = 1 === ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender();
         this.GetItem(0)?.SetUIActive(e);
         this.GetItem(1)?.SetUIActive(!e)
     }
-    PYS()
+    A_M()
     {
         var e = ActivityControllerHolder_1.ActivityControllerHolder.ActivityDangoBrawlController.MyActivityData?.GetShopRound() ?? 0;
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "DangoBrawlBattleUIText_026", e)

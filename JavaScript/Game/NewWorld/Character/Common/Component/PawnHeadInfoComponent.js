@@ -151,7 +151,7 @@ let PawnHeadInfoComponent = class PawnHeadInfoComponent extends EntityComponent_
         return this.xJr = this.Entity.GetComponent(135);
         this.Hte = this.Entity.GetComponent(1);
         this.wJr = this.Entity.GetComponent(137);
-        this.BJr = this.Entity.GetComponent(219);
+        this.BJr = this.Entity.GetComponent(221);
         this.bJr = Vector_1.Vector.Create();
         this.pie();
         this.Hte instanceof CharacterActorComponent_1.CharacterActorComponent ? (EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharBornFinished; this.NYs); this.Hte.CreatureData.IsRole() && !this.Hte.IsRoleAndCtrlByMe && (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshPlayerInfoVisible; this.RefreshPlayerInfoState), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnCharacterMorphTypeChanged; this._7_))) : (this.$Ml = !0; this.FYs()), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnAddDynamicOption; this.WJr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnRemoveDynamicOption; this.WJr), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnQuestStateChange; this.WJr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnInteractionSpotStateChange; this.L21), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TextLanguageChange; this.iZe), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnEntityNameChanged; this.Bm1), !0
@@ -311,7 +311,7 @@ let PawnHeadInfoComponent = class PawnHeadInfoComponent extends EntityComponent_
     GetAttachToMeshComponent()
     {
         var t;
-        return this.VJr() === Protocol_1.Aki.Protocol.kks.Proto_SceneItem ? (t = this.Entity.GetComponent(361)) ? t.GetSkeletalMeshComponent() : this.Hte.GetStaticMeshComponent() : this.Hte.SkeletalMesh
+        return this.VJr() === Protocol_1.Aki.Protocol.kks.Proto_SceneItem ? (t = this.Entity.GetComponent(363)) ? t.GetSkeletalMeshComponent() : this.Hte.GetStaticMeshComponent() : this.Hte.SkeletalMesh
     }
     GetAttachToSocketName()
     {

@@ -22,7 +22,7 @@ class StackableChessManager
         if (0 === e)
         {
             e = a?.Entity;
-            if (e?.Valid) return e.GetComponent(326)
+            if (e?.Valid) return e.GetComponent(328)
         }
     }
     BatchTeleportItemsToPointSorted(e)

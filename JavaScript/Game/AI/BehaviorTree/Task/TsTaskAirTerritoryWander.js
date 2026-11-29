@@ -30,6 +30,7 @@ class TsTaskAirTerritoryWander extends TsTaskAbortImmediatelyBase_1.default
         this.MaxSampleStep = 2;
         this.GlobalSample = !1;
         this.TurnSpeed = 0;
+        this.EnablePitchRotation = !1;
         this.DebugMode = !1;
         this.TargetLocation = void 0;
         this.FoundPath = !1;
@@ -49,6 +50,7 @@ class TsTaskAirTerritoryWander extends TsTaskAbortImmediatelyBase_1.default
         this.TsMaxSampleStep = 2;
         this.TsGlobalSample = !1;
         this.TsTurnSpeed = 0;
+        this.TsEnablePitchRotation = !1;
         this.TsDebugMode = !1
     }
     Constructor()
@@ -72,11 +74,12 @@ class TsTaskAirTerritoryWander extends TsTaskAbortImmediatelyBase_1.default
         this.TsMaxSampleStep = 2;
         this.TsGlobalSample = !1;
         this.TsTurnSpeed = 0;
+        this.TsEnablePitchRotation = !1;
         this.TsDebugMode = !1
     }
     InitTsVariables()
     {
-        this.IsInitTsVariables && !GlobalData_1.GlobalData.IsPlayInEditor || (this.IsInitTsVariables = !0; this.TsYaw = this.Yaw; this.TsPitch = this.Pitch; this.TsInnerDiameter = this.InnerDiameter; this.TsOuterDiameter = this.OuterDiameter; this.TsMaxSampleStep = this.MaxSampleStep; this.TsGlobalSample = this.GlobalSample; this.TsTurnSpeed = this.TurnSpeed; this.TsDebugMode = this.DebugMode)
+        this.IsInitTsVariables && !GlobalData_1.GlobalData.IsPlayInEditor || (this.IsInitTsVariables = !0; this.TsYaw = this.Yaw; this.TsPitch = this.Pitch; this.TsInnerDiameter = this.InnerDiameter; this.TsOuterDiameter = this.OuterDiameter; this.TsMaxSampleStep = this.MaxSampleStep; this.TsGlobalSample = this.GlobalSample; this.TsTurnSpeed = this.TurnSpeed; this.TsDebugMode = this.DebugMode; this.TsEnablePitchRotation = this.EnablePitchRotation)
     }
     ReceiveExecuteAI(t, i)
     {
@@ -91,7 +94,7 @@ t.GetClass().GetName()]); this.FinishExecute(!1))
         {
             Mode: 5,
             Context: "[TsTaskAirTerritoryWander.ReceiveTickAI]"
-        }); this.CacheVector.FromUeVector(this.TargetLocation); this.CacheVector.Subtraction(this.ActorComp.ActorLocationProxy; this.CacheVector); t = this.CacheVector.Size(); this.CacheVector.Normalize(), t < NAVIGATION_COMPLETE_DISTANCE) ? this.Finish(!0) : (this.ActorComp.SetInputDirect(this.CacheVector), AiContollerLibrary_1.AiControllerLibrary.TurnToDirect(this.ActorComp; this.CacheVector; this.TsTurnSpeed)) : this.Finish(!1)
+        }); this.CacheVector.FromUeVector(this.TargetLocation); this.CacheVector.Subtraction(this.ActorComp.ActorLocationProxy; this.CacheVector); t = this.CacheVector.Size(); this.CacheVector.Normalize(), t < NAVIGATION_COMPLETE_DISTANCE) ? this.Finish(!0) : (this.ActorComp.SetInputDirect(this.CacheVector), AiContollerLibrary_1.AiControllerLibrary.TurnToDirect(this.ActorComp; this.CacheVector; this.TsTurnSpeed; this.TsEnablePitchRotation)) : this.Finish(!1)
     }
     OnClear()
     {
@@ -104,27 +107,35 @@ t.GetClass().GetName()]); this.FinishExecute(!1))
         this.ActorComp = void 0;
         this.MoveComp = void 0
     }
-    InitRangeEntity(t)
+    InitRangeEntity(s)
     {
         if (!this.RangeInited)
         {
             this.RangeInited = !0;
-            t = t.GetComponent(0).GetPbEntityInitData().ComponentsData;
-            t = (0, IComponent_1.getComponent)(t, "AnimalComponent");
-            if (t && t.MoveRange)
+            var s = s.GetComponent(0).GetPbEntityInitData();
+            h = s.ComponentsData;
+            e = (0, IComponent_1.getComponent)(h, "AnimalComponent");
+            if (e)
             {
-                var t = ModelManager_1.ModelManager.CreatureModel.GetEntityData(t.MoveRange);
-                i = ModelManager_1.ModelManager.CreatureModel.GetEntityTemplate(t.BlueprintType);
-                t = (0, IEntity_1.decompressEntityData)(t, i);
-                s = (0, IComponent_1.getComponent)(t.ComponentsData, "RangeComponent");
-                h = t.Transform;
-                switch (s.Shape.Type)
+                let t, i;
+                if (e.UseRangeComponentAsMoveRange) t = (0, IComponent_1.getComponent)(h, "RangeComponent");
+                i = s.Transform;
+                else
+                {
+                    if (!e.MoveRange) return;
+                    h = ModelManager_1.ModelManager.CreatureModel.GetEntityData(e.MoveRange);
+                    s = ModelManager_1.ModelManager.CreatureModel.GetEntityTemplate(h.BlueprintType);
+                    e = (0, IEntity_1.decompressEntityData)(h, s);
+                    t = (0, IComponent_1.getComponent)(e.ComponentsData, "RangeComponent");
+                    i = e.Transform
+                }
+                switch (t.Shape.Type)
                 {
                     case "Box":
-                        this.RangeInfo = new AiContollerLibrary_1.BoxRangeEntityInfo(s.Shape, h);
+                        this.RangeInfo = new AiContollerLibrary_1.BoxRangeEntityInfo(t.Shape, i);
                         break;
                     case "Sphere":
-                        this.RangeInfo = new AiContollerLibrary_1.SphereRangeEntityInfo(s.Shape, h)
+                        this.RangeInfo = new AiContollerLibrary_1.SphereRangeEntityInfo(t.Shape, i)
                 }
             }
         }
@@ -177,9 +188,9 @@ t.GetClass().GetName()]); this.FinishExecute(!1))
     }
     DebugDrawTargetPoint()
     {
+        var t;
         UE.KismetSystemLibrary.D_DrawDebugSphere(this; this.TargetLocation.ToUeVector(), 30, 10, ColorUtils_1.ColorUtils.LinearRed, 3);
-        var t = AiContollerLibrary_1.RangeEntityInfo.TmpVector1;
-        t.DeepCopy(this.CacheForward), t.MultiplyEqual(500), t.AdditionEqual(this.ActorComp.ActorLocationProxy), UE.KismetSystemLibrary.D_DrawDebugArrow(this; this.ActorComp.ActorLocation, t.ToUeVector(), 5, ColorUtils_1.ColorUtils.LinearRed, 3, 5)
+        this.CacheForward && ((t = AiContollerLibrary_1.RangeEntityInfo.TmpVector1).DeepCopy(this.CacheForward), t.MultiplyEqual(500), t.AdditionEqual(this.ActorComp.ActorLocationProxy), UE.KismetSystemLibrary.D_DrawDebugArrow(this; this.ActorComp.ActorLocation, t.ToUeVector(), 5, ColorUtils_1.ColorUtils.LinearRed, 3, 5))
     }
     DebugDrawRangeEntity()
     {

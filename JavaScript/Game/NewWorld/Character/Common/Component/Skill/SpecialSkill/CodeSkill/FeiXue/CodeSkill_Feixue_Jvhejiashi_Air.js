@@ -41,14 +41,14 @@ class CodeSkill_Feixue_Jvhejiashi_Air extends CodeSkillBase_1.CodeSkillBase
         this.Hzv = !1;
         this.uzv = !1;
         this.yJv = !1;
-        this.Entity.GetComponent(232)?.RemoveBuff(AIR_JVHE_BUFF_ID, 1, "CodeSkill_Feixue_Jvhejiashi_Air.RemoveBuffById"), ControllerHolder_1.ControllerHolder.BlackboardController.SetIntValueByEntity(this.Entity.Id, JVHE_STAGE_BLACKBOARD_KEY, 0);
+        this.Entity.GetComponent(234)?.RemoveBuff(AIR_JVHE_BUFF_ID, 1, "CodeSkill_Feixue_Jvhejiashi_Air.RemoveBuffById"), ControllerHolder_1.ControllerHolder.BlackboardController.SetIntValueByEntity(this.Entity.Id, JVHE_STAGE_BLACKBOARD_KEY, 0);
         this.dJv() && this.mJv(i);
         this.gJv(i)
     }
     OnTick(i, t)
     {
         var e;
-        this.yJv && this.Hzv && !this.uzv && (e = this.Entity.GetComponent(227)) && !e.HasAllTag([40422668, -1867662364]) && (this.uzv = !0, e.HasAnyTag([-1898186757])) && this.EndSelf(t)
+        this.yJv && this.Hzv && !this.uzv && (e = this.Entity.GetComponent(229)) && !e.HasAllTag([40422668, -1867662364]) && (this.uzv = !0, e.HasAnyTag([-1898186757])) && this.EndSelf(t)
     }
     OnEnd(i)
     {
@@ -98,7 +98,7 @@ class CodeSkill_Feixue_Jvhejiashi_Air extends CodeSkillBase_1.CodeSkillBase
     }
     fJv(e)
     {
-        var i = this.Entity.GetComponent(227);
+        var i = this.Entity.GetComponent(229);
         this.hJv = i?.ListenForTagAddOrRemove(-1388400236, (i, t) =>
         {
             t && this.EndSelf(e)

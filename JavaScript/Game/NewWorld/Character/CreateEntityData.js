@@ -8,10 +8,12 @@ const Info_1 = require("../../../Core/Common/Info");
 Log_1 = require("../../../Core/Common/Log");
 Stats_1 = require("../../../Core/Common/Stats");
 Protocol_1 = require("../../../Core/Define/Net/Protocol");
+DataTableUtil_1 = require("../../../Core/Utils/DataTableUtil");
 MathUtils_1 = require("../../../Core/Utils/MathUtils");
 IComponent_1 = require("../../../UniverseEditor/Interface/IComponent");
 IEntity_1 = require("../../../UniverseEditor/Interface/IEntity");
 PublicUtil_1 = require("../../Common/PublicUtil");
+ConfigManager_1 = require("../../Manager/ConfigManager");
 ModelManager_1 = require("../../Manager/ModelManager");
 class CreateEntityData
 {
@@ -182,6 +184,11 @@ this.PbDataId]), CreateEntityData.arl.Stop(), !1
             for (const i of t)
                 if (i.Type === e) return !0;
         return !1
+    }
+    static ShouldAddDarkTideWeaponComponent(t)
+    {
+        var t = (ConfigManager_1.ConfigManager.RoleConfig?.GetRoleConfig(t.PbDataId))?.MeshId;
+        return !t || !(t = DataTableUtil_1.DataTableUtil.GetDataTableRowFromName(0, t.toString())?.蓝图?.ToAssetPathName())?.length || !(t = ConfigManager_1.ConfigManager.WorldConfig?.GetCharacterFightInfo(t)) || t.IsDarkTide
     }
 }(exports.CreateEntityData = CreateEntityData).arl = Stats_1.Stat.Create("InitPbEntityData");
 CreateEntityData.lrl = Stats_1.Stat.Create("DecompressEntityData");

@@ -16,29 +16,29 @@ class DangoBrawlBattleBuffManager
 {
     constructor()
     {
-        this.O7S = new Map;
-        this.q7S = new Map;
-        this.F7S = new Map;
-        this.N7S = [];
-        this.V7S = new DangoBrawlBattleBuffEffectManager_1.DangoBrawlBattleBuffEffectManager
+        this.ViM = new Map;
+        this.HiM = new Map;
+        this.jiM = new Map;
+        this.$iM = [];
+        this.WiM = new DangoBrawlBattleBuffEffectManager_1.DangoBrawlBattleBuffEffectManager
     }
     Init()
     {
-        this.V7S.Init()
+        this.WiM.Init()
     }
     ApplyStateForAction(e)
     {
         let t = !1;
         var i;
-        return void 0 !== e.BuffChange && (i = this.H7S(e.BuffChange); this.j7S(e.BuffChange); t = !0; this.F7S.set(e, i));
-        t = void 0 !== e.BuffRemove && (void 0 !== (i = this.$7S(e.BuffRemove)) && this.F7S.set(e, i); this.W7S(e.BuffRemove)) ? !0 : t
+        return void 0 !== e.BuffChange && (i = this.KiM(e.BuffChange); this.QiM(e.BuffChange); t = !0; this.jiM.set(e, i));
+        t = void 0 !== e.BuffRemove && (void 0 !== (i = this.XiM(e.BuffRemove)) && this.jiM.set(e, i); this.YiM(e.BuffRemove)) ? !0 : t
     }
     PlayVisualForAction(e)
     {
-        var t = this.F7S.get(e);
-        void 0 !== t && (this.F7S.delete(e), 0 !== t.Op) && (DangoBrawlBattleBuffManager.K7S(t); this.V7S.PlayEffectByDelta(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlBattleBuffVisualCue, t); this.Q7S(t))
+        var t = this.jiM.get(e);
+        void 0 !== t && (this.jiM.delete(e), 0 !== t.Op) && (DangoBrawlBattleBuffManager.ziM(t); this.WiM.PlayEffectByDelta(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlBattleBuffVisualCue, t); this.JiM(t))
     }
-    Q7S(e)
+    JiM(e)
     {
         var t, i, a;
         1 !== e.Op && 2 !== e.Op || (t = e.NewStack - e.OldStack) <= 0 || void 0 !== (i = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetBuffConfigById(e.BuffConfigId)) && 0 !== (i = i.DamageTxtBuffId) && void 0 !== (a = ModelManager_1.ModelManager.DangoBrawlModel?.GetBattleManager()?.Damage) && a.Report(Object.assign(new DangoBrawlDefine_1.DangoBrawlDamageEvent,
@@ -52,9 +52,9 @@ class DangoBrawlBattleBuffManager
             SourceItemUid: e.SourceItemUId
         }))
     }
-    H7S(e)
+    KiM(e)
     {
-        var t = this.X7S(e.Rz0).get(e.Uuu);
+        var t = this.ZiM(e.Rz0).get(e.Uuu);
         i = Object.assign(new DangoBrawlDefine_1.BuffVisualDelta,
         {
             SourceFighterUId: e.sC1,
@@ -69,9 +69,9 @@ class DangoBrawlBattleBuffManager
         });
         return void 0 === t ? i.Op = 1 : t.Stack !== e.bz0 && (i.Op = 2), i
     }
-    $7S(e)
+    XiM(e)
     {
-        var t = this.X7S(e.Rz0).get(e.Uuu);
+        var t = this.ZiM(e.Rz0).get(e.Uuu);
         if (void 0 !== t) return Object.assign(new DangoBrawlDefine_1.BuffVisualDelta,
         {
             Op: 3,
@@ -85,35 +85,35 @@ class DangoBrawlBattleBuffManager
             SourceItemUId: t.SourceItemUId
         })
     }
-    static K7S(e)
+    static ziM(e)
     {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoBrawl", 78, "[BuffVisual]", ["Op", e.Op], ["SourceFighterUId", e.SourceFighterUId], ["TargetFighterUId", e.TargetFighterUId], ["BuffUId", e.BuffUId], ["BuffConfigId", e.BuffConfigId], ["OldStack", e.OldStack], ["NewStack", e.NewStack], ["OldRemainingMs", e.OldRemainingMs], ["NewRemainingMs", e.NewRemainingMs])
     }
-    j7S(e)
+    QiM(e)
     {
-        var t = this.X7S(e.Rz0);
+        var t = this.ZiM(e.Rz0);
         i = t.get(e.Uuu);
         void 0 !== i ? i.CopyFromChangeInfo(e) : ((i = new DangoBrawlDefine_1.BuffInfo).CopyFromChangeInfo(e), t.set(e.Uuu, i))
     }
-    W7S(e)
+    YiM(e)
     {
-        return this.X7S(e.Rz0).has(e.Uuu) ? (this.N7S.push([e.Rz0, e.Uuu]), !0) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("DangoBrawl", 78, "[BuffManager] ApplyBuffRemove 找不到对应 Buff", ["BuffUId", e.Uuu], ["TargetFighterUId", e.Rz0]), !1)
+        return this.ZiM(e.Rz0).has(e.Uuu) ? (this.$iM.push([e.Rz0, e.Uuu]), !0) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("DangoBrawl", 78, "[BuffManager] ApplyBuffRemove 找不到对应 Buff", ["BuffUId", e.Uuu], ["TargetFighterUId", e.Rz0]), !1)
     }
     FlushPendingRemovals()
     {
-        if (0 !== this.N7S.length)
+        if (0 !== this.$iM.length)
         {
-            for (var [e, t] of this.N7S) this.X7S(e).delete(t);
-            this.N7S.splice(0)
+            for (var [e, t] of this.$iM) this.ZiM(e).delete(t);
+            this.$iM.splice(0)
         }
     }
-    X7S(e)
+    ZiM(e)
     {
-        return ModelManager_1.ModelManager.DangoBrawlModel?.GetBattleManager()?.GetIsSelfByFighterUid(e) ?? !1 ? this.O7S : this.q7S
+        return ModelManager_1.ModelManager.DangoBrawlModel?.GetBattleManager()?.GetIsSelfByFighterUid(e) ?? !1 ? this.ViM : this.HiM
     }
     ReportBuffTick(e)
     {
-        var t = this.Y7S(e.Uuu);
+        var t = this.erM(e.Uuu);
         if (void 0 === t) Log_1.Log.CheckWarn() && Log_1.Log.Warn("DangoBrawl", 78, "[ReportBuffTick] 找不到对应 Buff，跳过飘字", ["BuffUId", e.Uuu]);
         else
         {
@@ -146,26 +146,26 @@ class DangoBrawlBattleBuffManager
     }
     GetCurrentBuffs(e)
     {
-        e = e ? this.O7S : this.q7S;
+        e = e ? this.ViM : this.HiM;
         return Array.from(e.values())
     }
     GetBuffBrief(e)
     {
-        e = this.Y7S(e);
+        e = this.erM(e);
         return void 0 === e ? void 0 : [e.SourceItemUId, e.BuffConfigId]
     }
-    Y7S(e)
+    erM(e)
     {
-        var t = this.O7S.get(e);
-        return void 0 !== t || void 0 !== (t = this.q7S.get(e)) ? t : void 0
+        var t = this.ViM.get(e);
+        return void 0 !== t || void 0 !== (t = this.HiM.get(e)) ? t : void 0
     }
     Destroy()
     {
-        this.V7S.Destroy();
-        this.F7S.clear();
-        this.N7S.splice(0);
-        this.O7S.clear();
-        this.q7S.clear()
+        this.WiM.Destroy();
+        this.jiM.clear();
+        this.$iM.splice(0);
+        this.ViM.clear();
+        this.HiM.clear()
     }
 }
 exports.DangoBrawlBattleBuffManager = DangoBrawlBattleBuffManager;

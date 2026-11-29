@@ -80,7 +80,7 @@ class UiTimeDilation
     }
     static mjs(i)
     {
-        return ModelManager_1.ModelManager.GameModeModel ? UiTimeDilation.qur() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiTimeDilation", 10, "联机状态,不允许设置界面时停", ["触发界面", i.DebugName], ["界面Id", i.ViewId]), !1) : (UiTimeDilation.Pur(i), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiTimeDilation", 10, "界面时停设置", ["触发界面", i.DebugName], ["设置流速", i.TimeDilation], ["界面Id", i.ViewId]), !0) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiTimeDilation", 10, "GameModeModel不存在,不允许设置界面时停", ["触发界面", i.DebugName], ["界面Id", i.ViewId]), !1)
+        return ModelManager_1.ModelManager.GameModeModel ? UiTimeDilation.qur() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiTimeDilation", 10, "联机状态,不允许设置界面时停", ["触发界面", i.DebugName], ["界面Id", i.ViewId]), !1) : Macro_1.NOT_SHIPPING_ENVIRONMENT && !UiTimeDilation.Enable ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiTimeDilation", 44, "GM禁用了时停功能", ["触发界面", i.DebugName], ["界面Id", i.ViewId]), !1) : (UiTimeDilation.Pur(i), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiTimeDilation", 10, "界面时停设置", ["触发界面", i.DebugName], ["设置流速", i.TimeDilation], ["界面Id", i.ViewId]), !0) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiTimeDilation", 10, "GameModeModel不存在,不允许设置界面时停", ["触发界面", i.DebugName], ["界面Id", i.ViewId]), !1)
     }
     static Pur(i)
     {

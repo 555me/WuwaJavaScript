@@ -64,7 +64,7 @@ class LevelGeneralCommons
     }
     static LUe(e, t, o)
     {
-        var a = t?.Entity?.GetComponent(218);
+        var a = t?.Entity?.GetComponent(220);
         if (a)
         {
             var r = GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(o);
@@ -88,13 +88,13 @@ class LevelGeneralCommons
     {
         var t;
         e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e);
-        e && e.IsInit && (t = e.Entity.GetComponent(218), (e = e.Entity.GetComponent(151))?.StateTagId && t?.RemoveServerTagByIdLocal(e?.StateTagId, "ChangeToDestroyState"), t?.AddServerTagByIdLocal(-1278190765, "ChangeToDestroyState"))
+        e && e.IsInit && (t = e.Entity.GetComponent(220), (e = e.Entity.GetComponent(151))?.StateTagId && t?.RemoveServerTagByIdLocal(e?.StateTagId, "ChangeToDestroyState"), t?.AddServerTagByIdLocal(-1278190765, "ChangeToDestroyState"))
     }
     static RollbackDestroyState(e, t)
     {
         var o;
         e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e);
-        e && e.IsInit && (o = e.Entity.GetComponent(218), e.Entity.GetComponent(151)?.StateTagId && o?.RemoveServerTagByIdLocal(-1278190765, "RollbackDestroyState"), o?.AddServerTagByIdLocal(t, "RollbackDestroyState"))
+        e && e.IsInit && (o = e.Entity.GetComponent(220), e.Entity.GetComponent(151)?.StateTagId && o?.RemoveServerTagByIdLocal(-1278190765, "RollbackDestroyState"), o?.AddServerTagByIdLocal(t, "RollbackDestroyState"))
     }
 }(exports.LevelGeneralCommons = LevelGeneralCommons).IUe = void 0;
 LevelGeneralCommons.TUe = void 0;

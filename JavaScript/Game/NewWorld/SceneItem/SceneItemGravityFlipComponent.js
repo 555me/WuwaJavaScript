@@ -107,8 +107,8 @@ let SceneItemGravityFlipComponent = SceneItemGravityFlipComponent_1 = class Scen
     OnStart()
     {
         this.EIe = this.Entity.GetComponent(0);
-        this.Hte = this.Entity.GetComponent(224);
-        this.Lie = this.Entity.GetComponent(218);
+        this.Hte = this.Entity.GetComponent(226);
+        this.Lie = this.Entity.GetComponent(220);
         this._un = this.Entity.GetComponent(148);
         var t = this.EIe?.PbGravityFlipDirection;
         return this.SetGravityDirection(t) || (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 32, "[SceneItemGravityFlipComponent] InitGravityDirection Failed", ["Id";
@@ -155,7 +155,7 @@ this.EIe?.PbGravityFlipDirection]); this.CurGravityDirection = 0);
     Rtn()
     {
         var t, e, i, s;
-        this.JK_ || (t = this.EIe?.GetPbDataId(), Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 32, "[SceneItemGravityFlipComponent] CreateInteractOption", ["PbDataId", t]), (e = this.Entity.GetComponent(219)) ? ((e = e.GetInteractController()) || Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 32, "[SceneItemGravityFlipComponent]CreateInteractOption Failed_1", ["EntityId", t]); i = new CodeDefineLevelConditionInfo_1.LevelConditionGroup, (s = new CodeDefineLevelConditionInfo_1.LevelConditionCheckGravityFlipEntityDirectionSameAsPlayerInfo).EntityId = this.Entity.Id, i.Conditions?.push(s), (s = new LevelGameplayActionsDefine_1.ActionInteractGravityFlip).EntityId = this.Entity.Id, e.AddClientInteractOption(s, i, "Direct"); this.JK_ = !0) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 32, "[SceneItemGravityFlipComponent]CreateInteractOption Failed_0", ["pbDataId", t]))
+        this.JK_ || (t = this.EIe?.GetPbDataId(), Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 32, "[SceneItemGravityFlipComponent] CreateInteractOption", ["PbDataId", t]), (e = this.Entity.GetComponent(221)) ? ((e = e.GetInteractController()) || Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 32, "[SceneItemGravityFlipComponent]CreateInteractOption Failed_1", ["EntityId", t]); i = new CodeDefineLevelConditionInfo_1.LevelConditionGroup, (s = new CodeDefineLevelConditionInfo_1.LevelConditionCheckGravityFlipEntityDirectionSameAsPlayerInfo).EntityId = this.Entity.Id, i.Conditions?.push(s), (s = new LevelGameplayActionsDefine_1.ActionInteractGravityFlip).EntityId = this.Entity.Id, e.AddClientInteractOption(s, i, "Direct"); this.JK_ = !0) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 32, "[SceneItemGravityFlipComponent]CreateInteractOption Failed_0", ["pbDataId", t]))
     }
     ExecuteInteract()
     {
@@ -304,6 +304,6 @@ this.EIe?.PbGravityFlipDirection]); this.CurGravityDirection = 0);
         this.qZ_ = t
     }
 };
-SceneItemGravityFlipComponent = SceneItemGravityFlipComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(325)], SceneItemGravityFlipComponent);
+SceneItemGravityFlipComponent = SceneItemGravityFlipComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(327)], SceneItemGravityFlipComponent);
 exports.SceneItemGravityFlipComponent = SceneItemGravityFlipComponent;
 //# sourceMappingURL=SceneItemGravityFlipComponent.js.map

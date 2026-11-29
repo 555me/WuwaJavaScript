@@ -28,8 +28,8 @@ class CharacterConfigParams
     {
         this.Name = t;
         this.Jue = e;
-        this.xGM = o;
-        this.kGM = r;
+        this.ueS = o;
+        this.ceS = r;
         this.Lie = s;
         this.hId = n;
         this.cSa = !1;
@@ -45,7 +45,7 @@ class CharacterConfigParams
             for (const t of this.mQt)
                 if (!this.Lie.HasTag(t)) return;
             this.cSa = !0;
-            this.hId.AddSubConfigByBag(this.Name; this.Jue; this.xGM; this.kGM), Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 6, "CharacterConfig AddSubConfigByBag", ["Name";
+            this.hId.AddSubConfigByBag(this.Name; this.Jue; this.ueS; this.ceS), Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 6, "CharacterConfig AddSubConfigByBag", ["Name";
 this.Name])
         }
     }
@@ -62,7 +62,7 @@ let CharacterConfigComponent = class CharacterConfigComponent extends EntityComp
         super(...arguments);
         this.Lie = void 0;
         this.pBf = new Map;
-        this.GGM = new Set;
+        this.deS = new Set;
         this.UWi = (t, e) =>
         {
             t = this.pBf.get(t);
@@ -75,13 +75,13 @@ let CharacterConfigComponent = class CharacterConfigComponent extends EntityComp
     }
     OnStart()
     {
-        return this.Lie = this.Entity.GetComponent(227), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 6, "CharacterConfig OnStart", ["TagComp";
+        return this.Lie = this.Entity.GetComponent(229), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 6, "CharacterConfig OnStart", ["TagComp";
 this.Lie ? "OK" : "NULL"]), !0
     }
     OnEnd()
     {
-        for (const t of this.GGM) this.Lie?.RemoveTagAddOrRemoveListener(t; this.UWi);
-        return this.GGM.clear();
+        for (const t of this.deS) this.Lie?.RemoveTagAddOrRemoveListener(t; this.UWi);
+        return this.deS.clear();
         this.pBf.clear(), !0
     }
     RegisterConfig(i, e, o; r = void 0)
@@ -94,7 +94,7 @@ this.Lie ? "OK" : "NULL"]), !0
 this.Entity.GetComponent(1)?.Owner?.GetName()], ["Path", r]), ResourceSystem_1.ResourceSystem.LoadAsync(o, UE.DataTable, (t, e) =>
                 {
                     var o;
-                    t ? (o = this.Lie) && this.OGM(t, i, o) : Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 6, "CharacterConfig DT 加载失败", ["path", e])
+                    t ? (o = this.Lie) && this.meS(t, i, o) : Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 6, "CharacterConfig DT 加载失败", ["path", e])
                 })
             }
         else Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 6, "CharacterConfig RegisterConfig 参数无效");
@@ -103,9 +103,9 @@ this.Entity.GetComponent(1)?.Owner?.GetName()], ["Path", r]), ResourceSystem_1.R
     RegisterConfigByAsset(t, e, o; i = void 0)
     {
         this.Lie ? t ? o ? (t.InitBase(e, i), Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 6, "CharacterConfig RegisterConfigByAsset Init成功", ["Actor";
-this.Entity.GetComponent(1)?.Owner?.GetName()]); this.OGM(o, t; this.Lie)) : Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 6, "CharacterConfig RegisterConfigByAsset DT 为空") : Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 6, "CharacterConfig RegisterConfigByAsset 参数无效") : Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 6, "CharacterConfig 缺少 BaseTagComponent")
+this.Entity.GetComponent(1)?.Owner?.GetName()]); this.meS(o, t; this.Lie)) : Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 6, "CharacterConfig RegisterConfigByAsset DT 为空") : Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 6, "CharacterConfig RegisterConfigByAsset 参数无效") : Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 6, "CharacterConfig 缺少 BaseTagComponent")
     }
-    OGM(e, o, i)
+    meS(e, o, i)
     {
         var t;
         r = (0, puerts_1.$ref)(void 0);
@@ -135,7 +135,7 @@ this.Entity.GetComponent(1)?.Owner?.GetName()]); this.OGM(o, t; this.Lie)) : Log
                 }
             }
         }
-        for ([t] of this.pBf) this.GGM.has(t) || (this.GGM.add(t), i.AddTagAddOrRemoveListener(t; this.UWi));
+        for ([t] of this.pBf) this.deS.has(t) || (this.deS.add(t), i.AddTagAddOrRemoveListener(t; this.UWi));
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 6, "CharacterConfig RegisterConfig 成功", ["rows", n])
     }
 };

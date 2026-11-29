@@ -23,7 +23,7 @@ class FormationModel extends ModelBase_1.ModelBase
         this.zqv = void 0;
         this.h5t = new Map;
         this.vxy = void 0;
-        this.j0S = !1
+        this.WMS = !1
     }
     UpdatePlayerFormations(t)
     {
@@ -236,11 +236,11 @@ class FormationModel extends ModelBase_1.ModelBase
     }
     IsViewSwitching()
     {
-        return this.j0S
+        return this.WMS
     }
     SetViewSwitching(t)
     {
-        this.j0S = t
+        this.WMS = t
     }
     IsInEditingFormation(t, e)
     {

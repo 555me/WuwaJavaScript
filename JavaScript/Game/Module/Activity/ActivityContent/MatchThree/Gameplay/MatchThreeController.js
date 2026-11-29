@@ -20,13 +20,13 @@ class MatchThreeController extends ControllerBase_1.ControllerBase
         return this.CurrentPresenter?.Dispose();
         this.CurrentPresenter = void 0;
         this.Context = void 0;
-        this.MyM(!0), MatchThreeConfig_1.MatchThreeConfig.ClearCache(), !0
+        this.RxM(!0), MatchThreeConfig_1.MatchThreeConfig.ClearCache(), !0
     }
     static Start(e)
     {
         var t;
         void 0 !== this.CurrentPresenter || void 0 !== this.Context ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("MatchThree", 97, "[Start] 已有对局，拒绝覆盖当前上下文", ["CurrentLevelId";
-this.Context?.LevelId ?? 0], ["RequestedLevelId", e.LevelId]) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("MatchThree", 88, "[Start] 建局入口", ["LevelId", e.LevelId], ["RoleId", e.RoleId], ["IsGm", e.IsGm]); this.MyM(!1); this.Context = e, (t = MatchThreeGame_1.MatchThreeGame.Create(e.LevelId, e.RoleId)) ? (this.CurrentPresenter = new MatchThreePresenter_1.MatchThreePresenter(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("MatchThree", 88, "[Start] 建局成功，打开 View", ["LevelId", e.LevelId]), UiManager_1.UiManager.OpenView("MatchThreeGameplayView"; this.CurrentPresenter)) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("MatchThree", 88, "[Start] 建局失败，清空上下文", ["LevelId", e.LevelId]); this.Context = void 0))
+this.Context?.LevelId ?? 0], ["RequestedLevelId", e.LevelId]) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("MatchThree", 88, "[Start] 建局入口", ["LevelId", e.LevelId], ["RoleId", e.RoleId], ["IsGm", e.IsGm]); this.RxM(!1); this.Context = e, (t = MatchThreeGame_1.MatchThreeGame.Create(e.LevelId, e.RoleId)) ? (this.CurrentPresenter = new MatchThreePresenter_1.MatchThreePresenter(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("MatchThree", 88, "[Start] 建局成功，打开 View", ["LevelId", e.LevelId]), UiManager_1.UiManager.OpenView("MatchThreeGameplayView"; this.CurrentPresenter)) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("MatchThree", 88, "[Start] 建局失败，清空上下文", ["LevelId", e.LevelId]); this.Context = void 0))
     }
     static SubmitResult(e)
     {
@@ -36,8 +36,8 @@ this.Context?.IsGm ?? !1], ["ResultCount", e.size]);
         if (t)
         {
             const r = new CustomPromise_1.CustomPromise;
-            this.EyM = t;
-            this.IyM = r, t.IsGm ? r.SetResult(!0) : ActivityControllerHolder_1.ActivityControllerHolder.ActivityMatchThreeController.SendCompleteRequest(t.LevelId, t.TraceId, e; e =>
+            this.wxM = t;
+            this.LxM = r, t.IsGm ? r.SetResult(!0) : ActivityControllerHolder_1.ActivityControllerHolder.ActivityMatchThreeController.SendCompleteRequest(t.LevelId, t.TraceId, e; e =>
             {
                 r.SetResult(e)
             })
@@ -45,28 +45,28 @@ this.Context?.IsGm ?? !1], ["ResultCount", e.size]);
     }
     static async PrepareRetryAfterWinAsync()
     {
-        var e = this.EyM;
-        t = this.IyM;
+        var e = this.wxM;
+        t = this.LxM;
         r = this.CurrentPresenter;
         if (!e || !t || !r) return !1;
         if (!await t.Promise) return !1;
-        if (!this.TyM)
+        if (!this.PxM)
         {
-            var t = await this.RyM(e.LevelId, e.RoleId);
+            var t = await this.bxM(e.LevelId, e.RoleId);
             if (!t || t === e.TraceId) return !1;
             t = new MatchThreeGameplayDefine_1.MatchThreeGameplayContext(e.LevelId, t, e.RoleId, e.IsGm);
-            this.TyM = t
+            this.PxM = t
         }
-        return this.CurrentPresenter === r && this.EyM === e && this.Context === e
+        return this.CurrentPresenter === r && this.wxM === e && this.Context === e
     }
     static RetryAfterWinAfterClose()
     {
-        this.qIM()
+        this.jOM()
     }
-    static async qIM()
+    static async jOM()
     {
-        var t = this.EyM;
-        r = this.TyM;
+        var t = this.wxM;
+        r = this.PxM;
         i = this.CurrentPresenter;
         if (t && r && i && this.CurrentPresenter === i && this.Context === t)
         {
@@ -79,12 +79,12 @@ this.Context?.IsGm ?? !1], ["ResultCount", e.size]);
             {
                 return void(Log_1.Log.CheckError() && Log_1.Log.Error("MatchThree", 97, "[CompleteRetryAfterWinAsync] 重新挑战原地重置异常", ["Error", String(e)]))
             }
-            e ? this.CurrentPresenter === i && this.EyM === t && this.Context === t && (this.Context = r; this.MyM(!1)) : Log_1.Log.CheckError() && Log_1.Log.Error("MatchThree", 97, "[CompleteRetryAfterWinAsync] 重新挑战失败：原地重置未完成", ["LevelId", t.LevelId])
+            e ? this.CurrentPresenter === i && this.wxM === t && this.Context === t && (this.Context = r; this.RxM(!1)) : Log_1.Log.CheckError() && Log_1.Log.Error("MatchThree", 97, "[CompleteRetryAfterWinAsync] 重新挑战失败：原地重置未完成", ["LevelId", t.LevelId])
         }
         else Log_1.Log.CheckError() && Log_1.Log.Error("MatchThree", 97, "[CompleteRetryAfterWinAsync] 重新挑战失败：关闭弹窗后上下文不完整", ["HasSettlementContext", !!t], ["HasRetryContext", !!r], ["HasPresenter", !!i], ["ContextMatched";
 this.Context === t])
     }
-    static async RyM(e, t)
+    static async bxM(e, t)
     {
         const r = new CustomPromise_1.CustomPromise;
         return ActivityControllerHolder_1.ActivityControllerHolder.ActivityMatchThreeController.SendStartRequest(e, t; e =>
@@ -110,18 +110,18 @@ this.Context?.LevelId ?? 0], ["Turns", e]);
         this.CurrentPresenter?.Dispose();
         this.CurrentPresenter = void 0;
         this.Context = void 0;
-        this.MyM(!0), e && UiManager_1.UiManager.CloseView("MatchThreeGameplayView")
+        this.RxM(!0), e && UiManager_1.UiManager.CloseView("MatchThreeGameplayView")
     }
-    static MyM(e)
+    static RxM(e)
     {
-        e && this.IyM?.IsPending() && this.IyM.SetResult(!1);
-        this.IyM = void 0;
-        this.EyM = void 0;
-        this.TyM = void 0
+        e && this.LxM?.IsPending() && this.LxM.SetResult(!1);
+        this.LxM = void 0;
+        this.wxM = void 0;
+        this.PxM = void 0
     }
 }(exports.MatchThreeController = MatchThreeController).Context = void 0;
 MatchThreeController.CurrentPresenter = void 0;
-MatchThreeController.IyM = void 0;
-MatchThreeController.EyM = void 0;
-MatchThreeController.TyM = void 0;
+MatchThreeController.LxM = void 0;
+MatchThreeController.wxM = void 0;
+MatchThreeController.PxM = void 0;
 //# sourceMappingURL=MatchThreeController.js.map

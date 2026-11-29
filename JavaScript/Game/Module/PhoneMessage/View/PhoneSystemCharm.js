@@ -13,19 +13,19 @@ class PhoneSystemCharm extends UiPanelBase_1.UiPanelBase
     constructor()
     {
         super(...arguments);
-        this.emM = 0;
+        this.sLM = 0;
         this._ii = 0;
         this.yXu = () =>
         {
             var t;
-            i = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatCharmConfig(this.emM);
+            i = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatCharmConfig(this.sLM);
             s = this.GetSpine(0);
             i && s?.IsValid() && 0 !== i.SpineAnimTouch.length && (t = Math.floor(MathUtils_1.MathUtils.GetRandomRange(0, i.SpineAnimTouch.length)); i = i.SpineAnimTouch[t]) && (this._ii = 2; s.SetAnimation(0, i, !1))
         };
-        this.zZS = t =>
+        this.emM = t =>
         {
-            var i = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatCharmConfig(this.emM);
-            i && (0 === this._ii && MathUtils_1.MathUtils.GetRandomRange(0, 1) < i.SpineProbability ? this.oFM() : this.nFM())
+            var i = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatCharmConfig(this.sLM);
+            i && (0 === this._ii && MathUtils_1.MathUtils.GetRandomRange(0, 1) < i.SpineProbability ? this.nZM() : this.sZM())
         }
     }
     OnRegisterComponent()
@@ -36,22 +36,22 @@ this.yXu]]
     }
     Play(t)
     {
-        this.emM = t;
+        this.sLM = t;
         t = this.GetSpine(0);
-        t?.IsValid() && (t.AnimationComplete.Clear(), t.AnimationComplete.Add(this.zZS); this.nFM())
+        t?.IsValid() && (t.AnimationComplete.Clear(), t.AnimationComplete.Add(this.emM); this.sZM())
     }
-    nFM()
+    sZM()
     {
-        var t = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatCharmConfig(this.emM);
+        var t = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatCharmConfig(this.sLM);
         i = this.GetSpine(0);
         t && i?.IsValid() && t.SpineAnimIdle && (this._ii = 0; i.SetAnimation(0, t.SpineAnimIdle, !1))
     }
-    oFM()
+    nZM()
     {
         var t;
-        i = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatCharmConfig(this.emM);
+        i = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatCharmConfig(this.sLM);
         s = this.GetSpine(0);
-        i && s?.IsValid() && (0 !== i.SpineAnimStandby.length && (t = Math.floor(MathUtils_1.MathUtils.GetRandomRange(0, i.SpineAnimStandby.length)); i = i.SpineAnimStandby[t]) ? (this._ii = 1; s.SetAnimation(0, i, !1)) : this.nFM())
+        i && s?.IsValid() && (0 !== i.SpineAnimStandby.length && (t = Math.floor(MathUtils_1.MathUtils.GetRandomRange(0, i.SpineAnimStandby.length)); i = i.SpineAnimStandby[t]) ? (this._ii = 1; s.SetAnimation(0, i, !1)) : this.sZM())
     }
     TriggerInteract()
     {

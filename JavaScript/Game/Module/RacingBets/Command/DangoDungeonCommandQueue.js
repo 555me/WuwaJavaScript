@@ -37,9 +37,9 @@ class DangoDungeonCommandQueue
         for (; 0 < this._kc.length && !this.ckc;) try
         {
             var t = cpp_1.KuroTime.GetMicroseconds64();
-            i = (this.kG1 = this._kc.shift(), 0 < this.kG1.ActionIndex && (this.CurCommandActionIndex = this.kG1.ActionIndex), await this.kG1.Execute(), cpp_1.KuroTime.GetMicroseconds64());
-            this.oUe += i - t;
-            this.vR1(this.kG1.CommandType, i - t)
+            e = (this.kG1 = this._kc.shift(), 0 < this.kG1.ActionIndex && (this.CurCommandActionIndex = this.kG1.ActionIndex), await this.kG1.Execute(), cpp_1.KuroTime.GetMicroseconds64());
+            this.oUe += e - t;
+            this.vR1(this.kG1.CommandType, e - t)
         }
         catch (t)
         {
@@ -48,10 +48,24 @@ class DangoDungeonCommandQueue
         this.yR1();
         this.OnEnd(this.ckc)
     }
-    vR1(t, i)
-    {}
+    vR1(t, e)
+    {
+        var o;
+        Macro_1.NOT_SHIPPING_ENVIRONMENT && ((o = this.pR1.get(t)) ? (o.TotalTime += e, o.Count += 1) : this.pR1.set(t,
+        {
+            TotalTime: e,
+            Count: 1
+        }))
+    }
     yR1()
-    {}
+    {
+        if (Macro_1.NOT_SHIPPING_ENVIRONMENT)
+        {
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("RacingBetsDungeon", 59, "DangoDungeonCommandQueue Stats", ["TotalTime";
+this.oUe.toString()]);
+            for (var [t, e] of this.pR1) Log_1.Log.CheckInfo() && Log_1.Log.Info("RacingBetsDungeon", 59, "DangoDungeonCommandQueue Stats", ["CommandType", t], ["AverageTime", (e.TotalTime / e.Count).toString()], ["TotalTime", e.TotalTime.toString()], ["Count", e.Count.toString()])
+        }
+    }
     OnEnd(t)
     {
         this.HFc && this.HFc(t);

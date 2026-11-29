@@ -17,19 +17,19 @@ class PlayerElementalFieldAbility extends LevelEntityAbilityBase_1.LevelEntityAb
     }
     OnAddAbility(e)
     {
-        return void 0 !== e.GetComponent(383)
+        return void 0 !== e.GetComponent(385)
     }
     ShouldActivate(e)
     {
-        return e.GetComponent(383).FieldOpened && ModelManager_1.ModelManager.GameModeModel.WorldDone
+        return e.GetComponent(385).FieldOpened && ModelManager_1.ModelManager.GameModeModel.WorldDone
     }
     ShouldDeactivate(e)
     {
-        return !e.GetComponent(383).FieldOpened
+        return !e.GetComponent(385).FieldOpened
     }
     OnActivated(e)
     {
-        var t = e.GetComponent(383).FieldShapeComp;
+        var t = e.GetComponent(385).FieldShapeComp;
         t?.IsValid() && ControllerHolder_1.ControllerHolder.ElementalCasketController.RegisterField(e.Id, t)
     }
     OnDeactivated(e)
@@ -44,7 +44,7 @@ class PlayerElementalFieldAbility extends LevelEntityAbilityBase_1.LevelEntityAb
             var r = l.Entity.GetComponent(3)?.SkeletalMesh;
             if (r?.IsValid())
             {
-                var i = t.GetComponent(383);
+                var i = t.GetComponent(385);
                 let e = i.FieldShapeComp;
                 if (!e?.IsValid())
                 {

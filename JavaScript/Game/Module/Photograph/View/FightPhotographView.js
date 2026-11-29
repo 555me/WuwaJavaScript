@@ -76,12 +76,12 @@ class FightPhotographView extends PhotographView_1.PhotographView
     NDc()
     {
         var e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
-        e?.Valid && e.Entity?.Valid && (e = e.Entity.GetComponent(227)) && !e.HasTag(-561064175) && e.AddTag(-561064175)
+        e?.Valid && e.Entity?.Valid && (e = e.Entity.GetComponent(229)) && !e.HasTag(-561064175) && e.AddTag(-561064175)
     }
     VDc()
     {
         var e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
-        e?.Valid && e.Entity?.Valid && (e = e.Entity.GetComponent(227)) && e.HasTag(-561064175) && e.RemoveTag(-561064175)
+        e?.Valid && e.Entity?.Valid && (e = e.Entity.GetComponent(229)) && e.HasTag(-561064175) && e.RemoveTag(-561064175)
     }
 }
 exports.FightPhotographView = FightPhotographView;

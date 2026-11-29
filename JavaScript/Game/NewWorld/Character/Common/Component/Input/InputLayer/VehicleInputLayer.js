@@ -21,9 +21,9 @@ class VehicleInputLayer extends InputLayer_1.InputLayer
         this.Aia = void 0;
         this.xBu = void 0
     }
-    s_S(t)
+    NdS(t)
     {
-        var s = t.GetComponent(257);
+        var s = t.GetComponent(259);
         return s?.VehicleOwner?.InputComponentClass ?
         {
             InputClassPath: s.VehicleOwner.InputComponentClass.AssetPathName?.toString(),
@@ -37,7 +37,7 @@ class VehicleInputLayer extends InputLayer_1.InputLayer
     Init(t)
     {
         const s = t.Entity;
-        e = this.s_S(s);
+        e = this.NdS(s);
         e && (this.ResetBpInputComp(); this.Aia || ResourceSystem_1.ResourceSystem.LoadAsync(e.InputClassPath, UE.Class; t =>
         {
             e.Owner?.IsValid() ? (this.Aia = e.Owner.AddComponentByClass(t, !1, MathUtils_1.MathUtils.DefaultTransform, !1); this.Aia?.IsValid() ? (this.Aia.OwnerActor = e.Owner; this.xBu = this.Aia) : (Log_1.Log.CheckError() && Log_1.Log.Error("Input", 73, "[VehicleInputLayer] 添加InputComponent失败", ["EntityId", s.Id], ["InputClassPath", e.InputClassPath]); this.Aia = void 0)) : Log_1.Log.CheckError() && Log_1.Log.Error("Input", 73, "[VehicleInputLayer] 异步加载完资源后Owner无效", ["EntityId", s.Id])

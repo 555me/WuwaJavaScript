@@ -111,8 +111,8 @@ let SceneItemBuffProducerComponent = SceneItemBuffProducerComponent_1 = class Sc
     }
     OnStart()
     {
-        return this.Hte = this.Entity.GetComponent(224);
-        this.Hte ? (this.Mne = this.Hte.CreatureData.GetPbDataId(); this.wsn = this.Entity.GetComponent(218); this.wsn ? (this.mBe = this.Entity.GetComponent(151); this.mBe ? (this.b1n = !0; this._Mr = !0, ModelManager_1.ModelManager.GameModeModel.IsMulti && ModelManager_1.ModelManager.PlayerInfoModel.GetId() !== ModelManager_1.ModelManager.CreatureModel.GetWorldOwner() ? !(this._Mr = !1) : (this.vtn = this.Entity.GetComponent(95); this.vtn && (this.b1n = !1; this.vtn.AddOnPlayerOverlapCallback(this.gdn)); this.Cdn = this.mBe.State; this.Ore(), !0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 40, "[BuffProducerComp] 组件初始化失败 实体缺少SceneItemStateComponent", ["CreatureDataId";
+        return this.Hte = this.Entity.GetComponent(226);
+        this.Hte ? (this.Mne = this.Hte.CreatureData.GetPbDataId(); this.wsn = this.Entity.GetComponent(220); this.wsn ? (this.mBe = this.Entity.GetComponent(151); this.mBe ? (this.b1n = !0; this._Mr = !0, ModelManager_1.ModelManager.GameModeModel.IsMulti && ModelManager_1.ModelManager.PlayerInfoModel.GetId() !== ModelManager_1.ModelManager.CreatureModel.GetWorldOwner() ? !(this._Mr = !1) : (this.vtn = this.Entity.GetComponent(95); this.vtn && (this.b1n = !1; this.vtn.AddOnPlayerOverlapCallback(this.gdn)); this.Cdn = this.mBe.State; this.Ore(), !0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 40, "[BuffProducerComp] 组件初始化失败 实体缺少SceneItemStateComponent", ["CreatureDataId";
 this.Hte.CreatureData.GetCreatureDataId()], ["PbDataId";
 this.Mne], ["PlayerId";
 this.Hte.CreatureData.GetPlayerId()]), !1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 30, "[BuffProducerComp] 组件初始化失败 实体缺少LevelTagComponent", ["CreatureDataId";
@@ -168,7 +168,7 @@ this.Hte.CreatureData.GetPlayerId()]), !1)) : (Log_1.Log.CheckError() && Log_1.L
         e = t.CheckGetComponent(193);
         if (!e) return !1;
         let i = 0 < e.GetBuffTotalStackById(this.eHr);
-        e = t.CheckGetComponent(212);
+        e = t.CheckGetComponent(214);
         return e && (i ||= 0 < (e.GetFormationBuffComp()?.GetBuffTotalStackById(this.eHr) ?? 0)), i
     }
     fdn()

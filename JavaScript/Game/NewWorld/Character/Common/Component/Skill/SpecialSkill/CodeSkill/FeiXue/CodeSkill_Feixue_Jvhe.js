@@ -39,7 +39,7 @@ class CodeSkill_Feixue_Jvhe extends CodeSkillBase_1.CodeSkillBase
     }
     Zzv(e)
     {
-        var t = this.Entity.GetComponent(227);
+        var t = this.Entity.GetComponent(229);
         t?.HasTag(-169524846) ? (t.HasTag(-1148449449) ? this.iJv(e, [1108409e3, 1108101702]) : t.HasTag(599362821) ? this.iJv(e, [1108201005, 1108401003, 1108409003, 1108101702]) : t.HasTag(-1782647705) ? this.iJv(e, [1108201004, 1108401002, 1108409002, 1108101702]) : this.iJv(e, [1108201003, 1108401001, 1108409001, 1108101702]); this.rJv(e, JVHE_BULLET_ID)) : (this.iJv(e, [1108409e3]); this.rJv(e, JVHE_NO_STACK_BULLET_ID))
     }
     iJv(e, t)
@@ -87,7 +87,7 @@ class CodeSkill_Feixue_Jvhe extends CodeSkillBase_1.CodeSkillBase
     nJv()
     {
         this.zzv();
-        var e = this.Entity.GetComponent(227);
+        var e = this.Entity.GetComponent(229);
         this.Xzv = e?.ListenForTagAddOrRemove(-1256279256; this.Yzv)
     }
     zzv()

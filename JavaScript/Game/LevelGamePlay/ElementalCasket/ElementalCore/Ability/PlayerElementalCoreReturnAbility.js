@@ -30,16 +30,16 @@ class PlayerElementalCoreReturnAbility extends PlayerElementalCoreFollowAbilityB
     }
     ShouldActivate(t)
     {
-        return 3 === t.GetComponent(383).ElementalCoreState
+        return 3 === t.GetComponent(385).ElementalCoreState
     }
     ShouldDeactivate(t)
     {
-        return 3 !== t.GetComponent(383).ElementalCoreState
+        return 3 !== t.GetComponent(385).ElementalCoreState
     }
     OnActivated(t)
     {
         var i;
-        t = t.GetComponent(383);
+        t = t.GetComponent(385);
         e = t.GetElementalCoreActor();
         e?.IsValid() && ((i = t.GetLandedFoundationCoreTransform()) ? (this.j3 = 0; this._ae.FromUeVector(e.D_K2_GetActorLocation()); this.lwm.FromUeQuat(e.K2_GetActorQuaternion()); this.Due.FromUeVector(i.GetLocation()); this.U$o.FromUeRotator(i.Rotator()); this.U$o.Quaternion(this._wm), void 0 !== (i = t.GetCoreWhooshAudio()) && AudioSystem_1.AudioSystem.PostEvent(i, e)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 49, "归还核心时取不到目标底座核心位姿，进行重置"), t.ResetElementalCore()))
     }
@@ -58,7 +58,7 @@ class PlayerElementalCoreReturnAbility extends PlayerElementalCoreFollowAbilityB
     }
     OnTick(i, e)
     {
-        var i = i.GetComponent(383);
+        var i = i.GetComponent(385);
         s = i.Config.CoreConfig;
         if (s)
         {

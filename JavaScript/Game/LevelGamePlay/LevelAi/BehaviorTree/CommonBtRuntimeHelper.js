@@ -26,13 +26,13 @@ class CommonBtRuntimeHelper
             if ("Action" === n.Value.Type)
                 for (const a of n.RefTaskIds) t.add(a);
         var i = ConfigManager_1.ConfigManager.CommonBtConfig?.GetCommonBtData(o.CommonBtId);
-        i && this.BMS(e, o.CommonBtId, i.Tree.Root, t);
+        i && this.RwS(e, o.CommonBtId, i.Tree.Root, t);
         for (const s of o.OverridePlaceholders)
             if ("Action" === s.Value.Type)
                 if ("PerformerAiSplineMove" === s.Value.Action.Name)
                 {
                     var r = s.Value.Action.Params.SplineEntityId ?? 0;
-                    for (const l of s.RefTaskIds) this.kMS(e, o.CommonBtId, l, r, "Override");
+                    for (const l of s.RefTaskIds) this.LwS(e, o.CommonBtId, l, r, "Override");
                     this.InitSplineCommonTree(e, l, r)
                 }
         else
@@ -40,16 +40,16 @@ class CommonBtRuntimeHelper
         else if ("Condition" === s.Value.Type)
             for (const m of s.RefTaskIds) this.aoy(e, m, s.Value.Condition)
     }
-    static BMS(e, o, t, i)
+    static RwS(e, o, t, i)
     {
         var r, n;
         if ("Task" === t.Type) r = t.ActionInfo.TaskId;
-        n = t.ActionInfo.Action, i.has(r) || "PerformerAiSplineMove" !== n.Name || (n = n.Params.SplineEntityId ?? 0; this.kMS(e, o, r, n, "Default"); this.InitSplineCommonTree(e, r, n));
-        else if ("Start" === t.Type) this.BMS(e, o, t.Child, i);
+        n = t.ActionInfo.Action, i.has(r) || "PerformerAiSplineMove" !== n.Name || (n = n.Params.SplineEntityId ?? 0; this.LwS(e, o, r, n, "Default"); this.InitSplineCommonTree(e, r, n));
+        else if ("Start" === t.Type) this.RwS(e, o, t.Child, i);
         else
-            for (const a of t.Children) this.BMS(e, o, a, i)
+            for (const a of t.Children) this.RwS(e, o, a, i)
     }
-    static kMS(e, o, t, i, r)
+    static LwS(e, o, t, i, r)
     {
         var n = e.GetComponent(3)?.Actor?.GetName() ?? "Unknown";
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("BehaviorTree", 118, "[CommonBtRuntimeHelper] 初始化PerformerAiSplineMove", ["EntityName", n], ["EntityId", e.Id], ["CommonBtId", o], ["TaskId", t], ["SplineId", i], ["Source", r])
@@ -76,12 +76,13 @@ class CommonBtRuntimeHelper
         }
         return !0
     }
-    static hoy(e, o)
+    static hoy(e, o; t = 0; i = 0)
     {
-        var e = this.uoy(e, 0, 0);
+        e = this.uoy(e, t, i);
         t = BehaviorTreeParamsParser_1.BehaviorTreeParseRegistry.Instance();
         i = this.jYv();
-        return t.ParseAction(o.Name, o.Params, e, i)
+        t = t.ParseAction(o.Name, o.Params, e, i);
+        return t && "PlayFlow" === o.Name && (t.IsAsync = o.Async ?? !1), t
     }
     static _oy(e, o)
     {
@@ -130,7 +131,7 @@ class CommonBtRuntimeHelper
                     var d = UE.KuroAILibrary.GetNodeFromSubtree(t, i, s);
                     if (d)
                     {
-                        var m = this.hoy(o, l);
+                        var m = this.hoy(o, l, r, n);
                         if (m)
                             for (const _ of Object.keys(m))
                             {
@@ -176,12 +177,12 @@ class CommonBtRuntimeHelper
     static TryLoadSubtreeSaveLoadRecord(e, o, t)
     {
         var i, r, n;
-        e.GetComponent(207)?.CanLoadTimetableSavedData() && (i = (e = e.GetComponent(0)).GetCreatureDataId(), (n = (r = ControllerHolder_1.ControllerHolder.NpcTimetableController.GetTimetableSavedData(i)).BehaviorTreeData.ConsumeRecord()).RunBehaviorNodeId !== t ? ControllerHolder_1.ControllerHolder.NpcTimetableController.ClearTimetableSavedData(i, "InvalidSubtreeRecord") : (UE.KuroAILibrary.LoadBehaviorTreeNodeInfoFromRecordItem(o, n), Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 51, "[NpcTimetable] 读取日程存档 (Subtree)", ["PbDataId";
+        e.GetComponent(209)?.CanLoadTimetableSavedData() && (i = (e = e.GetComponent(0)).GetCreatureDataId(), (n = (r = ControllerHolder_1.ControllerHolder.NpcTimetableController.GetTimetableSavedData(i)).BehaviorTreeData.ConsumeRecord()).RunBehaviorNodeId !== t ? ControllerHolder_1.ControllerHolder.NpcTimetableController.ClearTimetableSavedData(i, "InvalidSubtreeRecord") : (UE.KuroAILibrary.LoadBehaviorTreeNodeInfoFromRecordItem(o, n), Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 51, "[NpcTimetable] 读取日程存档 (Subtree)", ["PbDataId";
 e.GetPbDataId()], ["BTPath", r.BehaviorTreeData.Path], ["ParentNodeId", n.RunBehaviorNodeId], ["NodeInfo", n.SavedNodeMap]), r.BehaviorTreeData.IsValid() || ControllerHolder_1.ControllerHolder.NpcTimetableController.ClearTimetableSavedData(i, "NoNextRecord")))
     }
     static TryClearSaveLoadRecord(e, o, t)
     {
-        e.GetComponent(207)?.CanLoadTimetableSavedData() && (e = e.GetComponent(0).GetCreatureDataId(), ControllerHolder_1.ControllerHolder.NpcTimetableController.ClearTimetableSavedData(e, "AnySubtreeDeactivate"))
+        e.GetComponent(209)?.CanLoadTimetableSavedData() && (e = e.GetComponent(0).GetCreatureDataId(), ControllerHolder_1.ControllerHolder.NpcTimetableController.ClearTimetableSavedData(e, "AnySubtreeDeactivate"))
     }
 }(exports.CommonBtRuntimeHelper = CommonBtRuntimeHelper).doy = 1;
 CommonBtRuntimeHelper.foy = 6;
@@ -189,5 +190,5 @@ CommonBtRuntimeHelper.poy = 8;
 CommonBtRuntimeHelper.Coy = 9;
 CommonBtRuntimeHelper.goy = 10;
 CommonBtRuntimeHelper.moy = 11;
-CommonBtRuntimeHelper.noy = new Map([["Log", 2], ["SetVar", 3], ["PlayRegisteredMontage", 4], ["PlayWalkingOverlayMontage", 5], ["PlayBubble", 6], ["AddPlayBubble", 7], ["ClearPlayBubble", 8], ["EntityLookAt", 9], ["EntityTurnTo", 10], ["NpcLeisureInteract", 11], ["PerformerAiMoveTo", 12], ["Wait", 13], ["ChangeNpcAbpState", 14], ["EnableEntityLookAt", 15], ["DisableEntityLookAt", 16], ["EnterPatrolState", 17]]);
+CommonBtRuntimeHelper.noy = new Map([["Log", 2], ["SetVar", 3], ["PlayRegisteredMontage", 4], ["PlayWalkingOverlayMontage", 5], ["PlayBubble", 6], ["AddPlayBubble", 7], ["ClearPlayBubble", 8], ["EntityLookAt", 9], ["EntityTurnTo", 10], ["NpcLeisureInteract", 11], ["PerformerAiMoveTo", 12], ["Wait", 13], ["ChangeNpcAbpState", 14], ["EnableEntityLookAt", 15], ["DisableEntityLookAt", 16], ["EnterPatrolState", 17], ["PlayFlow", 18]]);
 //# sourceMappingURL=CommonBtRuntimeHelper.js.map

@@ -41,7 +41,7 @@ class HotFixManager
     constructor()
     {
         this.cyr = !1;
-        this.OUM = !1;
+        this.HHM = !1;
         this.IVg = !1;
         this.RefreshViewLoginStateBeforeLogin = () =>
         {
@@ -58,7 +58,7 @@ class HotFixManager
         };
         this.myr = () =>
         {
-            this.dyr.GetUploadLogToggleOn() && !this.OUM && (this.OUM = !0; this.TYy());
+            this.dyr.GetUploadLogToggleOn() && !this.HHM && (this.HHM = !0; this.TYy());
             this.dyr.SetConfirmationItemActive(!1)
         }
     }
@@ -317,7 +317,7 @@ this.dyr]);
     IYy()
     {
         this.cyr = !1;
-        this.OUM = !1;
+        this.HHM = !1;
         this.dyr.SetConfirmationItemActive(!1);
         this.dyr.SetRepairButtonEnable(!1)
     }

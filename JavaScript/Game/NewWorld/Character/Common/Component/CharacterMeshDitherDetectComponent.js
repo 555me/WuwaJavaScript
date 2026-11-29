@@ -208,6 +208,6 @@ let CharacterMeshDitherDetectComponent = CharacterMeshDitherDetectComponent_1 = 
     }
 };
 CharacterMeshDitherDetectComponent.O3g = (t, i) => t.Priority === i.Priority ? -1 : i.Priority - t.Priority;
-CharacterMeshDitherDetectComponent = CharacterMeshDitherDetectComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(368)], CharacterMeshDitherDetectComponent);
+CharacterMeshDitherDetectComponent = CharacterMeshDitherDetectComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(370)], CharacterMeshDitherDetectComponent);
 exports.CharacterMeshDitherDetectComponent = CharacterMeshDitherDetectComponent;
 //# sourceMappingURL=CharacterMeshDitherDetectComponent.js.map

@@ -23,16 +23,16 @@ class BenchSourceAdapter
     {
         this.Pe = void 0;
         this.nx = void 0;
-        this.T7S = void 0;
+        this.PiM = void 0;
         this.Pe = e;
         this.nx = r;
-        this.T7S = a
+        this.PiM = a
     }
     get Kind()
     {
         return DangoBrawlDefine_1.EDragSourceKind.Bench
     }
-    static get U8S()
+    static get GtM()
     {
         return ModelManager_1.ModelManager.DangoBrawlModel.GetRollbackController()
     }
@@ -52,7 +52,7 @@ class BenchSourceAdapter
         if (void 0 === o || !o.IsValid() || !t.IsValid()) return Promise.resolve(void 0);
         DangoBrawlUtil_1.DangoBrawlUtil.ReparentMoveKeepWorld(t, o);
         t = new RealVisual_1.RealVisual(DangoBrawlDefine_1.EDragSourceKind.Bench, e, r.MyConfigId, r.MyTemplateType, r.MyRotation, a, []);
-        return t.DragAnchorOffset = this.T7S.DragAnchorOffset(r.MyTemplateType), Promise.resolve(new DangoBrawlInterface_1.BuildResult(t))
+        return t.DragAnchorOffset = this.PiM.DragAnchorOffset(r.MyTemplateType), Promise.resolve(new DangoBrawlInterface_1.BuildResult(t))
     }
     Cancel(e, r)
     {
@@ -104,7 +104,7 @@ class BenchSourceAdapter
         n.q6n = l;
         i = [], void 0 !== t && i.push(...t), i.push(n);
         o = await e.RequestBagOperate(i);
-        return o || (BenchSourceAdapter.U8S.RestoreToServerAnchor([r.SourceUid]), Log_1.Log.CheckWarn() && Log_1.Log.Warn("DangoBrawl", 109, "[BenchSourceAdapter] RPC 失败，已回滚至服务器锚点")), o
+        return o || (BenchSourceAdapter.GtM.RestoreToServerAnchor([r.SourceUid]), Log_1.Log.CheckWarn() && Log_1.Log.Warn("DangoBrawl", 109, "[BenchSourceAdapter] RPC 失败，已回滚至服务器锚点")), o
     }
     static async Oly(e, r)
     {
@@ -136,7 +136,7 @@ class BenchSourceAdapter
     }
     Fly(e, r)
     {
-        if (void 0 !== r.Bench) return this.Pe.BenchData.MoveItem(e.SourceUid, r.Bench.LguiPos, r.Bench.Rotate), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlBagOperated, DangoBrawlDefine_1.EBagOpKind.BenchToBench, e.SourceUid), BenchSourceAdapter.U8S.TakeSnapshot([])
+        if (void 0 !== r.Bench) return this.Pe.BenchData.MoveItem(e.SourceUid, r.Bench.LguiPos, r.Bench.Rotate), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlBagOperated, DangoBrawlDefine_1.EBagOpKind.BenchToBench, e.SourceUid), BenchSourceAdapter.GtM.TakeSnapshot([])
     }
     Nly(e, r, a)
     {
@@ -147,7 +147,7 @@ class BenchSourceAdapter
             n = a.MyDropLguiPos;
             r = DangoBrawlServerData_1.DangoBrawlBackPackItemServerData.MakeData(a.MyUid, a.MyConfigId, r.Bag.LeftTopPos, r.Bag.Rotate);
             r = new DangoBrawlBackpackItemData_1.DangoBrawlBackpackItemData(r);
-            if (t.DelItemDataFromMap(e.SourceUid), o.AddItemData(r)) return EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlBagOperated, DangoBrawlDefine_1.EBagOpKind.BenchToBag, e.SourceUid), BenchSourceAdapter.U8S.TakeSnapshot([Object.assign(new DangoBrawlInterface_1.OpSnapshotItem,
+            if (t.DelItemDataFromMap(e.SourceUid), o.AddItemData(r)) return EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlBagOperated, DangoBrawlDefine_1.EBagOpKind.BenchToBag, e.SourceUid), BenchSourceAdapter.GtM.TakeSnapshot([Object.assign(new DangoBrawlInterface_1.OpSnapshotItem,
             {
                 Item: r,
                 RestoreTo: DangoBrawlDefine_1.ERestoreZone.Bench,

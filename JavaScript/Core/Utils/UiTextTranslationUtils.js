@@ -24,11 +24,11 @@ class UiTextTranslationUtils
     }
     static Initialize()
     {
-        UE.UIText.SetTextTranslateDelegate((0, puerts_1.toManualReleaseDelegate)(UiTextTranslationUtils.TranslateText)), UE.UIText.SetLocalTextNewDelegate((0, puerts_1.toManualReleaseDelegate)(UiTextTranslationUtils.Ylc))
+        UE.UIText.SetTextTranslateDelegate((0, puerts_1.toManualReleaseDelegate)(UiTextTranslationUtils.TranslateText)), UE.UIText.SetLocalTextNewDelegate((0, puerts_1.toManualReleaseDelegate)(UiTextTranslationUtils.Ylc)), Macro_1.NOT_SHIPPING_ENVIRONMENT && UE.UIText.SetGmReplaceFontDelegate((0, puerts_1.toManualReleaseDelegate)(UiTextTranslationUtils.GmReplaceText))
     }
     static Destroy()
     {
-        UE.UIText.SetTextTranslateDelegate(void 0), UE.UIText.SetLocalTextDelegate(void 0), UE.UIText.SetLocalTextNewDelegate(void 0), (0, puerts_1.releaseManualReleaseDelegate)(UiTextTranslationUtils.TranslateText), (0, puerts_1.releaseManualReleaseDelegate)(UiTextTranslationUtils.Ylc)
+        UE.UIText.SetTextTranslateDelegate(void 0), UE.UIText.SetLocalTextDelegate(void 0), UE.UIText.SetLocalTextNewDelegate(void 0), (0, puerts_1.releaseManualReleaseDelegate)(UiTextTranslationUtils.TranslateText), (0, puerts_1.releaseManualReleaseDelegate)(UiTextTranslationUtils.Ylc), Macro_1.NOT_SHIPPING_ENVIRONMENT && (UE.UIText.SetGmReplaceFontDelegate(void 0), (0, puerts_1.toManualReleaseDelegate)(UiTextTranslationUtils.GmReplaceText))
     }
 }
 exports.UiTextTranslationUtils = UiTextTranslationUtils, (_a = UiTextTranslationUtils).AkiFontData = void 0;

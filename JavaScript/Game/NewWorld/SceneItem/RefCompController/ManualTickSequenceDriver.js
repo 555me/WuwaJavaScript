@@ -13,19 +13,19 @@ class ManualTickSequenceDriver
     constructor()
     {
         this.ujr = new ManualSequencePlayer_1.ManualSequencePlayer;
-        this.RBS = 0;
-        this.LBS = 0;
-        this.wBS = 1;
-        this.bBS = !1;
-        this.PBS = void 0;
+        this.y6S = 0;
+        this.S6S = 0;
+        this.M6S = 1;
+        this.E6S = !1;
+        this.I6S = void 0;
         this._Ke = !1;
         this.nxe = 1;
-        this.ABS = 0;
+        this.T6S = 0;
         this.szo = !1;
-        this.DBS = 0;
-        this.UBS = 0;
-        this.xBS = !1;
-        this.BBS = 0
+        this.R6S = 0;
+        this.L6S = 0;
+        this.w6S = !1;
+        this.b6S = 0
     }
     IsPlaying()
     {
@@ -45,60 +45,60 @@ class ManualTickSequenceDriver
     }
     Play(i, t; e = !1, s)
     {
-        this.ujr.Init(i, !0 === t.IsEnableCenterOffset, t.PreprocessOperation) && (this.PBS = s; this.wBS = Math.abs(t.Rate ?? 1); this.bBS = (t.Rate ?? 1) < 0; this.RBS = this.ujr.GetCurrentSeconds(); this.ABS = 0; this.szo = !1; this.xBS = !1, e && "loop" !== t.PlayMode ? this.kBS(t.Mark) : this.GBS(t))
+        this.ujr.Init(i, !0 === t.IsEnableCenterOffset, t.PreprocessOperation) && (this.I6S = s; this.M6S = Math.abs(t.Rate ?? 1); this.E6S = (t.Rate ?? 1) < 0; this.y6S = this.ujr.GetCurrentSeconds(); this.T6S = 0; this.szo = !1; this.w6S = !1, e && "loop" !== t.PlayMode ? this.P6S(t.Mark) : this.D6S(t))
     }
-    kBS(i)
+    P6S(i)
     {
-        i = this.OBS(i);
-        void 0 !== i && (this.RBS = i; this.LBS = i; this.ujr.SetPositionBySeconds(i, 1));
-        this.qBS()
+        i = this.A6S(i);
+        void 0 !== i && (this.y6S = i; this.S6S = i; this.ujr.SetPositionBySeconds(i, 1));
+        this.U6S()
     }
-    GBS(i)
+    D6S(i)
     {
         var t = i.Mark;
         switch (i.PlayMode)
         {
             case "instant":
-                this.kBS(t);
+                this.P6S(t);
                 break;
             case "loop":
-                this.FBS(i);
+                this.x6S(i);
                 break;
             case "shortestPath":
-                var e = this.OBS(t);
-                if (void 0 === e) return void this.qBS();
-                this.NBS(e);
+                var e = this.A6S(t);
+                if (void 0 === e) return void this.U6S();
+                this.B6S(e);
                 this._Ke = !0;
                 break;
             default:
-                e = this.OBS(t);
-                void 0 !== e ? (this.LBS = e; this._Ke = !0) : this.qBS()
+                e = this.A6S(t);
+                void 0 !== e ? (this.S6S = e; this._Ke = !0) : this.U6S()
         }
     }
-    FBS(i)
+    x6S(i)
     {
         if (this.szo = !0, i.LoopRange?.LeftMark && i.LoopRange.RightMark)
         {
             var t = this.ujr.GetMarkTimeInSeconds(i.LoopRange.LeftMark);
             e = this.ujr.GetMarkTimeInSeconds(i.LoopRange.RightMark);
             if (void 0 === t || void 0 === e) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 80, "[ManualTickSequenceDriver] Loop 区间 Mark 非法, 跳过播放", ["LeftMark", i.LoopRange.LeftMark], ["RightMark", i.LoopRange.RightMark]);
-            this.szo = !1, void this.qBS();
-            this.DBS = Math.min(t, e);
-            this.UBS = Math.max(t, e)
+            this.szo = !1, void this.U6S();
+            this.R6S = Math.min(t, e);
+            this.L6S = Math.max(t, e)
         }
-        else this.DBS = this.ujr.GetStartSeconds();
-        this.UBS = this.ujr.GetEndSeconds();
-        this.RBS = this.bBS ? this.UBS : this.DBS;
-        this.ujr.SetPositionBySeconds(this.RBS, 1);
+        else this.R6S = this.ujr.GetStartSeconds();
+        this.L6S = this.ujr.GetEndSeconds();
+        this.y6S = this.E6S ? this.L6S : this.R6S;
+        this.ujr.SetPositionBySeconds(this.y6S, 1);
         this._Ke = !0
     }
-    NBS(i)
+    B6S(i)
     {
         var t = this.ujr.GetEndSeconds() - this.ujr.GetStartSeconds();
-        e = Math.abs(i - this.RBS);
-        t - e < e - SequenceDriveHelper_1.SEQUENCE_TIME_EPSILON && t > SequenceDriveHelper_1.SEQUENCE_TIME_EPSILON ? (this.xBS = !0, (this.BBS = i) > this.RBS ? this.LBS = this.ujr.GetStartSeconds() : this.LBS = this.ujr.GetEndSeconds()) : (this.xBS = !1; this.LBS = i)
+        e = Math.abs(i - this.y6S);
+        t - e < e - SequenceDriveHelper_1.SEQUENCE_TIME_EPSILON && t > SequenceDriveHelper_1.SEQUENCE_TIME_EPSILON ? (this.w6S = !0, (this.b6S = i) > this.y6S ? this.S6S = this.ujr.GetStartSeconds() : this.S6S = this.ujr.GetEndSeconds()) : (this.w6S = !1; this.S6S = i)
     }
-    OBS(i)
+    A6S(i)
     {
         if (i)
         {
@@ -110,36 +110,36 @@ class ManualTickSequenceDriver
     }
     Tick(i)
     {
-        this._Ke && this.ujr.HasActor() && ((i = i * MathUtils_1.MathUtils.MillisecondToSecond * this.nxe) <= 0 || (i = i * this.wBS) <= 0 || (this.szo ? this.VBS(i) : this.HBS(i)))
+        this._Ke && this.ujr.HasActor() && ((i = i * MathUtils_1.MathUtils.MillisecondToSecond * this.nxe) <= 0 || (i = i * this.M6S) <= 0 || (this.szo ? this.k6S(i) : this.G6S(i)))
     }
-    HBS(i)
+    G6S(i)
     {
-        var t = Math.abs(this.LBS - this.RBS);
-        i + SequenceDriveHelper_1.SEQUENCE_TIME_EPSILON >= t ? (this.RBS = this.LBS; this.ABS = 0; this.ujr.SetPositionBySeconds(this.RBS, 0); this.jBS()) : (i = SequenceDriveHelper_1.SequenceDriveHelper.ClampStep(i; this.ABS, t); this.ABS = i.NextAccumulated, void 0 !== i.Step && (i.Step + SequenceDriveHelper_1.SEQUENCE_TIME_EPSILON >= t ? this.RBS = this.LBS : (t = this.LBS > this.RBS ? 1 : -1; this.RBS += i.Step * t); this.ujr.SetPositionBySeconds(this.RBS, 0)))
+        var t = Math.abs(this.S6S - this.y6S);
+        i + SequenceDriveHelper_1.SEQUENCE_TIME_EPSILON >= t ? (this.y6S = this.S6S; this.T6S = 0; this.ujr.SetPositionBySeconds(this.y6S, 0); this.O6S()) : (i = SequenceDriveHelper_1.SequenceDriveHelper.ClampStep(i; this.T6S, t); this.T6S = i.NextAccumulated, void 0 !== i.Step && (i.Step + SequenceDriveHelper_1.SEQUENCE_TIME_EPSILON >= t ? this.y6S = this.S6S : (t = this.S6S > this.y6S ? 1 : -1; this.y6S += i.Step * t); this.ujr.SetPositionBySeconds(this.y6S, 0)))
     }
-    jBS()
+    O6S()
     {
         var i;
-        (!this.xBS || (this.xBS = !1; i = this.LBS >= this.ujr.GetEndSeconds() - SequenceDriveHelper_1.SEQUENCE_TIME_EPSILON ? this.ujr.GetStartSeconds() : this.ujr.GetEndSeconds(); this.RBS = i; this.LBS = this.BBS; this.ABS = 0; this.ujr.SetPositionBySeconds(i, 1), Math.abs(this.RBS - this.LBS) <= SequenceDriveHelper_1.SEQUENCE_TIME_EPSILON)) && this.qBS()
+        (!this.w6S || (this.w6S = !1; i = this.S6S >= this.ujr.GetEndSeconds() - SequenceDriveHelper_1.SEQUENCE_TIME_EPSILON ? this.ujr.GetStartSeconds() : this.ujr.GetEndSeconds(); this.y6S = i; this.S6S = this.b6S; this.T6S = 0; this.ujr.SetPositionBySeconds(i, 1), Math.abs(this.y6S - this.S6S) <= SequenceDriveHelper_1.SEQUENCE_TIME_EPSILON)) && this.U6S()
     }
-    VBS(t)
+    k6S(t)
     {
-        t = SequenceDriveHelper_1.SequenceDriveHelper.ClampStep(t; this.ABS, Number.MAX_VALUE);
-        if (this.ABS = t.NextAccumulated, void 0 !== t.Step)
+        t = SequenceDriveHelper_1.SequenceDriveHelper.ClampStep(t; this.T6S, Number.MAX_VALUE);
+        if (this.T6S = t.NextAccumulated, void 0 !== t.Step)
         {
             var e;
-            s = this.UBS - this.DBS;
+            s = this.L6S - this.R6S;
             if (!(s <= SequenceDriveHelper_1.SEQUENCE_TIME_EPSILON))
-                if (this.bBS)
+                if (this.E6S)
                 {
-                    let i = this.RBS - t.Step;
-                    i < this.DBS ? (this.ujr.SetPositionBySeconds(this.DBS, 0); e = (this.DBS - i) % s; this.ujr.SetPositionBySeconds(this.UBS, 1); i = this.UBS - e; this.RBS = i) : this.RBS = i, void this.ujr.SetPositionBySeconds(i, 0)
+                    let i = this.y6S - t.Step;
+                    i < this.R6S ? (this.ujr.SetPositionBySeconds(this.R6S, 0); e = (this.R6S - i) % s; this.ujr.SetPositionBySeconds(this.L6S, 1); i = this.L6S - e; this.y6S = i) : this.y6S = i, void this.ujr.SetPositionBySeconds(i, 0)
                 }
             else
             {
-                let i = this.RBS + t.Step;
-                i > this.UBS && (this.ujr.SetPositionBySeconds(this.UBS, 0); e = (i - this.UBS) % s; this.ujr.SetPositionBySeconds(this.DBS, 1); i = this.DBS + e);
-                this.RBS = i;
+                let i = this.y6S + t.Step;
+                i > this.L6S && (this.ujr.SetPositionBySeconds(this.L6S, 0); e = (i - this.L6S) % s; this.ujr.SetPositionBySeconds(this.R6S, 1); i = this.R6S + e);
+                this.y6S = i;
                 this.ujr.SetPositionBySeconds(i, 0)
             }
         }
@@ -148,24 +148,24 @@ class ManualTickSequenceDriver
     {
         this.nxe = i
     }
-    qBS()
+    U6S()
     {
         this._Ke = !1;
-        var i = this.PBS;
-        this.PBS = void 0, i?.()
+        var i = this.I6S;
+        this.I6S = void 0, i?.()
     }
     Stop()
     {
-        this.PBS = void 0;
+        this.I6S = void 0;
         this._Ke = !1
     }
     Release()
     {
         this.Stop();
         this.szo = !1;
-        this.xBS = !1;
-        this.bBS = !1;
-        this.ABS = 0;
+        this.w6S = !1;
+        this.E6S = !1;
+        this.T6S = 0;
         this.ujr.Release()
     }
 }

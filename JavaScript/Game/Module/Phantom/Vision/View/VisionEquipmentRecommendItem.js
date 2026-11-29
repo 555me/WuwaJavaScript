@@ -39,7 +39,7 @@ class VisionEquipmentRecommendItem extends UiPanelBase_1.UiPanelBase
         this.Xty = void 0;
         this.Yty = void 0;
         this.zty = void 0;
-        this.kES = 0;
+        this.uDS = 0;
         this.O5t = 0;
         this.ko_ = 0;
         this.CurrentPlanInfo = void 0;
@@ -182,7 +182,7 @@ this.Yty.CreateThenShowByActorAsync(this.GetItem(7).GetOwner())])
     ChangeCost(t, i)
     {
         this.ko_ = i;
-        this.kES = t;
+        this.uDS = t;
         this.g_m(i);
         t = this.CurrentPlanInfo ?? this.MatchDefaultPlan(i);
         t && (t === this.CurrentPlanInfo ? this.Wo_() : this.aiy(t))
@@ -319,7 +319,7 @@ this.Yty.CreateThenShowByActorAsync(this.GetItem(7).GetOwner())])
     }
     g_m(t)
     {
-        let i = this.kES;
+        let i = this.uDS;
         this.Iam && (e = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomItemByMonsterId(this.Iam.MonsterId)[0].Rarity; i = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomRareConfig(e).Cost);
         this.O5t = i;
         var e = ModelManager_1.ModelManager.VisionRecommendModel.GetRoleCostAttrRecommendInfo(t, i);

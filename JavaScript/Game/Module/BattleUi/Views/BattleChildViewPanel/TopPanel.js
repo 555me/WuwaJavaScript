@@ -164,7 +164,7 @@ class TopPanel extends BattleChildViewPanel_1.BattleChildViewPanel
         };
         this.QF_ = () =>
         {
-            var t = ModelManager_1.ModelManager.AlertAreaModel?.GetAlertUiVisibleAreaId();
+            var t = ModelManager_1.ModelManager.AlertAreaModel?.GetAlertUiVisibleAreaId("Vault");
             void 0 === t ? this.BMl?.EndShow() : this.BMl?.StartShow(t)
         };
         this.VL1 = () =>
@@ -348,7 +348,7 @@ this.xF1();
 this.W9a();
 this.yml();
 this.qMl();
-this.bcM();
+this.URM();
 this.vO_();
 this.jL1();
 this.paC();
@@ -702,7 +702,7 @@ this.qBy()]);
         var t = this.GetItem(15);
         this.zet = await this.NewDynamicChildViewAsync(t.GetOwner(), SilentAreaInfoView_1.SilentAreaView)
     }
-    async bcM()
+    async URM()
     {
         var t = this.GetItem(24);
         this.PNf = await this.NewDynamicChildViewByResourceId(t, "UiItem_RewardList", RewardListView_1.RewardListView)

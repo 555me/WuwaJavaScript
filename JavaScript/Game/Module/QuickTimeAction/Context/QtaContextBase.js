@@ -42,7 +42,7 @@ class QtaContextBase
         this.xOC = void 0;
         this.BOC = (t, i) =>
         {
-            this.IsEnd() || t && 1 === i && this.SetQtaResult(4)
+            this.IsEnd() || (QtaLog_1.QtaLog.Debug(this, "Qta条件结果", ["", i], ["met", t]), t && 1 === i && this.SetQtaResult(4))
         };
         this.yh0 = [];
         this.otv = [];
@@ -109,25 +109,31 @@ class QtaContextBase
     }
     Sh0(t)
     {
-        var i = this.ExtraParams?.EntityHandle?.Entity?.GetComponent(227);
+        var i = this.ExtraParams?.EntityHandle?.Entity?.GetComponent(229);
         if (i)
         {
             if (0 < this.yh0.length)
             {
                 for (let t = this.yh0.length - 1; 0 <= t;
                     --t) i.RemoveTag(this.yh0[t]);
+                QtaLog_1.QtaLog.Debug(this, "Qta移除Tag", ["";
+this.yh0.length]);
                 this.yh0.length = 0
             }
             if (t && this.Config)
             {
                 var e = this.Config.BaseConfig.ActiveTags.GameplayTags;
                 if (0 < e.Num())
+                {
                     for (let t = 0; t < e.Num();
                         ++t)
                     {
                         var s = e.Get(t);
                         this.yh0.push(s.TagId), i.AddTag(s.TagId)
                     }
+                    QtaLog_1.QtaLog.Debug(this, "Qta附加Tag", ["";
+this.yh0.length])
+                }
             }
         }
     }
@@ -189,13 +195,14 @@ class QtaContextBase
         if (!this.IsEnd())
         {
             if (this.e4v) this.StateInner = 3;
-            this.ResultTypeInner = t;
+            this.ResultTypeInner = t, QtaLog_1.QtaLog.Debug(this, "Qta强制结束, 存在其它禁止战斗输入的界面");
             else
             {
-                if (this.UOC) return 1 === this.StateInner ? void 0 : (this.StateInner = 1, void(this.ResultTypeInner = t));
+                if (this.UOC) return 1 === this.StateInner ? void 0 : (this.StateInner = 1; this.ResultTypeInner = t, void QtaLog_1.QtaLog.Debug(this, "Qta等待结束"));
                 if (1 === t && this.PassTime < this.LeastDuration) return this.StateInner = 2;
-                this.ResultTypeInner = t, void this.OnQtaPendingSuccess()
+                this.ResultTypeInner = t, QtaLog_1.QtaLog.Debug(this, "Qta等待成功"), void this.OnQtaPendingSuccess()
             }
+            QtaLog_1.QtaLog.Debug(this, "Qta结果", ["", QtaDefine_1.descQtaResult.get(t) ?? t]);
             this.StateInner = 3;
             this.ResultTypeInner = t;
             this.OnQtaResult(t);

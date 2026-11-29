@@ -46,12 +46,12 @@ let MonsterBehaviorComponent = class MonsterBehaviorComponent extends EntityComp
         this.tVr = void 0;
         this.Llt = !0;
         this.K1_ = !1;
-        this.ViS = !1;
-        this.HiS = void 0;
+        this.zoS = !1;
+        this.JoS = void 0;
         this.Kqr = (t, e) =>
         {
             var i;
-            e !== CharacterUnifiedStateTypes_1.ECharPositionState.Water || this.Xte.HasTag(-1714966381) || (e = this.Hte.ActorLocationProxy, (i = Protocol_1.Aki.Protocol.Ve_.create()).l8n = e, CombatMessage_1.CombatNet.Send(26858; this.Entity, i))
+            e !== CharacterUnifiedStateTypes_1.ECharPositionState.Water || this.Xte.HasTag(-1714966381) || (e = this.Hte.ActorLocationProxy, (i = Protocol_1.Aki.Protocol.Ve_.create()).l8n = e, CombatMessage_1.CombatNet.Send(18852; this.Entity, i))
         };
         this.qtn = () =>
         {
@@ -79,15 +79,15 @@ let MonsterBehaviorComponent = class MonsterBehaviorComponent extends EntityComp
                 }, 100))
             }
         };
-        this.jiS = (t, e) =>
+        this.ZoS = (t, e) =>
         {
-            this.$iS(e)
+            this.enS(e)
         }
     }
     OnStart()
     {
         this.Hte = this.Entity.CheckGetComponent(3);
-        this.Xte = this.Entity.CheckGetComponent(227);
+        this.Xte = this.Entity.CheckGetComponent(229);
         this.tVr = this.Entity.CheckGetComponent(77), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged; this.Kqr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.AiTaskWanderForResetEnd; this.qtn);
         this.N1t = this.Xte.ListenForTagAddOrRemove(1996802261; this.Ntn);
         this.S7a = this.Xte.ListenForTagAddOrRemove(1681491134; this.E7a);
@@ -97,7 +97,7 @@ let MonsterBehaviorComponent = class MonsterBehaviorComponent extends EntityComp
     }
     OnActivate()
     {
-        var t = !!this.Entity.GetComponent(245);
+        var t = !!this.Entity.GetComponent(247);
         ModelManager_1.ModelManager.GameModeModel.IsMulti || t || this.tVr?.SetEnableMovementSync(!1, "MonsterBehaviorComponent OnActivate");
         this.K1_ && (MathUtils_1.MathUtils.CommonTempVector.DeepCopy(this.Hte.CreatureData.GetInitLocation()); this.Hte.Actor.KuroSetMovementMode(
         {
@@ -108,8 +108,8 @@ let MonsterBehaviorComponent = class MonsterBehaviorComponent extends EntityComp
     OnPostActivate()
     {
         var t = -970439986;
-        this.$iS(this.Xte.HasTag(t));
-        this.HiS = this.Xte.ListenForTagAddOrRemove(t; this.jiS)
+        this.enS(this.Xte.HasTag(t));
+        this.JoS = this.Xte.ListenForTagAddOrRemove(t; this.ZoS)
     }
     OnEnd()
     {
@@ -117,12 +117,12 @@ let MonsterBehaviorComponent = class MonsterBehaviorComponent extends EntityComp
         this.N1t && this.N1t.EndTask();
         this.N1t = void 0;
         this.S7a && (this.S7a.EndTask(); this.S7a = void 0);
-        this.HiS && (this.HiS.EndTask(); this.HiS = void 0);
-        this.ViS && ControllerHolder_1.ControllerHolder.ElementalCasketController.UnRegisterMonsterDetectable(this.Entity), 0 !== this.y7a && (EffectSystem_1.EffectSystem.StopEffectById(this.y7a, "MonsterBehaviorComponent.OnEnd", !0); this.y7a = 0), !0
+        this.JoS && (this.JoS.EndTask(); this.JoS = void 0);
+        this.zoS && ControllerHolder_1.ControllerHolder.ElementalCasketController.UnRegisterMonsterDetectable(this.Entity), 0 !== this.y7a && (EffectSystem_1.EffectSystem.StopEffectById(this.y7a, "MonsterBehaviorComponent.OnEnd", !0); this.y7a = 0), !0
     }
-    $iS(t)
+    enS(t)
     {
-        this.ViS !== t && ((this.ViS = t) ? ControllerHolder_1.ControllerHolder.ElementalCasketController.RegisterMonsterDetectable(this.Entity) : ControllerHolder_1.ControllerHolder.ElementalCasketController.UnRegisterMonsterDetectable(this.Entity))
+        this.zoS !== t && ((this.zoS = t) ? ControllerHolder_1.ControllerHolder.ElementalCasketController.RegisterMonsterDetectable(this.Entity) : ControllerHolder_1.ControllerHolder.ElementalCasketController.UnRegisterMonsterDetectable(this.Entity))
     }
 };
 MonsterBehaviorComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(100)], MonsterBehaviorComponent);

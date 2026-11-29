@@ -15,7 +15,7 @@ class DangobrawlLockShopGoodsComponent extends DangobrawlHotKeyComponentBase_1.D
     constructor()
     {
         super(...arguments);
-        this.RIM = (e, t) =>
+        this.DOM = (e, t) =>
         {
             this.RequestRefresh()
         }
@@ -27,18 +27,18 @@ class DangobrawlLockShopGoodsComponent extends DangobrawlHotKeyComponentBase_1.D
     }
     OnAddEventListener()
     {
-        super.OnAddEventListener(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlShopLockChangedNotify; this.RIM)
+        super.OnAddEventListener(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlShopLockChangedNotify; this.DOM)
     }
     OnRemoveEventListener()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlShopLockChangedNotify; this.RIM), super.OnRemoveEventListener()
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlShopLockChangedNotify; this.DOM), super.OnRemoveEventListener()
     }
     OnRefreshHotKeyTextId(e)
     {
-        this.SetHotKeyTextId(this.wIM() ? "UnlockTips" : "LockTips2");
+        this.SetHotKeyTextId(this.AOM() ? "UnlockTips" : "LockTips2");
         this.RefreshHotKeyNameText()
     }
-    wIM()
+    AOM()
     {
         var e = this.CurrentHovered;
         return !(e?.Source !== DangoBrawlDefine_1.EDragSourceKind.Shop || e.Id <= 0) && (ActivityControllerHolder_1.ActivityControllerHolder.ActivityDangoBrawlController?.MyActivityData?.ShopServerData.GetSlotInfo(e.Id)?.pBs ?? !1)

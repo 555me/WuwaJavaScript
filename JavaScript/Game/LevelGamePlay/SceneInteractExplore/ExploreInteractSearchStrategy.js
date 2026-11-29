@@ -17,42 +17,45 @@ class ExploreInteractSearchStrategy extends SceneInteractSearchStrategyDefine_1.
     {
         super(...arguments);
         this.Priority = 50;
-        this.bMS = new SceneInteractBlockChecker_1.SphereTraceBlockChecker(PROFILE_KEY)
+        this.KwS = new SceneInteractBlockChecker_1.SphereTraceBlockChecker(PROFILE_KEY)
     }
     SelectBest(r, c)
     {
-        if (this.R1S(c))
+        if (this.UcS(c))
         {
-            var n;
-            a = c.CurrentRoleLocation;
-            S = SceneInteractDebugDraw_1.SceneInteractDebugDraw.Enabled;
-            i = SceneInteractDebugDraw_1.SceneInteractDebugDraw.RangeDrawEnabled;
+            var a = c.CurrentRoleLocation;
+            n = SceneInteractDebugDraw_1.SceneInteractDebugDraw.Enabled;
+            S = SceneInteractDebugDraw_1.SceneInteractDebugDraw.RangeDrawEnabled;
             let e = -MathUtils_1.MathUtils.MaxFloat;
             t = void 0;
-            for (const s of r) s instanceof ExploreInteractPoint_1.ExploreInteractPoint && (s.ClearResolvedSplineLanding(), i && SceneInteractDebugDraw_1.SceneInteractDebugDraw.DrawEntityTriggerRange(s.GetEntityHandle()), c.IsInteractingPoint(s) || s.CheckEntityCondition() && (n = s.GetLockWeight(a), S && s.UseTwoPhaseBlockCheck() && SceneInteractDebugDraw_1.SceneInteractDebugDraw.DrawInRangePoint(a, s, n, void 0), n > e) && (e = n; t = s));
+            var i;
+            s = {
+                PlayerLocation: a
+            };
+            for (const o of r) o instanceof ExploreInteractPoint_1.ExploreInteractPoint && (o.ClearResolvedSplineLanding(), S && SceneInteractDebugDraw_1.SceneInteractDebugDraw.DrawEntityTriggerRange(o.GetEntityHandle()), c.IsInteractingPoint(o) || o.CheckPointCondition(s) && (i = o.GetLockWeight(a), n && o.UseTwoPhaseBlockCheck() && SceneInteractDebugDraw_1.SceneInteractDebugDraw.DrawInRangePoint(a, o, i, void 0), i > e) && (e = i; t = o));
             if (t && e !== -MathUtils_1.MathUtils.MaxFloat)
                 if (SceneInteractScreenCheckUtils_1.SceneInteractScreenCheckUtils.IsLocationInScreen(t.GetLocation()))
                 {
-                    if (!this.UEf(t, c)) return t.TryResolveSplineLanding(c), S && t.UseTwoPhaseBlockCheck() && SceneInteractDebugDraw_1.SceneInteractDebugDraw.DrawSelectedPoint(a, t, e, void 0), t;
-                    S && t.UseTwoPhaseBlockCheck() && SceneInteractDebugDraw_1.SceneInteractDebugDraw.DrawSelectedPoint(a, t, e, "被遮挡")
+                    if (!this.UEf(t, c)) return t.TryResolveSplineLanding(c), n && t.UseTwoPhaseBlockCheck() && SceneInteractDebugDraw_1.SceneInteractDebugDraw.DrawSelectedPoint(a, t, e, void 0), t;
+                    n && t.UseTwoPhaseBlockCheck() && SceneInteractDebugDraw_1.SceneInteractDebugDraw.DrawSelectedPoint(a, t, e, "被遮挡")
                 }
-            else S && t.UseTwoPhaseBlockCheck() && SceneInteractDebugDraw_1.SceneInteractDebugDraw.DrawSelectedPoint(a, t, e, "不在屏幕内")
+            else n && t.UseTwoPhaseBlockCheck() && SceneInteractDebugDraw_1.SceneInteractDebugDraw.DrawSelectedPoint(a, t, e, "不在屏幕内")
         }
     }
     Dispose()
     {
-        this.bMS.Dispose()
+        this.KwS.Dispose()
     }
-    R1S(e)
+    UcS(e)
     {
         var e = e.CurrentRoleEntityHandle?.Entity;
-        return !(!e || !(e = e.GetComponent(227)) || e.HasTag(283451623) || !e.HasTag(-1898186757))
+        return !(!e || !(e = e.GetComponent(229)) || e.HasTag(283451623) || !e.HasTag(-1898186757))
     }
     UEf(r, e)
     {
         var t;
         c = r.GetRaycastDestLocation();
-        return !!c && (t = r.UseTwoPhaseBlockCheck(); this.bMS.IsBlocked(c, e, t, (e, t) => r.FilterTraceResult(e, t), t && SceneInteractDebugDraw_1.SceneInteractDebugDraw.Enabled))
+        return !!c && (t = r.UseTwoPhaseBlockCheck(); this.KwS.IsBlocked(c, e, t, (e, t) => r.FilterTraceResult(e, t), t && SceneInteractDebugDraw_1.SceneInteractDebugDraw.Enabled))
     }
 }
 exports.ExploreInteractSearchStrategy = ExploreInteractSearchStrategy;

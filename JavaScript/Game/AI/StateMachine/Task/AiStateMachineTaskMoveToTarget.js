@@ -23,7 +23,8 @@ class AiStateMachineTaskMoveToTarget extends AiStateMachineTask_1.AiStateMachine
         this.Due = Vector_1.Vector.Create();
         this.Xne = !1;
         this._se = 0;
-        this.pRa = 0
+        this.pRa = 0;
+        this.rSS = 0
     }
     OnInit(t)
     {
@@ -35,7 +36,7 @@ class AiStateMachineTaskMoveToTarget extends AiStateMachineTask_1.AiStateMachine
     }
     OnEnter(t)
     {
-        switch (this.Xne = !0; this.WalkOff || this.Node.MoveComponent?.SetWalkOffLedgeRecord(!1); this.TargetType)
+        switch (this.Xne = !0; this.rSS = 0; this.WalkOff || this.Node.MoveComponent?.SetWalkOffLedgeRecord(!1); this.TargetType)
         {
             case 0:
                 this.vRa();
@@ -86,6 +87,7 @@ class AiStateMachineTaskMoveToTarget extends AiStateMachineTask_1.AiStateMachine
                 case 2:
                     t.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Run)
             }
+            this.rSS = this.Node.MoveComponent.MoveController.GetCurrentMoveHandleId();
             this.pRa = this.Node.ElapseTime
         }
         else this.$ne(!1)
@@ -96,6 +98,8 @@ class AiStateMachineTaskMoveToTarget extends AiStateMachineTask_1.AiStateMachine
     }
     OnExit()
     {
+        this.Node.MoveComponent?.MoveController.StopMoveByHandleId(this.rSS, "AiStateMachineTaskMoveToTarget.OnExit");
+        this.rSS = 0;
         var t = this.Node.AiComponent.AiController;
         t && (AiContollerLibrary_1.AiControllerLibrary.ClearInputForAiController(t); this.WalkOff || this.Node.MoveComponent?.SetWalkOffLedgeRecord(!0))
     }

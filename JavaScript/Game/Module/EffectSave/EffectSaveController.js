@@ -21,11 +21,11 @@ class EffectSaveController extends ControllerBase_1.ControllerBase
 {
     static OnInit()
     {
-        return Net_1.Net.Register(17780, EffectSaveController.EffectAddNotify), Net_1.Net.Register(23152, EffectSaveController.EffectRemoveNotify), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnEnterOnlineWorld, EffectSaveController.RemoveEffectOnOnlineModeChange), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLeaveOnlineWorld, EffectSaveController.RemoveEffectOnOnlineModeChange), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.LeaveInstanceDungeon, EffectSaveController.OnLeaveInstanceDungeon), !0
+        return Net_1.Net.Register(26202, EffectSaveController.EffectAddNotify), Net_1.Net.Register(23179, EffectSaveController.EffectRemoveNotify), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnEnterOnlineWorld, EffectSaveController.RemoveEffectOnOnlineModeChange), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLeaveOnlineWorld, EffectSaveController.RemoveEffectOnOnlineModeChange), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.LeaveInstanceDungeon, EffectSaveController.OnLeaveInstanceDungeon), !0
     }
     static OnClear()
     {
-        return Net_1.Net.UnRegister(17780), Net_1.Net.UnRegister(23152), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnEnterOnlineWorld, EffectSaveController.RemoveEffectOnOnlineModeChange), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLeaveOnlineWorld, EffectSaveController.RemoveEffectOnOnlineModeChange), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.LeaveInstanceDungeon, EffectSaveController.OnLeaveInstanceDungeon);
+        return Net_1.Net.UnRegister(26202), Net_1.Net.UnRegister(23179), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnEnterOnlineWorld, EffectSaveController.RemoveEffectOnOnlineModeChange), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLeaveOnlineWorld, EffectSaveController.RemoveEffectOnOnlineModeChange), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.LeaveInstanceDungeon, EffectSaveController.OnLeaveInstanceDungeon);
         this.Yag("[EffectSaveController] Remove By Controller Clear"), !0
     }
     static MarkEffectSave(t, e, o)
@@ -36,7 +36,7 @@ class EffectSaveController extends ControllerBase_1.ControllerBase
             X: o.Pitch,
             Y: o.Roll,
             Z: o.Yaw
-        }, Net_1.Net.Call(29268, r; e =>
+        }, Net_1.Net.Call(16748, r; e =>
         {
             e?.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs && Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 94, "[EffectSaveController] 转发特效信息至服务器失败", ["effectPath", t], ["errorCode", e?.G9n])
         })) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 94, "[EffectSaveController] 特效路径在t.特效保留.xlsx中未配置", ["effectPath", t])

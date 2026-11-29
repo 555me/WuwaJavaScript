@@ -20,9 +20,16 @@ PlayerElementalFieldEffectAbility_1 = require("../LevelGamePlay/ElementalCasket/
 PlayerElementalFieldRenderMaskAbility_1 = require("../LevelGamePlay/ElementalCasket/ElementalField/Ability/PlayerElementalFieldRenderMaskAbility");
 PlayerElementalFieldToggleAbility_1 = require("../LevelGamePlay/ElementalCasket/ElementalField/Ability/PlayerElementalFieldToggleAbility");
 PlayerElementalReactionAbility_1 = require("../LevelGamePlay/ElementalCasket/ElementalField/Ability/PlayerElementalReactionAbility");
+PathEffectAbility_1 = require("../LevelGamePlay/PathEffect/PathEffectAbility");
+JellyfishBarrierRippleAbility_1 = require("../NewWorld/Character/Common/Component/Abilities/Follow/Jellyfish/JellyfishBarrierRippleAbility");
+JellyfishChangeVisionBtnViewAbility_1 = require("../NewWorld/Character/Common/Component/Abilities/Follow/Jellyfish/JellyfishChangeVisionBtnViewAbility");
+JellyfishLightEmittingAbility_1 = require("../NewWorld/Character/Common/Component/Abilities/Follow/Jellyfish/JellyfishLightEmittingAbility");
+JellyfishSenseDistanceBackAbility_1 = require("../NewWorld/Character/Common/Component/Abilities/Follow/Jellyfish/JellyfishSenseDistanceBackAbility");
+PlayerConditionalPerceptionAbility_1 = require("../NewWorld/Player/Ability/PlayerConditionalPerceptionAbility");
 PlayerSceneInteractPointViewAbility_1 = require("../NewWorld/Player/Ability/PlayerSceneInteractPointViewAbility");
 PlayerSceneInteractTagAbility_1 = require("../NewWorld/Player/Ability/PlayerSceneInteractTagAbility");
 PlayerSearchSceneInteractPointAbility_1 = require("../NewWorld/Player/Ability/PlayerSearchSceneInteractPointAbility");
+SmartObjectAiAlertNotifyAbility_1 = require("../NewWorld/SceneItem/Common/Component/AiAlert/SmartObjectAiAlertNotifyAbility");
 class LevelEntityAbilityCenter
 {
     static Init()
@@ -92,6 +99,21 @@ class LevelEntityAbilityCenter
         }), e(16, PlayerSceneInteractTagAbility_1.PlayerSceneInteractTagAbility,
         {
             NeedTickActivate: !0
+        }), e(22, PlayerConditionalPerceptionAbility_1.PlayerConditionalPerceptionAbility,
+        {
+            NeedTickActivate: !0
+        }), e(17, JellyfishChangeVisionBtnViewAbility_1.JellyfishChangeVisionBtnViewAbility,
+        {
+            NeedTickActivate: !0
+        }), e(18, JellyfishSenseDistanceBackAbility_1.JellyfishSenseDistanceBackAbility,
+        {
+            NeedTickActivate: !0
+        }), e(19, JellyfishLightEmittingAbility_1.JellyfishLightEmittingAbility), e(20, JellyfishBarrierRippleAbility_1.JellyfishBarrierRippleAbility,
+        {
+            NeedTickActivate: !0
+        }), e(21, PathEffectAbility_1.PathEffectAbility), e(23, SmartObjectAiAlertNotifyAbility_1.SmartObjectAiAlertNotifyAbility,
+        {
+            NeedTickActivate: !0
         })
     }
     static Bdy(e)
@@ -99,9 +121,9 @@ class LevelEntityAbilityCenter
         if (e && 0 !== e.length)
         {
             var l = new Set;
-            for (const t of e)
+            for (const i of e)
             {
-                let e = t;
+                let e = i;
                 for (; void 0 !== e && !l.has(e);) l.add(e);
                 e = GameplayTagUtils_1.GameplayTagUtils.GetParentTag(e)
             }
@@ -110,14 +132,14 @@ class LevelEntityAbilityCenter
     }
     static kdy(e, l)
     {
-        let t = this.xdy.get(e);
-        t || (t = new Set; this.xdy.set(e, t)), t.add(l)
+        let i = this.xdy.get(e);
+        i || (i = new Set; this.xdy.set(e, i)), i.add(l)
     }
     static CreateAbility(e)
     {
         var l;
-        t = this.Udy.get(e);
-        if (t) return l = t.Config, new t.Creator(e, l.TickPhase, l.TickOrder, l.NeedTickActivate);
+        i = this.Udy.get(e);
+        if (i) return l = i.Config, new i.Creator(e, l.TickPhase, l.TickOrder, l.NeedTickActivate);
         Log_1.Log.CheckError() && Log_1.Log.Error("Capability", 49, "LevelEntityAbility 未注册，无法创建", ["type", e])
     }
     static GetConfig(e)
@@ -130,25 +152,25 @@ class LevelEntityAbilityCenter
     }
 }(exports.LevelEntityAbilityCenter = LevelEntityAbilityCenter).Udy = new Map;
 LevelEntityAbilityCenter.xdy = new Map;
-LevelEntityAbilityCenter.pUr = (e, l; t = void 0) =>
+LevelEntityAbilityCenter.pUr = (e, l; i = void 0) =>
 {
     if (!LevelEntityAbilityCenter.Udy.has(e))
-        if (t)
+        if (i)
         {
-            var i = LevelEntityAbilityCenter.Bdy(t.BlockedTags);
-            if (t.BlockedTags = i, LevelEntityAbilityCenter.Udy.set(e,
+            var t = LevelEntityAbilityCenter.Bdy(i.BlockedTags);
+            if (i.BlockedTags = t, LevelEntityAbilityCenter.Udy.set(e,
                 {
                     Creator: l,
                     Config:
                     {
-                        TickPhase: t.TickPhase ?? 0,
-                        TickOrder: t.TickOrder ?? 100,
-                        NeedTickActivate: t.NeedTickActivate ?? !1,
-                        Events: t.Events,
-                        BlockedTags: t.BlockedTags
+                        TickPhase: i.TickPhase ?? 0,
+                        TickOrder: i.TickOrder ?? 100,
+                        NeedTickActivate: i.NeedTickActivate ?? !1,
+                        Events: i.Events,
+                        BlockedTags: i.BlockedTags
                     }
-                }), i)
-                for (const a of i) LevelEntityAbilityCenter.kdy(a, e)
+                }), t)
+                for (const a of t) LevelEntityAbilityCenter.kdy(a, e)
         }
     else LevelEntityAbilityCenter.Udy.set(e,
     {

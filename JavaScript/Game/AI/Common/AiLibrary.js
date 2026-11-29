@@ -27,7 +27,7 @@ class AiLibrary
     static SelectSkillWithTarget(e, r, t, o; i = !1)
     {
         var l = e.CharActorComp;
-        a = l.Entity.GetComponent(227);
+        a = l.Entity.GetComponent(229);
         n = Vector_1.Vector.Create();
         _ = (MathUtils_1.MathUtils.InverseTransformPositionNoScale(t.FloorLocation, t.ActorRotationProxy, l.FloorLocation, n), Vector_1.Vector.GetAngleByVector2D(n));
         m = (MathUtils_1.MathUtils.InverseTransformPositionNoScale(l.FloorLocation, l.ActorRotationProxy, t.FloorLocation, n), n.Z);
@@ -49,7 +49,7 @@ class AiLibrary
     static SelectSkillWithoutTarget(a, n, _)
     {
         var e = a.CharActorComp;
-        const m = e.Entity.GetComponent(227);
+        const m = e.Entity.GetComponent(229);
         let s = 0;
         c = 0;
         L = 0;
@@ -78,12 +78,16 @@ class AiLibrary
     static TryValidateStandPoint(e, r, t, o, i, l, a, n, _, m, s, c, L, g)
     {
         var y = e.Actor.CapsuleComponent;
-        l = (L.DeepCopy(t), GravityUtils_1.GravityUtils.AddZnInGravityForActor(e, L, l + r.Radius - AiLibrary.I$M), TraceElementCommon_1.TraceElementCommon.SetStartLocation(r, L), g.DeepCopy(t), GravityUtils_1.GravityUtils.AddZnInGravityForActor(e, g, -l + r.Radius - AiLibrary.I$M), TraceElementCommon_1.TraceElementCommon.SetEndLocation(r, g), TraceElementCommon_1.TraceElementCommon.SetTraceColor(r, AiLibrary.T$M), TraceElementCommon_1.TraceElementCommon.SetTraceHitColor(r, AiLibrary.R$M), TraceElementCommon_1.TraceElementCommon.ShapeTrace(y, r, s, s));
+        l = (L.DeepCopy(t), GravityUtils_1.GravityUtils.AddZnInGravityForActor(e, L, l + r.Radius - AiLibrary.cmE), TraceElementCommon_1.TraceElementCommon.SetStartLocation(r, L), g.DeepCopy(t), GravityUtils_1.GravityUtils.AddZnInGravityForActor(e, g, -l + r.Radius - AiLibrary.cmE), TraceElementCommon_1.TraceElementCommon.SetEndLocation(r, g), TraceElementCommon_1.TraceElementCommon.SetTraceColor(r, AiLibrary.dmE), TraceElementCommon_1.TraceElementCommon.SetTraceHitColor(r, AiLibrary.mmE), TraceElementCommon_1.TraceElementCommon.ShapeTrace(y, r, s, s));
         u = r.HitResult?.bStartPenetrating;
         if (!l || u) return !1;
         TraceElementCommon_1.TraceElementCommon.GetHitLocation(r.HitResult, 0, c);
         l = Math.abs(c.Z - i);
-        return m && (L.DeepCopy(c), g.DeepCopy(c), GravityUtils_1.GravityUtils.SetZnInGravityForActor(e, g, i), UE.KismetSystemLibrary.D_DrawDebugLine(GlobalData_1.GlobalData.World, L.ToUeVector(), g.ToUeVector(), AiLibrary.w$M, 12, 3)), !(_ && n < l || (L.DeepCopy(c), GravityUtils_1.GravityUtils.AddZnInGravityForActor(e, L, a + AiLibrary.I$M), TraceElementCommon_1.TraceElementCommon.SetStartLocation(r, L), g.DeepCopy(c), GravityUtils_1.GravityUtils.AddZnInGravityForActor(e, g, AiLibrary.I$M), TraceElementCommon_1.TraceElementCommon.SetEndLocation(r, g), TraceElementCommon_1.TraceElementCommon.SetTraceColor(r, AiLibrary.L$M), TraceElementCommon_1.TraceElementCommon.SetTraceHitColor(r, AiLibrary.R$M), TraceElementCommon_1.TraceElementCommon.ShapeTrace(y, r, s, s)) || (o.Set(t.X, t.Y, c.Z), GravityUtils_1.GravityUtils.AddZnInGravityForActor(e, o, -r.Radius + e.ScaledHalfHeight), 0))
+        return m && (L.DeepCopy(c), g.DeepCopy(c), GravityUtils_1.GravityUtils.SetZnInGravityForActor(e, g, i), UE.KismetSystemLibrary.D_DrawDebugLine(GlobalData_1.GlobalData.World, L.ToUeVector(), g.ToUeVector(), AiLibrary.gmE, 12, 3)), !(_ && n < l || (L.DeepCopy(c), GravityUtils_1.GravityUtils.AddZnInGravityForActor(e, L, a + AiLibrary.cmE), TraceElementCommon_1.TraceElementCommon.SetStartLocation(r, L), g.DeepCopy(c), GravityUtils_1.GravityUtils.AddZnInGravityForActor(e, g, AiLibrary.cmE), TraceElementCommon_1.TraceElementCommon.SetEndLocation(r, g), TraceElementCommon_1.TraceElementCommon.SetTraceColor(r, AiLibrary.fmE), TraceElementCommon_1.TraceElementCommon.SetTraceHitColor(r, AiLibrary.mmE), TraceElementCommon_1.TraceElementCommon.ShapeTrace(y, r, s, s)) || (o.Set(t.X, t.Y, c.Z), GravityUtils_1.GravityUtils.AddZnInGravityForActor(e, o, -r.Radius + e.ScaledHalfHeight), 0))
     }
-}(exports.AiLibrary = AiLibrary).I$M = 2, AiLibrary.T$M = new UE.LinearColor(0, 1, 1, 0), AiLibrary.w$M = new UE.LinearColor(1, 0, 1, 0), AiLibrary.L$M = new UE.LinearColor(1, .5, 0, 0), AiLibrary.R$M = new UE.LinearColor(1, .33, .5, 1);
+}(exports.AiLibrary = AiLibrary).cmE = 2;
+AiLibrary.dmE = new UE.LinearColor(0, 1, 1, 0);
+AiLibrary.gmE = new UE.LinearColor(1, 0, 1, 0);
+AiLibrary.fmE = new UE.LinearColor(1, .5, 0, 0);
+AiLibrary.mmE = new UE.LinearColor(1, .33, .5, 1);
 //# sourceMappingURL=AiLibrary.js.map

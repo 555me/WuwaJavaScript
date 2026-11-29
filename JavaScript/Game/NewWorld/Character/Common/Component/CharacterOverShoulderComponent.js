@@ -51,7 +51,7 @@ class OverShoulderModeConfig
     }
     TryAddOrRemoveTags(t; e = !0)
     {
-        var i = t.GetComponent(227);
+        var i = t.GetComponent(229);
         if (i)
             if (e)
                 for (const r of this.TagList) i.AddTag(r);
@@ -82,14 +82,14 @@ let CharacterOverShoulderComponent = class CharacterOverShoulderComponent extend
     }
     static get Dependencies()
     {
-        return [3, 71, 227]
+        return [3, 71, 229]
     }
     OnStart()
     {
         return this.ActorComp = this.Entity.GetComponent(3);
         this.InputComp = this.Entity.GetComponent(71);
         this.StateComp = this.Entity.GetComponent(194);
-        this.TagComp = this.Entity.GetComponent(227);
+        this.TagComp = this.Entity.GetComponent(229);
         this.GaitComp = this.Entity.GetComponent(107);
         this.upC(), !0
     }
@@ -144,6 +144,6 @@ this.Entity.Id]); this.hpC.TryAddOrRemoveTags(this.Entity, !0); this.Rsp(); this
 this.Entity.Id]); this.hpC?.TryAddOrRemoveTags(this.Entity, !1); this.StateComp?.SetDirectionState(CharacterUnifiedStateTypes_1.ECharDirectionState.FaceDirection); this.Entity?.GetComponent(51)?.SetLockedRotation(!1); this.Lsp(); this.InputComp?.EnableOverShoulderMode(void 0); this.GaitComp?.EnableSprintStop(!0))
     }
 };
-CharacterOverShoulderComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(374)], CharacterOverShoulderComponent);
+CharacterOverShoulderComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(376)], CharacterOverShoulderComponent);
 exports.CharacterOverShoulderComponent = CharacterOverShoulderComponent;
 //# sourceMappingURL=CharacterOverShoulderComponent.js.map

@@ -20,9 +20,9 @@ class ItemDeliverController extends UiControllerBase_1.UiControllerBase
     static HandInItemRequest(e, r, t)
     {
         var o, a;
-        6 !== e.Type ? t && t(!1) : (o = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTreeOwnerId(e.TreeIncId), (a = Protocol_1.Aki.Protocol.nJn.create()).d9n = o; a.C9n = MathUtils_1.MathUtils.BigIntToLong(e.TreeIncId); a.b5n = e.NodeId; a.k9n = r, Net_1.Net.Call(21324, a; e =>
+        6 !== e.Type ? t && t(!1) : (o = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTreeOwnerId(e.TreeIncId), (a = Protocol_1.Aki.Protocol.nJn.create()).d9n = o; a.C9n = MathUtils_1.MathUtils.BigIntToLong(e.TreeIncId); a.b5n = e.NodeId; a.k9n = r, Net_1.Net.Call(21354, a; e =>
         {
-            e ? e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 21737), t && t(!1)) : t && t(!0) : t && t(!1)
+            e ? e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 16887), t && t(!1)) : t && t(!0) : t && t(!1)
         }))
     }
     static ItemUseRequest(e, r, t, o)
@@ -33,9 +33,9 @@ class ItemDeliverController extends UiControllerBase_1.UiControllerBase
             const a = Protocol_1.Aki.Protocol._ns.create();
             a.m9n = 1;
             a.L8n = r;
-            a.m9n = t, Net_1.Net.Call(15211, a; e =>
+            a.m9n = t, Net_1.Net.Call(15964, a; e =>
             {
-                e ? e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 21049), o && o(!1)) : (o && o(!0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDeliveryProps, a.L8n)) : o && o(!1)
+                e ? e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 25131), o && o(!1)) : (o && o(!0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDeliveryProps, a.L8n)) : o && o(!1)
             })
         }
     }

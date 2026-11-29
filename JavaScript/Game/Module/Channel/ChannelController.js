@@ -22,11 +22,11 @@ class ChannelController extends UiControllerBase_1.UiControllerBase
 {
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(17110; this.dEt)
+        Net_1.Net.Register(24596; this.dEt)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(17110)
+        Net_1.Net.UnRegister(24596)
     }
     static OnAddEvents()
     {
@@ -79,7 +79,7 @@ class ChannelController extends UiControllerBase_1.UiControllerBase
     static RequestFirstShareReward(r)
     {
         var e = new Protocol_1.Aki.Protocol.BCs;
-        e.x8n = r, Net_1.Net.Call(17006, e; e =>
+        e.x8n = r, Net_1.Net.Call(20084, e; e =>
         {
             e && e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs && (ModelManager_1.ModelManager.ChannelModel.MarkActionShared(r), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFirstShare))
         })

@@ -10,9 +10,9 @@ class RemoveFieldTool
 {
     constructor(e, i, t)
     {
-        this.KgS = e;
-        this.rfS = i;
-        this.QgS = t;
+        this.UvS = e;
+        this.HvS = i;
+        this.xvS = t;
         this.Definition = {
             Name: "remove_field",
             Description: "删除对象字段，使该字段不再存在；实体字段可借此恢复模板的缺失字段状态",
@@ -46,8 +46,8 @@ class RemoveFieldTool
     {
         var t = String(e.Uid ?? "");
         e = String(e.FieldPath ?? "");
-        s = this.KgS.GetObjectData(t);
-        r = this.KgS.GetSchemeType(t);
+        s = this.UvS.GetObjectData(t);
+        r = this.UvS.GetSchemeType(t);
         if (!s || !r) return {
             Success: !1,
             Error:
@@ -57,8 +57,8 @@ class RemoveFieldTool
             }
         };
         var o = (0, AiToolUtils_1.resolveSchemeLevelId)(t, r);
-        c = (0, AiToolUtils_1.checkObjectByUid)(t, r, s; this.QgS);
-        a = this.QgS.TryGetFieldValue(
+        c = (0, AiToolUtils_1.checkObjectByUid)(t, r, s; this.xvS);
+        a = this.xvS.TryGetFieldValue(
         {
             ObjectUid: t,
             SchemeType: r,
@@ -74,12 +74,12 @@ class RemoveFieldTool
                 Message: "字段路径不存在: " + e
             }
         };
-        var l = this.rfS.CreateSnapshot(t, "remove_field:" + e);
+        var l = this.HvS.CreateSnapshot(t, "remove_field:" + e);
         i.SnapshotStack.push(l);
         try
         {
             var h, d;
-            u = this.QgS.RemoveFieldValue(
+            u = this.xvS.RemoveFieldValue(
             {
                 ObjectUid: t,
                 SchemeType: r,
@@ -87,15 +87,15 @@ class RemoveFieldTool
                 FieldPath: e,
                 LevelId: o
             });
-            T = (this.rfS.SaveObject(u, t); this.KgS.GetObjectData(t));
-            if (T) return (h = this.QgS.TryGetFieldValue(
+            T = (this.HvS.SaveObject(u, t); this.UvS.GetObjectData(t));
+            if (T) return (h = this.xvS.TryGetFieldValue(
             {
                 ObjectUid: t,
                 SchemeType: r,
                 Value: T,
                 FieldPath: e,
                 LevelId: o
-            })).Found ? (this.rfS.RestoreSnapshot(l),
+            })).Found ? (this.HvS.RestoreSnapshot(l),
             {
                 Success: !1,
                 Error:
@@ -107,7 +107,7 @@ class RemoveFieldTool
                         ActualValue: h.Value
                     }
                 }
-            }) : (d = (0, AiToolUtils_1.validateObjectAfterChange)(t; this.KgS; this.QgS), (0, AiToolUtils_1.hasNewValidationErrors)(c, d) ? (this.rfS.RestoreSnapshot(l),
+            }) : (d = (0, AiToolUtils_1.validateObjectAfterChange)(t; this.UvS; this.xvS), (0, AiToolUtils_1.hasNewValidationErrors)(c, d) ? (this.HvS.RestoreSnapshot(l),
             {
                 Success: !1,
                 Error:
@@ -135,7 +135,7 @@ class RemoveFieldTool
         }
         catch (e)
         {
-            return this.rfS.RestoreSnapshot(l), e instanceof IAiSchemeService_1.AiFieldPathNotFoundError ?
+            return this.HvS.RestoreSnapshot(l), e instanceof IAiSchemeService_1.AiFieldPathNotFoundError ?
             {
                 Success: !1,
                 Error:

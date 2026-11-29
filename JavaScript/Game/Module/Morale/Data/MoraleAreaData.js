@@ -1,4 +1,14 @@
 "use strict";
+var __decorate = this && this.__decorate || function (t, e, r, i)
+{
+    var a;
+    s = arguments.length;
+    l = s < 3 ? e : null === i ? i = Object.getOwnPropertyDescriptor(e, r) : i;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) l = Reflect.decorate(t, e, r, i);
+    else
+        for (var o = t.length - 1; 0 <= o; o--)(a = t[o]) && (l = (s < 3 ? a(l) : 3 < s ? a(e, r, l) : a(e, r)) || l);
+    return 3 < s && l && Object.defineProperty(e, r, l), l
+};
 Object.defineProperty(exports, "__esModule",
 {
     value: !0
@@ -153,7 +163,7 @@ class MoraleAreaData
     }
     IsAreaBuffActive()
     {
-        return !!(ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Entity?.GetComponent(232))?.HasBuff(this.Config.BuffId) || !!(ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(ModelManager_1.ModelManager.CreatureModel.GetPlayerId())?.GetComponent(221))?.HasBuff(this.Config.BuffId)
+        return !!(ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Entity?.GetComponent(234))?.HasBuff(this.Config.BuffId) || !!(ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(ModelManager_1.ModelManager.CreatureModel.GetPlayerId())?.GetComponent(223))?.HasBuff(this.Config.BuffId)
     }
     SetNewActiveAreaBuff(t)
     {
@@ -187,6 +197,9 @@ class MoraleAreaData
     {
         return this.x$1.filter(t => t.IsHighDifficultyChallenge()).length
     }
+    LogInfo()
+    {}
 }
+__decorate([Macro_1.MethodPruner], MoraleAreaData.prototype, "LogInfo", null);
 exports.MoraleAreaData = MoraleAreaData;
 //# sourceMappingURL=MoraleAreaData.js.map

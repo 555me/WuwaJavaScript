@@ -47,7 +47,7 @@ class ChatView extends UiTickViewBase_1.UiTickViewBase
         this.TSt = [];
         this.LSt = !1;
         this.DSt = void 0;
-        this.T3M = new Set;
+        this.EtE = new Set;
         this.RSt = void 0;
         this.SOd = void 0;
         this.MOd = void 0;
@@ -123,7 +123,7 @@ class ChatView extends UiTickViewBase_1.UiTickViewBase
                     e = e.GetTargetPlayerId();
                     if (!e) return void(Log_1.Log.CheckWarn() && Log_1.Log.Warn("Chat", 5, "私聊对象玩家Id不存在", ["targetPlayerId", e]))
                 }
-                this.qSt(t.toString(), Protocol_1.Aki.Protocol.p8n.Proto_Emoji)
+                this.qSt(t.toString(), Protocol_1.Aki.Protocol.p8n.YFS)
             }
             else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Chat", 5, "当前没有加入任何一个聊天室")
         };
@@ -249,7 +249,7 @@ this.lyt]]
     {
         this.fyt();
         this.pyt();
-        this.R3M(), ModelManager_1.ModelManager.ChatModel.LeaveCurrentChatRoom();
+        this.ItE(), ModelManager_1.ModelManager.ChatModel.LeaveCurrentChatRoom();
         this.kre();
         this.RSt.ClearGridProxies();
         this.RSt = void 0;
@@ -280,7 +280,7 @@ this.lyt]]
     {
         let e = !1;
         var i = await ControllerHolder_1.ControllerHolder.KuroSdkController.GetSdkBlockingUser();
-        (e = i && t.ThirdAvoidId && i.get(t.ThirdAvoidId) ? !0 : e) || (this.EOd.push(t); this.YSt(this.EOd, !0); this.w3M(() => this.EOd.length - 1, ChatDefine_1.CHAT_SCROLL_DELAY))
+        (e = i && t.ThirdAvoidId && i.get(t.ThirdAvoidId) ? !0 : e) || (this.EOd.push(t); this.YSt(this.EOd, !0); this.TtE(() => this.EOd.length - 1, ChatDefine_1.CHAT_SCROLL_DELAY))
     }
     $Pn()
     {
@@ -362,7 +362,7 @@ this.lyt]]
     }
     Myt(t)
     {
-        t.length <= 0 ? this.YSt([]) : (this.YSt(t); this.w3M(() => t.length - 1, ChatDefine_1.FIRST_CHAT_SCROLL_DELAY))
+        t.length <= 0 ? this.YSt([]) : (this.YSt(t); this.TtE(() => t.length - 1, ChatDefine_1.FIRST_CHAT_SCROLL_DELAY))
     }
     YSt(t, e)
     {
@@ -428,18 +428,18 @@ this.lyt]]
     {
         TimerSystem_1.GameplayTimerSystem.Has(this.DSt) && (TimerSystem_1.GameplayTimerSystem.Remove(this.DSt); this.DSt = void 0)
     }
-    w3M(t, e)
+    TtE(t, e)
     {
         let i;
         void 0 !== (i = TimerSystem_1.GameplayTimerSystem.Delay(() =>
         {
-            void 0 !== i && this.T3M.delete(i), !0 === this.SOd?.IsValid() && this.SOd.ScrollToItemIndex(t())
-        }, e)) && this.T3M.add(i)
+            void 0 !== i && this.EtE.delete(i), !0 === this.SOd?.IsValid() && this.SOd.ScrollToItemIndex(t())
+        }, e)) && this.EtE.add(i)
     }
-    R3M()
+    ItE()
     {
-        for (const t of this.T3M) TimerSystem_1.GameplayTimerSystem.Remove(t);
-        this.T3M.clear()
+        for (const t of this.EtE) TimerSystem_1.GameplayTimerSystem.Remove(t);
+        this.EtE.clear()
     }
     jSt(t)
     {

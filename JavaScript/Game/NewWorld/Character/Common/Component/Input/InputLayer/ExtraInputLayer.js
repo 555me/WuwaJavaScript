@@ -20,14 +20,14 @@ class ExtraInputLayer extends InputLayer_1.InputLayer
         this.Aia = void 0;
         this.Vjd = !1;
         this.vq = !0;
-        this.j4M = void 0
+        this.yrE = void 0
     }
     static GetBpInputClassPath(t)
     {
         t = t.Entity;
         if (t)
         {
-            var t = t.GetComponent(242);
+            var t = t.GetComponent(244);
             s = t?.GetCharacterLoadTypeList();
             e = t?.GetFightInfo()?.BpInputMap;
             if (s && e)
@@ -47,12 +47,12 @@ class ExtraInputLayer extends InputLayer_1.InputLayer
         {
             t ? (this.Aia = n.AddComponentByClass(t, !1, MathUtils_1.MathUtils.DefaultTransform, !1); this.Aia.OwnerActor = n) : Log_1.Log.CheckError() && Log_1.Log.Error("Input", 68, "[ExtraInputLayer]加载BpInput失败", ["EntityId", e.Id])
         });
-        e.GetComponent(323)?.IsMorphing() ? this.vq = !1 : this.vq = !0
+        e.GetComponent(325)?.IsMorphing() ? this.vq = !1 : this.vq = !0
     }
     Clear()
     {
         this.Aia = void 0;
-        this.j4M?.clear()
+        this.yrE?.clear()
     }
     GetLayerType()
     {
@@ -332,14 +332,14 @@ class ExtraInputLayer extends InputLayer_1.InputLayer
     IsBpInputCompSwallowCommand(t, s, e)
     {
         var n = this.GetBpInputCompSwallowMode();
-        return 0 === n || 1 === e ? this.$4M(t, s, e) : 1 === n
+        return 0 === n || 1 === e ? this.SrE(t, s, e) : 1 === n
     }
-    $4M(t, s, e)
+    SrE(t, s, e)
     {
         if (!this.Aia || !this.vq) return !1;
-        this.j4M || (this.j4M = new Map);
-        let n = this.j4M.get(e);
-        u = (n || (n = new Map; this.j4M.set(e, n)), n.get(s));
+        this.yrE || (this.yrE = new Map);
+        let n = this.yrE.get(e);
+        u = (n || (n = new Map; this.yrE.set(e, n)), n.get(s));
         if (u)
         {
             if (u.has(t)) return u.get(t)
@@ -347,11 +347,11 @@ class ExtraInputLayer extends InputLayer_1.InputLayer
         else u = new Map, n.set(s, u);
         let a = void 0;
         if (0 === e ? 1 === s ? a = InputDefine_1.inputPressFunctionNames.get(t) : 2 === s ? a = InputDefine_1.inputReleaseFunctionNames.get(t) : 3 === s && (a = InputDefine_1.inputHoldFunctionNames.get(t)) : 1 === e && (1 === s ? a = InputDefine_1.inputPressEventFunctionNames.get(t) : 2 === s && (a = InputDefine_1.inputReleaseEventFunctionNames.get(t))), !a) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Input", 68, "[ExtraInputLayer]IsSwallowByOverride 找不到函数名", ["funcType", e], ["action", t], ["state", s]), u.set(t, !1), !1;
-        ExtraInputLayer.t3S.Start();
+        ExtraInputLayer.LWS.Start();
         e = UE.KuroStaticLibrary.HasBlueprintOverrideFunction(this.Aia.GetClass(), a);
-        return ExtraInputLayer.t3S.Stop(), u.set(t, e), e
+        return ExtraInputLayer.LWS.Stop(), u.set(t, e), e
     }
 }(exports.ExtraInputLayer = ExtraInputLayer).b0l = Stats_1.Stat.Create("ExtraInputLayer.HandlePress");
 ExtraInputLayer.q0l = Stats_1.Stat.Create("ExtraInputLayer.HandleRelease");
-ExtraInputLayer.t3S = Stats_1.Stat.Create("ExtraInputLayer.OverrideQuery");
+ExtraInputLayer.LWS = Stats_1.Stat.Create("ExtraInputLayer.OverrideQuery");
 //# sourceMappingURL=ExtraInputLayer.js.map

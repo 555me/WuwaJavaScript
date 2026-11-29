@@ -30,7 +30,7 @@ class BulletActionInitBullet extends BulletActionBase_1.BulletActionBase
         o = (e.SetTargetById(o), e.AttackerCreatureDataComp);
         if (o)
         {
-            o.GetEntityType() !== Protocol_1.Aki.Protocol.kks.zAS ? e.AttackerCamp = o.GetEntityCamp() : e.AttackerCamp = 0;
+            o.GetEntityType() !== Protocol_1.Aki.Protocol.kks.X4S ? e.AttackerCamp = o.GetEntityCamp() : e.AttackerCamp = 0;
             e.IsAutonomousProxy = e.AttackerActorComp.IsAutonomousProxy;
             e.AttackerPlayerId = o.GetPlayerId();
             e.SkillLevel = e.AttackerSkillComp?.GetSkillLevelBySkillInfoId(l.SkillId) ?? 0;
@@ -40,16 +40,16 @@ class BulletActionInitBullet extends BulletActionBase_1.BulletActionBase
                 var r = BulletUtil_1.BulletUtil.GetTargetLocation(e.TargetActorComp, FNameUtil_1.FNameUtil.GetDynamicFName(o.InitVelocityDirParam), e);
                 if (r)
                 {
-                    var _ = BulletPool_1.BulletPool.CreateVector();
-                    r = (_.FromUeVector(r), e.AttackerActorComp);
-                    a = BulletPool_1.BulletPool.CreateVector();
-                    r = (a.FromUeVector(r.ActorLocationProxy), a.SubtractionEqual(_), a.Size());
+                    var u = BulletPool_1.BulletPool.CreateVector();
+                    r = (u.FromUeVector(r), e.AttackerActorComp);
+                    _ = BulletPool_1.BulletPool.CreateVector();
+                    r = (_.FromUeVector(r.ActorLocationProxy), _.SubtractionEqual(u), _.Size());
                     if (0 < r)
                     {
                         let l = !1;
-                        e.AttackerMoveComp?.IsStandardGravity ?? !0 ? (u = 0 < (u = a.Z) ? u : -1 * u, o.UpDownAngleLimit < Math.asin(u / r) * MathCommon_1.MathCommon.RadToDeg && (l = !0)) : (u = a.DotProduct(e.AttackerMoveComp?.GravityUp ?? Vector_1.Vector.UpVectorProxy), o.UpDownAngleLimit < Math.asin(u / r) * MathCommon_1.MathCommon.RadToDeg && (l = !0)), l && e.SetTargetById(0)
+                        e.AttackerMoveComp?.IsStandardGravity ?? !0 ? (a = 0 < (a = _.Z) ? a : -1 * a, o.UpDownAngleLimit < Math.asin(a / r) * MathCommon_1.MathCommon.RadToDeg && (l = !0)) : (a = _.DotProduct(e.AttackerMoveComp?.GravityUp ?? Vector_1.Vector.UpVectorProxy), o.UpDownAngleLimit < Math.asin(a / r) * MathCommon_1.MathCommon.RadToDeg && (l = !0)), l && e.SetTargetById(0)
                     }
-                    BulletPool_1.BulletPool.RecycleVector(a), BulletPool_1.BulletPool.RecycleVector(_)
+                    BulletPool_1.BulletPool.RecycleVector(_), BulletPool_1.BulletPool.RecycleVector(u)
                 }
             }
             const i = t.Base.TagId;
@@ -61,13 +61,18 @@ class BulletActionInitBullet extends BulletActionBase_1.BulletActionBase
                 0 < i && this.O5o(i, l.BulletRowName, "子弹的'基础设置.子弹标签'中的值必须是以[子弹.]开头的");
                 for (const i of o) 0 < i && this.O5o(i, l.BulletRowName, "子弹的'逻辑设置.预设.预设标签'中的值必须是以[子弹.]开头的")
             }
-            var u = t.Base.Shape;
+            var a = t.Base.Shape;
             r = e.Size;
-            a = l.Size;
-            _ = (a ? 3 === u ? r.Set(a.X, 0, a.Z) : r.FromUeVector(a) : r.FromUeVector(t.Base.Size); e.Duration = t.Base.Duration, e.AdditionInfo);
-            _?.Valid && ((o = _.SizeScale).IsZero() || r.MultiplyEqual(o), e.Duration += _.DurationAddition), e.BaseSize.FromUeVector(r), 0 < t.Children.length && BulletController_1.BulletController.AddSimpleAction(e, 10), BulletController_1.BulletController.AddSimpleAction(e, 2), BulletController_1.BulletController.AddSimpleAction(e, 3), BulletController_1.BulletController.AddSimpleAction(e, 6), 0 < t.Summon.EntityId && BulletController_1.BulletController.AddSimpleAction(e, 12), BulletController_1.BulletController.AddSimpleAction(e, 4), t.Logic.DestroyOnFrozen && BulletController_1.BulletController.AddSimpleAction(e, 15), BulletController_1.BulletController.AddSimpleAction(e, 7), t.Interact.IsSceneInteract && BulletController_1.BulletController.AddSimpleAction(e, 18), BulletController_1.BulletController.AddSimpleAction(e, 8), BulletController_1.BulletController.AddSimpleAction(e, 5), BulletController_1.BulletController.AddSimpleAction(e, 9)
+            _ = l.Size;
+            u = (_ ? 3 === a ? r.Set(_.X, 0, _.Z) : r.FromUeVector(_) : r.FromUeVector(t.Base.Size); e.Duration = t.Base.Duration, e.AdditionInfo);
+            u?.Valid && ((o = u.SizeScale).IsZero() || r.MultiplyEqual(o), e.Duration += u.DurationAddition), e.BaseSize.FromUeVector(r), 0 < t.Children.length && BulletController_1.BulletController.AddSimpleAction(e, 10), BulletController_1.BulletController.AddSimpleAction(e, 2), BulletController_1.BulletController.AddSimpleAction(e, 3), BulletController_1.BulletController.AddSimpleAction(e, 6), 0 < t.Summon.EntityId && BulletController_1.BulletController.AddSimpleAction(e, 12), BulletController_1.BulletController.AddSimpleAction(e, 4), t.Logic.DestroyOnFrozen && BulletController_1.BulletController.AddSimpleAction(e, 15), BulletActionInitBullet.KBM(t) && BulletController_1.BulletController.AddSimpleAction(e, 20), BulletController_1.BulletController.AddSimpleAction(e, 7), t.Interact.IsSceneInteract && BulletController_1.BulletController.AddSimpleAction(e, 18), BulletController_1.BulletController.AddSimpleAction(e, 8), BulletController_1.BulletController.AddSimpleAction(e, 5), BulletController_1.BulletController.AddSimpleAction(e, 9)
         }
         else BulletController_1.BulletController.DestroyBullet(e.BulletEntityId, !1)
+    }
+    static KBM(l)
+    {
+        l = l.Move;
+        return 5 !== l.Trajectory && 4 !== l.Trajectory && (l.DestroyOnReachDest || 10 === l.TrackTarget)
     }
     O5o(l, e, t)
     {

@@ -99,7 +99,7 @@ class BattleSkillItem extends BattleChildView_1.BattleChildView
         this.XGu = 0;
         this.Fnm = void 0;
         this.Zqg = !1;
-        this.CvS = !1;
+        this.fIS = !1;
         this.UltraComponent = void 0;
         this.NumComponent = void 0;
         this.DotIndicatorComponent = void 0;
@@ -132,7 +132,7 @@ class BattleSkillItem extends BattleChildView_1.BattleChildView
             this.cit -= BattleUiDefine_1.SKILL_COOLDOWN_LOOP_INTERVAL;
             this.cit = Math.round(10 * this.cit) / 10, 0 < this.cit ? this.HideCdText || this.CoolDownUiText.SetText(this.cit.toFixed(this.CdFixedPoint)) : this.FinishSkillCoolDown()
         };
-        this.pvS = () =>
+        this.CIS = () =>
         {
             if (this.SkillButtonData?.IsButtonDisappear)
             {
@@ -140,9 +140,9 @@ class BattleSkillItem extends BattleChildView_1.BattleChildView
                 this.UltraComponent && this.UltraComponent.SetComponentActive(!1)
             }
         };
-        this.vvS = () =>
+        this.pIS = () =>
         {
-            this.SkillButtonData?.IsButtonDisappear && (this.CvS = !0; this.RefreshVisible())
+            this.SkillButtonData?.IsButtonDisappear && (this.fIS = !0; this.RefreshVisible())
         }
     }
     get GetUltraComponent()
@@ -778,7 +778,7 @@ this.Mit])
                 this.cot();
                 break;
             case 10:
-                this.yvS()
+                this.vIS()
         }
     }
     InitVehicleHandle()
@@ -792,20 +792,20 @@ this.Mit])
     }
     get IsHiddenByButtonDisappear()
     {
-        return this.CvS
+        return this.fIS
     }
     ResetButtonDisappearStateForReuse()
     {
-        if (this.ButtonDisappearComponent || this.CvS)
+        if (this.ButtonDisappearComponent || this.fIS)
         {
             this.ButtonDisappearComponent?.Destroy();
             this.ButtonDisappearComponent = void 0;
-            this.CvS = !1;
+            this.fIS = !1;
             for (const t of DISAPPEAR_HIDE_ITEMS) this.GetSprite(t)?.SetUIActive(!0);
             this.UltraComponent && this.UltraComponent.SetComponentActive(VisibleStateUtil_1.VisibleStateUtil.GetVisible(this.UltraComponentVisibleState))
         }
     }
-    yvS()
+    vIS()
     {
         if (this.SkillButtonData)
         {
@@ -814,14 +814,14 @@ this.Mit])
             {
                 for (const i of DISAPPEAR_HIDE_ITEMS) this.GetSprite(i)?.SetUIActive(!0);
                 this.UltraComponent && this.UltraComponent.SetComponentActive(VisibleStateUtil_1.VisibleStateUtil.GetVisible(this.UltraComponentVisibleState));
-                this.CvS && (this.CvS = !1; this.RefreshVisible())
+                this.fIS && (this.fIS = !1; this.RefreshVisible())
             }
         }
     }
     get GetButtonDisappearComponent()
     {
         var t, i;
-        return this.ButtonDisappearComponent || (this.SkillButtonData?.IsButtonDisappear ? (t = this.GetItem(8); i = this.SkillButtonData?.ButtonDisappearIconPath; this.ButtonDisappearComponent = new SkillItemDisappear_1.SkillItemDisappear(t, i); this.ButtonDisappearComponent.SetOnDisappearFinishedCallback(this.vvS); this.ButtonDisappearComponent.SetOnDisappearStartCallback(this.pvS); this.ButtonDisappearComponent) : void 0)
+        return this.ButtonDisappearComponent || (this.SkillButtonData?.IsButtonDisappear ? (t = this.GetItem(8); i = this.SkillButtonData?.ButtonDisappearIconPath; this.ButtonDisappearComponent = new SkillItemDisappear_1.SkillItemDisappear(t, i); this.ButtonDisappearComponent.SetOnDisappearFinishedCallback(this.pIS); this.ButtonDisappearComponent.SetOnDisappearStartCallback(this.CIS); this.ButtonDisappearComponent) : void 0)
     }
     RefreshExtraEffect()
     {
@@ -852,7 +852,7 @@ this.Mit])
     }
     IsVisible()
     {
-        return !!this.SkillButtonData && !this.CvS && this.SkillButtonData.IsVisible()
+        return !!this.SkillButtonData && !this.fIS && this.SkillButtonData.IsVisible()
     }
     GetAttributeId()
     {

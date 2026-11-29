@@ -11,26 +11,26 @@ class PianoSubtitlesLogic
 {
     constructor()
     {
-        this.FxS = void 0;
-        this.NxS = e =>
+        this.o8S = void 0;
+        this.n8S = e =>
         {
             var e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e);
-            e && e.Entity && (e = e.Entity.GetComponent(395)) && (this.FxS && this.FxS.StopTextVoice(); this.FxS = e)
+            e && e.Entity && (e = e.Entity.GetComponent(399)) && (this.o8S && this.o8S.StopTextVoice(); this.o8S = e)
         };
-        this.VxS = e =>
+        this.s8S = e =>
         {
             var e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e);
-            e && e.Entity && (e = e.Entity.GetComponent(395)) && this.FxS === e && (this.FxS = void 0)
+            e && e.Entity && (e = e.Entity.GetComponent(399)) && this.o8S === e && (this.o8S = void 0)
         }
     }
     StartGameplay()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSceneTextOpen; this.NxS), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSceneTextClose; this.VxS)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSceneTextOpen; this.n8S), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSceneTextClose; this.s8S)
     }
     ExitGameplay()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSceneTextOpen; this.NxS), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSceneTextClose; this.VxS);
-        this.FxS = void 0
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSceneTextOpen; this.n8S), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSceneTextClose; this.s8S);
+        this.o8S = void 0
     }
 }
 exports.PianoSubtitlesLogic = PianoSubtitlesLogic;

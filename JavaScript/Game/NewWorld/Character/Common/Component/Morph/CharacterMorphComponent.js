@@ -71,13 +71,13 @@ let CharacterMorphComponent = CharacterMorphComponent_1 = class CharacterMorphCo
         this.Lie = void 0;
         this.nnf = void 0;
         this.aBg = void 0;
-        this.beS = void 0;
+        this.GtS = void 0;
         this.$Iu = !1;
-        this.PeS = !1;
-        this.AeS = void 0;
-        this.gxS = void 0;
-        this.fxS = void 0;
-        this.DeS = void 0;
+        this.qtS = !1;
+        this.OtS = void 0;
+        this.J3S = void 0;
+        this.Z3S = void 0;
+        this.FtS = void 0;
         this.cz = void 0;
         this.D3u = 0;
         this.U3u = 0;
@@ -90,21 +90,21 @@ let CharacterMorphComponent = CharacterMorphComponent_1 = class CharacterMorphCo
     }
     OnStart()
     {
-        if (this.EIe = this.Entity.GetComponent(0); this.C6_ = this.Entity.GetComponent(242); this.Hte = this.Entity.GetComponent(3); this.Gce = this.Entity.GetComponent(197); this.Lie = this.Entity.GetComponent(227); this.nnf = this.Entity.GetComponent(196); this.aBg = this.Entity.GetComponent(41); this.p6_(); this.qQ_)
+        if (this.EIe = this.Entity.GetComponent(0); this.C6_ = this.Entity.GetComponent(244); this.Hte = this.Entity.GetComponent(3); this.Gce = this.Entity.GetComponent(197); this.Lie = this.Entity.GetComponent(229); this.nnf = this.Entity.GetComponent(196); this.aBg = this.Entity.GetComponent(41); this.p6_(); this.qQ_)
         {
             if (this.Lie)
             {
-                this.beS = [];
+                this.GtS = [];
                 for (const [e, r] of morphTagTypeMap.entries())
                 {
                     var t;
                     this.f6_?.has(r) && (t = this.Lie.ListenForTagAddOrRemove(e, (t, e) =>
                     {
                         this.QIu(r, e)
-                    })) && this.beS.push(t)
+                    })) && this.GtS.push(t)
                 }
             }
-            this.CxS();
+            this.e4S();
             this.cz = Vector_1.Vector.Create()
         }
         return !0
@@ -114,27 +114,27 @@ let CharacterMorphComponent = CharacterMorphComponent_1 = class CharacterMorphCo
         if (this.qQ_)
         {
             var t;
-            if (0 !== this.m6_ && (t = this.GetMorphCameraConfig()) && CameraController_1.CameraController.UnloadCharacterCameraConfig(t); this.beS)
+            if (0 !== this.m6_ && (t = this.GetMorphCameraConfig()) && CameraController_1.CameraController.UnloadCharacterCameraConfig(t); this.GtS)
             {
-                for (const e of this.beS) e.EndTask();
-                this.beS = void 0
+                for (const e of this.GtS) e.EndTask();
+                this.GtS = void 0
             }
-            if (this.f6_ = void 0; this.g6_ = void 0; this.gRc = void 0; this.CRc = void 0; this.pRc = void 0; this.vRc = void 0; this.AeS)
+            if (this.f6_ = void 0; this.g6_ = void 0; this.gRc = void 0; this.CRc = void 0; this.pRc = void 0; this.vRc = void 0; this.OtS)
             {
-                for (const r of this.AeS.values()) ResourceSystem_1.ResourceSystem.CancelAsyncLoad(r);
-                this.AeS = void 0
+                for (const r of this.OtS.values()) ResourceSystem_1.ResourceSystem.CancelAsyncLoad(r);
+                this.OtS = void 0
             }
-            if (this.gxS)
+            if (this.J3S)
             {
-                for (const i of this.gxS.values()) ResourceSystem_1.ResourceSystem.CancelAsyncLoad(i);
-                this.gxS = void 0
+                for (const i of this.J3S.values()) ResourceSystem_1.ResourceSystem.CancelAsyncLoad(i);
+                this.J3S = void 0
             }
-            if (this.fxS)
+            if (this.Z3S)
             {
-                for (const o of this.fxS.values()) ResourceSystem_1.ResourceSystem.CancelAsyncLoad(o);
-                this.fxS = void 0
+                for (const o of this.Z3S.values()) ResourceSystem_1.ResourceSystem.CancelAsyncLoad(o);
+                this.Z3S = void 0
             }
-            this.DeS = void 0;
+            this.FtS = void 0;
             this.cz = void 0;
             this.qQ_ = !1
         }
@@ -142,9 +142,9 @@ let CharacterMorphComponent = CharacterMorphComponent_1 = class CharacterMorphCo
     }
     QIu(t, e)
     {
-        e ? this.SetMorphType(t) : this.SetMorphType(this.UeS())
+        e ? this.SetMorphType(t) : this.SetMorphType(this.NtS())
     }
-    UeS()
+    NtS()
     {
         if (this.Lie)
             for (var [t, e] of morphTagTypeMap.entries())
@@ -585,7 +585,7 @@ let CharacterMorphComponent = CharacterMorphComponent_1 = class CharacterMorphCo
         var e = this.Hte;
         if (e)
         {
-            this.PeS || (this.U3u = e.DefaultHalfHeight; this.D3u = e.DefaultRadius; this.PeS = !0);
+            this.qtS || (this.U3u = e.DefaultHalfHeight; this.D3u = e.DefaultRadius; this.qtS = !0);
             let t = 0;
             var r, i, o, a, s;
             h = e.IsRoleAndCtrlByMe;
@@ -595,9 +595,9 @@ let CharacterMorphComponent = CharacterMorphComponent_1 = class CharacterMorphCo
     OQ_()
     {
         var t;
-        this.Hte?.IsRoleAndCtrlByMe && (t = this.Hte?.Actor.DtCameraConfig) && (this.DeS || (this.DeS = t), (t = this.GetMorphCameraConfig() ?? t) !== this.DeS) && (this.DeS && (CameraController_1.CameraController.UnloadCharacterCameraConfig(this.DeS); this.DeS = void 0), t) && (CameraController_1.CameraController.LoadCharacterCameraConfig(t); this.DeS = t)
+        this.Hte?.IsRoleAndCtrlByMe && (t = this.Hte?.Actor.DtCameraConfig) && (this.FtS || (this.FtS = t), (t = this.GetMorphCameraConfig() ?? t) !== this.FtS) && (this.FtS && (CameraController_1.CameraController.UnloadCharacterCameraConfig(this.FtS); this.FtS = void 0), t) && (CameraController_1.CameraController.LoadCharacterCameraConfig(t); this.FtS = t)
     }
-    xeS(e)
+    VtS(e)
     {
         if (this.f6_)
         {
@@ -614,7 +614,7 @@ let CharacterMorphComponent = CharacterMorphComponent_1 = class CharacterMorphCo
                 } return t
         }
     }
-    BeS(e)
+    HtS(e)
     {
         if (this.f6_)
         {
@@ -631,14 +631,14 @@ let CharacterMorphComponent = CharacterMorphComponent_1 = class CharacterMorphCo
                 } return t
         }
     }
-    keS(t, e)
+    jtS(t, e)
     {
         if (this.f6_)
             for (const r of this.f6_.keys())
                 if (0 !== r && this.HasComponentFloatParam(r, t, e)) return !0;
         return !1
     }
-    GeS(t, e)
+    $tS(t, e)
     {
         if (this.f6_)
             for (const r of this.f6_.keys())
@@ -651,11 +651,11 @@ let CharacterMorphComponent = CharacterMorphComponent_1 = class CharacterMorphCo
         {
             this.$Iu = !0;
             var t = this.Gce?.CharacterMovement;
-            e = (t && (this.keS(MOVE_COMPONENT, MOVE_MAINTAIN_HORIZONTAL_GROUND_VELOCITY) && this.SetComponentFloatParam(0, MOVE_COMPONENT, MOVE_MAINTAIN_HORIZONTAL_GROUND_VELOCITY, Number(t.bMaintainHorizontalGroundVelocity)); this.keS(MOVE_COMPONENT, MOVE_DEFAULT_WATER_MOVEMENT_MODE)) && this.SetComponentFloatParam(0, MOVE_COMPONENT, MOVE_DEFAULT_WATER_MOVEMENT_MODE, Number(t.DefaultWaterMovementMode)); this.Hte?.Actor.Mesh);
+            e = (t && (this.jtS(MOVE_COMPONENT, MOVE_MAINTAIN_HORIZONTAL_GROUND_VELOCITY) && this.SetComponentFloatParam(0, MOVE_COMPONENT, MOVE_MAINTAIN_HORIZONTAL_GROUND_VELOCITY, Number(t.bMaintainHorizontalGroundVelocity)); this.jtS(MOVE_COMPONENT, MOVE_DEFAULT_WATER_MOVEMENT_MODE)) && this.SetComponentFloatParam(0, MOVE_COMPONENT, MOVE_DEFAULT_WATER_MOVEMENT_MODE, Number(t.DefaultWaterMovementMode)); this.Hte?.Actor.Mesh);
             if (e)
             {
-                this.GeS(MESH_COMPONENT, MESH_LOCATION) && ((t = Vector_1.Vector.Create()).FromUeVector(e.RelativeLocation); this.SetComponentVectorParam(0, MESH_COMPONENT, MESH_LOCATION, t));
-                t = this.xeS(MESH_ADJUSTABLE_CAPSULE);
+                this.$tS(MESH_COMPONENT, MESH_LOCATION) && ((t = Vector_1.Vector.Create()).FromUeVector(e.RelativeLocation); this.SetComponentVectorParam(0, MESH_COMPONENT, MESH_LOCATION, t));
+                t = this.VtS(MESH_ADJUSTABLE_CAPSULE);
                 t = this.LGC(t);
                 if (t && 0 < t.size)
                 {
@@ -682,7 +682,7 @@ let CharacterMorphComponent = CharacterMorphComponent_1 = class CharacterMorphCo
                         }
                     }
                 }
-                t = this.BeS(MESH_ADJUSTABLE_CAPSULE);
+                t = this.HtS(MESH_ADJUSTABLE_CAPSULE);
                 t = this.gsy(t);
                 if (t && 0 < t.size)
                 {
@@ -702,68 +702,68 @@ let CharacterMorphComponent = CharacterMorphComponent_1 = class CharacterMorphCo
             }
         }
     }
-    CxS()
+    e4S()
     {
         if (this.f6_)
         {
             var t, e;
             r = this.Hte?.IsRoleAndCtrlByMe ?? !1;
-            for ([t, e] of this.f6_.entries()) 0 !== t && (this.pxS(t, e), r) && (this.vxS(t, e); this.qeS(t, e))
+            for ([t, e] of this.f6_.entries()) 0 !== t && (this.t4S(t, e), r) && (this.i4S(t, e); this.WtS(t, e))
         }
     }
-    pxS(r, i)
+    t4S(r, i)
     {
-        if (!i.BaseMovementSetting && !this.gxS?.has(r))
+        if (!i.BaseMovementSetting && !this.J3S?.has(r))
         {
             var t = i.DtBaseMovementSetting?.ToAssetPathName();
             if (t && "None" !== t)
             {
-                this.gxS || (this.gxS = new Map);
+                this.J3S || (this.J3S = new Map);
                 let e = !1;
                 t = ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.DataTable; t =>
                 {
                     e = !0, t && this.f6_?.get(r) === i && (i.BaseMovementSetting = t; this.m6_ === r) && this.pW_();
-                    this.gxS?.delete(r)
+                    this.J3S?.delete(r)
                 });
-                e || this.gxS.set(r, t)
+                e || this.J3S.set(r, t)
             }
         }
     }
-    vxS(r, i)
+    i4S(r, i)
     {
-        if (!i.CameraConfig && !this.fxS?.has(r))
+        if (!i.CameraConfig && !this.Z3S?.has(r))
         {
             var t = i.DtCameraConfig?.ToAssetPathName();
             if (t && "None" !== t)
             {
-                this.fxS || (this.fxS = new Map);
+                this.Z3S || (this.Z3S = new Map);
                 let e = !1;
                 t = ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.DataTable; t =>
                 {
                     e = !0, t && this.f6_?.get(r) === i && (i.CameraConfig = t; this.m6_ === r) && this.OQ_();
-                    this.fxS?.delete(r)
+                    this.Z3S?.delete(r)
                 });
-                e || this.fxS.set(r, t)
+                e || this.Z3S.set(r, t)
             }
         }
     }
-    qeS(i, o)
+    WtS(i, o)
     {
-        if (!o.InputComponent && !this.AeS?.has(i))
+        if (!o.InputComponent && !this.OtS?.has(i))
         {
             var t = o.InputComponentClass?.AssetPathName.toString();
             if (t)
             {
-                this.AeS || (this.AeS = new Map);
+                this.OtS || (this.OtS = new Map);
                 let r = !1;
                 t = ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.Class; t =>
                 {
                     r = !0;
                     var e = this.Hte?.Actor;
                     e && ((t = e.AddComponentByClass(t, !1, MathUtils_1.MathUtils.DefaultTransform, !1)).OwnerActor = e; o.InputComponent = t; this.m6_ === i) && this.Entity.GetComponent(71) && ControllerHolder_1.ControllerHolder.InputController.GetInputLayer(this.Entity.Id, 1)?.SetBpInputComp(t);
-                    this.AeS?.delete(i)
+                    this.OtS?.delete(i)
                 });
-                r || this.AeS.set(i, t)
+                r || this.OtS.set(i, t)
             }
         }
     }
@@ -772,6 +772,6 @@ CharacterMorphComponent.KIu = Stats_1.Stat.Create("[CharacterMorphComponent]SetM
 CharacterMorphComponent.G5g = Stats_1.Stat.Create("[CharacterMorphComponent]UpdateModel");
 CharacterMorphComponent.F5g = Stats_1.Stat.Create("[CharacterMorphComponent]UpdateMovement");
 CharacterMorphComponent.N5g = Stats_1.Stat.Create("[CharacterMorphComponent]UpdateComponents");
-CharacterMorphComponent = CharacterMorphComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(323)], CharacterMorphComponent);
+CharacterMorphComponent = CharacterMorphComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(325)], CharacterMorphComponent);
 exports.CharacterMorphComponent = CharacterMorphComponent;
 //# sourceMappingURL=CharacterMorphComponent.js.map

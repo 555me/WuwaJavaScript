@@ -18,7 +18,7 @@ class DangoBrawlShopExchangePopViewProxy extends CommonGameplayShopExchangePopVi
     {
         super.UpdateFromPayShopGoods(e);
         this.UpdateMaxBuyCount();
-        this.WUM()
+        this.ZHM()
     }
     UpdateShopItemData()
     {
@@ -59,7 +59,7 @@ class DangoBrawlShopExchangePopViewProxy extends CommonGameplayShopExchangePopVi
             this.MaxBuyCount = e
         }
     }
-    WUM()
+    ZHM()
     {
         var e;
         this.LeftTimeItemVisible && (e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("ActivityRemainingTime") ?? "", StringUtils_1.StringUtils.IsEmpty(e) || StringUtils_1.StringUtils.IsEmpty(this.LeftTimeTextData.Content) || (this.LeftTimeTextData.SetContent(StringUtils_1.StringUtils.Format(e; this.LeftTimeTextData.Content)); this.LeftTimeTextVisible = !0))

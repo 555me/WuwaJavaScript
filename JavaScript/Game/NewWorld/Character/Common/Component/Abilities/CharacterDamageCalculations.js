@@ -30,48 +30,48 @@ DAMAGE_FALLING_10000 = 1e4;
 
 function getAttrFromSnapshots(t, e, r)
 {
-    return r < CharacterAttributeTypes_1.EAttributeId.Proto_Lv || r >= CharacterAttributeTypes_1.ATTRIBUTE_ID_MAX ? 0 : (0 !== e ? t.TargetSnapshot : t.AttackerSnapshot).GetCurrentValue(r)
+    return (0, CharacterAttributeTypes_1.isValidAttributeId)(r) ? (0 !== e ? t.TargetSnapshot : t.AttackerSnapshot).GetCurrentValue(r) : 0
 }
 exports.ENERGY_SHARE_RATE = 3e3;
 const formulas = {
-    1: function (t, e, r, a, A, s, i, _, u, T, c, C, n, h, b, l, y, o, p, N)
+    1: function (t, e, r, a, A, s, i, _, u, T, c, n, C, h, l, b, y, o, p, N)
     {
         var E = getAttrFromSnapshots.bind(this, t);
-        h = E(h, n) * (b * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND) + l;
-        n = E(p, o) * (y * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND) + N + E(C, c) * h;
-        return 1 === e ? (b = t.TargetSnapshot.CurrentValues.Proto_HealedChange * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND; l = t.AttackerSnapshot.CurrentValues.Proto_HealChange * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND; p = n * Math.max(0, 1 + b + l), Math.max(p, 0)) : (o = Calculation.CalculateHurt(t, r.Element, r.DamageData.Type, r.DamageData.RelatedProperty, AbilityUtils_1.AbilityUtils.GetLevelValue(r.DamageData.RateLv, a, 0), A, s, i, T, n), Math.max(o, 0))
+        h = E(h, C) * (l * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND) + b;
+        C = E(p, o) * (y * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND) + N + E(n, c) * h;
+        return 1 === e ? (l = t.TargetSnapshot.CurrentValues.Proto_HealedChange * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND; b = t.AttackerSnapshot.CurrentValues.Proto_HealChange * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND; p = C * Math.max(0, 1 + l + b), Math.max(p, 0)) : (o = Calculation.CalculateHurt(t, r.Element, r.DamageData.Type, r.DamageData.RelatedProperty, AbilityUtils_1.AbilityUtils.GetLevelValue(r.DamageData.RateLv, a, 0), A, s, i, T, C), Math.max(o, 0))
     },
-    2: function (t, e, r, a, A, s, i, _, u, T, c, C, n, h)
+    2: function (t, e, r, a, A, s, i, _, u, T, c, n, C, h)
     {
-        C = getAttrFromSnapshots.bind(this, t)(C, c) * (n * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND) + h;
-        return 1 === e ? -Math.min(t.TargetSnapshot.CurrentValues.Proto_Life - C, 0) : Math.max(t.TargetSnapshot.CurrentValues.Proto_Life - C, 0)
+        n = getAttrFromSnapshots.bind(this, t)(n, c) * (C * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND) + h;
+        return 1 === e ? -Math.min(t.TargetSnapshot.CurrentValues.Proto_Life - n, 0) : Math.max(t.TargetSnapshot.CurrentValues.Proto_Life - n, 0)
     },
-    3: function (t, e, r, a, A, s, i, _, u, T, c, C, n, h)
+    3: function (t, e, r, a, A, s, i, _, u, T, c, n, C, h)
     {
-        return getAttrFromSnapshots.bind(this, t)(C, c) * (n * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND) + h
+        return getAttrFromSnapshots.bind(this, t)(n, c) * (C * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND) + h
     },
-    4: function (t, e, r, a, A, s, i, _, u, T, c, C, n, h, b)
+    4: function (t, e, r, a, A, s, i, _, u, T, c, n, C, h, l)
     {
-        t = getAttrFromSnapshots.bind(this, t)(C, c) * (n * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND) + h;
-        return Math.min(t, _ * (b * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND))
+        t = getAttrFromSnapshots.bind(this, t)(n, c) * (C * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND) + h;
+        return Math.min(t, _ * (l * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND))
     },
-    5: function (t, e, r, a, A, s, i, _, u, T, c, C)
+    5: function (t, e, r, a, A, s, i, _, u, T, c, n)
     {
-        return t.TargetSnapshot.CurrentValues.l5n * (c * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND) / u + C
+        return t.TargetSnapshot.CurrentValues.l5n * (c * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND) / u + n
     },
-    6: function (t, e, r, a, A, s, i, _, u, T, c, C, n, h, b, l)
+    6: function (t, e, r, a, A, s, i, _, u, T, c, n, C, h, l, b)
     {
         t = getAttrFromSnapshots.bind(this, t);
-        C = t(C, c) * (n * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND) + t(b, h) * (l * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND);
-        return Math.max(C, 0)
+        n = t(n, c) * (C * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND) + t(l, h) * (b * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND);
+        return Math.max(n, 0)
     },
-    7: function (t, e, r, a, A, s, i, _, u, T, c, C, n, h, b, l)
+    7: function (t, e, r, a, A, s, i, _, u, T, c, n, C, h, l, b)
     {
-        C = getAttrFromSnapshots.bind(this, t)(C, c) * (n * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND) + h;
-        c = t.TargetSnapshot.CurrentValues.Proto_Life - (t.TargetSnapshot.CurrentValues.l5n * b * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND + l);
-        return Math.max(0, Math.min(C, c))
+        n = getAttrFromSnapshots.bind(this, t)(n, c) * (C * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND) + h;
+        c = t.TargetSnapshot.CurrentValues.Proto_Life - (t.TargetSnapshot.CurrentValues.l5n * l * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND + b);
+        return Math.max(0, Math.min(n, c))
     },
-    1001: function (t, e, r, a, A, s, i, _, u, T, c, C, n, h, b, l)
+    1001: function (t, e, r, a, A, s, i, _, u, T, c, n, C, h, l, b)
     {
         var r = r.Element;
         y = t.AttackerSnapshot;
@@ -117,27 +117,27 @@ class Calculation
     static CalculateHurt(t, e, r, a, A, s, i, _, u; T = 0)
     {
         var c = t.AttackerSnapshot;
-        C = t.TargetSnapshot;
+        n = t.TargetSnapshot;
         A = A * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND;
-        n = this.GetElementDamageBonus(c, e);
-        h = Math.min(this.GetElementDamageReduce(C, e), 1);
-        b = this.GetElementResistant(C, e);
-        l = this.GetElementIgnoreResistance(c, e);
+        C = this.GetElementDamageBonus(c, e);
+        h = Math.min(this.GetElementDamageReduce(n, e), 1);
+        l = this.GetElementResistant(n, e);
+        b = this.GetElementIgnoreResistance(c, e);
         let y = 0;
-        y = b - l <= 0 ? 1 - (b - l) / DAMAGE_CONSTANT4 : b - l < DAMAGE_CONSTANT5 ? 1 - (b - l) : 1 / (1 + (b - l) * DAMAGE_CONSTANT6);
-        b = this.GetAttackTypeDamageBonus(c, r);
-        l = getAttrFromSnapshots(t, 0, a);
-        r = C.CurrentValues.Proto_Def;
+        y = l - b <= 0 ? 1 - (l - b) / DAMAGE_CONSTANT4 : l - b < DAMAGE_CONSTANT5 ? 1 - (l - b) : 1 / (1 + (l - b) * DAMAGE_CONSTANT6);
+        l = this.GetAttackTypeDamageBonus(c, r);
+        b = getAttrFromSnapshots(t, 0, a);
+        r = n.CurrentValues.Proto_Def;
         t = c.CurrentValues.Proto_IgnoreDefRate * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND;
         a = c.CurrentValues.Proto_Lv;
         r = Math.min(DAMAGE_CONSTANT1, 1 / (r * (1 - t) / (DAMAGE_CONSTANT2 + a * DAMAGE_CONSTANT3) + 1));
-        t = 1 + c.CurrentValues.Proto_DamageChange * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND + n + b;
-        a = C.CurrentValues.Proto_ElementPropertyType;
-        n = Math.min(C.CurrentValues.Proto_DamageReduce * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND, 1);
-        b = 1 + c.CurrentValues.Proto_SpecialDamageChange * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND;
-        C = Calculation.CalculateElementMatchUpRate(e, a);
+        t = 1 + c.CurrentValues.Proto_DamageChange * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND + C + l;
+        a = n.CurrentValues.Proto_ElementPropertyType;
+        C = Math.min(n.CurrentValues.Proto_DamageReduce * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND, 1);
+        l = 1 + c.CurrentValues.Proto_SpecialDamageChange * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND;
+        n = Calculation.CalculateElementMatchUpRate(e, a);
         e = c.CurrentValues.Proto_CritDamage * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND;
-        a = (A * l + i + T) * (s ? e : 1) * r * t * y * (1 - n) * (1 - h) * b * C * u * Math.max(1 + _ * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND, 0);
+        a = (A * b + i + T) * (s ? e : 1) * r * t * y * (1 - C) * (1 - h) * l * n * u * Math.max(1 + _ * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND, 0);
         return Math.max(0, a)
     }
     static GetElementResistant(t, e)
@@ -316,14 +316,14 @@ class Calculation
         u = A.B * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND;
         T = A.C * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND;
         c = A.D * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND;
-        C = A.E * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND;
-        n = A.F * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND;
+        n = A.E * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND;
+        C = A.F * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND;
         A = A.G * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND;
         h = t.CurrentValues.Proto_Lv;
-        b = t.CurrentValues.Proto_Atk;
+        l = t.CurrentValues.Proto_Atk;
         e = e.CurrentValues.Proto_Lv;
-        l = DAMAGE_CONSTANT_WEIGHT / (1 / DAMAGE_CONSTANT_K + DAMAGE_CONSTANT_A * Math.pow(DAMAGE_CONSTANT_B, (h + DAMAGE_CONSTANT_MU) * DAMAGE_CONSTANT_SIGMA));
-        r = r * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND * (1 + s * a + u * h + C) * i * (1 + b * T) * (1 + _ * c) * (1 / (1 + e / (n + h * A))) * l;
+        b = DAMAGE_CONSTANT_WEIGHT / (1 / DAMAGE_CONSTANT_K + DAMAGE_CONSTANT_A * Math.pow(DAMAGE_CONSTANT_B, (h + DAMAGE_CONSTANT_MU) * DAMAGE_CONSTANT_SIGMA));
+        r = r * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND * (1 + s * a + u * h + n) * i * (1 + l * T) * (1 + _ * c) * (1 / (1 + e / (C + h * A))) * b;
         return Math.ceil(r)
     }
     static CalculateElementMatchUpRate(t, e)
@@ -355,25 +355,25 @@ class Calculation
         u = t.SkillLevel;
         T = _.FormulaType;
         c = _.CalculateType;
-        let C = 0;
+        let n = 0;
         if (T)
         {
             if (!(T in formulas)) return Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 20, "unexpected formula type", ["damageId", _.Id], ["formula type", T]), 0;
-            C = formulas[T](e, c, t, u, r, a, A, t.Accumulation, s, i, AbilityUtils_1.AbilityUtils.GetLevelValue(_.FormulaParam1, u, 0), AbilityUtils_1.AbilityUtils.GetLevelValue(_.FormulaParam2, u, 0), AbilityUtils_1.AbilityUtils.GetLevelValue(_.FormulaParam3, u, 0), AbilityUtils_1.AbilityUtils.GetLevelValue(_.FormulaParam4, u, 0), AbilityUtils_1.AbilityUtils.GetLevelValue(_.FormulaParam5, u, 0), AbilityUtils_1.AbilityUtils.GetLevelValue(_.FormulaParam6, u, 0), AbilityUtils_1.AbilityUtils.GetLevelValue(_.FormulaParam7, u, 0), AbilityUtils_1.AbilityUtils.GetLevelValue(_.FormulaParam8, u, 0), AbilityUtils_1.AbilityUtils.GetLevelValue(_.FormulaParam9, u, 0), AbilityUtils_1.AbilityUtils.GetLevelValue(_.FormulaParam10, u, 0))
+            n = formulas[T](e, c, t, u, r, a, A, t.Accumulation, s, i, AbilityUtils_1.AbilityUtils.GetLevelValue(_.FormulaParam1, u, 0), AbilityUtils_1.AbilityUtils.GetLevelValue(_.FormulaParam2, u, 0), AbilityUtils_1.AbilityUtils.GetLevelValue(_.FormulaParam3, u, 0), AbilityUtils_1.AbilityUtils.GetLevelValue(_.FormulaParam4, u, 0), AbilityUtils_1.AbilityUtils.GetLevelValue(_.FormulaParam5, u, 0), AbilityUtils_1.AbilityUtils.GetLevelValue(_.FormulaParam6, u, 0), AbilityUtils_1.AbilityUtils.GetLevelValue(_.FormulaParam7, u, 0), AbilityUtils_1.AbilityUtils.GetLevelValue(_.FormulaParam8, u, 0), AbilityUtils_1.AbilityUtils.GetLevelValue(_.FormulaParam9, u, 0), AbilityUtils_1.AbilityUtils.GetLevelValue(_.FormulaParam10, u, 0))
         }
         else
         {
             T = _.RelatedProperty;
             s = AbilityUtils_1.AbilityUtils.GetLevelValue(_.RateLv, u, 0);
-            C = 0 === c ? this.CalculateHurt(e, t.Element, _.Type, T, s, r, a, A, i) : (r = AbilityUtils_1.AbilityUtils.GetLevelValue(_.CureBaseValue, u, 0); this.yQo(e, r, T, s))
+            n = 0 === c ? this.CalculateHurt(e, t.Element, _.Type, T, s, r, a, A, i) : (r = AbilityUtils_1.AbilityUtils.GetLevelValue(_.CureBaseValue, u, 0); this.yQo(e, r, T, s))
         }
         a = t.RandomSeed;
         t.RandomSeed = RandomSystem_1.default.GetNextRandomSeed(a, 1);
         A = AbilityUtils_1.AbilityUtils.GetLevelValue(_.FluctuationUpper, u, CharacterAttributeTypes_1.PER_TEN_THOUSAND);
         i = AbilityUtils_1.AbilityUtils.GetLevelValue(_.FluctuationLower, u, CharacterAttributeTypes_1.PER_TEN_THOUSAND);
         e = ((A - i) * (a % CharacterAttributeTypes_1.PER_TEN_THOUSAND) + i) * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND;
-        return C = Math.ceil(C * t.ExtraRate * e);
-        C = 1 === c ? -C : C
+        return n = Math.ceil(n * t.ExtraRate * e);
+        n = 1 === c ? -n : n
     }
 }
 exports.Calculation = Calculation;

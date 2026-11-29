@@ -82,7 +82,7 @@ this.CurHandleRequest?.Signal], ["Montage", t?.GetName()]); this.TagComp?.Remove
     {
         return this.ActorComp = this.Entity.GetComponent(3);
         this.AnimComp = this.Entity.GetComponent(196);
-        this.TagComp = this.Entity.GetComponent(227), !0
+        this.TagComp = this.Entity.GetComponent(229), !0
     }
     OnEnd()
     {
@@ -118,7 +118,7 @@ this.CurHandleRequest?.Signal], ["Montage", t?.GetName()]); this.TagComp?.Remove
     }
     CanResponseForHandInSeat()
     {
-        return !!this.Entity.GetComponent(31)?.IsSitDown && !!this.Entity.GetComponent(339)?.IsSitDownWithHoldingHands()
+        return !!this.Entity.GetComponent(31)?.IsSitDown && !!this.Entity.GetComponent(341)?.IsSitDownWithHoldingHands()
     }
     AddRequestSignal(t)
     {
@@ -190,6 +190,6 @@ this.ActorComp?.CreatureData.GetPbDataId()], ["Reason", t]); this.ResponseAction
         return e && "" !== e && "None" !== e ? e.substring(0, e.lastIndexOf("/", e.lastIndexOf("/") - 1)) + "/BaseAnim/" + t + "." + t : ""
     }
 };
-CharacterInteractivePerformComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(341)], CharacterInteractivePerformComponent);
+CharacterInteractivePerformComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(343)], CharacterInteractivePerformComponent);
 exports.CharacterInteractivePerformComponent = CharacterInteractivePerformComponent;
 //# sourceMappingURL=CharacterInteractivePerformComponent.js.map

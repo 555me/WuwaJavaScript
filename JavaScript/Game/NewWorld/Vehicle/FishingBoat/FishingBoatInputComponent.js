@@ -43,6 +43,6 @@ let FishingBoatInputComponent = class FishingBoatInputComponent extends Gongduol
         }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(o)
     }
 };
-FishingBoatInputComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(273)], FishingBoatInputComponent);
+FishingBoatInputComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(275)], FishingBoatInputComponent);
 exports.FishingBoatInputComponent = FishingBoatInputComponent;
 //# sourceMappingURL=FishingBoatInputComponent.js.map

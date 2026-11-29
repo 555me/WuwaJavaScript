@@ -12,29 +12,29 @@ class SplineLandingResolver
 {
     constructor()
     {
-        this.OPS = void 0;
-        this.qPS = !1;
-        this.NPS = void 0;
-        this.VPS = void 0;
-        this.HPS = void 0
+        this.XWS = void 0;
+        this.YWS = !1;
+        this.zWS = void 0;
+        this.JWS = void 0;
+        this.ZWS = void 0
     }
     Clear()
     {
-        this.qPS = !1
+        this.YWS = !1
     }
     GetResolvedLocation()
     {
-        return this.qPS ? this.OPS : void 0
+        return this.YWS ? this.XWS : void 0
     }
     TryResolve(e, s, o, r)
     {
-        if (this.qPS = !1, e && s)
+        if (this.YWS = !1, e && s)
         {
-            this.OPS || (this.OPS = Vector_1.Vector.Create());
+            this.XWS || (this.XWS = Vector_1.Vector.Create());
             let t = void 0;
             i = void 0;
-            r?.IsValid() && (this.NPS && this.VPS && this.HPS || (this.NPS = Vector_1.Vector.Create(); this.VPS = Rotator_1.Rotator.Create(); this.HPS = Quat_1.Quat.Create()); this.NPS.FromUeVector(r.D_K2_GetActorLocation()); this.VPS.FromUeRotator(r.K2_GetActorRotation()); this.VPS.Quaternion(this.HPS); t = this.NPS; i = this.HPS);
-            this.qPS = SplineLandingSelector_1.SplineLandingSelector.SelectLandingLocation(e, s, o; this.OPS, t, i)
+            r?.IsValid() && (this.zWS && this.JWS && this.ZWS || (this.zWS = Vector_1.Vector.Create(); this.JWS = Rotator_1.Rotator.Create(); this.ZWS = Quat_1.Quat.Create()); this.zWS.FromUeVector(r.D_K2_GetActorLocation()); this.JWS.FromUeRotator(r.K2_GetActorRotation()); this.JWS.Quaternion(this.ZWS); t = this.zWS; i = this.ZWS);
+            this.YWS = SplineLandingSelector_1.SplineLandingSelector.SelectLandingLocation(e, s, o; this.XWS, t, i)
         }
     }
 }

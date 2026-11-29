@@ -15,11 +15,11 @@ class ActivityRecommendController extends ControllerBase_1.ControllerBase
 {
     static OnInit()
     {
-        return Net_1.Net.Register(24619, ActivityRecommendController.d50), !0
+        return Net_1.Net.Register(25568, ActivityRecommendController.d50), !0
     }
     static OnClear()
     {
-        return Net_1.Net.UnRegister(24619), !0
+        return Net_1.Net.UnRegister(25568), !0
     }
     static OpenView()
     {
@@ -28,7 +28,7 @@ class ActivityRecommendController extends ControllerBase_1.ControllerBase
 }(exports.ActivityRecommendController = ActivityRecommendController).d50 = e =>
 {
     var t = e.YO0 ?? [];
-    t = (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 96, "[活动推荐] 收到推荐开放时间兜底数据", ["count", t.length]), ModelManager_1.ModelManager.ActivityRecommendModel?.SetRecommendFallback(t), e.YeS);
+    t = (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 96, "[活动推荐] 收到推荐开放时间兜底数据", ["count", t.length]), ModelManager_1.ModelManager.ActivityRecommendModel?.SetRecommendFallback(t), e.XtS);
     ModelManager_1.ModelManager.ActivityRecommendModel?.SetRedDotStartTimeLatest(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshActivityRecommendRedDot)
 };
 //# sourceMappingURL=ActivityRecommendController.js.map

@@ -109,7 +109,7 @@ this.DXi.ActionId]); this.RXi?.InterruptExecute()))
         let t = void 0;
         if (t = this.nx?.Context && 1 === this.nx.Context.Type ? EntitySystem_1.EntitySystem.Get(this.nx.Context.EntityId) : t)
         {
-            var i = t.GetComponent(219);
+            var i = t.GetComponent(221);
             if (i) return i.GetInteractController()?.GetInteractPoint()
         }
     }
@@ -118,7 +118,7 @@ this.DXi.ActionId]); this.RXi?.InterruptExecute()))
         let t = void 0;
         if (t = this.nx?.Context && 1 === this.nx.Context.Type ? EntitySystem_1.EntitySystem.Get(this.nx.Context.EntityId) : t)
         {
-            var i = t.GetComponent(219);
+            var i = t.GetComponent(221);
             if (i) return i.GetInteractController()?.GetCameraOffsetConfig()
         }
     }

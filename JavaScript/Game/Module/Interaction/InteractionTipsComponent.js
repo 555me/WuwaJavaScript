@@ -158,6 +158,6 @@ let InteractionTipsComponent = class InteractionTipsComponent extends EntityComp
         this.xYp
     }
 };
-InteractionTipsComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(338)], InteractionTipsComponent);
+InteractionTipsComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(340)], InteractionTipsComponent);
 exports.InteractionTipsComponent = InteractionTipsComponent;
 //# sourceMappingURL=InteractionTipsComponent.js.map

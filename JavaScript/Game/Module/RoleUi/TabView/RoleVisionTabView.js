@@ -259,9 +259,9 @@ this.Ql_]]
     }
     OnBeforeHide()
     {
-        this.PiS(), UiLayer_1.UiLayer.SetShowMaskLayer("playBackToStartPositionAnimation", !1), UiLayer_1.UiLayer.SetShowMaskLayer("OnEquipVision", !1)
+        this.siS(), UiLayer_1.UiLayer.SetShowMaskLayer("playBackToStartPositionAnimation", !1), UiLayer_1.UiLayer.SetShowMaskLayer("OnEquipVision", !1)
     }
-    PiS()
+    siS()
     {
         this.T9i?.SetResult(!0);
         this.hCo = !1;

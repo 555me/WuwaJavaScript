@@ -180,6 +180,8 @@ function getBuffEffectClass(e)
             return ExtraEffectModifyPassiveSkillProbability_1.ModifyPassiveSkillProbability;
         case 134:
             return ExtraEffectMisc_1.RecordAndRestoreStateEffect;
+        case 135:
+            return ExtraEffectMisc_1.RecordAndReplayExitSkillEffect;
         case 137:
             return ExtraEffectSquadProp_1.BindBuffStackToProp;
         default:
@@ -247,6 +249,8 @@ function getBuffExecutionClass(e)
             return ExtraExecutionEffect_1.BuffMapper;
         case 123:
             return ExtraExecutionEffect_1.AdjacentBuffStackToEffect;
+        case 111:
+            return ExtraExecutionEffect_1.ConvertBuffByGroupExecution;
         default:
             return
     }

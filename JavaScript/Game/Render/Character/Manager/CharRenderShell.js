@@ -59,6 +59,10 @@ class CharRenderShell
         {
             this.yW && !this.Mq_ || this.RoleEntity && e === this.RoleEntity.Id && this.A4i()
         };
+        this.OnReplayExitSkillStart = e =>
+        {
+            this.yW && !this.Mq_ || this.RoleEntity && e === this.RoleEntity.Id && this.A4i()
+        };
         this.lSl = () =>
         {
             this.RenderingComponent?.ShouldTickAfterGoDown() ? this.Mq_ = !0 : this.o3a()
@@ -117,17 +121,17 @@ class CharRenderShell
                     var h = r[e];
                     if (h?.GetCreatureDataId() === s)
                     {
-                        if (h.IsMyRole()) return void((h = t.CharacterActorComponent?.Entity) && (this.RoleEntity = h, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole; this.xie), EventSystem_1.EventSystem.AddWithTarget(h, EventDefine_1.EEventName.OnRoleGoDownFinish; this.lSl), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharExecuteQte; this.OnExecuteQte)));
+                        if (h.IsMyRole()) return void((h = t.CharacterActorComponent?.Entity) && (this.RoleEntity = h, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole; this.xie), EventSystem_1.EventSystem.AddWithTarget(h, EventDefine_1.EEventName.OnRoleGoDownFinish; this.lSl), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharExecuteQte; this.OnExecuteQte), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnReplayExitSkillStart; this.OnReplayExitSkillStart)));
                         h = t.CharacterActorComponent?.Entity;
                         if (h)
-                            if (h.GetComponent(0)?.GetEntityType() === Protocol_1.Aki.Protocol.kks.zAS) return this.OtherRoleEntityId = i, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnOtherChangeRole; this.rZe), EventSystem_1.EventSystem.AddWithTarget(h, EventDefine_1.EEventName.OnOtherRoleGoDownFinish; this.z6u), void this.A4i()
+                            if (h.GetComponent(0)?.GetEntityType() === Protocol_1.Aki.Protocol.kks.X4S) return this.OtherRoleEntityId = i, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnOtherChangeRole; this.rZe), EventSystem_1.EventSystem.AddWithTarget(h, EventDefine_1.EEventName.OnOtherRoleGoDownFinish; this.z6u), void this.A4i()
                     }
                 }
             }
             var e = this.RenderingComponent.GetCachedOwnerEntity();
-            o = e?.GetComponent(0);
-            o?.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Vision ? EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.EndVisionSkill; this.tXd) : o?.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Monster && Info_1.Info.IsPcOrGamepadPlatform() && 1 === o.GetMonsterMatchType() && (this.nhg = !0, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnEnterVehicle; this.M6l), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLeaveVehicle; this.E6l));
-            this.sva = e?.GetComponent(208);
+            n = e?.GetComponent(0);
+            n?.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Vision ? EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.EndVisionSkill; this.tXd) : n?.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Monster && Info_1.Info.IsPcOrGamepadPlatform() && 1 === n.GetMonsterMatchType() && (this.nhg = !0, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnEnterVehicle; this.M6l), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLeaveVehicle; this.E6l));
+            this.sva = e?.GetComponent(210);
             this.A4i()
         }
     }
@@ -139,7 +143,7 @@ class CharRenderShell
     {
         var e;
         this.veh || this.o3a();
-        this.Xjt && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole; this.xie), EventSystem_1.EventSystem.RemoveWithTarget(this.RoleEntity, EventDefine_1.EEventName.OnRoleGoDownFinish; this.lSl), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.CharExecuteQte; this.OnExecuteQte) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharExecuteQte; this.OnExecuteQte); this.RoleEntity = void 0);
+        this.Xjt && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole; this.xie), EventSystem_1.EventSystem.RemoveWithTarget(this.RoleEntity, EventDefine_1.EEventName.OnRoleGoDownFinish; this.lSl), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.CharExecuteQte; this.OnExecuteQte) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharExecuteQte; this.OnExecuteQte), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnReplayExitSkillStart; this.OnReplayExitSkillStart) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnReplayExitSkillStart; this.OnReplayExitSkillStart); this.RoleEntity = void 0);
         this.j4_ && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnOtherChangeRole; this.rZe), (e = ModelManager_1.ModelManager.CreatureModel.GetEntityById(this.OtherRoleEntityId)?.Entity) && EventSystem_1.EventSystem.RemoveWithTarget(e, EventDefine_1.EEventName.OnOtherRoleGoDownFinish; this.z6u); this.OtherRoleEntityId = 0);
         this.nhg && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnEnterVehicle; this.M6l), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLeaveVehicle; this.E6l)), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.EndVisionSkill; this.tXd) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.EndVisionSkill; this.tXd)
     }
@@ -151,10 +155,10 @@ class CharRenderShell
             let e = !1;
             var i;
             s = this.RenderingComponent.GetCachedOwnerEntity()?.GetComponent(0);
-            s?.GetEntityType() !== Protocol_1.Aki.Protocol.kks.sDS || 0 !== (i = s.GetSubEntityType()) && 1 !== i && 2 !== i || (e = !0);
+            s?.GetEntityType() !== Protocol_1.Aki.Protocol.kks.oVS || 0 !== (i = s.GetSubEntityType()) && 1 !== i && 2 !== i || (e = !0);
             this.r3a = Time_1.Time.WorldTimeSeconds;
             let t = GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsCharacterRenderConfig;
-            this.nhg ? "Motorcycle" === Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity.GetComponent(252)?.VehicleType && (t = GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsMoveSceneItemEntityConfig) : (i = 1 === s?.GetBaseInfo()?.MaterialUpdateStrategy; this.YKp = i; t = i ? GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsPlayerAlwaysTickConfig : e ? GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsNpcRenderConfig : this.Xjt ? GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsPlayerAlwaysTickConfig : GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsCharacterRenderConfig);
+            this.nhg ? "Motorcycle" === Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity.GetComponent(254)?.VehicleType && (t = GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsMoveSceneItemEntityConfig) : (i = 1 === s?.GetBaseInfo()?.MaterialUpdateStrategy; this.YKp = i; t = i ? GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsPlayerAlwaysTickConfig : e ? GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsNpcRenderConfig : this.Xjt ? GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsPlayerAlwaysTickConfig : GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsCharacterRenderConfig);
             this.yW = GameBudgetInterfaceController_1.GameBudgetInterfaceController.RegisterTick(t.GroupName, t.SignificanceGroup, this; this.RenderingComponent.GetCachedOwner());
             s = this.RenderingComponent.GetOwner();
             s && (this.s6a = s, EventSystem_1.EventSystem.AddWithTarget(this.s6a, EventDefine_1.EEventName.OnMarkActorInFighting; this.a6a));

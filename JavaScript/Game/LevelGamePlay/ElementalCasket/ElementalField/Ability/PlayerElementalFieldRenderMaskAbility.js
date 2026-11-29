@@ -24,38 +24,38 @@ class PlayerElementalFieldRenderMaskAbility extends LevelEntityAbilityBase_1.Lev
     constructor()
     {
         super(...arguments);
-        this.CTS = void 0
+        this.sUS = void 0
     }
     OnAddAbility(e)
     {
-        return void 0 !== e.GetComponent(383)
+        return void 0 !== e.GetComponent(385)
     }
     ShouldActivate(e)
     {
-        return e.GetComponent(383).FieldOpened
+        return e.GetComponent(385).FieldOpened
     }
     ShouldDeactivate(e)
     {
-        return !e.GetComponent(383).FieldOpened
+        return !e.GetComponent(385).FieldOpened
     }
     OnActivated(e)
     {
         var a = RenderDataManager_1.RenderDataManager.Get().GetSceneInteractionMaterialParameterCollection();
-        a?.IsValid() && (e = e.GetComponent(383); this.Z9M(a, e.FieldElementType, e.Config.FieldRadius))
+        a?.IsValid() && (e = e.GetComponent(385); this.LuE(a, e.FieldElementType, e.Config.FieldRadius))
     }
     OnDeactivated(e)
     {
         var a = RenderDataManager_1.RenderDataManager.Get().GetSceneInteractionMaterialParameterCollection();
-        a?.IsValid() && this.Z9M(a, void 0, 0);
-        this.CTS = void 0
+        a?.IsValid() && this.LuE(a, void 0, 0);
+        this.sUS = void 0
     }
     OnTick(e, a)
     {
         var t;
         r = RenderDataManager_1.RenderDataManager.Get().GetSceneInteractionMaterialParameterCollection();
-        r?.IsValid() && (t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity)?.IsInit && (t = t.Entity.GetComponent(3)) && (t = t.GetSocketLocation(CharacterNameDefines_1.CharacterNameDefines.ROOT), UE.KismetMaterialLibrary.SetVectorParameterValue(GlobalData_1.GlobalData.World, r, FNameUtil_1.FNameUtil.GetDynamicFName(PLAYER_FIELD_LOCATION_KEY), UE.KismetMathLibrary.Conv_VectorDoubleToLinearColor(t)); t = e.GetComponent(383); this.CTS !== t.FieldElementType) && (void 0 === this.CTS && UE.KismetMaterialLibrary.SetScalarParameterValue(GlobalData_1.GlobalData.World, r, FNameUtil_1.FNameUtil.GetDynamicFName(PLAYER_FIELD_RADIUS_KEY), t.Config.FieldRadius); this.Z9M(r, t.FieldElementType, t.Config.FieldRadius); this.CTS = t.FieldElementType)
+        r?.IsValid() && (t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity)?.IsInit && (t = t.Entity.GetComponent(3)) && (t = t.GetSocketLocation(CharacterNameDefines_1.CharacterNameDefines.ROOT), UE.KismetMaterialLibrary.SetVectorParameterValue(GlobalData_1.GlobalData.World, r, FNameUtil_1.FNameUtil.GetDynamicFName(PLAYER_FIELD_LOCATION_KEY), UE.KismetMathLibrary.Conv_VectorDoubleToLinearColor(t)); t = e.GetComponent(385); this.sUS !== t.FieldElementType) && (void 0 === this.sUS && UE.KismetMaterialLibrary.SetScalarParameterValue(GlobalData_1.GlobalData.World, r, FNameUtil_1.FNameUtil.GetDynamicFName(PLAYER_FIELD_RADIUS_KEY), t.Config.FieldRadius); this.LuE(r, t.FieldElementType, t.Config.FieldRadius); this.sUS = t.FieldElementType)
     }
-    Z9M(e, a, t)
+    LuE(e, a, t)
     {
         for (var [r, i] of elementOpenedKeyMap)
         {

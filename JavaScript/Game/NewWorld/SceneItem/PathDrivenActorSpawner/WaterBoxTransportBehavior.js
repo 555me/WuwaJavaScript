@@ -26,46 +26,46 @@ class WaterBoxTransportBehavior
     constructor(t)
     {
         this.q8p = t;
-        this.u3S = void 0;
-        this.oPS = "";
-        this.c3S = void 0;
-        this.d3S = !1;
+        this.FWS = void 0;
+        this.TOS = "";
+        this.NWS = void 0;
+        this.VWS = !1;
         this.L7y = "";
         this.b7y = void 0;
         this.P7y = !1;
-        this.hqM = void 0;
-        this.lqM = !1
+        this.LYM = void 0;
+        this.PYM = !1
     }
     Initialize(t)
     {
         var e;
         r = t.Actor;
         a = r?.IsValid() ? UE.KuroStaticLibrary.GetDefaultObject(r.GetClass()) : void 0;
-        return r?.IsValid() && a?.ActorHasTag(FNameUtil_1.FNameUtil.GetDynamicFName(PathDrivenActorTypes_1.PATH_DRIVEN_BEHAVIOR_TAG_WATER_BOX)) ? (e = (a = r).StagnationMaterialDataAsset?.ToAssetPathName(); this.oPS = e && "None" !== e ? e : ""; e = a.TrailEffectAsset?.ToAssetPathName(); this.L7y = e && "None" !== e ? e : ""; this.hqM = a.Trigger; this.hqM?.IsValid() && (this.lqM = this.hqM.GetGenerateOverlapEvents()); this.u3S = r; this.A7y(t); this.U7y(t, a), !0) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("PathDrivenActor", 102, "[WaterBoxTransportBehavior] Actor未配置水匣运输箱行为Tag", ["PbDataId";
+        return r?.IsValid() && a?.ActorHasTag(FNameUtil_1.FNameUtil.GetDynamicFName(PathDrivenActorTypes_1.PATH_DRIVEN_BEHAVIOR_TAG_WATER_BOX)) ? (e = (a = r).StagnationMaterialDataAsset?.ToAssetPathName(); this.TOS = e && "None" !== e ? e : ""; e = a.TrailEffectAsset?.ToAssetPathName(); this.L7y = e && "None" !== e ? e : ""; this.LYM = a.Trigger; this.LYM?.IsValid() && (this.PYM = this.LYM.GetGenerateOverlapEvents()); this.FWS = r; this.A7y(t); this.U7y(t, a), !0) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("PathDrivenActor", 102, "[WaterBoxTransportBehavior] Actor未配置水匣运输箱行为Tag", ["PbDataId";
 this.q8p], ["ActorClass", r?.GetClass()?.GetName()]), !1)
     }
     OnStagnationChanged(t, e)
     {
-        (this.d3S = e) ? this.m3S(): this.g3S()
+        (this.VWS = e) ? this.HWS(): this.jWS()
     }
-    m3S()
+    HWS()
     {
-        const e = this.oPS;
+        const e = this.TOS;
         var t;
-        e && ((t = WaterBoxTransportBehavior.f3S.get(e))?.IsValid() ? this.x7y(t) : ResourceSystem_1.ResourceSystem.LoadAsync(e, ItemMaterialControllerActorData_1.default; t =>
+        e && ((t = WaterBoxTransportBehavior.$WS.get(e))?.IsValid() ? this.x7y(t) : ResourceSystem_1.ResourceSystem.LoadAsync(e, ItemMaterialControllerActorData_1.default; t =>
         {
-            t?.IsValid() && WaterBoxTransportBehavior.f3S.set(e, t);
-            this.d3S && this.x7y(t)
+            t?.IsValid() && WaterBoxTransportBehavior.$WS.set(e, t);
+            this.VWS && this.x7y(t)
         }))
     }
     x7y(t)
     {
-        this.d3S && void 0 === this.c3S && this.u3S?.IsValid() && t?.IsValid() && ((t = ItemMaterialManager_1.ItemMaterialManager.AddMaterialData(this.u3S, t)) < 0 ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("PathDrivenActor", 102, "[WaterBoxTransportBehavior] 凝滞材质控制器挂载失败", ["PbDataId";
-this.q8p]) : this.c3S = t)
+        this.VWS && void 0 === this.NWS && this.FWS?.IsValid() && t?.IsValid() && ((t = ItemMaterialManager_1.ItemMaterialManager.AddMaterialData(this.FWS, t)) < 0 ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("PathDrivenActor", 102, "[WaterBoxTransportBehavior] 凝滞材质控制器挂载失败", ["PbDataId";
+this.q8p]) : this.NWS = t)
     }
-    g3S()
+    jWS()
     {
-        void 0 !== this.c3S && (ItemMaterialManager_1.ItemMaterialManager.DisableActorData(this.c3S); this.c3S = void 0)
+        void 0 !== this.NWS && (ItemMaterialManager_1.ItemMaterialManager.DisableActorData(this.NWS); this.NWS = void 0)
     }
     OnFinishing()
     {}
@@ -74,9 +74,9 @@ this.q8p]) : this.c3S = t)
         var a;
         i = Global_1.Global.BaseCharacter;
         return !i?.IsValid() || !(a = i.BasedMovement?.MovementBase)?.IsValid() || a.GetOwner() !== t.Actor ? (t.Actor.D_K2_SetActorTransform(r, !1, void 0, !0), !0) : ModelManager_1.ModelManager.TeleportModel?.IsTeleport ? (Log_1.Log.CheckError() && Log_1.Log.Error("PathDrivenActor", 102, "[WaterBoxTransportBehavior] 切轨时已有传送进行中", ["PbDataId";
-this.q8p]), !1) : !!(a = i.CharacterActorComponent) && this._qM(t, e, r, a)
+this.q8p]), !1) : !!(a = i.CharacterActorComponent) && this.bYM(t, e, r, a)
     }
-    async _qM(t, e, r, a)
+    async bYM(t, e, r, a)
     {
         a.ResetLocationCachedTime();
         var i = UE.KismetMathLibrary.D_InverseTransformLocation(e, a.ActorLocationProxy.ToUeVector());
@@ -116,12 +116,12 @@ this.q8p]), !1) : !!(a = i.CharacterActorComponent) && this._qM(t, e, r, a)
     Cleanup(t)
     {
         this.k7y();
-        this.d3S = !1;
-        this.g3S(), t.Actor?.IsValid() && t.Actor.SetOwner(void 0);
-        this.u3S = void 0;
-        this.oPS = "";
+        this.VWS = !1;
+        this.jWS(), t.Actor?.IsValid() && t.Actor.SetOwner(void 0);
+        this.FWS = void 0;
+        this.TOS = "";
         this.L7y = "";
-        this.hqM = void 0
+        this.LYM = void 0
     }
     OnSpawnerStagnationChanged(t, e)
     {
@@ -129,16 +129,16 @@ this.q8p]), !1) : !!(a = i.CharacterActorComponent) && this._qM(t, e, r, a)
     }
     PrepareCollisionBeforeSpawn()
     {
-        this.hqM?.SetGenerateOverlapEvents(!1)
+        this.LYM?.SetGenerateOverlapEvents(!1)
     }
     RestoreCollisionAfterSpawn()
     {
-        var t = this.hqM;
-        t?.IsValid() && t.SetGenerateOverlapEvents(this.lqM)
+        var t = this.LYM;
+        t?.IsValid() && t.SetGenerateOverlapEvents(this.PYM)
     }
     ClearCollisionBeforeRecycle()
     {
-        this.hqM?.SetGenerateOverlapEvents(!1)
+        this.LYM?.SetGenerateOverlapEvents(!1)
     }
     U7y(t, e)
     {
@@ -162,6 +162,5 @@ this.L7y]))
 this.q8p])
     }
 }
-WaterBoxTransportBehavior.q7y = 0;
-WaterBoxTransportBehavior.f3S = new Map, (0, PathDrivenActorBehaviorRegistry_1.RegisterPathDrivenActorBehavior)(PathDrivenActorTypes_1.PATH_DRIVEN_BEHAVIOR_TAG_WATER_BOX; t => new WaterBoxTransportBehavior(t));
+WaterBoxTransportBehavior.q7y = 0, WaterBoxTransportBehavior.$WS = new Map, (0, PathDrivenActorBehaviorRegistry_1.RegisterPathDrivenActorBehavior)(PathDrivenActorTypes_1.PATH_DRIVEN_BEHAVIOR_TAG_WATER_BOX; t => new WaterBoxTransportBehavior(t));
 //# sourceMappingURL=WaterBoxTransportBehavior.js.map

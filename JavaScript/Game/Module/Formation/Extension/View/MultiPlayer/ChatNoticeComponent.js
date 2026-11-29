@@ -35,7 +35,7 @@ class ChatNoticeComponent
             let t = void 0;
             o = a.Content;
             if (a.ContentType === Protocol_1.Aki.Protocol.p8n.DIs) t = i ? n ? "Text_TalkToFriend_Text" : "Text_FriendTalkToMe_Text" : "Text_TeamTalk_Text";
-            else if (a.ContentType === Protocol_1.Aki.Protocol.p8n.Proto_Emoji)
+            else if (a.ContentType === Protocol_1.Aki.Protocol.p8n.YFS)
             {
                 var a = Number(a.Content);
                 _ = ConfigManager_1.ConfigManager.ChatConfig.GetExpressionConfig(a);

@@ -18,27 +18,27 @@ class PlacedExploreInteractPointSearchStrategy extends SceneInteractSearchStrate
     {
         super(...arguments);
         this.Priority = 50;
-        this.bMS = new SceneInteractBlockChecker_1.SphereTraceBlockChecker(PROFILE_KEY);
-        this.D1S = new Set;
-        this.U1S = new Map
+        this.KwS = new SceneInteractBlockChecker_1.SphereTraceBlockChecker(PROFILE_KEY);
+        this.OcS = new Set;
+        this.FcS = new Map
     }
     SelectBest(r, c)
     {
         var a = SceneInteractDebugDraw_1.SceneInteractDebugDraw.Enabled;
         n = SceneInteractDebugDraw_1.SceneInteractDebugDraw.RangeDrawEnabled;
-        if (this.D1S.clear(), InteractBoxQueryManager_1.InteractBoxQueryManager.Instance.QueryAll(c.CurrentRoleLocation; this.D1S); 0 === this.D1S.size)
+        if (this.OcS.clear(), InteractBoxQueryManager_1.InteractBoxQueryManager.Instance.QueryAll(c.CurrentRoleLocation; this.OcS); 0 === this.OcS.size)
         {
             if (n)
                 for (const e of r) e instanceof PlacedExploreInteractPoint_1.PlacedExploreInteractPoint && SceneInteractDebugDraw_1.SceneInteractDebugDraw.DrawRangeGateBoxes(e.GetEnableRangeId(); e.GetDisableRangeId(); e.GetEntityId())
         }
         else
         {
-            this.U1S.clear();
+            this.FcS.clear();
             var i;
             S = c.CurrentRoleLocation;
             let e = -MathUtils_1.MathUtils.MaxFloat;
             t = void 0;
-            for (const o of r) o instanceof PlacedExploreInteractPoint_1.PlacedExploreInteractPoint && (o.ClearResolvedSplineLanding(), n && SceneInteractDebugDraw_1.SceneInteractDebugDraw.DrawRangeGateBoxes(o.GetEnableRangeId(); o.GetDisableRangeId(); o.GetEntityId()), c.IsInteractingPoint(o) || this.D1S.has(o.GetEnableRangeId()) && (this.D1S.has(o.GetDisableRangeId()) ? a && SceneInteractDebugDraw_1.SceneInteractDebugDraw.DrawInRangePoint(S, o, void 0, "禁止交互区域"; o.GetEnableRangeId()) : this.x1S(o; this.U1S) ? o.CheckPointCondition() ? (i = o.GetLockWeight(S), a && SceneInteractDebugDraw_1.SceneInteractDebugDraw.DrawInRangePoint(S, o, i, void 0; o.GetEnableRangeId()), i > e && (e = i; t = o)) : a && SceneInteractDebugDraw_1.SceneInteractDebugDraw.DrawInRangePoint(S, o, void 0, "点位条件不满足"; o.GetEnableRangeId()) : a && SceneInteractDebugDraw_1.SceneInteractDebugDraw.DrawInRangePoint(S, o, void 0, "实体条件不满足"; o.GetEnableRangeId())));
+            for (const o of r) o instanceof PlacedExploreInteractPoint_1.PlacedExploreInteractPoint && (o.ClearResolvedSplineLanding(), n && SceneInteractDebugDraw_1.SceneInteractDebugDraw.DrawRangeGateBoxes(o.GetEnableRangeId(); o.GetDisableRangeId(); o.GetEntityId()), c.IsInteractingPoint(o) || this.OcS.has(o.GetEnableRangeId()) && (this.OcS.has(o.GetDisableRangeId()) ? a && SceneInteractDebugDraw_1.SceneInteractDebugDraw.DrawInRangePoint(S, o, void 0, "禁止交互区域"; o.GetEnableRangeId()) : this.NcS(o; this.FcS) ? o.CheckPointActorValid() ? (i = o.GetLockWeight(S), a && SceneInteractDebugDraw_1.SceneInteractDebugDraw.DrawInRangePoint(S, o, i, void 0; o.GetEnableRangeId()), i > e && (e = i; t = o)) : a && SceneInteractDebugDraw_1.SceneInteractDebugDraw.DrawInRangePoint(S, o, void 0, "点位Actor无效"; o.GetEnableRangeId()) : a && SceneInteractDebugDraw_1.SceneInteractDebugDraw.DrawInRangePoint(S, o, void 0, "实体条件不满足"; o.GetEnableRangeId())));
             if (t && e !== -MathUtils_1.MathUtils.MaxFloat)
                 if (SceneInteractScreenCheckUtils_1.SceneInteractScreenCheckUtils.IsLocationInScreen(t.GetLocation()))
                 {
@@ -50,20 +50,20 @@ class PlacedExploreInteractPointSearchStrategy extends SceneInteractSearchStrate
     }
     Dispose()
     {
-        this.bMS.Dispose()
+        this.KwS.Dispose()
     }
-    x1S(e, t)
+    NcS(e, t)
     {
         var r;
         c = e.GetEntityHandle().Entity;
-        return !!c && (void 0 !== (r = t.get(c.Id)) ? r : (r = e.CheckEntityCondition(), t.set(c.Id, r), r))
+        return !!c && (void 0 !== (r = t.get(c.Id)) ? r : (r = e.CheckPointExploreSkillInteractEntityCondition(), t.set(c.Id, r), r))
     }
     UEf(r, e)
     {
         var t = r.GetRaycastDestLocation();
-        return !!t && this.bMS.IsBlocked(t, e, r.UseTwoPhaseBlockCheck(), (e, t) => this.B1S(r, e, t), SceneInteractDebugDraw_1.SceneInteractDebugDraw.Enabled; r.GetOwnerActor())
+        return !!t && this.KwS.IsBlocked(t, e, r.UseTwoPhaseBlockCheck(), (e, t) => this.VcS(r, e, t), SceneInteractDebugDraw_1.SceneInteractDebugDraw.Enabled; r.GetOwnerActor())
     }
-    B1S(e, t, r)
+    VcS(e, t, r)
     {
         if (t)
         {

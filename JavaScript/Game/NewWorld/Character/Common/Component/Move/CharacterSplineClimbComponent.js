@@ -127,7 +127,7 @@ let CharacterSplineClimbComponent = CharacterSplineClimbComponent_1 = class Char
     {
         return this.Hte = this.Entity.CheckGetComponent(3);
         this.oRe = this.Entity.CheckGetComponent(196);
-        this.Lie = this.Entity.CheckGetComponent(227);
+        this.Lie = this.Entity.CheckGetComponent(229);
         this.Gce = this.Entity.CheckGetComponent(197);
         this.RWr = this.Entity.GetComponent(38);
         this.rRe = this.oRe?.MainAnimInstance, !0
@@ -324,6 +324,6 @@ this.U2d?.DistanceInWallSpline], ["bChangeState", i], ["bToFall", e], ["hasClimb
     }
 };
 CharacterSplineClimbComponent.k2u = void 0;
-CharacterSplineClimbComponent = CharacterSplineClimbComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(344)], CharacterSplineClimbComponent);
+CharacterSplineClimbComponent = CharacterSplineClimbComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(346)], CharacterSplineClimbComponent);
 exports.CharacterSplineClimbComponent = CharacterSplineClimbComponent;
 //# sourceMappingURL=CharacterSplineClimbComponent.js.map

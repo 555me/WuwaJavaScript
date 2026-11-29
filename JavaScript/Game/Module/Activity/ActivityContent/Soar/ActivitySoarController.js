@@ -17,10 +17,10 @@ class ActivitySoarController extends ActivityControllerBase_1.ActivityController
     constructor()
     {
         super(...arguments);
-        this.dQM = 0;
+        this.wCE = 0;
         this.DSe = (e, t) =>
         {
-            e === this.dQM && (t === Protocol_1.Aki.Protocol.hTs.a3_ || t === Protocol_1.Aki.Protocol.hTs.Proto_Delete ? this.dQM = 0 : t === Protocol_1.Aki.Protocol.hTs.nvs && this.mQM(e))
+            e === this.wCE && (t === Protocol_1.Aki.Protocol.hTs.a3_ || t === Protocol_1.Aki.Protocol.hTs.Proto_Delete ? this.wCE = 0 : t === Protocol_1.Aki.Protocol.hTs.nvs && this.LCE(e))
         }
     }
     OnOpenView(e)
@@ -48,16 +48,16 @@ class ActivitySoarController extends ActivityControllerBase_1.ActivityController
     OnRemoveEvents()
     {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnQuestStateChange; this.DSe);
-        this.dQM = 0
+        this.wCE = 0
     }
     OnActivityFirstUnlock(e)
     {
-        this.mQM(e.GetQuestId())
+        this.LCE(e.GetQuestId())
     }
-    mQM(e)
+    LCE(e)
     {
         var t = ModelManager_1.ModelManager.QuestNewModel;
-        t.CheckQuestFinished(e) || t.IsTrackingQuest(e) ? this.dQM = 0 : t.GetQuest(e) ? (this.dQM = 0, ControllerHolder_1.ControllerHolder.QuestNewController.RequestTrackQuest(e, !0, 2)) : this.dQM = e
+        t.CheckQuestFinished(e) || t.IsTrackingQuest(e) ? this.wCE = 0 : t.GetQuest(e) ? (this.wCE = 0, ControllerHolder_1.ControllerHolder.QuestNewController.RequestTrackQuest(e, !0, 2)) : this.wCE = e
     }
 }
 exports.ActivitySoarController = ActivitySoarController;

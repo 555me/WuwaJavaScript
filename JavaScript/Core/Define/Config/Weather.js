@@ -32,6 +32,10 @@ class Weather
     {
         return this.dapath()
     }
+    get SeasonCondition()
+    {
+        return this.seasoncondition()
+    }
     __init(t, e)
     {
         return this.z7 = t;
@@ -66,6 +70,11 @@ class Weather
         var e = this.J7.__offset(this.z7, 12);
         e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+    }
+    seasoncondition()
+    {
+        var t = this.J7.__offset(this.z7, 14);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
     }
 }
 exports.Weather = Weather;

@@ -56,9 +56,9 @@ class InteractionHintView extends UiTickViewBase_1.UiTickViewBase
         this.ai_ = void 0;
         this._E0 = void 0;
         this.Dwt = void 0;
-        this.fkS = 0;
-        this.CkS = void 0;
-        this.pkS = void 0;
+        this.m8S = 0;
+        this.g8S = void 0;
+        this.f8S = void 0;
         this.uE0 = void 0;
         this.xut = 0;
         this.Gui = !1;
@@ -251,7 +251,7 @@ this.tci]]
     }
     OnAfterHide()
     {
-        this.vkS();
+        this.C8S();
         this.Hui = void 0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnInteractViewVisibleChanged, !1);
         this.gtp();
         this._E0?.UnbindEntity()
@@ -328,7 +328,7 @@ this.Pui.length]);
     }
     OnBeforeDestroy()
     {
-        this.vkS();
+        this.C8S();
         this.Sui && (this.Sui.ClearChildren(); this.Sui = void 0);
         this.ai_?.Destroy();
         this.ai_ = void 0;
@@ -338,8 +338,8 @@ this.Pui.length]);
         this._E0 = void 0;
         this.Dwt?.Destroy();
         this.Dwt = void 0;
-        this.CkS = void 0;
-        this.pkS = void 0;
+        this.g8S = void 0;
+        this.f8S = void 0;
         this.Uay?.Clear();
         this.Uay = void 0;
         this.Hui = void 0;
@@ -464,22 +464,22 @@ this.qWv(i)]);
                 }
             }
     }
-    RfS(t)
+    cyS(t)
     {
         return (0 <= t && t < this.Pui.length ? this.Pui[t] : void 0) && void 0 !== (t = ModelManager_1.ModelManager.InteractionModel.GetActiveOptionByIndex(t)?.LongPressInteractConfig?.LongPressButtonActionMapping?.ActionName) && "" !== t ? t : void 0
     }
     qay()
     {
-        return this.RfS(this.hLt)
+        return this.cyS(this.hLt)
     }
-    LSS(t)
+    wLS(t)
     {
-        t = this.RfS(t);
+        t = this.cyS(t);
         if (t) return ModelManager_1.ModelManager.InputModel.GetCurrentInputData()?.GetAction(t)
     }
     Bay()
     {
-        return this.LSS(this.hLt)
+        return this.wLS(this.hLt)
     }
     kay()
     {
@@ -558,9 +558,9 @@ this.dtp?.[0]?.IsLongPressType ?? !1]); this._E0.UnbindEntity()); this.cE0())
     }
     OWv()
     {
-        return void 0 !== this.ykS()
+        return void 0 !== this.p8S()
     }
-    SkS()
+    v8S()
     {
         if (this.dtp && 1 === this.dtp.length)
         {
@@ -568,14 +568,14 @@ this.dtp?.[0]?.IsLongPressType ?? !1]); this._E0.UnbindEntity()); this.cE0())
             if (t.IsLongPressType) return t.StyleType
         }
     }
-    ykS()
+    p8S()
     {
-        var t = this.SkS();
+        var t = this.v8S();
         return void 0 === t ? void 0 : InteractionLongPressButtonDefine_1.longPressButtonStyles.get(t)
     }
     FWv()
     {
-        return void 0 !== this.Dwt && void 0 !== this.pkS && this.dtp?.[0] === this.pkS
+        return void 0 !== this.Dwt && void 0 !== this.f8S && this.dtp?.[0] === this.f8S
     }
     GWv()
     {
@@ -594,7 +594,7 @@ this.dtp?.[0]?.IsLongPressType ?? !1]); this._E0.UnbindEntity()); this.cE0())
     }
     async HWv(t, i)
     {
-        return this.Dwt && this.CkS !== t && (this.Dwt.Destroy(); this.Dwt = void 0; this.CkS = void 0);
+        return this.Dwt && this.g8S !== t && (this.Dwt.Destroy(); this.Dwt = void 0; this.g8S = void 0);
         this.Dwt || (this.RootItem ? this.jWv(i) : void 0)
     }
     async jWv(t)
@@ -616,22 +616,22 @@ this.dtp?.[0]?.IsLongPressType ?? !1]); this._E0.UnbindEntity()); this.cE0())
     }
     async qWv(t)
     {
-        this.vkS();
+        this.C8S();
         var i, e, s, n, h;
-        r = this.fkS;
-        this.OWv() ? (i = this.Pui[0]; e = this.dtp?.[0]; s = this.SkS(); n = this.ykS(), i?.Valid && e instanceof InteractionProcessor_1.LongPressInteractionProcessor && void 0 !== s && n && ([t, h] = await Promise.all([this.HWv(s, n), t]), t && h.every(t => t) && r === this.fkS && i.Valid ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 102, "[LongPressButton] 进入按钮模式, 绑定 entity", ["entityValid", i.Valid]); h = this.RfS(0); r = ModelManager_1.ModelManager.InputModel.GetCurrentInputData()?.GetAction(h ?? InputMappingsDefine_1.actionMappings.通用交互); this.Dwt = t; this.CkS = s; this.pkS = e, t.BindEntity(i, h); this.VWv(!1), e.ActivateRestriction(r, n.CreateRestriction()); this.fE0(i)) : this.MkS(t))) : this.NWv() && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Interaction", 102, "[InteractionHintView] 按钮样式交互不满足单选项场景, 回退列表", ["ProcessorCount";
+        r = this.m8S;
+        this.OWv() ? (i = this.Pui[0]; e = this.dtp?.[0]; s = this.v8S(); n = this.p8S(), i?.Valid && e instanceof InteractionProcessor_1.LongPressInteractionProcessor && void 0 !== s && n && ([t, h] = await Promise.all([this.HWv(s, n), t]), t && h.every(t => t) && r === this.m8S && i.Valid ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 102, "[LongPressButton] 进入按钮模式, 绑定 entity", ["entityValid", i.Valid]); h = this.cyS(0); r = ModelManager_1.ModelManager.InputModel.GetCurrentInputData()?.GetAction(h ?? InputMappingsDefine_1.actionMappings.通用交互); this.Dwt = t; this.g8S = s; this.f8S = e, t.BindEntity(i, h); this.VWv(!1), e.ActivateRestriction(r, n.CreateRestriction()); this.fE0(i)) : this.y8S(t))) : this.NWv() && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Interaction", 102, "[InteractionHintView] 按钮样式交互不满足单选项场景, 回退列表", ["ProcessorCount";
 this.dtp?.length ?? 0])
     }
-    vkS()
+    C8S()
     {
-        this.fkS++;
-        this.pkS?.ExitRestriction();
-        this.pkS = void 0;
+        this.m8S++;
+        this.f8S?.ExitRestriction();
+        this.f8S = void 0;
         this.Dwt?.UnbindEntity();
         this.cE0();
         this.VWv(!0)
     }
-    MkS(t)
+    y8S(t)
     {
         t && t !== this.Dwt && t.Destroy()
     }
@@ -648,7 +648,7 @@ this.dtp?.length ?? 0])
     }
     CE0(t, i)
     {
-        t.GetComponent(337)?.SetSuppressLongPressProgress(i)
+        t.GetComponent(339)?.SetSuppressLongPressProgress(i)
     }
     lci()
     {

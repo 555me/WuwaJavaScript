@@ -26,14 +26,14 @@ class TsAnimNotifyStateWeaponHangWithTag extends TsAnimNotifyStateBase_1.default
     {
         var s;
         t = t.GetOwner();
-        return t instanceof TsBaseCharacter_1.default && !(!(s = t?.CharacterActorComponent?.Entity?.GetComponent(227)) || !s.HasTag(this.ActivateTag.TagId) || ((t?.CharacterActorComponent?.Entity?.GetComponent(90))?.ChangeWeaponHangState(this.Id; this.新的挂载点名; this.挂载相对位置; this.缓冲时间, "TsAnimNotifyStateWeaponHangWithTag.NotifyBegin"), 0))
+        return t instanceof TsBaseCharacter_1.default && !(!(s = t?.CharacterActorComponent?.Entity?.GetComponent(229)) || !s.HasTag(this.ActivateTag.TagId) || ((t?.CharacterActorComponent?.Entity?.GetComponent(90))?.ChangeWeaponHangState(this.Id; this.新的挂载点名; this.挂载相对位置; this.缓冲时间, "TsAnimNotifyStateWeaponHangWithTag.NotifyBegin"), 0))
     }
     K2_NotifyEnd(t, e)
     {
         t = t.GetOwner();
         if (t instanceof TsBaseCharacter_1.default)
         {
-            var i = t?.CharacterActorComponent?.Entity?.GetComponent(227);
+            var i = t?.CharacterActorComponent?.Entity?.GetComponent(229);
             if (!i || !i.HasTag(this.ActivateTag.TagId)) return !1;
             i = t?.CharacterActorComponent?.Entity?.GetComponent(90);
             if (!i?.Valid) return !1;

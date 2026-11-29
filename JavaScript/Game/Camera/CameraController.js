@@ -474,7 +474,7 @@ CameraController.cYv = 5;
 CameraController.dYv = !1;
 CameraController.xie = (e, a) =>
 {
-    a?.Valid && (a = a.Entity.GetComponent(227))?.Valid && a.RemoveTagAddOrRemoveListener(constrainAspectRatioGameplayTag, CameraController.cml), e?.Valid && (a = e.Entity.GetComponent(227))?.Valid && (a.AddTagAddOrRemoveListener(constrainAspectRatioGameplayTag, CameraController.cml), CameraController.uml(a.HasTag(constrainAspectRatioGameplayTag)))
+    a?.Valid && (a = a.Entity.GetComponent(229))?.Valid && a.RemoveTagAddOrRemoveListener(constrainAspectRatioGameplayTag, CameraController.cml), e?.Valid && (a = e.Entity.GetComponent(229))?.Valid && (a.AddTagAddOrRemoveListener(constrainAspectRatioGameplayTag, CameraController.cml), CameraController.uml(a.HasTag(constrainAspectRatioGameplayTag)))
 };
 CameraController.cml = (e, a) =>
 {

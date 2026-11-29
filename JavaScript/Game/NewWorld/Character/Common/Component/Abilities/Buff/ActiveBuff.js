@@ -1,4 +1,14 @@
 "use strict";
+var __decorate = this && this.__decorate || function (t, i, e, s)
+{
+    var r;
+    h = arguments.length;
+    f = h < 3 ? i : null === s ? s = Object.getOwnPropertyDescriptor(i, e) : s;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) f = Reflect.decorate(t, i, e, s);
+    else
+        for (var a = t.length - 1; 0 <= a; a--)(r = t[a]) && (f = (h < 3 ? r(f) : 3 < h ? r(i, e, f) : r(i, e)) || f);
+    return 3 < h && f && Object.defineProperty(i, e, f), f
+};
 Object.defineProperty(exports, "__esModule",
 {
     value: !0
@@ -63,13 +73,13 @@ class ActiveBuffInternal
     {
         t.IsValid() && t.Destroy(), t && this.BuffPool.length < MAX_POOL_COUNT && this.BuffPool.push(t)
     }
-    AU(t, i, e, s, h, r, f, a, n, o, u, l)
+    AU(t, i, e, s, r, h, f, a, n, o, u, l)
     {
-        if (this.TAe = t; this.tQo = i; this.InstigatorIdInternal = e ?? ActiveBuffConfigs_1.NULL_INSTIGATOR_ID; this.oQo = s; this.iQo = s?.GetDebugName() ?? "unknown"; this.f5l = u === Protocol_1.Aki.Protocol.uFs.Proto_Common && s.NeedCheck(t); this.rQo = h; this.MessageId = f ?? ModelManager_1.ModelManager.CombatMessageModel.GenMessageId(); this.PreMessageId = r; this.jGi = a; this.StackCountInternal = n; this.mQo = !1; this.hQo = !1; this.opp = void 0; this.rpp = l; this.StackLimitCount = t.StackLimitCount; this.ExecutionStateData = void 0; this.Ihf = this.GetCurrentTime(); this.SetDuration(o); this.SetPeriod(); this.IsInstantBuff())
-            for (const v of this.Config.Modifiers)
+        if (this.TAe = t; this.tQo = i; this.InstigatorIdInternal = e ?? ActiveBuffConfigs_1.NULL_INSTIGATOR_ID; this.oQo = s; this.iQo = s?.GetDebugName() ?? "unknown"; this.f5l = u === Protocol_1.Aki.Protocol.uFs.Proto_Common && s.NeedCheck(t); this.rQo = r; this.MessageId = f ?? ModelManager_1.ModelManager.CombatMessageModel.GenMessageId(); this.PreMessageId = h; this.jGi = a; this.StackCountInternal = n; this.mQo = !1; this.hQo = !1; this.opp = void 0; this.rpp = l; this.StackLimitCount = t.StackLimitCount; this.ExecutionStateData = void 0; this.Ihf = this.GetCurrentTime(); this.SetDuration(o); this.SetPeriod(); this.IsInstantBuff())
+            for (const _ of this.Config.Modifiers)
             {
-                var c = v.AttributeId;
-                CharacterAttributeTypes_1.stateAttributeIds.has(c) ? this.g__(v) : this.p__(v)
+                var c = _.AttributeId;
+                CharacterAttributeTypes_1.stateAttributeIds.has(c) ? this.g__(_) : this.p__(_)
             }
         else this.ResetModifiers();
         return this
@@ -78,7 +88,7 @@ class ActiveBuffInternal
     {
         if (this.IsActive())
         {
-            const i = this.GetOwnerBuffComponent()?.GetExactEntity()?.CheckGetComponent(227);
+            const i = this.GetOwnerBuffComponent()?.GetExactEntity()?.CheckGetComponent(229);
             i?.Valid && this.Config.GrantedTags?.forEach(t =>
             {
                 i.TagContainer.UpdateExactTag(2, t, -this.StackCount)
@@ -220,15 +230,15 @@ class ActiveBuffInternal
     }
     SetDuration(t = void 0)
     {
-        var i, e, s, h;
-        r = this.Config;
+        var i, e, s, r;
+        h = this.Config;
         let f = ActiveBuffConfigs_1.MIN_BUFF_PERIOD;
-        f = 1 === r.DurationPolicy ? -1 : void 0 !== t ? t : 0 === r.DurationMagnitude.length || 0 === r.DurationCalculationPolicy.length ? (CombatLog_1.CombatLog.Error("Buff"; this.GetOwner(), "Buff 配置为hasDuration 但未配置DurationMagnitude或DurationCalculationPolicy, 强制将时间设为" + ActiveBuffConfigs_1.MIN_BUFF_PERIOD, ["BuffId";
-this.Id]), ActiveBuffConfigs_1.MIN_BUFF_PERIOD) : (t = AbilityUtils_1.AbilityUtils.GetLevelValue(this.Config.DurationMagnitude; this.Level, 0); i = this.oQo?.CalculateDurationRate(this.Id; this.GetInstigatorBuffComponent()) ?? 1; 1 === (e = r.DurationCalculationPolicy)?.[0] ? e.length < 4 ? (CombatLog_1.CombatLog.Error("Buff"; this.GetOwner(), "Buff 配置为hasDuration 但未配置DurationMagnitude或DurationCalculationPolicy, 将被重设为" + ActiveBuffConfigs_1.MIN_BUFF_PERIOD, ["BuffId";
+        f = 1 === h.DurationPolicy ? -1 : void 0 !== t ? t : 0 === h.DurationMagnitude.length || 0 === h.DurationCalculationPolicy.length ? (CombatLog_1.CombatLog.Error("Buff"; this.GetOwner(), "Buff 配置为hasDuration 但未配置DurationMagnitude或DurationCalculationPolicy, 强制将时间设为" + ActiveBuffConfigs_1.MIN_BUFF_PERIOD, ["BuffId";
+this.Id]), ActiveBuffConfigs_1.MIN_BUFF_PERIOD) : (t = AbilityUtils_1.AbilityUtils.GetLevelValue(this.Config.DurationMagnitude; this.Level, 0); i = this.oQo?.CalculateDurationRate(this.Id; this.GetInstigatorBuffComponent()) ?? 1; 1 === (e = h.DurationCalculationPolicy)?.[0] ? e.length < 4 ? (CombatLog_1.CombatLog.Error("Buff"; this.GetOwner(), "Buff 配置为hasDuration 但未配置DurationMagnitude或DurationCalculationPolicy, 将被重设为" + ActiveBuffConfigs_1.MIN_BUFF_PERIOD, ["BuffId";
 this.Id], ["handle";
 this.Handle], ["持有者";
 this.oQo?.GetDebugName()], ["释放者";
-this.InstigatorId]), ActiveBuffConfigs_1.MIN_BUFF_PERIOD) : (r = AbilityUtils_1.AbilityUtils.GetLevelValue(r.DurationMagnitude2; this.Level, 0), [, e, h, s] = e, (h = 1 === h ? this.GetInstigatorAttributeSet() : this.GetOwnerAttributeSet()) ? (h = AbilityUtils_1.AbilityUtils.GetAttrValue(h, e, s), Math.max((h * t * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND + r) * i, ActiveBuffConfigs_1.MIN_BUFF_PERIOD)) : (CombatLog_1.CombatLog.Error("Buff"; this.GetOwner(), "Buff 找不到周期计算属性来源, 周期将被重设为" + ActiveBuffConfigs_1.MIN_BUFF_PERIOD, ["BuffId";
+this.InstigatorId]), ActiveBuffConfigs_1.MIN_BUFF_PERIOD) : (h = AbilityUtils_1.AbilityUtils.GetLevelValue(h.DurationMagnitude2; this.Level, 0), [, e, r, s] = e, (r = 1 === r ? this.GetInstigatorAttributeSet() : this.GetOwnerAttributeSet()) ? (r = AbilityUtils_1.AbilityUtils.GetAttrValue(r, e, s), Math.max((r * t * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND + h) * i, ActiveBuffConfigs_1.MIN_BUFF_PERIOD)) : (CombatLog_1.CombatLog.Error("Buff"; this.GetOwner(), "Buff 找不到周期计算属性来源, 周期将被重设为" + ActiveBuffConfigs_1.MIN_BUFF_PERIOD, ["BuffId";
 this.Id], ["handle";
 this.Handle], ["持有者";
 this.oQo?.GetDebugName()], ["释放者";
@@ -321,7 +331,7 @@ this.Id]); t = this.GetOwner()?.TimeDilation ?? 1) : t = this.GetOwnerBuffCompon
     {
         if (this.mQo === t) return !1;
         this.mQo = t;
-        const i = this.GetOwnerBuffComponent()?.GetExactEntity()?.CheckGetComponent(227);
+        const i = this.GetOwnerBuffComponent()?.GetExactEntity()?.CheckGetComponent(229);
         if (!i) return CombatLog_1.CombatLog.Error("Buff"; this.GetOwner(), "buff更改激活状态时无法获取到持有者", ["handle";
 this.Handle], ["buffId";
 this.Id], ["持有者";
@@ -357,10 +367,10 @@ this.oQo?.GetDebugName()]), !1;
     {
         var e = this.Config;
         const s = this.StackCountInternal;
-        h = (this.StackCountInternal = i; this.GetOwnerBuffComponent()?.GetExactEntity()?.CheckGetComponent(227));
-        h ? (0 === t && 0 === e.StackPeriodResetPolicy && this.SetPeriod(); this.ResetModifiers(); this.mQo && e.GrantedTags?.forEach(t =>
+        r = (this.StackCountInternal = i; this.GetOwnerBuffComponent()?.GetExactEntity()?.CheckGetComponent(229));
+        r ? (0 === t && 0 === e.StackPeriodResetPolicy && this.SetPeriod(); this.ResetModifiers(); this.mQo && e.GrantedTags?.forEach(t =>
         {
-            GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(t) && h.TagContainer.UpdateExactTag(2, t, i - s)
+            GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(t) && r.TagContainer.UpdateExactTag(2, t, i - s)
         })) : CombatLog_1.CombatLog.Error("Buff"; this.GetOwner(), "buff更改层数时无法获取到持有者", ["handle";
 this.Handle], ["buffId";
 this.Id], ["持有者";
@@ -399,14 +409,14 @@ this.oQo?.GetDebugName()])
             case 4:
             case 2:
             case 9:
-                var [, i, e, s, h] = t.CalculationPolicy;
+                var [, i, e, s, r] = t.CalculationPolicy;
                 e = 1 === e ? this.GetInstigatorAttributeSet() : this.GetOwnerAttributeSet();
-                h = (h && !e && CombatLog_1.CombatLog.Warn("Buff"; this.GetOwner(), "buff找不到属性来源，快照将被取值为0", ["buffId";
+                r = (r && !e && CombatLog_1.CombatLog.Warn("Buff"; this.GetOwner(), "buff找不到属性来源，快照将被取值为0", ["buffId";
 this.Id], ["handle";
 this.Handle], ["持有者";
 this.oQo?.GetDebugName()], ["施加者";
-this.InstigatorId]), h ? e ? AbilityUtils_1.AbilityUtils.GetAttrValue(e, i, s) : 0 : void 0);
-                this.StateModifiers.push([t, h]);
+this.InstigatorId]), r ? e ? AbilityUtils_1.AbilityUtils.GetAttrValue(e, i, s) : 0 : void 0);
+                this.StateModifiers.push([t, r]);
                 break;
             default:
                 this.StateModifiers.push([t, void 0])
@@ -421,44 +431,44 @@ this.InstigatorId]), h ? e ? AbilityUtils_1.AbilityUtils.GetAttrValue(e, i, s) :
         if (s)
         {
             let t = 0;
-            var h = i.AttributeId;
-            r = AbilityUtils_1.AbilityUtils.GetLevelValue(i.Value1; this.jGi, 0);
+            var r = i.AttributeId;
+            h = AbilityUtils_1.AbilityUtils.GetLevelValue(i.Value1; this.jGi, 0);
             f = AbilityUtils_1.AbilityUtils.GetLevelValue(i.Value2; this.jGi, 0);
             switch (i.CalculationPolicy[0])
             {
                 case 0:
                 case 1:
                 case 3:
-                    t = s.AddModifier(h,
+                    t = s.AddModifier(r,
                     {
                         Type: i.CalculationPolicy[0],
-                        Value1: r * e
+                        Value1: h * e
                     });
                     break;
                 case 2:
                 case 4:
                 case 9:
-                    var [a, n, o, u, l, c, v, _, A] = i.CalculationPolicy;
-                    B = 1 === o ? this.GetInstigatorAttributeSet() : this.GetOwnerAttributeSet();
+                    var [a, n, o, u, l, c, _, v, B] = i.CalculationPolicy;
+                    A = 1 === o ? this.GetInstigatorAttributeSet() : this.GetOwnerAttributeSet();
                     o = 1 === o ? this.InstigatorId : 0;
-                    if (!B || void 0 === o) return CombatLog_1.CombatLog.Error("Buff"; this.GetOwner(), "持续型buff设置属性modifier时缺少来源", ["buffId";
+                    if (!A || void 0 === o) return CombatLog_1.CombatLog.Error("Buff"; this.GetOwner(), "持续型buff设置属性modifier时缺少来源", ["buffId";
 this.Id], ["handle";
 this.Handle], ["持有者";
 this.oQo?.GetDebugName()], ["施加者";
-this.InstigatorId], ["attrId", h]), void ActiveBuffInternal.E__.Stop();
-                    t = s.AddModifier(h,
+this.InstigatorId], ["attrId", r]), void ActiveBuffInternal.E__.Stop();
+                    t = s.AddModifier(r,
                     {
                         Type: a,
-                        Value1: r * e,
+                        Value1: h * e,
                         Value2: f * e,
                         SourceEntity: o,
                         SourceAttributeId: n,
                         SourceCalculationType: u,
-                        SnapshotSource: l ? AbilityUtils_1.AbilityUtils.GetAttrValue(B, n, u) : void 0,
+                        SnapshotSource: l ? AbilityUtils_1.AbilityUtils.GetAttrValue(A, n, u) : void 0,
                         Min: c,
-                        Ratio: v,
-                        Max: _,
-                        FloorAfterRatio: 1 === A
+                        Ratio: _,
+                        Max: v,
+                        FloorAfterRatio: 1 === B
                     });
                     break;
                 case 5:
@@ -466,13 +476,13 @@ this.InstigatorId], ["attrId", h]), void ActiveBuffInternal.E__.Stop();
                     CombatLog_1.CombatLog.Error("Buff"; this.GetOwner(), "不能对非状态属性使用时间膨胀类属性修改", ["buffId";
 this.Id])
             }
-            this.dQo.push([h, t])
+            this.dQo.push([r, t])
         }
         else CombatLog_1.CombatLog.Error("Buff"; this.GetOwner(), "buff设置属性modifier时无法获取到属性组件", ["buffId";
 this.Id]);
         ActiveBuffInternal.E__.Stop()
     }
-    static ModifyStateAttribute(t, e, i, s, h, r, f)
+    static ModifyStateAttribute(t, e, i, s, r, h, f)
     {
         ActiveBuffInternal.I__.Start();
         var a = i.AttributeId;
@@ -483,26 +493,26 @@ this.Id]);
             switch (i.CalculationPolicy[0])
             {
                 case 0:
-                    return e.AddBaseValue(a, n * r), void ActiveBuffInternal.I__.Stop();
+                    return e.AddBaseValue(a, n * h), void ActiveBuffInternal.I__.Stop();
                 case 1:
                     var u = e.GetBaseValue(a);
-                    l = n * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND * r + 1;
+                    l = n * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND * h + 1;
                     return e.SetBaseValue(a, u * l), void ActiveBuffInternal.I__.Stop();
                 case 2:
                 case 4:
                 case 9:
-                    var [u, l, c, v, , _, A, B, d] = i.CalculationPolicy;
+                    var [u, l, c, _, , v, B, A, d] = i.CalculationPolicy;
                     c = 1 === c ? t : e;
                     if (c)
                     {
-                        let i = f ?? AbilityUtils_1.AbilityUtils.GetAttrValue(c, l, v);
-                        if (!(_ && (i -= _) <= 0))
-                            if (A && (i /= A; 1 === d) && (i = Math.floor(i)); 9 === u) c = e.GetBaseValue(a), e.AddBaseValue(a, n * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND * i * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND * c * r);
+                        let i = f ?? AbilityUtils_1.AbilityUtils.GetAttrValue(c, l, _);
+                        if (!(v && (i -= v) <= 0))
+                            if (B && (i /= B; 1 === d) && (i = Math.floor(i)); 9 === u) c = e.GetBaseValue(a), e.AddBaseValue(a, n * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND * i * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND * c * h);
                             else
                             {
                                 let t = n * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND * i + o;
-                                B && t > B && (t = B);
-                                2 === u ? e.AddBaseValue(a, t * r) : e.SetBaseValue(a, t)
+                                A && t > A && (t = A);
+                                2 === u ? e.AddBaseValue(a, t * h) : e.SetBaseValue(a, t)
                             }
                     }
                     else CombatLog_1.CombatLog.Error("Buff", e.Entity, "瞬间/周期buff属性修改时缺少来源", ["attrId", a]);
@@ -510,21 +520,23 @@ this.Id]);
                 case 3:
                     return e.SetBaseValue(a, n), void ActiveBuffInternal.I__.Stop();
                 case 5:
-                    return e.AddBaseValue(a, n * h * r), void ActiveBuffInternal.I__.Stop();
+                    return e.AddBaseValue(a, n * r * h), void ActiveBuffInternal.I__.Stop();
                 case 6:
                     var [, l] = i.CalculationPolicy;
-                    v = f ?? AbilityUtils_1.AbilityUtils.GetAttrValue(e, l, 0);
-                    e.AddBaseValue(a, (n * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND * v + o) * h * r)
+                    _ = f ?? AbilityUtils_1.AbilityUtils.GetAttrValue(e, l, 0);
+                    e.AddBaseValue(a, (n * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND * _ + o) * r * h)
             }
         }
         ActiveBuffInternal.I__.Stop()
     }
-}(exports.ActiveBuffInternal = ActiveBuffInternal).BuffPool = [];
+}
+ActiveBuffInternal.BuffPool = [];
 ActiveBuffInternal.f__ = Stats_1.Stat.Create("ActiveBuffInternal.SetActivate_Enable");
 ActiveBuffInternal.v__ = Stats_1.Stat.Create("ActiveBuffInternal.SetActivate_Disable");
 ActiveBuffInternal.y__ = Stats_1.Stat.Create("ActiveBuffInternal.ClearModifiers");
 ActiveBuffInternal.S__ = Stats_1.Stat.Create("ActiveBuffInternal.ResetModifiers");
 ActiveBuffInternal.M__ = Stats_1.Stat.Create("ActiveBuffInternal.SetStateModifier");
 ActiveBuffInternal.E__ = Stats_1.Stat.Create("ActiveBuffInternal.SetNonStateModifier");
-ActiveBuffInternal.I__ = Stats_1.Stat.Create("ActiveBuffInternal.ModifyStateAttribute");
+ActiveBuffInternal.I__ = Stats_1.Stat.Create("ActiveBuffInternal.ModifyStateAttribute"), __decorate([(0, Stats_1.statDecorator)("Buff_SetDuration")], ActiveBuffInternal.prototype, "SetDuration", null), __decorate([(0, Stats_1.statDecorator)("Buff_SetPeriod")], ActiveBuffInternal.prototype, "SetPeriod", null), __decorate([(0, Stats_1.statDecorator)("Buff_AllocBuff")], ActiveBuffInternal, "AllocBuff", null), __decorate([(0, Stats_1.statDecorator)("Buff_ReleaseBuff")], ActiveBuffInternal, "ReleaseBuff", null);
+exports.ActiveBuffInternal = ActiveBuffInternal;
 //# sourceMappingURL=ActiveBuff.js.map

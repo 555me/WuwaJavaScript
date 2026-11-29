@@ -102,7 +102,7 @@ let VehicleInputComponent = VehicleInputComponent_1 = class VehicleInputComponen
         this.OnEnterVehicle = t =>
         {
             var e;
-            t.IsRolePassenger(!0) && (this.RegisterInputHandler(); this.SetVehicleRelatedInputEnable(t.PassengerEntity, !1); this.SetVehicleType(t.VehicleType), t.IsDriver || (this.SetVehicleRelatedInputEnable(this.Entity, !1), (e = this.Entity.GetComponent(227))?.RemoveTag(-469423249), e?.RemoveTag(-1802431900)), "Thunderbird" === t.VehicleType && (t.PassengerEntity?.GetComponent(227))?.RemoveTag(-469423249); this.OnEnterOrLeaveVehicle(t, !0))
+            t.IsRolePassenger(!0) && (this.RegisterInputHandler(); this.SetVehicleRelatedInputEnable(t.PassengerEntity, !1); this.SetVehicleType(t.VehicleType), t.IsDriver || (this.SetVehicleRelatedInputEnable(this.Entity, !1), (e = this.Entity.GetComponent(229))?.RemoveTag(-469423249), e?.RemoveTag(-1802431900)), "Thunderbird" === t.VehicleType && (t.PassengerEntity?.GetComponent(229))?.RemoveTag(-469423249); this.OnEnterOrLeaveVehicle(t, !0))
         };
         this.OnLeaveVehicle = t =>
         {
@@ -126,13 +126,13 @@ let VehicleInputComponent = VehicleInputComponent_1 = class VehicleInputComponen
     }
     OnStart()
     {
-        this.PerformComp = this.Entity.GetComponent(256);
-        this.TagComp = this.Entity.GetComponent(227);
-        this.ActorComp = this.Entity.GetComponent(257) ?? this.Entity.GetComponent(3);
+        this.PerformComp = this.Entity.GetComponent(258);
+        this.TagComp = this.Entity.GetComponent(229);
+        this.ActorComp = this.Entity.GetComponent(259) ?? this.Entity.GetComponent(3);
         this.pPm();
         this.AddBlockEvents();
         this.InitPassengerInputForbidTagInfo(), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenEntered; this.OnEnterVehicle), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenLeaved; this.OnLeaveVehicle);
-        var t = this.Entity.GetComponent(256)?.Config?.Asset;
+        var t = this.Entity.GetComponent(258)?.Config?.Asset;
         return t && (this.ForwardInputCurve = t.前后输入映射曲线), !0
     }
     OnTick(t)
@@ -273,7 +273,7 @@ this.QueryInputAxis(InputEnums_1.EInputAxis.LookUp) ?? 0]
     }
     SetVehicleRelatedInputEnable(t, e)
     {
-        const i = t?.GetComponent(227);
+        const i = t?.GetComponent(229);
         i && (e ? this.PassengerInputForbidTagArray.forEach(t =>
         {
             i.RemoveTag(t)
@@ -485,7 +485,7 @@ this.Entity.Id])
     }
     ExecuteJump(t)
     {
-        this.Entity.GetComponent(256)?.TryLeave(Global_1.Global.BaseCharacter.CharacterActorComponent.Entity)
+        this.Entity.GetComponent(258)?.TryLeave(Global_1.Global.BaseCharacter.CharacterActorComponent.Entity)
     }
     ExecuteSprint(t)
     {}
@@ -615,7 +615,7 @@ this.Entity.Id])
     }
     CheckIfCanLeave()
     {
-        return "Gongduola" !== this.VehicleType || !!this.Entity.GetComponent(261)?.CheckIfCanLeave()
+        return "Gongduola" !== this.VehicleType || !!this.Entity.GetComponent(263)?.CheckIfCanLeave()
     }
     IsEnableInputCache()
     {
@@ -651,6 +651,6 @@ this.Entity.Id])
 };
 VehicleInputComponent.HoldPressMap = new Map;
 VehicleInputComponent.HoldActionMap = new Map;
-VehicleInputComponent = VehicleInputComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(264)], VehicleInputComponent);
+VehicleInputComponent = VehicleInputComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(266)], VehicleInputComponent);
 exports.VehicleInputComponent = VehicleInputComponent;
 //# sourceMappingURL=VehicleInputComponent.js.map

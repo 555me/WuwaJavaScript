@@ -18,25 +18,25 @@ class WeekCardController extends UiControllerBase_1.UiControllerBase
     }
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(22090; this.dLg)
+        Net_1.Net.Register(22453; this.dLg)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(22090)
+        Net_1.Net.UnRegister(22453)
     }
     static async RequestWeekCardInfo(e)
     {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 96, "[周卡] 发送 WeekCardInfoRequest", ["WeekCardIds", e]);
         var r = Protocol_1.Aki.Protocol.akf.create();
-        e = (r.fA0 = [e], await Net_1.Net.CallAsync(26823, r));
+        e = (r.fA0 = [e], await Net_1.Net.CallAsync(25473, r));
         r = e?.gA0 ?? [];
-        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 96, "[周卡] WeekCardInfoResponse 返回", ["ErrorCode", e?.Q4n ?? -1], ["卡片数量", r.length], ["WeekCardIds", r.map(e => e.ukf).join(",")]), !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 16279) && (ModelManager_1.ModelManager.WeekCardModel.SetWeekCardInfos(r), !0)
+        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 96, "[周卡] WeekCardInfoResponse 返回", ["ErrorCode", e?.Q4n ?? -1], ["卡片数量", r.length], ["WeekCardIds", r.map(e => e.ukf).join(",")]), !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 29035) && (ModelManager_1.ModelManager.WeekCardModel.SetWeekCardInfos(r), !0)
     }
     static async RequestWeekCardReward(e)
     {
         var r = Protocol_1.Aki.Protocol.lkf.create();
-        e = (r.mkf = e, await Net_1.Net.CallAsync(18381, r));
-        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 15339)
+        e = (r.mkf = e, await Net_1.Net.CallAsync(28440, r));
+        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 15433)
     }
 }(exports.WeekCardController = WeekCardController).dLg = e =>
 {

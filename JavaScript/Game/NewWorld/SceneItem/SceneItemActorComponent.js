@@ -113,7 +113,7 @@ this.CreatureDataInternal.GetPbDataId()]);
             var i;
             5 === e && (e = ModelManager_1.ModelManager.CreatureModel?.GetCompleteEntityData(this.CreatureData.GetPbDataId()); e = (0, IComponent_1.getComponent)(e.ComponentsData, "LevelPrefabPerformComponent").PrefabParams.Params, (i = new EffectParameterNiagara_1.EffectParameterNiagara).UserParameterFloat = [], i.UserParameterFloat.push([FNameUtil_1.FNameUtil.GetDynamicFName("length"), e.Length], [FNameUtil_1.FNameUtil.GetDynamicFName("width"), e.Width], [FNameUtil_1.FNameUtil.GetDynamicFName("time"), e.Time]), EffectSystem_1.EffectSystem.SetEffectParameterNiagara(t, i))
         };
-        this.K$M = e =>
+        this.sgE = e =>
         {
             var t = ModelManager_1.ModelManager.CreatureModel?.GetCompleteEntityData(this.CreatureData.GetPbDataId());
             t = (0, IComponent_1.getComponent)(t.ComponentsData, "LevelPrefabPerformComponent").PrefabParams.Params.RangeRadius / CommonDefine_1.MTOCM;
@@ -287,7 +287,7 @@ this.CreatureData.GetPbDataId()]), !1)
     OnStart()
     {
         var e;
-        return (void 0 !== this.Entity.GetComponent(175) || void 0 !== this.Entity.GetComponent(244)) && (this.OverrideStaticMeshFromSceneInteraction(); this.PhysicsMode = 0, (e = this.GetPrimitiveComponent()).SetCollisionEnabled(3); e = e?.BodyInstance) && (e.bLockXRotation = !1; e.bLockYRotation = !1; e.bLockZRotation = !1; e.LinearDamping = 1; e.AngularDamping = 1.5);
+        return (void 0 !== this.Entity.GetComponent(175) || void 0 !== this.Entity.GetComponent(246)) && (this.OverrideStaticMeshFromSceneInteraction(); this.PhysicsMode = 0, (e = this.GetPrimitiveComponent()).SetCollisionEnabled(3); e = e?.BodyInstance) && (e.bLockXRotation = !1; e.bLockYRotation = !1; e.bLockZRotation = !1; e.LinearDamping = 1; e.AngularDamping = 1.5);
         this.gJl();
         this.Vr(), !0
     }
@@ -442,7 +442,7 @@ this.CreatureData.GetPbDataId()]), SceneInteractionManager_1.SceneInteractionMan
                 this.RefreshShowActor()
             }, 250);
             this.kMl();
-            t = this.Entity.TimeDilation * (ModelManager_1.ModelManager.CharacterModel?.SelfCenteredTimeDilation ?? 1) * (this.Entity.GetComponent(226)?.CurrentTimeScale ?? 1);
+            t = this.Entity.TimeDilation * (ModelManager_1.ModelManager.CharacterModel?.SelfCenteredTimeDilation ?? 1) * (this.Entity.GetComponent(228)?.CurrentTimeScale ?? 1);
             this.UpdateAkFinalTimeScale(t, !0), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionShowCompleted), SceneInteractionManager_1.SceneInteractionManager.Get().EnableInteractionLevel(this.u9e);
             this.cca || (this.ToggleSceneInteractionVisible(!1, () =>
             {
@@ -500,7 +500,7 @@ this.CreatureData.GetPbDataId()]), SceneInteractionManager_1.SceneInteractionMan
                                         EffectSystem_1.EffectSystem.DynamicRegisterSpawnCallback(i.EffectComponent; this.Okl);
                                         break;
                                     case "FireBoxLamp":
-                                        this.K$M(i.EffectComponent)
+                                        this.sgE(i.EffectComponent)
                                 }
                             })
                         }
@@ -741,6 +741,6 @@ this.CreatureDataInternal.GetModelConfig().ID]), SceneInteractionManager_1.Scene
     }
 };
 SceneItemActorComponent.Zsh = void 0;
-SceneItemActorComponent = SceneItemActorComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(224)], SceneItemActorComponent);
+SceneItemActorComponent = SceneItemActorComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(226)], SceneItemActorComponent);
 exports.SceneItemActorComponent = SceneItemActorComponent;
 //# sourceMappingURL=SceneItemActorComponent.js.map

@@ -126,9 +126,9 @@ class PlayerElementalFieldBlockAbility extends LevelEntityAbilityBase_1.LevelEnt
     YRy(e, i)
     {
         var t = this.$Ry();
-        t?.IsValid() && (t.SetCollisionResponseToChannel(e.FireElementalFieldBlockTarget.TargetChannel, i ? 2 : 1), i || this.f2S())
+        t?.IsValid() && (t.SetCollisionResponseToChannel(e.FireElementalFieldBlockTarget.TargetChannel, i ? 2 : 1), i || this.R7S())
     }
-    f2S()
+    R7S()
     {
         var e = (ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity)?.Entity?.GetComponent(3);
         e?.Valid && e.RefreshCurrentFloor()

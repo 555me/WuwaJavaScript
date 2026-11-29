@@ -55,6 +55,6 @@ let NpcVehiclePerformComponent = class NpcVehiclePerformComponent extends BaseVe
         return 0 < super.TryLeaveAtOnce(e, r)
     }
 };
-NpcVehiclePerformComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(255)], NpcVehiclePerformComponent);
+NpcVehiclePerformComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(257)], NpcVehiclePerformComponent);
 exports.NpcVehiclePerformComponent = NpcVehiclePerformComponent;
 //# sourceMappingURL=NpcVehiclePerformComponent.js.map

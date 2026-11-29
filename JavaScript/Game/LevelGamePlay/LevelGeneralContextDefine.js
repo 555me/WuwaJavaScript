@@ -91,7 +91,7 @@ class EntityContext extends GeneralContext
         this.EntityId = 0;
         this.ClientExecuteActions = !1;
         this.SequencePath = void 0;
-        this.zDM = void 0;
+        this.A7M = void 0;
         this.Type = 1
     }
     Reset()
@@ -105,12 +105,12 @@ class EntityContext extends GeneralContext
     }
     AddSubParam(t, e)
     {
-        this.zDM || (this.zDM = new Map);
-        this.zDM.set(t, e)
+        this.A7M || (this.A7M = new Map);
+        this.A7M.set(t, e)
     }
     GetSubParam(t)
     {
-        return this.zDM?.get(t)
+        return this.A7M?.get(t)
     }
 }
 exports.EntityContext = EntityContext;

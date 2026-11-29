@@ -13,7 +13,7 @@ class AnimalPerformStandState extends AnimalPerformStateBase_1.AnimalPerformStat
     }
     OnExit(t)
     {
-        this.EcologicalInterface?.IsValid() && (this.Owner.GetComponent(219)?.SetInteractionState(!1, "AnimalPerformStandState OnExit"); this.EcologicalInterface.NoneStateEnd())
+        this.EcologicalInterface?.IsValid() && (this.Owner.GetComponent(221)?.SetInteractionState(!1, "AnimalPerformStandState OnExit"); this.EcologicalInterface.NoneStateEnd())
     }
 }
 exports.AnimalPerformStandState = AnimalPerformStandState;

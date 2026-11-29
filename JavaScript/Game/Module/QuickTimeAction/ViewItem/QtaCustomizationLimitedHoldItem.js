@@ -26,7 +26,7 @@ class QtaCustomizationLimitedHoldItem extends QtaItemBase_1.QtaItemBase
         this.ufC = new UE.Rotator;
         this.BOi = (t, i) =>
         {
-            this.IsValidInput() && this.bOi(i)
+            this.IsValidInput() ? this.bOi(i) : QtaLog_1.QtaLog.Debug(this.EOC, "Qta输入无效")
         };
         this.jj_ = (t, i) =>
         {
@@ -96,13 +96,13 @@ class QtaCustomizationLimitedHoldItem extends QtaItemBase_1.QtaItemBase
     HQa()
     {
         if (!this.NQa && (this.NQa = !0, !this.IsMobile))
-            for (const t of this.sGC) InputDistributeController_1.InputDistributeController.BindActionIgnoreLimit(t; this.BOi);
+            for (const t of this.sGC) InputDistributeController_1.InputDistributeController.BindActionIgnoreLimit(t; this.BOi), QtaLog_1.QtaLog.Debug(this.EOC, "Qta绑定Action", ["Action", t]);
         t === InputMappingsDefine_1.actionMappings.幻象1 && InputDistributeController_1.InputDistributeController.BindActionIgnoreLimit(InputMappingsDefine_1.actionMappings.通用交互; this.jj_)
     }
     jQa()
     {
         if (this.NQa && (this.NQa = !1, !this.IsMobile))
-            for (const t of this.sGC) InputDistributeController_1.InputDistributeController.UnBindActionIgnoreLimit(t; this.BOi);
+            for (const t of this.sGC) InputDistributeController_1.InputDistributeController.UnBindActionIgnoreLimit(t; this.BOi), QtaLog_1.QtaLog.Debug(this.EOC, "Qta解绑Action", ["Action", t]);
         t === InputMappingsDefine_1.actionMappings.幻象1 && InputDistributeController_1.InputDistributeController.UnBindActionIgnoreLimit(InputMappingsDefine_1.actionMappings.通用交互; this.jj_)
     }
     bOi(t)
@@ -131,7 +131,7 @@ class QtaCustomizationLimitedHoldItem extends QtaItemBase_1.QtaItemBase
     }
     OnTick(t)
     {
-        this.RootItem?.IsValid() ? !this.IsQtaStart || this.IsQtaEnd || this.IsQtaPause || (!this.EOC || this.EOC.IsInvalid() ? this.HandleQtaEnd() : (this.EOC.UpdateTime(t); this.EOC && !this.EOC.IsInvalid() && (this.ufC.Yaw = 360 * this.EOC.GetProgress(); this.GetItem(4)?.SetUIRelativeRotation(this.ufC); this._fC?.SetBgPercent(this.EOC.QtaCustomizationLogic?.GetBgProgress() ?? 0)))) : this.HandleQtaEnd()
+        this.RootItem?.IsValid() ? !this.IsQtaStart || this.IsQtaEnd || this.IsQtaPause || (!this.EOC || this.EOC.IsInvalid() ? (QtaLog_1.QtaLog.Debug(this.EOC, "Qta界面Context已无效, 强制关闭界面"); this.HandleQtaEnd()) : (this.EOC.UpdateTime(t); this.EOC && !this.EOC.IsInvalid() && (this.ufC.Yaw = 360 * this.EOC.GetProgress(); this.GetItem(4)?.SetUIRelativeRotation(this.ufC); this._fC?.SetBgPercent(this.EOC.QtaCustomizationLogic?.GetBgProgress() ?? 0)))) : (QtaLog_1.QtaLog.Debug(this.EOC, "Qta界面已销毁, 强制停止Qta"); this.HandleQtaEnd())
     }
 }
 exports.QtaCustomizationLimitedHoldItem = QtaCustomizationLimitedHoldItem;

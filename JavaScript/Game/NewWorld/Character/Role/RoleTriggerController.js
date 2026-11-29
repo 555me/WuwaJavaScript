@@ -82,8 +82,8 @@ class ChangeMotorcyclePhysicInteractProxyCapability extends ChangePhysicInteract
     {
         if (Global_1.Global.BaseCharacter?.CharacterActorComponent)
         {
-            var r = Global_1.Global.BaseCharacter.CharacterActorComponent.Entity.CheckGetComponent(252);
-            if (r && r?.VehicleEntity?.CheckGetComponent(256)?.VehicleType === e) return r.VehicleEntity.CheckGetComponent(257)
+            var r = Global_1.Global.BaseCharacter.CharacterActorComponent.Entity.CheckGetComponent(254);
+            if (r && r?.VehicleEntity?.CheckGetComponent(258)?.VehicleType === e) return r.VehicleEntity.CheckGetComponent(259)
         }
     }
     static GetVehicleCapsuleParam(e)

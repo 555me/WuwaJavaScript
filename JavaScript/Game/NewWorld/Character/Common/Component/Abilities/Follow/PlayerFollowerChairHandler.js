@@ -50,7 +50,7 @@ class RegardAsChairHandler extends ResponsibilityChain_1.AbstractHandler
 {
     CanHandle(e)
     {
-        return !0 === e.EntityHandle.Entity?.GetComponent(393)?.IsChair
+        return !0 === e.EntityHandle.Entity?.GetComponent(400)?.IsChair
     }
     ExecuteProcessing(e)
     {
@@ -72,88 +72,88 @@ class PlayerFollowerChairHandler extends IFollow_1.PlayerFollowerSwallowHandler
         this.OwnerPlayerId = 0;
         this.ChairCreatureDataId = 0;
         this.qtg = new Map;
-        this.PHM = void 0;
-        this.x$M = !1;
-        this.JOM = void 0;
-        this.lAM = 0;
-        this.rRS = new ChairSummonEvaluator_1.ChairSummonEvaluator;
+        this.lcE = void 0;
+        this.ZmE = !1;
+        this.vYM = void 0;
+        this.j7M = 0;
+        this.QxS = new ChairSummonEvaluator_1.ChairSummonEvaluator;
         this.IsChairShown = !1;
-        this.ZUS = void 0;
-        this._AM = void 0;
-        this.uAM = void 0;
-        this.k$M = 0;
-        this.G$M = void 0;
-        this.O$M = void 0;
+        this.k3S = void 0;
+        this.$7M = void 0;
+        this.W7M = void 0;
+        this.egE = 0;
+        this.tgE = void 0;
+        this.igE = void 0;
         this.Srn = void 0;
-        this.nRS = 0;
-        this.sRS = void 0;
-        this.aRS = void 0;
-        this.exS = void 0;
-        this.ZOM = void 0;
-        this.eqM = 0;
-        this.hRS = void 0;
-        this.lRS = !1;
-        this._RS = void 0;
-        this.uRS = void 0;
-        this.dAM = 0;
-        this.mAM = void 0;
-        this.RFM = !1;
-        this.wFM = void 0;
-        this.LFM = 0;
-        this.PFM = !1;
+        this.YxS = 0;
+        this.zxS = void 0;
+        this.JxS = void 0;
+        this.G3S = void 0;
+        this.yYM = void 0;
+        this.SYM = 0;
+        this.ZxS = void 0;
+        this.eBS = !1;
+        this.tBS = void 0;
+        this.iBS = void 0;
+        this.Q7M = 0;
+        this.X7M = void 0;
+        this.eeE = !1;
+        this.teE = void 0;
+        this.ieE = 0;
+        this.reE = !1;
         this.M6c = (e, i, t) =>
         {
             var r = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity;
-            r && r === e && !t && this.cRS("PlayerFollowerChairHandler.GravityChanged")
+            r && r === e && !t && this.rBS("PlayerFollowerChairHandler.GravityChanged")
         };
         this.ddu = e =>
         {
-            this.RFM = "LevelD" !== e.PlotLevel;
-            this.RFM && this.cRS("PlayerFollowerChairHandler.EnterPlot")
+            this.eeE = "LevelD" !== e.PlotLevel;
+            this.eeE && this.rBS("PlayerFollowerChairHandler.EnterPlot")
         };
         this.hWe = () =>
         {
-            this.RFM = !1
+            this.eeE = !1
         };
         this.ZMy = () =>
         {
-            this.cRS("PlayerFollowerChairHandler.RestrictCondition")
+            this.rBS("PlayerFollowerChairHandler.RestrictCondition")
         };
-        this.bFM = (e, i) =>
+        this.oeE = (e, i) =>
         {
-            var t = this.uAM;
-            t && i.Entity === t && this.fAM(t) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 80, "[PlayerFollowerChairHandler] 椅子实体被直接移除, 清理坐下与召唤状态", ["CreatureDataId";
-this.ChairCreatureDataId], ["RemoveType", e]); this.IsLocalOwner() && (this.IsChairShown && this.iqM(!1, "PlayerFollowerChairHandler.ChairEntityRemoved"); this.CAM(); this.ERS(); this.mRS(); this.ixS(); this.CRS(); this.IRS(!0, "PlayerFollowerChairHandler.ChairEntityRemoved"); this.SRS(t); this.MRS()); this.JOM.StopRemoteVisibility(); this.pAM(); this.IsChairShown = !1; this.ZUS = void 0; this._AM = void 0)
+            var t = this.W7M;
+            t && i.Entity === t && this.z7M(t) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 80, "[PlayerFollowerChairHandler] 椅子实体被直接移除, 清理坐下与召唤状态", ["CreatureDataId";
+this.ChairCreatureDataId], ["RemoveType", e]); this.IsLocalOwner() && (this.IsChairShown && this.EYM(!1, "PlayerFollowerChairHandler.ChairEntityRemoved"); this.J7M(); this.mBS(); this.nBS(); this.q3S(); this.hBS(); this.gBS(!0, "PlayerFollowerChairHandler.ChairEntityRemoved"); this.cBS(t); this.dBS()); this.vYM.StopRemoteVisibility(); this.Z7M(); this.IsChairShown = !1; this.k3S = void 0; this.$7M = void 0)
         };
         this.xie = (e, i) =>
         {
-            var i = i?.Entity ?? this.ZOM;
+            var i = i?.Entity ?? this.yYM;
             t = i?.GetComponent(31);
-            r = !!t?.Chair && this.fAM(t.Chair);
-            this.lRS || !!this.sRS || !!this.aRS || r && t?.IsSitDown ? (this.SRS(void 0, i); this.cRS("PlayerFollowerChairHandler.ChangeRole")) : !this.exS || this.ChairCreatureDataId <= 0 || (r = e?.Entity; t = ModelManager_1.ModelManager.CreatureModel.GetEntity(this.ChairCreatureDataId)?.Entity, r?.Valid && t?.Valid && this.oxS(t, r; this.lAM))
+            r = !!t?.Chair && this.z7M(t.Chair);
+            this.eBS || !!this.zxS || !!this.JxS || r && t?.IsSitDown ? (this.cBS(void 0, i); this.rBS("PlayerFollowerChairHandler.ChangeRole")) : !this.G3S || this.ChairCreatureDataId <= 0 || (r = e?.Entity; t = ModelManager_1.ModelManager.CreatureModel.GetEntity(this.ChairCreatureDataId)?.Entity, r?.Valid && t?.Valid && this.N3S(t, r; this.j7M))
         };
-        this.gAM = (e, i) =>
+        this.Y7M = (e, i) =>
         {
-            var t = this.uAM?.GetComponent(1);
-            (0, RegisterComponent_1.isComponentInstance)(t, 224) && t.GetSceneInteractionLevelHandleId() === e && (t = SCENE_STATE_TO_CHAIR_PERFORMANCE_STATE[i], Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 80, "[PlayerFollowerChairHandler.OnChairStateReached] 椅子状态机到达目标态", ["handle", e], ["sceneState", i], ["realPerformanceState", t]), void 0 !== t) && (this._AM = t, void 0 === this.ZUS || t === this.ZUS ? this.k$M = 0 : this.q$M())
+            var t = this.W7M?.GetComponent(1);
+            (0, RegisterComponent_1.isComponentInstance)(t, 226) && t.GetSceneInteractionLevelHandleId() === e && (t = SCENE_STATE_TO_CHAIR_PERFORMANCE_STATE[i], Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 80, "[PlayerFollowerChairHandler.OnChairStateReached] 椅子状态机到达目标态", ["handle", e], ["sceneState", i], ["realPerformanceState", t]), void 0 !== t) && (this.$7M = t, void 0 === this.k3S || t === this.k3S ? this.egE = 0 : this.rgE())
         };
-        this.tqM = () =>
+        this.MYM = () =>
         {
-            this.iqM(this.IsChairShown, "PlayerFollowerChairHandler.ScenePlayerChanged")
+            this.EYM(this.IsChairShown, "PlayerFollowerChairHandler.ScenePlayerChanged")
         };
-        this.rqM = () =>
+        this.IYM = () =>
         {
-            this.iqM(this.IsChairShown, "PlayerFollowerChairHandler.ReConnectSuccess");
-            this.bHM()
+            this.EYM(this.IsChairShown, "PlayerFollowerChairHandler.ReConnectSuccess");
+            this._cE()
         }
     }
     static Create(e)
     {
         const i = new PlayerFollowerChairHandler;
         i.OwnerPlayerId = e;
-        i.JOM = new ChairRemotePresenter_1.ChairRemotePresenter(i);
+        i.vYM = new ChairRemotePresenter_1.ChairRemotePresenter(i);
         var e = ModelManager_1.ModelManager.PlotModel;
-        return i.RFM = !0 === e?.IsInPlot && "LevelD" !== e.PlotConfig.PlotLevel, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RemoveEntity, i.bFM), i.IsLocalOwner() && (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AnyCharGravityDirectChanged, i.M6c), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotNetworkStart, i.ddu), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotNetworkEnd, i.hWe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole, i.xie), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ScenePlayerChanged, i.tqM), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ReConnectSuccess, i.rqM); i.PFM = !0, i.DFM(); e = EffectUtil_1.EffectUtil.GetEffectPath(SceneTeamDefine_1.GO_BATTLE_MATERIAL), ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.PD_CharacterControllerDataGroup_C; e =>
+        return i.eeE = !0 === e?.IsInPlot && "LevelD" !== e.PlotConfig.PlotLevel, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RemoveEntity, i.oeE), i.IsLocalOwner() && (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AnyCharGravityDirectChanged, i.M6c), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotNetworkStart, i.ddu), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotNetworkEnd, i.hWe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole, i.xie), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ScenePlayerChanged, i.MYM), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ReConnectSuccess, i.IYM); i.reE = !0, i.neE(); e = EffectUtil_1.EffectUtil.GetEffectPath(SceneTeamDefine_1.GO_BATTLE_MATERIAL), ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.PD_CharacterControllerDataGroup_C; e =>
         {
             e && (i.Srn = e)
         })), i
@@ -163,29 +163,29 @@ this.ChairCreatureDataId], ["RemoveType", e]); this.IsLocalOwner() && (this.IsCh
         var e = ModelManager_1.ModelManager.CreatureModel?.GetPlayerId() ?? 0;
         return e <= 0 || this.OwnerPlayerId === e
     }
-    pRS()
+    lBS()
     {
         var e = (ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity)?.GetComponent(197);
         return !!e && !e.IsStandardGravity
     }
-    AFM()
+    seE()
     {
         let e = void 0;
-        return this.pRS() ? e = "当前处于非常规重力" : this.RFM && (e = "当前处于非 D 级剧情"), !e || (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 80, `[PlayerFollowerChairHandler] ${e}, 禁止召唤椅子`), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(SUMMON_FAIL_TIP_TEXT_ID), !1)
+        return this.lBS() ? e = "当前处于非常规重力" : this.eeE && (e = "当前处于非 D 级剧情"), !e || (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 80, `[PlayerFollowerChairHandler] ${e}, 禁止召唤椅子`), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(SUMMON_FAIL_TIP_TEXT_ID), !1)
     }
-    DFM()
+    neE()
     {
         var e;
         i = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfig(CHAIR_ITEM_ID).RestrictConditionGroupId;
-        i <= 0 || (e = new LevelConditionRegistry_1.ConditionPassCallback(this.ZMy), LevelConditionRegistry_1.LevelConditionRegistry.RegisterConditionGroup(i, e) && (this.LFM = i; this.wFM = e))
+        i <= 0 || (e = new LevelConditionRegistry_1.ConditionPassCallback(this.ZMy), LevelConditionRegistry_1.LevelConditionRegistry.RegisterConditionGroup(i, e) && (this.ieE = i; this.teE = e))
     }
-    UFM()
+    aeE()
     {
-        this.LFM <= 0 || !this.wFM || (LevelConditionRegistry_1.LevelConditionRegistry.UnRegisterConditionGroup(this.LFM; this.wFM); this.LFM = 0; this.wFM = void 0)
+        this.ieE <= 0 || !this.teE || (LevelConditionRegistry_1.LevelConditionRegistry.UnRegisterConditionGroup(this.ieE; this.teE); this.ieE = 0; this.teE = void 0)
     }
-    cRS(e)
+    rBS(e)
     {
-        this.ChairCreatureDataId <= 0 || this.vRS(e)
+        this.ChairCreatureDataId <= 0 || this._BS(e)
     }
     HasFollower(e)
     {
@@ -195,27 +195,27 @@ this.ChairCreatureDataId], ["RemoveType", e]); this.IsLocalOwner() && (this.IsCh
     {
         return this.ChairCreatureDataId
     }
-    fAM(e)
+    z7M(e)
     {
         var i;
         return !(this.ChairCreatureDataId <= 0) && void 0 !== (i = ModelManager_1.ModelManager.CreatureModel.GetEntity(this.ChairCreatureDataId)?.Entity) && i === e
     }
     IsSummonedChairSitDownNotSettled(e)
     {
-        return !!this.fAM(e) && 1 !== this._AM
+        return !!this.z7M(e) && 1 !== this.$7M
     }
     IsSummonedChairManualSitBlocked(e)
     {
-        return !!this.fAM(e) && this.IsChairShown && 2 !== this._AM
+        return !!this.z7M(e) && this.IsChairShown && 2 !== this.$7M
     }
     IsChairSpaceOccupied(e)
     {
-        return !!this.fAM(e) && this.x$M
+        return !!this.z7M(e) && this.ZmE
     }
     SetChairSpaceOccupied(e, i, t, r)
     {
         var o;
-        this.fAM(e) && (o = this.x$M; this.x$M = i; t = t?.IsValid() ? t : void 0; r = r?.IsValid() ? r : void 0, Log_1.Log.CheckInfo()) && Log_1.Log.Info("SceneItem", 80, "[PlayerFollowerChairHandler.SetChairSpaceOccupied] 椅子空间占用状态", ["ChairId", e.Id], ["ChairCreatureDataId";
+        this.z7M(e) && (o = this.ZmE; this.ZmE = i; t = t?.IsValid() ? t : void 0; r = r?.IsValid() ? r : void 0, Log_1.Log.CheckInfo()) && Log_1.Log.Info("SceneItem", 80, "[PlayerFollowerChairHandler.SetChairSpaceOccupied] 椅子空间占用状态", ["ChairId", e.Id], ["ChairCreatureDataId";
 this.ChairCreatureDataId], ["Occupied", i], ["Previous", o], ["TriggerActor", t], ["TriggerActorName", t?.GetName()], ["TriggerActorClass", t?.GetClass().GetName()], ["CurrentOccupantActor", r], ["CurrentOccupantActorName", r?.GetName()], ["CurrentOccupantActorClass", r?.GetClass().GetName()])
     }
     AddFollowerReceiver()
@@ -224,84 +224,84 @@ this.ChairCreatureDataId], ["Occupied", i], ["Previous", o], ["TriggerActor", t]
             ReceiveExecute: i =>
             {
                 var e = ModelManager_1.ModelManager.CreatureModel.GetEntity(i.CreatureDataId)?.Entity;
-                this.ChairCreatureDataId === i.CreatureDataId && this.uAM === e && !0 === e?.Valid || this.qtg.has(i.CreatureDataId) || (e = WaitEntityTask_1.WaitEntityTask.Create(WAIT_REASON, i.CreatureDataId; e =>
+                this.ChairCreatureDataId === i.CreatureDataId && this.W7M === e && !0 === e?.Valid || this.qtg.has(i.CreatureDataId) || (e = WaitEntityTask_1.WaitEntityTask.Create(WAIT_REASON, i.CreatureDataId; e =>
                 {
-                    this.qtg.delete(i.CreatureDataId), e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(i.CreatureDataId)?.Entity) && !0 === e.GetComponent(393)?.IsChair && (0 < this.ChairCreatureDataId && this.ChairCreatureDataId !== i.CreatureDataId && this.CleanupCurrentChair(); this.ChairCreatureDataId = i.CreatureDataId; this.SetChairPerformanceControlledExternally(e, !0); this.ChangeChairPerformanceState(e, 0), ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(e, !1, "PlayerFollowerChairHandler.InitHide", !1))
+                    this.qtg.delete(i.CreatureDataId), e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(i.CreatureDataId)?.Entity) && !0 === e.GetComponent(400)?.IsChair && (0 < this.ChairCreatureDataId && this.ChairCreatureDataId !== i.CreatureDataId && this.CleanupCurrentChair(); this.ChairCreatureDataId = i.CreatureDataId; this.SetChairPerformanceControlledExternally(e, !0); this.ChangeChairPerformanceState(e, 0), ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(e, !1, "PlayerFollowerChairHandler.InitHide", !1))
                 }, IFollow_1.WAIT_FOLLOWER_TIME, !1, !0)) && this.qtg.set(i.CreatureDataId, e)
             }
         }
     }
     TryStartRemoteVisibilityByChairEntity(e)
     {
-        this.JOM.TryStartRemoteVisibilityByChairEntity(e), ChairPresentationNet_1.ChairPresentationNet.ApplyCachedPresentation(this.OwnerPlayerId; this.ChairCreatureDataId, this) || this.JOM.TryRestoreFromEntityState(e)
+        this.vYM.TryStartRemoteVisibilityByChairEntity(e), ChairPresentationNet_1.ChairPresentationNet.ApplyCachedPresentation(this.OwnerPlayerId; this.ChairCreatureDataId, this) || this.vYM.TryRestoreFromEntityState(e)
     }
     TryRebindLocalChairEntity(e)
     {
-        this.ChairCreatureDataId <= 0 || e.GetComponent(0)?.GetCreatureDataId() === this.ChairCreatureDataId && this.uAM !== e && (this.MRS(); this.IsChairShown = !1; this.SetChairPerformanceControlledExternally(e, !0); this.ChangeChairPerformanceState(e, 0), ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(e, !1, "PlayerFollowerChairHandler.RebindLocalChair", !1))
+        this.ChairCreatureDataId <= 0 || e.GetComponent(0)?.GetCreatureDataId() === this.ChairCreatureDataId && this.W7M !== e && (this.dBS(); this.IsChairShown = !1; this.SetChairPerformanceControlledExternally(e, !0); this.ChangeChairPerformanceState(e, 0), ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(e, !1, "PlayerFollowerChairHandler.RebindLocalChair", !1))
     }
     OnRemoteChairPresentationNotify(e, i, t, r)
     {
-        this.JOM.OnRemotePresentationNotify(e, i, t, r)
+        this.vYM.OnRemotePresentationNotify(e, i, t, r)
     }
     RemoveFollowerReceiver()
     {
         return {
             ReceiveExecute: e =>
             {
-                this.ChairCreatureDataId === e && (this.IsChairShown && this.iqM(!1, "PlayerFollowerChairHandler.RemoveFollower"); this.CAM(); this.ERS(); this.mRS(); this.ixS(); this.JOM.StopRemoteVisibility(); this.CRS(); this.IRS(!0, "PlayerFollowerChairHandler.RemoveFollower"); this.SRS(); this.MRS(), (i = ModelManager_1.ModelManager.CreatureModel.GetEntity(e)?.Entity) && (this.ChangeChairPerformanceState(i, 0); this.SetChairPerformanceControlledExternally(i, !1)); this.pAM(); this.IsChairShown = !1; this.ChairCreatureDataId = 0; this.ZUS = void 0; this._AM = void 0);
+                this.ChairCreatureDataId === e && (this.IsChairShown && this.EYM(!1, "PlayerFollowerChairHandler.RemoveFollower"); this.J7M(); this.mBS(); this.nBS(); this.q3S(); this.vYM.StopRemoteVisibility(); this.hBS(); this.gBS(!0, "PlayerFollowerChairHandler.RemoveFollower"); this.cBS(); this.dBS(), (i = ModelManager_1.ModelManager.CreatureModel.GetEntity(e)?.Entity) && (this.ChangeChairPerformanceState(i, 0); this.SetChairPerformanceControlledExternally(i, !1)); this.Z7M(); this.IsChairShown = !1; this.ChairCreatureDataId = 0; this.k3S = void 0; this.$7M = void 0);
                 var i = this.qtg.get(e);
                 i && (i.Cancel(); this.qtg.delete(e))
             }
         }
     }
-    SRS(e, i)
+    cBS(e, i)
     {
         i = (i ?? ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity)?.GetComponent(31);
         if (i?.ReleaseSummonSitDownLock("PlayerFollowerChairHandler.ExitSitDown"), i?.IsSitDown)
         {
             if (i.Chair)
             {
-                if (!this.fAM(i.Chair)) return
+                if (!this.z7M(i.Chair)) return
             }
-            else if (!e || !this.fAM(e)) return;
+            else if (!e || !this.z7M(e)) return;
             i.PreLeaveSitDownAction("PlayerFollowerChairHandler.RemoveFollower")
         }
     }
     ExitSitDownDueToOverlap()
     {
-        this.SRS()
+        this.cBS()
     }
     ExitSitDownDueToPlayerMove()
     {
-        this.SRS()
+        this.cBS()
     }
     RecallChairDueToTickGroundCheck()
     {
-        this.cRS("PlayerFollowerChairHandler.TickGroundCheck")
+        this.rBS("PlayerFollowerChairHandler.TickGroundCheck")
     }
     HideChairDueToLeaveRange(e, i)
     {
-        i === this.lAM && this.IsChairShown && this.fAM(e) && this.vRS("PlayerFollowerChairHandler.AutoHide")
+        i === this.j7M && this.IsChairShown && this.z7M(e) && this._BS("PlayerFollowerChairHandler.AutoHide")
     }
     CleanupCurrentChair()
     {
         var e, i;
-        this.ChairCreatureDataId <= 0 || (e = this.ChairCreatureDataId; this.IsChairShown && this.iqM(!1, "PlayerFollowerChairHandler.CleanupCurrentChair"); this.JOM.StopRemoteVisibility(); this.IsLocalOwner() && (this.CAM(); this.ERS(); this.mRS(); this.ixS(); this.CRS(); this.IRS(!0, "PlayerFollowerChairHandler.CleanupCurrentChair"); this.SRS(); this.MRS()), (i = ModelManager_1.ModelManager.CreatureModel.GetEntity(this.ChairCreatureDataId)?.Entity) && (this.ChangeChairPerformanceState(i, 0); this.SetChairPerformanceControlledExternally(i, !1), ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(i, !1, "PlayerFollowerChairHandler.ReplaceHide", !1)); this.pAM(); this.IsChairShown = !1; this.ChairCreatureDataId = 0; this.ZUS = void 0; this._AM = void 0, ChairPresentationNet_1.ChairPresentationNet.RemoveSnapshot(this.OwnerPlayerId, e))
+        this.ChairCreatureDataId <= 0 || (e = this.ChairCreatureDataId; this.IsChairShown && this.EYM(!1, "PlayerFollowerChairHandler.CleanupCurrentChair"); this.vYM.StopRemoteVisibility(); this.IsLocalOwner() && (this.J7M(); this.mBS(); this.nBS(); this.q3S(); this.hBS(); this.gBS(!0, "PlayerFollowerChairHandler.CleanupCurrentChair"); this.cBS(); this.dBS()), (i = ModelManager_1.ModelManager.CreatureModel.GetEntity(this.ChairCreatureDataId)?.Entity) && (this.ChangeChairPerformanceState(i, 0); this.SetChairPerformanceControlledExternally(i, !1), ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(i, !1, "PlayerFollowerChairHandler.ReplaceHide", !1)); this.Z7M(); this.IsChairShown = !1; this.ChairCreatureDataId = 0; this.k3S = void 0; this.$7M = void 0, ChairPresentationNet_1.ChairPresentationNet.RemoveSnapshot(this.OwnerPlayerId, e))
     }
     OnClear()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RemoveEntity; this.bFM);
-        this.PFM && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AnyCharGravityDirectChanged; this.M6c), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotNetworkStart; this.ddu), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotNetworkEnd; this.hWe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole; this.xie), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ScenePlayerChanged; this.tqM), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ReConnectSuccess; this.rqM); this.PFM = !1);
-        this.UFM();
-        this.JOM.StopRemoteVisibility();
-        this.IsLocalOwner() && (this.CAM(); this.ERS(); this.mRS(); this.ixS(); this.CRS(), ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(31)?.ReleaseSummonSitDownLock("PlayerFollowerChairHandler.OnClear"); this.SRS(); this.IRS(!0, "PlayerFollowerChairHandler.OnClear"); this.MRS());
-        this.rRS.Dispose();
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RemoveEntity; this.oeE);
+        this.reE && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AnyCharGravityDirectChanged; this.M6c), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotNetworkStart; this.ddu), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotNetworkEnd; this.hWe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole; this.xie), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ScenePlayerChanged; this.MYM), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ReConnectSuccess; this.IYM); this.reE = !1);
+        this.aeE();
+        this.vYM.StopRemoteVisibility();
+        this.IsLocalOwner() && (this.J7M(); this.mBS(); this.nBS(); this.q3S(); this.hBS(), ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(31)?.ReleaseSummonSitDownLock("PlayerFollowerChairHandler.OnClear"); this.cBS(); this.gBS(!0, "PlayerFollowerChairHandler.OnClear"); this.dBS());
+        this.QxS.Dispose();
         this.ChairCreatureDataId = 0;
         this.IsChairShown = !1;
-        this.ZUS = void 0;
-        this._AM = void 0;
-        this.RFM = !1;
-        this.pAM();
+        this.k3S = void 0;
+        this.$7M = void 0;
+        this.eeE = !1;
+        this.Z7M();
         this.qtg.forEach(e =>
         {
             e.Cancel()
@@ -311,190 +311,190 @@ this.ChairCreatureDataId], ["Occupied", i], ["Previous", o], ["TriggerActor", t]
     SummonChair()
     {
         var e, i, t, r, o;
-        ChairSummonEvaluator_1.ChairSummonEvaluator.DebugDraw || this.rRS.StopDebugDraw();
-        this.AFM() && (this.ChairCreatureDataId <= 0 ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 80, "[PlayerFollowerChairHandler] 椅子实体尚未就绪, 无法召唤") : (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(this.ChairCreatureDataId)?.Entity) ? (i = this.GetChairConfig(e)) ? i.IsLoaded ? this.TRS(e, i) ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 80, "[PlayerFollowerChairHandler] 范围内已存在椅子, 本次召唤直接失败"), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(SUMMON_FAIL_TIP_TEXT_ID)) : (i = this.RRS(e, i)) && (this.IsChairShown && (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 80, "[PlayerFollowerChairHandler] 椅子已召唤, 先立刻隐藏再重新召唤"); this.vRS("PlayerFollowerChairHandler.ReSummonHide")); this.CAM(); this.ERS(); this.mRS(); this.ixS(); this.CRS(); r = (t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity)?.GetComponent(3), t && r ? (o = ++this.lAM; this.sRS = r; this.nRS = r.DisableActor("PlayerFollowerChairHandler.SummonChairHideRole"); this.LRS(e, i); this._RS = e; this.uRS = t; this.dAM = o; this.wRS(t, o)) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 80, "[PlayerFollowerChairHandler] 缺少玩家组件, 无法召唤自动坐下"), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(SUMMON_FAIL_TIP_TEXT_ID))) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 80, "[PlayerFollowerChairHandler] 椅子配置尚未加载完成, 跳过本次召唤") : Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 80, "[PlayerFollowerChairHandler] 椅子实体缺少配置组件或类型非椅子, 无法召唤") : Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 80, "[PlayerFollowerChairHandler] 召唤时找不到椅子实体", ["CreatureDataId";
+        ChairSummonEvaluator_1.ChairSummonEvaluator.DebugDraw || this.QxS.StopDebugDraw();
+        this.seE() && (this.ChairCreatureDataId <= 0 ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 80, "[PlayerFollowerChairHandler] 椅子实体尚未就绪, 无法召唤") : (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(this.ChairCreatureDataId)?.Entity) ? (i = this.GetChairConfig(e)) ? i.IsLoaded ? this.fBS(e, i) ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 80, "[PlayerFollowerChairHandler] 范围内已存在椅子, 本次召唤直接失败"), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(SUMMON_FAIL_TIP_TEXT_ID)) : (i = this.CBS(e, i)) && (this.IsChairShown && (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 80, "[PlayerFollowerChairHandler] 椅子已召唤, 先立刻隐藏再重新召唤"); this._BS("PlayerFollowerChairHandler.ReSummonHide")); this.J7M(); this.mBS(); this.nBS(); this.q3S(); this.hBS(); r = (t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity)?.GetComponent(3), t && r ? (o = ++this.j7M; this.zxS = r; this.YxS = r.DisableActor("PlayerFollowerChairHandler.SummonChairHideRole"); this.pBS(e, i); this.tBS = e; this.iBS = t; this.Q7M = o; this.vBS(t, o)) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 80, "[PlayerFollowerChairHandler] 缺少玩家组件, 无法召唤自动坐下"), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(SUMMON_FAIL_TIP_TEXT_ID))) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 80, "[PlayerFollowerChairHandler] 椅子配置尚未加载完成, 跳过本次召唤") : Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 80, "[PlayerFollowerChairHandler] 椅子实体缺少配置组件或类型非椅子, 无法召唤") : Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 80, "[PlayerFollowerChairHandler] 召唤时找不到椅子实体", ["CreatureDataId";
 this.ChairCreatureDataId]))
     }
-    wRS(e, t)
+    vBS(e, t)
     {
-        this.lRS || (this.mAM = (e, i) =>
+        this.eBS || (this.X7M = (e, i) =>
         {
-            this.dRS(e, i, t)
-        }, EventSystem_1.EventSystem.AddWithTarget(e, EventDefine_1.EEventName.OnSkillEnd; this.mAM); this.lRS = !0)
+            this.oBS(e, i, t)
+        }, EventSystem_1.EventSystem.AddWithTarget(e, EventDefine_1.EEventName.OnSkillEnd; this.X7M); this.eBS = !0)
     }
-    mRS()
+    nBS()
     {
-        this.lRS && (this.uRS?.Valid && this.mAM && EventSystem_1.EventSystem.RemoveWithTarget(this.uRS, EventDefine_1.EEventName.OnSkillEnd; this.mAM); this.lRS = !1; this.mAM = void 0; this._RS = void 0; this.uRS = void 0; this.dAM = 0)
+        this.eBS && (this.iBS?.Valid && this.X7M && EventSystem_1.EventSystem.RemoveWithTarget(this.iBS, EventDefine_1.EEventName.OnSkillEnd; this.X7M); this.eBS = !1; this.X7M = void 0; this.tBS = void 0; this.iBS = void 0; this.Q7M = 0)
     }
-    dRS(e, i, t)
+    oBS(e, i, t)
     {
         var r, o, a;
-        i === SUMMON_CHAIR_SKILL_ID && t === this.lAM && t === this.dAM && (i = this.uRS; r = this._RS; this.mRS(); o = !0 === r?.Valid && this.fAM(r), i?.Valid && r?.Valid && o ? void 0 !== (a = i.GetComponent(46)?.GetSkill(SUMMON_CHAIR_SKILL_ID)?.EndSkillInfo?.Reason) && a !== Protocol_1.Aki.Protocol.rR_.Proto_EEndSkillReason_Default ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 80, "[PlayerFollowerChairHandler] 召唤技能被打断, 放弃坐下并回滚重显角色", ["EndReason", a]); this.gRS(r)) : this.fRS(r, i, t) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 80, "[PlayerFollowerChairHandler] 召唤技能结束时玩家或椅子实体已失效或椅子已不归当前事务, 放弃坐下并回滚"), r?.Valid && o ? this.gRS(r) : (this.CAM(); this.CRS())))
+        i === SUMMON_CHAIR_SKILL_ID && t === this.j7M && t === this.Q7M && (i = this.iBS; r = this.tBS; this.nBS(); o = !0 === r?.Valid && this.z7M(r), i?.Valid && r?.Valid && o ? void 0 !== (a = i.GetComponent(46)?.GetSkill(SUMMON_CHAIR_SKILL_ID)?.EndSkillInfo?.Reason) && a !== Protocol_1.Aki.Protocol.rR_.Proto_EEndSkillReason_Default ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 80, "[PlayerFollowerChairHandler] 召唤技能被打断, 放弃坐下并回滚重显角色", ["EndReason", a]); this.sBS(r)) : this.aBS(r, i, t) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 80, "[PlayerFollowerChairHandler] 召唤技能结束时玩家或椅子实体已失效或椅子已不归当前事务, 放弃坐下并回滚"), r?.Valid && o ? this.sBS(r) : (this.J7M(); this.hBS())))
     }
-    fRS(t, r, o)
+    aBS(t, r, o)
     {
-        if (o === this.lAM)
+        if (o === this.j7M)
         {
             var e = r.GetComponent(3);
             i = r.GetComponent(31);
-            a = r.GetComponent(227);
+            a = r.GetComponent(229);
             if (e && i && a)
             {
                 var h = i.EnterSitDownAction(t, CHAIR_SIT_DOWN_TYPE);
                 if (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 80, "[PlayerFollowerChairHandler.EnterSitDownAfterSummonSkill] 召唤技能结束, 发起自动坐下", ["ChairId", t.Id], ["ChairActive", t.Active], ["SitSuccess", h]), h)
                 {
                     i.ApplySummonSitDownLock("PlayerFollowerChairHandler.EnterSitDownAfterSummonSkill");
-                    this.IRS(!1, "PlayerFollowerChairHandler.EnterSitDownAfterSummonSkill"), e.Valid && (e.EnableActor(this.nRS); this.PRS(e));
-                    this.nRS = 0;
-                    this.sRS = void 0;
-                    this.ARS(t, o), Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 80, "[PlayerFollowerChairHandler.EnterSitDownAfterSummonSkill] 已注册坐下.持续 tag 监听, 等待服务器下发", ["ChairId", t.Id], ["TimeoutMs", SIT_DOWN_COMPLETE_TIMEOUT_MS]);
+                    this.gBS(!1, "PlayerFollowerChairHandler.EnterSitDownAfterSummonSkill"), e.Valid && (e.EnableActor(this.YxS); this.SBS(e));
+                    this.YxS = 0;
+                    this.zxS = void 0;
+                    this.MBS(t, o), Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 80, "[PlayerFollowerChairHandler.EnterSitDownAfterSummonSkill] 已注册坐下.持续 tag 监听, 等待服务器下发", ["ChairId", t.Id], ["TimeoutMs", SIT_DOWN_COMPLETE_TIMEOUT_MS]);
                     const s = a.ListenForTagAddOrRemove(30322312, (e, i) =>
                     {
                         Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 80, "[PlayerFollowerChairHandler] 坐下.持续 tag 变更回调", ["tagId", e], ["tagExist", i]);
-                        o === this.lAM && this.aRS === s && i && this.vAM(t, r) && this.bRS(t, r, o, s)
+                        o === this.j7M && this.JxS === s && i && this.e9M(t, r) && this.yBS(t, r, o, s)
                     });
-                    l = (this.aRS = s, TimerSystem_1.TimerSystem.Delay(() =>
+                    l = (this.JxS = s, TimerSystem_1.TimerSystem.Delay(() =>
                     {
-                        this.hRS === l && (this.hRS = void 0);
-                        o === this.lAM && t.Valid && this.fAM(t) && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 80, "[PlayerFollowerChairHandler] 坐下完成超时, 回滚重显角色"); this.ERS(); this.gRS(t))
+                        this.ZxS === l && (this.ZxS = void 0);
+                        o === this.j7M && t.Valid && this.z7M(t) && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 80, "[PlayerFollowerChairHandler] 坐下完成超时, 回滚重显角色"); this.mBS(); this.sBS(t))
                     }, SIT_DOWN_COMPLETE_TIMEOUT_MS));
-                    this.hRS = l
+                    this.ZxS = l
                 }
                 else Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 80, "[PlayerFollowerChairHandler] 自动坐下发起失败, 回滚重显角色");
-                this.gRS(t), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(SUMMON_FAIL_TIP_TEXT_ID)
+                this.sBS(t), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(SUMMON_FAIL_TIP_TEXT_ID)
             }
             else Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 80, "[PlayerFollowerChairHandler] 召唤技能结束后缺少玩家组件, 无法发起坐下, 回滚重显角色");
-            this.gRS(t), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(SUMMON_FAIL_TIP_TEXT_ID)
+            this.sBS(t), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(SUMMON_FAIL_TIP_TEXT_ID)
         }
     }
-    vAM(e, i)
+    e9M(e, i)
     {
-        return !!(i.Valid && e.Valid && this.fAM(e)) && !0 === (i = i.GetComponent(31))?.IsSitDown && i.Chair === e
+        return !!(i.Valid && e.Valid && this.z7M(e)) && !0 === (i = i.GetComponent(31))?.IsSitDown && i.Chair === e
     }
-    bRS(e, i, t, r)
+    yBS(e, i, t, r)
     {
-        t === this.lAM && this.aRS === r && this.vAM(e, i) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 80, "[PlayerFollowerChairHandler.OnSitDownComplete] 坐下落位完成, 落位收尾", ["ChairId", e.Id], ["ChairValid", e.Valid]); this.ERS(); i.GetComponent(31)?.ReleaseSummonSitDownLock("PlayerFollowerChairHandler.OnSitDownComplete"); this.oxS(e, i, t); this.IRS(!0, "PlayerFollowerChairHandler.OnSitDownComplete"); this.iqM(!0, "PlayerFollowerChairHandler.OnSitDownComplete"); this.DRS())
+        t === this.j7M && this.JxS === r && this.e9M(e, i) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 80, "[PlayerFollowerChairHandler.OnSitDownComplete] 坐下落位完成, 落位收尾", ["ChairId", e.Id], ["ChairValid", e.Valid]); this.mBS(); i.GetComponent(31)?.ReleaseSummonSitDownLock("PlayerFollowerChairHandler.OnSitDownComplete"); this.N3S(e, i, t); this.gBS(!0, "PlayerFollowerChairHandler.OnSitDownComplete"); this.EYM(!0, "PlayerFollowerChairHandler.OnSitDownComplete"); this.EBS())
     }
-    oxS(o, e, a)
+    N3S(o, e, a)
     {
-        var i = e?.GetComponent(227);
+        var i = e?.GetComponent(229);
         const h = e?.GetComponent(31);
-        if (e && i && h && (this.ZOM !== e || this.eqM !== a || !this.exS))
+        if (e && i && h && (this.yYM !== e || this.SYM !== a || !this.G3S))
         {
-            this.ixS();
+            this.q3S();
             const s = i.ListenForTagAddOrRemove(30322312, (e, i) =>
             {
                 Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 80, "[PlayerFollowerChairHandler.StartListenSitDownLeave] 坐下.持续 tag 回调", ["TagId", e], ["TagExist", i], ["ChairValid", o.Valid]);
-                var e = a !== this.lAM;
-                t = this.exS !== s;
+                var e = a !== this.j7M;
+                t = this.G3S !== s;
                 r = h.Chair !== o;
-                e || t || !o.Valid || r || (this.ChangeChairPerformanceState(o, i ? 1 : 2), i && this.iqM(!0, "PlayerFollowerChairHandler.SitDownLeaveReSit"))
+                e || t || !o.Valid || r || (this.ChangeChairPerformanceState(o, i ? 1 : 2), i && this.EYM(!0, "PlayerFollowerChairHandler.SitDownLeaveReSit"))
             });
-            this.exS = s;
-            this.ZOM = e;
-            this.eqM = a;
-            h.Chair === o && i.HasTag(30322312) && (this.ChangeChairPerformanceState(o, 1); this.iqM(!0, "PlayerFollowerChairHandler.SitDownLeaveRebind"))
+            this.G3S = s;
+            this.yYM = e;
+            this.SYM = a;
+            h.Chair === o && i.HasTag(30322312) && (this.ChangeChairPerformanceState(o, 1); this.EYM(!0, "PlayerFollowerChairHandler.SitDownLeaveRebind"))
         }
     }
-    ixS()
+    q3S()
     {
-        var e = this.exS;
-        this.exS = void 0;
-        this.ZOM = void 0;
-        this.eqM = 0, e?.EndTask()
+        var e = this.G3S;
+        this.G3S = void 0;
+        this.yYM = void 0;
+        this.SYM = 0, e?.EndTask()
     }
-    ARS(e, i)
+    MBS(e, i)
     {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 80, "[PlayerFollowerChairHandler.ShowChair] 显示椅子", ["ChairId", e.Id]);
         this.ChangeChairPerformanceState(e, 0), ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(e, !0, "PlayerFollowerChairHandler.SummonChair", !1);
         this.IsChairShown = !0;
-        this.iqM(!0, "PlayerFollowerChairHandler.ShowChair"), TimerSystem_1.TimerSystem.Next(() =>
+        this.EYM(!0, "PlayerFollowerChairHandler.ShowChair"), TimerSystem_1.TimerSystem.Next(() =>
         {
-            i === this.lAM && e.Valid && this.IsChairShown && this.fAM(e) && this.ChangeChairPerformanceState(e, 1)
+            i === this.j7M && e.Valid && this.IsChairShown && this.z7M(e) && this.ChangeChairPerformanceState(e, 1)
         })
     }
     ChangeChairPerformanceState(e, i)
     {
         var t = e.GetComponent(1);
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 80, "[PlayerFollowerChairHandler.ChangeChairPerformanceState] 切换椅子表现状态", ["ChairState", i]), (0, RegisterComponent_1.isComponentInstance)(t, 224) && (this.yAM(e); e = CHAIR_PERFORMANCE_STATE_TO_SCENE_STATE[i], -1 === t.GetSceneInteractionLevelHandleId() ? (t.LoadSceneInteractionLevel(e, !1); this.ZUS = i; this._AM = i) : this.ZUS !== i && (this.ZUS = i; this.k$M = 0, t.SwitchToState(e, !0, !1)))
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 80, "[PlayerFollowerChairHandler.ChangeChairPerformanceState] 切换椅子表现状态", ["ChairState", i]), (0, RegisterComponent_1.isComponentInstance)(t, 226) && (this.t9M(e); e = CHAIR_PERFORMANCE_STATE_TO_SCENE_STATE[i], -1 === t.GetSceneInteractionLevelHandleId() ? (t.LoadSceneInteractionLevel(e, !1); this.k3S = i; this.$7M = i) : this.k3S !== i && (this.k3S = i; this.egE = 0, t.SwitchToState(e, !0, !1)))
     }
-    yAM(e)
+    t9M(e)
     {
-        this.uAM !== e && (this.pAM(); this.ZUS = void 0; this._AM = void 0, EventSystem_1.EventSystem.AddWithTarget(e, EventDefine_1.EEventName.OnSceneInteractionStateReached; this.gAM); this.uAM = e)
+        this.W7M !== e && (this.Z7M(); this.k3S = void 0; this.$7M = void 0, EventSystem_1.EventSystem.AddWithTarget(e, EventDefine_1.EEventName.OnSceneInteractionStateReached; this.Y7M); this.W7M = e)
     }
-    pAM()
+    Z7M()
     {
-        this.O$M && (TimerSystem_1.TimerSystem.Remove(this.O$M); this.O$M = void 0);
-        this.G$M = void 0;
-        this.k$M = 0;
-        this.uAM && (EventSystem_1.EventSystem.RemoveWithTarget(this.uAM, EventDefine_1.EEventName.OnSceneInteractionStateReached; this.gAM); this.uAM = void 0)
+        this.igE && (TimerSystem_1.TimerSystem.Remove(this.igE); this.igE = void 0);
+        this.tgE = void 0;
+        this.egE = 0;
+        this.W7M && (EventSystem_1.EventSystem.RemoveWithTarget(this.W7M, EventDefine_1.EEventName.OnSceneInteractionStateReached; this.Y7M); this.W7M = void 0)
     }
-    q$M()
+    rgE()
     {
-        this.G$M = this.ZUS;
-        this.O$M || (this.O$M = TimerSystem_1.TimerSystem.Next(() =>
+        this.tgE = this.k3S;
+        this.igE || (this.igE = TimerSystem_1.TimerSystem.Next(() =>
         {
-            this.O$M = void 0;
-            this.F$M()
+            this.igE = void 0;
+            this.ogE()
         }))
     }
-    F$M()
+    ogE()
     {
         var e;
-        i = this.G$M;
-        (this.G$M = void 0) !== i && i === this.ZUS && (e = this.uAM?.GetComponent(1), (0, RegisterComponent_1.isComponentInstance)(e, 224)) && (-1 === (e = e.GetSceneInteractionLevelHandleId()) || this._AM === i ? this.k$M = 0 : this.k$M >= CHAIR_CONVERGE_MAX_RETRY_COUNT ? Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 80, "[PlayerFollowerChairHandler.ExecuteChairConverge] 检测到状态反复切换疑似死循环, 中断本次切换;
+        i = this.tgE;
+        (this.tgE = void 0) !== i && i === this.k3S && (e = this.W7M?.GetComponent(1), (0, RegisterComponent_1.isComponentInstance)(e, 226)) && (-1 === (e = e.GetSceneInteractionLevelHandleId()) || this.$7M === i ? this.egE = 0 : this.egE >= CHAIR_CONVERGE_MAX_RETRY_COUNT ? Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 80, "[PlayerFollowerChairHandler.ExecuteChairConverge] 检测到状态反复切换疑似死循环, 中断本次切换;
             请排查椅子状态资产 IsForceSetState / TransitionMap 配置 ",["
             handle ",e],["
             reached ";
-            this._AM], ["targetPerformanceState", i], ["retryCount";
-this.k$M]): (this.k$M++, SceneInteractionManager_1.SceneInteractionManager.Get().SwitchSceneInteractionToState(e, CHAIR_PERFORMANCE_STATE_TO_SCENE_STATE[i], !0, !0, !1)))
+            this.$7M], ["targetPerformanceState", i], ["retryCount";
+this.egE]): (this.egE++, SceneInteractionManager_1.SceneInteractionManager.Get().SwitchSceneInteractionToState(e, CHAIR_PERFORMANCE_STATE_TO_SCENE_STATE[i], !0, !0, !1)))
 }
 SetChairPerformanceControlledExternally(e, i)
 {
     e = e.GetComponent(151);
     e && e.SetPerformanceStateControlledExternally(i)
 }
-gRS(e)
+sBS(e)
 {
-    this.CAM();
-    this.ERS();
-    this.mRS();
-    this.CRS();
-    this.IRS(!0, "PlayerFollowerChairHandler.RollbackSummon");
-    this.SRS(), ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(e, !1, "PlayerFollowerChairHandler.RollbackSummon", !1);
-    this.iqM(!1, "PlayerFollowerChairHandler.RollbackSummon");
+    this.J7M();
+    this.mBS();
+    this.nBS();
+    this.hBS();
+    this.gBS(!0, "PlayerFollowerChairHandler.RollbackSummon");
+    this.cBS(), ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(e, !1, "PlayerFollowerChairHandler.RollbackSummon", !1);
+    this.EYM(!1, "PlayerFollowerChairHandler.RollbackSummon");
     this.IsChairShown = !1
 }
-CRS()
+hBS()
 {
-    this.sRS?.Valid && this.sRS.EnableActor(this.nRS);
-    this.nRS = 0;
-    this.sRS = void 0
+    this.zxS?.Valid && this.zxS.EnableActor(this.YxS);
+    this.YxS = 0;
+    this.zxS = void 0
 }
-ERS()
+mBS()
 {
-    this.aRS?.EndTask();
-    this.aRS = void 0;
-    this.hRS && (TimerSystem_1.TimerSystem.Remove(this.hRS); this.hRS = void 0)
+    this.JxS?.EndTask();
+    this.JxS = void 0;
+    this.ZxS && (TimerSystem_1.TimerSystem.Remove(this.ZxS); this.ZxS = void 0)
 }
-CAM()
+J7M()
 {
-    ++this.lAM;
-    this.dAM = 0
+    ++this.j7M;
+    this.Q7M = 0
 }
 GetChairConfig(e)
 {
-    return e.GetComponent(393)?.ChairConfig
+    return e.GetComponent(400)?.ChairConfig
 }
-TRS(e, i)
+fBS(e, i)
 {
     var t, r;
     i = i.ReSummonBlockDistanceSquared;
     return !(i <= 0 || !this.IsChairShown || (t = e.GetComponent(1); r = (ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity)?.GetComponent(1), !t) || !r) && Vector_1.Vector.DistSquared(t.ActorLocationProxy, r.ActorLocationProxy) <= i
 }
-RRS(e, i)
+CBS(e, i)
 {
-    e = this.rRS.Evaluate(e, i);
+    e = this.QxS.Evaluate(e, i);
     if (e.Success)
     {
         var t = ChairPresentationNet_1.ChairPresentationNet.FindNearbyShownChair(this.ChairCreatureDataId, e.FinalLocation, i.MinDistanceToOtherChairSquared);
@@ -504,61 +504,61 @@ RRS(e, i)
     else Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 80, "[PlayerFollowerChairHandler] 召唤选点失败: " + e.FailReason);
     ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(SUMMON_FAIL_TIP_TEXT_ID)
 }
-LRS(e, i)
+pBS(e, i)
 {
     e.GetComponent(1)?.SetActorLocationAndRotation(i.FinalLocation.ToUeVector(), Rotator_1.Rotator.Create(0, i.Yaw, 0).ToUeRotator(), "ChairSummonRelocate")
 }
-iqM(e, i)
+EYM(e, i)
 {
     !this.IsLocalOwner() || this.OwnerPlayerId <= 0 || this.ChairCreatureDataId <= 0 || (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 80, "[PlayerFollowerChairHandler] 上报椅子表现", ["IsShow", e], ["Reason", i]), e ? (i = (ModelManager_1.ModelManager.CreatureModel.GetEntity(this.ChairCreatureDataId)?.Entity)?.GetComponent(1)) && ChairPresentationNet_1.ChairPresentationNet.SendChairPresentationPush(this.ChairCreatureDataId, e, i.ActorLocationProxy, i.ActorRotationProxy) : ChairPresentationNet_1.ChairPresentationNet.SendChairPresentationPush(this.ChairCreatureDataId, !1))
 }
-bHM()
+_cE()
 {
     var e, i;
-    !this.exS || this.ChairCreatureDataId <= 0 || (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(this.ChairCreatureDataId)?.Entity; i = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity, e?.Valid && i?.Valid && this.oxS(e, i; this.lAM))
+    !this.G3S || this.ChairCreatureDataId <= 0 || (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(this.ChairCreatureDataId)?.Entity; i = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity, e?.Valid && i?.Valid && this.N3S(e, i; this.j7M))
 }
-vRS(e)
+_BS(e)
 {
-    this.CAM();
-    this.ERS();
-    this.mRS();
-    this.ixS();
-    this.CRS();
-    this.IRS(!0, "PlayerFollowerChairHandler.HideChair: " + e);
-    this.SRS();
-    this.MRS();
+    this.J7M();
+    this.mBS();
+    this.nBS();
+    this.q3S();
+    this.hBS();
+    this.gBS(!0, "PlayerFollowerChairHandler.HideChair: " + e);
+    this.cBS();
+    this.dBS();
     var i = ModelManager_1.ModelManager.CreatureModel.GetEntity(this.ChairCreatureDataId)?.Entity;
     i && (this.ChangeChairPerformanceState(i, 0), ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(i, !1, e, !1));
-    this.iqM(!1, e);
+    this.EYM(!1, e);
     this.IsChairShown = !1
 }
-PRS(e)
+SBS(e)
 {
     this.Srn && e?.Valid && e.Actor.CharRenderingComponent?.AddMaterialControllerDataGroup(this.Srn)
 }
-IRS(e, i)
+gBS(e, i)
 {
     var t = ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera?.LogicComponent;
     t && t.IsFollowing !== e && (t.IsFollowing = e, Log_1.Log.CheckInfo()) && Log_1.Log.Info("SceneItem", 80, "[PlayerFollowerChairHandler] SetCameraFollowing", ["Follow", e], ["Reason", i])
 }
-DRS()
+EBS()
 {
-    this.DHM()
+    this.ucE()
 }
-MRS()
+dBS()
 {
-    this.AHM()
+    this.ccE()
 }
-DHM()
+ucE()
 {
     var e, i;
-    this.PHM || (i = (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(this.ChairCreatureDataId)?.Entity) ? this.GetChairConfig(e) : void 0, e && i && (this.PHM = ChairMonitor_1.ChairMonitor.Create(e, i, this; this.lAM)))
+    this.lcE || (i = (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(this.ChairCreatureDataId)?.Entity) ? this.GetChairConfig(e) : void 0, e && i && (this.lcE = ChairMonitor_1.ChairMonitor.Create(e, i, this; this.j7M)))
 }
-AHM()
+ccE()
 {
-    this.PHM?.Dispose();
-    this.PHM = void 0;
-    this.x$M = !1
+    this.lcE?.Dispose();
+    this.lcE = void 0;
+    this.ZmE = !1
 }
 }
 exports.PlayerFollowerChairHandler = PlayerFollowerChairHandler;

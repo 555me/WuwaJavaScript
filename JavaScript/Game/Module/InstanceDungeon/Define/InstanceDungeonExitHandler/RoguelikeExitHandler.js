@@ -19,7 +19,7 @@ class RoguelikeExitHandler extends InstanceDungeonExitHandlerBase_1.InstanceDung
     HandleExit(e)
     {
         var r;
-        ModelManager_1.ModelManager.RoguelikeModel.CheckInRoguelike() ? (r = ModelManager_1.ModelManager.RoguelikeModel?.RogueModeType) === Protocol_1.Aki.Protocol.uu0.Proto_NormalInst ? this.sg0() : r === Protocol_1.Aki.Protocol.uu0.Proto_TowerTrial && this.ag0() : ModelManager_1.ModelManager.WeeklyRogueModel.CheckIsInWeeklyRogue() ? this.hg0() : ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.LeaveInstanceDungeonRequest()
+        ModelManager_1.ModelManager.RoguelikeModel.CheckInRoguelike() ? (r = ModelManager_1.ModelManager.RoguelikeModel?.RogueModeType) === Protocol_1.Aki.Protocol.uu0.RzS ? this.sg0() : r === Protocol_1.Aki.Protocol.uu0.Proto_TowerTrial && this.ag0() : ModelManager_1.ModelManager.WeeklyRogueModel.CheckIsInWeeklyRogue() ? this.hg0() : ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.LeaveInstanceDungeonRequest()
     }
     sg0()
     {

@@ -62,7 +62,7 @@ this.EquipExploreSkillIdServer]), ModelManager_1.ModelManager.RouletteModel.Reco
     }
     IsMainRouletteCanOpenView(e)
     {
-        return !(!this.IsRouletteOpen() || ((ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(227))?.HasAnyTag(ModelManager_1.ModelManager.RouletteModel.GetExploreRouletteBanTagIds()) || !ModelManager_1.ModelManager.LevelFuncFlagModel.GetFuncFlagEnable(1)) && (e && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("ExploreToolCantOpen"), 1))
+        return !(!this.IsRouletteOpen() || ((ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(229))?.HasAnyTag(ModelManager_1.ModelManager.RouletteModel.GetExploreRouletteBanTagIds()) || !ModelManager_1.ModelManager.LevelFuncFlagModel.GetFuncFlagEnable(1)) && (e && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("ExploreToolCantOpen"), 1))
     }
     CreateAssemblyGridData()
     {

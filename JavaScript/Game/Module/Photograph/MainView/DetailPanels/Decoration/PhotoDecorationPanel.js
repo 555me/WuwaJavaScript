@@ -18,22 +18,22 @@ class PhotoDecorationPanel extends PhotoDetailPanelBase_1.PhotoDetailPanelBase
     constructor()
     {
         super(...arguments);
-        this.TgM = void 0;
-        this.RgM = void 0;
-        this.wgM = [];
-        this.LgM = void 0;
-        this.PgM = void 0;
-        this.bgM = !1;
-        this.DgM = () =>
+        this.DPM = void 0;
+        this.APM = void 0;
+        this.UPM = [];
+        this.BPM = void 0;
+        this.xPM = void 0;
+        this.kPM = !1;
+        this.GPM = () =>
         {
-            this.bgM && this.ObM()
+            this.kPM && this.g6M()
         };
-        this.AgM = t =>
+        this.OPM = t =>
         {
-            if (!(t < 0 || t >= this.wgM.length))
+            if (!(t < 0 || t >= this.UPM.length))
             {
-                this.RgM?.SelectGridProxy(t);
-                var i = this.wgM[t];
+                this.APM?.SelectGridProxy(t);
+                var i = this.UPM[t];
                 if (2 === i.DecoType)
                 {
                     if (i.IsDefault)
@@ -44,7 +44,7 @@ class PhotoDecorationPanel extends PhotoDetailPanelBase_1.PhotoDetailPanelBase
                 else 1 === i.DecoType && this.ViewModel.SetFrameId(i.Id)
             }
         };
-        this.UgM = t =>
+        this.qPM = t =>
         {
             if (1 === t)
             {
@@ -52,17 +52,17 @@ class PhotoDecorationPanel extends PhotoDetailPanelBase_1.PhotoDetailPanelBase
                 this.GetExtendToggle(4)?.SetToggleStateForce(0)
             }
         };
-        this.BgM = () =>
+        this.FPM = () =>
         {
             var t = new PhotoDecoItem_1.PhotoDecoItem;
-            return t.OnDecoClick = this.AgM, t
+            return t.OnDecoClick = this.OPM, t
         }
     }
     OnRegisterComponent()
     {
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UILoopScrollViewComponent], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIExtendToggle], [5, UE.UIItem], [6, UE.UIText], [7, UE.UIItem], [8, UE.UIText]];
         this.BtnBindInfo = [[4;
-this.UgM]]
+this.qPM]]
     }
     get TabLockPanelIndex()
     {
@@ -74,19 +74,19 @@ this.UgM]]
     }
     async OnBeforeStartAsync()
     {
-        this.TgM = new PhotoSubTabPanel_1.PhotoSubTabPanel;
-        this.TgM.OnSubTabClick = t =>
+        this.DPM = new PhotoSubTabPanel_1.PhotoSubTabPanel;
+        this.DPM.OnSubTabClick = t =>
         {
-            this.cgM(t)
-        }, await this.TgM.CreateThenShowByActorAsync(this.GetItem(0).GetOwner());
-        this.RgM = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(1); this.GetItem(2).GetOwner(); this.BgM), await this.dgM();
-        this.ViewModel.OnStickerRemoved.add(this.DgM)
+            this.pPM(t)
+        }, await this.DPM.CreateThenShowByActorAsync(this.GetItem(0).GetOwner());
+        this.APM = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(1); this.GetItem(2).GetOwner(); this.FPM), await this.vPM();
+        this.ViewModel.OnStickerRemoved.add(this.GPM)
     }
     OnBeforeDestroy()
     {
-        this.ViewModel.OnStickerRemoved.delete(this.DgM), super.OnBeforeDestroy()
+        this.ViewModel.OnStickerRemoved.delete(this.GPM), super.OnBeforeDestroy()
     }
-    async dgM()
+    async vPM()
     {
         var t = [];
         i = ConfigManager_1.ConfigManager.PhotographConfig.GetPhotoTabConfigByType(6);
@@ -96,67 +96,67 @@ this.UgM]]
                 var e = ConfigManager_1.ConfigManager.PhotographConfig.GetPhotoSubTabConfigById(o);
                 e && t.push(e)
             }
-        await this.TgM.RefreshByDataAsync(t, !0), 0 < t.length && this.cgM(t[0], !1)
+        await this.DPM.RefreshByDataAsync(t, !0), 0 < t.length && this.pPM(t[0], !1)
     }
-    cgM(t; i = !0)
+    pPM(t; i = !0)
     {
-        this.TgM?.SelectByKey(t.Id);
+        this.DPM?.SelectByKey(t.Id);
         this.SetSubTabId(t.Id, i);
         i = t.Type;
-        this.bgM = 2 === i;
-        this.GetItem(3)?.SetUIActive(this.bgM);
-        this.xgM(i)
+        this.kPM = 2 === i;
+        this.GetItem(3)?.SetUIActive(this.kPM);
+        this.NPM(i)
     }
-    async xgM(t)
+    async NPM(t)
     {
         t = 1 === t;
-        this.wgM = t ? this.kgM() : this.GgM();
-        this.RgM.ClearSelectInfo(), await this.RgM.RefreshByDataAsync(this.wgM, !1, !0), t ? this.OgM() : this.qgM()
+        this.UPM = t ? this.VPM() : this.HPM();
+        this.APM.ClearSelectInfo(), await this.APM.RefreshByDataAsync(this.UPM, !1, !0), t ? this.jPM() : this.$PM()
     }
-    OgM()
+    jPM()
     {
         var i = this.ViewModel.CurrentFrameId;
-        for (let t = 0; t < this.wgM.length; t++)
-            if (this.wgM[t].Id === i)
+        for (let t = 0; t < this.UPM.length; t++)
+            if (this.UPM[t].Id === i)
             {
-                this.RgM?.SelectGridProxy(t);
+                this.APM?.SelectGridProxy(t);
                 break
             }
     }
-    qgM()
+    $PM()
     {
         var i = this.ViewModel.CurrentStickerId;
         if (0 < i)
-            for (let t = 0; t < this.wgM.length; t++)
-                if (this.wgM[t].Id === i) return void this.RgM?.SelectGridProxy(t);
-        this.ObM()
+            for (let t = 0; t < this.UPM.length; t++)
+                if (this.UPM[t].Id === i) return void this.APM?.SelectGridProxy(t);
+        this.g6M()
     }
-    ObM()
+    g6M()
     {
-        for (let t = 0; t < this.wgM.length; t++)
-            if (this.wgM[t].IsDefault) return void this.RgM?.SelectGridProxy(t)
+        for (let t = 0; t < this.UPM.length; t++)
+            if (this.UPM[t].IsDefault) return void this.APM?.SelectGridProxy(t)
     }
-    kgM()
+    VPM()
     {
-        if (!this.LgM)
+        if (!this.BPM)
         {
-            this.LgM = [];
+            this.BPM = [];
             var t = PhotoFrameAll_1.configPhotoFrameAll.GetConfigList();
             if (t)
-                for (const i of t) this.LgM.push(PhotoDecoData_1.PhotoDecoData.FromFrame(i))
+                for (const i of t) this.BPM.push(PhotoDecoData_1.PhotoDecoData.FromFrame(i))
         }
-        return this.LgM
+        return this.BPM
     }
-    GgM()
+    HPM()
     {
-        if (!this.PgM)
+        if (!this.xPM)
         {
-            this.PgM = [];
+            this.xPM = [];
             var t = PhotoStickerAll_1.configPhotoStickerAll.GetConfigList();
             if (t)
-                for (const i of t) this.PgM.push(PhotoDecoData_1.PhotoDecoData.FromSticker(i))
+                for (const i of t) this.xPM.push(PhotoDecoData_1.PhotoDecoData.FromSticker(i))
         }
-        return this.PgM
+        return this.xPM
     }
 }
 exports.PhotoDecorationPanel = PhotoDecorationPanel;

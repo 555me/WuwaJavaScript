@@ -42,21 +42,21 @@ class BeginnerCarnivalController extends ActivityControllerBase_1.ActivityContro
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(23985, BeginnerCarnivalController.NewbieCarnivalTaskDataUpdateNotify), Net_1.Net.Register(26302, BeginnerCarnivalController.NewbieCarnivalTaskJumpUpdateNotify)
+        Net_1.Net.Register(29313, BeginnerCarnivalController.NewbieCarnivalTaskDataUpdateNotify), Net_1.Net.Register(17771, BeginnerCarnivalController.NewbieCarnivalTaskJumpUpdateNotify)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(23985), Net_1.Net.UnRegister(26302)
+        Net_1.Net.UnRegister(29313), Net_1.Net.UnRegister(17771)
     }
     static NewbieCarnivalAwardRequest(i)
     {
         var e = Protocol_1.Aki.Protocol.G41.create();
         e.w6n = this.ActivityId;
-        e.V41 = i, Net_1.Net.Call(27569, e; e =>
+        e.V41 = i, Net_1.Net.Call(25783, e; e =>
         {
             if (e)
             {
-                e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19176);
+                e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27211);
                 e = this.GetBeginnerCarnivalData();
                 if (e)
                 {
@@ -75,9 +75,9 @@ class BeginnerCarnivalController extends ActivityControllerBase_1.ActivityContro
     {
         var e = Protocol_1.Aki.Protocol.k41.create();
         e.w6n = this.ActivityId;
-        e.Q6n = r, Net_1.Net.Call(26924, e; e =>
+        e.Q6n = r, Net_1.Net.Call(23651, e; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27062); this.GetBeginnerCarnivalData().ChoseRoleId = r, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshBeginnerCarnivalChoseRole), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.ActivityId))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19379); this.GetBeginnerCarnivalData().ChoseRoleId = r, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshBeginnerCarnivalChoseRole), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.ActivityId))
         })
     }
     static GetBeginnerCarnivalData()

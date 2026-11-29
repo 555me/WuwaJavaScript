@@ -35,7 +35,7 @@ class DockyardShopPlotPanel extends UiPanelBase_1.UiPanelBase
         var i;
         t = ModelManager_1.ModelManager.CreatureModel.GetEntityIdByPbDataId(this.EntityId);
         t = ModelManager_1.ModelManager.CreatureModel.GetEntityById(t);
-        t && (i = t?.Entity?.GetComponent(208); t = t?.Entity?.GetComponent(50), i?.PlayPerformMontage(2,
+        t && (i = t?.Entity?.GetComponent(210); t = t?.Entity?.GetComponent(50), i?.PlayPerformMontage(2,
         {
             MontagePath: t?.GetMontageResPathByName(e)
         }))

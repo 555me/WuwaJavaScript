@@ -27,15 +27,15 @@ class GuQinActivityData extends ActivityData_1.ActivityBaseData
             for (const i of t)
             {
                 var e = ConfigManager_1.ConfigManager.GuQinActivityConfig.GetGuQinActivityTaskById(i.s5n);
-                e && (this._PS(i.s5n, e).TaskState = i.H6n)
+                e && (this.DOS(i.s5n, e).TaskState = i.H6n)
             }
     }
-    _PS(t, e)
+    DOS(t, e)
     {
         var i = this.q6c.get(t);
-        return i || ((i = new GuQinActivityTaskData).Id = t; i.ActivityId = this.Id; this.q6c.set(t, i); this.uPS(Math.floor(e.OpenDay / 2)).TaskList.push(i)), i
+        return i || ((i = new GuQinActivityTaskData).Id = t; i.ActivityId = this.Id; this.q6c.set(t, i); this.AOS(Math.floor(e.OpenDay / 2)).TaskList.push(i)), i
     }
-    uPS(t)
+    AOS(t)
     {
         let e = this.Z30.get(t);
         return e || (e = new GuQinActivityTabData; this.Z30.set(t, e)), e

@@ -61,6 +61,10 @@ class Condition
     {
         return this.accessid()
     }
+    get ContainingCheck()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.containingcheckLength(); this.containingcheck, this)
+    }
     __init(t, i)
     {
         return this.z7 = t;
@@ -129,6 +133,25 @@ class Condition
     {
         var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    GetContainingcheckAt(t)
+    {
+        return this.containingcheck(t)
+    }
+    containingcheck(t)
+    {
+        var i = this.J7.__offset(this.z7, 20);
+        return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
+    }
+    containingcheckLength()
+    {
+        var t = this.J7.__offset(this.z7, 20);
+        return t ? this.J7.__vector_len(this.z7 + t) : 0
+    }
+    containingcheckArray()
+    {
+        var t = this.J7.__offset(this.z7, 20);
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
 }
 exports.Condition = Condition;

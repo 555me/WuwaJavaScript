@@ -67,11 +67,11 @@ class MotorParkourController extends ActivityControllerBase_1.ActivityController
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(16941; this.ebf), Net_1.Net.Register(25444; this.obf), Net_1.Net.Register(27385; this.tbf)
+        Net_1.Net.Register(16381; this.ebf), Net_1.Net.Register(16876; this.obf), Net_1.Net.Register(15859; this.tbf)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(16941), Net_1.Net.UnRegister(25444), Net_1.Net.UnRegister(27385)
+        Net_1.Net.UnRegister(16381), Net_1.Net.UnRegister(16876), Net_1.Net.UnRegister(15859)
     }
     OnAddEvents()
     {
@@ -129,9 +129,9 @@ class MotorParkourController extends ActivityControllerBase_1.ActivityController
         r = this.wPu(r).GetLevelDataById(e).GetCanReceiveRewardIndex();
         t = new Protocol_1.Aki.Protocol.OIf;
         t.$If = e;
-        t.KIf = r, Net_1.Net.Call(18192, t; e =>
+        t.KIf = r, Net_1.Net.Call(25301, t; e =>
         {
-            e && e.fMs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.fMs, 21142)
+            e && e.fMs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.fMs, 26452)
         })
     }
     EnterMotorParkourDungeonDirectly(e)

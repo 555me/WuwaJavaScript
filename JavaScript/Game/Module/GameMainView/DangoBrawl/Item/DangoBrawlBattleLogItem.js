@@ -16,8 +16,8 @@ class DangoBrawlBattleLogItem extends GridProxyAbstract_1.GridProxyAbstract
     {
         super(...arguments);
         this.TZl = void 0;
-        this.PEM = void 0;
-        this.bEM = () =>
+        this.BGM = void 0;
+        this.xGM = () =>
         {
             void 0 !== this.TZl && this.IsUiActiveInHierarchy() && void 0 !== ModelManager_1.ModelManager.DangoBrawlModel.GetBattleManager(!1)?.FightingClock && this.Jkl(this.TZl)
         }
@@ -29,11 +29,11 @@ class DangoBrawlBattleLogItem extends GridProxyAbstract_1.GridProxyAbstract
     OnStart()
     {
         super.OnStart();
-        this.PEM = TimerSystem_1.GameplayTimerSystem.Forever(this.bEM, DangoBrawlBattleLogItem.DEM)
+        this.BGM = TimerSystem_1.GameplayTimerSystem.Forever(this.xGM, DangoBrawlBattleLogItem.kGM)
     }
     OnBeforeDestroy()
     {
-        void 0 !== this.PEM && (TimerSystem_1.GameplayTimerSystem.Has(this.PEM) && TimerSystem_1.GameplayTimerSystem.Remove(this.PEM); this.PEM = void 0), super.OnBeforeDestroy()
+        void 0 !== this.BGM && (TimerSystem_1.GameplayTimerSystem.Has(this.BGM) && TimerSystem_1.GameplayTimerSystem.Remove(this.BGM); this.BGM = void 0), super.OnBeforeDestroy()
     }
     Jkl(e)
     {
@@ -73,5 +73,5 @@ class DangoBrawlBattleLogItem extends GridProxyAbstract_1.GridProxyAbstract
         r = this.GetTexture(0);
         r?.SetUIActive(o), o && this.SetTextureByPath(n, r)
     }
-}(exports.DangoBrawlBattleLogItem = DangoBrawlBattleLogItem).DEM = 100;
+}(exports.DangoBrawlBattleLogItem = DangoBrawlBattleLogItem).kGM = 100;
 //# sourceMappingURL=DangoBrawlBattleLogItem.js.map

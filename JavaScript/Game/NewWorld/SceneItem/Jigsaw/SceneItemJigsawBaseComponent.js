@@ -130,7 +130,7 @@ let SceneItemJigsawBaseComponent = SceneItemJigsawBaseComponent_1 = class SceneI
         {
             const e = i.Entity.GetComponent(0).GetPbDataId();
             this.Icn.has(e) && this.Rcn(i);
-            this._Ga && !(i.Entity?.GetComponent(297))?.RegisterOnSceneInteractionLoadCompleted(() =>
+            this._Ga && !(i.Entity?.GetComponent(299))?.RegisterOnSceneInteractionLoadCompleted(() =>
             {
                 this.P5a(e)
             }) && this.P5a(e)
@@ -168,7 +168,7 @@ let SceneItemJigsawBaseComponent = SceneItemJigsawBaseComponent_1 = class SceneI
             h = Math.floor(t / s);
             o = this.pGa;
             h = (o.SetValue(h, e); o.GetKey());
-            this.Mcn.has(h) && (e = this.Mcn.get(h)) && (o = i % s; h = Math.floor(i / s), (s = this.pGa).SetValue(h, o); h = s.GetKey(); this.Mcn.has(h) || (this.twl = !0; this.wkl = !0; this.Mcn.delete(e.PutDownIndex.GetKey()); this.Mcn.set(s.GetKey(), e); o = e.Entity.GetComponent(297); h = this.Config?.JigsawConfig.Shape === IAction_1.EJigsawShape.Circle, o && (this._Ga.CheckIsCenter(t) || this._Ga.CheckIsCenter(i) || !h ? o.OnTicTacToePieceMove(s; this.vGa) : (this.MGa(t, i), o.OnTicTacToePieceMove(s; this.vGa; this.uGa; this.cGa; this.mGa)))))
+            this.Mcn.has(h) && (e = this.Mcn.get(h)) && (o = i % s; h = Math.floor(i / s), (s = this.pGa).SetValue(h, o); h = s.GetKey(); this.Mcn.has(h) || (this.twl = !0; this.wkl = !0; this.Mcn.delete(e.PutDownIndex.GetKey()); this.Mcn.set(s.GetKey(), e); o = e.Entity.GetComponent(299); h = this.Config?.JigsawConfig.Shape === IAction_1.EJigsawShape.Circle, o && (this._Ga.CheckIsCenter(t) || this._Ga.CheckIsCenter(i) || !h ? o.OnTicTacToePieceMove(s; this.vGa) : (this.MGa(t, i), o.OnTicTacToePieceMove(s; this.vGa; this.uGa; this.cGa; this.mGa)))))
         };
         this.vGa = (t, i, s) =>
         {
@@ -223,7 +223,7 @@ let SceneItemJigsawBaseComponent = SceneItemJigsawBaseComponent_1 = class SceneI
     OnStart()
     {
         return this.EIe = this.Entity.GetComponent(0);
-        this.Hte = this.Entity.GetComponent(224);
+        this.Hte = this.Entity.GetComponent(226);
         this.fcn = this.Entity.GetComponent(178), !0
     }
     OnActivate()
@@ -266,7 +266,7 @@ let SceneItemJigsawBaseComponent = SceneItemJigsawBaseComponent_1 = class SceneI
         e = (i.Rotation = e.V5n; this.GetBlockLocationByIndex(h));
         o = Rotator_1.Rotator.Create(0, -i.Rotation, 0).Quaternion();
         o = this.Hte?.ActorTransform.TransformRotation(o.ToUeQuat()).Rotator();
-        e = (t.Entity.GetComponent(224)?.SetActorLocationAndRotation(e.ToUeVector(), o); this.Entity.GetComponent(180));
+        e = (t.Entity.GetComponent(226)?.SetActorLocationAndRotation(e.ToUeVector(), o); this.Entity.GetComponent(180));
         o = e?.Config.Config.Type ?? IComponent_1.EItemFoundation.BuildingBlock;
         t = t.Entity.GetComponent(175);
         t && (t.ActivatedOutlet = e; s.RelationId = this.EIe.GetPbDataId());
@@ -462,7 +462,7 @@ i.GetKey()], ["Direction", t.Direction.toString(2)], ["Rotation", t.Rotation], [
             s = (i?.TryRemoveTagById(-2116928595), i?.TryAddTagById(-2116928595); this.Gcn(); this.Acn(); this.Ecn = t; this.Scn = h; this.ycn = h.Rotation, ResourceSystem_1.ResourceSystem.LoadAsync(ConfigManager_1.ConfigManager.ManipulateConfig.MatControllerDaPath, UE.ItemMaterialControllerActorData_C; t =>
             {
                 var i, s, e;
-                t?.IsValid() && (i = this.Scn.Entity.GetComponent(224); s = new UE.TransformDouble; e = this.GetBlockLocationByIndex(this.Ecn).ToUeVector(); s.SetLocation(e); e = Rotator_1.Rotator.Create(0, -h.Rotation, 0).Quaternion(); e = this.Hte?.ActorTransform.TransformRotation(e.ToUeQuat()); s.SetRotation(e); i.GetInteractionMainActor().MakeActorProjection(s, t))
+                t?.IsValid() && (i = this.Scn.Entity.GetComponent(226); s = new UE.TransformDouble; e = this.GetBlockLocationByIndex(this.Ecn).ToUeVector(); s.SetLocation(e); e = Rotator_1.Rotator.Create(0, -h.Rotation, 0).Quaternion(); e = this.Hte?.ActorTransform.TransformRotation(e.ToUeQuat()); s.SetRotation(e); i.GetInteractionMainActor().MakeActorProjection(s, t))
             }); this.CheckJigsawBlockIllegal(h, t));
             for (const r of this.Ncn(t, h))
             {
@@ -499,7 +499,7 @@ i.GetKey()], ["Direction", t.Direction.toString(2)], ["Rotation", t.Rotation], [
     {
         if (this.Ecn && this.Scn)
         {
-            this.Scn.Entity.GetComponent(224).GetInteractionMainActor().RemoveActorProjection();
+            this.Scn.Entity.GetComponent(226).GetInteractionMainActor().RemoveActorProjection();
             var t = this.Ncn(this.Ecn; this.Scn; this.ycn);
             for (const i of t)
             {
@@ -525,7 +525,7 @@ i.GetKey()], ["Direction", t.Direction.toString(2)], ["Rotation", t.Rotation], [
         r = Protocol_1.Aki.Protocol.Gks.create();
         n = Protocol_1.Aki.Protocol.D2s.create();
         a = t.Entity;
-        c = a.GetComponent(224);
+        c = a.GetComponent(226);
         _ = c.ActorLocationProxy;
         c = c.ActorRotationProxy;
         h.N5n = i.Row;
@@ -543,7 +543,7 @@ i.GetKey()], ["Direction", t.Direction.toString(2)], ["Rotation", t.Rotation], [
         e.O5n = MathUtils_1.MathUtils.NumberToLong(a.GetComponent(0).GetCreatureDataId());
         e.H5n = s ? 1 : 0;
         e.k5n = h;
-        e.sKn = o, Net_1.Net.Call(23598, e; t =>
+        e.sKn = o, Net_1.Net.Call(18028, e; t =>
         {
             switch (t.G9n)
             {
@@ -551,14 +551,14 @@ i.GetKey()], ["Direction", t.Direction.toString(2)], ["Rotation", t.Rotation], [
                 case Protocol_1.Aki.Protocol.Q4n.Proto_ErrPlaceFailOfAlreadyOnBoard:
                     break;
                 default:
-                    ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.G9n, 22601)
+                    ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.G9n, 29217)
             }
         })
     }
     EDe()
     {
         var t = Protocol_1.Aki.Protocol.izn.create();
-        t.j5n = MathUtils_1.MathUtils.NumberToLong(this.EIe.GetCreatureDataId()), Net_1.Net.Call(22677, t; t =>
+        t.j5n = MathUtils_1.MathUtils.NumberToLong(this.EIe.GetCreatureDataId()), Net_1.Net.Call(28560, t; t =>
         {
             t.G9n === Protocol_1.Aki.Protocol.Q4n.KRs ? this.OnFinish() : t.G9n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrBoardNotActiveAllGrid && (this.Hfc = !0);
             this.Config.CompleteCondition.Type === IComponent_1.EJigsawCompleteCondition.ActivateRenjuPiece && this.LGa()
@@ -670,7 +670,7 @@ i.GetKey()], ["Direction", t.Direction.toString(2)], ["Rotation", t.Rotation], [
         r = Protocol_1.Aki.Protocol.Gks.create();
         n = Protocol_1.Aki.Protocol.D2s.create();
         a = s.Entity;
-        c = a.GetComponent(224);
+        c = a.GetComponent(226);
         _ = c.ActorLocationProxy;
         c = c.ActorRotationProxy;
         h.N5n = t.Row;
@@ -688,7 +688,7 @@ i.GetKey()], ["Direction", t.Direction.toString(2)], ["Rotation", t.Rotation], [
         e.O5n = MathUtils_1.MathUtils.NumberToLong(a.GetComponent(0).GetCreatureDataId());
         e.k5n = h;
         e.sKn = o;
-        this.Config?.CompleteCondition.Type === IComponent_1.EJigsawCompleteCondition.ActivateRenjuPiece && (this.vFl = i; this.fFl = !0), Net_1.Net.Call(26801, e; t =>
+        this.Config?.CompleteCondition.Type === IComponent_1.EJigsawCompleteCondition.ActivateRenjuPiece && (this.vFl = i; this.fFl = !0), Net_1.Net.Call(26979, e; t =>
         {
             switch (t.G9n)
             {
@@ -698,10 +698,10 @@ i.GetKey()], ["Direction", t.Direction.toString(2)], ["Rotation", t.Rotation], [
                 case Protocol_1.Aki.Protocol.Q4n.Proto_ErrInvalidGridPos:
                     break;
                 default:
-                    ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.G9n, 29380)
+                    ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.G9n, 22744)
             }
             var i;
-            this.Config?.CompleteCondition.Type === IComponent_1.EJigsawCompleteCondition.ActivateRenjuPiece && (t.G9n === Protocol_1.Aki.Protocol.Q4n.KRs ? this.SFl && this.MFl() : this.vFl && (this.fGa(s; this.vFl, !1, !1); i = s.Entity.GetComponent(297)) && i.SetTicTacToePieceLocation(this.vFl; this.oGa); this.vFl = void 0)
+            this.Config?.CompleteCondition.Type === IComponent_1.EJigsawCompleteCondition.ActivateRenjuPiece && (t.G9n === Protocol_1.Aki.Protocol.Q4n.KRs ? this.SFl && this.MFl() : this.vFl && (this.fGa(s; this.vFl, !1, !1); i = s.Entity.GetComponent(299)) && i.SetTicTacToePieceLocation(this.vFl; this.oGa); this.vFl = void 0)
         })
     }
     OnBoardCanMovePlacementNotify(t)
@@ -872,7 +872,7 @@ i.GetKey()], ["Direction", t.Direction.toString(2)], ["Rotation", t.Rotation], [
             n = Math.floor(l / i);
             a = this.pGa;
             n = (a.SetValue(n, r); a.GetKey());
-            this.Mcn.has(n) && (r = this.Mcn.get(n)) && (a = r.Entity?.GetComponent(297)) && (this.iwl.add(a); this.mJl) && a.OnTicTacToePieceMovingChange(this.twl)
+            this.Mcn.has(n) && (r = this.Mcn.get(n)) && (a = r.Entity?.GetComponent(299)) && (this.iwl.add(a); this.mJl) && a.OnTicTacToePieceMovingChange(this.twl)
         }
     }
     TGa()
@@ -929,7 +929,7 @@ i.GetKey()], ["Direction", t.Direction.toString(2)], ["Rotation", t.Rotation], [
     {
         var t;
         this.b5a();
-        this.vAl ? this.vAl() : ((t = new Protocol_1.Aki.Protocol.Mv_).F4n = MathUtils_1.MathUtils.NumberToLong(this.EIe.GetCreatureDataId()), Net_1.Net.Call(25656, t; t =>
+        this.vAl ? this.vAl() : ((t = new Protocol_1.Aki.Protocol.Mv_).F4n = MathUtils_1.MathUtils.NumberToLong(this.EIe.GetCreatureDataId()), Net_1.Net.Call(18088, t; t =>
         {
             Log_1.Log.CheckInfo() && Log_1.Log.Info("Level", 37, "OnWaitInitPiecesComplete RenjuExitMatchedActionResponse", ["ErrorCode", t.G9n])
         }))
@@ -937,7 +937,7 @@ i.GetKey()], ["Direction", t.Direction.toString(2)], ["Rotation", t.Rotation], [
     ResetTicTacToeGame()
     {
         var t, i;
-        this._Ga && (!this._Ga.IsFinish || this.Hfc) && (this.Hfc = !1; this.fFl = !1; this.vFl = void 0; this.w1h = void 0; this.wkl = !1; this.ewl = !1; t = this.EIe?.GetCreatureDataId()) && ((i = Protocol_1.Aki.Protocol.mf_.create()).F4n = t, Net_1.Net.Call(16999, i; t =>
+        this._Ga && (!this._Ga.IsFinish || this.Hfc) && (this.Hfc = !1; this.fFl = !1; this.vFl = void 0; this.w1h = void 0; this.wkl = !1; this.ewl = !1; t = this.EIe?.GetCreatureDataId()) && ((i = Protocol_1.Aki.Protocol.mf_.create()).F4n = t, Net_1.Net.Call(28905, i; t =>
         {
             if (t?.G9n === Protocol_1.Aki.Protocol.Q4n.KRs)
             {
@@ -956,7 +956,7 @@ i.GetKey()], ["Direction", t.Direction.toString(2)], ["Rotation", t.Rotation], [
                     {
                         var h;
                         o = n.EntityId;
-                        i.has(o) && (h = new JigsawIndex(n.Index.RowIndex, n.Index.ColumnIndex); o = i.get(o); this.Mcn.set(h.GetKey(), o); this.fGa(o, h, !1, !1); o = o.Entity.GetComponent(297)) && o.SetTicTacToePieceLocation(h; this.oGa)
+                        i.has(o) && (h = new JigsawIndex(n.Index.RowIndex, n.Index.ColumnIndex); o = i.get(o); this.Mcn.set(h.GetKey(), o); this.fGa(o, h, !1, !1); o = o.Entity.GetComponent(299)) && o.SetTicTacToePieceLocation(h; this.oGa)
                     }
                     this._Ga.ResetGame()
                 }
@@ -1012,7 +1012,7 @@ this.EIe?.GetPbDataId()])
         {
             var t, i, e;
             h = ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(n);
-            h && (t = EntitySystem_1.EntitySystem.GetComponent(h.Id, 296)) && (i = EntitySystem_1.EntitySystem.GetComponent(h.Id, 224); h = EntitySystem_1.EntitySystem.GetComponent(h.Id, 156)) && (h = h.PutDownIndex; e = this.Config.JigsawConfig.Column; e = h.Row * e + h.Col; this._Ga?.CheckIsPlayerPiece(e)) && (h = i?.GetInteractionMainActor()) && (this.EGa.set(h, t), s.push(h))
+            h && (t = EntitySystem_1.EntitySystem.GetComponent(h.Id, 298)) && (i = EntitySystem_1.EntitySystem.GetComponent(h.Id, 226); h = EntitySystem_1.EntitySystem.GetComponent(h.Id, 156)) && (h = h.PutDownIndex; e = this.Config.JigsawConfig.Column; e = h.Row * e + h.Col; this._Ga?.CheckIsPlayerPiece(e)) && (h = i?.GetInteractionMainActor()) && (this.EGa.set(h, t), s.push(h))
         }
         for (let i = 0; i < this.Config.JigsawConfig.Row; i++)
             for (let t = 0; t < this.Config.JigsawConfig.Column; t++)
@@ -1026,7 +1026,7 @@ this.EIe?.GetPbDataId()])
     ClearLevelPickSelect()
     {
         var t;
-        this.w1h && (this.w1h.OnSelectEnd(), (t = this.w1h.Entity.GetComponent(297)) && t.OnTicTacToePieceSelect(!1, !0); this.w1h = void 0);
+        this.w1h && (this.w1h.OnSelectEnd(), (t = this.w1h.Entity.GetComponent(299)) && t.OnTicTacToePieceSelect(!1, !0); this.w1h = void 0);
         this.twl = !1
     }
     LevelPickSelectUndefined()
@@ -1064,7 +1064,7 @@ this.EIe?.GetPbDataId()])
                 {
                     this.ClearLevelPickSelect(), i.OnSelect();
                     this.w1h = i;
-                    var s = this.w1h.Entity.GetComponent(297);
+                    var s = this.w1h.Entity.GetComponent(299);
                     s && s.OnTicTacToePieceSelect(!0, !1);
                     for (const e of this.iwl) e !== s && e.OnTicTacToePieceSelect(!1, !1)
                 }

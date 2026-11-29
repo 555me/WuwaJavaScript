@@ -228,17 +228,17 @@ class GiantConfig
     }
     static GetNodeInitAttitudeText()
     {
-        var t = GiantConfig.cdS(GiantConfig.Setting?.TextKeyGiantTotalNodeAttitude0);
+        var t = GiantConfig.zfS(GiantConfig.Setting?.TextKeyGiantTotalNodeAttitude0);
         return StringUtils_1.StringUtils.IsEmpty(t) ? "" : GiantConfig.ResolveLocalTextOrKey(t)
     }
     static GetNodeInitAssistText()
     {
-        var t = GiantConfig.cdS(GiantConfig.Setting?.TextKeyGiantTotalNodeAssist0);
+        var t = GiantConfig.zfS(GiantConfig.Setting?.TextKeyGiantTotalNodeAssist0);
         return StringUtils_1.StringUtils.IsEmpty(t) ? "" : GiantConfig.ResolveLocalTextOrKey(t)
     }
     static GetNodeAttitudeTipsTextByStage(t)
     {
-        t = GiantConfig.cdS(GiantConfig.Setting?.TipsKeyGiantNodeAttitudeByStage?.Get(t));
+        t = GiantConfig.zfS(GiantConfig.Setting?.TipsKeyGiantNodeAttitudeByStage?.Get(t));
         return StringUtils_1.StringUtils.IsEmpty(t) ? "" : GiantConfig.ResolveLocalTextOrKey(t)
     }
     static GetTotalNodeGoals()
@@ -261,67 +261,67 @@ class GiantConfig
     {
         return MapMarkByMarkId_1.configMapMarkByMarkId.GetConfig(t)?.ObjectType ?? 0
     }
-    static ysS()
+    static OlS()
     {
         return GiantEntrustAll_1.configGiantEntrustAll.GetConfigList()?.[0]
     }
     static GetCommissionQuestId()
     {
-        return GiantConfig.ysS()?.QuestId ?? 0
+        return GiantConfig.OlS()?.QuestId ?? 0
     }
     static GetCommissionUnlockConditionGroupId()
     {
-        return GiantConfig.ysS()?.UnlockCondition ?? 0
+        return GiantConfig.OlS()?.UnlockCondition ?? 0
     }
     static GetCommissionRewardItemId()
     {
-        return GiantConfig.ysS()?.ItemId ?? 0
+        return GiantConfig.OlS()?.ItemId ?? 0
     }
     static GetCommissionRewardItemId2()
     {
-        return GiantConfig.ysS()?.ItemId2 ?? 0
+        return GiantConfig.OlS()?.ItemId2 ?? 0
     }
     static GetCommissionProgressText()
     {
         var t;
-        i = GiantConfig.ysS();
+        i = GiantConfig.OlS();
         return void 0 === i || StringUtils_1.StringUtils.IsEmpty(i.EntrustDesc) ? "" : (t = GiantConfig.ResolveLocalTextOrKey(i.EntrustDesc), StringUtils_1.StringUtils.Format(t, i.AddValue.toString()))
     }
-    static cdS(t)
+    static zfS(t)
     {
         return void 0 === t || (t = t.toString(), StringUtils_1.StringUtils.IsNothing(t)) || "None" === t ? "" : t
     }
     static GetTipsKeyPreMainlineWholeLock()
     {
-        return GiantConfig.cdS(GiantConfig.Setting?.TipsKeyPreMainlineWholeLock)
+        return GiantConfig.zfS(GiantConfig.Setting?.TipsKeyPreMainlineWholeLock)
     }
     static GetTipsKeyHighQualityLock()
     {
-        return GiantConfig.cdS(GiantConfig.Setting?.TipsKeyHighQualityLock)
+        return GiantConfig.zfS(GiantConfig.Setting?.TipsKeyHighQualityLock)
     }
     static GetTipsKeyNoDeliverableItem()
     {
-        return GiantConfig.cdS(GiantConfig.Setting?.TipsKeyNoDeliverableItem)
+        return GiantConfig.zfS(GiantConfig.Setting?.TipsKeyNoDeliverableItem)
     }
     static GetTipsKeyEcoMaxLevel()
     {
-        return GiantConfig.cdS(GiantConfig.Setting?.TipsKeyEcoMaxLevel)
+        return GiantConfig.zfS(GiantConfig.Setting?.TipsKeyEcoMaxLevel)
     }
     static GetTipsKeyNodeLockedInteract()
     {
-        return GiantConfig.cdS(GiantConfig.Setting?.TipsKeyNodeLockedInteract)
+        return GiantConfig.zfS(GiantConfig.Setting?.TipsKeyNodeLockedInteract)
     }
     static GetTipsKeyNodePendingActivate()
     {
-        return GiantConfig.cdS(GiantConfig.Setting?.TipsKeyNodePendingActivate)
+        return GiantConfig.zfS(GiantConfig.Setting?.TipsKeyNodePendingActivate)
     }
     static GetTextKeyRewardTitleUpgrade()
     {
-        return GiantConfig.cdS(GiantConfig.Setting?.TextKeyRewardTitleUpgrade)
+        return GiantConfig.zfS(GiantConfig.Setting?.TextKeyRewardTitleUpgrade)
     }
     static GetTextKeyRewardTitleOffering()
     {
-        return GiantConfig.cdS(GiantConfig.Setting?.TextKeyRewardTitleOffering)
+        return GiantConfig.zfS(GiantConfig.Setting?.TextKeyRewardTitleOffering)
     }
     static GetRewardTitleOfferingText(t)
     {
@@ -331,27 +331,27 @@ class GiantConfig
     }
     static GetTextKeyTraitTitleUpgrade()
     {
-        return GiantConfig.cdS(GiantConfig.Setting?.TextKeyTraitTitleUpgrade)
+        return GiantConfig.zfS(GiantConfig.Setting?.TextKeyTraitTitleUpgrade)
     }
     static GetTextKeyTraitTitleMax()
     {
-        return GiantConfig.cdS(GiantConfig.Setting?.TextKeyTraitTitleMax)
+        return GiantConfig.zfS(GiantConfig.Setting?.TextKeyTraitTitleMax)
     }
     static GetTextKeyGoBtnNormal()
     {
-        return GiantConfig.cdS(GiantConfig.Setting?.TextKeyGoBtnNormal)
+        return GiantConfig.zfS(GiantConfig.Setting?.TextKeyGoBtnNormal)
     }
     static GetTextKeyGoBtnActive()
     {
-        return GiantConfig.cdS(GiantConfig.Setting?.TextKeyGoBtnActive)
+        return GiantConfig.zfS(GiantConfig.Setting?.TextKeyGoBtnActive)
     }
     static GetTextKeyCollectAutoSelect()
     {
-        return GiantConfig.cdS(GiantConfig.Setting?.TextKeyCollectAutoSelect)
+        return GiantConfig.zfS(GiantConfig.Setting?.TextKeyCollectAutoSelect)
     }
     static GetTextKeyCollectClearSelect()
     {
-        return GiantConfig.cdS(GiantConfig.Setting?.TextKeyCollectClearSelect)
+        return GiantConfig.zfS(GiantConfig.Setting?.TextKeyCollectClearSelect)
     }
 }(exports.GiantConfig = GiantConfig).kKm = void 0;
 //# sourceMappingURL=GiantConfig.js.map

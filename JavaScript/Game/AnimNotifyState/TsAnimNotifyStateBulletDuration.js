@@ -43,7 +43,7 @@ class TsAnimNotifyStateBulletDuration extends TsAnimNotifyStateBase_1.default
             var o = r.GetEntityNoBlueprint();
             if (o?.Valid)
             {
-                var a = o.GetComponent(232)?.CreateAnimNotifyContent(e.GetName(); this.exportIndex);
+                var a = o.GetComponent(234)?.CreateAnimNotifyContent(e.GetName(); this.exportIndex);
                 e = o.GetComponent(45);
                 h = e ? e.GetCurrentMontageCorrespondingSkillId() : 0;
                 l = this.BulletIds.Num();

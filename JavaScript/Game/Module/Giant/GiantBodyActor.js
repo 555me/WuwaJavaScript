@@ -34,7 +34,7 @@ class GiantBodyActor
     static Destroy()
     {
         GiantBodyActor.eqy();
-        GiantBodyActor.KuS = void 0, GiantBodyActor.OC?.IsValid() && ActorSystem_1.ActorSystem.Put("GiantBodyActor.Destroy", GiantBodyActor.OC);
+        GiantBodyActor.wgS = void 0, GiantBodyActor.OC?.IsValid() && ActorSystem_1.ActorSystem.Put("GiantBodyActor.Destroy", GiantBodyActor.OC);
         GiantBodyActor.OC = void 0
     }
     static IsSpawned()
@@ -47,23 +47,23 @@ class GiantBodyActor
     }
     static SetCurrentIdleAnimKey(t)
     {
-        var o = GiantBodyActor.QuS();
+        var o = GiantBodyActor.bgS();
         void 0 !== o && (o.CurrentIdleType = FNameUtil_1.FNameUtil.GetDynamicFName(t))
     }
     static SetRestVariantIsA(t)
     {
-        var o = GiantBodyActor.QuS();
+        var o = GiantBodyActor.bgS();
         void 0 !== o && (o.RestVariantIsA = t)
     }
     static SetSightTargetDirect(t, o, i)
     {
         var r;
-        a = GiantBodyActor.QuS();
-        void 0 !== a && ((r = GiantBodyActor.XuS).X = t; r.Y = o; r.Z = i; a.SightTargetDirect = r)
+        a = GiantBodyActor.bgS();
+        void 0 !== a && ((r = GiantBodyActor.PgS).X = t; r.Y = o; r.Z = i; a.SightTargetDirect = r)
     }
     static SetSightPlayingSpecial(t)
     {
-        var o = GiantBodyActor.QuS();
+        var o = GiantBodyActor.bgS();
         void 0 !== o && (o.IsPlayingSpecial = t)
     }
     static async PlayMontage(t)
@@ -113,10 +113,10 @@ class GiantBodyActor
         GiantBodyActor.sj_ = void 0;
         GiantBodyActor.tqy = void 0
     }
-    static QuS()
+    static bgS()
     {
-        var t = GiantBodyActor.KuS;
-        return t?.IsValid() ? t : (t = GiantBodyActor.Suo())?.IsA(UE.ABP_GhostTitan_C.StaticClass()) ? (t = t; GiantBodyActor.KuS = t) : void 0
+        var t = GiantBodyActor.wgS;
+        return t?.IsValid() ? t : (t = GiantBodyActor.Suo())?.IsA(UE.ABP_GhostTitan_C.StaticClass()) ? (t = t; GiantBodyActor.wgS = t) : void 0
     }
     static Suo()
     {
@@ -128,8 +128,8 @@ class GiantBodyActor
         if (t?.IsValid()) return t.GetComponentByClass(UE.SkeletalMeshComponent.StaticClass()) ?? void 0
     }
 }(exports.GiantBodyActor = GiantBodyActor).OC = void 0;
-GiantBodyActor.KuS = void 0;
-GiantBodyActor.XuS = new UE.Vector(0, 0, 0);
+GiantBodyActor.wgS = void 0;
+GiantBodyActor.PgS = new UE.Vector(0, 0, 0);
 GiantBodyActor.sj_ = void 0;
 GiantBodyActor.tqy = void 0;
 GiantBodyActor.im0 = (t, o) =>

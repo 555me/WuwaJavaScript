@@ -147,7 +147,7 @@ this.Entity.Id], ["targetDistanceMeter", t], ["flySpeed", e])
     }
     $A0()
     {
-        return this.Gp0.EntityHandle?.Entity?.GetComponent(224)
+        return this.Gp0.EntityHandle?.Entity?.GetComponent(226)
     }
     JSv(t)
     {

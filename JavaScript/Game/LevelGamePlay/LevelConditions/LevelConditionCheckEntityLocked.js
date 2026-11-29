@@ -16,7 +16,7 @@ class LevelConditionCheckEntityLocked extends LevelGeneralBase_1.LevelConditionB
         {
             var t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(a);
             if (!t?.Valid) return !1;
-            t = t.Entity.GetComponent(218);
+            t = t.Entity.GetComponent(220);
             if (!t) return !1;
             if (t.HasTag(-662723379))
             {

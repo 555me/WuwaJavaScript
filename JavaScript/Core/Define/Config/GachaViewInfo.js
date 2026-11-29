@@ -97,6 +97,10 @@ class GachaViewInfo
     {
         return this.jumpid()
     }
+    get ShopPrefabPath()
+    {
+        return this.shopprefabpath()
+    }
     __init(t, i)
     {
         return this.z7 = t;
@@ -264,6 +268,12 @@ class GachaViewInfo
     {
         var t = this.J7.__offset(this.z7, 44);
         return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    shopprefabpath(t)
+    {
+        var i = this.J7.__offset(this.z7, 46);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
 }
 exports.GachaViewInfo = GachaViewInfo;

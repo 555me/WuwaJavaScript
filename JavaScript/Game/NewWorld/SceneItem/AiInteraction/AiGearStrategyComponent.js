@@ -85,7 +85,7 @@ let AiGearStrategyComponent = AiGearStrategyComponent_1 = class AiGearStrategyCo
     }
     uK_(e)
     {
-        this._K_ = this.Entity.GetComponent(324);
+        this._K_ = this.Entity.GetComponent(326);
         this._K_ && ResourceSystem_1.ResourceSystem.LoadAsync(this.R5a, UE.BP_AIRaceStrategy_C; e =>
         {
             this._K_?.RegisterAiInfo(e; this.cK_)
@@ -114,6 +114,6 @@ let AiGearStrategyComponent = AiGearStrategyComponent_1 = class AiGearStrategyCo
         }
     }
 };
-AiGearStrategyComponent = AiGearStrategyComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(298)], AiGearStrategyComponent);
+AiGearStrategyComponent = AiGearStrategyComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(300)], AiGearStrategyComponent);
 exports.AiGearStrategyComponent = AiGearStrategyComponent;
 //# sourceMappingURL=AiGearStrategyComponent.js.map

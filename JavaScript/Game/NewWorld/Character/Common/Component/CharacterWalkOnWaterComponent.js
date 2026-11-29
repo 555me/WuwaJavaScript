@@ -138,7 +138,7 @@ let CharacterWalkOnWaterComponent = class CharacterWalkOnWaterComponent extends 
     OnStart()
     {
         this.Hte = this.Entity.GetComponent(3);
-        var t = this.Entity.GetComponent(227);
+        var t = this.Entity.GetComponent(229);
         if (!t?.Valid) return !1;
         this.Lie = t;
         t = this.Entity.GetComponent(197);
@@ -189,7 +189,7 @@ let CharacterWalkOnWaterComponent = class CharacterWalkOnWaterComponent extends 
     }
     static get Dependencies()
     {
-        return [3, 197, 227]
+        return [3, 197, 229]
     }
     ewr()
     {

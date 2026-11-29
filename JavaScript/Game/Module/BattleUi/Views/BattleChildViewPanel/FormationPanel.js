@@ -8,6 +8,7 @@ const UE = require("ue");
 Info_1 = require("../../../../../Core/Common/Info");
 Log_1 = require("../../../../../Core/Common/Log");
 Stats_1 = require("../../../../../Core/Common/Stats");
+TimerSystem_1 = require("../../../../../Core/Timer/TimerSystem");
 EventDefine_1 = require("../../../../Common/Event/EventDefine");
 EventSystem_1 = require("../../../../Common/Event/EventSystem");
 ModelManager_1 = require("../../../../Manager/ModelManager");
@@ -27,7 +28,28 @@ class FormationPanel extends BattleChildViewPanel_1.BattleChildViewPanel
         this.Oze = !1;
         this.kze = 0;
         this.Fze = [];
+        this.K6M = [];
         this.$n1 = new FormationHeadIconEnergyBar_1.FormationHeadIconEnergyBar;
+        this.wXe = void 0;
+        this.H6M = (t, e, i) =>
+        {
+            var s = ModelManager_1.ModelManager.CreatureModel.GetEntity(t);
+            ModelManager_1.ModelManager.CreatureModel.GetPlayerId() !== s.Entity.GetComponent(0).GetPlayerId() && (this.K6M.push(
+            {
+                MechaId: t,
+                NewEntityId: e,
+                OldEntityId: i
+            }), void 0 === this.wXe) && (this.wXe = TimerSystem_1.TimerSystem.Next(this.GXe, void 0, "OnMechaChangeDriver delay Refresh formation item"))
+        };
+        this.GXe = t =>
+        {
+            if (this.wXe = void 0, !(this.K6M.length <= 0))
+            {
+                for (const e of this.K6M) this.Q6M(e.MechaId, e.NewEntityId, e.OldEntityId);
+                for (const i of this.Gze) i.RefreshQteActive();
+                this.K6M.length = 0
+            }
+        };
         this.Vze = (t, e) =>
         {
             this.Fze.push([t, e])
@@ -45,7 +67,7 @@ class FormationPanel extends BattleChildViewPanel_1.BattleChildViewPanel
         };
         this.mWe = () =>
         {
-            ModelManager_1.ModelManager.SceneTeamModel.IsSeamlessUpdateTeam || (this.Kze(); this.jmc(); this.Fze.length = 0)
+            ModelManager_1.ModelManager.SceneTeamModel.IsSeamlessUpdateTeam || (this.Kze(); this.jmc(); this.Fze.length = 0; this.K6M.length = 0)
         };
         this.Xze = (t, e, i) =>
         {
@@ -69,9 +91,9 @@ class FormationPanel extends BattleChildViewPanel_1.BattleChildViewPanel
         };
         this.zpe = (t, e) =>
         {
-            var i = this.$ze(e.Id);
-            i && i.ClearData();
-            this.$n1.RemoveEntity(e.Id)
+            var i;
+            s = this.X6M(e.Id);
+            s < 0 || ((i = this.Gze[s])?.ClearData(); this.$n1.RemoveEntity(e.Id), e.Entity.GetComponent(0).IsMecha() && this.Y6M(i, e, s))
         };
         this.eZe = () =>
         {
@@ -99,7 +121,11 @@ class FormationPanel extends BattleChildViewPanel_1.BattleChildViewPanel
         };
         this.rZe = (t, e) =>
         {
-            for (const i of this.Gze) !i || i.IsMyRole || i.RefreshOnlineItem()
+            for (const n of this.Gze)
+            {
+                var i, s;
+                n && (n.IsMyRole || n.RefreshOnlineItem(); n.EntityId === e?.Id) && (i = t.Entity.GetComponent(0); s = e?.Entity.GetComponent(0), !i.IsMecha() && !0 !== s?.IsMecha() || n.Refresh(i.GetPlayerId(); i.GetRoleId(); i.GetSkinId(), ModelManager_1.ModelManager.BattleUiModel.GetRoleData(t.Id)))
+            }
         };
         this.XBo = () =>
         {
@@ -144,7 +170,9 @@ class FormationPanel extends BattleChildViewPanel_1.BattleChildViewPanel
         this.Gze.length = 0;
         this.Gmc?.Destroy();
         this.Gmc = void 0;
-        this.$n1.Destroy(), super.Reset()
+        this.$n1.Destroy();
+        this.K6M.length = 0;
+        this.OXe(), super.Reset()
     }
     OnRegisterComponent()
     {
@@ -225,19 +253,49 @@ this.nZe(i, 2)])
         for (const e of this.Gze)
             if (e.EntityId === t) return e
     }
+    X6M(t)
+    {
+        let e = 0;
+        for (const i of this.Gze)
+        {
+            if (i.EntityId === t) return e;
+            ++e
+        }
+        return -1
+    }
     GetFormationItemList()
     {
         return this.Gze
     }
     AddEvents()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiCurRoleDataChanged; this.Vze), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiCurRoleDataChangedNextTick; this.Hze), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiAllRoleDataChanged; this.mWe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharExecuteMultiQte; this.Xze), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.FormationPanelUIShowRoleHeal; this.Yze), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharOnRoleDead; this.Jze), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFormationPlayLevelUp; this.TQe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RemoveEntity; this.zpe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoleRefreshName; this.eZe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRefreshRoleHp; this.tZe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnConcertoResponseOpen; this.mJe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TextLanguageChange; this.iZe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRefreshPlayerPing; this.oZe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnOtherChangeRole; this.rZe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerChange; this.XBo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshGuest; this.jmc);
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiCurRoleDataChanged; this.Vze), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiCurRoleDataChangedNextTick; this.Hze), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiAllRoleDataChanged; this.mWe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharExecuteMultiQte; this.Xze), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.FormationPanelUIShowRoleHeal; this.Yze), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharOnRoleDead; this.Jze), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFormationPlayLevelUp; this.TQe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RemoveEntity; this.zpe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoleRefreshName; this.eZe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRefreshRoleHp; this.tZe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnConcertoResponseOpen; this.mJe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TextLanguageChange; this.iZe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRefreshPlayerPing; this.oZe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnOtherChangeRole; this.rZe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerChange; this.XBo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshGuest; this.jmc), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMechaChangeDriver; this.H6M);
         2 === this.GetOperationType() && (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiPressMotorcycleCombineButtonChanged; this.Pqf), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiMotorcycleStateChanged; this.Wef))
     }
     RemoveEvents()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiCurRoleDataChanged; this.Vze), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiCurRoleDataChangedNextTick; this.Hze), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiAllRoleDataChanged; this.mWe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharExecuteMultiQte; this.Xze), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.FormationPanelUIShowRoleHeal; this.Yze), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharOnRoleDead; this.Jze), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFormationPlayLevelUp; this.TQe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RemoveEntity; this.zpe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoleRefreshName; this.eZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshRoleHp; this.tZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnConcertoResponseOpen; this.mJe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TextLanguageChange; this.iZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshPlayerPing; this.oZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnOtherChangeRole; this.rZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerChange; this.XBo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshGuest; this.jmc);
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiCurRoleDataChanged; this.Vze), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiCurRoleDataChangedNextTick; this.Hze), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiAllRoleDataChanged; this.mWe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharExecuteMultiQte; this.Xze), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.FormationPanelUIShowRoleHeal; this.Yze), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharOnRoleDead; this.Jze), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFormationPlayLevelUp; this.TQe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RemoveEntity; this.zpe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoleRefreshName; this.eZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshRoleHp; this.tZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnConcertoResponseOpen; this.mJe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TextLanguageChange; this.iZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshPlayerPing; this.oZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnOtherChangeRole; this.rZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerChange; this.XBo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshGuest; this.jmc), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMechaChangeDriver; this.H6M);
         2 === this.GetOperationType() && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiPressMotorcycleCombineButtonChanged; this.Pqf), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiMotorcycleStateChanged; this.Wef))
+    }
+    z6M(t, e)
+    {
+        var i, s;
+        n = this.Gze[t];
+        n && (!0 !== e?.Valid ? n.ResetItem() : (i = e.Entity.GetComponent(0), n.EntityId && this.$n1.RefreshVisible(n.EntityId, !1, n.PrefabIndex), n.Refresh(i.GetPlayerId(); i.GetRoleId(); i.GetSkinId(), ModelManager_1.ModelManager.BattleUiModel.GetRoleData(e.Id)); i = ModelManager_1.ModelManager.BattleUiModel.FormationPanelData?.GetItemData(i.GetPlayerId(); i.GetRoleId()); s = ModelManager_1.ModelManager.BattleUiModel.GetRoleData(e.Id); this.$n1.InitData(t, i, s, t); this.$n1.RefreshVisible(e.Id, !0, n.PrefabIndex)))
+    }
+    Q6M(t, e, i)
+    {
+        var t = ModelManager_1.ModelManager.CreatureModel.GetEntity(t);
+        e = ModelManager_1.ModelManager.CreatureModel.GetEntity(e ?? 0);
+        i = ModelManager_1.ModelManager.CreatureModel.GetEntity(i ?? 0);
+        s = this.X6M(t.Id);
+        e = this.X6M(e?.Id ?? 0);
+        !0 === i?.Valid && this.z6M(s, i);
+        this.z6M(e, t)
+    }
+    OXe()
+    {
+        this.wXe && (TimerSystem_1.TimerSystem.Has(this.wXe) && TimerSystem_1.TimerSystem.Remove(this.wXe); this.wXe = void 0)
     }
     jze(t, e)
     {
@@ -253,6 +311,11 @@ this.nZe(i, 2)])
         h = ModelManager_1.ModelManager.BattleUiModel.GetRoleData(t);
         this.kze = t;
         this.kze && ((i = this.$ze(this.kze)) ? (n ? (s = ModelManager_1.ModelManager.PlayerInfoModel.GetId() ?? 0, i.Refresh(s, n.CreatureRoleId ?? 0, n.CreatureSkinId ?? 0, n); this.$n1.RefreshVisible(e, !1, i.PrefabIndex); this.$n1.RefreshVisible(t, !0, i.PrefabIndex)) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 49, "角色上场时找不到下场角色数据"), i.ResetItem()), n && h && h.GameplayTagComponent.HasTag(-1732116741) && i.ActivateConcertoChangeEffect(h.ElementType, n.ElementType)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 17, "角色上场时找不到之前的头像"))
+    }
+    Y6M(t, e, i)
+    {
+        var s;
+        t && void 0 !== (e = e.Entity.GetComponent(402).GetDriver()) && (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(e)) && (s = e.Entity.GetComponent(0), t.Refresh(s.GetPlayerId(); s.GetRoleId(); s.GetSkinId(), ModelManager_1.ModelManager.BattleUiModel.GetRoleData(e.Id)); t = ModelManager_1.ModelManager.BattleUiModel.FormationPanelData?.GetItemData(s.GetPlayerId(); s.GetRoleId()); s = ModelManager_1.ModelManager.BattleUiModel.GetRoleData(e.Id); this.$n1.InitData(i, t, s, i))
     }
     RefreshOnDelayShow()
     {}

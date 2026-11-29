@@ -103,7 +103,7 @@ let AnimalPerformComponent = AnimalPerformComponent_1 = class AnimalPerformCompo
     }
     HandlePendingDestroy()
     {
-        this.PendingDestroy || this.PlayDeathAnimOnDestroy ? (this.Entity.GetComponent(227).AddTag(-1000614969); this.PlayDeathAnimOnDestroy && this.Entity.GetComponent(189)?.PlayDieAnimation()) : ControllerHolder_1.ControllerHolder.CreatureController.DelayRemoveEntityFinished(this.Entity)
+        this.PendingDestroy || this.PlayDeathAnimOnDestroy ? (this.Entity.GetComponent(229).AddTag(-1000614969); this.PlayDeathAnimOnDestroy && this.Entity.GetComponent(189)?.PlayDieAnimation()) : ControllerHolder_1.ControllerHolder.CreatureController.DelayRemoveEntityFinished(this.Entity)
     }
     OnInitData(t)
     {
@@ -147,7 +147,7 @@ this.Hte.CreatureData.GetPlayerId()])
 this.Hte.CreatureData.GetCreatureDataId()], ["PbDataId";
 this.Hte.CreatureData.GetPbDataId()], ["PlayerId";
 this.Hte.CreatureData.GetPlayerId()]), !1;
-        if (this.jBr.SetSightRange(DEFAULT_SIGHT_RANGE); this.WBr = this.Entity.GetComponent(227), !this.WBr) return Log_1.Log.CheckError() && Log_1.Log.Error("Animal", 30, "[AnimalPerformComponent] 初始化失败 GameplayTag Component Undefined", ["CreatureDataId";
+        if (this.jBr.SetSightRange(DEFAULT_SIGHT_RANGE); this.WBr = this.Entity.GetComponent(229), !this.WBr) return Log_1.Log.CheckError() && Log_1.Log.Error("Animal", 30, "[AnimalPerformComponent] 初始化失败 GameplayTag Component Undefined", ["CreatureDataId";
 this.Hte.CreatureData.GetCreatureDataId()], ["PbDataId";
 this.Hte.CreatureData.GetPbDataId()], ["PlayerId";
 this.Hte.CreatureData.GetPlayerId()]), !1;

@@ -304,7 +304,7 @@ this.Lz]);
     }
     OnStart()
     {
-        if (this.Hte = this.Entity.GetComponent(3); this.Gce = this.Entity.GetComponent(197); this.oRe = this.Entity.GetComponent(196); this.osn = this.Entity.GetComponent(191); this.Nce = this.Entity.GetComponent(71); this.I5r = this.Entity.GetComponent(194); this.cBe = this.Entity.GetComponent(46); this.Lie = this.Entity.GetComponent(227); this.Lz.Reset(); this.lJr.Reset(); this.Lie?.Valid)
+        if (this.Hte = this.Entity.GetComponent(3); this.Gce = this.Entity.GetComponent(197); this.oRe = this.Entity.GetComponent(196); this.osn = this.Entity.GetComponent(191); this.Nce = this.Entity.GetComponent(71); this.I5r = this.Entity.GetComponent(194); this.cBe = this.Entity.GetComponent(46); this.Lie = this.Entity.GetComponent(229); this.Lz.Reset(); this.lJr.Reset(); this.Lie?.Valid)
             for (const i of CharacterSlideComponent_1.I2r) this.Cer.push(this.Lie.ListenForTagAnyCountChanged(i; t =>
             {
                 this.Sri(i, t)
@@ -320,7 +320,7 @@ this.Lz]);
     }
     OnTick(t)
     {
-        !this.Hte?.IsMoveAutonomousProxy || this.I5r.MoveState === CharacterUnifiedStateTypes_1.ECharMoveState.Glide || this.I5r.MoveState === CharacterUnifiedStateTypes_1.ECharMoveState.Soar || this.Gce.IsJump || this.I5r.PositionState !== CharacterUnifiedStateTypes_1.ECharPositionState.Ride && (this.cBe?.CurrentSkill ? this.I5r?.MoveState === CharacterUnifiedStateTypes_1.ECharMoveState.Slide && this.Hte?.Actor.KuroSetMovementMode(
+        !this.Hte?.IsMoveAutonomousProxy || this.I5r.MoveState === CharacterUnifiedStateTypes_1.ECharMoveState.Glide || this.I5r.MoveState === CharacterUnifiedStateTypes_1.ECharMoveState.Soar || this.I5r.MoveState === CharacterUnifiedStateTypes_1.ECharMoveState.Diving || this.Gce.IsJump || this.I5r.PositionState !== CharacterUnifiedStateTypes_1.ECharPositionState.Ride && (this.cBe?.CurrentSkill ? this.I5r?.MoveState === CharacterUnifiedStateTypes_1.ECharMoveState.Slide && this.Hte?.Actor.KuroSetMovementMode(
         {
             Mode: 3,
             Context: "[CharacterSlideComponent.OnTick]"
@@ -496,7 +496,7 @@ this.Lz]);
     {
         var t = Protocol_1.Aki.Protocol.Lm_.create();
         t.H8a = Protocol_1.Aki.Protocol.PR_.Proto_None;
-        t.j8a = Protocol_1.Aki.Protocol.PR_.Proto_Ski, Net_1.Net.Call(23163, t; t =>
+        t.j8a = Protocol_1.Aki.Protocol.PR_.Proto_Ski, Net_1.Net.Call(26408, t; t =>
         {
             t && t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Movement", 51, "请求切换滑雪模式失败"); this.ExitSkiMode(!1))
         })
@@ -505,7 +505,7 @@ this.Lz]);
     {
         var t = Protocol_1.Aki.Protocol.Lm_.create();
         t.H8a = Protocol_1.Aki.Protocol.PR_.Proto_Ski;
-        t.j8a = Protocol_1.Aki.Protocol.PR_.Proto_None, Net_1.Net.Call(23163, t, () =>
+        t.j8a = Protocol_1.Aki.Protocol.PR_.Proto_None, Net_1.Net.Call(26408, t, () =>
         {})
     }
     LKa()

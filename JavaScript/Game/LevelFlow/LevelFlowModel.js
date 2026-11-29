@@ -28,15 +28,14 @@ class LevelFlowModel extends ModelBase_1.ModelBase
         this.Ovg = void 0;
         this.kXd = (e, t) =>
         {
-            if (t)
-                if (e.SectionId !== this.xXd.SectionId) Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 59, "section回调异常");
-                else if (this.xXd.Exit(); this.BXd++; this.BXd < this.TTf.GetCapacity())
+            if (!t) return Macro_1.NOT_SHIPPING_ENVIRONMENT && this.IsDebug ? void 0 : void this.ResetLevelFlow();
+            if (e.SectionId !== this.xXd.SectionId) Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 59, "section回调异常");
+            else if (this.xXd.Exit(); this.BXd++; this.BXd < this.TTf.GetCapacity())
             {
                 const e = this.TTf.GetSection(this.BXd);
                 e && (this.xXd = e; this.OXd(e))
             }
-            else this.wXt(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnLevelFlowFinished);
-            else this.ResetLevelFlow()
+            else this.wXt(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnLevelFlowFinished)
         };
         this.Lrm = (e, t) =>
         {

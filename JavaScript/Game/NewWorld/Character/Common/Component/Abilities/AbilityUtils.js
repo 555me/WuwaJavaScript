@@ -36,12 +36,12 @@ class AbilityUtils
     }
     static ModifyFuLuoLuoSpecialEnergy(t, e)
     {
-        t = t?.GetComponent(294)?.SpecialSkill;
+        t = t?.GetComponent(296)?.SpecialSkill;
         return !!t && t instanceof SpecialSkillFuLuoLuo_1.SpecialSkillFuLuoLuo && (0 === e ? t.RemoveSpecialEnergy() : t.AddSpecialEnergy(e), !0)
     }
     static GetFuLuoLuoSpecialEnergyType(t, e)
     {
-        t = t?.GetComponent(294)?.SpecialSkill;
+        t = t?.GetComponent(296)?.SpecialSkill;
         return t && t instanceof SpecialSkillFuLuoLuo_1.SpecialSkillFuLuoLuo ? t.GetSpecialEnergyType(e) : 0
     }
 }

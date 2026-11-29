@@ -41,30 +41,30 @@ class MonsterGroupPatrolModel extends ModelBase_1.ModelBase
         super(...arguments);
         this.MonsterEntityInfoMap = new Map;
         this.MonsterGroups = new Map;
-        this.qvM = new Map;
+        this.NBM = new Map;
         this.By0 = (t, o) =>
         {
-            let r = this.qvM.get(t);
-            r || (r = new Set; this.qvM.set(t, r)), r.add(o)
+            let r = this.NBM.get(t);
+            r || (r = new Set; this.NBM.set(t, r)), r.add(o)
         };
-        this.kbS = (t, o) =>
+        this.DGS = (t, o) =>
         {
-            var r = this.qvM.get(t);
+            var r = this.NBM.get(t);
             if (r)
             {
                 for (const i of r) GameplayTagUtils_1.GameplayTagUtils.IsChildTag(i, o) && r.delete(i);
-                0 === r.size && this.qvM.delete(t)
+                0 === r.size && this.NBM.delete(t)
             }
         }
     }
     OnInit()
     {
-        return EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnGroupAiSyncTagAdded; this.By0), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnGroupAiSyncTagRemoved; this.kbS), !0
+        return EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnGroupAiSyncTagAdded; this.By0), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnGroupAiSyncTagRemoved; this.DGS), !0
     }
     OnClear()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnGroupAiSyncTagAdded; this.By0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnGroupAiSyncTagRemoved; this.kbS);
-        this.qvM.clear();
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnGroupAiSyncTagAdded; this.By0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnGroupAiSyncTagRemoved; this.DGS);
+        this.NBM.clear();
         for (const t of this.MonsterGroups.values()) t.Clear();
         return this.MonsterEntityInfoMap.clear();
         this.MonsterGroups.clear(), !0
@@ -85,7 +85,7 @@ class MonsterGroupPatrolModel extends ModelBase_1.ModelBase
     }
     GetGroupSyncTagIds(t)
     {
-        return this.qvM.get(t)
+        return this.NBM.get(t)
     }
     GetMonsterInfoByEntityId(t)
     {
@@ -147,7 +147,7 @@ class MonsterPatrolInfo
         this.PbDataId = t;
         this.EntityId = o.Entity.Id;
         this.ActorComp = o;
-        this.GroupAiComp = this.ActorComp.Entity.GetComponent(351);
+        this.GroupAiComp = this.ActorComp.Entity.GetComponent(353);
         this.Group = r
     }
     get GroupPatrolState()
@@ -224,11 +224,11 @@ class MonsterGroupInfo
         this.Htn = 0;
         this.md = void 0;
         this.$ie = void 0;
-        this.rPM = !1;
+        this.T8M = !1;
         this.F2l = !1;
-        this.eLS = DEFAULT_TURN_SPEED;
-        this.tLS = !1;
-        this.iLS = !1;
+        this.ABS = DEFAULT_TURN_SPEED;
+        this.UBS = !1;
+        this.xBS = !1;
         this.EnableEcologyAnimBlueprint = !1;
         this.EcologyAnimBlueprint = void 0;
         this.Q20 = 0;
@@ -237,23 +237,23 @@ class MonsterGroupInfo
         this.V2l = !1;
         this.wKl = !1;
         this.fgn = 0;
-        this.rLS = !1;
-        this.oLS = 0;
-        this.nLS = Vector_1.Vector.Create();
-        this.FvM = Vector_1.Vector.Create();
-        this.NvM = 1;
-        this.sLS = !1;
-        this.aLS = 0;
-        this.hLS = !1;
-        this.lLS = 0;
-        this._LS = Transform_1.Transform.Create();
-        this.uLS = !1;
-        this.cLS = 0;
+        this.BBS = !1;
+        this.kBS = 0;
+        this.GBS = Vector_1.Vector.Create();
+        this.VBM = Vector_1.Vector.Create();
+        this.HBM = 1;
+        this.OBS = !1;
+        this.qBS = 0;
+        this.FBS = !1;
+        this.NBS = 0;
+        this.VBS = Transform_1.Transform.Create();
+        this.HBS = !1;
+        this.jBS = 0;
         this._Dt = t
     }
-    get oPM()
+    get R8M()
     {
-        return this.rPM && !this.F2l
+        return this.T8M && !this.F2l
     }
     get CaptainInfo()
     {
@@ -261,11 +261,11 @@ class MonsterGroupInfo
     }
     Init(t, o)
     {
-        return t.Option.Type !== IComponent_1.EGroupAiMode.Patrol || (this.N2l = t.Option.Leader; this.lLS = t.Option.PlayerPlaceholderEntityId ?? 0; this.tLS = t.Option.FormationBasis === IComponent_1.EGroupAiFormationBasis.Spline; this.iLS = t.Option.IsPreciseFormation ?? !1, void 0 !== t.Option.EcologyGameplayAbp && (this.EnableEcologyAnimBlueprint = !0; this.EcologyAnimBlueprint = t.Option.EcologyGameplayAbp.GameplayType); this.kih(o), !!this.Oih(t.Option.SplineEntityId) && this.H2l())
+        return t.Option.Type !== IComponent_1.EGroupAiMode.Patrol || (this.N2l = t.Option.Leader; this.NBS = t.Option.PlayerPlaceholderEntityId ?? 0; this.UBS = t.Option.FormationBasis === IComponent_1.EGroupAiFormationBasis.Spline; this.xBS = t.Option.IsPreciseFormation ?? !1, void 0 !== t.Option.EcologyGameplayAbp && (this.EnableEcologyAnimBlueprint = !0; this.EcologyAnimBlueprint = t.Option.EcologyGameplayAbp.GameplayType); this.kih(o), !!this.Oih(t.Option.SplineEntityId) && this.H2l())
     }
     H2l(t = !1)
     {
-        if (this.sLS = !1, t && this.GroupInfo.has(this.wih) && !!this.CaptainInfo?.ActorComp?.Valid)
+        if (this.OBS = !1, t && this.GroupInfo.has(this.wih) && !!this.CaptainInfo?.ActorComp?.Valid)
         {
             for (const o of this.GroupInfo) o[1].IsCaptain = !1, o[1].ResetRelativeLocation();
             this.GroupInfo.get(this.wih).SetIsCaptain("暂时固定队长")
@@ -275,7 +275,7 @@ class MonsterGroupInfo
             if (!this.CheckMonsterValid() || 0 === this.GroupInfo.size) return !1;
             if (!this.W2l()) return !1
         }
-        return this.Q2l() ? (this.dLS(); this.Y20(), !!this.K2l() || (Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 43, "[GroupAi.Patrol] UpdatePauseLocation 队长分支失败，放弃本次UpdateGroupInfo，等待下次重试", ["GroupId";
+        return this.Q2l() ? (this.$BS(); this.Y20(), !!this.K2l() || (Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 43, "[GroupAi.Patrol] UpdatePauseLocation 队长分支失败，放弃本次UpdateGroupInfo，等待下次重试", ["GroupId";
 this._Dt], ["CaptainId";
 this.wih], ["CaptainPbDataId";
 this.CaptainInfo?.PbDataId]), !1)) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 43, "[GroupAi.Patrol] 队长ActorComp未就绪，放弃本次UpdateGroupInfo，等待下次重试", ["GroupId";
@@ -289,20 +289,20 @@ this.CaptainInfo?.PbDataId]), !1)
         this.GroupInfo.clear();
         this.$ie = void 0;
         this.md = void 0;
-        this.eLS = DEFAULT_TURN_SPEED;
+        this.ABS = DEFAULT_TURN_SPEED;
         this.fgn = 0;
-        this.rLS = !1;
-        this.sLS = !1;
-        this.cLS = 0;
-        this.lLS = 0;
-        this.uLS = !1;
-        this._LS.Reset()
+        this.BBS = !1;
+        this.OBS = !1;
+        this.jBS = 0;
+        this.NBS = 0;
+        this.HBS = !1;
+        this.VBS.Reset()
     }
     RemoveMemberByEntityId(t)
     {
         var o;
         r = this.GroupInfo.get(t);
-        return !!r && (o = r.IsCaptain || this.wih === t; this.y8M(r), r.GroupAiComp?.StopGroupPatrolMovement(r.GroupPatrolRole, 1; this.Htn, exports.MONSTER_GROUP_PATROL_KEY, "MonsterGroupInfo.RemoveMemberByEntityId"); this.GroupInfo.delete(t); this.OnMemberRemoved?.(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "[GroupAi.Patrol] RemoveMemberByEntityId", ["GroupId";
+        return !!r && (o = r.IsCaptain || this.wih === t; this.toE(r), r.GroupAiComp?.StopGroupPatrolMovement(r.GroupPatrolRole, 1; this.Htn, exports.MONSTER_GROUP_PATROL_KEY, "MonsterGroupInfo.RemoveMemberByEntityId"); this.GroupInfo.delete(t); this.OnMemberRemoved?.(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "[GroupAi.Patrol] RemoveMemberByEntityId", ["GroupId";
 this._Dt], ["RemovedEntityId", t], ["RemovedPbDataId", r.PbDataId], ["WasCaptain", o], ["RemainCount";
 this.GroupInfo.size]); 0 === this.GroupInfo.size ? this.wih = -1 : o && (this.wih = -1; this.H2l(!1) || Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 43, "[GroupAi.Patrol] RemoveMemberByEntityId 队长销毁后 UpdateGroupInfo 失败，等待下一帧重试", ["GroupId";
 this._Dt], ["RemainCount";
@@ -351,19 +351,19 @@ this.Uzp()], ["MixedDurationMs", t - this.Q20]); this.CheckMonsterValid(); this.
         for (const o of this.GroupInfo)
         {
             var t = o[1];
-            if (t.GroupAiComp?.IsGroupPatrolMemberMoving(t.GroupPatrolRole; this.iLS; 1 === t.GroupPatrolState)) return !0
+            if (t.GroupAiComp?.IsGroupPatrolMemberMoving(t.GroupPatrolRole; this.xBS; 1 === t.GroupPatrolState)) return !0
         }
         return !1
     }
     ReadyToStartPatrol()
     {
-        this.S8M();
+        this.ioE();
         var t = !this.HasMonsterInState(0);
         for (const i of this.GroupInfo)
         {
             var o;
             r = i[1];
-            r.IsCaptain ? (o = r.GroupAiComp?.PrepareGroupPatrolCaptain(this.Htn, exports.MONSTER_GROUP_PATROL_KEY), t && this.CheckMonsterActive() && o && (r.GroupPatrolState = 2)) : 1 !== r.GroupPatrolState || this.iLS || this.NAl(r)
+            r.IsCaptain ? (o = r.GroupAiComp?.PrepareGroupPatrolCaptain(this.Htn, exports.MONSTER_GROUP_PATROL_KEY), t && this.CheckMonsterActive() && o && (r.GroupPatrolState = 2)) : 1 !== r.GroupPatrolState || this.xBS || this.NAl(r)
         }
     }
     PausePatrol()
@@ -392,7 +392,7 @@ this.Uzp()], ["MixedDurationMs", t - this.Q20]); this.CheckMonsterValid(); this.
         for (const i of this.GroupInfo)
         {
             var r = i[1];
-            r.IsCaptain ? this.FAl(r) : this.iLS || r.GroupAiComp?.UpdateGroupPatrolNavigation(r.GetPatrolTargetPosition, t, o; this.eLS, "MonsterGroupInfo.CheckMonsterMoveSpeed")
+            r.IsCaptain ? this.FAl(r) : this.xBS || r.GroupAiComp?.UpdateGroupPatrolNavigation(r.GetPatrolTargetPosition, t, o; this.ABS, "MonsterGroupInfo.CheckMonsterMoveSpeed")
         }
     }
     kih(t)
@@ -408,7 +408,7 @@ this.Uzp()], ["MixedDurationMs", t - this.Q20]); this.CheckMonsterValid(); this.
     {
         var o, r;
         i = ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(t);
-        return i ? (o = (0, IComponent_1.getComponent)(i.ComponentsData, "SplineComponent")) && o.Option.Points ? o.Option.Points.length < 2 ? (Log_1.Log.CheckError() && Log_1.Log.Error("AI", 43, "[GroupAi.Patrol] 群组巡逻样条点数量小于2", ["SplineEntityId", t]), !1) : ((r = new SplineCurve_1.SplineCurve(REPARAM_STEPS)).InitPoints(o.Option.Points), i.Transform && r.SetSplineTransform(i.Transform, !1); this.Htn = t; this.md = r; this.$ie = o; this.eLS = (o.Option.Type === IComponent_1.ESplineType.Patrol ? o.Option.TurnSpeed : void 0) ?? DEFAULT_TURN_SPEED; this.fgn = r.GetSplineLength(); this.rLS = this.tLS && this.mLS(r); o.Option.Type === IComponent_1.ESplineType.Patrol && o.Option.CycleOption?.Type === IComponent_1.EPatrolCycleMode.Loop && (this.rPM = !0; this.F2l = o.Option.CycleOption.IsCircle), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("AI", 43, "[GroupAi.Patrol] 无法找到样条组件配置", ["SplineEntityId", t]), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("AI", 43, "[GroupAi.Patrol] 无法找到SplineEntityData", ["SplineEntityId", t]), !1)
+        return i ? (o = (0, IComponent_1.getComponent)(i.ComponentsData, "SplineComponent")) && o.Option.Points ? o.Option.Points.length < 2 ? (Log_1.Log.CheckError() && Log_1.Log.Error("AI", 43, "[GroupAi.Patrol] 群组巡逻样条点数量小于2", ["SplineEntityId", t]), !1) : ((r = new SplineCurve_1.SplineCurve(REPARAM_STEPS)).InitPoints(o.Option.Points), i.Transform && r.SetSplineTransform(i.Transform, !1); this.Htn = t; this.md = r; this.$ie = o; this.ABS = (o.Option.Type === IComponent_1.ESplineType.Patrol ? o.Option.TurnSpeed : void 0) ?? DEFAULT_TURN_SPEED; this.fgn = r.GetSplineLength(); this.BBS = this.UBS && this.WBS(r); o.Option.Type === IComponent_1.ESplineType.Patrol && o.Option.CycleOption?.Type === IComponent_1.EPatrolCycleMode.Loop && (this.T8M = !0; this.F2l = o.Option.CycleOption.IsCircle), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("AI", 43, "[GroupAi.Patrol] 无法找到样条组件配置", ["SplineEntityId", t]), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("AI", 43, "[GroupAi.Patrol] 无法找到SplineEntityData", ["SplineEntityId", t]), !1)
     }
     W2l()
     {
@@ -502,7 +502,7 @@ this.Uzp()], ["MixedDurationMs", t - this.Q20]); this.CheckMonsterValid(); this.
     GetTargetPosition(t)
     {
         var o = this.CaptainInfo?.ActorComp;
-        return o?.Valid ? this.Z20(o, t) : (this.hLS = !1, t.PauseLocation)
+        return o?.Valid ? this.Z20(o, t) : (this.FBS = !1, t.PauseLocation)
     }
     FAl(t)
     {
@@ -513,15 +513,15 @@ this.Uzp()], ["MixedDurationMs", t - this.Q20]); this.CheckMonsterValid(); this.
             StartMode: 2,
             ReturnFalseWhenNavigationFailed: !1,
             NoRequestServer: !0,
-            TurnSpeed: this.eLS,
+            TurnSpeed: this.ABS,
             OnArrivePointHandle: t =>
             {
                 var o = this.md.GetSplinePointsNum() - 1;
                 this.O2l = t;
                 this.F2l && this.O2l % o == 0 && (this.VAl(this.O2l); t = r.IsGroupPatrolPositiveDirection(); this.DKl(t));
-                this.M8M(this.O2l);
-                this.E8M();
-                this.gLS()
+                this.roE(this.O2l);
+                this.ooE();
+                this.KBS()
             },
             OnPatrolEndHandle: () =>
             {
@@ -539,12 +539,12 @@ this.Uzp()], ["MixedDurationMs", t - this.Q20]); this.CheckMonsterValid(); this.
         {
             var t;
             o = r[1];
-            o.IsCaptain || this.iLS && 1 !== o.GroupPatrolState && 2 !== o.GroupPatrolState || (t = this.iLS ? this.GetTargetPosition(o) : void 0, o.GroupAiComp?.OnGroupPatrolCaptainReset(this.iLS, t))
+            o.IsCaptain || this.xBS && 1 !== o.GroupPatrolState && 2 !== o.GroupPatrolState || (t = this.xBS ? this.GetTargetPosition(o) : void 0, o.GroupAiComp?.OnGroupPatrolCaptainReset(this.xBS, t))
         }
     }
-    E8M()
+    ooE()
     {
-        if (this.iLS)
+        if (this.xBS)
             for (const i of this.GroupInfo)
             {
                 var t, o;
@@ -552,19 +552,19 @@ this.Uzp()], ["MixedDurationMs", t - this.Q20]); this.CheckMonsterValid(); this.
                 r.IsCaptain || 1 !== r.GroupPatrolState && 2 !== r.GroupPatrolState || (t = r.ActorComp; o = r.GroupAiComp, t?.Valid && o && (r = this.GetTargetPosition(r), Vector_1.Vector.Dist2D(r, t.ActorLocationProxy) <= FOLLOW_POINT_CORRECTION_DISTANCE || o.OnGroupPatrolCaptainArrivePoint(r)))
             }
     }
-    fLS()
+    QBS()
     {
         var t = this.EcologyAnimBlueprint;
         if (this.EnableEcologyAnimBlueprint && void 0 !== t)
             for (const o of this.GroupInfo) o[1].GroupAiComp?.StartGroupPatrolEcologyAnimBlueprint(t)
     }
-    CLS()
+    XBS()
     {
         for (const t of this.GroupInfo) t[1].GroupAiComp?.StopGroupPatrolEcologyAnimBlueprint()
     }
-    S8M()
+    ioE()
     {
-        if (this.iLS)
+        if (this.xBS)
             for (const n of this.GroupInfo)
             {
                 var t = n[1];
@@ -597,7 +597,7 @@ this.Uzp()], ["MixedDurationMs", t - this.Q20]); this.CheckMonsterValid(); this.
                 }
             }
     }
-    I8M()
+    noE()
     {
         for (const s of this.GroupInfo)
         {
@@ -614,7 +614,7 @@ this.Uzp()], ["MixedDurationMs", t - this.Q20]); this.CheckMonsterValid(); this.
             t.PatrolMoveIgnoreEntityIds.clear()
         }
     }
-    y8M(t)
+    toE(t)
     {
         var o = t.ActorComp?.Actor;
         r = o?.CapsuleComponent;
@@ -636,26 +636,26 @@ this.Uzp()], ["MixedDurationMs", t - this.Q20]); this.CheckMonsterValid(); this.
     UKl(t)
     {
         var o, r;
-        this.xKl || (this.xKl = !0; this.S8M(); this.fLS(); o = ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(this._Dt), (r = Protocol_1.Aki.Protocol.Kes.create()).F4n = MathUtils_1.MathUtils.NumberToLong(o); r.V4n = t, Net_1.Net.Call(26715, r, () =>
+        this.xKl || (this.xKl = !0; this.ioE(); this.QBS(); o = ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(this._Dt), (r = Protocol_1.Aki.Protocol.Kes.create()).F4n = MathUtils_1.MathUtils.NumberToLong(o); r.V4n = t, Net_1.Net.Call(22072, r, () =>
         {}), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "[GroupAi.Patrol] 开始群组巡逻，通知服务器", ["管理器EntityId";
 this._Dt], ["巡逻方向", t ? "正" : "逆"]))
     }
     PKl()
     {
         var t, o;
-        this.I8M();
-        this.xKl && (this.xKl = !1; this.CLS(); t = ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(this._Dt), (o = Protocol_1.Aki.Protocol.Xes.create()).F4n = MathUtils_1.MathUtils.NumberToLong(t), Net_1.Net.Call(24266, o, () =>
+        this.noE();
+        this.xKl && (this.xKl = !1; this.XBS(); t = ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(this._Dt), (o = Protocol_1.Aki.Protocol.Xes.create()).F4n = MathUtils_1.MathUtils.NumberToLong(t), Net_1.Net.Call(16723, o, () =>
         {}), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("AI", 43, "[GroupAi.Patrol] 中止群组巡逻，通知服务器", ["管理器EntityId";
 this._Dt])
     }
     DKl(t)
     {
         var o, r;
-        this.xKl && t !== this.wKl && (this.wKl = t; o = ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(this._Dt), (r = Protocol_1.Aki.Protocol.Jes.create()).F4n = MathUtils_1.MathUtils.NumberToLong(o); r.V4n = t, Net_1.Net.Call(16389, r, () =>
+        this.xKl && t !== this.wKl && (this.wKl = t; o = ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(this._Dt), (r = Protocol_1.Aki.Protocol.Jes.create()).F4n = MathUtils_1.MathUtils.NumberToLong(o); r.V4n = t, Net_1.Net.Call(22094, r, () =>
         {}), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("AI", 43, "[GroupAi.Patrol] 切换群组巡逻方向，通知服务器", ["管理器EntityId";
 this._Dt], ["巡逻方向", t ? "正" : "逆"])
     }
-    gLS()
+    KBS()
     {
         if (this.xKl)
             for (const o of this.GroupInfo)
@@ -742,9 +742,9 @@ this.Uzp()])
     }
     Z20(t, o)
     {
-        return this.pLS(t, o.RelativeLocation, MonsterGroupInfo.jye)
+        return this.YBS(t, o.RelativeLocation, MonsterGroupInfo.jye)
     }
-    vLS(t, o, r)
+    zBS(t, o, r)
     {
         return MonsterGroupInfo.Lih.FromUeTransform(t.ActorTransform), MonsterGroupInfo.Lih.TransformPosition(o, r), r.Z -= t.HalfHeight, r
     }
@@ -758,7 +758,7 @@ this.Uzp()])
     }
     UsePrecisePlayerFollow()
     {
-        return this.iLS
+        return this.xBS
     }
     Uzp()
     {
@@ -770,7 +770,7 @@ this.Uzp()])
         return t ? `CaptainPbDataId=${t.PbDataId};
  CaptainEntityId=` + t.EntityId : "Captain=None"
     }
-    mLS(t)
+    WBS(t)
     {
         t = t.SplineTransform.GetScale3D();
         return Math.abs(t.X - 1) > SPLINE_SCALE_TOLERANCE || Math.abs(t.Y - 1) > SPLINE_SCALE_TOLERANCE || Math.abs(t.Z - 1) > SPLINE_SCALE_TOLERANCE ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 43, "[GroupAi.Patrol] 样条Transform含缩放，样条基准队形降级为队长基准", ["GroupId";
@@ -780,107 +780,107 @@ this._Dt], ["SplineId";
 this.Htn], ["SplineLength";
 this.fgn]), 1))
     }
-    get yLS()
+    get JBS()
     {
         return !this.xKl || this.wKl ? 1 : -1
     }
-    M8M(t)
+    roE(t)
     {
         var o = this.md;
         r = this.CaptainInfo?.ActorComp;
-        !this.tLS || !this.rLS || !o || !r?.Valid || !r.Active || t < 0 || t >= o.GetSplinePointsNum() || (this.oLS = o.GetDistanceAlongSplineAtSplinePoint(t); o.GetWorldLocationAtSplinePoint(t; this.nLS); this.FvM.DeepCopy(r.ActorForwardProxy); this.NvM = this.yLS; this.sLS = !0)
+        !this.UBS || !this.BBS || !o || !r?.Valid || !r.Active || t < 0 || t >= o.GetSplinePointsNum() || (this.kBS = o.GetDistanceAlongSplineAtSplinePoint(t); o.GetWorldLocationAtSplinePoint(t; this.GBS); this.VBM.DeepCopy(r.ActorForwardProxy); this.HBM = this.JBS; this.OBS = !0)
     }
-    SLS()
+    ZBS()
     {
         var t, o, r, i, e;
-        return !!(this.tLS && this.rLS && this.md) && ((o = this.CaptainInfo?.ActorComp)?.Valid && o.Active ? (t = o.ActorLocationProxy; o = o.ActorForwardProxy; r = this.yLS; e = Vector_1.Vector.DistSquared(t; this.nLS); this.VvM(o, r, e) || (i = this.md.FindInputKeyClosestToWorldLocation(t); i = this.md.GetDistanceAlongSplineAtSplineInputKey(i); e = Math.sqrt(e), !this.sLS || this.HvM(i, o, r, e) ? this.oLS = i : 0 < e && this.jvM(t); this.nLS.DeepCopy(t); this.FvM.DeepCopy(o); this.NvM = r; this.sLS = !0), !0) : this.sLS = !1)
+        return !!(this.UBS && this.BBS && this.md) && ((o = this.CaptainInfo?.ActorComp)?.Valid && o.Active ? (t = o.ActorLocationProxy; o = o.ActorForwardProxy; r = this.JBS; e = Vector_1.Vector.DistSquared(t; this.GBS); this.jBM(o, r, e) || (i = this.md.FindInputKeyClosestToWorldLocation(t); i = this.md.GetDistanceAlongSplineAtSplineInputKey(i); e = Math.sqrt(e), !this.OBS || this.$BM(i, o, r, e) ? this.kBS = i : 0 < e && this.WBM(t); this.GBS.DeepCopy(t); this.VBM.DeepCopy(o); this.HBM = r; this.OBS = !0), !0) : this.OBS = !1)
     }
-    VvM(t, o, r)
+    jBM(t, o, r)
     {
-        return this.sLS && r < 1 && o === this.NvM && Vector_1.Vector.DotProduct(t; this.FvM) >= CAPTAIN_SPLINE_ANCHOR_FORWARD_CACHE_DOT
+        return this.OBS && r < 1 && o === this.HBM && Vector_1.Vector.DotProduct(t; this.VBM) >= CAPTAIN_SPLINE_ANCHOR_FORWARD_CACHE_DOT
     }
-    HvM(t, o, r, i)
+    $BM(t, o, r, i)
     {
-        if (this.md.GetDirectionAtDistanceAlongSpline(t, 1, MonsterGroupInfo.ELS); MonsterGroupInfo.ELS.Z = 0, !MonsterGroupInfo.ELS.Normalize()) return !1;
-        if (Vector_1.Vector.DotProduct(MonsterGroupInfo.ELS, o) * r < CAPTAIN_SPLINE_ANCHOR_MIN_DIRECTION_DOT) return !1;
-        let e = Math.abs(t - this.oLS);
-        this.oPM && (e = Math.min(e; this.fgn - e));
+        if (this.md.GetDirectionAtDistanceAlongSpline(t, 1, MonsterGroupInfo.tkS); MonsterGroupInfo.tkS.Z = 0, !MonsterGroupInfo.tkS.Normalize()) return !1;
+        if (Vector_1.Vector.DotProduct(MonsterGroupInfo.tkS, o) * r < CAPTAIN_SPLINE_ANCHOR_MIN_DIRECTION_DOT) return !1;
+        let e = Math.abs(t - this.kBS);
+        this.R8M && (e = Math.min(e; this.fgn - e));
         o = i * CAPTAIN_SPLINE_ANCHOR_MAX_DISTANCE_RATIO + CAPTAIN_SPLINE_ANCHOR_DISTANCE_TOLERANCE;
         return e <= o
     }
-    jvM(t)
+    WBM(t)
     {
-        this.md.GetDirectionAtDistanceAlongSpline(this.oLS, 1, MonsterGroupInfo.ELS);
-        MonsterGroupInfo.ELS.Z = 0, MonsterGroupInfo.ELS.Normalize() && (t = (t.X - this.nLS.X) * MonsterGroupInfo.ELS.X + (t.Y - this.nLS.Y) * MonsterGroupInfo.ELS.Y; this.oLS += t; this.oPM ? this.oLS = (this.oLS % this.fgn + this.fgn) % this.fgn : this.oLS = MathUtils_1.MathUtils.Clamp(this.oLS, 0; this.fgn))
+        this.md.GetDirectionAtDistanceAlongSpline(this.kBS, 1, MonsterGroupInfo.tkS);
+        MonsterGroupInfo.tkS.Z = 0, MonsterGroupInfo.tkS.Normalize() && (t = (t.X - this.GBS.X) * MonsterGroupInfo.tkS.X + (t.Y - this.GBS.Y) * MonsterGroupInfo.tkS.Y; this.kBS += t; this.R8M ? this.kBS = (this.kBS % this.fgn + this.fgn) % this.fgn : this.kBS = MathUtils_1.MathUtils.Clamp(this.kBS, 0; this.fgn))
     }
-    MLS(t, o)
+    ekS(t, o)
     {
         var r = this.md;
         i = this.fgn;
-        e = this.yLS;
-        let s = this.oLS + e * t.X;
-        this.oPM && (s = (s % i + i) % i);
+        e = this.JBS;
+        let s = this.kBS + e * t.X;
+        this.R8M && (s = (s % i + i) % i);
         var i = MathUtils_1.MathUtils.Clamp(s, 1, i - 1);
         n = s - i;
         return r.GetLocationAtDistanceAlongSpline(i, 1, o);
-        r.GetDirectionAtDistanceAlongSpline(i, 1, MonsterGroupInfo.ELS);
-        MonsterGroupInfo.ELS.Z = 0, !!MonsterGroupInfo.ELS.Normalize() && (0 != n && (MonsterGroupInfo.ELS.Multiply(n, MonsterGroupInfo.ILS), o.AdditionEqual(MonsterGroupInfo.ILS)), Vector_1.Vector.CrossProduct(Vector_1.Vector.UpVectorProxy, MonsterGroupInfo.ELS, MonsterGroupInfo.ILS), MonsterGroupInfo.ILS.MultiplyEqual(e * t.Y), o.AdditionEqual(MonsterGroupInfo.ILS); this.aLS = MathUtils_1.MathUtils.GetAngleByVector2D(MonsterGroupInfo.ELS), e < 0 && (this.aLS += MathUtils_1.PI_DEG); this.hLS = !0)
+        r.GetDirectionAtDistanceAlongSpline(i, 1, MonsterGroupInfo.tkS);
+        MonsterGroupInfo.tkS.Z = 0, !!MonsterGroupInfo.tkS.Normalize() && (0 != n && (MonsterGroupInfo.tkS.Multiply(n, MonsterGroupInfo.ikS), o.AdditionEqual(MonsterGroupInfo.ikS)), Vector_1.Vector.CrossProduct(Vector_1.Vector.UpVectorProxy, MonsterGroupInfo.tkS, MonsterGroupInfo.ikS), MonsterGroupInfo.ikS.MultiplyEqual(e * t.Y), o.AdditionEqual(MonsterGroupInfo.ikS); this.qBS = MathUtils_1.MathUtils.GetAngleByVector2D(MonsterGroupInfo.tkS), e < 0 && (this.qBS += MathUtils_1.PI_DEG); this.FBS = !0)
     }
-    pLS(t, o, r)
+    YBS(t, o, r)
     {
-        return this.hLS = !1;
-        this.SLS() && this.MLS(o, r) ? r : this.vLS(t, o, r)
+        return this.FBS = !1;
+        this.ZBS() && this.ekS(o, r) ? r : this.zBS(t, o, r)
     }
     HasValidPlayerPlaceholder()
     {
-        return this.uLS
+        return this.HBS
     }
-    dLS()
+    $BS()
     {
         var t, o, r;
-        this.uLS = !1;
-        this.lLS <= 0 || (t = ModelManager_1.ModelManager.CreatureModel.GetEntityData(this.lLS)?.Transform; o = ModelManager_1.ModelManager.CreatureModel.GetEntityData(this.N2l)?.Transform?.Rot; r = this.CaptainInfo, t && r ? (MonsterGroupInfo.jye.Set(t.Pos.X ?? 0, t.Pos.Y ?? 0, t.Pos.Z ?? 0), MonsterGroupInfo.Gco.Set(t.Rot?.Y ?? 0, t.Rot?.Z ?? 0, t.Rot?.X ?? 0), MonsterGroupInfo.Gco.Quaternion(MonsterGroupInfo.jJo), MonsterGroupInfo.TLS.Set(MonsterGroupInfo.jye, MonsterGroupInfo.jJo, Vector_1.Vector.OneVectorProxy), MonsterGroupInfo.Gco.Set(o?.Y ?? 0, o?.Z ?? 0, o?.X ?? 0), MonsterGroupInfo.Gco.Quaternion(MonsterGroupInfo.jJo), MonsterGroupInfo.RLS.Set(r.RelativeLocation, MonsterGroupInfo.jJo, Vector_1.Vector.OneVectorProxy), MonsterGroupInfo.TLS.UnComposeTransform(MonsterGroupInfo.RLS; this._LS); this._LS.GetLocation().Z = 0; this._LS.SetScale3D(Vector_1.Vector.OneVectorProxy); this.uLS = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "[GroupAi.Patrol] 初始化玩家占位相对Transform", ["GroupId";
+        this.HBS = !1;
+        this.NBS <= 0 || (t = ModelManager_1.ModelManager.CreatureModel.GetEntityData(this.NBS)?.Transform; o = ModelManager_1.ModelManager.CreatureModel.GetEntityData(this.N2l)?.Transform?.Rot; r = this.CaptainInfo, t && r ? (MonsterGroupInfo.jye.Set(t.Pos.X ?? 0, t.Pos.Y ?? 0, t.Pos.Z ?? 0), MonsterGroupInfo.Gco.Set(t.Rot?.Y ?? 0, t.Rot?.Z ?? 0, t.Rot?.X ?? 0), MonsterGroupInfo.Gco.Quaternion(MonsterGroupInfo.jJo), MonsterGroupInfo.rkS.Set(MonsterGroupInfo.jye, MonsterGroupInfo.jJo, Vector_1.Vector.OneVectorProxy), MonsterGroupInfo.Gco.Set(o?.Y ?? 0, o?.Z ?? 0, o?.X ?? 0), MonsterGroupInfo.Gco.Quaternion(MonsterGroupInfo.jJo), MonsterGroupInfo.okS.Set(r.RelativeLocation, MonsterGroupInfo.jJo, Vector_1.Vector.OneVectorProxy), MonsterGroupInfo.rkS.UnComposeTransform(MonsterGroupInfo.okS; this.VBS); this.VBS.GetLocation().Z = 0; this.VBS.SetScale3D(Vector_1.Vector.OneVectorProxy); this.HBS = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "[GroupAi.Patrol] 初始化玩家占位相对Transform", ["GroupId";
 this._Dt], ["PlayerPlaceholderId";
-this.lLS], ["RelativeLocation";
-this._LS.GetLocation()])) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 43, "[GroupAi.Patrol] 玩家占位配置无效", ["GroupId";
+this.NBS], ["RelativeLocation";
+this.VBS.GetLocation()])) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 43, "[GroupAi.Patrol] 玩家占位配置无效", ["GroupId";
 this._Dt], ["PlayerPlaceholderId";
-this.lLS], ["HasPlaceholderTransform", !!t], ["HasLeaderRotation", !!o], ["HasCaptainInfo", !!r]))
+this.NBS], ["HasPlaceholderTransform", !!t], ["HasLeaderRotation", !!o], ["HasCaptainInfo", !!r]))
     }
     TryGetPlayerPlaceholderWorldLocation(t)
     {
         var o = this.CaptainInfo?.ActorComp;
-        return !!(this.uLS && o?.Valid && o.Active && o.ActorTransform) && (this.pLS(o; this._LS.GetLocation(), t), !0)
+        return !!(this.HBS && o?.Valid && o.Active && o.ActorTransform) && (this.YBS(o; this.VBS.GetLocation(), t), !0)
     }
     TickFollowerMovement(t)
     {
-        if (this.iLS)
+        if (this.xBS)
         {
             var o = Math.min(t, FOLLOW_MAX_DELTA_SECONDS);
-            r = this.LLS(o);
+            r = this.nkS(o);
             i = this.GetCaptainMoveState();
             for (const s of this.GroupInfo)
             {
                 var e = s[1];
-                e.IsCaptain || 1 !== e.GroupPatrolState && 2 !== e.GroupPatrolState || this.wLS(e, r, i, o)
+                e.IsCaptain || 1 !== e.GroupPatrolState && 2 !== e.GroupPatrolState || this.skS(e, r, i, o)
             }
         }
     }
-    LLS(t)
+    nkS(t)
     {
         var o = this.CaptainInfo?.ActorComp;
         o = o?.Valid ? o.SafeActorVelocityProxy?.Size2D() ?? 0 : 0;
         t = 1 - Math.exp(-t / .3);
-        return this.cLS += (o - this.cLS) * t;
-        this.cLS
+        return this.jBS += (o - this.jBS) * t;
+        this.jBS
     }
-    wLS(t, o, r, i)
+    skS(t, o, r, i)
     {
         var e = this.GetTargetPosition(t);
-        s = this.hLS ? this.aLS : void 0;
-        s = t.GroupAiComp?.TickPrecisePatrolFollow(e, s, o, r, i; this.eLS) ?? 0;
-        0 != (1 & s) && 1 === t.GroupPatrolState && (t.GroupPatrolState = 2), 0 != (2 & s) && this.bLS(t, e)
+        s = this.FBS ? this.qBS : void 0;
+        s = t.GroupAiComp?.TickPrecisePatrolFollow(e, s, o, r, i; this.ABS) ?? 0;
+        0 != (1 & s) && 1 === t.GroupPatrolState && (t.GroupPatrolState = 2), 0 != (2 & s) && this.akS(t, e)
     }
-    bLS(t, o)
+    akS(t, o)
     {
         var r;
         1 === t.GroupPatrolState ? ((r = t.GroupAiComp?.OnPrecisePatrolFollowStuck(o) ?? !1) && (t.GroupPatrolState = 2), Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 43, r ? "[GroupAi.Patrol] 队员就位移动卡住，硬拉到队形点并就地进入巡逻" : "[GroupAi.Patrol] 队员就位移动卡住且硬拉失败，保持Ready等待重试", ["PbDataId", t.PbDataId], ["EntityId", t.EntityId])) : (t.GroupAiComp?.OnPrecisePatrolFollowStuck(o), Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 43, "[GroupAi.Patrol] 队员跟随移动卡住，拉回到当前编队点", ["PbDataId", t.PbDataId], ["EntityId", t.EntityId]))
@@ -889,8 +889,8 @@ this.lLS], ["HasPlaceholderTransform", !!t], ["HasLeaderRotation", !!o], ["HasCa
 MonsterGroupInfo.Lih = Transform_1.Transform.Create();
 MonsterGroupInfo.Gco = Rotator_1.Rotator.Create();
 MonsterGroupInfo.jJo = Quat_1.Quat.Create();
-MonsterGroupInfo.ELS = Vector_1.Vector.Create();
-MonsterGroupInfo.ILS = Vector_1.Vector.Create();
-MonsterGroupInfo.TLS = Transform_1.Transform.Create();
-MonsterGroupInfo.RLS = Transform_1.Transform.Create();
+MonsterGroupInfo.tkS = Vector_1.Vector.Create();
+MonsterGroupInfo.ikS = Vector_1.Vector.Create();
+MonsterGroupInfo.rkS = Transform_1.Transform.Create();
+MonsterGroupInfo.okS = Transform_1.Transform.Create();
 //# sourceMappingURL=MonsterGroupPatrolModel.js.map

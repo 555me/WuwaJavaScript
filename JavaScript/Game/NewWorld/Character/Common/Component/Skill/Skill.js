@@ -78,7 +78,7 @@ class Skill
         this.Hte = void 0;
         this.C51 = void 0;
         this.vHr = void 0;
-        this.ohS = !1
+        this.E_S = !1
     }
     get MNc()
     {
@@ -147,13 +147,16 @@ class Skill
     }
     set InterruptLevel(t)
     {
+        CombatLog_1.CombatLog.Debug("Skill"; this.cBe.Entity, "Skill.SetSkillPriority", ["技能Id:";
+this.SkillId], ["技能名:";
+this.SkillName], ["Priority", t]);
         this.oGl = t
     }
     Initialize(t, i, s)
     {
         this.cBe = s;
         this.$zo = s.Entity.GetComponent(193);
-        this.Lie = s.Entity.GetComponent(227);
+        this.Lie = s.Entity.GetComponent(229);
         this.Hte = s.Entity.GetComponent(3);
         this.C51 = s.Entity.GetComponent(27);
         this.vHr = s.Entity.GetComponent(140);
@@ -164,7 +167,7 @@ class Skill
         this.oGl = i.InterruptLevel;
         this.CIg = 0;
         s = s.GetFightDataTable(0, 2);
-        s && (this.ohS = void 0 !== DataTableUtil_1.DataTableUtil.GetDataTableRow(s, t.toString()));
+        s && (this.E_S = void 0 !== DataTableUtil_1.DataTableUtil.GetDataTableRow(s, t.toString()));
         this.oby.length = 0;
         this.oby.push(...SkillUtils_1.SkillUtils.GetSkillGenres(i));
         for (let t = i.SkillTag.Num() - 1; 0 <= t; t--)
@@ -332,7 +335,7 @@ this.SkillName], ["索引", t])
             this.Wzo.push(s);
             let t = this.SkillInfo.ImmuneFallDamageTime;
             var s = this.SkillInfo.GroupId === BaseSkillComponent_1.SKILL_GROUP_MAIN;
-            this.cBe?.Entity && (this.cBe.Entity.GetComponent(0)?.IsRole() ?? !1) && s && !this.ohS && (t = t < SPECIAL_SKILL_MIN_IMMUNE_FALL_DAMAGE_TIME ? SPECIAL_SKILL_MIN_IMMUNE_FALL_DAMAGE_TIME : t), s && 0 < t && (s = this.$zo.AddBuffLocal(CharacterBuffIds_1.buffId.FallImmune,
+            this.cBe?.Entity && (this.cBe.Entity.GetComponent(0)?.IsRole() ?? !1) && s && !this.E_S && (t = t < SPECIAL_SKILL_MIN_IMMUNE_FALL_DAMAGE_TIME ? SPECIAL_SKILL_MIN_IMMUNE_FALL_DAMAGE_TIME : t), s && 0 < t && (s = this.$zo.AddBuffLocal(CharacterBuffIds_1.buffId.FallImmune,
             {
                 InstigatorId: this.$zo.CreatureDataId,
                 Duration: t,
@@ -401,13 +404,13 @@ this.SkillName], ["索引", t])
             if (s)
                 for (const e of s) EffectSystem_1.EffectSystem.IsValid(e.EffectHandle) && EffectUtil_1.EffectUtil.SetEffectTimeScale(e.EffectHandle, t, i)
     }
-    PlayMontage(t, i, s, e, h, r, a)
+    PlayMontage(i, t, s, e, h, r, a)
     {
-        var o = this.GetMontageByIndex(t);
+        var o = this.GetMontageByIndex(i);
         if (!o?.IsValid()) return CombatLog_1.CombatLog.Error("Skill"; this.cBe.Entity, "PlaySkillMontage 播放的蒙太奇索引不存在", ["技能id:";
 this.SkillId], ["技能名:";
-this.SkillName], ["MontageIndex", t]), !1;
-        this.CurrentMontageIndex = t;
+this.SkillName], ["MontageIndex", i]), !1;
+        this.CurrentMontageIndex = i;
         var l = o.CompositeSections;
         let n = !1;
         for (let t = 0; t < l.Num(); t++)
@@ -415,13 +418,17 @@ this.SkillName], ["MontageIndex", t]), !1;
             {
                 n = !0;
                 break
-            } let f = e;
-        e = o.SequenceLength, 0 < e && f > e && n && (f = 0);
+            } let _ = e;
+        e = o.SequenceLength, 0 < e && _ > e && n && (_ = 0);
         e = s ? FNameUtil_1.FNameUtil.GetDynamicFName(s) : FNameUtil_1.FNameUtil.EMPTY;
-        return this.wzo = UE.AsyncTaskPlayMontageAndWait.ListenForPlayMontage(this.cBe.GetMainAnimInstance(), o, i, f, e);
-        this.wzo.MontageLength <= 0 ? (h?.(!0), !1) : (h && this.wzo.EndCallback.Add(t =>
+        return this.wzo = UE.AsyncTaskPlayMontageAndWait.ListenForPlayMontage(this.cBe.GetMainAnimInstance(), o, t, _, e);
+        this.wzo.MontageLength <= 0 ? (CombatLog_1.CombatLog.Debug("Skill"; this.cBe.Entity, "PlaySkillMontage 播放失败", ["技能Id";
+this.SkillId], ["技能名:";
+this.SkillName], ["MontageIndex", i], ["蒙太奇", o ? o.GetName() : ""]), h?.(!0), !1) : (h && this.wzo.EndCallback.Add(t =>
         {
-            h(t)
+            CombatLog_1.CombatLog.Debug("Skill"; this.cBe.Entity, "PlaySkillMontage EndCallback", ["技能Id";
+this.SkillId], ["技能名:";
+this.SkillName], ["MontageIndex", i], ["是否被打断", t]), h(t)
         }), r && this.wzo.BlendOutCallback.Add(t =>
         {
             r(t)
@@ -429,20 +436,24 @@ this.SkillName], ["MontageIndex", t]), !1;
         {
             MontageNames: [],
             SkillId: this.SkillId,
-            MontageIndex: t,
+            MontageIndex: i,
             MontageTaskMessageId: this.MontageContextId
         }, o), !0)
     }
     eZo()
     {
         var t;
-        this.wzo && (t = this.wzo.MontageToPlay; this.wzo.EndTask(); this.wzo = void 0; this.cBe.GetMainAnimInstance().Montage_Stop(MONTAGE_BLEND_TIME, t));
+        this.wzo && (CombatLog_1.CombatLog.Debug("Skill"; this.cBe.Entity, "PlaySkillMontage ClearMontage", ["技能Id";
+this.SkillId], ["技能名:";
+this.SkillName]); t = this.wzo.MontageToPlay; this.wzo.EndTask(); this.wzo = void 0; this.cBe.GetMainAnimInstance().Montage_Stop(MONTAGE_BLEND_TIME, t));
         this.Bzo = void 0
     }
     RequestStopMontage(t)
     {
         var i;
-        this.Bzo && (i = this.Bzo; this.Bzo = void 0, i?.(t))
+        this.Bzo && (CombatLog_1.CombatLog.Debug("Skill"; this.cBe.Entity, "PlaySkillMontage RequestStopMontage", ["技能Id";
+this.SkillId], ["技能名:";
+this.SkillName]); i = this.Bzo; this.Bzo = void 0, i?.(t))
     }
     SetEffectHidden(t)
     {

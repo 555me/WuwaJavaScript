@@ -1,13 +1,13 @@
 "use strict";
 var __decorate = this && this.__decorate || function (t, e, r, i)
 {
-    var s;
-    o = arguments.length;
-    n = o < 3 ? e : null === i ? i = Object.getOwnPropertyDescriptor(e, r) : i;
-    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) n = Reflect.decorate(t, e, r, i);
+    var o;
+    s = arguments.length;
+    a = s < 3 ? e : null === i ? i = Object.getOwnPropertyDescriptor(e, r) : i;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) a = Reflect.decorate(t, e, r, i);
     else
-        for (var a = t.length - 1; 0 <= a; a--)(s = t[a]) && (n = (o < 3 ? s(n) : 3 < o ? s(e, r, n) : s(e, r)) || n);
-    return 3 < o && n && Object.defineProperty(e, r, n), n
+        for (var n = t.length - 1; 0 <= n; n--)(o = t[n]) && (a = (s < 3 ? o(a) : 3 < s ? o(e, r, a) : o(e, r)) || a);
+    return 3 < s && a && Object.defineProperty(e, r, a), a
 };
 Object.defineProperty(exports, "__esModule",
 {
@@ -16,6 +16,7 @@ Object.defineProperty(exports, "__esModule",
 exports.CharacterAttributeComponent = void 0;
 const UE = require("ue");
 Time_1 = require("../../../../../../Core/Common/Time");
+Log_1 = require("../../../../../../Core/Common/Log");
 RegisterComponent_1 = require("../../../../../../Core/Entity/RegisterComponent");
 MathUtils_1 = require("../../../../../../Core/Utils/MathUtils");
 EventDefine_1 = require("../../../../../Common/Event/EventDefine");
@@ -63,23 +64,22 @@ let CharacterAttributeComponent = class CharacterAttributeComponent extends Base
     }
     Koa()
     {
-        var t = this.Entity.CheckGetComponent(0)?.ComponentDataMap.get("sys")?.sys?.Mna;
-        if (void 0 !== t)
+        var t = this.Entity.CheckGetComponent(0);
+        e = t?.ComponentDataMap.get("sys")?.sys?.Mna;
+        if (void 0 !== e)
         {
-            var e = [];
-            r = this.Init();
-            for (const a of t)
+            var r = [];
+            i = this.Init();
+            for (const h of e)
             {
-                var i = a.tSs;
-                s = a.vna;
-                o = a.pna ?? 0;
-                n = a.y6n;
-                0 === o && e.push(i);
-                this.BaseValues[i] = s;
-                this.CurrentValues[i] = n
+                var o = h.tSs;
+                s = h.vna;
+                a = h.pna ?? 0;
+                n = h.y6n;
+                (0, CharacterAttributeTypes_1.isValidAttributeId)(o) ? (0 === a && r.push(o); this.SetBaseRaw(o, s); this.SetCurrentRaw(o, n)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 36, "[属性初始化]服务端下发越界属性Id，已跳过", ["CreatureDataId", t?.GetCreatureDataId()], ["PbDataId", t?.GetPbDataId()], ["AttributeType", o], ["WhiteValue", s], ["GreenValue", a])
             }
-            if (r)
-                for (const h of e) this.UpdateCurrentValue(h)
+            if (i)
+                for (const u of r) this.UpdateCurrentValue(u)
         }
     }
     SeamlessTravelingRefresh()
@@ -107,7 +107,7 @@ let CharacterAttributeComponent = class CharacterAttributeComponent extends Base
         if (r)
         {
             var i = Time_1.Time.ServerCombatStopTime - Number(MathUtils_1.MathUtils.LongToBigInt(e.S6n));
-            for (const s of e.GSs) r.SyncRecoverPropFromServer(s.E6n, s.y6n, s.I6n, s.L6n, Number(i))
+            for (const o of e.GSs) r.SyncRecoverPropFromServer(o.E6n, o.y6n, o.I6n, o.L6n, Number(i))
         }
     }
     OnInit()

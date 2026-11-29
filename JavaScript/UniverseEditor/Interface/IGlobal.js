@@ -98,7 +98,9 @@ function getGlobalConfig()
         TimeSchedulePath: "../Config/Raw/Tables/k.可视化编辑/__Temp__/Json/TimeSchedule.json",
         AiBehaviorTreePath: "../Config/Raw/Tables/k.可视化编辑/__Temp__/Json/AiBehaviorTree.json",
         RecallDataConfigPath: "../Config/Raw/Tables/k.可视化编辑/__Temp__/Json/RecallData.json",
-        RecallEntityConfigPath: "../Config/Raw/Tables/k.可视化编辑/__Temp__/Json/RecallEntityConfig.json"
+        RecallEntityConfigPath: "../Config/Raw/Tables/k.可视化编辑/__Temp__/Json/RecallEntityConfig.json",
+        DarkTideSpotPlanDir: "../Config/Raw/Tables/k.可视化编辑/s.随机点位规划/h.黑潮随机玩法点位",
+        DarkTideSpotPlanPath: "../Config/Raw/Tables/k.可视化编辑/__Temp__/Json/DarkTideSpotPlan.json"
     }
 }
 Object.defineProperty(exports, "__esModule",
@@ -202,6 +204,8 @@ exports.globalConfigTemp = {
     DynamicLevelPlayListExportDir: "Content/Aki/UniverseEditorConfig/DynamicLevelPlay",
     RecallDataConfigPath: "Content/Aki/UniverseEditorConfig/Json/RecallData.json",
     CombatOperationCaptureDir: "Content/Aki/UniverseEditorConfig/CombatOperationCapture",
-    RecallEntityConfigPath: "Content/Aki/UniverseEditorConfig/Json/RecallEntityConfig.json"
+    RecallEntityConfigPath: "Content/Aki/UniverseEditorConfig/Json/RecallEntityConfig.json",
+    DarkTideSpotPlanDir: "Content/Aki/UniverseEditorConfig/DarkTideSpotPlan",
+    DarkTideSpotPlanPath: "Content/Aki/UniverseEditorConfig/Json/DarkTideSpotPlan.json"
 };
 //# sourceMappingURL=IGlobal.js.map

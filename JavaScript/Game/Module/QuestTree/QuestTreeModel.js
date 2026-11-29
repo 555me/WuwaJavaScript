@@ -19,8 +19,8 @@ class QuestTreeModel extends ModelBase_1.ModelBase
         this.ViewModelMain = QuestTreeMainViewModel_1.QuestTreeMainViewModel.Create();
         this.ViewModelChapter = QuestTreeChapterViewModel_1.QuestTreeChapterViewModel.Create();
         this.VVd = void 0;
-        this.BfS = new Set;
-        this.kfS = new Set
+        this.UyS = new Set;
+        this.xyS = new Set
     }
     OnInit()
     {
@@ -35,24 +35,24 @@ class QuestTreeModel extends ModelBase_1.ModelBase
     {
         for (const e of this.QMd.values()) e.Clear();
         return this.QMd.clear();
-        this.BfS.clear();
-        this.kfS.clear();
+        this.UyS.clear();
+        this.xyS.clear();
         this.ViewModelMain.Clear(), !0
     }
     UpdateServerUnlockInfo(e, t)
     {
-        this.BfS.clear();
-        for (const r of e) this.BfS.add(r);
-        this.kfS.clear();
-        for (const o of t) this.kfS.add(o)
+        this.UyS.clear();
+        for (const r of e) this.UyS.add(r);
+        this.xyS.clear();
+        for (const o of t) this.xyS.add(o)
     }
     IsNodeUnlockedByServer(e)
     {
-        return this.kfS.has(e)
+        return this.xyS.has(e)
     }
     IsChapterUnlockedByServer(e)
     {
-        return this.BfS.has(e)
+        return this.UyS.has(e)
     }
     GetChapterDataById(e)
     {

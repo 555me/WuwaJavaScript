@@ -64,10 +64,6 @@ class SolarSchoolAttr
     {
         return this.maxvalue()
     }
-    get DailyMax()
-    {
-        return this.dailymax()
-    }
     __init(t, i)
     {
         return this.z7 = t;
@@ -170,11 +166,6 @@ class SolarSchoolAttr
     {
         var t = this.J7.__offset(this.z7, 28);
         return t ? this.J7.readInt32(this.z7 + t) : 0
-    }
-    dailymax()
-    {
-        var t = this.J7.__offset(this.z7, 30);
-        return t ? this.J7.readInt32(this.z7 + t) : 9999
     }
 }
 exports.SolarSchoolAttr = SolarSchoolAttr;

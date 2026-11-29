@@ -252,7 +252,7 @@ class TimerSystemInstance
         if (i)
         {
             let t = void 0;
-            h || (t = this.StatWeakMap.get(i)) || (t = void 0; this.StatWeakMap.set(i, t));
+            h || (t = this.StatWeakMap.get(i)) || (t = Stats_1.Stat.CreateWithStack("TimerAction", 2); this.StatWeakMap.set(i, t));
             var n = this.Now;
             a = new TimerHandle(this);
             s = new Timer(a.Id, i, e, s, r, a, h ?? t, o);

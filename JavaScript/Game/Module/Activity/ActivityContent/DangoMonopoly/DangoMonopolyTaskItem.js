@@ -63,7 +63,7 @@ this.fGt]);
         this.GetText(1).ShowTextNew(this.fGt.TaskDesc);
         this.NVc();
         this.K2o();
-        this.Usi()
+        this.Usi(), t.LogInfo()
     }
     NVc()
     {
@@ -96,7 +96,7 @@ this.fGt]);
             case Protocol_1.Aki.Protocol.IPc.Proto_NotCompleted:
                 t.SetUIActive(!r), i.RootUIComp.SetUIActive(r);
                 break;
-            case Protocol_1.Aki.Protocol.IPc.IDS:
+            case Protocol_1.Aki.Protocol.IPc.MVS:
                 e.RootUIComp.SetUIActive(!0);
                 s.SetUIActive(!0);
                 break;

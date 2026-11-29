@@ -34,7 +34,7 @@ BaseHitComponent_1 = require("../BaseHitComponent");
 CustomMovementDefine_1 = require("../Move/CustomMovementDefine");
 CharacterUnifiedStateTypes_1 = require("./CharacterUnifiedStateTypes");
 GameplayCueController_1 = require("./GameplayCueSFX/Controller/GameplayCueController");
-notInheritMoveStateSet = (exports.outGameRoleTags = [1963731483, -208062360], new Set([CharacterUnifiedStateTypes_1.ECharMoveState.Flying, CharacterUnifiedStateTypes_1.ECharMoveState.Roll, CharacterUnifiedStateTypes_1.ECharMoveState.WalkOnAir, CharacterUnifiedStateTypes_1.ECharMoveState.Glide]));
+notInheritMoveStateSet = (exports.outGameRoleTags = [1963731483, -208062360], new Set([CharacterUnifiedStateTypes_1.ECharMoveState.Flying, CharacterUnifiedStateTypes_1.ECharMoveState.Roll, CharacterUnifiedStateTypes_1.ECharMoveState.WalkOnAir, CharacterUnifiedStateTypes_1.ECharMoveState.Glide, CharacterUnifiedStateTypes_1.ECharMoveState.MechHover, CharacterUnifiedStateTypes_1.ECharMoveState.MechJetFlight]));
 let CharacterUnifiedStateComponent = CharacterUnifiedStateComponent_1 = class CharacterUnifiedStateComponent extends BaseUnifiedStateComponent_1.BaseUnifiedStateComponent
 {
     constructor()
@@ -71,6 +71,8 @@ let CharacterUnifiedStateComponent = CharacterUnifiedStateComponent_1 = class Ch
                 case CharacterUnifiedStateTypes_1.ECharMoveState.Captured:
                 case CharacterUnifiedStateTypes_1.ECharMoveState.Flying:
                 case CharacterUnifiedStateTypes_1.ECharMoveState.Roll:
+                case CharacterUnifiedStateTypes_1.ECharMoveState.MechHover:
+                case CharacterUnifiedStateTypes_1.ECharMoveState.MechJetFlight:
                     break;
                 default:
                     a.PositionState !== CharacterUnifiedStateTypes_1.ECharPositionState.Ride && a.PositionState !== CharacterUnifiedStateTypes_1.ECharPositionState.Floating && (this.SetPositionState(a.PositionState); this.SetMoveState(a.MoveState))
@@ -111,6 +113,11 @@ let CharacterUnifiedStateComponent = CharacterUnifiedStateComponent_1 = class Ch
                             break;
                         case CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_SWIM:
                             this.SetPositionState(CharacterUnifiedStateTypes_1.ECharPositionState.Water);
+                            this.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Other);
+                            break;
+                        case CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_DIVING:
+                            this.SetPositionState(CharacterUnifiedStateTypes_1.ECharPositionState.Water);
+                            this.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Diving);
                             break;
                         case CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_GLIDE:
                             this.SetPositionState(CharacterUnifiedStateTypes_1.ECharPositionState.Air);
@@ -157,6 +164,14 @@ let CharacterUnifiedStateComponent = CharacterUnifiedStateComponent_1 = class Ch
                             this.SetPositionState(CharacterUnifiedStateTypes_1.ECharPositionState.FlowerAllTerrain);
                             this.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.FlowerFlying);
                             break;
+                        case CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_MECH_HOVER:
+                            this.SetPositionState(CharacterUnifiedStateTypes_1.ECharPositionState.MechAllTerrain);
+                            this.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.MechHover);
+                            break;
+                        case CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_MECH_JET_FLIGHT:
+                            this.SetPositionState(CharacterUnifiedStateTypes_1.ECharPositionState.MechAllTerrain);
+                            this.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.MechJetFlight);
+                            break;
                         default:
                             this.SetPositionState(CharacterUnifiedStateTypes_1.ECharPositionState.Air)
                     }
@@ -176,7 +191,7 @@ let CharacterUnifiedStateComponent = CharacterUnifiedStateComponent_1 = class Ch
         this.OnAggroChanged = (t, e) =>
         {
             var i = e.CharActorComp.Entity.Id;
-            a = this.ActorComponent?.CreatureData.GetEntityType() === Protocol_1.Aki.Protocol.kks.zAS;
+            a = this.ActorComponent?.CreatureData.GetEntityType() === Protocol_1.Aki.Protocol.kks.X4S;
             i = (t ? this.oWe.add(i) : this.oWe.delete(i); this.Entity.Id === ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Id);
             i && FormationDataController_1.FormationDataController.MarkAggroDirty(), a && FormationDataController_1.FormationDataController.RefreshFightState(), !this.IsInFighting && !FormationDataController_1.FormationDataController.GlobalIsInFight && t && a && (i = Vector_1.Vector.Dist(this.ActorComponent.ActorLocationProxy, e.CharActorComp.ActorLocationProxy), RoleAudioController_1.RoleAudioController.OnPlayerEnterFight(this.Entity, i))
         };
@@ -207,7 +222,7 @@ let CharacterUnifiedStateComponent = CharacterUnifiedStateComponent_1 = class Ch
         return this.ActorComponent = this.Entity.GetComponent(3);
         this.qkr = this.Entity.GetComponent(23);
         this.bkr = this.Entity.CheckGetComponent(20);
-        this.TagComponent = this.Entity.CheckGetComponent(227);
+        this.TagComponent = this.Entity.CheckGetComponent(229);
         this.o4o = this.Entity.CheckGetComponent(197);
         this.Gkr = this.Entity.GetComponent(107);
         this.KHg = this.Entity.GetComponent(41);
@@ -217,7 +232,7 @@ let CharacterUnifiedStateComponent = CharacterUnifiedStateComponent_1 = class Ch
     OnEnd()
     {
         return EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.RoleOnStateInherit; this.Nkr), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharMovementModeChanged; this.Hqr), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnDirectionStateChanged; this.Fkr), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.AiHateAddOrRemove; this.OnAggroChanged), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.AiInFight; this.OnInFight), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUpdateSceneTeam; this.OnUpdateSceneTeam);
-        this.Entity.GetComponent(0)?.GetEntityType() === Protocol_1.Aki.Protocol.kks.zAS && FormationDataController_1.FormationDataController.MarkAggroDirty(), !0
+        this.Entity.GetComponent(0)?.GetEntityType() === Protocol_1.Aki.Protocol.kks.X4S && FormationDataController_1.FormationDataController.MarkAggroDirty(), !0
     }
     OnEnable()
     {
@@ -348,6 +363,8 @@ this.PositionState], ["MoveState", t]), !1) : (CombatLog_1.CombatLog.Info("Unifi
     }
     InitCharState()
     {
+        Log_1.Log.CheckWarn() && Log_1.Log.Warn("Test", 6, "InitCharState2", ["TagComp";
+this.TagComponent]);
         this.TagComponent.AddTag(CharacterUnifiedStateComponent_1.PositionEnumToTag.get(CharacterUnifiedStateTypes_1.ECharPositionState.Ground));
         this.TagComponent.AddTag(CharacterUnifiedStateComponent_1.MoveEnumToTag.get(CharacterUnifiedStateTypes_1.ECharMoveState.Stand));
         this.TagComponent.AddTag(CharacterUnifiedStateComponent_1.DirectionEnumToTag.get(CharacterUnifiedStateTypes_1.ECharDirectionState.FaceDirection));
@@ -422,7 +439,7 @@ this.PositionState], ["MoveState", t]), !1) : (CombatLog_1.CombatLog.Info("Unifi
     }
     SwitchFastSwim(t)
     {
-        this.SetMoveState(t ? CharacterUnifiedStateTypes_1.ECharMoveState.FastSwim : CharacterUnifiedStateTypes_1.ECharMoveState.NormalSwim), t && this.zkr()
+        this.o4o?.CharacterMovement?.CustomMovementMode === CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_SWIM && (this.SetMoveState(t ? CharacterUnifiedStateTypes_1.ECharMoveState.FastSwim : CharacterUnifiedStateTypes_1.ECharMoveState.NormalSwim), t) && this.zkr()
     }
     SwitchFastClimb(t; e = !1)
     {
@@ -508,7 +525,7 @@ this.PositionState], ["MoveState", t]), !1) : (CombatLog_1.CombatLog.Info("Unifi
         if (this.s2r)
         {
             this.PositionTagList = [-1898186757, 504239013, 40422668, 855966206, 1888918118, 485336017, 696962771, 1198017570, 1679835651, -1099231642];
-            this.MoveTagList = [-1867662364, 248240472, 498191540, -1625986130, 874657114, 316338736, 1781274524, -1756660346, 1453491643, -1515012024, -846247571, -1989694637, -1654460638, 2060652336, 2111364199, 756800494, 262865373, 31862857, -1973127492, -1504358738, -652371212, -648310348, 457513750, -1220068999, 84868970, 1785019708, 1502279607, 389944200, -2027866845, -959917199, 1552667325, 427266238, -1013665181, -158175522, -778097560, 1247739683, -351765627, 1592489318, 928922346, -1245668178, -236482044, -236482044, -1387043805];
+            this.MoveTagList = [-1867662364, 248240472, 498191540, -1625986130, 874657114, 316338736, 1781274524, -1756660346, 1453491643, -1515012024, -846247571, -1989694637, -1654460638, 2060652336, 2111364199, 756800494, 262865373, 31862857, -1973127492, -1504358738, -652371212, -648310348, 457513750, -1220068999, 84868970, 1785019708, 1502279607, 389944200, -2027866845, -959917199, 1552667325, 427266238, -1013665181, -158175522, -778097560, 1247739683, -351765627, 1592489318, 928922346, -1245668178, -236482044, -1580467527, -1387043805];
             this.DirectionTagList = [-1150819426, 428837378, -1462404775, 1260125908, -1572157546];
             this.PositionSubStateTagList = [-1162654169, 1950824539, 1949638808, -418271966, -31348859];
             this.PositionEnumToTag = new Map;

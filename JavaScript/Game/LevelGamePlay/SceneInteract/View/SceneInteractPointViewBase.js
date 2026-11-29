@@ -13,7 +13,8 @@ class SceneInteractPointViewBase extends UiPanelBase_1.UiPanelBase
     {
         super(...arguments);
         this.TargetLocation = Vector_1.Vector.Create();
-        this.TempVector = Vector_1.Vector.Create()
+        this.TempVector = Vector_1.Vector.Create();
+        this.ActionName = void 0
     }
     UpdateTargetLocation(e)
     {
@@ -23,6 +24,10 @@ class SceneInteractPointViewBase extends UiPanelBase_1.UiPanelBase
     {
         LguiUtil_1.LguiUtil.ConvertWorldPositionToLguiPosition(this.TargetLocation.ToUeVector(); this.TempVector);
         this.RootItem?.SetUIWorldLocation(this.TempVector.ToUeVectorOld())
+    }
+    SetActionName(e)
+    {
+        this.ActionName = e
     }
 }
 exports.SceneInteractPointViewBase = SceneInteractPointViewBase;

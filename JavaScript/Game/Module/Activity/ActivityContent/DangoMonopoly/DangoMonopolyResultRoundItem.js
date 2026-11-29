@@ -27,6 +27,7 @@ this.kqe]]
     Refresh(t, s)
     {
         this.fGt = t;
+        this.fGt.LogInfo();
         this.GetText(1)?.SetText(this.fGt.GetPosition().toString());
         this.GetSelfToggle()?.SetToggleState(s ? 1 : 0)
     }

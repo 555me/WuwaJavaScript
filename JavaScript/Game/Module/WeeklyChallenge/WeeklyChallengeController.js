@@ -19,11 +19,11 @@ class WeeklyChallengeController extends UiControllerBase_1.UiControllerBase
     }
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(24665, WeeklyChallengeController.ICp)
+        Net_1.Net.Register(27761, WeeklyChallengeController.ICp)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(24665)
+        Net_1.Net.UnRegister(27761)
     }
     static OnAddEvents()
     {
@@ -36,14 +36,14 @@ class WeeklyChallengeController extends UiControllerBase_1.UiControllerBase
     static async RequestWeeklyFrameworkInfo()
     {
         var e;
-        return !!ModelManager_1.ModelManager.FunctionModel.IsOpen(10155) && (e = Protocol_1.Aki.Protocol.Lfp.create(), !!(e = await Net_1.Net.CallAsync(29511, e))) && e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs && (ModelManager_1.ModelManager.WeeklyChallengeModel.RefreshData(e.Ufp), !0)
+        return !!ModelManager_1.ModelManager.FunctionModel.IsOpen(10155) && (e = Protocol_1.Aki.Protocol.Lfp.create(), !!(e = await Net_1.Net.CallAsync(25857, e))) && e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs && (ModelManager_1.ModelManager.WeeklyChallengeModel.RefreshData(e.Ufp), !0)
     }
     static RequestWeeklyFrameworkScoreReward(r)
     {
         var e = Protocol_1.Aki.Protocol.Pfp.create();
-        e.B6n = r, Net_1.Net.Call(27471, e; e =>
+        e.B6n = r, Net_1.Net.Call(29144, e; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23966) : ModelManager_1.ModelManager.WeeklyChallengeModel.OnScoreTasksClaimed(r))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23338) : ModelManager_1.ModelManager.WeeklyChallengeModel.OnScoreTasksClaimed(r))
         })
     }
 }(exports.WeeklyChallengeController = WeeklyChallengeController).xkt = () =>

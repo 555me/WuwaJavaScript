@@ -53,7 +53,7 @@ class SpecialSkillAimingBase extends SpecialSkillBase_1.SpecialSkillBase
     OnStart()
     {
         this.Hte = this.SpecialSkillComponent.Entity.GetComponent(3);
-        this.Lie = this.SpecialSkillComponent.Entity.GetComponent(227);
+        this.Lie = this.SpecialSkillComponent.Entity.GetComponent(229);
         this.Hte?.IsAutonomousProxy && (this.Opu = new AimingLockOnInfo; this.rqo = this.Lie.ListenForTagAddOrRemove(this.AimingTagId, (i, t) =>
         {
             this.o_v(t)
@@ -77,10 +77,12 @@ class SpecialSkillAimingBase extends SpecialSkillBase_1.SpecialSkillBase
     }
     OnTargetLocked(i, t)
     {
+        CombatLog_1.CombatLog.Debug("Skill"; this.SpecialSkillComponent.Entity, "SpecialSkillAimingBase.OnTargetLocked", ["Target", i.Id], ["Socket", t]);
         this.DoOnTargetLocked(i, t)
     }
     OnTargetUnlocked(i, t)
     {
+        CombatLog_1.CombatLog.Debug("Skill"; this.SpecialSkillComponent.Entity, "SpecialSkillAimingBase.OnTargetUnlocked", ["Target", i.Id], ["Socket", t]);
         this.DoOnTargetUnlocked(i, t)
     }
     o_v(i)
@@ -114,42 +116,42 @@ class SpecialSkillAimingBase extends SpecialSkillBase_1.SpecialSkillBase
         s = (ModelManager_1.ModelManager.CreatureModel.GetEntitiesInRange(i, 496, e); this.Hte.Actor.Camp);
         let r = void 0;
         var o = new Set;
-        for (const m of e)
-            if (LockOnUtils_1.LockOnUtils.IsValidLockOnTarget(m))
-                if (m.Entity.GetComponent(193))
+        for (const S of e)
+            if (LockOnUtils_1.LockOnUtils.IsValidLockOnTarget(S))
+                if (S.Entity.GetComponent(193))
                 {
-                    var n = m.Entity.GetComponent(2);
+                    var n = S.Entity.GetComponent(2);
                     if (n)
                     {
                         n = CampUtils_1.CampUtils.GetCampRelationship(n.Actor.Camp, s);
                         if (2 === n)
                         {
-                            n = m.Entity.GetComponent(0)?.GetEntityType();
+                            n = S.Entity.GetComponent(0)?.GetEntityType();
                             if (n === Protocol_1.Aki.Protocol.kks.Proto_Monster)
                             {
-                                o.add(m);
-                                var n = m.Entity.GetComponent(3);
+                                o.add(S);
+                                var n = S.Entity.GetComponent(3);
                                 l = n?.GetMapPartCollision();
                                 if (n?.LockOnParts?.size)
-                                    for (var [, h] of n.LockOnParts) h.SoftLockValid && (h = this.CheckLockOnPoint(m, "", h.BoneNameString, t)) && (!r || h.Score < r.Score) && (r = h);
+                                    for (var [, a] of n.LockOnParts) a.SoftLockValid && (a = this.CheckLockOnPoint(S, "", a.BoneNameString, t)) && (!r || a.Score < r.Score) && (r = a);
                                 else if (l?.size)
-                                    for (var [a] of l)
+                                    for (var [h] of l)
                                     {
-                                        a = this.CheckLockOnPoint(m, a, "", t);
-                                        a && (!r || a.Score < r.Score) && (r = a)
+                                        h = this.CheckLockOnPoint(S, h, "", t);
+                                        h && (!r || h.Score < r.Score) && (r = h)
                                     }
                                 else
                                 {
-                                    n = this.CheckLockOnPoint(m, "", "", t);
+                                    n = this.CheckLockOnPoint(S, "", "", t);
                                     n && (!r || n.Score < r.Score) && (r = n)
                                 }
                             }
                         }
                     }
                 } let c = r?.Handle;
-        _ = r?.SocketName ?? "";
-        r && (this.xpv.DeepCopy(this.Hte.ActorLocationProxy); i = r.Handle.Entity.GetComponent(1).Owner; e = this.Bpv(this.xpv, r.TargetLocation, i)) && (i = this.kpv(e, o)) && (c = i; _ = "");
-        c === this.Opu.Target && _ === this.Opu.SocketName || (this.Opu.Target && this.OnTargetUnlocked(this.Opu.Target; this.Opu.SocketName), c && this.OnTargetLocked(c, _); this.Opu.Target = c; this.Opu.SocketName = _, EventSystem_1.EventSystem.Emit(this.SwitchLockTargetEventName, c, _))
+        m = r?.SocketName ?? "";
+        r && (this.xpv.DeepCopy(this.Hte.ActorLocationProxy); i = r.Handle.Entity.GetComponent(1).Owner; e = this.Bpv(this.xpv, r.TargetLocation, i)) && (i = this.kpv(e, o)) && (c = i; m = "");
+        c === this.Opu.Target && m === this.Opu.SocketName || (this.Opu.Target && this.OnTargetUnlocked(this.Opu.Target; this.Opu.SocketName), c && this.OnTargetLocked(c, m); this.Opu.Target = c; this.Opu.SocketName = m, EventSystem_1.EventSystem.Emit(this.SwitchLockTargetEventName, c, m))
     }
     CheckLockOnPoint(i, t, e, s)
     {

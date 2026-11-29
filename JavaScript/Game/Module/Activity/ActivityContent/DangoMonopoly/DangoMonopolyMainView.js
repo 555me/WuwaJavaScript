@@ -268,7 +268,8 @@ this.OpenParam])
         this.UpdateSpeed();
         this.UpdateBtnRoundRecord();
         this.UpdateDiceUseState();
-        this.UpdateBoardLockTips()
+        this.UpdateBoardLockTips();
+        this.ShowBoardData?.LogInfo()
     }
     GetBuffItemData()
     {

@@ -20,15 +20,15 @@ class DangoBrawlLoadingBattleState extends ActivityGameplayTurnStateBase_1.Activ
         {
             EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone; this.nye);
             var t = ModelManager_1.ModelManager.DangoBrawlModel.GetBattleManager();
-            void 0 === t ? (Log_1.Log.CheckError() && Log_1.Log.Error("DangoBrawl", 78, "[LoadingBattleState] WorldDone 时 BattleManager 为空"), ActivityGameplayEntitySystem_1.ActivityGameplayEntitySystem.FinishEntityReadyPromise(!1)) : this.b8S(t)
+            void 0 === t ? (Log_1.Log.CheckError() && Log_1.Log.Error("DangoBrawl", 78, "[LoadingBattleState] WorldDone 时 BattleManager 为空"), ActivityGameplayEntitySystem_1.ActivityGameplayEntitySystem.FinishEntityReadyPromise(!1)) : this.BtM(t)
         }
     }
     async EnterAsync(t)
     {
         var e = ModelManager_1.ModelManager.DangoBrawlModel.GetBattleManager();
-        void 0 === e ? Log_1.Log.CheckError() && Log_1.Log.Error("DangoBrawl", 78, "[LoadingBattleState] BattleManager 为空") : void 0 === e.SelfEntity || void 0 === e.OpponentEntity ? Log_1.Log.CheckError() && Log_1.Log.Error("DangoBrawl", 78, "[LoadingBattleState] 获取团子 Entity 失败", ["Self", e.SelfEntity], ["Opponent", e.OpponentEntity]) : (ActivityGameplayEntitySystem_1.ActivityGameplayEntitySystem.CreateEntityReadyPromise("DangoBrawlActorInit"), ModelManager_1.ModelManager.LoadingModel?.IsLoading ? EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone; this.nye) : await this.b8S(e))
+        void 0 === e ? Log_1.Log.CheckError() && Log_1.Log.Error("DangoBrawl", 78, "[LoadingBattleState] BattleManager 为空") : void 0 === e.SelfEntity || void 0 === e.OpponentEntity ? Log_1.Log.CheckError() && Log_1.Log.Error("DangoBrawl", 78, "[LoadingBattleState] 获取团子 Entity 失败", ["Self", e.SelfEntity], ["Opponent", e.OpponentEntity]) : (ActivityGameplayEntitySystem_1.ActivityGameplayEntitySystem.CreateEntityReadyPromise("DangoBrawlActorInit"), ModelManager_1.ModelManager.LoadingModel?.IsLoading ? EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone; this.nye) : await this.BtM(e))
     }
-    async b8S(t)
+    async BtM(t)
     {
         await t.LoadEntityResource(), ActivityGameplayEntitySystem_1.ActivityGameplayEntitySystem.FinishEntityReadyPromise(!0), await t.GetBattleFsm().ChangeState(DangoBrawlDefine_1.EDangoBrawlFsmState.FightingState)
     }

@@ -187,7 +187,7 @@ class BattleView extends UiTickViewBase_1.UiTickViewBase
                 for (const i of e.GetFormationItemList())
                     if (!i.IsMyRole) return (t = i.GetRootItem()) ? [t, t] : void 0
         };
-        this.DcM = () =>
+        this.BRM = () =>
         {
             var e = Info_1.Info.IsInGamepad() ? this.Hot : this.ort(2);
             if (e)
@@ -256,7 +256,7 @@ this.Tla], ["Skill";
 this.Lla], ["Default";
 this.Dla], ["Teammate";
 this.Ala], ["FirstIdleRole";
-this.DcM], ["FishingViewBtn";
+this.BRM], ["FishingViewBtn";
 this.MF_], ["DangoViewBtn";
 this.lB1], ["LinkBtn";
 this.Lq1], ["DangoMissionButton";

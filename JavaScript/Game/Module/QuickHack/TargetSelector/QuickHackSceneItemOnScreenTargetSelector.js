@@ -14,17 +14,17 @@ class QuickHackSceneItemOnScreenTargetSelector extends QuickHackBaseOnScreenTarg
     }
     CheckEntityValid(e)
     {
-        return !!e.IsInit && !((e = e.Entity).GetComponent(0).GetRemoveState() || !e.Active || !e.GetComponent(378) || !e.GetComponent(224))
+        return !!e.IsInit && !((e = e.Entity).GetComponent(0).GetRemoveState() || !e.Active || !e.GetComponent(380) || !e.GetComponent(226))
     }
     CheckEntityRendered(e)
     {
-        e = e.Entity.GetComponent(224), e.TryRefreshShowActor();
+        e = e.Entity.GetComponent(226), e.TryRefreshShowActor();
         e = e.CurLevelPrefabShowActor;
         return void 0 !== e && e.IsValid() && e.WasRecentlyRenderedOnScreen()
     }
     GetEntityLocation(e)
     {
-        var e = e.Entity.GetComponent(224);
+        var e = e.Entity.GetComponent(226);
         t = e.GetReferenceActor("Center");
         return t?.IsValid() ? t.D_K2_GetActorLocation() : e.ActorLocation
     }

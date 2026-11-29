@@ -31,7 +31,7 @@ let UiMotorSoarWingComponent = class UiMotorSoarWingComponent extends UiModelCom
         super(...arguments);
         this.ywr = void 0;
         this.n$t = void 0;
-        this.epS = void 0;
+        this.$MS = void 0;
         this.nF0 = void 0;
         this._ii = 0;
         this.sF0 = 0;
@@ -52,7 +52,7 @@ let UiMotorSoarWingComponent = class UiMotorSoarWingComponent extends UiModelCom
     {
         this.ywr = this.Owner.CheckGetComponent(0);
         this.n$t = this.Owner.CheckGetComponent(1);
-        this.epS = this.Owner.CheckGetComponent(36);
+        this.$MS = this.Owner.CheckGetComponent(36);
         this.nF0 = SkeletalObserverManager_1.SkeletalObserverManager.NewSkeletalObserver(26);
         this.SetActive(!1)
     }
@@ -88,7 +88,7 @@ let UiMotorSoarWingComponent = class UiMotorSoarWingComponent extends UiModelCom
     RefreshSoarWing(e)
     {
         var t;
-        this.aF0 ? (this.a0v(), (t = (this.nF0?.Model)?.CheckGetComponent(42))?.SetAttachActorComponent(this.n$t), t?.SetAttachSkinId(this.epS.GetSkinId()), t?.LoadModelByModelId(e, 0, !1, () =>
+        this.aF0 ? (this.a0v(), (t = (this.nF0?.Model)?.CheckGetComponent(42))?.SetAttachActorComponent(this.n$t), t?.SetAttachSkinId(this.$MS.GetSkinId()), t?.LoadModelByModelId(e, 0, !1, () =>
         {
             this.TrySetActive(!0);
             this.s0v(e)

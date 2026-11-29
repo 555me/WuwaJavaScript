@@ -63,11 +63,11 @@ class TeleportAssistant extends ControllerAssistantBase_1.ControllerAssistantBas
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(25294; this.dDi)
+        Net_1.Net.Register(27723; this.dDi)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(25294)
+        Net_1.Net.UnRegister(27723)
     }
     OnAddEvents()
     {
@@ -85,8 +85,8 @@ class TeleportAssistant extends ControllerAssistantBase_1.ControllerAssistantBas
     async RequestTeleportData()
     {
         var e = Protocol_1.Aki.Protocol.cCs.create();
-        e = await Net_1.Net.CallAsync(18464, e);
-        e && (e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 24608) : ModelManager_1.ModelManager.MapModel.UnlockTeleports(e.BVn, !0))
+        e = await Net_1.Net.CallAsync(23390, e);
+        e && (e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 17547) : ModelManager_1.ModelManager.MapModel.UnlockTeleports(e.BVn, !0))
     }
 }
 exports.TeleportAssistant = TeleportAssistant;

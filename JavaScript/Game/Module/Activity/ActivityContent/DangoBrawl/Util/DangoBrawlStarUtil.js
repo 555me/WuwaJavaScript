@@ -89,7 +89,7 @@ class DangoBrawlStarUtil
                 r = n.EffectNoSameItem;
                 for (const S of n.EffectItemTag) f.add(S)
             }
-            var i = DangoBrawlStarUtil.IjS(t, e);
+            var i = DangoBrawlStarUtil.wnM(t, e);
             l = new Map;
             for (let e = 0; e < t.length; e++)
             {
@@ -142,7 +142,7 @@ class DangoBrawlStarUtil
                 } for (let e = 0; e < a.length; e++) a[e].SetStarVisible(d.has(e))
         }
     }
-    static IjS(r, a)
+    static wnM(r, a)
     {
         for (let e = 0; e < r.length; e++)
         {

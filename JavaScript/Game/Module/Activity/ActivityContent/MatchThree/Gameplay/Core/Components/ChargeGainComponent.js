@@ -8,12 +8,12 @@ class ChargeGainComponent
 {
     constructor(t)
     {
-        this.jiM = t;
+        this.KfM = t;
         this.Caps = 0
     }
     OnCleared(t, e, s, o)
     {
-        this.jiM <= 0 || (t.AddCharge(this.jiM), t.EmitEnergyTrail(this.jiM))
+        this.KfM <= 0 || (t.AddCharge(this.KfM), t.EmitEnergyTrail(this.KfM))
     }
 }
 exports.ChargeGainComponent = ChargeGainComponent;

@@ -14,9 +14,9 @@ class PlotSceneArtWordTextPanel extends UiPanelBase_1.UiPanelBase
     constructor()
     {
         super(...arguments);
-        this.q8M = void 0;
-        this.F8M = void 0;
-        this.N8M = new FloatingSubtitleSpaceMarkWatcher_1.FloatingSubtitleSpaceMarkWatcher
+        this.poE = void 0;
+        this.voE = void 0;
+        this.yoE = new FloatingSubtitleSpaceMarkWatcher_1.FloatingSubtitleSpaceMarkWatcher
     }
     OnRegisterComponent()
     {
@@ -26,18 +26,18 @@ class PlotSceneArtWordTextPanel extends UiPanelBase_1.UiPanelBase
     {
         var a = this.GetText(0);
         a?.SetText(e), StringUtils_1.StringUtils.IsEmpty(t.Color) || a?.SetColor(UE.Color.FromHex(t.Color)), 0 < i && (a?.SetFontSize(i), FloatingSubtitleLanguageUtil_1.FloatingSubtitleLanguageUtil.EnableTextAdaptSize(a));
-        this.V8M(a, FloatingSubtitleLanguageUtil_1.FloatingSubtitleLanguageUtil.GetLayoutScale(i));
-        this.N8M.Start(a)
+        this.SoE(a, FloatingSubtitleLanguageUtil_1.FloatingSubtitleLanguageUtil.GetLayoutScale(i));
+        this.yoE.Start(a)
     }
     OnBeforeDestroy()
     {
-        this.N8M.Stop()
+        this.yoE.Stop()
     }
-    V8M(t, e)
+    SoE(t, e)
     {
-        t && (this.F8M ??= t.GetAnchorOffsetY(); t.SetAnchorOffsetY(this.F8M * e));
+        t && (this.voE ??= t.GetAnchorOffsetY(); t.SetAnchorOffsetY(this.voE * e));
         t = this.GetItem(1);
-        t && (this.q8M ??= t.GetAnchorOffsetY(); t.SetAnchorOffsetY(this.q8M * e))
+        t && (this.poE ??= t.GetAnchorOffsetY(); t.SetAnchorOffsetY(this.poE * e))
     }
 }
 exports.PlotSceneArtWordTextPanel = PlotSceneArtWordTextPanel;

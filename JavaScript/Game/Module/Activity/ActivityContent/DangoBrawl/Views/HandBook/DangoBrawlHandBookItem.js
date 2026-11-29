@@ -33,8 +33,8 @@ class DangoBrawlHandBookItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstra
         super(...arguments);
         this.fGt = void 0;
         this.Hea = void 0;
-        this.uyM = void 0;
-        this.dQS = [];
+        this.gxM = void 0;
+        this.flM = [];
         this.OnClickCb = void 0;
         this.OnUnlockAnimPlayed = void 0;
         this.IsSelected = t => !1;
@@ -58,7 +58,7 @@ this.N8e]]
     {
         this.Hea?.Clear();
         this.Hea = void 0;
-        this.dQS.splice(0)
+        this.flM.splice(0)
     }
     Refresh(t)
     {
@@ -70,12 +70,12 @@ this.N8e]]
         e = !t.IsUnlocked;
         o = !0 === t.IsNew;
         n = (n?.SetUIActive(e || o), e ? "Lock" : "Unlock");
-        o = (o ? (this.Hea?.PlayOrReplaySequenceByName(n); this.uyM = e; t.IsNew = !1; this.OnUnlockAnimPlayed?.(t.ItemId)) : void 0 !== this.uyM && this.uyM !== e && (this.Hea?.PlayOrReplaySequenceByName(n); this.Hea?.EndSequenceLastFrame(n); this.uyM = e); this.IsSelected(t.ItemId));
+        o = (o ? (this.Hea?.PlayOrReplaySequenceByName(n); this.gxM = e; t.IsNew = !1; this.OnUnlockAnimPlayed?.(t.ItemId)) : void 0 !== this.gxM && this.gxM !== e && (this.Hea?.PlayOrReplaySequenceByName(n); this.Hea?.EndSequenceLastFrame(n); this.gxM = e); this.IsSelected(t.ItemId));
         n = o ? 1 : 0;
         e = (this.GetExtendToggle(EHandBookItemComponent.TogItem)?.SetToggleStateForce(n, !1), DangoBrawlUtil_1.DangoBrawlUtil.RotatePanelPosList(t.ItemId, DangoBrawlDefine_1.EDangoBrawlRotate.Direction0));
-        this.mQS(e)
+        this.ClM(e)
     }
-    mQS(e)
+    ClM(e)
     {
         var n = this.GetSprite(EHandBookItemComponent.SprGrid);
         i = this.GetItem(EHandBookItemComponent.GridContent);
@@ -89,12 +89,12 @@ this.N8e]]
             {
                 var m = e[o];
                 m = r.op_Addition(new UE.Vector(m.ColIndex * a, -m.RowIndex * a, 0)).op_Addition(s);
-                let t = o < this.dQS.length ? this.dQS[o] : void 0;
-                void 0 === t && (t = LguiUtil_1.LguiUtil.CopyItem(n, i); this.dQS.push(t));
+                let t = o < this.flM.length ? this.flM[o] : void 0;
+                void 0 === t && (t = LguiUtil_1.LguiUtil.CopyItem(n, i); this.flM.push(t));
                 t.SetUIActive(!0);
                 t.SetUIRelativeLocation(m)
             }
-            for (let t = e.length; t < this.dQS.length; t++) this.dQS[t].SetUIActive(!1)
+            for (let t = e.length; t < this.flM.length; t++) this.flM[t].SetUIActive(!1)
         }
     }
     GetNavigationItem()
@@ -111,11 +111,11 @@ class DangoBrawlHandBookItemTemplateData
         this.OnClickCb = void 0;
         this.OnUnlockAnimPlayed = void 0;
         this.IsSelected = void 0;
-        this.TzS = 1
+        this.LuM = 1
     }
     GetTemplateIndex()
     {
-        return this.TzS
+        return this.LuM
     }
     CreateProxy()
     {

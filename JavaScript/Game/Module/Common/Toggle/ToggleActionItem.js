@@ -13,6 +13,7 @@ TimerSystem_1 = require("../../../../Core/Timer/TimerSystem");
 Global_1 = require("../../../Global");
 UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase");
 LevelSequencePlayer_1 = require("../LevelSequencePlayer");
+StringUtils_1 = require("../../../../Core/Utils/StringUtils");
 DELAY_REFRESH_TIME = 100;
 FONT_SIZE = 38;
 TRACKING_ICON_SIZE = 1.2;
@@ -43,11 +44,11 @@ class ToggleActionItem extends UiPanelBase_1.UiPanelBase
         this.dua = () =>
         {
             var t = Global_1.Global.CharacterController;
-            e = (0, puerts_1.$ref)(0);
             i = (0, puerts_1.$ref)(0);
-            t = (t.GetViewportSize(e, i), (0, puerts_1.$unref)(e));
-            e = (0, puerts_1.$unref)(i);
-            return new UE.IntPoint(t, e)
+            e = (0, puerts_1.$ref)(0);
+            t = (t.GetViewportSize(i, e), (0, puerts_1.$unref)(i));
+            i = (0, puerts_1.$unref)(e);
+            return new UE.IntPoint(t, i)
         };
         this.ToggleClick = t =>
         {
@@ -146,19 +147,18 @@ this.Text])) : (this.Qoa?.SetControlHeight(!0), Log_1.Log.CheckInfo() && Log_1.L
 this.Text])))) : Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCommon", 27, "[RefreshTextHeight] Refresh Invalid", ["text";
 this.Text])
     }
-    SetToggleTexture(e; i = !1)
+    SetToggleTexture(i; e = !1)
     {
         const s = this.GetTexture(2);
         if (s)
         {
-            s.SetUIItemScale(new UE.Vector(i ? TRACKING_ICON_SIZE : 1));
+            s.SetUIItemScale(new UE.Vector(e ? TRACKING_ICON_SIZE : 1));
             const h = this.GetTexture(2).GetOwner()?.GetComponentByClass(UE.UIExtendToggleTextureTransition.StaticClass());
             let t = void 0;
             h && (t = () =>
             {
                 h?.SetAllTransitionStateTexture(s.GetTexture())
-            });
-            this.SetTextureByPath(e, s, void 0, t)
+            }), StringUtils_1.StringUtils.IsBlank(i) || this.SetTextureByPath(i, s, void 0, t)
         }
     }
     SetToggleTextGray(t)

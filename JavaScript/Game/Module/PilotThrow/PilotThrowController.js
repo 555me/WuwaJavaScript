@@ -159,7 +159,7 @@ class PilotThrowController extends ControllerBase_1.ControllerBase
     static RequestChangePilotState(t)
     {
         var e = Protocol_1.Aki.Protocol.cif.create();
-        e.nKn = t ? Protocol_1.Aki.Protocol.mif.Proto_PTOThrow : Protocol_1.Aki.Protocol.mif.Proto_PTOCancel, Net_1.Net.Call(20827, e, () =>
+        e.nKn = t ? Protocol_1.Aki.Protocol.mif.Proto_PTOThrow : Protocol_1.Aki.Protocol.mif.Proto_PTOCancel, Net_1.Net.Call(23471, e, () =>
         {})
     }
 }(exports.PilotThrowController = PilotThrowController).NeedKeepCameraAndUi = !0;

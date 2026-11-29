@@ -34,7 +34,7 @@ this.QtaId]);
             if (!r?.Valid) return !1;
             if (!r.IsAutonomousProxy) return !1
         }
-        return !(this.存在Tag时才触发 && this.存在Tag时才触发.TagName !== StringUtils_1.NONE_STRING && !t?.GetComponent(227)?.HasTag(this.存在Tag时才触发.TagId) || (r = ModelManager_1.ModelManager.CharacterModel?.GetHandleByEntity(t); t = t?.GetComponent(232)?.CreateAnimNotifyContent(e.GetName(); this.exportIndex), r && t && (this.开始时直接结束其它Qta && ControllerHolder_1.ControllerHolder.QtaController.StopCurrentQta(), ControllerHolder_1.ControllerHolder.QtaController.StartQta(this.QtaId, void 0, 1,
+        return !(this.存在Tag时才触发 && this.存在Tag时才触发.TagName !== StringUtils_1.NONE_STRING && !t?.GetComponent(229)?.HasTag(this.存在Tag时才触发.TagId) || (r = ModelManager_1.ModelManager.CharacterModel?.GetHandleByEntity(t); t = t?.GetComponent(234)?.CreateAnimNotifyContent(e.GetName(); this.exportIndex), r && t && (this.开始时直接结束其它Qta && ControllerHolder_1.ControllerHolder.QtaController.StopCurrentQta(), ControllerHolder_1.ControllerHolder.QtaController.StartQta(this.QtaId, void 0, 1,
         {
             MessageId: t,
             EntityHandle: r

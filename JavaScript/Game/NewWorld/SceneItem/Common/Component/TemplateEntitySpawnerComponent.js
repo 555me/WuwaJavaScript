@@ -65,7 +65,7 @@ let TemplateEntitySpawnerComponent = TemplateEntitySpawnerComponent_1 = class Te
         {
             for (const t of this.vQ1)
             {
-                const e = t.GetComponent(227);
+                const e = t.GetComponent(229);
                 e && TimerSystem_1.TimerSystem.Next(() =>
                 {
                     e.RemoveTag(1090344258)
@@ -102,10 +102,10 @@ let TemplateEntitySpawnerComponent = TemplateEntitySpawnerComponent_1 = class Te
     {
         for (const n of this.vQ1)
         {
-            var t = n.GetComponent(224);
+            var t = n.GetComponent(226);
             if (t)
             {
-                var e = n.GetComponent(227);
+                var e = n.GetComponent(229);
                 if (e)
                 {
                     if (e.AddTag(1090344258), !t.GetIsSceneInteractionLoadCompleted())
@@ -128,6 +128,6 @@ let TemplateEntitySpawnerComponent = TemplateEntitySpawnerComponent_1 = class Te
         }
     }
 };
-TemplateEntitySpawnerComponent = TemplateEntitySpawnerComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(336)], TemplateEntitySpawnerComponent);
+TemplateEntitySpawnerComponent = TemplateEntitySpawnerComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(338)], TemplateEntitySpawnerComponent);
 exports.TemplateEntitySpawnerComponent = TemplateEntitySpawnerComponent;
 //# sourceMappingURL=TemplateEntitySpawnerComponent.js.map

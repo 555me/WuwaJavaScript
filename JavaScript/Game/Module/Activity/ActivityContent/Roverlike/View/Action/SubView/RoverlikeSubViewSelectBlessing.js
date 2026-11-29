@@ -51,7 +51,7 @@ class RoverlikeSubViewSelectBlessing extends RoverlikeActionSubViewBase_1.Roverl
             var e = new RoverlikeBlessingCardItem_1.RoverlikeBlessingCardItem;
             return e.BindOnItemSelect(this.CUv), e
         };
-        this.qnS = () =>
+        this.JhS = () =>
         {
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGuideTriggerEvent, "RoverlikeSelectBlessing"), ControllerHolder_1.ControllerHolder.UiNavigationNewController.MarkViewHandleRefreshNavigationDirty()
         };
@@ -107,7 +107,7 @@ this.Qho]]
     }
     SUv(e)
     {
-        this.uUv.RefreshByData(e; this.qnS, !0)
+        this.uUv.RefreshByData(e; this.JhS, !0)
     }
     pUv()
     {

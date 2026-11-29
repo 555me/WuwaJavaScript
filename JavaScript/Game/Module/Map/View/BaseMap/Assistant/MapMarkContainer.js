@@ -215,12 +215,13 @@ class MapMarkContainer
                 for (const k of s) this.RAy(k.MarkType, k.MarkId) || this.wAy(k)
         }
         this.GDl();
+        this.vOy();
         for ([, a] of this.hUi)
-            for (var [, n] of a)
+            for (var [, o] of a)
             {
-                t(n);
-                var o = n.GridId;
-                this.qDl.has(n.MarkId) || n.IsCanShowView && i.has(o) || (this.aUi.add(n), a.delete(n.MarkId))
+                t(o);
+                var n = o.GridId;
+                this.qDl.has(o.MarkId) || o.IsCanShowView && i.has(n) || (this.aUi.add(o), a.delete(o.MarkId))
             }
         for (const f of this.sUi) t(f);
         if (0 !== this.aUi.size)
@@ -246,13 +247,22 @@ class MapMarkContainer
             this.qDl.add(t.MarkId)
         }
     }
+    vOy()
+    {
+        for (const r of [52, 53])
+        {
+            var e = this.GetMarkItemsByType(r);
+            if (e)
+                for (var [, t] of e) t.IsTracked && (this.wAy(t); this.qDl.add(t.MarkId))
+        }
+    }
     FindNearbyMarkItems(r, e, a)
     {
         this.vlh.Flush();
         var t = MapUtil_1.MapUtil.GetQueryNearestIndexSet(r.WorldPosition, e);
         const i = [];
         s = e * e;
-        for (const n of t) this.nUi.get(n)?.forEach(e =>
+        for (const o of t) this.nUi.get(o)?.forEach(e =>
         {
             var t;
             (a?.(e) ?? !0) && (t = 9 !== r.MarkType && 22 !== r.MarkType || !MathUtils_1.MathUtils.IsNearlyZero(r.WorldPosition.Z) ? Vector_1.Vector.DistSquared(e.WorldPosition, r.WorldPosition) : Vector2D_1.Vector2D.DistSquared(Vector2D_1.Vector2D.Create(e.WorldPosition.X, e.WorldPosition.Y), Vector2D_1.Vector2D.Create(r.WorldPosition.X, r.WorldPosition.Y))) <= s && i.push([e, t])
@@ -265,7 +275,7 @@ class MapMarkContainer
         var t = MapUtil_1.MapUtil.GetQueryNearestIndexSet(r, e);
         const i = [];
         s = e * e;
-        for (const n of t) this.nUi.get(n)?.forEach(e =>
+        for (const o of t) this.nUi.get(o)?.forEach(e =>
         {
             var t;
             (a?.(e) ?? !0) && (t = Vector_1.Vector.DistSquared(e.WorldPosition, r)) <= s && i.push([e, t])
@@ -280,34 +290,34 @@ class MapMarkContainer
     TrackMapMark(t, r, a; i = !1)
     {
         var s = ModelManager_1.ModelManager.TrackModel.GetTrackData(1, r);
-        n = this.GetMarkItem(t, r);
-        if (n || s)
+        o = this.GetMarkItem(t, r);
+        if (o || s)
         {
             let e = 0;
-            s && (e = s.TrackSource; s.IconPath = n?.IconPath ?? s.IconPath), n && (e = n.TrackSource);
+            s && (e = s.TrackSource; s.IconPath = o?.IconPath ?? s.IconPath), o && (e = o.TrackSource);
             s = ModelManager_1.ModelManager.TrackModel.IsTracking(e, r);
             if (i || s !== a)
                 if (a)
                 {
-                    if (n)
+                    if (o)
                     {
-                        let e = n.MarkItemEntity.GetComponent(15)?.Config;
-                        40 === n.MarkType && (i = n; e = ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(i.ConfigId)), TrackController_1.TrackController.StartTrack(
+                        let e = o.MarkItemEntity.GetComponent(15)?.Config;
+                        40 === o.MarkType && (i = o; e = ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(i.ConfigId)), TrackController_1.TrackController.StartTrack(
                         {
-                            TrackSource: n.TrackSource,
+                            TrackSource: o.TrackSource,
                             Id: r,
                             MarkType: t,
-                            IconPath: n.IconPath,
-                            TrackTarget: n.TrackTarget,
-                            TrackInstanceId: n.RelativeInstanceDungeonId,
+                            IconPath: o.IconPath,
+                            TrackTarget: o.TrackTarget,
+                            TrackInstanceId: o.RelativeInstanceDungeonId,
                             TrackHudEnable: 1 === e?.TrackHudEnable,
                             TrackAutoCancelDistance: e?.TrackAutoCancelDistance
                         });
-                        this.sUi.add(n), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMarkItemTrackStateChange, n)
+                        this.sUi.add(o), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMarkItemTrackStateChange, o)
                     }
                 }
-            else TrackController_1.TrackController.EndTrack(e, r), n && (this.aUi.add(n); this.sUi.delete(n), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMarkItemTrackStateChange, n));
-            else n && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMarkItemTrackStateChange, n)
+            else TrackController_1.TrackController.EndTrack(e, r), o && (this.aUi.add(o); this.sUi.delete(o), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMarkItemTrackStateChange, o));
+            else o && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMarkItemTrackStateChange, o)
         }
     }
     TrackMark(e)

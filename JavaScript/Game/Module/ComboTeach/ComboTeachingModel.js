@@ -141,7 +141,7 @@ class ComboTeachingModel extends ModelBase_1.ModelBase
             const o = ConfigManager_1.ConfigManager.ComboTeachingConfig.GetComboTeachingConfig(e);
             e = Global_1.Global.BaseCharacter.GetEntityIdNoBlueprint();
             e = EntitySystem_1.EntitySystem.Get(e);
-            const t = e?.GetComponent(227);
+            const t = e?.GetComponent(229);
             i = e?.GetComponent(193);
             this.AddTagList.forEach(e =>
             {
@@ -184,7 +184,7 @@ class ComboTeachingModel extends ModelBase_1.ModelBase
             {
                 var e = Global_1.Global.BaseCharacter.GetEntityIdNoBlueprint();
                 e = EntitySystem_1.EntitySystem.Get(e);
-                const t = e?.GetComponent(227);
+                const t = e?.GetComponent(229);
                 o = (this.AddTagList.forEach(e =>
                 {
                     t?.RemoveTag(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e))

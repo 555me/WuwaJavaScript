@@ -13,11 +13,11 @@ class PhotoMainViewModel
         this.OnModeChanged = new Set;
         this.OnRequestPlaySwitchModeAnim = void 0;
         this.OnRequestWaitSwitchModeAnimEnd = void 0;
-        this.jVM = !1;
+        this.vsE = !1;
         this.OnSwitchingModeChanged = new Set;
-        this.M0M = 0;
+        this.wAM = 0;
         this.OnTabChanged = new Set;
-        this.pRM = 0;
+        this.ANM = 0;
         this.FovInputValue = 0;
         this.MoveForwardInputValue = 0;
         this.MoveRightInputValue = 0;
@@ -30,10 +30,10 @@ class PhotoMainViewModel
         this.OnRequestCreateSticker = new Set;
         this.OnRequestRemoveSticker = new Set;
         this.OnCameraReset = new Set;
-        this.E0M = 1;
+        this.LAM = 1;
         this.OnStickerSelectedChanged = new Set;
         this.OnStickerRemoved = new Set;
-        this.T0M = PhotoMainViewModel.DEFAULT_FRAME_ID;
+        this.bAM = PhotoMainViewModel.DEFAULT_FRAME_ID;
         this.OnFrameSelected = new Set;
         this.CurrentWeatherId = 0;
         this.CurrentWindId = exports.DEFAULT_SELECT_ID;
@@ -68,59 +68,59 @@ class PhotoMainViewModel
     }
     get IsSwitchingMode()
     {
-        return this.jVM
+        return this.vsE
     }
     SetSwitchingMode(t)
     {
-        if (this.jVM !== t)
+        if (this.vsE !== t)
         {
-            this.jVM = t;
+            this.vsE = t;
             for (const e of this.OnSwitchingModeChanged) e(t)
         }
     }
     get CurrentTabId()
     {
-        return this.M0M
+        return this.wAM
     }
     SetTabId(t)
     {
-        if (this.M0M !== t)
+        if (this.wAM !== t)
         {
-            this.M0M = t;
+            this.wAM = t;
             for (const e of this.OnTabChanged) e(t)
         }
     }
     get LastTabId()
     {
-        return this.pRM
+        return this.ANM
     }
     SetLastTabId(t)
     {
-        this.pRM = t
+        this.ANM = t
     }
     get CurrentStickerId()
     {
-        return this.E0M
+        return this.LAM
     }
     SetStickerId(t)
     {
-        this.E0M = t
+        this.LAM = t
     }
     get CurrentFrameId()
     {
-        return this.T0M
+        return this.bAM
     }
     SetFrameId(t)
     {
-        if (this.T0M !== t)
+        if (this.bAM !== t)
         {
-            this.T0M = t;
+            this.bAM = t;
             for (const e of this.OnFrameSelected) e(t)
         }
     }
     ResetFrameId()
     {
-        this.T0M = PhotoMainViewModel.DEFAULT_FRAME_ID
+        this.bAM = PhotoMainViewModel.DEFAULT_FRAME_ID
     }
 }(exports.PhotoMainViewModel = PhotoMainViewModel).DEFAULT_FRAME_ID = 1;
 //# sourceMappingURL=PhotoMainViewModel.js.map

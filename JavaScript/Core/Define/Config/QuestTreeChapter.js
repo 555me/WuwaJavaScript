@@ -28,6 +28,10 @@ class QuestTreeChapter
     {
         return this.titletext()
     }
+    get ChapterText()
+    {
+        return this.chaptertext()
+    }
     get Image()
     {
         return this.image()
@@ -80,33 +84,39 @@ class QuestTreeChapter
         e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    image(t)
+    chaptertext(t)
     {
         var e = this.J7.__offset(this.z7, 12);
         e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    regionimage(t)
+    image(t)
     {
         var e = this.J7.__offset(this.z7, 14);
         e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    innerregionimage(t)
+    regionimage(t)
     {
         var e = this.J7.__offset(this.z7, 16);
         e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    romannumberimage(t)
+    innerregionimage(t)
     {
         var e = this.J7.__offset(this.z7, 18);
         e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    innerbackgroundimage(t)
+    romannumberimage(t)
     {
         var e = this.J7.__offset(this.z7, 20);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+    }
+    innerbackgroundimage(t)
+    {
+        var e = this.J7.__offset(this.z7, 22);
         e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }

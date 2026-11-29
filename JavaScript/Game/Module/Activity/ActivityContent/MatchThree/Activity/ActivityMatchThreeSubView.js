@@ -18,21 +18,21 @@ class ActivityMatchThreeSubView extends ActivitySubViewBase_1.ActivitySubViewBas
     constructor()
     {
         super(...arguments);
-        this.LiM = void 0;
+        this.DfM = void 0;
         this.CommonInfoPanel = void 0;
-        this.PiM = e =>
+        this.AfM = e =>
         {
             ActivityController_1.ActivityController.JumpAndLogByCallback(this.ActivityBaseData, () =>
             {
                 var e;
-                ModelManager_1.ModelManager.GameModeModel.IsMulti ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Farm_ConnectBan") : void 0 !== this.LiM && (this.LiM.GetPreGuideQuestFinishState() ? UiManager_1.UiManager.OpenView("MatchThreeSelectLevelView") : (e = this.LiM.GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView("QuestView", e)))
+                ModelManager_1.ModelManager.GameModeModel.IsMulti ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Farm_ConnectBan") : void 0 !== this.DfM && (this.DfM.GetPreGuideQuestFinishState() ? UiManager_1.UiManager.OpenView("MatchThreeSelectLevelView") : (e = this.DfM.GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView("QuestView", e)))
             })
         };
-        this.biM = e =>
+        this.UfM = e =>
         {
-            this.LiM && e === this.LiM.Id && (this.Nqe(); this.BNe())
+            this.DfM && e === this.DfM.Id && (this.Nqe(); this.BNe())
         };
-        this.DiM = e =>
+        this.BfM = e =>
         {
             this.Nqe();
             this.BNe()
@@ -40,7 +40,7 @@ class ActivityMatchThreeSubView extends ActivitySubViewBase_1.ActivitySubViewBas
     }
     OnSetData()
     {
-        this.LiM = this.ActivityBaseData
+        this.DfM = this.ActivityBaseData
     }
     OnRegisterComponent()
     {
@@ -50,16 +50,16 @@ class ActivityMatchThreeSubView extends ActivitySubViewBase_1.ActivitySubViewBas
     {
         this.CommonInfoPanel = new ActivitySubViewGeneralInfo_1.ActivitySubViewGeneralInfo;
         this.CommonInfoPanel.SetData(this.ActivityBaseData), await this.CommonInfoPanel.CreateThenShowByActorAsync(this.GetItem(0).GetOwner());
-        this.CommonInfoPanel.SetClickFunc(this.PiM);
+        this.CommonInfoPanel.SetClickFunc(this.AfM);
         this.CommonInfoPanel.SetBtnText("CollectActivity_Button_ahead")
     }
     OnAddEventListener()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.biM), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMatchThreeChallengeStateUpdate; this.DiM)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.UfM), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMatchThreeChallengeStateUpdate; this.BfM)
     }
     OnRemoveEventListener()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.biM), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMatchThreeChallengeStateUpdate; this.DiM)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.UfM), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMatchThreeChallengeStateUpdate; this.BfM)
     }
     OnStart()
     {
@@ -75,11 +75,11 @@ class ActivityMatchThreeSubView extends ActivitySubViewBase_1.ActivitySubViewBas
     Nqe()
     {
         var e, t;
-        this.LiM && (e = this.LiM.GetPreGuideQuestFinishState(); this.GetItem(1)?.SetUIActive(e); this.GetText(2)?.SetUIActive(e), e) && (e = this.LiM.GetCompleteChallengeCount(); t = this.LiM.GetDisplayChallengeCount(); this.GetText(2)?.SetText(e + "/" + t))
+        this.DfM && (e = this.DfM.GetPreGuideQuestFinishState(); this.GetItem(1)?.SetUIActive(e); this.GetText(2)?.SetUIActive(e), e) && (e = this.DfM.GetCompleteChallengeCount(); t = this.DfM.GetDisplayChallengeCount(); this.GetText(2)?.SetText(e + "/" + t))
     }
     BNe()
     {
-        this.LiM && this.CommonInfoPanel && this.CommonInfoPanel.SetFunctionRedDotVisible(this.LiM.GetExDataRedPointShowState())
+        this.DfM && this.CommonInfoPanel && this.CommonInfoPanel.SetFunctionRedDotVisible(this.DfM.GetExDataRedPointShowState())
     }
 }
 exports.ActivityMatchThreeSubView = ActivityMatchThreeSubView;

@@ -3,8 +3,11 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-exports.SEAMLESS_UPDATE_TEAM_TIMEOUT = exports.CHANGING_ROLE_TIMEOUT = exports.AUTO_ROLE_OFFSET_DISTANCE = exports.needFixLocationTagList = exports.innerGroupType = exports.needInheritTypeSet = exports.beHitTagList = exports.CHECK_ROLE_INTERVAL = exports.EFFECT_DELAY_QUIT = exports.EFFECT_DELAY = exports.GO_DOWN_MATERIAL = exports.GO_BATTLE_EFFECT = exports.GO_BATTLE_MATERIAL = exports.SPECIAL_CHANGE_HEIGHT_AIR = exports.SPECIAL_CHANGE_HEIGHT_LAND = exports.SPECIAL_CHANGE_ANGLE_AIR = exports.SPECIAL_CHANGE_ANGLE_LAND = exports.SPECIAL_CHANGE_DIS_AIR = exports.SPECIAL_CHANGE_DIS_LAND = exports.DATA_LAYER_CHANGE_RADIUS = exports.SCENE_TEAM_MAX_NUM = void 0;
-exports.SCENE_TEAM_MAX_NUM = 4;
+exports.SEAMLESS_UPDATE_TEAM_TIMEOUT = exports.CHANGING_ROLE_TIMEOUT = exports.AUTO_ROLE_OFFSET_DISTANCE = exports.needFixLocationTagList = exports.innerGroupType = exports.needInheritTypeSet = exports.beHitTagList = exports.CHECK_ROLE_INTERVAL = exports.EFFECT_DELAY_QUIT = exports.EFFECT_DELAY = exports.GO_DOWN_MATERIAL = exports.GO_BATTLE_EFFECT = exports.GO_BATTLE_MATERIAL = exports.SPECIAL_CHANGE_HEIGHT_AIR = exports.SPECIAL_CHANGE_HEIGHT_LAND = exports.SPECIAL_CHANGE_ANGLE_AIR = exports.SPECIAL_CHANGE_ANGLE_LAND = exports.SPECIAL_CHANGE_DIS_AIR = exports.SPECIAL_CHANGE_DIS_LAND = exports.DATA_LAYER_CHANGE_RADIUS = exports.SCENE_TEAM_MAX_ENTITY_NUM = exports.SCENE_TEAM_MAX_NUM = exports.SCENE_TEAM_MAX_MECH_NUM = exports.SCENE_TEAM_MAX_ROLE_NUM = void 0;
+exports.SCENE_TEAM_MAX_ROLE_NUM = 4;
+exports.SCENE_TEAM_MAX_MECH_NUM = 3;
+exports.SCENE_TEAM_MAX_NUM = exports.SCENE_TEAM_MAX_ROLE_NUM;
+exports.SCENE_TEAM_MAX_ENTITY_NUM = exports.SCENE_TEAM_MAX_ROLE_NUM + exports.SCENE_TEAM_MAX_MECH_NUM;
 exports.DATA_LAYER_CHANGE_RADIUS = 2e4;
 exports.SPECIAL_CHANGE_DIS_LAND = 200;
 exports.SPECIAL_CHANGE_DIS_AIR = 150;

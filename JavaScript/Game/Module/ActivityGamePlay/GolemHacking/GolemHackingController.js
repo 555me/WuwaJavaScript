@@ -75,9 +75,9 @@ class GolemHackingController extends ActivityControllerBase_1.ActivityController
         else
         {
             var i = new Protocol_1.Aki.Protocol.ERp;
-            i = (i.w6n = this.ActivityId; i.LRp = new Protocol_1.Aki.Protocol.LRp; i.LRp.s5n = e, await Net_1.Net.CallAsync(18010, i));
+            i = (i.w6n = this.ActivityId; i.LRp = new Protocol_1.Aki.Protocol.LRp; i.LRp.s5n = e, await Net_1.Net.CallAsync(18769, i));
             if (!i) return !1;
-            if (i.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs) return ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(i.G9n, 25396), !1;
+            if (i.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs) return ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(i.G9n, 17437), !1;
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("GolemHacking", 78, "已完成骇入活动玩法 - 首次挑战", ["LevelId", e]);
             this.GetActivityData().OnLevelClear(e)
         }

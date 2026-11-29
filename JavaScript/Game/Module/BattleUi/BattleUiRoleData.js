@@ -16,13 +16,12 @@ ControllerHolder_1 = require("../../Manager/ControllerHolder");
 ModelManager_1 = require("../../Manager/ModelManager");
 BattleUiSpecialRoleDataAiMiSi_1 = require("./SpecialRoleData/BattleUiSpecialRoleDataAiMiSi");
 BattleUiSpecialRoleDataFuLuoLuo_1 = require("./SpecialRoleData/BattleUiSpecialRoleDataFuLuoLuo");
-BattleUiSpecialRoleDataLittleFox_1 = require("./SpecialRoleData/BattleUiSpecialRoleDataLittleFox");
 BattleUiSpecialRoleDataLuoSeLa_1 = require("./SpecialRoleData/BattleUiSpecialRoleDataLuoSeLa");
 BattleUiSpecialRoleDataLuPa_1 = require("./SpecialRoleData/BattleUiSpecialRoleDataLuPa");
 BattleUiSpecialRoleDataQingXiao_1 = require("./SpecialRoleData/BattleUiSpecialRoleDataQingXiao");
 BattleUiSpecialRoleDataSuoMing_1 = require("./SpecialRoleData/BattleUiSpecialRoleDataSuoMing");
 BattleUiSpecialRoleDataXinYueHu_1 = require("./SpecialRoleData/BattleUiSpecialRoleDataXinYueHu");
-specialRoleDataClassMap = new Map([[1207, BattleUiSpecialRoleDataLuPa_1.BattleUiSpecialRoleDataLuPa], [1608, BattleUiSpecialRoleDataFuLuoLuo_1.BattleUiSpecialRoleDataFuLuoLuo], [1210, BattleUiSpecialRoleDataAiMiSi_1.BattleUiSpecialRoleDataAiMiSi], [1109, BattleUiSpecialRoleDataLuoSeLa_1.BattleUiSpecialRoleDataLuoSeLa], [1413, BattleUiSpecialRoleDataQingXiao_1.BattleUiSpecialRoleDataQingXiao], [1312, BattleUiSpecialRoleDataSuoMing_1.BattleUiSpecialRoleDataSuoMing], [1311, BattleUiSpecialRoleDataXinYueHu_1.BattleUiSpecialRoleDataXinYueHu], [5051, BattleUiSpecialRoleDataLittleFox_1.BattleUiSpecialRoleDataLittleFox]]);
+specialRoleDataClassMap = new Map([[1207, BattleUiSpecialRoleDataLuPa_1.BattleUiSpecialRoleDataLuPa], [1608, BattleUiSpecialRoleDataFuLuoLuo_1.BattleUiSpecialRoleDataFuLuoLuo], [1210, BattleUiSpecialRoleDataAiMiSi_1.BattleUiSpecialRoleDataAiMiSi], [1109, BattleUiSpecialRoleDataLuoSeLa_1.BattleUiSpecialRoleDataLuoSeLa], [1413, BattleUiSpecialRoleDataQingXiao_1.BattleUiSpecialRoleDataQingXiao], [1312, BattleUiSpecialRoleDataSuoMing_1.BattleUiSpecialRoleDataSuoMing], [1311, BattleUiSpecialRoleDataXinYueHu_1.BattleUiSpecialRoleDataXinYueHu]]);
 class BattleUiRoleData
 {
     constructor()
@@ -34,6 +33,7 @@ class BattleUiRoleData
         this.RoleElementComponent = void 0;
         this.BuffComponent = void 0;
         this.ShieldComponent = void 0;
+        this.CombatValComponent = void 0;
         this.RoleQteComponent = void 0;
         this.CreatureDataComponent = void 0;
         this.BaseDeathComponent = void 0;
@@ -56,7 +56,6 @@ class BattleUiRoleData
         this.OnlyBattleInput = !1;
         this.HasEnergyTag = !1;
         this.CheckEnergyTag = !1;
-        this.OverrideRoleHeadIcon = void 0;
         this.i$e = [];
         this.oUg = void 0;
         this.o$e = (t, i, e) =>
@@ -112,6 +111,10 @@ class BattleUiRoleData
         {
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BattleUiShieldChanged; this.EntityHandle.Id)
         };
+        this.DdS = (t, i) =>
+        {
+            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BattleUiVirtualHpChanged; this.EntityHandle.Id, t, i)
+        };
         this.qoa = () =>
         {
             this.Goa()
@@ -130,10 +133,11 @@ class BattleUiRoleData
         this.EntityHandle = t;
         this.IsCurEntity = i;
         this.AttributeComponent = t.Entity.GetComponent(191);
-        this.GameplayTagComponent = t.Entity.GetComponent(227);
+        this.GameplayTagComponent = t.Entity.GetComponent(229);
         this.RoleElementComponent = t.Entity.GetComponent(104);
         this.BuffComponent = t.Entity.GetComponent(193);
         this.ShieldComponent = t.Entity.GetComponent(84);
+        this.CombatValComponent = t.Entity.GetComponent(395);
         this.RoleQteComponent = t.Entity.GetComponent(111);
         this.CreatureDataComponent = t.Entity.GetComponent(0);
         this.BaseDeathComponent = t.Entity.GetComponent(17);
@@ -165,6 +169,7 @@ class BattleUiRoleData
         this.RoleElementComponent = void 0;
         this.BuffComponent = void 0;
         this.ShieldComponent = void 0;
+        this.CombatValComponent = void 0;
         this.RoleQteComponent = void 0;
         this.CreatureDataComponent = void 0;
         this.BaseDeathComponent = void 0;
@@ -195,9 +200,10 @@ class BattleUiRoleData
         this.ListenForTagSignificantChanged(913890514; this.NQ_, !0);
         for (const e of BattleUiRoleData.SpecialStateTagMap.keys()) this.ListenForTagSignificantChanged(e; this.vJ1, !0);
         EventSystem_1.EventSystem.AddWithTarget(this.EntityHandle.Entity, EventDefine_1.EEventName.CharOnDirectionStateChanged; this._$e), EventSystem_1.EventSystem.AddWithTarget(this.EntityHandle.Entity, EventDefine_1.EEventName.CharShieldChange; this.u$e);
+        this.CombatValComponent.AddCombatValListener(Protocol_1.Aki.Protocol.nVy.Proto_CVT_VirtualHp; this.DdS);
         this.Goa(), EventSystem_1.EventSystem.AddWithTarget(this.EntityHandle.Entity, EventDefine_1.EEventName.CharQteTagRowNameChanged; this.qoa);
         var t = this.AttributeComponent;
-        t.AddListener(EAttributeId.Proto_Life; this.hXe), t.AddListener(EAttributeId.l5n; this.hXe), t.AddListener(EAttributeId.Proto_Lv; this.m2), t.AddListener(EAttributeId.Proto_ElementEnergy; this.o$e), t.AddListener(EAttributeId.Proto_ElementEnergyMax; this.o$e), t.AddListener(EAttributeId.EFS; this.Trc), t.AddListener(EAttributeId.Proto_EnergyMax; this.Trc)
+        t.AddListener(EAttributeId.Proto_Life; this.hXe), t.AddListener(EAttributeId.l5n; this.hXe), t.AddListener(EAttributeId.Proto_Lv; this.m2), t.AddListener(EAttributeId.Proto_ElementEnergy; this.o$e), t.AddListener(EAttributeId.Proto_ElementEnergyMax; this.o$e), t.AddListener(EAttributeId.qQS; this.Trc), t.AddListener(EAttributeId.Proto_EnergyMax; this.Trc)
     }
     m$e()
     {
@@ -205,7 +211,7 @@ class BattleUiRoleData
         var t;
         this.i$e.length = 0;
         this.boa && (this.boa.EndTask(); this.boa = void 0);
-        this.EntityHandle?.Valid ? (EventSystem_1.EventSystem.RemoveWithTarget(this.EntityHandle.Entity, EventDefine_1.EEventName.CharOnDirectionStateChanged; this._$e), EventSystem_1.EventSystem.RemoveWithTarget(this.EntityHandle.Entity, EventDefine_1.EEventName.CharShieldChange; this.u$e), EventSystem_1.EventSystem.RemoveWithTarget(this.EntityHandle.Entity, EventDefine_1.EEventName.CharQteTagRowNameChanged; this.qoa), (t = this.AttributeComponent).RemoveListener(EAttributeId.Proto_Life; this.hXe), t.RemoveListener(EAttributeId.l5n; this.hXe), t.RemoveListener(EAttributeId.Proto_Lv; this.m2), t.RemoveListener(EAttributeId.Proto_ElementEnergy; this.o$e), t.RemoveListener(EAttributeId.Proto_ElementEnergyMax; this.o$e)) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 17, "BattelUi清理RoleData时，Entity不合法")
+        this.EntityHandle?.Valid ? (EventSystem_1.EventSystem.RemoveWithTarget(this.EntityHandle.Entity, EventDefine_1.EEventName.CharOnDirectionStateChanged; this._$e), EventSystem_1.EventSystem.RemoveWithTarget(this.EntityHandle.Entity, EventDefine_1.EEventName.CharShieldChange; this.u$e); this.CombatValComponent && this.CombatValComponent.RemoveCombatValListener(Protocol_1.Aki.Protocol.nVy.Proto_CVT_VirtualHp; this.DdS), EventSystem_1.EventSystem.RemoveWithTarget(this.EntityHandle.Entity, EventDefine_1.EEventName.CharQteTagRowNameChanged; this.qoa), (t = this.AttributeComponent).RemoveListener(EAttributeId.Proto_Life; this.hXe), t.RemoveListener(EAttributeId.l5n; this.hXe), t.RemoveListener(EAttributeId.Proto_Lv; this.m2), t.RemoveListener(EAttributeId.Proto_ElementEnergy; this.o$e), t.RemoveListener(EAttributeId.Proto_ElementEnergyMax; this.o$e)) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 17, "BattelUi清理RoleData时，Entity不合法")
     }
     ListenForTagSignificantChanged(t, i; e = !1)
     {
@@ -234,15 +240,11 @@ class BattleUiRoleData
     CanUseUltraSkill()
     {
         var t, i;
-        return this.CheckEnergyTag ? this.HasEnergyTag : !!(t = this.AttributeComponent) && (i = t.GetCurrentValue(EAttributeId.EFS); t.GetCurrentValue(EAttributeId.Proto_EnergyMax) <= i)
+        return this.CheckEnergyTag ? this.HasEnergyTag : !!(t = this.AttributeComponent) && (i = t.GetCurrentValue(EAttributeId.qQS); t.GetCurrentValue(EAttributeId.Proto_EnergyMax) <= i)
     }
     SetHasEnergyTag(t)
     {
         this.HasEnergyTag !== t && (this.HasEnergyTag = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BattleUiEnergyChanged; this.EntityHandle.Id))
-    }
-    SetOverrideRoleHeadIcon(t)
-    {
-        this.OverrideRoleHeadIcon = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BattleUiRoleHeadChanged; this.EntityHandle.Id)
     }
 }(exports.BattleUiRoleData = BattleUiRoleData).HideElementTagList = [-1623647531, 666997186, -1987078323, -1751370752, 1522720219, 33752370];
 BattleUiRoleData.SpecialStateTagMap = new Map([[-1254507003, 0], [342806233, 2], [-1602588323, 1], [-1785184580, 3], [-1976301727, 4], [-106828648, 5], [-1046853507, 6], [-1382663732, 7]]);

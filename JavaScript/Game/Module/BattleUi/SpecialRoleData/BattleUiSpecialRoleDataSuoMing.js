@@ -14,28 +14,28 @@ class BattleUiSpecialRoleDataSuoMing extends BattleUiSpecialRoleDataBase_1.Battl
         super(...arguments);
         this.Dgd = (t, e) =>
         {
-            this.KfS()
+            this.jyS()
         };
         this.Trc = (t, e, i) =>
         {
-            this.KfS()
+            this.jyS()
         }
     }
     OnInit()
     {
-        this.RoleData && (this.RoleData.CheckEnergyTag = !0; this.RoleData.ListenForTagSignificantChanged(energyUnlockTagId; this.Dgd); this.RoleData.AttributeComponent?.AddListener(CharacterAttributeTypes_1.EAttributeId.EFS; this.Trc); this.RoleData.AttributeComponent?.AddListener(CharacterAttributeTypes_1.EAttributeId.Proto_EnergyMax; this.Trc); this.KfS())
+        this.RoleData && (this.RoleData.CheckEnergyTag = !0; this.RoleData.ListenForTagSignificantChanged(energyUnlockTagId; this.Dgd); this.RoleData.AttributeComponent?.AddListener(CharacterAttributeTypes_1.EAttributeId.qQS; this.Trc); this.RoleData.AttributeComponent?.AddListener(CharacterAttributeTypes_1.EAttributeId.Proto_EnergyMax; this.Trc); this.jyS())
     }
     OnClear()
     {
-        this.RoleData?.AttributeComponent?.RemoveListener(CharacterAttributeTypes_1.EAttributeId.EFS; this.Trc);
+        this.RoleData?.AttributeComponent?.RemoveListener(CharacterAttributeTypes_1.EAttributeId.qQS; this.Trc);
         this.RoleData?.AttributeComponent?.RemoveListener(CharacterAttributeTypes_1.EAttributeId.Proto_EnergyMax; this.Trc)
     }
-    KfS()
+    jyS()
     {
         var t;
         e = this.RoleData?.AttributeComponent;
         i = this.RoleData?.GameplayTagComponent;
-        e && i ? (t = e.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.EFS); e = e.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_EnergyMax); i = i.HasTag(energyUnlockTagId); this.RoleData?.SetHasEnergyTag(i && e <= t)) : this.RoleData?.SetHasEnergyTag(!1)
+        e && i ? (t = e.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.qQS); e = e.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_EnergyMax); i = i.HasTag(energyUnlockTagId); this.RoleData?.SetHasEnergyTag(i && e <= t)) : this.RoleData?.SetHasEnergyTag(!1)
     }
 }
 exports.BattleUiSpecialRoleDataSuoMing = BattleUiSpecialRoleDataSuoMing;

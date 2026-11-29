@@ -11,7 +11,7 @@ class LevelConditionCheckDollGrabShowcaseItemComboAchieved extends LevelGeneralB
     Check(e, r)
     {
         var a, t, n, o, s;
-        return !(!e.LimitParams || !e.LimitParamsOpe || void 0 === (s = e.LimitParams.get("EntityId")) || isNaN(Number(s)) || void 0 === (n = e.LimitParams.get("Count")) || (a = Number(n), isNaN(a)) || !(t = e.LimitParamsOpe.get("Count")) || !((n = ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(Number(s))) && n.Entity && (e = n.Entity.GetComponent(382)) && (o = e.GetCollectData()))) && (s = o.CurrentCollectCount, "" === t ? s === a : "!=" === t ? s !== a : ">" === t ? a < s : ">=" === t ? a <= s : "<" === t ? s < a : "<=" === t && s <= a)
+        return !(!e.LimitParams || !e.LimitParamsOpe || void 0 === (s = e.LimitParams.get("EntityId")) || isNaN(Number(s)) || void 0 === (n = e.LimitParams.get("Count")) || (a = Number(n), isNaN(a)) || !(t = e.LimitParamsOpe.get("Count")) || !((n = ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(Number(s))) && n.Entity && (e = n.Entity.GetComponent(384)) && (o = e.GetCollectData()))) && (s = o.CurrentCollectCount, "" === t ? s === a : "!=" === t ? s !== a : ">" === t ? a < s : ">=" === t ? a <= s : "<" === t ? s < a : "<=" === t && s <= a)
     }
     CheckNew(e, r, a)
     {
@@ -19,7 +19,7 @@ class LevelConditionCheckDollGrabShowcaseItemComboAchieved extends LevelGeneralB
         if (!t) return !1;
         e = ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(t.ShowcaseEntityId);
         if (!e || !e.Entity) return !1;
-        e = e.Entity.GetComponent(382);
+        e = e.Entity.GetComponent(384);
         if (!e) return !1;
         e = e.GetCollectData();
         if (!e) return !1;

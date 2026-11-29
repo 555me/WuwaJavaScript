@@ -27,7 +27,9 @@ OpenHarmonySdkController_1 = require("../KuroSdk/OpenHarmonySdkController");
 KscController_1 = require("../KuroSimpleCombat/KscController");
 LevelFlowController_1 = require("../LevelFlow/LevelFlowController");
 LevelAimLineController_1 = require("../LevelGamePlay/AimLine/LevelAimLineController");
+AlertAreaController_1 = require("../LevelGamePlay/AlertArea/AlertAreaController");
 BigStuffedDollController_1 = require("../LevelGamePlay/BigStuffedDoll/BigStuffedDollController");
+BubbleBarrierDebugController_1 = require("../LevelGamePlay/BubbleBarrier/BubbleBarrierDebugController");
 CipherController_1 = require("../LevelGamePlay/Cipher/CipherController");
 DollGrabMachineController_1 = require("../LevelGamePlay/DollGrabMachine/DollGrabMachineController");
 DollGrabShowcaseController_1 = require("../LevelGamePlay/DollGrabMachine/DollGrabShowcaseController");
@@ -41,6 +43,7 @@ GongduolaSummonController_1 = require("../LevelGamePlay/GongduolaSummon/Gongduol
 GravityFlipController_1 = require("../LevelGamePlay/GravityFlip/GravityFlipController");
 GuaranteeController_1 = require("../LevelGamePlay/Guarantee/GuaranteeController");
 ItemInspectController_1 = require("../LevelGamePlay/ItemInspect/ItemInspectController");
+JellyfishFollowShooterController_1 = require("../LevelGamePlay/Jellyfish/FollowShooter/JellyfishFollowShooterController");
 LevelGamePlayController_1 = require("../LevelGamePlay/LevelGamePlayController");
 LevelGeneralController_1 = require("../LevelGamePlay/LevelGeneralController");
 LevelPickInteractController_1 = require("../LevelGamePlay/LevelPickControl/LevelPickInteractController");
@@ -332,6 +335,7 @@ CrowdAiController_1 = require("../NewWorld/Character/Npc/Controller/CrowdAiContr
 NpcPerformController_1 = require("../NewWorld/Character/Npc/Controller/NpcPerformController");
 NpcTimetableController_1 = require("../NewWorld/Character/Npc/Controller/NpcTimetableController");
 NpcVehicleRiderController_1 = require("../NewWorld/Character/Npc/Controller/NpcVehicleRiderController");
+MechaController_1 = require("../NewWorld/Character/Role/Mecha/Controller/MechaController");
 RoleAudioController_1 = require("../NewWorld/Character/Role/RoleAudioController");
 RoleTriggerController_1 = require("../NewWorld/Character/Role/RoleTriggerController");
 ChargeSlashGameplayController_1 = require("../NewWorld/SceneItem/Controller/ChargeSlashGameplayController");
@@ -1137,11 +1141,17 @@ class ControllerRegisterManager
         ControllerHolder_1.ControllerHolder.ElementalFieldVolumeController = ElementalFieldVolumeController_1.ElementalFieldVolumeController;
         this.qp(ElementalFieldVolumeController_1.ElementalFieldVolumeController);
         ControllerHolder_1.ControllerHolder.ElementalCasketController = ElementalCasketController_1.ElementalCasketController;
-        this.qp(ElementalCasketController_1.ElementalCasketController), Info_1.Info.IsPlayInEditor && (ControllerHolder_1.ControllerHolder.ElementalFieldDebugDrawController = ElementalFieldDebugDrawController_1.ElementalFieldDebugDrawController; this.qp(ElementalFieldDebugDrawController_1.ElementalFieldDebugDrawController));
+        this.qp(ElementalCasketController_1.ElementalCasketController);
+        ControllerHolder_1.ControllerHolder.AlertAreaController = AlertAreaController_1.AlertAreaController;
+        this.qp(AlertAreaController_1.AlertAreaController);
+        ControllerHolder_1.ControllerHolder.JellyfishFollowShooterController = JellyfishFollowShooterController_1.JellyfishFollowShooterController;
+        this.qp(JellyfishFollowShooterController_1.JellyfishFollowShooterController), Info_1.Info.IsPlayInEditor && (ControllerHolder_1.ControllerHolder.ElementalFieldDebugDrawController = ElementalFieldDebugDrawController_1.ElementalFieldDebugDrawController; this.qp(ElementalFieldDebugDrawController_1.ElementalFieldDebugDrawController)), Info_1.Info.IsBuildShipping || (ControllerHolder_1.ControllerHolder.BubbleBarrierDebugController = BubbleBarrierDebugController_1.BubbleBarrierDebugController; this.qp(BubbleBarrierDebugController_1.BubbleBarrierDebugController));
         ControllerHolder_1.ControllerHolder.GiantController = GiantController_1.GiantController;
         this.qp(GiantController_1.GiantController);
         ControllerHolder_1.ControllerHolder.PianoGameplayController = PianoGameplayController_1.PianoGameplayController;
-        this.qp(PianoGameplayController_1.PianoGameplayController), !0
+        this.qp(PianoGameplayController_1.PianoGameplayController);
+        ControllerHolder_1.ControllerHolder.MechaController = MechaController_1.MechaController;
+        this.qp(MechaController_1.MechaController), !0
     }
     static RegisterTick()
     {
@@ -1162,7 +1172,7 @@ class ControllerRegisterManager
         this.PBe(CharacterShadowController_1.CharacterShadowController);
         this.PBe(AiModelController_1.AiModelController);
         this.PBe(AreaController_1.AreaController);
-        this.PBe(DamageUiController_1.DamageUiController), Info_1.Info.IsBuildShipping || (this.PBe(CombatDebugDrawController_1.CombatDebugDrawController); this.PBe(CrashCollectionController_1.CrashCollectionController); this.PBe(LevelRangeDebugDrawController_1.LevelRangeDebugDrawController)), Info_1.Info.IsPlayInEditor && this.PBe(ElementalFieldDebugDrawController_1.ElementalFieldDebugDrawController);
+        this.PBe(DamageUiController_1.DamageUiController), Info_1.Info.IsBuildShipping || (this.PBe(CombatDebugDrawController_1.CombatDebugDrawController); this.PBe(CrashCollectionController_1.CrashCollectionController); this.PBe(LevelRangeDebugDrawController_1.LevelRangeDebugDrawController)), Info_1.Info.IsPlayInEditor && this.PBe(ElementalFieldDebugDrawController_1.ElementalFieldDebugDrawController), Info_1.Info.IsBuildShipping || this.PBe(BubbleBarrierDebugController_1.BubbleBarrierDebugController);
         this.PBe(PlotController_1.PlotController);
         this.PBe(PhotographController_1.PhotographController);
         this.PBe(PhotographQuickController_1.PhotographQuickController);
@@ -1233,7 +1243,8 @@ class ControllerRegisterManager
         this.PBe(SceneOpacityController_1.SceneOpacityController);
         this.PBe(ElementalFieldCameraBlockController_1.ElementalFieldCameraBlockController);
         this.PBe(ComboTimelineReplayController_1.ComboTimelineReplayController);
-        this.PBe(PianoGameplayController_1.PianoGameplayController), !0
+        this.PBe(PianoGameplayController_1.PianoGameplayController);
+        this.PBe(AlertAreaController_1.AlertAreaController), !0
     }
     static qp(r)
     {

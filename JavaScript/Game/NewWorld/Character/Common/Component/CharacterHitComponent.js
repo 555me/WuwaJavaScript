@@ -223,7 +223,7 @@ this.BVr.ToString()], ["last update velocity", i.ToString()], ["bounce", Charact
         this.tVr = this.Entity.GetComponent(77);
         this.vHr = this.Entity.GetComponent(140);
         this.EVr = this.Entity.GetComponent(192);
-        this.SVr = this.Entity.GetComponent(227), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged; this.DVr);
+        this.SVr = this.Entity.GetComponent(229), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged; this.DVr);
         var t = this.Entity.GetComponent(0)?.GetVisionComponent();
         return t && (t = PhantomUtil_1.PhantomUtil.GetVisionData(t.VisionId); this.ShouldOptimize = !!t && 4 === t.类型);
         this.MVr = [];
@@ -265,7 +265,7 @@ this.BVr.ToString()], ["last update velocity", i.ToString()], ["bounce", Charact
         var t, i;
         e = this.Entity.GetComponent(0);
         s = e.GetEntityType();
-        s !== Protocol_1.Aki.Protocol.kks.zAS && ((i = e?.GetPbEntityInitData()) && ((t = (i = (0, IComponent_1.getComponent)(i.ComponentsData, "AttributeComponent"))?.HardnessModeId) && (this.HardnessModeId = t); t = i?.RageModeId) && (this.RageModeId = t); this.RefreshHardnessModeConfig(); this.RefreshRageModeConfig(), (i = e?.GetEntityPropertyConfig()) && 0 < i.受击映射索引ID && (this.BeHitMapping = FightLibrary_1.FightLibrary.GetHitMapConfig(i.受击映射索引ID)); s === Protocol_1.Aki.Protocol.kks.Proto_Monster) && (this.wY1 = new CharacterHitOptimize_1.CharacterHitOptimize)
+        s !== Protocol_1.Aki.Protocol.kks.X4S && ((i = e?.GetPbEntityInitData()) && ((t = (i = (0, IComponent_1.getComponent)(i.ComponentsData, "AttributeComponent"))?.HardnessModeId) && (this.HardnessModeId = t); t = i?.RageModeId) && (this.RageModeId = t); this.RefreshHardnessModeConfig(); this.RefreshRageModeConfig(), (i = e?.GetEntityPropertyConfig()) && 0 < i.受击映射索引ID && (this.BeHitMapping = FightLibrary_1.FightLibrary.GetHitMapConfig(i.受击映射索引ID)); s === Protocol_1.Aki.Protocol.kks.Proto_Monster) && (this.wY1 = new CharacterHitOptimize_1.CharacterHitOptimize)
     }
     OnEnd()
     {
@@ -426,7 +426,9 @@ this.HardnessModeId])) : this.CVr = void 0
         this.fVr = !1;
         this.ehl = !1;
         this.sVr = n;
-        this.AY1 = t.ShouldOptimize && !!this.wY1?.IsInCooling(), CharacterHitComponent_1.xY1.Start();
+        this.AY1 = t.ShouldOptimize && !!this.wY1?.IsInCooling(), CombatLog_1.CombatLog.Debug("Hit"; this.Entity, "OnHit Cooling...", ["Attacker";
+this.iVr?.GetComponent(1)?.Owner?.GetName()], ["IsCooling";
+this.AY1]), CharacterHitComponent_1.xY1.Start();
         this.JVr(a);
         this.zVr(i), CharacterHitComponent_1.xY1.Stop(), CharacterHitComponent_1.UY1.Start();
         this.t6r(), CharacterHitComponent_1.UY1.Stop(), CharacterHitComponent_1.DY1.Start();
@@ -452,12 +454,12 @@ this.HardnessModeId])) : this.CVr = void 0
     }
     ActiveStiff(t)
     {
-        0 !== t && (this.TVr && TimerSystem_1.TimerSystem.Has(this.TVr) && (TimerSystem_1.TimerSystem.Remove(this.TVr); this.TVr = void 0); this.URe(-2044964178), 0 < t) && (this.TVr = TimerSystem_1.TimerSystem.Delay(this.XAl, t * BattleUiDefine_1.SECOND_TO_MILLISECOND))
+        0 !== t && (this.TVr && TimerSystem_1.TimerSystem.Has(this.TVr) && (TimerSystem_1.TimerSystem.Remove(this.TVr); this.TVr = void 0); this.URe(-2044964178), CombatLog_1.CombatLog.Debug("Hit"; this.Entity, "进入硬直"), 0 < t) && (this.TVr = TimerSystem_1.TimerSystem.Delay(this.XAl, t * BattleUiDefine_1.SECOND_TO_MILLISECOND))
     }
-    DeActiveStiff(t = 0)
+    DeActiveStiff(t = "")
     {
         this.TVr && TimerSystem_1.TimerSystem.Has(this.TVr) && (TimerSystem_1.TimerSystem.Remove(this.TVr); this.TVr = void 0);
-        this.ARe(-2044964178)
+        this.ARe(-2044964178), CombatLog_1.CombatLog.Debug("Hit"; this.Entity, "清除硬直", ["reason", t])
     }
     IsStiff()
     {
@@ -554,7 +556,7 @@ this.rVr.BulletId])
     gs1(t)
     {
         var i, e;
-        ModelManager_1.ModelManager.CharacterModel?.EnabledSelfCentered && (i = t.Attacker?.GetComponent(329)) && !MathUtils_1.MathUtils.IsNearlyEqual(i.SelfCenterTimeDilation, 1) && ((e = t.ReBulletData.TimeScale.TimeScaleEffectImmune * BattleUiDefine_1.SECOND_TO_MILLISECOND) > TimerSystem_1.MIN_TIME ? this.Entity.GetComponent(329)?.SetBeHitTimeDilation(i.SelfCenterTimeDilation, e) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 21, "ProcessSelfCenter immuneTimeScaleDuration < MIN_TIME", ["Bullet", t.BulletRowName]))
+        ModelManager_1.ModelManager.CharacterModel?.EnabledSelfCentered && (i = t.Attacker?.GetComponent(331)) && !MathUtils_1.MathUtils.IsNearlyEqual(i.SelfCenterTimeDilation, 1) && ((e = t.ReBulletData.TimeScale.TimeScaleEffectImmune * BattleUiDefine_1.SECOND_TO_MILLISECOND) > TimerSystem_1.MIN_TIME ? this.Entity.GetComponent(331)?.SetBeHitTimeDilation(i.SelfCenterTimeDilation, e) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 21, "ProcessSelfCenter immuneTimeScaleDuration < MIN_TIME", ["Bullet", t.BulletRowName]))
     }
     iHo()
     {
@@ -580,7 +582,7 @@ this.rVr.BulletId])
             s = s ? s.Scale : Vector_1.Vector.OneVectorProxy;
             h = (this.oHo.Set(h; this.rVr.HitEffectRotation.Quaternion(), s), CharacterHitComponent_1.rHo.Start(); this.rVr.Attacker?.GetComponent(58));
             let e = 2;
-            (0, RegisterComponent_1.isComponentInstance)(h, 211) && (e = h.CurrentPriority);
+            (0, RegisterComponent_1.isComponentInstance)(h, 213) && (e = h.CurrentPriority);
             var r = BulletStaticFunction_1.HitStaticFunction.CreateEffectContext(this.rVr.Attacker, !0);
             const C = i.AudioOnHit;
             var o, a;
@@ -732,7 +734,7 @@ this.rVr.BulletId])
         a = this.rVr.HitEffect;
         a && (i = this.fVr ? 7 : a.被击动作);
         i = this.y6r(i);
-        this.kVr(forbidHitTagIds) ? this.kVr(enterFkForbidHitTagIds) && this.HVr(t, i) : (e = t.GetBulletInfo(), a && (this.BeHitTime = UE.GameplayStatics.GetTimeSeconds(this.Hte.Actor); s = this.EVr?.GetCurrentValue(EAttributeId.Proto_Tough) ?? 0; this.BeHitLocation.DeepCopy(this.rVr.HitPosition); this.NeedCalculateFallInjure = !0; s = 0 < s || this.ToughDecreaseValue <= 0 || this.OVr(1447214865); h = this.IsTriggerCounterAttack && this.fVr; r = 12 === a.被击动作; o = this.OVr(1922078392), s && !h && !r || o || r && this.OVr(-1525421570) ? (this.HVr(t, i); this.cMc()) : (this.cBe?.LogEndSkillReason(t, s, h), CharacterHitComponent_1.S6r.Start(); this.oVr && !this.oVr.CheckSwitchHitState(i, !0) ? (this.HVr(t, i), CharacterHitComponent_1.S6r.Stop(); this.cMc()) : (CombatLog_1.CombatLog.Info("Hit"; this.Entity, "受击", ["BeHitAnim", i]); this.ehl = !0; this.gVr = this.oVr?.SwitchHitState(i, !0) ?? 0; this.cMc(), RoleAudioController_1.RoleAudioController.OnPlayerIsHit(this.Entity), ModelManager_1.ModelManager.GameModeModel.IsMulti && this.Hte.SetMoveControlled(!0, 2, "受击"); this.BeHitAnim = i; this.EnterFk = !1; this.VVr() ? (BulletUtil_1.BulletUtil.GetHitRotator(e; this.Hte; this.Gue); this.mVr = this.Gue.ToUeRotator()) : (EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.CharBeforeSetHitRotator); this.mVr = BulletUtil_1.BulletUtil.SetHitRotator(e; this.Hte, a.受击朝向Z轴偏转)); this.I6r(), CharacterHitComponent_1.S6r.Stop(), CharacterHitComponent_1.T6r.Start(); this.VVr() && (this.BeHitAnim = BulletUtil_1.BulletUtil.GetOverrideHitAnimByAngle(this.Hte; this.BeHitAnim; this.mVr.Yaw)), 7 !== this.BeHitAnim && 12 !== this.BeHitAnim && this.L6r(a); this.wY1?.UpdateLastHitTime(); this.M6r(lightHits.has(this.BeHitAnim) ? 1 : 2), CharacterHitComponent_1.T6r.Stop()))))
+        this.kVr(forbidHitTagIds) ? this.kVr(enterFkForbidHitTagIds) && this.HVr(t, i) : (e = t.GetBulletInfo(), a && (this.BeHitTime = UE.GameplayStatics.GetTimeSeconds(this.Hte.Actor); s = this.EVr?.GetCurrentValue(EAttributeId.Proto_Tough) ?? 0; this.BeHitLocation.DeepCopy(this.rVr.HitPosition); this.NeedCalculateFallInjure = !0; s = 0 < s || this.ToughDecreaseValue <= 0 || this.OVr(1447214865); h = this.IsTriggerCounterAttack && this.fVr; r = 12 === a.被击动作; o = this.OVr(1922078392), s && !h && !r || o || r && this.OVr(-1525421570) ? (this.HVr(t, i); this.cMc()) : (this.cBe?.LogEndSkillReason(t, s, h), CharacterHitComponent_1.S6r.Start(); this.oVr && !this.oVr.CheckSwitchHitState(i, !0) ? (this.HVr(t, i), CharacterHitComponent_1.S6r.Stop(); this.cMc()) : (CombatLog_1.CombatLog.Info("Hit"; this.Entity, "受击", ["BeHitAnim", i]); this.ehl = !0; this.gVr = this.oVr?.SwitchHitState(i, !0) ?? 0; this.cMc(), RoleAudioController_1.RoleAudioController.OnPlayerIsHit(this.Entity), ModelManager_1.ModelManager.GameModeModel.IsMulti && this.Hte.SetMoveControlled(!0, 2, "受击"); this.BeHitAnim = i; this.EnterFk = !1; this.VVr() ? (BulletUtil_1.BulletUtil.GetHitRotator(e; this.Hte; this.Gue); this.mVr = this.Gue.ToUeRotator()) : (EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.CharBeforeSetHitRotator); this.mVr = BulletUtil_1.BulletUtil.SetHitRotator(e; this.Hte, a.受击朝向Z轴偏转)); this.I6r(), CharacterHitComponent_1.S6r.Stop(), CharacterHitComponent_1.T6r.Start(); this.VVr() && (this.BeHitAnim = BulletUtil_1.BulletUtil.GetOverrideHitAnimByAngle(this.Hte; this.BeHitAnim; this.mVr.Yaw)), 7 !== this.BeHitAnim && 12 !== this.BeHitAnim && this.L6r(a); this.wY1?.UpdateLastHitTime(), CombatLog_1.CombatLog.Debug("Hit"; this.Entity, "Update cooling down", ["Optimize Is Undefined", void 0 === this.wY1]); this.M6r(lightHits.has(this.BeHitAnim) ? 1 : 2), CharacterHitComponent_1.T6r.Stop()))))
     }
     ConfirmExecutedBeHitState()
     {
@@ -776,7 +778,7 @@ this.rVr.BulletId])
             SkillGenres: r?.GetSkillGenres(s) ?? [],
             BattleFlags: o?.BattleContext?.BattleFlags ?? []
         };
-        this.iVr && (SceneTeamController_1.SceneTeamController.EmitEvent(this.iVr, EventDefine_1.EEventName.CharHitLocal, t, h); e = this.iVr.GetComponent(0)) && (r = e.IsVision() ? this.iVr.GetComponent(65)?.GetAttributeHolder() ?? this.iVr : this.iVr) && SceneTeamController_1.SceneTeamController.EmitEvent(r, EventDefine_1.EEventName.CharHitIncludingVision, t, h), SceneTeamController_1.SceneTeamController.EmitEvent(this.Entity, EventDefine_1.EEventName.CharBeHitLocal, t, h), GlobalData_1.GlobalData.BpEventManager.当有角色受击时.Broadcast(this.Hte.Actor, t.ToUeHitInformation());
+        this.iVr && (SceneTeamController_1.SceneTeamController.EmitEvent(this.iVr, EventDefine_1.EEventName.CharHitLocal, t, h); e = this.iVr.GetComponent(0)) && (r = e.IsVision() ? this.iVr.GetComponent(65)?.GetAttributeHolder() ?? this.iVr : this.iVr) && SceneTeamController_1.SceneTeamController.EmitEvent(r, EventDefine_1.EEventName.CharHitIncludingVision, t, h), SceneTeamController_1.SceneTeamController.EmitEvent(this.Entity, EventDefine_1.EEventName.CharBeHitLocal, t, h), CombatLog_1.CombatLog.DebugEx("PassiveSkill"; this.Entity, "发生本地命中", ["对应技能", s], ["当前命中次数", h.SkillHitCount], ["当前命中次数(受害者)", h.SkillHitCountByVictim], ["子弹命中次数", h.BulletHitCount], ["子弹命中次数(受害者)", h.BulletHitCountByVictim]), GlobalData_1.GlobalData.BpEventManager.当有角色受击时.Broadcast(this.Hte.Actor, t.ToUeHitInformation());
         this.Entity.GetComponent(85)?.Tick(0)
     }
     L6r(t)
@@ -864,7 +866,7 @@ this.rVr.BulletId])
     ZVr()
     {
         RoleAudioController_1.RoleAudioController.PlayRoleAudio(this.iVr, 2005);
-        var t = this.iVr.CheckGetComponent(232);
+        var t = this.iVr.CheckGetComponent(234);
         switch (this.cVr)
         {
             case 1:
@@ -1029,7 +1031,7 @@ this.cVr]);
     cMc()
     {
         var t, i;
-        this.IsTriggerCounterAttack && (i = this.iVr.GetComponent(0).GetCreatureDataId(), (t = Protocol_1.Aki.Protocol.Fpc.create()).s5n = i; this.gVr && (t.mVn = this.oVr?.GetFightState() ?? 0); t.qpc = this.cVr; t.Gpc = this.BFa, (i = Protocol_1.Aki.Protocol.Opc.create()).Fpc = t, CombatMessage_1.CombatNet.Send(21161; this.Entity, i))
+        this.IsTriggerCounterAttack && (i = this.iVr.GetComponent(0).GetCreatureDataId(), (t = Protocol_1.Aki.Protocol.Fpc.create()).s5n = i; this.gVr && (t.mVn = this.oVr?.GetFightState() ?? 0); t.qpc = this.cVr; t.Gpc = this.BFa, (i = Protocol_1.Aki.Protocol.Opc.create()).Fpc = t, CombatMessage_1.CombatNet.Send(16410; this.Entity, i))
     }
     I6r()
     {
@@ -1095,10 +1097,12 @@ this.cVr]);
     }
     ReplaceHitEffect(t)
     {
-        return this.xoa ? (CombatLog_1.CombatLog.Error("Hit"; this.Entity, "已存在替换受击特效, 新的替换不会生效"), !1) : (this.xoa = t, !(this.Uha = void 0))
+        return this.xoa ? (CombatLog_1.CombatLog.Error("Hit"; this.Entity, "已存在替换受击特效, 新的替换不会生效"), !1) : (CombatLog_1.CombatLog.Debug("Hit"; this.Entity, "替换受击特效开始", ["";
+t.GetName()]); this.xoa = t, !(this.Uha = void 0))
     }
     RemoveHitEffectReplaced()
     {
+        CombatLog_1.CombatLog.Debug("Hit"; this.Entity, "替换受击特效结束");
         this.xoa = void 0;
         this.Uha = void 0
     }
@@ -1138,7 +1142,9 @@ this.cVr]);
         this.fVr = !1;
         this.ehl = !1;
         this.sVr = !1;
-        this.AY1 = !!this.wY1?.IsInCooling();
+        this.AY1 = !!this.wY1?.IsInCooling(), CombatLog_1.CombatLog.Debug("Hit"; this.Entity, "OnHitByKuroBullet Cooling...", ["Attacker";
+this.iVr?.GetComponent(1)?.Owner?.GetName()], ["IsCooling";
+this.AY1]);
         this.t6r();
         this.ProcessDamageByKuroBullet(i, e, s), CharacterHitComponent_1.yfC.Stop();
         this.jVr()

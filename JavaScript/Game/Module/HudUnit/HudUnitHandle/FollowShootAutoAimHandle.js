@@ -65,7 +65,7 @@ class FollowShootAutoAimHandle extends HudUnitHandleBase_1.HudUnitHandleBase
     }
     iKa(t)
     {
-        t !== this.sDe && (this.m$e(), t?.Valid ? (this.sDe = t; this.n$t = this.sDe.Entity?.GetComponent(1); this.BPl = this.sDe.Entity?.GetComponent(245); this.c$e(); this.HGa()) : (this.sDe = void 0; this.n$t = void 0; this.BPl = void 0))
+        t !== this.sDe && (this.m$e(), t?.Valid ? (this.sDe = t; this.n$t = this.sDe.Entity?.GetComponent(1); this.BPl = this.sDe.Entity?.GetComponent(247); this.c$e(); this.HGa()) : (this.sDe = void 0; this.n$t = void 0; this.BPl = void 0))
     }
     HGa()
     {}
@@ -211,8 +211,8 @@ this.doh])
                 w = O.Entity.GetComponent(1).Owner;
                 switch (f?.GetEntityType())
                 {
-                    case Protocol_1.Aki.Protocol.kks.zAS:
-                    case Protocol_1.Aki.Protocol.kks.sDS:
+                    case Protocol_1.Aki.Protocol.kks.X4S:
+                    case Protocol_1.Aki.Protocol.kks.oVS:
                         continue;
                     case Protocol_1.Aki.Protocol.kks.Proto_SceneItem:
                         if (void 0 === O.Entity.GetComponent(173) || 7 !== f.GetBaseInfo().Camp) continue;

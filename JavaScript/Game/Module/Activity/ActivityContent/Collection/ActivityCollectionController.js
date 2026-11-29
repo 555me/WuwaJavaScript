@@ -63,9 +63,9 @@ class ActivityCollectionController extends ActivityControllerBase_1.ActivityCont
     static RequestCollectionQuestReward(e)
     {
         var t = new Protocol_1.Aki.Protocol.nos;
-        t.V6n = e, Net_1.Net.Call(22600, t; e =>
+        t.V6n = e, Net_1.Net.Call(19281, t; e =>
         {
-            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29225)
+            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 17968)
         })
     }
 }(exports.ActivityCollectionController = ActivityCollectionController).CurrentActivityId = 0;

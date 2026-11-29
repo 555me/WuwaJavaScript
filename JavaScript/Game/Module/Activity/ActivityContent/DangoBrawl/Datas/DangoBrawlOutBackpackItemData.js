@@ -16,9 +16,9 @@ class DangoBrawlOutBackpackItemData extends DangoBrawlItemBase_1.DangoBrawlItemB
         this.Kry = new DangoBrawlInterface_1.PanelPos(0, 0);
         this.Qry = [];
         this.Xry = [];
-        this.s8S = DangoBrawlDefine_1.EDangoBrawlRotate.Direction0;
+        this._tM = DangoBrawlDefine_1.EDangoBrawlRotate.Direction0;
         e = e ?? t;
-        this.s8S = a;
+        this._tM = a;
         this.Qry = DangoBrawlUtil_1.DangoBrawlUtil.RotatePanelPosList(e, a);
         this.Xry = DangoBrawlUtil_1.DangoBrawlUtil.RotateStarPanelPosList(e, a)
     }
@@ -40,11 +40,11 @@ class DangoBrawlOutBackpackItemData extends DangoBrawlItemBase_1.DangoBrawlItemB
     }
     get Rotate()
     {
-        return this.s8S
+        return this._tM
     }
     set Rotate(t)
     {
-        this.s8S = t;
+        this._tM = t;
         this.Qry = DangoBrawlUtil_1.DangoBrawlUtil.RotatePanelPosList(this.MyConfigId, t);
         this.Xry = DangoBrawlUtil_1.DangoBrawlUtil.RotateStarPanelPosList(this.MyConfigId, t)
     }

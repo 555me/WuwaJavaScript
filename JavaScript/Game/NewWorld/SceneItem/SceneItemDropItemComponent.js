@@ -146,7 +146,7 @@ let SceneItemDropItemComponent = SceneItemDropItemComponent_1 = class SceneItemD
     }
     OnStart()
     {
-        return this.Hte = this.Entity.GetComponent(224);
+        return this.Hte = this.Entity.GetComponent(226);
         this.InitDropStateFunction(), !0
     }
     OnActivate()
@@ -197,7 +197,7 @@ let SceneItemDropItemComponent = SceneItemDropItemComponent_1 = class SceneItemD
                         this.fGt.BornEffectPath = r.SpecialEffects;
                         break;
                     default:
-                        r = ConfigManager_1.ConfigManager.ItemConfig.GetQualityConfig(i.QualityId).Id - 1;
+                        r = (ConfigManager_1.ConfigManager.ItemConfig.GetQualityConfig(i.QualityId)?.Id || 1) - 1;
                         this.fGt.BornEffectPath = BORN_EFFECTS[r];
                         this.fGt.TailEffectPath = TRAIL_EFFECTS[r];
                         this.fGt.DestroyEffectPath = DESTROY_EFFECTS[r]
@@ -275,7 +275,7 @@ this.Entity.Id], ["Location", a], ["zOffset", i])
     fCn()
     {
         var t;
-        e = this.Entity.GetComponent(219);
+        e = this.Entity.GetComponent(221);
         e && (e = e.GetInteractController()) && ((t = new LevelGameplayActionsDefine_1.ActionPickupDropItem).EntityId = this.Entity.Id, e.AddClientInteractOption(t))
     }
     OnForceTick(t)

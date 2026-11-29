@@ -41,7 +41,7 @@ class WeatherActor
         this.wta = 0;
         this.V5l = !1;
         this.j5l = 1;
-        this.V$M = 1;
+        this.MmE = 1;
         this.J_ = () =>
         {
             this.Uqe += Time_1.Time.DeltaTime;
@@ -57,11 +57,11 @@ class WeatherActor
         };
         this.Fko = t =>
         {
-            this.wko && (this.wko.BlendWeightNonScale = t; this.H$M(this.wko))
+            this.wko && (this.wko.BlendWeightNonScale = t; this.EmE(this.wko))
         };
         this.Vko = t =>
         {
-            this.Bko && (this.Bko.BlendWeightNonScale = t; this.H$M(this.Bko))
+            this.Bko && (this.Bko.BlendWeightNonScale = t; this.EmE(this.Bko))
         };
         this.v9e = () =>
         {
@@ -77,7 +77,7 @@ class WeatherActor
     }
     Hko()
     {
-        this.xko?.IsValid() || (this.xko = ActorSystem_1.ActorSystem.Get(UE.BP_Weather_C.StaticClass(), MathUtils_1.MathUtils.DefaultTransformDouble, void 0); this.xko.OnDestroyed.Add(this.v9e); this.F5l.Component = this.xko.KuroPostProcess_1; this.F5l.BlendWeightNonScale = 1; this.N5l.Component = this.xko.KuroPostProcess_2; this.N5l.BlendWeightNonScale = 0; this.H$M(this.F5l); this.H$M(this.N5l))
+        this.xko?.IsValid() || (this.xko = ActorSystem_1.ActorSystem.Get(UE.BP_Weather_C.StaticClass(), MathUtils_1.MathUtils.DefaultTransformDouble, void 0); this.xko.OnDestroyed.Add(this.v9e); this.F5l.Component = this.xko.KuroPostProcess_1; this.F5l.BlendWeightNonScale = 1; this.N5l.Component = this.xko.KuroPostProcess_2; this.N5l.BlendWeightNonScale = 0; this.EmE(this.F5l); this.EmE(this.N5l))
     }
     BanWeather()
     {
@@ -109,8 +109,8 @@ class WeatherActor
     {
         this.V5l = t;
         this.j5l = t ? 0 : 1;
-        this.H$M(this.wko);
-        this.H$M(this.Bko)
+        this.EmE(this.wko);
+        this.EmE(this.Bko)
     }
     jm()
     {
@@ -124,21 +124,21 @@ class WeatherActor
     }
     SuppressPostProcessWeight()
     {
-        this.j$M(0)
+        this.ImE(0)
     }
     RestorePostProcessWeight()
     {
-        this.j$M(1)
+        this.ImE(1)
     }
-    j$M(t)
+    ImE(t)
     {
-        this.V$M = t;
-        this.H$M(this.wko);
-        this.H$M(this.Bko), Log_1.Log.CheckInfo() && Log_1.Log.Info("Weather", 72, "世界天气后处理权重外部倍率变更", ["scale", t])
+        this.MmE = t;
+        this.EmE(this.wko);
+        this.EmE(this.Bko), Log_1.Log.CheckInfo() && Log_1.Log.Info("Weather", 72, "世界天气后处理权重外部倍率变更", ["scale", t])
     }
-    H$M(t)
+    EmE(t)
     {
-        t?.Component && (t.Component.BlendWeight = t.BlendWeightNonScale * this.j5l * this.V$M)
+        t?.Component && (t.Component.BlendWeight = t.BlendWeightNonScale * this.j5l * this.MmE)
     }
 }
 exports.WeatherActor = WeatherActor;

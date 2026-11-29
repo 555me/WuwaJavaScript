@@ -48,6 +48,14 @@ class MonsterBattleConf
     {
         return this.weaknessexploitweapon()
     }
+    get BattleBubbleRadius()
+    {
+        return this.battlebubbleradius()
+    }
+    get BattleBubbleDismissParams()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.battlebubbledismissparamsLength(); this.battlebubbledismissparams, this)
+    }
     __init(t, i)
     {
         return this.z7 = t;
@@ -115,6 +123,30 @@ class MonsterBattleConf
     {
         var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    battlebubbleradius()
+    {
+        var t = this.J7.__offset(this.z7, 22);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    GetBattlebubbledismissparamsAt(t)
+    {
+        return this.battlebubbledismissparams(t)
+    }
+    battlebubbledismissparams(t)
+    {
+        var i = this.J7.__offset(this.z7, 24);
+        return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
+    }
+    battlebubbledismissparamsLength()
+    {
+        var t = this.J7.__offset(this.z7, 24);
+        return t ? this.J7.__vector_len(this.z7 + t) : 0
+    }
+    battlebubbledismissparamsArray()
+    {
+        var t = this.J7.__offset(this.z7, 24);
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
 }
 exports.MonsterBattleConf = MonsterBattleConf;

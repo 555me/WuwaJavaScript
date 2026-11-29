@@ -20,10 +20,10 @@ let VehicleAbilityComponent = class VehicleAbilityComponent extends BaseAbilityC
 {
     GetAbilitySystemComponent()
     {
-        var e = this.Entity.GetComponent(257);
+        var e = this.Entity.GetComponent(259);
         if (e) return e.Actor.TryAddTsAbilitySystemComponent(), e.Actor.AbilitySystemComponent
     }
 };
-VehicleAbilityComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(263)], VehicleAbilityComponent);
+VehicleAbilityComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(265)], VehicleAbilityComponent);
 exports.VehicleAbilityComponent = VehicleAbilityComponent;
 //# sourceMappingURL=VehicleAbilityComponent.js.map

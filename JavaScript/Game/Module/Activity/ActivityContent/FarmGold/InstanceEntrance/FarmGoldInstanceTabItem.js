@@ -43,7 +43,7 @@ this.jbe]]
         var t = this.Pe;
         this.GetText(8)?.SetText(t.GetIsOpen() ? t.GetSubTitleText() : t.GetUnlockTimeText())
     }
-    giM(t)
+    pfM(t)
     {
         var s;
         this.Pe?.GetIsOpen() ? (s = 0 === this.Pe.GetPoint(); this.GetText(2).SetUIActive(!s); this.GetText(9).SetUIActive(s), s ? this.GetText(9).SetText("0") : this.GetText(2).SetText(this.Pe.GetSubTitleValueText(t))) : (this.GetText(2).SetUIActive(!1); this.GetText(9).SetUIActive(!1))
@@ -52,7 +52,7 @@ this.jbe]]
     {
         var s = t ? 1 : 0;
         this.GetExtendToggle(7).SetToggleState(s);
-        this.giM(t)
+        this.pfM(t)
     }
     OnSelected(t)
     {

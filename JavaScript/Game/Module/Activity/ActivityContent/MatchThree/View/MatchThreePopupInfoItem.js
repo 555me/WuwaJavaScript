@@ -22,20 +22,20 @@ class MatchThreePopupTileInfoItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     OnStart()
     {
-        this.$pt = new LevelSequencePlayer_1.LevelSequencePlayer(this.O_M())
+        this.$pt = new LevelSequencePlayer_1.LevelSequencePlayer(this.NIM())
     }
     OnBeforeDestroy()
     {
         this.$pt?.Clear();
         this.$pt = void 0
     }
-    O_M()
+    NIM()
     {
         var t = this.GetButton(0)?.RootUIComp;
         e = this.GetRootItem();
-        return this.q_M(t, TIP_SEQUENCE_NAME) || this.q_M(t, "Start") ? t : this.q_M(e, TIP_SEQUENCE_NAME) || this.q_M(e, "Start") ? e : t ?? e
+        return this.VIM(t, TIP_SEQUENCE_NAME) || this.VIM(t, "Start") ? t : this.VIM(e, TIP_SEQUENCE_NAME) || this.VIM(e, "Start") ? e : t ?? e
     }
-    q_M(t, e)
+    VIM(t, e)
     {
         return !!t?.IsValid() && !!t.LevelSequences?.Get(e)
     }
@@ -81,20 +81,20 @@ class MatchThreePopupEnvInfoItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     OnStart()
     {
-        this.$pt = new LevelSequencePlayer_1.LevelSequencePlayer(this.O_M())
+        this.$pt = new LevelSequencePlayer_1.LevelSequencePlayer(this.NIM())
     }
     OnBeforeDestroy()
     {
         this.$pt?.Clear();
         this.$pt = void 0
     }
-    O_M()
+    NIM()
     {
         var t = this.GetButton(0)?.RootUIComp;
         e = this.GetRootItem();
-        return this.q_M(t, TIP_SEQUENCE_NAME) || this.q_M(t, "Start") ? t : this.q_M(e, TIP_SEQUENCE_NAME) || this.q_M(e, "Start") ? e : t ?? e
+        return this.VIM(t, TIP_SEQUENCE_NAME) || this.VIM(t, "Start") ? t : this.VIM(e, TIP_SEQUENCE_NAME) || this.VIM(e, "Start") ? e : t ?? e
     }
-    q_M(t, e)
+    VIM(t, e)
     {
         return !!t?.IsValid() && !!t.LevelSequences?.Get(e)
     }

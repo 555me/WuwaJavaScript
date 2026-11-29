@@ -47,12 +47,12 @@ class MoveToLocationController
         this.cPy = ASYNC_INTERVAL;
         this.dPy = ASYNC_RATIO;
         this.mPy = 0;
-        this.BuS = Vector_1.Vector.Create();
-        this.kuS = !1;
+        this.fgS = Vector_1.Vector.Create();
+        this.CgS = !1;
         this.PushMoveInfo = () =>
         {
             var t = WorldFunctionLibrary_1.default.GetEntityTypeByEntity(this.Hte.Entity.Id);
-            t === Protocol_1.Aki.Protocol.kks.sDS && this.wJo();
+            t === Protocol_1.Aki.Protocol.kks.oVS && this.wJo();
             t === Protocol_1.Aki.Protocol.kks.Proto_Monster && this.BJo()
         };
         this.Jh = t;
@@ -129,13 +129,13 @@ this.Shy?.IsMoving() ?? !1]);
         this.cPy = t;
         this.dPy = i;
         this.mPy = t;
-        this.kuS = !1
+        this.CgS = !1
     }
     DisableAutoSync()
     {
         this.uPy = !1;
         this.mPy = 0;
-        this.kuS = !1
+        this.CgS = !1
     }
     gPy(i)
     {
@@ -146,9 +146,9 @@ this.Shy?.IsMoving() ?? !1]);
         {
             var o = this.Hte.ActorLocationProxy;
             let t = 0;
-            this.kuS && 0 < i && (MoveToLocationController.jye.DeepCopy(o), MoveToLocationController.jye.SubtractionEqual(this.BuS); t = MoveToLocationController.jye.Size() / i);
-            this.BuS.DeepCopy(o);
-            this.kuS = !0;
+            this.CgS && 0 < i && (MoveToLocationController.jye.DeepCopy(o), MoveToLocationController.jye.SubtractionEqual(this.fgS); t = MoveToLocationController.jye.Size() / i);
+            this.fgS.DeepCopy(o);
+            this.CgS = !0;
             o = Math.min(this.cPy / ASYNC_MIN_INTERVAL, Math.max(1, t * this.dPy));
             this.mPy -= i * o
         }
@@ -157,7 +157,7 @@ this.Shy?.IsMoving() ?? !1]);
     {
         var t = Protocol_1.Aki.Protocol.Zks.create();
         i = (t.F4n = MathUtils_1.MathUtils.NumberToLong(this.Hte.CreatureData.GetCreatureDataId()); t.P5n = this.Hte.ActorLocationProxy; t.g8n = this.Hte.ActorRotationProxy, Protocol_1.Aki.Protocol.ecs.create());
-        i.iVn = [t], Net_1.Net.Send(23337, i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "向服务器同步NPC位置", ["EntityId";
+        i.iVn = [t], Net_1.Net.Send(27962, i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "向服务器同步NPC位置", ["EntityId";
 this.Jh.Id], ["PbDataId";
 this.Hte?.CreatureData.GetPbDataId()], ["X", t.P5n.X], ["Y", t.P5n.Y], ["Z", t.P5n.Z])
     }
@@ -166,10 +166,10 @@ this.Hte?.CreatureData.GetPbDataId()], ["X", t.P5n.X], ["Y", t.P5n.Y], ["Z", t.P
         var t = this.Hte.Entity.GetComponent(77);
         i = t.GetCurrentMoveSample();
         o = (i.P5n = this.Hte.ActorLocationProxy, t.PendingMoveInfos.push(i), Protocol_1.Aki.Protocol.Yus.create());
-        o.uhh = ModelManager_1.ModelManager.GameModeModel.IsMulti ? ModelManager_1.ModelManager.OnlineModel.OwnerId : ModelManager_1.ModelManager.CreatureModel.GetPlayerId(), o.WRs.push(t.CollectPendingMoveInfos()), Net_1.Net.Send(18855, o), Info_1.Info.IsBuildDevelopmentOrDebug && (t = {
+        o.uhh = ModelManager_1.ModelManager.GameModeModel.IsMulti ? ModelManager_1.ModelManager.OnlineModel.OwnerId : ModelManager_1.ModelManager.CreatureModel.GetPlayerId(), o.WRs.push(t.CollectPendingMoveInfos()), Net_1.Net.Send(26098, o), Info_1.Info.IsBuildDevelopmentOrDebug && (t = {
             scene_id: ModelManager_1.ModelManager.CreatureModel.GetSceneId(),
             instance_id: ModelManager_1.ModelManager.CreatureModel.GetInstanceId(),
-            msg_id: 18855,
+            msg_id: 26098,
             immediately: !0,
             sub_count: o.WRs.length,
             is_multi: ModelManager_1.ModelManager.GameModeModel.IsMulti,

@@ -38,9 +38,10 @@ let ExecutionComponent = class ExecutionComponent extends EntityComponent_1.Enti
         this.Itn = void 0;
         this.vzi = void 0;
         this.Ttn = void 0;
+        this.vWS = void 0;
         this.Ltn = (e, t) =>
         {
-            var o = this.Entity.GetComponent(219);
+            var o = this.Entity.GetComponent(221);
             o ? (this.vzi = o.GetInteractController(); this.vzi ? t ? this.Dtn() ? this.Rtn() : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 4, "队伍内没有符合处决条件的角色") : this.Itn && (this.vzi.RemoveClientInteractOption(this.Itn); this.Itn = void 0) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 4, "Can not find interactController")) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 4, "Can not find PawnInteractNewComponent")
         }
     }
@@ -50,7 +51,7 @@ let ExecutionComponent = class ExecutionComponent extends EntityComponent_1.Enti
     }
     OnActivate()
     {
-        var e = this.Entity.GetComponent(227);
+        var e = this.Entity.GetComponent(229);
         t = this.Entity.GetComponent(0);
         o = t.GetMonsterComponent().FightConfigId;
         this.Ttn = MonsterBattleConfById_1.configMonsterBattleConfById.GetConfig(o);
@@ -104,6 +105,7 @@ this.Ttn.Id])
         r = new CodeDefineLevelConditionInfo_1.LevelConditionGroup;
         r.Type = 0;
         for (const i of n.LimitExecutionTags) i && 0 !== i.length && (e = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(i)) && ((t = new CodeDefineLevelConditionInfo_1.LevelConditionCheckCharacterTagInfo).TagId = e; t.IsContain = !1, r.Conditions.push(t));
+        this.vWS = n;
         this.Itn = this.vzi.AddClientInteractOption(o, r, "Direct"; this.Ttn.ExecutionRadius, void 0, 1)
     }
     Dtn()
@@ -136,6 +138,10 @@ this.Ttn.Id])
     {
         return this.XXp?.EndTask();
         this.YXp?.EndTask(), !0
+    }
+    GetExecutionConf()
+    {
+        return this.vWS
     }
     StartExecution()
     {

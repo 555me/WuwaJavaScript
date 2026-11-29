@@ -113,7 +113,7 @@ let SceneItemQuickHackComponent = class SceneItemQuickHackComponent extends Enti
                 }
             }
         }
-        var a = this.Entity.GetComponent(227);
+        var a = this.Entity.GetComponent(229);
         if (a)
         {
             if (0 < s.size)
@@ -161,7 +161,7 @@ let SceneItemQuickHackComponent = class SceneItemQuickHackComponent extends Enti
     {
         if (!this.Nap)
         {
-            var e = this.Entity.GetComponent(227);
+            var e = this.Entity.GetComponent(229);
             if (e)
             {
                 t = this.Oap.get(t);
@@ -203,7 +203,7 @@ let SceneItemQuickHackComponent = class SceneItemQuickHackComponent extends Enti
     {
         var e = new Protocol_1.Aki.Protocol.Qsp;
         e.F4n = MathUtils_1.MathUtils.NumberToLong(this.Wpo);
-        e.r5n = t, Net_1.Net.Call(23390, e; t =>
+        e.r5n = t, Net_1.Net.Call(21655, e; t =>
         {
             this.Nap = !1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnQuickHackSceneItemStateChange)
         })
@@ -231,7 +231,7 @@ let SceneItemQuickHackComponent = class SceneItemQuickHackComponent extends Enti
     }
     w9f()
     {
-        var t = this.Entity.GetComponent(227);
+        var t = this.Entity.GetComponent(229);
         t && (this.wLp && this.Active && t.HasTag(this.ALp) ? this.qLp() : this.GLp())
     }
     qLp()
@@ -271,6 +271,6 @@ let SceneItemQuickHackComponent = class SceneItemQuickHackComponent extends Enti
         this._9r && this.zie?.IsValid() && this.PLp && (this.DLp || (this.DLp = Vector_1.Vector.Create()); this.xLp || (this.xLp = Vector_1.Vector.Create()); this.DLp.FromConfigVector(this.PLp.StartPoint); this.DLp.AdditionEqual(t); this.xLp.FromConfigVector(this.PLp.EndPoint), e.RotateVector(this.xLp; this.xLp); this.xLp.AdditionEqual(t); this._9r.Empty(); this._9r.Add(this.DLp.ToUeVector()); this._9r.Add(this.xLp.ToUeVector()); this.zie.D_SetSplinePoints(this._9r, 1, !0))
     }
 };
-SceneItemQuickHackComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(378)], SceneItemQuickHackComponent);
+SceneItemQuickHackComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(380)], SceneItemQuickHackComponent);
 exports.SceneItemQuickHackComponent = SceneItemQuickHackComponent;
 //# sourceMappingURL=SceneItemQuickHackComponent.js.map

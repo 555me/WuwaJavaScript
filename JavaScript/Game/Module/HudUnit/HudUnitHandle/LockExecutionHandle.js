@@ -29,7 +29,7 @@ class LockExecutionHandle extends HudUnitHandleBase_1.HudUnitHandleBase
         this.Foi = 0;
         this.VJe = (t, e, i) =>
         {
-            t && 1 === i ? this.Voi(e) : this.Hoi(e)
+            t && 1 === i ? (t = this.pWS(e)) && 1 === t.UIType ? this.Voi(e) : this.sDe && this.Hoi(this.sDe.Id) : this.Hoi(e)
         };
         this.zpe = () =>
         {
@@ -47,6 +47,15 @@ class LockExecutionHandle extends HudUnitHandleBase_1.HudUnitHandleBase
     OnRemoveEvents()
     {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnEnterOrExitExecutionRange; this.VJe)
+    }
+    pWS(t)
+    {
+        t = ModelManager_1.ModelManager.CharacterModel.GetHandle(t);
+        if (t?.Valid)
+        {
+            t = t.Entity.GetComponent(97);
+            if (t) return t.GetExecutionConf()
+        }
     }
     Voi(t)
     {

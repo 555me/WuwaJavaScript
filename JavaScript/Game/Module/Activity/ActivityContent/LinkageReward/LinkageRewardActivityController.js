@@ -77,10 +77,10 @@ class LinkageRewardActivityController extends ActivityControllerBase_1.ActivityC
         var o = Protocol_1.Aki.Protocol.VZC.create();
         const n = a?.length ? [...a] : [t];
         l = (o.B6n = n; o.h5n = r, ModelManager_1.ModelManager.ActivityModel.GetActivityById(e));
-        l && l.SetRewardsToGotState(n, r), Net_1.Net.Call(17237, o; e =>
+        l && l.SetRewardsToGotState(n, r), Net_1.Net.Call(25582, o; e =>
         {
             var t = e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs;
-            t || (l?.RevertOptimisticClaimReward(n, r), ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19375)), i?.(t)
+            t || (l?.RevertOptimisticClaimReward(n, r), ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27580)), i?.(t)
         })
     }
     static RSc(e)

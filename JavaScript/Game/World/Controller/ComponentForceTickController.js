@@ -13,8 +13,8 @@ class ComponentForceTickController extends ControllerBase_1.ControllerBase
 {
     static OnInit()
     {
-        return this.S0r = [157, 361, 381, 182];
-        this.y0r = [60, 77, 157, 123, 175, 177, 167, 165, 170, 178, 240];
+        return this.S0r = [157, 363, 383, 182];
+        this.y0r = [60, 77, 157, 123, 175, 177, 167, 165, 170, 178, 242];
         this.I0r = [73, 77, 177], !0
     }
     static RegisterPreMoveTick(o, r)

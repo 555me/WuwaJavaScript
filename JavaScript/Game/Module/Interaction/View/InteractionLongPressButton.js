@@ -13,7 +13,7 @@ class InteractionLongPressButton extends UiPanelBase_1.UiPanelBase
     constructor()
     {
         super(...arguments);
-        this.EkS = void 0;
+        this.S8S = void 0;
         this.rTt = void 0;
         this.vE0 = void 0;
         this.vtp = t =>
@@ -42,14 +42,14 @@ class InteractionLongPressButton extends UiPanelBase_1.UiPanelBase
         this.ResolveComponents();
         this.SetProgress(0);
         this.SetActive(!1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 102, "[LongPressButton] OnStart", ["Class";
-this.constructor.name], ["ButtonResolved", !!this.EkS])
+this.constructor.name], ["ButtonResolved", !!this.S8S])
     }
     OnBeforeDestroy()
     {
-        this.EkS?.OnPointDownCallBack.Unbind();
-        this.EkS?.OnPointUpCallBack.Unbind();
-        this.EkS?.OnPointExitCallBack.Unbind();
-        this.EkS = void 0;
+        this.S8S?.OnPointDownCallBack.Unbind();
+        this.S8S?.OnPointUpCallBack.Unbind();
+        this.S8S?.OnPointExitCallBack.Unbind();
+        this.S8S = void 0;
         this.rTt = void 0;
         this.UnbindEntity()
     }
@@ -69,11 +69,11 @@ this.constructor.name], ["ButtonResolved", !!this.EkS])
     }
     SetupPressButton(t)
     {
-        this.EkS = t;
-        this.EkS?.SetSelfInteractive(!0);
-        this.EkS?.OnPointDownCallBack.Bind(this.WWv);
-        this.EkS?.OnPointUpCallBack.Bind(this.KWv);
-        this.EkS?.OnPointExitCallBack.Bind(this.KWv)
+        this.S8S = t;
+        this.S8S?.SetSelfInteractive(!0);
+        this.S8S?.OnPointDownCallBack.Bind(this.WWv);
+        this.S8S?.OnPointUpCallBack.Bind(this.KWv);
+        this.S8S?.OnPointExitCallBack.Bind(this.KWv)
     }
 }
 exports.InteractionLongPressButton = InteractionLongPressButton;

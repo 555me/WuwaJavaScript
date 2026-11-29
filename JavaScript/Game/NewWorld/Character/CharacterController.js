@@ -1,4 +1,14 @@
 "use strict";
+var __decorate = this && this.__decorate || function (t, e, r, a)
+{
+    var n;
+    o = arguments.length;
+    i = o < 3 ? e : null === a ? a = Object.getOwnPropertyDescriptor(e, r) : a;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) i = Reflect.decorate(t, e, r, a);
+    else
+        for (var s = t.length - 1; 0 <= s; s--)(n = t[s]) && (i = (o < 3 ? n(i) : 3 < o ? n(e, r, i) : n(e, r)) || i);
+    return 3 < o && i && Object.defineProperty(e, r, i), i
+};
 Object.defineProperty(exports, "__esModule",
 {
     value: !0
@@ -32,7 +42,7 @@ class CharacterController extends ControllerBase_1.ControllerBase
     {
         var t;
         e = new Date;
-        3 <= (e.getTime() - this.Uqn.getTime()) / 1e3 / 60 && (this.Uqn = e, 0 < (e = cpp_1.FuncOpenLibrary.GetEBuffer()).byteLength) && (t = new Uint8Array(e); t = new Uint8Array(t), cpp_1.FuncOpenLibrary.FreeArrayBuffer(e), (e = new Protocol_1.Aki.Protocol.CombatMessage.Hfs).Ujn = t; t = await Net_1.Net.CallAsync(17769, e), cpp_1.FuncOpenLibrary.SetIsCheckEncrypt(t?.JLs ?? ""))
+        3 <= (e.getTime() - this.Uqn.getTime()) / 1e3 / 60 && (this.Uqn = e, 0 < (e = cpp_1.FuncOpenLibrary.GetEBuffer()).byteLength) && (t = new Uint8Array(e); t = new Uint8Array(t), cpp_1.FuncOpenLibrary.FreeArrayBuffer(e), (e = new Protocol_1.Aki.Protocol.CombatMessage.Hfs).Ujn = t; t = await Net_1.Net.CallAsync(27513, e), cpp_1.FuncOpenLibrary.SetIsCheckEncrypt(t?.JLs ?? ""))
     }
     static InitData(t, e, r)
     {
@@ -129,8 +139,8 @@ e.GetPbDataId()]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.Creat
     }
     static GetActorComponent(t)
     {
-        let e = t.Entity.GetComponent(224);
-        return e = (e = e || t.Entity.GetComponent(2)) || t.Entity.GetComponent(257)
+        let e = t.Entity.GetComponent(226);
+        return e = (e = e || t.Entity.GetComponent(2)) || t.Entity.GetComponent(259)
     }
     static GetTsBaseCharacterByEntity(t)
     {
@@ -197,12 +207,14 @@ e.GetPbDataId()]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.Creat
     {
         return ModelManager_1.ModelManager.CharacterModel?.IsSelfCenteredModeEnabled(t) ?? !1
     }
-}(exports.CharacterController = CharacterController).IsTickEvenPausedInternal = !0;
+}
+CharacterController.IsTickEvenPausedInternal = !0;
 CharacterController.gKo = void 0;
 CharacterController.Uqn = void 0;
 CharacterController.dKo = () => CharacterController.CN();
 CharacterController.CKo = () =>
 {
     CharacterController.AwakeEntity()
-};
+}, __decorate([(0, Stats_1.statDecorator)("CharacterController.AwakeEntity")], CharacterController, "AwakeEntity", null);
+exports.CharacterController = CharacterController;
 //# sourceMappingURL=CharacterController.js.map

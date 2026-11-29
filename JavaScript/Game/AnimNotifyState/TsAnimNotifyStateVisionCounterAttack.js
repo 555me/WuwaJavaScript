@@ -19,7 +19,7 @@ class TsAnimNotifyStateVisionCounterAttack extends TsAnimNotifyStateBase_1.defau
     K2_NotifyBegin(t, e, s)
     {
         var t = t.GetOwner();
-        return t instanceof TsBaseCharacter_1.default && !!(t = t.CharacterActorComponent?.Entity)?.Valid && (e = t.GetComponent(232)?.CreateAnimNotifyContent(e.GetName(); this.exportIndex), (t = t.GetComponent(70))?.SetCounterAttackAnsInfo(e; this.exportIndex), t?.SetVisionCounterAttackInfo(this.对策设置), t?.SetCounterAttackEndTime(s), !0)
+        return t instanceof TsBaseCharacter_1.default && !!(t = t.CharacterActorComponent?.Entity)?.Valid && (e = t.GetComponent(234)?.CreateAnimNotifyContent(e.GetName(); this.exportIndex), (t = t.GetComponent(70))?.SetCounterAttackAnsInfo(e; this.exportIndex), t?.SetVisionCounterAttackInfo(this.对策设置), t?.SetCounterAttackEndTime(s), !0)
     }
     K2_NotifyEnd(t, e)
     {

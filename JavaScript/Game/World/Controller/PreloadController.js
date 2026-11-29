@@ -145,7 +145,7 @@ class PreloadController extends ControllerBase_1.ControllerBase
                     for (const _ of r)
                     {
                         var s = _.Entity.GetComponent(0);
-                        _.IsInit || s.GetLoading() || s.GetRemoveState() || s.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Custom || (s.GetEntityType() === Protocol_1.Aki.Protocol.kks.zAS || (s = s.GetLocation(); l.X = s.X; l.Y = s.Y; l.Z = s.Z, Vector_1.Vector.DistSquared(i, l) <= NEED_PRELOAD_DISTANCE)) && (n.push(_), a.AddNeedWaitEntity(_.Id))
+                        _.IsInit || s.GetLoading() || s.GetRemoveState() || s.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Custom || (s.GetEntityType() === Protocol_1.Aki.Protocol.kks.X4S || (s = s.GetLocation(); l.X = s.X; l.Y = s.Y; l.Z = s.Z, Vector_1.Vector.DistSquared(i, l) <= NEED_PRELOAD_DISTANCE)) && (n.push(_), a.AddNeedWaitEntity(_.Id))
                     }
                     let t = n.length;
                     if (ModelManager_1.ModelManager.CreatureModel.EnableEntityLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("Preload", 3, "过滤需要预加载的实体", ["当前实体总数", r.length], ["需要预加载的实体个数", t]); 0 === t) o(!0);
@@ -208,11 +208,11 @@ c.GetPbDataId()], ["预加载结果", e], ["调用代码位置", "PreloadControl
                 {
                     e?.Start();
                     const f = this.Jfr(l);
-                    f ? (o?.SetDescribe(f.CharacterPath + ", 优先级:" + f.GetLoadPriority()), e?.Stop(), f && 3 === f.LoadState ? (o?.Stop(), _.Stop(), n?.(!0)) : 0 !== f.LoadState ? (_.Stop(), o?.Stop(), n?.(!1)) : (f.LoadState = 1; s.GetEntityType() === Protocol_1.Aki.Protocol.kks.zAS && ControllerHolder_1.ControllerHolder.CreatureController.CheckEnableEntityLog(l) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Preload", 3, "预加载实体:预加载主要资源（开始）", ["CreatureDataId";
+                    f ? (o?.SetDescribe(f.CharacterPath + ", 优先级:" + f.GetLoadPriority()), e?.Stop(), f && 3 === f.LoadState ? (o?.Stop(), _.Stop(), n?.(!0)) : 0 !== f.LoadState ? (_.Stop(), o?.Stop(), n?.(!1)) : (f.LoadState = 1; s.GetEntityType() === Protocol_1.Aki.Protocol.kks.X4S && ControllerHolder_1.ControllerHolder.CreatureController.CheckEnableEntityLog(l) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Preload", 3, "预加载实体:预加载主要资源（开始）", ["CreatureDataId";
 s.GetCreatureDataId()], ["PbDataId";
 s.GetPbDataId()]), r?.Start(); this.zfr(f, r; e =>
                     {
-                        if (r?.Stop(); s.GetEntityType() === Protocol_1.Aki.Protocol.kks.zAS && ControllerHolder_1.ControllerHolder.CreatureController.CheckEnableEntityLog(l) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Preload", 3, "预加载实体:预加载主要资源（结束）", ["CreatureDataId";
+                        if (r?.Stop(); s.GetEntityType() === Protocol_1.Aki.Protocol.kks.X4S && ControllerHolder_1.ControllerHolder.CreatureController.CheckEnableEntityLog(l) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Preload", 3, "预加载实体:预加载主要资源（结束）", ["CreatureDataId";
 s.GetCreatureDataId()], ["PbDataId";
 s.GetPbDataId()], ["结果", e]), e)
                             if (f && 4 !== f.LoadState)
@@ -221,13 +221,13 @@ s.GetPbDataId()], ["结果", e]), e)
                                     a?.Stop();
                                     const t = StatSeconds_1.StatSecondsAccumulator.Create(`CheckPreloadEntityMinor: CreatureDataId:${s.GetCreatureDataId()} PbDataI:` + s.GetPbDataId());
                                     t.Start();
-                                    s.GetEntityType() === Protocol_1.Aki.Protocol.kks.zAS && ControllerHolder_1.ControllerHolder.CreatureController.CheckEnableEntityLog(l) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Preload", 3, "预加载实体:预加载次要资源（开始）", ["CreatureDataId";
+                                    s.GetEntityType() === Protocol_1.Aki.Protocol.kks.X4S && ControllerHolder_1.ControllerHolder.CreatureController.CheckEnableEntityLog(l) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Preload", 3, "预加载实体:预加载次要资源（开始）", ["CreatureDataId";
 s.GetCreatureDataId()], ["PbDataId";
 s.GetPbDataId()]), i?.Start();
                                     this.CheckPreloadByAssetElement(f, i; e =>
                                     {
                                         t.Stop(), i?.Stop();
-                                        s.GetEntityType() === Protocol_1.Aki.Protocol.kks.zAS && ControllerHolder_1.ControllerHolder.CreatureController.CheckEnableEntityLog(l) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Preload", 3, "预加载实体:预加载次要资源（结束）", ["CreatureDataId";
+                                        s.GetEntityType() === Protocol_1.Aki.Protocol.kks.X4S && ControllerHolder_1.ControllerHolder.CreatureController.CheckEnableEntityLog(l) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Preload", 3, "预加载实体:预加载次要资源（结束）", ["CreatureDataId";
 s.GetCreatureDataId()], ["PbDataId";
 s.GetPbDataId()], ["结果", e]), f && 4 !== f.LoadState ? e ? (f.LoadState = 3, _.Stop(), o?.Stop(); s.SetPreloadFinished(!0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PreloadEntityFinished, f.EntityHandle), n?.(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("World", 3, "[PreloadManager.PreloadEntity] 预加载实体次要资源是失败。", ["CreatureDataId", s?.GetCreatureDataId()], ["PbDataId", s?.GetPbDataId()]), _.Stop(), n?.(!1)) : (_.Stop(), n?.(!1))
                                     }, 0)
@@ -294,7 +294,7 @@ s.GetPbDataId()]), _.Stop(), o?.Stop(), n?.(!1)
             {
                 t.ModelBlueprintPath?.length && (a.BlueprintClassPath = t.ModelBlueprintPath, a.AddMajorAsset(t.ModelBlueprintPath));
                 e = i.蓝图.ToAssetPathName();
-                if (0 < e.length && (o = (a.BlueprintClassPath = e).lastIndexOf("/"); a.CharacterPath = e.substring(0, o), a.AddMajorAsset(e)); t.GetEntityType() === Protocol_1.Aki.Protocol.kks.zAS || t.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Monster || t.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Vision)
+                if (0 < e.length && (o = (a.BlueprintClassPath = e).lastIndexOf("/"); a.CharacterPath = e.substring(0, o), a.AddMajorAsset(e)); t.GetEntityType() === Protocol_1.Aki.Protocol.kks.X4S || t.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Monster || t.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Vision)
                 {
                     o = a.BlueprintClassPath;
                     if (!o || 0 === o.length || "None" === o)
@@ -472,17 +472,17 @@ t.GetPbDataId()]), r.Stop()
                             var t, o;
                             a = StatSeconds_1.StatSecondsAccumulator.Create("CollectAssetBySkill:" + e.CreatureDataComponent.GetCreatureDataId(), e.CreatureDataComponent.GetPbDataId().toString());
                             r = (a.Start(), e.CreatureDataComponent);
-                            return r.GetEntityType() !== Protocol_1.Aki.Protocol.kks.zAS && r.GetEntityType() !== Protocol_1.Aki.Protocol.kks.Proto_Monster && r.GetEntityType() !== Protocol_1.Aki.Protocol.kks.Proto_Vision ? a.Stop() : (r = e.BlueprintClassPath, (t = ConfigManager_1.ConfigManager.WorldConfig.GetCharacterFightInfo(r)?.SkillDataTable.ToAssetPathName()) && 0 < t.length && "None" !== t && (o = void 0, (o = ResourceSystem_1.ResourceSystem.GetLoadedAsset(t, UE.DataTable))?.IsValid() ? e.SkillDataTable = o : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 3, "[PreloadController.CollectAssetBySkill] 加载角色技能表失败。", ["Path", r], ["技能表Path", t])), e.AddOtherAsset(VISION_DATA_PATH); this.mpr(e), a.Stop()), !0
+                            return r.GetEntityType() !== Protocol_1.Aki.Protocol.kks.X4S && r.GetEntityType() !== Protocol_1.Aki.Protocol.kks.Proto_Monster && r.GetEntityType() !== Protocol_1.Aki.Protocol.kks.Proto_Vision ? a.Stop() : (r = e.BlueprintClassPath, (t = ConfigManager_1.ConfigManager.WorldConfig.GetCharacterFightInfo(r)?.SkillDataTable.ToAssetPathName()) && 0 < t.length && "None" !== t && (o = void 0, (o = ResourceSystem_1.ResourceSystem.GetLoadedAsset(t, UE.DataTable))?.IsValid() ? e.SkillDataTable = o : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 3, "[PreloadController.CollectAssetBySkill] 加载角色技能表失败。", ["Path", r], ["技能表Path", t])), e.AddOtherAsset(VISION_DATA_PATH); this.mpr(e), a.Stop()), !0
                         }
                         static mpr(e)
                         {
                             var t = e.CreatureDataComponent;
                             if (e.SkillDataTable)
                             {
-                                const v = new Array;
-                                DataTableUtil_1.DataTableUtil.GetDataTableAllRowNamesFromTable(e.SkillDataTable, v);
+                                const M = new Array;
+                                DataTableUtil_1.DataTableUtil.GetDataTableAllRowNamesFromTable(e.SkillDataTable, M);
                                 var o = new Array;
-                                for (const D of v)
+                                for (const D of M)
                                 {
                                     var a = this.dpr(e, D);
                                     if (a)
@@ -520,10 +520,10 @@ t.GetPbDataId()]), r.Stop()
                                     var c = ResourceSystem_1.ResourceSystem.GetLoadedAsset(_, UE.DataTable);
                                     if (c)
                                     {
-                                        const v = new Array;
-                                        DataTableUtil_1.DataTableUtil.GetDataTableAllRowNamesFromTable(c, v);
+                                        const M = new Array;
+                                        DataTableUtil_1.DataTableUtil.GetDataTableAllRowNamesFromTable(c, M);
                                         var d = new Array;
-                                        for (const P of v)
+                                        for (const P of M)
                                         {
                                             var C = DataTableUtil_1.DataTableUtil.GetDataTableRow(c, P);
                                             if (C)
@@ -552,12 +552,12 @@ t.GetPbDataId()]), r.Stop()
                                     }
                                 }
                             }
-                            let v = void 0;
-                            if (t.GetEntityType() === Protocol_1.Aki.Protocol.kks.zAS ? v = s.GetRoleCommonSkillRowNames() : t.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Monster ? v = s.GetMonsterCommonSkillRowNames() : t.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Vision && (v = s.GetVisionCommonSkillRowNames()), v)
-                                for (const h of v)
+                            let M = void 0;
+                            if (t.GetEntityType() === Protocol_1.Aki.Protocol.kks.X4S ? M = s.GetRoleCommonSkillRowNames() : t.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Monster ? M = s.GetMonsterCommonSkillRowNames() : t.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Vision && (M = s.GetVisionCommonSkillRowNames()), M)
+                                for (const h of M)
                                 {
-                                    var M = this.dpr(e, h);
-                                    M && (this.CollectEntityAbility(e, M); this.CollectEntitySkillMontage(e, h, M))
+                                    var v = this.dpr(e, h);
+                                    v && (this.CollectEntityAbility(e, v); this.CollectEntitySkillMontage(e, h, v))
                                 }
                         }
                         static fpr(e, t)
@@ -596,7 +596,7 @@ t.GetPbDataId()]), r.Stop()
                             {
                                 var r = ConfigManager_1.ConfigManager.WorldConfig;
                                 let e = void 0;
-                                t.CreatureDataComponent.GetEntityType() === Protocol_1.Aki.Protocol.kks.zAS ? e = r.GetRoleCommonSkillInfo() : t.CreatureDataComponent.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Vision && (e = r.GetVisionCommonSkillInfo()), e && (a = DataTableUtil_1.DataTableUtil.GetDataTableRow(e, o.toString()))
+                                t.CreatureDataComponent.GetEntityType() === Protocol_1.Aki.Protocol.kks.X4S ? e = r.GetRoleCommonSkillInfo() : t.CreatureDataComponent.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Vision && (e = r.GetVisionCommonSkillInfo()), e && (a = DataTableUtil_1.DataTableUtil.GetDataTableRow(e, o.toString()))
                             }
                             return a
                         }
@@ -681,14 +681,14 @@ t.GetPbDataId()]), r.Stop()
                                 if (A?.Num())
                                     for (let e = 0; e < A.Num();
                                         ++e) this.CollectAssetByCommonBulletBuff(t, Number(A.Get(e)));
-                                var v = n.命中后对在场上角色应用的GE的Id;
-                                if (v?.Num())
-                                    for (let e = 0; e < v.Num();
-                                        ++e) this.CollectAssetByCommonBulletBuff(t, Number(v.Get(e)));
-                                var M = n.受击对象进入应用的GE的Id;
+                                var M = n.命中后对在场上角色应用的GE的Id;
                                 if (M?.Num())
                                     for (let e = 0; e < M.Num();
-                                        ++e) this.CollectAssetByCommonBulletBuff(t, Number(M.Get(e)))
+                                        ++e) this.CollectAssetByCommonBulletBuff(t, Number(M.Get(e)));
+                                var v = n.受击对象进入应用的GE的Id;
+                                if (v?.Num())
+                                    for (let e = 0; e < v.Num();
+                                        ++e) this.CollectAssetByCommonBulletBuff(t, Number(v.Get(e)))
                             }
                             o.Stop(), e.Stop()
                         }
@@ -714,7 +714,7 @@ t.GetPbDataId()]), r.Stop()
                             var t, o, a;
                             r = StatSeconds_1.StatSecondsAccumulator.Create("CollectAssetByBullet:" + e.CreatureDataComponent.GetCreatureDataId(), e.CreatureDataComponent.GetPbDataId().toString());
                             i = (r.Start(), e.CreatureDataComponent);
-                            return i.GetEntityType() !== Protocol_1.Aki.Protocol.kks.zAS && i.GetEntityType() !== Protocol_1.Aki.Protocol.kks.Proto_Monster && i.GetEntityType() !== Protocol_1.Aki.Protocol.kks.Proto_Vision ? r.Stop() : (i = e.BlueprintClassPath, (t = (o = ConfigManager_1.ConfigManager.WorldConfig.GetCharacterFightInfo(i))?.BulletDataTable.ToAssetPathName()) && 0 !== t.length && "None" !== t && (a = void 0, (a = ResourceSystem_1.ResourceSystem.GetLoadedAsset(t, UE.DataTable))?.IsValid() ? (this.CollectAssetByBulletDt(a, e), o && 0 !== (a = this.GetCurCharacterLoadType()) && (o = o?.BulletDataTableMap.Get(a)?.ToAssetPathName()) && 0 < o.length && "None" !== o && (a = ResourceSystem_1.ResourceSystem.GetLoadedAsset(o, UE.DataTable)) && this.CollectAssetByBulletDt(a, e)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 3, "[CollectAssetByBullet.PreloadController] 加载角色子弹表失败。", ["Path", i], ["子弹表Path", t])), r.Stop()), !0
+                            return i.GetEntityType() !== Protocol_1.Aki.Protocol.kks.X4S && i.GetEntityType() !== Protocol_1.Aki.Protocol.kks.Proto_Monster && i.GetEntityType() !== Protocol_1.Aki.Protocol.kks.Proto_Vision ? r.Stop() : (i = e.BlueprintClassPath, (t = (o = ConfigManager_1.ConfigManager.WorldConfig.GetCharacterFightInfo(i))?.BulletDataTable.ToAssetPathName()) && 0 !== t.length && "None" !== t && (a = void 0, (a = ResourceSystem_1.ResourceSystem.GetLoadedAsset(t, UE.DataTable))?.IsValid() ? (this.CollectAssetByBulletDt(a, e), o && 0 !== (a = this.GetCurCharacterLoadType()) && (o = o?.BulletDataTableMap.Get(a)?.ToAssetPathName()) && 0 < o.length && "None" !== o && (a = ResourceSystem_1.ResourceSystem.GetLoadedAsset(o, UE.DataTable)) && this.CollectAssetByBulletDt(a, e)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 3, "[CollectAssetByBullet.PreloadController] 加载角色子弹表失败。", ["Path", i], ["子弹表Path", t])), r.Stop()), !0
                         }
                         static CollectAssetByBulletDt(t, o)
                         {
@@ -799,7 +799,7 @@ t.GetName()], ["RowStructName", t.RowStructName], ["BulletCount", r], ["ErrorInd
                                     var f = s.GetKey(e);
                                     f = s.Get(f);
                                     c = f?.ToAssetPathName();
-                                    c && 0 < c?.length && "None" !== c && t.AddEffectAsset(c) && t instanceof PreloadModel_1.EntityAssetElement && (t.CreatureDataComponent.GetEntityType() === Protocol_1.Aki.Protocol.kks.zAS ? ModelManager_1.ModelManager.PreloadModel.PreCreateEffect.AddPreCreateHitEffect(t.EntityHandle.Id, f.ToAssetPathName()) : ModelManager_1.ModelManager.PreloadModel.PreCreateEffect.AddPreCreateEffect(t.EntityHandle.Id, f.ToAssetPathName()))
+                                    c && 0 < c?.length && "None" !== c && t.AddEffectAsset(c) && t instanceof PreloadModel_1.EntityAssetElement && (t.CreatureDataComponent.GetEntityType() === Protocol_1.Aki.Protocol.kks.X4S ? ModelManager_1.ModelManager.PreloadModel.PreCreateEffect.AddPreCreateHitEffect(t.EntityHandle.Id, f.ToAssetPathName()) : ModelManager_1.ModelManager.PreloadModel.PreCreateEffect.AddPreCreateEffect(t.EntityHandle.Id, f.ToAssetPathName()))
                                 }
                             var n = i.命中时攻击者震屏;
                             r = (UE.KismetSystemLibrary.IsValidSoftClassReference(n) && t.AddOtherAsset(n.ToAssetPathName()), i.命中时受击者震屏);
@@ -826,15 +826,15 @@ t.GetName()], ["RowStructName", t.RowStructName], ["BulletCount", r], ["ErrorInd
                                 for (let e = 0; e < A.Num();
                                     ++e)
                                 {
-                                    var v = A.Get(e);
-                                    v && d.push(v)
+                                    var M = A.Get(e);
+                                    M && d.push(M)
                                 }
-                            var M = l.命中后对在场上角色应用的GE的Id;
-                            if (M?.Num())
-                                for (let e = 0; e < M.Num();
+                            var v = l.命中后对在场上角色应用的GE的Id;
+                            if (v?.Num())
+                                for (let e = 0; e < v.Num();
                                     ++e)
                                 {
-                                    var D = M.Get(e);
+                                    var D = v.Get(e);
                                     D && d.push(D)
                                 }
                             var P = l.受击对象进入应用的GE的Id;
@@ -886,18 +886,11 @@ t.GetName()], ["RowStructName", t.RowStructName], ["BulletCount", r], ["ErrorInd
                                 }
                             a.Stop()
                         }
-                        static PJM(e, t)
-                        {
-                            var o = e.EffectDataAssetRef;
-                            a = o?.ToAssetPathName();
-                            t = t?.IsValid() ? t : GlobalData_1.GlobalData.World;
-                            return t?.IsValid() && 0 === UE.KuroRenderingRuntimeBPPluginBPLibrary.GetWorldFeatureLevel(t) ? (t = e.MobileEffectDataAssetRef?.ToAssetPathName())?.length && "None" !== t ? t : (t = o ? e.MobileEffectDataAssetOverrides?.Get(o)?.ToAssetPathName() : void 0) && "None" !== t ? t : a : a
-                        }
                         static Mpr(e, t, o)
                         {
                             if (t.NotifyStateClass?.IsValid())
                             {
-                                if (t.NotifyStateClass.IsA(UE.AnimNotifyStateEffect_C.StaticClass())) return a = t.NotifyStateClass, (a = PreloadController.PJM(a, GlobalData_1.GlobalData.World)) && 0 !== a.length && "None" !== a ? void e.AddEffectAsset(a) : void 0;
+                                if (t.NotifyStateClass.IsA(UE.AnimNotifyStateEffect_C.StaticClass())) return (a = t.NotifyStateClass.EffectDataAssetRef?.ToAssetPathName()) && 0 !== a.length && "None" !== a ? void e.AddEffectAsset(a) : void 0;
                                 if (t.NotifyStateClass.IsA(UE.TsAnimNotifyStateAddBuff_C.StaticClass())) return (a = t.NotifyStateClass).BuffId ? void o.push(a.BuffId) : void 0
                             }
                             var a;

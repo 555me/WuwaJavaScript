@@ -41,7 +41,7 @@ let SceneItemGraphEffectComponent = SceneItemGraphEffectComponent_1 = class Scen
         this.NKy = e =>
         {
             var t;
-            this.OKy = void 0, e && this.Valid && this.Lo && ((e = (ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.Lo.Graph3dEntityId)?.Entity?.GetComponent(388))?.GetGraph()) ? (t = SceneItemGraphDefine_1.graph3dEffectPathMap[this.Lo.EffectType.Type]) ? (this.FKy = SceneItemGraphEffectComponent_1.VKy(e, t; this.Entity.Id); 3 === this.FKy.Mode ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelPlay", 73, "[SceneItemGraphEffectComponent]图分解Spline失败", ["EntityId";
+            this.OKy = void 0, e && this.Valid && this.Lo && ((e = (ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.Lo.Graph3dEntityId)?.Entity?.GetComponent(391))?.GetGraph()) ? (t = SceneItemGraphDefine_1.graph3dEffectPathMap[this.Lo.EffectType.Type]) ? (this.FKy = SceneItemGraphEffectComponent_1.VKy(e, t; this.Entity.Id); 3 === this.FKy.Mode ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelPlay", 73, "[SceneItemGraphEffectComponent]图分解Spline失败", ["EntityId";
 this.Entity.Id], ["Graph3dEntityId";
 this.Lo.Graph3dEntityId]); this.FKy = void 0) : this.HKy()) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelPlay", 73, "[SceneItemGraphEffectComponent]未配置特效路径映射", ["EffectType";
 this.Lo.EffectType.Type]) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelPlay", 73, "[SceneItemGraphEffectComponent]未找到图数据", ["EntityId";
@@ -142,6 +142,6 @@ this.Entity.Id]), !1))
         }
     }
 };
-SceneItemGraphEffectComponent = SceneItemGraphEffectComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(389)], SceneItemGraphEffectComponent);
+SceneItemGraphEffectComponent = SceneItemGraphEffectComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(392)], SceneItemGraphEffectComponent);
 exports.SceneItemGraphEffectComponent = SceneItemGraphEffectComponent;
 //# sourceMappingURL=SceneItemGraphEffectComponent.js.map

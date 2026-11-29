@@ -18,7 +18,7 @@ class TsAnimNotifyDetachFromVehicle extends TsAnimNotifyBase_1.default
     {
         var t, i;
         e = e.GetOwner();
-        return e instanceof TsBaseCharacter_1.default && !!(e = e.CharacterActorComponent)?.Valid && void 0 !== (t = NpcVehicleRiderController_1.NpcVehicleRiderController.GetRidingVehicle(e.Entity.Id)) && !!(t = EntitySystem_1.EntitySystem.GetComponent(t, 255))?.Valid && ((i = EntitySystem_1.EntitySystem.GetComponent(e.Entity.Id, 227))?.Valid && i.RemoveTag(170413930), NpcVehicleRiderController_1.NpcVehicleRiderController.SetNpcVehicleRideState(e.Entity.Id, 5), t.TryLeave(e.Entity, 1), Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 58, "AN提前下载具", ["EntityId", e.Entity.Id]), !0)
+        return e instanceof TsBaseCharacter_1.default && !!(e = e.CharacterActorComponent)?.Valid && void 0 !== (t = NpcVehicleRiderController_1.NpcVehicleRiderController.GetRidingVehicle(e.Entity.Id)) && !!(t = EntitySystem_1.EntitySystem.GetComponent(t, 257))?.Valid && ((i = EntitySystem_1.EntitySystem.GetComponent(e.Entity.Id, 229))?.Valid && i.RemoveTag(170413930), NpcVehicleRiderController_1.NpcVehicleRiderController.SetNpcVehicleRideState(e.Entity.Id, 5), t.TryLeave(e.Entity, 1), Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 58, "AN提前下载具", ["EntityId", e.Entity.Id]), !0)
     }
     GetNotifyName()
     {

@@ -81,7 +81,7 @@ class TagDisableHandler extends DisableHandler
 {
     ShouldStop(e)
     {
-        var i = e.Entity.GetComponent(227);
+        var i = e.Entity.GetComponent(229);
         if (i) switch (e.SkillId)
         {
             case InputDefine_1.SKILL_ID_SUMMON_MOTOCYCLE:
@@ -101,7 +101,7 @@ class EntityDisableHandler extends DisableHandler
     ShouldStop(e)
     {
         var i = ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
-        n = FollowUtils_1.FollowUtils.GetPlayerFollowVehicle(i, "Motorcycle")?.Entity?.GetComponent(276);
+        n = FollowUtils_1.FollowUtils.GetPlayerFollowVehicle(i, "Motorcycle")?.Entity?.GetComponent(278);
         switch (e.SkillId)
         {
             case InputDefine_1.SKILL_ID_SUMMON_MOTOCYCLE:
@@ -315,7 +315,7 @@ function visionSkill1Function(e)
         var n = i.CharacterActorComponent?.Entity;
         if (n)
         {
-            var r = n.GetComponent(227);
+            var r = n.GetComponent(229);
             if (r && r.Valid && n.GetComponent(51)?.CanResponseInput() && !r.HasTag(-2100129479))
             {
                 var l = (0, InputFunctionCommon_1.createInputCommandFromDataTable)(n.Id, 7, 1);

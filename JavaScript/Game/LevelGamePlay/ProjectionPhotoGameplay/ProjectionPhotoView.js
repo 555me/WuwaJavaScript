@@ -105,7 +105,7 @@ class ProjectionPhotoView extends UiTickViewBase_1.UiTickViewBase
         var e = Protocol_1.Aki.Protocol.xkp.create();
         t = Protocol_1.Aki.Protocol.Gkp.create();
         i = ModelManager_1.ModelManager.CreatureModel?.GetEntity(this.OpenParam.EntityId)?.Entity;
-        i && (i = i.GetComponent(0); t.Hfp = i.GetPbDataId(); t.L8n = this.OpenParam.Config.ItemId; e.kkp = t, Net_1.Net.Call(23060, e; e =>
+        i && (i = i.GetComponent(0); t.Hfp = i.GetPbDataId(); t.L8n = this.OpenParam.Config.ItemId; e.kkp = t, Net_1.Net.Call(26670, e; e =>
         {
             e?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 32, "ProjectionPhotoView RequestHandInItem failed", ["ErrorCode", e?.Q4n])
         }))

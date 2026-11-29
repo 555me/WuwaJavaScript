@@ -35,6 +35,10 @@ class CombinationAxis
     {
         return this.exclusivetype()
     }
+    get ExclusiveTypeList()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.exclusivetypelistLength(); this.exclusivetypelist, this)
+    }
     get PcKeyMap()
     {
         return GameUtils_1.GameUtils.ConvertToMap(this.pckeymapLength(); this.pckeymapKey; this.pckeymapValue, this)
@@ -143,18 +147,37 @@ class CombinationAxis
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
+    GetExclusivetypelistAt(t)
+    {
+        return this.exclusivetypelist(t)
+    }
+    exclusivetypelist(t)
+    {
+        var i = this.J7.__offset(this.z7, 14);
+        return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
+    }
+    exclusivetypelistLength()
+    {
+        var t = this.J7.__offset(this.z7, 14);
+        return t ? this.J7.__vector_len(this.z7 + t) : 0
+    }
+    exclusivetypelistArray()
+    {
+        var t = this.J7.__offset(this.z7, 14);
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
+    }
     GetPckeymapAt(t, i)
     {
         return this.pckeymap(t)
     }
     pckeymap(t, i)
     {
-        var e = this.J7.__offset(this.z7, 14);
-        return e ? (i || new DicStringString_1.DicStringString).__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t); this.J7) : null
+        var s = this.J7.__offset(this.z7, 16);
+        return s ? (i || new DicStringString_1.DicStringString).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t); this.J7) : null
     }
     pckeymapLength()
     {
-        var t = this.J7.__offset(this.z7, 14);
+        var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     GetGamepadkeymapAt(t, i)
@@ -163,12 +186,12 @@ class CombinationAxis
     }
     gamepadkeymap(t, i)
     {
-        var e = this.J7.__offset(this.z7, 16);
-        return e ? (i || new DicStringString_1.DicStringString).__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t); this.J7) : null
+        var s = this.J7.__offset(this.z7, 18);
+        return s ? (i || new DicStringString_1.DicStringString).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t); this.J7) : null
     }
     gamepadkeymapLength()
     {
-        var t = this.J7.__offset(this.z7, 16);
+        var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     GetSecondarykeyscalemapAt(t, i)
@@ -177,23 +200,23 @@ class CombinationAxis
     }
     secondarykeyscalemap(t, i)
     {
-        var e = this.J7.__offset(this.z7, 18);
-        return e ? (i || new DicStringFloat_1.DicStringFloat).__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t); this.J7) : null
+        var s = this.J7.__offset(this.z7, 20);
+        return s ? (i || new DicStringFloat_1.DicStringFloat).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t); this.J7) : null
     }
     secondarykeyscalemapLength()
     {
-        var t = this.J7.__offset(this.z7, 18);
+        var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     mobileiconpath(t)
     {
-        var i = this.J7.__offset(this.z7, 20);
+        var i = this.J7.__offset(this.z7, 22);
         i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
     displayname(t)
     {
-        var i = this.J7.__offset(this.z7, 22);
+        var i = this.J7.__offset(this.z7, 24);
         i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
@@ -203,12 +226,12 @@ class CombinationAxis
     }
     keyboardversionmap(t, i)
     {
-        var e = this.J7.__offset(this.z7, 24);
-        return e ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t); this.J7) : null
+        var s = this.J7.__offset(this.z7, 26);
+        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t); this.J7) : null
     }
     keyboardversionmapLength()
     {
-        var t = this.J7.__offset(this.z7, 24);
+        var t = this.J7.__offset(this.z7, 26);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     GetGamepadversionmapAt(t, i)
@@ -217,12 +240,12 @@ class CombinationAxis
     }
     gamepadversionmap(t, i)
     {
-        var e = this.J7.__offset(this.z7, 26);
-        return e ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t); this.J7) : null
+        var s = this.J7.__offset(this.z7, 28);
+        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t); this.J7) : null
     }
     gamepadversionmapLength()
     {
-        var t = this.J7.__offset(this.z7, 26);
+        var t = this.J7.__offset(this.z7, 28);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     GetBlockinputAt(t)
@@ -231,13 +254,13 @@ class CombinationAxis
     }
     blockinput(t, i)
     {
-        var e = this.J7.__offset(this.z7, 28);
-        e = e ? this.J7.__string(this.J7.__vector(this.z7 + e) + 4 * t, i) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        var s = this.J7.__offset(this.z7, 30);
+        s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
     blockinputLength()
     {
-        var t = this.J7.__offset(this.z7, 28);
+        var t = this.J7.__offset(this.z7, 30);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
 }

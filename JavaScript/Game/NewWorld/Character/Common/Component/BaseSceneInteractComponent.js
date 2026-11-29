@@ -130,7 +130,7 @@ let BaseSceneInteractComponent = BaseSceneInteractComponent_1 = class BaseSceneI
         var t = this.CurrentInteractingTarget;
         if (t?.Point && t.PortalPairId)
         {
-            var e = ModelManager_1.ModelManager.CreatureModel?.GetEntity(t.PortalPairId)?.Entity?.GetComponent(238);
+            var e = ModelManager_1.ModelManager.CreatureModel?.GetEntity(t.PortalPairId)?.Entity?.GetComponent(240);
             if (e) return e = e?.PortalCapture, t.PortalA2B ? e : (t = (0, puerts_1.$ref)(void 0), e?.GetPair(t), (0, puerts_1.$unref)(t))
         }
     }
@@ -139,7 +139,7 @@ let BaseSceneInteractComponent = BaseSceneInteractComponent_1 = class BaseSceneI
         var t = this.CurrentInteractingTarget;
         if (t?.Point && t.PortalPairId)
         {
-            var e = ModelManager_1.ModelManager.CreatureModel?.GetEntity(t.PortalPairId)?.Entity?.GetComponent(238);
+            var e = ModelManager_1.ModelManager.CreatureModel?.GetEntity(t.PortalPairId)?.Entity?.GetComponent(240);
             if (e) return e = e?.PortalCapture, t.PortalA2B ? e : (t = (0, puerts_1.$ref)(void 0), e?.GetPair(t), (0, puerts_1.$unref)(t))
         }
     }

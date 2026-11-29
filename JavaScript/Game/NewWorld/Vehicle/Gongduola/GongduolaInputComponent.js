@@ -78,12 +78,12 @@ let GongduolaInputComponent = class GongduolaInputComponent extends VehicleInput
     }
     ExecuteSprint(t)
     {
-        this.Entity.GetComponent(271)?.TryEnterSprint()
+        this.Entity.GetComponent(273)?.TryEnterSprint()
     }
     ExecuteSkill(t)
     {
         t = t.IntValue;
-        210012 === t ? PhotographController_1.PhotographController.PhotographFastScreenShot() : t === SKILL_ID_RIDER_SHARING && (this.Entity.GetComponent(271)?.CheckIfCanRiderSharing() ? this.Entity.GetComponent(259)?.IsMoving ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("ShipTogetherViewCanNotOpenWhenMoving") : UiManager_1.UiManager.OpenView("ShipTogetherView") : ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Text_GongDuoLaCarpoolingForbid_Text"))
+        210012 === t ? PhotographController_1.PhotographController.PhotographFastScreenShot() : t === SKILL_ID_RIDER_SHARING && (this.Entity.GetComponent(273)?.CheckIfCanRiderSharing() ? this.Entity.GetComponent(261)?.IsMoving ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("ShipTogetherViewCanNotOpenWhenMoving") : UiManager_1.UiManager.OpenView("ShipTogetherView") : ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Text_GongDuoLaCarpoolingForbid_Text"))
     }
     AddBlockEvents()
     {
@@ -109,6 +109,6 @@ let GongduolaInputComponent = class GongduolaInputComponent extends VehicleInput
         this.PassengerInputForbidTagArray.push(-1183036739)
     }
 };
-GongduolaInputComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(272)], GongduolaInputComponent);
+GongduolaInputComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(274)], GongduolaInputComponent);
 exports.GongduolaInputComponent = GongduolaInputComponent;
 //# sourceMappingURL=GongduolaInputComponent.js.map

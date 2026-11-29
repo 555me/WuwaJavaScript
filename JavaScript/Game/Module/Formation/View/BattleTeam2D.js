@@ -447,7 +447,7 @@ this.eOv, new DangoAbyssViewExtension_1.DangoAbyssViewExtension(() =>
     }
     f4t()
     {
-        this.CsS();
+        this.klS();
         var e;
         t = this.GetButton(4);
         i = ModelManager_1.ModelManager.BattleTeamModel;
@@ -532,15 +532,15 @@ this.eOv, new DangoAbyssViewExtension_1.DangoAbyssViewExtension(() =>
     }
     p4t()
     {
-        this.Jqv?.UpdateRecommendLevel(this.psS())
+        this.Jqv?.UpdateRecommendLevel(this.GlS())
     }
-    CsS()
+    klS()
     {
         var e;
         t = this.GetSprite(31);
         t && (TowerDefenceController_1.TowerDefenseController.CheckInUiFlow() ? (e = TowerDefenceController_1.TowerDefenseController.CheckNeedSurvivalWarning(); t.SetUIActive(e), e && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(32), "TowerDefence_Survive_WarnText")) : t.SetUIActive(!1))
     }
-    psS()
+    GlS()
     {
         return !TowerDefenceController_1.TowerDefenseController.CheckInUiFlow() || !TowerDefenceController_1.TowerDefenseController.CheckNeedSurvivalWarning()
     }

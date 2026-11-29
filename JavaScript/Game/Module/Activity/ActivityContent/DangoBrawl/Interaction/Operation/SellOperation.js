@@ -22,9 +22,9 @@ class SellOperation
     }
     async Execute(e)
     {
-        return SellOperation.s7S(e.TargetUid)
+        return SellOperation._iM(e.TargetUid)
     }
-    static async s7S(e)
+    static async _iM(e)
     {
         var a, r, l, o;
         n = ModelManager_1.ModelManager.DangoBrawlModel;

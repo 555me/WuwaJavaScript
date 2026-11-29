@@ -84,6 +84,6 @@ let NpcFlowComponent = class NpcFlowComponent extends CharacterFlowComponent_1.C
         return this.FlowData?.TimberId
     }
 };
-NpcFlowComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(206)], NpcFlowComponent);
+NpcFlowComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(208)], NpcFlowComponent);
 exports.NpcFlowComponent = NpcFlowComponent;
 //# sourceMappingURL=NpcFlowComponent.js.map

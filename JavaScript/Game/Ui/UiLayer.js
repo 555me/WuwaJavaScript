@@ -163,8 +163,9 @@ this.pGl(UiLayerType_1.ELayerType.BattleFloat)]); this.Iym())
                 case UiLayerType_1.ELayerType.NormalMask:
                     i = "UiItem_LayerMask_Prefab"
             }
-            var t = await LguiUtil_1.LguiUtil.LoadPrefabByResourceIdAsync(i; this.gCr, void 0, 100, "Ui");
-            t && (LguiUtil_1.LguiUtil.SetActorIsPermanent(t, !0, !1); this.SCr.set(e, t.RootComponent); e === UiLayerType_1.ELayerType.Pool) && t.RootComponent.SetUIActive(!1)
+            var t;
+            a = await LguiUtil_1.LguiUtil.LoadPrefabByResourceIdAsync(i; this.gCr, void 0, 100, "Ui");
+            a && (LguiUtil_1.LguiUtil.SetActorIsPermanent(a, !0, !1); this.SCr.set(e, a.RootComponent); e === UiLayerType_1.ELayerType.Pool && a.RootComponent.SetUIActive(!1), Macro_1.NOT_SHIPPING_ENVIRONMENT) && (t = UiLayerType_1.ELayerType[e], (a = a.RootComponent).SetDisplayName(t); e === UiLayerType_1.ELayerType.Debug) && UE.LGUIManagerActor.SetDebugRootLayer(GlobalData_1.GlobalData.World, a)
         }
     }
     static async DCr()

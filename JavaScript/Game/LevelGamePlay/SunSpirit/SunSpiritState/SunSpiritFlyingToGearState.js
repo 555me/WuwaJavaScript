@@ -18,7 +18,7 @@ class SunSpiritFlyingToGearState extends SunSpiritFlyingEffectState_1.SunSpiritF
         this.GearSocketIndex = n;
         this.FlyingTargetGetter = (t, i) =>
         {
-            return (ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(this.GearConfigId)?.Entity?.GetComponent(357))?.GetSunSpiritSocketLocAndRot(this.GearSocketIndex, t, i) ?? !1
+            return (ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(this.GearConfigId)?.Entity?.GetComponent(359))?.GetSunSpiritSocketLocAndRot(this.GearSocketIndex, t, i) ?? !1
         };
         this.FlyingFinishCallback = S;
         this.FlyingInterruptCallback = S

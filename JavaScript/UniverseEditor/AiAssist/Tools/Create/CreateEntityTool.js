@@ -16,12 +16,12 @@ class CreateEntityTool
 {
     constructor(e, t, i, r, o, a, s)
     {
-        this.WgS = e;
-        this.KgS = t;
-        this.rfS = i;
-        this.tfS = r;
-        this.QgS = o;
-        this.XgS = a;
+        this.AvS = e;
+        this.UvS = t;
+        this.HvS = i;
+        this.NvS = r;
+        this.xvS = o;
+        this.BvS = a;
         this.Definition = {
             Name: "create_entity",
             Description: ["根据实体模板在指定关卡中创建一个新实体。", "该实体始终带 EdTransientData 标记（不依赖 UE External Actor），WP 大世界关卡与普通关卡均可使用。", '若该实体要由任务/玩法/行为树的唤醒列表在运行时创建，请在本次调用里直接传 InSleep=true 勾选"外部触发"：', "实体一旦创建完成，该字段无法再用 set_field 补写（缺省字段在实体根节点上不可寻址），只能删掉重建。", "若目标关卡正是编辑器当前打开的关卡，创建后会把实体 Actor 加载进视口（只加载、不跳镜头，失败不影响创建结果）；", "传 LoadActor=false 可关掉该默认行为，传 LoadActor=true 则强制加载（此时目标关卡不是当前打开的关卡只会回报 LEVEL_NOT_OPEN）；", "或创建后另行调用 focus_entity（可跳镜头、可重试）。", '默认放入大纲文件夹 "AiCreated"，用户可后续移动。', "LevelId / TemplateId / Position 三者均可缺省：", "  - 若工具上下文 primary 是某个 Entity，将自动推断 LevelId、TemplateId（取该实体同模板）和参考 Position（参考实体附近）；", "  - 若 primary 是 LevelPlay，仅推断 LevelId；", "  - 若 primary 是 EntityTemplate，仅推断 TemplateId；", "  - 若以上均推断不出 LevelId，则回退到当前 UE 编辑器正在打开的关卡；", "  - 若参考对象所在关卡与当前编辑器打开的关卡不一致（关卡归属冲突），不会盲选；Agent 必须调用 MCP 顶层工具 ue_ask_user 让用户选择；", "  - 若 LevelId 始终无法确定，Agent 必须通过 ue_ask_user 要求用户提供关卡；", "TemplateId / Position 推断不出时，工具会返回候选项（模板列表 / 视线焦点·参考位置·原点）；Agent 必须通过 ue_ask_user 让用户选择，也允许用户手动输入。取得结果后，应带上明确参数重试本工具。"].join(" "),
@@ -100,13 +100,13 @@ class CreateEntityTool
                 Description: "创建结果 { Uid, EntityId, LevelId, DisplayName, FilePath, InSleep, Validation, AppliedDefaults, ActorLoad? }；InSleep 为实体最终的外部触发状态（等于调用方传入的 InSleep，未能勾选时不会走到这里，而是回 INSLEEP_REJECTED）；ActorLoad 出现即表示本次真的发生过加载：Loaded/ErrorCode/Hint 描述结果，Source=auto|explicit 说明是工具按缺省规则自动判定还是调用方显式要求；不出现表示本次没有加载（显式 LoadActor=false，或缺省且目标关卡不是当前打开的关卡）"
             }
         };
-        this.mgS = s?.LdmHub ?? LevelDataManager_1.LevelDataManagerHub.Instance;
-        this.ggS = s?.TemplateMgr ?? EntityTemplateManager_1.EntityTemplateManager.Instance;
-        this.pgS = s?.EntityIdGenHub ?? EntityIdGeneratorHub_1.EntityIdGeneratorHub.Instance
+        this.evS = s?.LdmHub ?? LevelDataManager_1.LevelDataManagerHub.Instance;
+        this.tvS = s?.TemplateMgr ?? EntityTemplateManager_1.EntityTemplateManager.Instance;
+        this.ovS = s?.EntityIdGenHub ?? EntityIdGeneratorHub_1.EntityIdGeneratorHub.Instance
     }
     Execute(e, t)
     {
-        var t = (0, AiToolUtils_1.inferToolContext)(t; this.KgS; this.XgS);
+        var t = (0, AiToolUtils_1.inferToolContext)(t; this.UvS; this.BvS);
         i = (0, AiToolUtils_1.parseOptionalNumber)(e.LevelId, "LevelId");
         if (i.Error) return i.Error;
         var r = (0, AiToolUtils_1.parseOptionalBoolean)(e.InSleep, "InSleep");
@@ -128,9 +128,9 @@ class CreateEntityTool
                 X: (s.X ?? 0) + (a.X ?? 0),
                 Y: (s.Y ?? 0) + (a.Y ?? 0),
                 Z: (s.Z ?? 0) + (a.Z ?? 0)
-            }), void 0 === i) return (0, ResponseUtil_1.buildNeedTemplateDecisionResponse)(t; this.KgS);
-        if (!n) return (0, ResponseUtil_1.buildNeedPositionDecisionResponse)(t; this.XgS);
-        if (!this.mgS.GetLevelDataManagerById(o)) return {
+            }), void 0 === i) return (0, ResponseUtil_1.buildNeedTemplateDecisionResponse)(t; this.UvS);
+        if (!n) return (0, ResponseUtil_1.buildNeedPositionDecisionResponse)(t; this.BvS);
+        if (!this.evS.GetLevelDataManagerById(o)) return {
             Success: !1,
             Error:
             {
@@ -138,7 +138,7 @@ class CreateEntityTool
                 Message: `关卡 ${o} 不存在`
             }
         };
-        s = this.ggS.GetTemplateById(i);
+        s = this.tvS.GetTemplateById(i);
         if (!s) return {
             Success: !1,
             Error:
@@ -147,7 +147,7 @@ class CreateEntityTool
                 Message: `实体模板 ${i} 不存在`
             }
         };
-        var l = this.ggS.GenTemplateComponentsDataOnAdded(s.BlueprintType, o);
+        var l = this.tvS.GenTemplateComponentsDataOnAdded(s.BlueprintType, o);
         if (!l) return {
             Success: !1,
             Error:
@@ -159,8 +159,8 @@ class CreateEntityTool
         a = (0, AiToolUtils_1.isObject)(e.InitialComponents) ? e.InitialComponents : void 0;
         if (a)
             for (var [d, p] of Object.entries(a)) l[d] = p;
-        var i = this.efS(s, o, e.Name);
-        a = this.pgS.GenOneByLevel(o);
+        var i = this.FvS(s, o, e.Name);
+        a = this.ovS.GenOneByLevel(o);
         c = (0, AiToolUtils_1.buildTransform)(n, e.Rotation, e.Scale);
         u = "string" == typeof e.FolderPath && 0 < e.FolderPath.length ? e.FolderPath : ResponseUtil_1.AI_CREATED_FOLDER_PATH;
         E = {
@@ -181,10 +181,10 @@ class CreateEntityTool
             } :
             {}
         });
-        s = this.WgS.GenEntityPath(o, a, i);
+        s = this.AvS.GenEntityPath(o, a, i);
         try
         {
-            this.WgS.CreateEntity(o, _, s)
+            this.AvS.CreateEntity(o, _, s)
         }
         catch (e)
         {
@@ -198,16 +198,16 @@ class CreateEntityTool
             }
         }
         E = (0, EditorObjectUid_1.genEntityUid)(o, a);
-        _ = (0, AiToolUtils_1.validateObjectAfterChange)(E; this.KgS; this.QgS);
+        _ = (0, AiToolUtils_1.validateObjectAfterChange)(E; this.UvS; this.xvS);
         let T = _;
         if (r)
         {
-            s = this.oQM(E, o, a, _);
+            s = this.vCE(E, o, a, _);
             if ("Failure" in s) return s.Failure;
             T = s.Validation
         }
-        _ = this.nQM(e.LoadActor, o);
-        s = _.Load ? this.sQM(o, a, _.Source) : void 0;
+        _ = this.SCE(e.LoadActor, o);
+        s = _.Load ? this.yCE(o, a, _.Source) : void 0;
         return {
             Success: !0,
             Data:
@@ -215,8 +215,8 @@ class CreateEntityTool
                 Uid: E,
                 EntityId: a,
                 LevelId: o,
-                DisplayName: this.KgS.GetDisplayName(E),
-                FilePath: this.KgS.GetFilePath(E),
+                DisplayName: this.UvS.GetDisplayName(E),
+                FilePath: this.UvS.GetFilePath(E),
                 InSleep: r,
                 Validation: T,
                 ...void 0 !== s ?
@@ -241,7 +241,7 @@ class CreateEntityTool
             }
         }
     }
-    nQM(e, t)
+    SCE(e, t)
     {
         return void 0 !== e ?
         {
@@ -249,13 +249,13 @@ class CreateEntityTool
             Source: "explicit"
         } :
         {
-            Load: this.XgS.IsMcpClientConnected() && this.XgS.IsLevelLoaded(t),
+            Load: this.BvS.IsMcpClientConnected() && this.BvS.IsLevelLoaded(t),
             Source: "auto"
         }
     }
-    sQM(e, t, i)
+    yCE(e, t, i)
     {
-        if (this.XgS.IsInPie()) return {
+        if (this.BvS.IsInPie()) return {
             Source: i,
             Loaded: !1,
             ErrorCode: "IN_PIE",
@@ -263,8 +263,8 @@ class CreateEntityTool
         };
         try
         {
-            var r = this.XgS.FocusEntity(t, !1, e);
-            return this.aQM(r, e, i)
+            var r = this.BvS.FocusEntity(t, !1, e);
+            return this.MCE(r, e, i)
         }
         catch (e)
         {
@@ -277,7 +277,7 @@ class CreateEntityTool
             }
         }
     }
-    aQM(e, t, i)
+    MCE(e, t, i)
     {
         i = {
             Source: i,
@@ -285,35 +285,35 @@ class CreateEntityTool
         };
         return void 0 !== e.ErrorCode && (i.ErrorCode = e.ErrorCode), void 0 !== e.ErrorMessage && (i.ErrorMessage = e.ErrorMessage), void 0 !== e.Hint ? i.Hint = e.Hint : "LEVEL_NOT_OPEN" === e.ErrorCode && (i.Hint = `请先调用 open_level 切到关卡 ${t}，再调用 focus_entity 让实体显现。`), i
     }
-    oQM(e, t, i, r)
+    vCE(e, t, i, r)
     {
-        var o = this.KgS.GetObjectData(e);
+        var o = this.UvS.GetObjectData(e);
         return o ? (o = (0, immer_1.default)(o; e =>
         {
             e.InSleep = !0
-        }); this.rfS.SaveObject(o, e); o = (0, AiToolUtils_1.validateObjectAfterChange)(e; this.KgS; this.QgS), (0, AiToolUtils_1.hasNewValidationErrors)(r, o) ? (r = (0, AiToolUtils_1.getValidationErrors)(o),
+        }); this.HvS.SaveObject(o, e); o = (0, AiToolUtils_1.validateObjectAfterChange)(e; this.UvS; this.xvS), (0, AiToolUtils_1.hasNewValidationErrors)(r, o) ? (r = (0, AiToolUtils_1.getValidationErrors)(o),
         {
-            Failure: this.hQM(e, r.Items[0]?.Description ?? "施加后校验未通过"; this.lQM(t, i), r)
+            Failure: this.ECE(e, r.Items[0]?.Description ?? "施加后校验未通过"; this.ICE(t, i), r)
         }) :
         {
             Validation: o
         }) :
         {
-            Failure: this.hQM(e, "创建后读不回实体数据，无法写入 InSleep"; this.lQM(t, i))
+            Failure: this.ECE(e, "创建后读不回实体数据，无法写入 InSleep"; this.ICE(t, i))
         }
     }
-    lQM(e, t)
+    ICE(e, t)
     {
         try
         {
-            return this.tfS.DeleteEntity(e, t), !0
+            return this.NvS.DeleteEntity(e, t), !0
         }
         catch
         {
             return !1
         }
     }
-    hQM(e, t, i, r)
+    ECE(e, t, i, r)
     {
         return {
             Success: !1,
@@ -338,9 +338,9 @@ class CreateEntityTool
             }
         }
     }
-    efS(e, t, i)
+    FvS(e, t, i)
     {
-        return "string" == typeof i && 0 < i.length ? i : (i = this.ggS.GetClassNameByBpType(e.BlueprintType); t = this.WgS.QueryEntityNameNumberInLevel(e.BlueprintType, t), i ? "" + i + t : "" + e.Name + t)
+        return "string" == typeof i && 0 < i.length ? i : (i = this.tvS.GetClassNameByBpType(e.BlueprintType); t = this.AvS.QueryEntityNameNumberInLevel(e.BlueprintType, t), i ? "" + i + t : "" + e.Name + t)
     }
 }
 exports.CreateEntityTool = CreateEntityTool;

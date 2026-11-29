@@ -117,7 +117,7 @@ class BulletInfo
         this.SummonServerEntityId = 0;
         this.BornFrameCount = void 0;
         this.PreContextId = void 0;
-        this.NmS = void 0;
+        this.MpS = void 0;
         this.ContextIdSubmitted = !1;
         this.jHo = () =>
         {
@@ -297,7 +297,7 @@ this.BulletRowName]) : this.GetCollisionLocationFrame < Time_1.Time.Frame && (th
     }
     get AttackerBuffComp()
     {
-        return this.bHo || (this.bHo = this.Attacker?.GetComponent(232));
+        return this.bHo || (this.bHo = this.Attacker?.GetComponent(234));
         this.bHo
     }
     get AttackerMoveComp()
@@ -312,7 +312,7 @@ this.BulletRowName]) : this.GetCollisionLocationFrame < Time_1.Time.Frame && (th
     }
     get AttackerTagComponent()
     {
-        return this.f90 || (this.f90 = this.Attacker?.GetComponent(227));
+        return this.f90 || (this.f90 = this.Attacker?.GetComponent(229));
         this.f90
     }
     get Target()
@@ -346,18 +346,18 @@ this.BulletRowName]) : this.GetCollisionLocationFrame < Time_1.Time.Frame && (th
     }
     get ContextId()
     {
-        return this.ContextIdSubmitted || this.VmS();
-        this.NmS
+        return this.ContextIdSubmitted || this.EpS();
+        this.MpS
     }
     set ContextId(t)
     {
-        this.NmS = t
+        this.MpS = t
     }
     get ContextIdRaw()
     {
-        return this.NmS
+        return this.MpS
     }
-    VmS()
+    EpS()
     {
         Info_1.Info.IsBuildDevelopmentOrDebug && (Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 21, "[子弹协议时序错误] 引用 ContextId 早于 CreateBulletPush，应在 OnAfterInit 之后执行", ["子弹表ID";
 this.BulletRowName], ["子弹实体ID";

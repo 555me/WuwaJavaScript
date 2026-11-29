@@ -42,7 +42,7 @@ class CodeSkill_Feixue_SkillBurst02 extends CodeSkillBase_1.CodeSkillBase
     OnTick(t, i)
     {
         var s;
-        2 === this.KTe && (s = this.Entity.GetComponent(227)) && (s.HasAllTag([40422668, -1867662364]) ? this.gzv(i) : this.uzv || (this.uzv = !0, s.HasAnyTag([-1898186757]) ? (this.lzv = !0; this.fzv(i)) : this.EndSelf(i)))
+        2 === this.KTe && (s = this.Entity.GetComponent(229)) && (s.HasAllTag([40422668, -1867662364]) ? this.gzv(i) : this.uzv || (this.uzv = !0, s.HasAnyTag([-1898186757]) ? (this.lzv = !0; this.fzv(i)) : this.EndSelf(i)))
     }
     OnEnd(t)
     {

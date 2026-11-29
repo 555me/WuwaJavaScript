@@ -63,7 +63,7 @@ this.r1t]) : this.OSp())
         this.IO && (this.HIt.SetActionType(this.IO); this.HIt.AddActionTypes(this.vXC));
         this.WSp();
         this.Owt(0, !0);
-        this.CVS(this.NSp, !0)
+        this.CJS(this.NSp, !0)
     }
     OnBeforeShow()
     {
@@ -114,7 +114,7 @@ this.r1t]) : this.OSp())
 this.ComponentId], ["action";
 this.IO], ["state", t]); this._ii = t)
     }
-    CVS(t; i = !1)
+    CJS(t; i = !1)
     {
         this.NSp === t && !i || (this.NSp = t; this.GetItem(1)?.SetUIActive(!this.NSp); this.GetItem(2)?.SetUIActive(this.NSp))
     }
@@ -129,7 +129,7 @@ this.IO], ["state", t]); this._ii = t)
         {
             var h = (this.Mot = i).AttributeUsageMode;
             o = 1 === h;
-            if (this.CVS(o), o)
+            if (this.CJS(o), o)
             {
                 let t = 0;
                 7 === s || i.HasHoldRingFxRestore() ? (this.fAp = 0) < e || i.HasHoldRingFxRestore() ? ([o, r] = i.GetHoldRingFxRestoreInfo(); t = r; this.pAp.Init(o, r); this.pAp.SetTargetPercent(1)) : (this.pAp.Init(0, .001); this.pAp.SetTargetPercent(0); this.HSp.SetFillAmount(0)) : this.fAp = 1, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 98, "技能按钮充能恢复 启用", ["cid";

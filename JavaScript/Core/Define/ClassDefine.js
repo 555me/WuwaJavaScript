@@ -97,6 +97,7 @@ classDefined = {
     BP_KuroMotorcycleFreezeWaterComponent_C: ["/Game/Aki/Character/Vehicle/Motor/Component/BP_KuroMotorcycleFreezeWaterComponent.BP_KuroMotorcycleFreezeWaterComponent_C", 0],
     BP_KuroTrackTargetWhileRotate_C: ["/Game/Aki/GamePlay/Physics/FauxPhysics/BP_KuroTrackTargetWhileRotate.BP_KuroTrackTargetWhileRotate_C", 1],
     BP_FollowShooterDeadEyeConfig_C: ["/Game/Aki/Data/Fight/FollowShooter/DeadEye/BP_FollowShooterDeadEyeConfig.BP_FollowShooterDeadEyeConfig_C", 1],
+    PDA_JellyfishReturnLevelConfigData_C: ["/Game/Aki/GamePlay/Jellyfish/PDA_JellyfishReturnLevelConfigData.PDA_JellyfishReturnLevelConfigData_C", 1],
     BP_PhotoCameraConfig_C: ["/Game/Aki/Data/Camera/PhotoCamera/BP_PhotoCameraConfig.BP_PhotoCameraConfig_C", 1],
     BP_KuroMasterSeqEvent_C: ["/Game/Aki/Sequence/Manager/BP_KuroMasterSeqEvent.BP_KuroMasterSeqEvent_C", 1],
     BP_SM_ConditionTimer_C: ["/Game/Aki/Character/BaseCharacter/StateMachine/BP_SM_ConditionTimer.BP_SM_ConditionTimer_C", 0],

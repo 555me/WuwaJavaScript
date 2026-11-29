@@ -62,11 +62,11 @@ class BattleUiControl extends UiControllerBase_1.UiControllerBase
     }
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(15984; this.Omc), Net_1.Net.Register(18978; this.qmc), Net_1.Net.Register(25553; this.CV0)
+        Net_1.Net.Register(18991; this.Omc), Net_1.Net.Register(22845; this.qmc), Net_1.Net.Register(17624; this.CV0)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(15984), Net_1.Net.UnRegister(18978), Net_1.Net.UnRegister(25553)
+        Net_1.Net.UnRegister(18991), Net_1.Net.UnRegister(22845), Net_1.Net.UnRegister(17624)
     }
     static RefreshWorldFormationInputType()
     {
@@ -219,7 +219,7 @@ BattleUiControl.Pool = new BattleUiPool_1.BattleUiPool;
 BattleUiControl.OQe = 0;
 BattleUiControl.NQe = new Set;
 BattleUiControl.WVc = new Map([[35, "DangoMonopolyMainView"], [34, "MapRogueMainView"], [31, "RacingBetsMainView"], [36, "PhantomArenaBattleView"]]);
-BattleUiControl.kpy = new Map([]);
+BattleUiControl.kpy = new Map;
 BattleUiControl.Bpy = new Map;
 BattleUiControl.nye = () =>
 {

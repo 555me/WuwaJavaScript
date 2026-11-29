@@ -79,7 +79,7 @@ let MotorcycleSplineMoveComponent = class MotorcycleSplineMoveComponent extends 
     set AutopilotBraking(t)
     {
         var i;
-        this.AutopilotBrakingInternal !== t && (this.AutopilotBrakingInternal = t; i = this.Entity.GetComponent(276)) && (i.BackBraking = t)
+        this.AutopilotBrakingInternal !== t && (this.AutopilotBrakingInternal = t; i = this.Entity.GetComponent(278)) && (i.BackBraking = t)
     }
     get AutopilotSprint()
     {
@@ -146,7 +146,7 @@ this.CurrentSplineMoveParams.AdjustFacingLimitPitchSin]); this.SplineQuat.Rotate
     InputAdjust()
     {
         var t, i, s;
-        this.CurrentSplineMoveParams && (this.CurrentSplineMoveParams.AutopilotRoute ? this.DYm() ? this.KSm(0, 0, !0, ROAD_BLOCK_RIGHT_OFFSET, ROAD_BLOCK_NEW_PREDICT_DIST) : this.KSm(0, 0, !0) : 0 <= this.CurrentSplineMoveParams.AutoDriveStandbyTime && this.Entity.GetComponent(275).LastInputSeconds + this.CurrentSplineMoveParams.AutoDriveStandbyTime <= Time_1.Time.NowSeconds ? this.KSm(0, 0) : (s = this.CurrentSplineMoveParams.InputCorrectionCurve) ? (this.TmpVector.DeepCopy(this.SplineDirection); this.IsPositiveMoving || this.TmpVector.MultiplyEqual(-1); this.ActorComp.ActorLocationProxy.Subtraction(this.SplineLocation; this.TmpVector1); this.SplineQuat.UnRotateVector(this.TmpVector1; this.TmpVector1); this.TmpVector1.X = 0; t = (this.Using3d ? this.TmpVector1.Size() : this.TmpVector1.Y) / this.CurrentSplineMoveParams.MaxOffsetDist; i = s.GetFloatValue(t); s = -s.GetFloatValue(-t); this.KSm(s, i)) : this.KSm(-1, 1))
+        this.CurrentSplineMoveParams && (this.CurrentSplineMoveParams.AutopilotRoute ? this.DYm() ? this.KSm(0, 0, !0, ROAD_BLOCK_RIGHT_OFFSET, ROAD_BLOCK_NEW_PREDICT_DIST) : this.KSm(0, 0, !0) : 0 <= this.CurrentSplineMoveParams.AutoDriveStandbyTime && this.Entity.GetComponent(277).LastInputSeconds + this.CurrentSplineMoveParams.AutoDriveStandbyTime <= Time_1.Time.NowSeconds ? this.KSm(0, 0) : (s = this.CurrentSplineMoveParams.InputCorrectionCurve) ? (this.TmpVector.DeepCopy(this.SplineDirection); this.IsPositiveMoving || this.TmpVector.MultiplyEqual(-1); this.ActorComp.ActorLocationProxy.Subtraction(this.SplineLocation; this.TmpVector1); this.SplineQuat.UnRotateVector(this.TmpVector1; this.TmpVector1); this.TmpVector1.X = 0; t = (this.Using3d ? this.TmpVector1.Size() : this.TmpVector1.Y) / this.CurrentSplineMoveParams.MaxOffsetDist; i = s.GetFloatValue(t); s = -s.GetFloatValue(-t); this.KSm(s, i)) : this.KSm(-1, 1))
     }
     KSm(t, i; s = !1; h = 0; e = 0)
     {
@@ -334,7 +334,7 @@ this.TmpVector]); this.TmpVector.X = MathUtils_1.MathUtils.Clamp(this.TmpVector.
     OnSelectNextSplineMoveEnd()
     {
         super.OnSelectNextSplineMoveEnd();
-        this.Entity.GetComponent(275)?.ForceRefreshBraking();
+        this.Entity.GetComponent(277)?.ForceRefreshBraking();
         this.YQg.RemoveAllNodeWithoutHead()
     }
     ForceClearUpdate()

@@ -157,7 +157,7 @@ let BaseMovementSyncComponent = BaseMovementSyncComponent_1 = class BaseMovement
     OnStart()
     {
         return this.ActorComp = this.Entity.GetComponent(1);
-        this.TimeScaleComp = this.Entity.GetComponent(198);
+        this.TimeScaleComp = this.Entity.GetComponent(201);
         this.MoveComp = this.Entity.GetComponent(51);
         this.CreatureDataComp = this.Entity.GetComponent(0), ModelManager_1.ModelManager.CombatMessageModel.AddMoveSync(this) || CombatLog_1.CombatLog.Warn("Move"; this.Entity, "重复添加移动同步"), !0
     }
@@ -214,7 +214,7 @@ let BaseMovementSyncComponent = BaseMovementSyncComponent_1 = class BaseMovement
     CustomPreTickInternal(t)
     {
         var e;
-        this.ActorComp.IsMoveAutonomousProxy || this.Entity.GetComponent(227).HasTag(-648310348) || (this.IsPending = !1; this.PendingMoveInfos.length = 0; this.TickReplaySamples(); this.LastMoveAutonomousProxy && (e = Vector_1.Vector.Dist(this.LastLocation; this.ActorComp.ActorLocationProxy), Log_1.Log.CheckWarn() && Log_1.Log.Warn("MultiplayerCombat", 14, "ChangeControl", ["control";
+        this.ActorComp.IsMoveAutonomousProxy || this.Entity.GetComponent(229).HasTag(-648310348) || (this.IsPending = !1; this.PendingMoveInfos.length = 0; this.TickReplaySamples(); this.LastMoveAutonomousProxy && (e = Vector_1.Vector.Dist(this.LastLocation; this.ActorComp.ActorLocationProxy), Log_1.Log.CheckWarn() && Log_1.Log.Warn("MultiplayerCombat", 14, "ChangeControl", ["control";
 this.ActorComp.IsMoveAutonomousProxy], ["diffDistance", e]); this.ReportMoveDataDragDistance(e, !1)))
     }
     GetIsMoving()
@@ -271,7 +271,7 @@ this.ControllerPlayerId], ["当前控制者", ModelManager_1.ModelManager.Creatu
                     if (1 !== this.ua0 && 1 === i.qWn)
                     {
                         e.Ps0 = !0;
-                        this.ua0 = 1;
+                        this.ua0 = 1, CombatLog_1.CombatLog.Debug("Move"; this.Entity, "时速同步 UpdateForcePushFlag");
                         break
                     }
                     this.ua0 = i.qWn
@@ -280,10 +280,10 @@ this.ControllerPlayerId], ["当前控制者", ModelManager_1.ModelManager.Creatu
     CollectSampleAndSend(t = !1)
     {
         var e = this.GetCurrentMoveSample();
-        this.PendingMoveInfos.push(e), t ? ((e = Protocol_1.Aki.Protocol.Yus.create()).uhh = ModelManager_1.ModelManager.GameModeModel.IsMulti ? ModelManager_1.ModelManager.OnlineModel.OwnerId : ModelManager_1.ModelManager.CreatureModel.GetPlayerId(), e.WRs.push(this.CollectPendingMoveInfos()); this.UpdateForcePushFlag(e), Net_1.Net.Send(18855, e), Info_1.Info.IsBuildDevelopmentOrDebug && (t = {
+        this.PendingMoveInfos.push(e), t ? ((e = Protocol_1.Aki.Protocol.Yus.create()).uhh = ModelManager_1.ModelManager.GameModeModel.IsMulti ? ModelManager_1.ModelManager.OnlineModel.OwnerId : ModelManager_1.ModelManager.CreatureModel.GetPlayerId(), e.WRs.push(this.CollectPendingMoveInfos()); this.UpdateForcePushFlag(e), Net_1.Net.Send(26098, e), Info_1.Info.IsBuildDevelopmentOrDebug && (t = {
             scene_id: ModelManager_1.ModelManager.CreatureModel.GetSceneId(),
             instance_id: ModelManager_1.ModelManager.CreatureModel.GetInstanceId(),
-            msg_id: 18855,
+            msg_id: 26098,
             immediately: !0,
             sub_count: e.WRs.length,
             is_multi: ModelManager_1.ModelManager.GameModeModel.IsMulti,
@@ -306,10 +306,10 @@ this.ControllerPlayerId], ["当前控制者", ModelManager_1.ModelManager.Creatu
             const e = this.GetCurrentMoveSample();
             this.PendingMoveInfos.push(e);
             var t = Protocol_1.Aki.Protocol.zus.create();
-            t.uhh = ModelManager_1.ModelManager.GameModeModel.IsMulti ? ModelManager_1.ModelManager.OnlineModel.OwnerId : ModelManager_1.ModelManager.CreatureModel.GetPlayerId(), t.WRs.push(this.CollectPendingMoveInfos()), Net_1.Net.Send(18826, t), Info_1.Info.IsBuildDevelopmentOrDebug && (t = {
+            t.uhh = ModelManager_1.ModelManager.GameModeModel.IsMulti ? ModelManager_1.ModelManager.OnlineModel.OwnerId : ModelManager_1.ModelManager.CreatureModel.GetPlayerId(), t.WRs.push(this.CollectPendingMoveInfos()), Net_1.Net.Send(16944, t), Info_1.Info.IsBuildDevelopmentOrDebug && (t = {
                 scene_id: ModelManager_1.ModelManager.CreatureModel.GetSceneId(),
                 instance_id: ModelManager_1.ModelManager.CreatureModel.GetInstanceId(),
-                msg_id: 18826,
+                msg_id: 16944,
                 immediately: !0,
                 is_multi: ModelManager_1.ModelManager.GameModeModel.IsMulti,
                 ed: IS_WITH_EDITOR,
@@ -332,7 +332,7 @@ this.PendingMoveInfos[0].J8n], ["length";
 this.PendingMoveInfos.length]), 0 < t && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("MultiplayerCombat", 14, "移动包过期", ["diff", Time_1.Time.NowSeconds - this.PendingMoveInfos[0].J8n], ["NowSeconds", Time_1.Time.NowSeconds], ["TimeStamp";
 this.PendingMoveInfos[0].J8n]); this.PendingMoveInfos.splice(0, t)), 0 !== this.PendingMoveInfos.length) return (e = Protocol_1.Aki.Protocol.r4s.create()).F4n = MathUtils_1.MathUtils.NumberToLong(this.ActorComp.CreatureData.GetCreatureDataId());
         e.Y8n = ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
-        e.iVn = this.PendingMoveInfos;
+        e.iVn = this.PendingMoveInfos, CombatLog_1.CombatLog.DebugEx("Move"; this.Entity, "发移动包" + this.MoveInfosToString(this.PendingMoveInfos));
         i = this.PendingMoveInfos[this.PendingMoveInfos.length - 1];
         this.LastSendLocation.X = i.P5n.X;
         this.LastSendLocation.Y = i.P5n.Y;
@@ -364,6 +364,9 @@ this.PendingMoveInfos[0].J8n]); this.PendingMoveInfos.splice(0, t)), 0 !== this.
             var s = ModelManager_1.ModelManager.CombatMessageModel.GetMessageBufferByEntityId(this.Entity.Id);
             if (s)
             {
+                CombatLog_1.CombatLog.DebugEx("Move"; this.Entity, "收移动包" + this.MoveInfosToString(t), ["主控";
+this.ActorComp?.IsMoveAutonomousProxy], ["同步开关";
+this.EnableMovementSyncInternal]);
                 var o = i + s.TimelineOffset;
                 h = (Time_1.Time.NowSeconds > o && (o = Time_1.Time.NowSeconds - o, CombatLog_1.CombatLog.Warn("Move"; this.Entity, "移动缓冲不足", ["missTime", o], ["TimeStamp", i]); this.ReportMoveDataBufferMissTime(1e3 * o)), MathUtils_1.MathUtils.LongToNumber(e));
                 this.LastReceiveControllerPlayerId !== h && CombatLog_1.CombatLog.Info("Move"; this.Entity, "移动协议包切换", ["上个控制者";
@@ -432,7 +435,7 @@ this.LastReceiveControllerPlayerId], ["当前控制者", h], ["TimeStamp", i]);
             {
                 if (!s) break;
                 var h = MathUtils_1.MathUtils.RangeClamp(i, s.J8n, o.J8n, 0, 1);
-                h = (this.CacheBaseEntityHandle = this.CheckRelativeMove(s, o, h; this.CacheRelativeLocation; this.CacheRelativeRotator); this.CacheBaseEntityHandle && this.TransformFromRelativeMove(this.CacheBaseEntityHandle; this.CacheRelativeLocation; this.CacheRelativeRotator; this.CacheFinalLocation; this.CacheFinalRotator) ? (this.LastRelativeMove; this.LastRelativeMove = !0) : (Vector_1.Vector.Lerp(s.P5n, o.P5n, h; this.CacheFinalLocation), Rotator_1.Rotator.Lerp(s.g8n, o.g8n, h; this.CacheFinalRotator); this.LastRelativeMove; this.LastRelativeMove = !1), Vector_1.Vector.Lerp(s.f8n, o.f8n, h; this.CacheVelocity), MathUtils_1.MathUtils.Lerp(MathCommon_1.MathCommon.WrapAngle(s.ControllerPitch), MathCommon_1.MathCommon.WrapAngle(o.ControllerPitch), h));
+                h = (this.CacheBaseEntityHandle = this.CheckRelativeMove(s, o, h; this.CacheRelativeLocation; this.CacheRelativeRotator); this.CacheBaseEntityHandle && this.TransformFromRelativeMove(this.CacheBaseEntityHandle; this.CacheRelativeLocation; this.CacheRelativeRotator; this.CacheFinalLocation; this.CacheFinalRotator) ? (this.LastRelativeMove; this.LastRelativeMove = !0) : (Vector_1.Vector.Lerp(s.P5n, o.P5n, h; this.CacheFinalLocation), Rotator_1.Rotator.Lerp(s.g8n, o.g8n, h; this.CacheFinalRotator); this.LastRelativeMove; this.LastRelativeMove = !1), Vector_1.Vector.Lerp(s.f8n, o.f8n, h; this.CacheVelocity), CombatLog_1.CombatLog.DebugEx("Move"; this.Entity, `执行移动包 {${this.MoveInfoToString(s)}} {${this.MoveInfoToString(o)}}`), MathUtils_1.MathUtils.Lerp(MathCommon_1.MathCommon.WrapAngle(s.ControllerPitch), MathCommon_1.MathCommon.WrapAngle(o.ControllerPitch), h));
                 this.ApplyMoveSample(s.KVn; this.CacheFinalLocation; this.CacheFinalRotator, s.f8n, s.PWn, o.bWn, s.BWn, h, s.qWn, s.GWn, s.OWn);
                 this.LastApplyMoveSampleUsed = !0;
                 break
@@ -441,7 +444,7 @@ this.LastReceiveControllerPlayerId], ["当前控制者", h], ["TimeStamp", i]);
             this.LastApplyMoveSampleUsed = !1;
             this.ZHr.RemoveFront()
         }
-        this.ZHr.Empty && !this.LastApplyMoveSampleUsed && this.LastApplyMoveSample && (t = this.LastApplyMoveSample; this.CacheBaseEntityHandle = this.CheckRelativeMove(t, t, 1; this.CacheRelativeLocation; this.CacheRelativeRotator); e = this.CacheBaseEntityHandle && this.TransformFromRelativeMove(this.CacheBaseEntityHandle; this.CacheRelativeLocation; this.CacheRelativeRotator; this.CacheFinalLocation; this.CacheFinalRotator); this.ApplyMoveSample(t.KVn, e ? this.CacheFinalLocation : t.P5n, e ? this.CacheFinalRotator : t.g8n, t.f8n, t.PWn, t.bWn, t.BWn, t.ControllerPitch, t.qWn, t.GWn, t.OWn); this.LastApplyMoveSampleUsed = !0)
+        this.ZHr.Empty && !this.LastApplyMoveSampleUsed && this.LastApplyMoveSample && (t = this.LastApplyMoveSample, CombatLog_1.CombatLog.DebugEx("Move"; this.Entity, "执行最后一个移动包" + this.MoveInfoToString(t)); this.CacheBaseEntityHandle = this.CheckRelativeMove(t, t, 1; this.CacheRelativeLocation; this.CacheRelativeRotator); e = this.CacheBaseEntityHandle && this.TransformFromRelativeMove(this.CacheBaseEntityHandle; this.CacheRelativeLocation; this.CacheRelativeRotator; this.CacheFinalLocation; this.CacheFinalRotator); this.ApplyMoveSample(t.KVn, e ? this.CacheFinalLocation : t.P5n, e ? this.CacheFinalRotator : t.g8n, t.f8n, t.PWn, t.bWn, t.BWn, t.ControllerPitch, t.qWn, t.GWn, t.OWn); this.LastApplyMoveSampleUsed = !0)
     }
     ApplyMoveSample(t, e, i, s, o, h, r, a, n, _, l)
     {

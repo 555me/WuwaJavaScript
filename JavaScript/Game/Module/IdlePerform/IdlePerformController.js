@@ -40,7 +40,7 @@ class IdlePerformController extends ControllerBase_1.ControllerBase
     {
         e && (EventSystem_1.EventSystem.RemoveWithTarget(e, EventDefine_1.EEventName.RemoveEntity; this.zpe); e = e.Entity) && (EventSystem_1.EventSystem.RemoveWithTarget(e, EventDefine_1.EEventName.CharUseSkill; this.ero), EventSystem_1.EventSystem.RemoveWithTarget(e, EventDefine_1.EEventName.CharBeHitLocal; this.gne), EventSystem_1.EventSystem.RemoveWithTarget(e, EventDefine_1.EEventName.CharOnUnifiedMoveStateChanged; this.P3r))
     }
-    static uhS(e)
+    static I_S(e)
     {
         var t = e.Entity;
         EventSystem_1.EventSystem.AddWithTarget(e, EventDefine_1.EEventName.RemoveEntity; this.zpe), EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.CharUseSkill; this.ero), EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.CharBeHitLocal; this.gne), EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.CharOnUnifiedMoveStateChanged; this.P3r)
@@ -52,7 +52,7 @@ IdlePerformController.xie = (e, t) =>
 {
     var r;
     _a.pEy(_a.vEy);
-    _a.vEy = void 0, ModelManager_1.ModelManager.IdlePerformModel?.ResetIdleTime(), e?.Valid && (r = e.Entity.GetComponent(3))?.Valid && r.IsAutonomousProxy && (_a.vEy = e, _a.uhS(e), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Controller", 106, "[IdlePerform] 绑定本地受控玩家闲置事件", ["EntityId", e.Id])
+    _a.vEy = void 0, ModelManager_1.ModelManager.IdlePerformModel?.ResetIdleTime(), e?.Valid && (r = e.Entity.GetComponent(3))?.Valid && r.IsAutonomousProxy && (_a.vEy = e, _a.I_S(e), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Controller", 106, "[IdlePerform] 绑定本地受控玩家闲置事件", ["EntityId", e.Id])
 };
 IdlePerformController.zpe = (e, t) =>
 {

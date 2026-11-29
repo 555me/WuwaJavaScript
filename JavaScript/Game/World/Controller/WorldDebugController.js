@@ -80,11 +80,11 @@ ${_}
     {
         switch (e)
         {
-            case Protocol_1.Aki.Protocol.kks.zAS:
+            case Protocol_1.Aki.Protocol.kks.X4S:
                 return "角色";
             case Protocol_1.Aki.Protocol.kks.Proto_Monster:
                 return "怪物";
-            case Protocol_1.Aki.Protocol.kks.sDS:
+            case Protocol_1.Aki.Protocol.kks.oVS:
                 return "NPC";
             case Protocol_1.Aki.Protocol.kks.Proto_Vision:
                 return "幻像";

@@ -36,71 +36,71 @@ class FormationEditView extends UiViewBase_1.UiViewBase
         super(...arguments);
         this.lqe = void 0;
         this.bs_ = void 0;
-        this.JtS = void 0;
-        this.ZtS = 0;
+        this.knS = void 0;
+        this.GnS = 0;
         this.DOf = !0;
-        this.eiS = void 0;
-        this.ImS = void 0;
+        this.qnS = void 0;
+        this.z0S = void 0;
         this.PNo = void 0;
         this.osa = void 0;
-        this.uBM = !1;
-        this.YrS = [];
-        this.zrS = !1;
-        this.JrS = void 0;
-        this.ZrS = void 0;
-        this.eoS = 0;
-        this.toS = [];
-        this.ioS = 0;
-        this.roS = [];
-        this.ooS = new Map;
-        this.noS = 0;
-        this.soS = void 0;
+        this.hjM = !1;
+        this.oaS = [];
+        this.naS = !1;
+        this.saS = void 0;
+        this.aaS = void 0;
+        this.haS = 0;
+        this.laS = [];
+        this._aS = 0;
+        this.uaS = [];
+        this.caS = new Map;
+        this.daS = 0;
+        this.maS = void 0;
         this.AZs = void 0;
-        this.aoS = Vector2D_1.Vector2D.Create();
-        this.$0S = 0;
-        this.hoS = 0;
-        this.loS = Vector2D_1.Vector2D.Create();
+        this.gaS = Vector2D_1.Vector2D.Create();
+        this.KMS = 0;
+        this.faS = 0;
+        this.CaS = Vector2D_1.Vector2D.Create();
         this.IsGamePadSort = !1;
-        this.tiS = () =>
+        this.OnS = () =>
         {
             var t = new FormationEditItem;
-            return t.OnToggleSelect = this.iiS;
-            t.OnRenameSuccess = this.ImS;
+            return t.OnToggleSelect = this.FnS;
+            t.OnRenameSuccess = this.z0S;
             t.OnDragHandleBegin = this.ZDm;
-            t.OnDragHandleMove = this._oS;
+            t.OnDragHandleMove = this.paS;
             t.OnDragHandleEnd = this.tUm, t
         };
-        this.iiS = (t, i) => !(this.eiS && !this.eiS(t) || (this.ZtS = t; this.JtS.SelectGridProxy(i, !1); this.M3e(), 0));
+        this.FnS = (t, i) => !(this.qnS && !this.qnS(t) || (this.GnS = t; this.knS.SelectGridProxy(i, !1); this.M3e(), 0));
         this.ZDm = (t, i) =>
         {
             var s;
-            !this.ZrS && !this.zrS && i && this.JtS && this.eIS() && (this.ioS = this.soS.ContentUIItem.GetUIWorldPosition().Z; this.ZrS = t; this.eoS = t.GridIndex; this.noS = 0; this.AZs?.SetEnable(!1); this.soS.StopMovement(); this.soS.SetCanScroll(!1); t.GetRootItem().SetAlpha(DRAG_SOURCE_ALPHA); this.W0S(i); s = (i = this.GetItem(6)).GetUIWorldPosition(); t = t.GetRootItem().GetUIWorldPosition(); this.hoS = t.Z - this.$0S; i.SetUIWorldLocation(new UE.Vector(t.X, s.Y, t.Z)); this.JrS.Refresh(this.YrS[this.eoS], !0; this.eoS); this.yCS(); i.SetUIActive(!0); this.soS.OnLateUpdate.Bind(this.Ntd))
+            !this.aaS && !this.naS && i && this.knS && this.kDS() && (this._aS = this.maS.ContentUIItem.GetUIWorldPosition().Z; this.aaS = t; this.haS = t.GridIndex; this.daS = 0; this.AZs?.SetEnable(!1); this.maS.StopMovement(); this.maS.SetCanScroll(!1); t.GetRootItem().SetAlpha(DRAG_SOURCE_ALPHA); this.QMS(i); s = (i = this.GetItem(6)).GetUIWorldPosition(); t = t.GetRootItem().GetUIWorldPosition(); this.faS = t.Z - this.KMS; i.SetUIWorldLocation(new UE.Vector(t.X, s.Y, t.Z)); this.saS.Refresh(this.oaS[this.haS], !0; this.haS); this.pSS(); i.SetUIActive(!0); this.maS.OnLateUpdate.Bind(this.Ntd))
         };
-        this._oS = t =>
+        this.paS = t =>
         {
             var i, s;
-            this.ZrS && t && (this.W0S(t); t = this.GetItem(6); i = ((s = this.soS.ContentParentUIItem).GetHeight() - t.GetHeight()) / 2; s = s.GetUIWorldPosition().Z; s = MathUtils_1.MathUtils.Clamp(this.$0S + this.hoS, s - i, s + i); this.loS.FromUeVector2D(t.GetAnchorOffset()); this.loS.Y += s - t.GetUIWorldPosition().Z; t.SetAnchorOffset(this.loS.ToUeVector2D()); this.uoS(); this.coS())
+            this.aaS && t && (this.QMS(t); t = this.GetItem(6); i = ((s = this.maS.ContentParentUIItem).GetHeight() - t.GetHeight()) / 2; s = s.GetUIWorldPosition().Z; s = MathUtils_1.MathUtils.Clamp(this.KMS + this.faS, s - i, s + i); this.CaS.FromUeVector2D(t.GetAnchorOffset()); this.CaS.Y += s - t.GetUIWorldPosition().Z; t.SetAnchorOffset(this.CaS.ToUeVector2D()); this.vaS(); this.yaS())
         };
         this.tUm = () =>
         {
-            this.ZrS && this.JtS && (this.soS.OnLateUpdate.Unbind(); this.GetItem(6).SetUIActive(!1); this.ZrS.GetRootItem().SetAlpha(1); this.ZrS = void 0; this.soS.SetCanScroll(!0); this.tIS(); this.AZs?.SetEnable(!0); this.c6C(); this.doS())
+            this.aaS && this.knS && (this.maS.OnLateUpdate.Unbind(); this.GetItem(6).SetUIActive(!1); this.aaS.GetRootItem().SetAlpha(1); this.aaS = void 0; this.maS.SetCanScroll(!0); this.GDS(); this.AZs?.SetEnable(!0); this.c6C(); this.SaS())
         };
         this.Ntd = t =>
         {
             var i;
-            this.ZrS && (this.moS(t); 0 === this.noS || (i = this.soS.ContentUIItem.Height - this.soS.ContentParentUIItem.Height) <= 0 || (this.soS.SetScrollProgressIncrement(this.noS * AUTO_SCROLL_SPEED * t / i); this.coS()))
+            this.aaS && (this.MaS(t); 0 === this.daS || (i = this.maS.ContentUIItem.Height - this.maS.ContentParentUIItem.Height) <= 0 || (this.maS.SetScrollProgressIncrement(this.daS * AUTO_SCROLL_SPEED * t / i); this.yaS()))
         };
-        this.iIS = t =>
+        this.ODS = t =>
         {
-            this.moS(t);
-            this.rIS();
-            this.oIS();
-            this.nIS()
+            this.MaS(t);
+            this.qDS();
+            this.FDS();
+            this.NDS()
         };
         this.G4t = () =>
         {
             var t, i;
-            UiManager_1.UiManager.IsViewOpen("QuickRoleSelectView") || (i = ModelManager_1.ModelManager.FormationModel.GetEditingRoleIdList(this.ZtS); t = ModelManager_1.ModelManager.RoleModel.GetRoleDataList(!1), (i = new QuickRoleSelectView_1.QuickRoleSelectViewData(5, i, t)).OnConfirm = this.N4t; i.OnHideFinish = this.riS, UiManager_1.UiManager.OpenView("QuickRoleSelectView", i, (t, i) =>
+            UiManager_1.UiManager.IsViewOpen("QuickRoleSelectView") || (i = ModelManager_1.ModelManager.FormationModel.GetEditingRoleIdList(this.GnS); t = ModelManager_1.ModelManager.RoleModel.GetRoleDataList(!1), (i = new QuickRoleSelectView_1.QuickRoleSelectViewData(5, i, t)).OnConfirm = this.N4t; i.OnHideFinish = this.NnS, UiManager_1.UiManager.OpenView("QuickRoleSelectView", i, (t, i) =>
             {
                 t && this.AddChildViewById(i)
             }))
@@ -111,19 +111,19 @@ class FormationEditView extends UiViewBase_1.UiViewBase
             for (let t = 0; t < FormationDefine_1.FORMATION_MAX_SLOT_COUNT; t++)
             {
                 var h = t < i.length ? i[t] : 0;
-                s.SetEditingRoleId(this.ZtS, t + 1, h, !1)
+                s.SetEditingRoleId(this.GnS, t + 1, h, !1)
             }
-            this.OpenParam?.QuickSelectConfirmCallback?.(this.ZtS);
-            this.eiS?.(this.ZtS);
+            this.OpenParam?.QuickSelectConfirmCallback?.(this.GnS);
+            this.qnS?.(this.GnS);
             this.M3e()
         };
-        this.riS = () =>
+        this.NnS = () =>
         {
             this.c6C()
         };
         this.p5t = () =>
         {
-            !this.uBM && this.oiS() && (this.uBM = !0; this.I5t())
+            !this.hjM && this.VnS() && (this.hjM = !0; this.I5t())
         };
         this.I5t = () =>
         {
@@ -147,180 +147,180 @@ this.I5t]]
         this.lqe.SetCloseCallBack(this.I5t);
         this.bs_ = new ButtonItem_1.ButtonItem, await this.bs_.CreateThenShowByActorAsync(this.GetItem(4).GetOwner());
         this.bs_.SetFunction(this.p5t);
-        this.JrS = new FormationEditItem;
-        this.JrS.IsDragOverlay = !0, await this.JrS.CreateThenShowByActorAsync(this.GetItem(6).GetOwner())
+        this.saS = new FormationEditItem;
+        this.saS.IsDragOverlay = !0, await this.saS.CreateThenShowByActorAsync(this.GetItem(6).GetOwner())
     }
     OnStart()
     {
         var t = this.OpenParam;
-        t = (this.uBM = !1; this.eiS = t?.SwitchFormationCallback; this.ImS = t?.RenameFormationCallback; this.PNo = t?.CloseCallback; this.osa = t?.ConfirmCallback; this.ZtS = t?.InitialFormationId ?? ModelManager_1.ModelManager.FormationModel.CurrentFormationId ?? 1, 0 !== ModelManager_1.ModelManager.InstanceDungeonEntranceModel.GetMatchingState());
+        t = (this.hjM = !1; this.qnS = t?.SwitchFormationCallback; this.z0S = t?.RenameFormationCallback; this.PNo = t?.CloseCallback; this.osa = t?.ConfirmCallback; this.GnS = t?.InitialFormationId ?? ModelManager_1.ModelManager.FormationModel.CurrentFormationId ?? 1, 0 !== ModelManager_1.ModelManager.InstanceDungeonEntranceModel.GetMatchingState());
         this.DOf = ModelManager_1.ModelManager.RoleModel.CanUseSpecialTrialRole() && !t;
-        this.soS = this.GetScrollViewWithScrollbar(0);
-        this.JtS = new GenericScrollViewNew_1.GenericScrollViewNew(this.soS; this.tiS; this.GetItem(1).GetOwner());
-        this.AZs = this.soS.GetContent().GetComponentByClass(UE.UILayoutBase.StaticClass());
+        this.maS = this.GetScrollViewWithScrollbar(0);
+        this.knS = new GenericScrollViewNew_1.GenericScrollViewNew(this.maS; this.OnS; this.GetItem(1).GetOwner());
+        this.AZs = this.maS.GetContent().GetComponentByClass(UE.UILayoutBase.StaticClass());
         this.GetItem(6).SetUIActive(!1);
-        this.YrS = this.siS();
+        this.oaS = this.jnS();
         this.c6C(!0);
         this.M3e();
         this.RefreshUiBlurBehaviour()
     }
     OnBeforeDestroy()
     {
-        this.IsGamePadSort && ControllerHolder_1.ControllerHolder.FormationEditSortController.ReleaseInputBlock(), (this.ZrS || this.IsGamePadSort) && (this.soS?.OnLateUpdate.Unbind(); this.AZs?.SetEnable(!0); this.ZrS = void 0; this.IsGamePadSort = !1)
+        this.IsGamePadSort && ControllerHolder_1.ControllerHolder.FormationEditSortController.ReleaseInputBlock(), (this.aaS || this.IsGamePadSort) && (this.maS?.OnLateUpdate.Unbind(); this.AZs?.SetEnable(!0); this.aaS = void 0; this.IsGamePadSort = !1)
     }
     OnAfterDestroy()
     {
         this.PNo?.();
         this.PNo = void 0;
-        this.uBM && this.osa?.();
+        this.hjM && this.osa?.();
         this.osa = void 0
     }
     c6C(s = !1)
     {
-        const h = this.YrS;
-        e = this.soS.ContentUIItem;
+        const h = this.oaS;
+        e = this.maS.ContentUIItem;
         r = e.GetAlpha();
         s && e.SetAlpha(0);
-        this.JtS.RefreshByData(h, () =>
+        this.knS.RefreshByData(h, () =>
         {
             var t = () =>
             {
                 s && e.SetAlpha(r)
             };
-            i = h.indexOf(this.ZtS);
+            i = h.indexOf(this.GnS);
             if (0 <= i)
             {
-                this.JtS.SelectGridProxy(i, !1);
-                i = this.JtS.GetItemByIndex(i);
-                if (i) return void this.JtS.LateScrollTo(i, t)
+                this.knS.SelectGridProxy(i, !1);
+                i = this.knS.GetItemByIndex(i);
+                if (i) return void this.knS.LateScrollTo(i, t)
             }
             t()
         })
     }
-    siS()
+    jnS()
     {
         var i = [];
         s = ConfigManager_1.ConfigManager.FormationConfig.GetMaxFormationId();
         for (let t = 1; t <= s; t++) i.push(t);
         return i
     }
-    eIS()
+    kDS()
     {
-        this.toS.length = 0;
-        this.roS.length = 0;
-        this.ooS.clear();
-        for (let t = 0; t < this.YrS.length; t++)
+        this.laS.length = 0;
+        this.uaS.length = 0;
+        this.caS.clear();
+        for (let t = 0; t < this.oaS.length; t++)
         {
-            var i = this.JtS.GetItemByIndex(t);
+            var i = this.knS.GetItemByIndex(t);
             if (!i) return !1;
-            this.toS.push(i.GetUIWorldPosition().Z);
-            this.roS.push(i.GetAnchorOffset().Y);
-            this.ooS.set(this.YrS[t], t)
+            this.laS.push(i.GetUIWorldPosition().Z);
+            this.uaS.push(i.GetAnchorOffset().Y);
+            this.caS.set(this.oaS[t], t)
         }
         return !0
     }
-    tIS()
+    GDS()
     {
-        for (let t = 0; t < this.roS.length; t++)
+        for (let t = 0; t < this.uaS.length; t++)
         {
             var i;
-            s = this.JtS.GetItemByIndex(t);
-            s && (i = s.GetAnchorOffset(); s.SetAnchorOffset(new UE.Vector2D(i.X; this.roS[t])))
+            s = this.knS.GetItemByIndex(t);
+            s && (i = s.GetAnchorOffset(); s.SetAnchorOffset(new UE.Vector2D(i.X; this.uaS[t])))
         }
     }
-    doS()
+    SaS()
     {
-        var t = this.YrS[this.eoS];
-        i = this.eoS + 1;
-        t !== i && this.goS(t, i)
+        var t = this.oaS[this.haS];
+        i = this.haS + 1;
+        t !== i && this.EaS(t, i)
     }
-    async goS(t, i)
+    async EaS(t, i)
     {
-        this.zrS = !0;
+        this.naS = !0;
         var s = await FormationNetHandler_1.FormationNetHandler.ReorderFormationRequest(t, i);
-        this.zrS = !1;
-        this.RootItem?.IsValid() && (s && (this.ZtS = FormationEditView.foS(this.ZtS, t, i); this.eiS?.(this.ZtS)); this.YrS = this.siS(); this.c6C(); this.M3e())
+        this.naS = !1;
+        this.RootItem?.IsValid() && (s && (this.GnS = FormationEditView.IaS(this.GnS, t, i); this.qnS?.(this.GnS)); this.oaS = this.jnS(); this.c6C(); this.M3e())
     }
-    static foS(t, i, s)
+    static IaS(t, i, s)
     {
         return t === i ? s : i < s && i < t && t <= s ? t - 1 : s < i && s <= t && t < i ? t + 1 : t
     }
-    coS()
+    yaS()
     {
         var t;
-        i = this.soS.ContentUIItem.GetUIWorldPosition().Z - this.ioS;
+        i = this.maS.ContentUIItem.GetUIWorldPosition().Z - this._aS;
         let s = 0;
         h = Number.MAX_VALUE;
-        for (let t = 0; t < this.toS.length; t++)
+        for (let t = 0; t < this.laS.length; t++)
         {
-            var e = Math.abs(this.$0S - (this.toS[t] + i));
+            var e = Math.abs(this.KMS - (this.laS[t] + i));
             e < h && (h = e; s = t)
         }
-        s !== this.eoS && ([t] = this.YrS.splice(this.eoS, 1); this.YrS.splice(s, 0, t); this.eoS = s; this.yCS())
+        s !== this.haS && ([t] = this.oaS.splice(this.haS, 1); this.oaS.splice(s, 0, t); this.haS = s; this.pSS())
     }
-    yCS()
+    pSS()
     {
-        this.JrS?.SetArrowVisible(0 < this.eoS; this.eoS < this.YrS.length - 1)
+        this.saS?.SetArrowVisible(0 < this.haS; this.haS < this.oaS.length - 1)
     }
-    W0S(t)
+    QMS(t)
     {
-        LguiUtil_1.LguiUtil.ConvertPointerPositionToLguiCenterPosition(t.pointerPosition; this.aoS);
-        this.$0S = this.aoS.Y + UiLayer_1.UiLayer.UiRootItem.GetUIWorldPosition().Z
+        LguiUtil_1.LguiUtil.ConvertPointerPositionToLguiCenterPosition(t.pointerPosition; this.gaS);
+        this.KMS = this.gaS.Y + UiLayer_1.UiLayer.UiRootItem.GetUIWorldPosition().Z
     }
-    uoS()
+    vaS()
     {
         var t, i;
-        this.noS = 0;
-        this.JtS.IsExpand && (t = (i = this.soS.ContentParentUIItem).GetUIWorldPosition().Z; i = i.GetHeight() / 2; this.$0S > t + i - AUTO_SCROLL_EDGE_SIZE ? this.noS = -1 : this.$0S < t - i + AUTO_SCROLL_EDGE_SIZE && (this.noS = 1))
+        this.daS = 0;
+        this.knS.IsExpand && (t = (i = this.maS.ContentParentUIItem).GetUIWorldPosition().Z; i = i.GetHeight() / 2; this.KMS > t + i - AUTO_SCROLL_EDGE_SIZE ? this.daS = -1 : this.KMS < t - i + AUTO_SCROLL_EDGE_SIZE && (this.daS = 1))
     }
-    moS(t)
+    MaS(t)
     {
         var i = 1 - Math.exp(-t / DRAG_SHIFT_SMOOTH_TIME);
-        for (let t = 0; t < this.YrS.length; t++)
+        for (let t = 0; t < this.oaS.length; t++)
         {
             var s, h, e, r;
-            o = this.ooS.get(this.YrS[t]);
-            void 0 !== o && ((o = this.JtS.GetItemByIndex(o)) && (s = o.GetAnchorOffset(), 0 != (e = (h = this.roS[t]) - s.Y))) && (r = Math.abs(e) < DRAG_SHIFT_SNAP_DISTANCE ? h : s.Y + e * i; o.SetAnchorOffset(new UE.Vector2D(s.X, r)))
+            o = this.caS.get(this.oaS[t]);
+            void 0 !== o && ((o = this.knS.GetItemByIndex(o)) && (s = o.GetAnchorOffset(), 0 != (e = (h = this.uaS[t]) - s.Y))) && (r = Math.abs(e) < DRAG_SHIFT_SNAP_DISTANCE ? h : s.Y + e * i; o.SetAnchorOffset(new UE.Vector2D(s.X, r)))
         }
     }
     CanBeginGamePadSort()
     {
-        return !this.ZrS && !this.zrS && void 0 !== this.JtS?.GetScrollItemByKey(this.ZtS)
+        return !this.aaS && !this.naS && void 0 !== this.knS?.GetScrollItemByKey(this.GnS)
     }
     BeginGamePadSort()
     {
-        var t = this.JtS?.GetScrollItemByKey(this.ZtS);
-        t && this.eIS() && (this.IsGamePadSort = !0; this.eoS = t.GridIndex; this.AZs?.SetEnable(!1); t.GetRootItem().SetAlpha(DRAG_SOURCE_ALPHA); this.JrS.Refresh(this.ZtS, !0; this.eoS); this.yCS(); this.GetItem(6).SetUIActive(!0); this.nIS(); this.soS.OnLateUpdate.Bind(this.iIS), ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationFocusForView(this.GetItem(6), !1, !0))
+        var t = this.knS?.GetScrollItemByKey(this.GnS);
+        t && this.kDS() && (this.IsGamePadSort = !0; this.haS = t.GridIndex; this.AZs?.SetEnable(!1); t.GetRootItem().SetAlpha(DRAG_SOURCE_ALPHA); this.saS.Refresh(this.GnS, !0; this.haS); this.pSS(); this.GetItem(6).SetUIActive(!0); this.NDS(); this.maS.OnLateUpdate.Bind(this.ODS), ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationFocusForView(this.GetItem(6), !1, !0))
     }
     MoveGamePadSort(t)
     {
         var i;
-        this.IsGamePadSort && (t = MathUtils_1.MathUtils.Clamp(this.eoS + t, 0; this.YrS.length - 1)) !== this.eoS && ([i] = this.YrS.splice(this.eoS, 1); this.YrS.splice(t, 0, i); this.eoS = t; this.yCS(); this.rIS(); this.nIS(), ModelManager_1.ModelManager.UiNavigationModel.RepeatMove())
+        this.IsGamePadSort && (t = MathUtils_1.MathUtils.Clamp(this.haS + t, 0; this.oaS.length - 1)) !== this.haS && ([i] = this.oaS.splice(this.haS, 1); this.oaS.splice(t, 0, i); this.haS = t; this.pSS(); this.qDS(); this.NDS(), ModelManager_1.ModelManager.UiNavigationModel.RepeatMove())
     }
     EndGamePadSort(t)
     {
-        this.IsGamePadSort && (this.IsGamePadSort = !1; this.soS.OnLateUpdate.Unbind(); this.GetItem(6).SetUIActive(!1); this.sIS()?.SetAlpha(1); this.tIS(); this.AZs?.SetEnable(!0), t ? (this.YrS = this.siS(); this.c6C()) : (this.c6C(); this.doS()); t = this.JtS?.GetScrollItemByKey(this.ZtS)?.GetRootItem()) && ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationFocusForView(t, !0)
+        this.IsGamePadSort && (this.IsGamePadSort = !1; this.maS.OnLateUpdate.Unbind(); this.GetItem(6).SetUIActive(!1); this.VDS()?.SetAlpha(1); this.GDS(); this.AZs?.SetEnable(!0), t ? (this.oaS = this.jnS(); this.c6C()) : (this.c6C(); this.SaS()); t = this.knS?.GetScrollItemByKey(this.GnS)?.GetRootItem()) && ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationFocusForView(t, !0)
     }
-    rIS()
+    qDS()
     {
         var t;
-        i = this.sIS();
-        i && (t = i.GetAnchorOffset(); i.SetAnchorOffset(new UE.Vector2D(t.X; this.roS[this.eoS])))
+        i = this.VDS();
+        i && (t = i.GetAnchorOffset(); i.SetAnchorOffset(new UE.Vector2D(t.X; this.uaS[this.haS])))
     }
-    sIS()
+    VDS()
     {
-        var t = this.ooS.get(this.ZtS);
-        return void 0 === t ? void 0 : this.JtS?.GetItemByIndex(t)
+        var t = this.caS.get(this.GnS);
+        return void 0 === t ? void 0 : this.knS?.GetItemByIndex(t)
     }
-    oIS()
+    FDS()
     {
-        var t = this.sIS();
-        t && 0 !== this.JtS.IsItemInViewport(t, 1) && this.JtS.ScrollTo(t)
+        var t = this.VDS();
+        t && 0 !== this.knS.IsItemInViewport(t, 1) && this.knS.ScrollTo(t)
     }
-    nIS()
+    NDS()
     {
         var t, i;
-        s = this.sIS();
+        s = this.VDS();
         s && (t = this.GetItem(6); s = s.GetUIWorldPosition(); i = t.GetUIWorldPosition(); t.SetUIWorldLocation(new UE.Vector(s.X, i.Y, s.Z)))
     }
     M3e()
@@ -328,17 +328,17 @@ this.I5t]]
         if (!ModelManager_1.ModelManager.GameModeModel.IsMulti)
         {
             var i = ModelManager_1.ModelManager.FormationModel;
-            s = this.ZtS !== i.CurrentFormationId;
+            s = this.GnS !== i.CurrentFormationId;
             let t = s;
-            t && !this.DOf && (i = i.GetEditingRoleIdList(this.ZtS).some(t => RoleUtils_1.RoleUtils.IsSpecialTrialRole(t)); t = !i);
+            t && !this.DOf && (i = i.GetEditingRoleIdList(this.GnS).some(t => RoleUtils_1.RoleUtils.IsSpecialTrialRole(t)); t = !i);
             this.bs_.SetEnableClick(t);
             this.bs_.SetLocalText(s ? "EditBattleTeamFight" : "EditBattleTeamFighting")
         }
     }
-    oiS()
+    VnS()
     {
         const i = ModelManager_1.ModelManager.FormationModel;
-        var t = i.GetEditingRoleIdList(this.ZtS);
+        var t = i.GetEditingRoleIdList(this.GnS);
         return 0 === t.length ? (ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("EditBattleTeamNoRole"), !1) : !t.every(t => i.IsRoleDead(t)) || (ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("EditFormationAllDead"), !1)
     }
 }
@@ -354,60 +354,60 @@ class FormationEditItem extends GridProxyAbstract_1.GridProxyAbstract
         this.OnDragHandleBegin = void 0;
         this.OnDragHandleMove = void 0;
         this.OnDragHandleEnd = void 0;
-        this.aiS = void 0;
-        this.hiS = 0;
+        this.$nS = void 0;
+        this.WnS = 0;
         this.aPu = !1;
-        this.liS = () => new FormationEditHeadItem;
-        this._iS = () =>
+        this.KnS = () => new FormationEditHeadItem;
+        this.QnS = () =>
         {
-            const t = this.hiS;
+            const t = this.WnS;
             ControllerHolder_1.ControllerHolder.FormationController.OpenRenameFormationInputView(t, () =>
             {
-                this.hiS === t && this.uiS();
+                this.WnS === t && this.XnS();
                 this.OnRenameSuccess?.(t)
             })
         };
-        this.CoS = t => !1;
-        this.SCS = t =>
+        this.TaS = t => !1;
+        this.vSS = t =>
         {
             var i = ConfigManager_1.ConfigManager.FormationConfig.GetMaxFormationId();
             this.SetArrowVisible(0 < this.GridIndex; this.GridIndex < i - 1);
             this.GetItem(5)?.SetUIActive(!0)
         };
-        this.MCS = t =>
+        this.ySS = t =>
         {
             this.GetItem(5)?.SetUIActive(!1)
         };
-        this.poS = t =>
+        this.RaS = t =>
         {
             this.OnDragHandleBegin?.(this, t)
         };
-        this.voS = t =>
+        this.LaS = t =>
         {
             this.OnDragHandleMove?.(t)
         };
-        this.yoS = t =>
+        this.waS = t =>
         {
             this.GetItem(5)?.SetUIActive(!1);
             this.OnDragHandleEnd?.()
         };
         this.Yai = t =>
         {
-            1 === t ? this.aPu || (this.OnToggleSelect?.(this.hiS; this.GridIndex) ?? !1) || this.ciS(!1) : this.aPu && this.ciS(!0)
+            1 === t ? this.aPu || (this.OnToggleSelect?.(this.WnS; this.GridIndex) ?? !1) || this.YnS(!1) : this.aPu && this.YnS(!0)
         }
     }
     OnRegisterComponent()
     {
         this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UIText], [2, UE.UIButtonComponent], [3, UE.UISprite], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UISprite], [7, UE.UIHorizontalLayout], [8, UE.UIItem], [9, UE.UIDraggableComponent], [10, UE.UIItem], [11, UE.UIItem]];
         this.BtnBindInfo = [[2;
-this._iS]]
+this.QnS]]
     }
     OnStart()
     {
         var t;
-        this.aiS = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(7); this.liS; this.GetItem(8).GetOwner());
+        this.$nS = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(7); this.KnS; this.GetItem(8).GetOwner());
         this.GetItem(4)?.SetUIActive(this.IsDragOverlay);
-        this.GetItem(5)?.SetUIActive(this.IsDragOverlay), !this.IsDragOverlay && (this.GetExtendToggle(0).OnStateChange.Add(this.Yai); t = this.GetDraggable(9)) && (t.NeedInterruptDelegate.Bind(this.CoS), t.OnPointerDownCallBack.Bind(this.SCS), t.OnPointerUpCallBack.Bind(this.MCS), t.OnPointerBeginDragCallBack.Bind(this.poS), t.OnPointerDragCallBack.Bind(this.voS), t.OnPointerEndDragCallBack.Bind(this.yoS), t.OnPointerCancelCallBack.Bind(this.yoS))
+        this.GetItem(5)?.SetUIActive(this.IsDragOverlay), !this.IsDragOverlay && (this.GetExtendToggle(0).OnStateChange.Add(this.Yai); t = this.GetDraggable(9)) && (t.NeedInterruptDelegate.Bind(this.TaS), t.OnPointerDownCallBack.Bind(this.vSS), t.OnPointerUpCallBack.Bind(this.ySS), t.OnPointerBeginDragCallBack.Bind(this.RaS), t.OnPointerDragCallBack.Bind(this.LaS), t.OnPointerEndDragCallBack.Bind(this.waS), t.OnPointerCancelCallBack.Bind(this.waS))
     }
     OnBeforeDestroy()
     {
@@ -418,9 +418,9 @@ this._iS]]
     Refresh(i, t, s)
     {
         this.GridIndex = s;
-        this.hiS = i;
+        this.WnS = i;
         var h = ModelManager_1.ModelManager.FormationModel;
-        s = (this.uiS(), FormationDefine_1.formationIndexSprites[i - 1]);
+        s = (this.XnS(), FormationDefine_1.formationIndexSprites[i - 1]);
         const e = this.GetSprite(3);
         var s = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(s);
         r = (this.SetSpriteByPath(s, e, !1, void 0, () =>
@@ -428,16 +428,16 @@ this._iS]]
             e.GetOwner().GetComponentByClass(UE.UIExtendToggleSpriteTransition.StaticClass())?.SetAllStateSprite(e.GetSprite())
         }); this.GetSprite(6)?.SetUIActive(i === h.CurrentFormationId), []);
         for (let t = 1; t <= FormationDefine_1.FORMATION_MAX_SLOT_COUNT; t++) r.push(h.GetEditingRoleId(i, t));
-        this.aiS?.RefreshByData(r);
-        this.ciS(t)
+        this.$nS?.RefreshByData(r);
+        this.YnS(t)
     }
     OnSelected(t)
     {
-        this.ciS(!0)
+        this.YnS(!0)
     }
     OnDeselected(t)
     {
-        this.ciS(!1)
+        this.YnS(!1)
     }
     GetKey(t, i)
     {
@@ -448,12 +448,12 @@ this._iS]]
         this.GetItem(11)?.SetUIActive(t);
         this.GetItem(10)?.SetUIActive(i)
     }
-    uiS()
+    XnS()
     {
-        var t = ModelManager_1.ModelManager.FormationModel.GetFormationData(this.hiS)?.Name;
+        var t = ModelManager_1.ModelManager.FormationModel.GetFormationData(this.WnS)?.Name;
         t ? this.GetText(1)?.SetText(t) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), FormationDefine_1.FORMATION_DEFAULT_NAME_TEXT_KEY)
     }
-    ciS(t)
+    YnS(t)
     {
         var i = (this.aPu = t) ? 1 : 0;
         this.GetExtendToggle(0)?.SetToggleState(i, !1);

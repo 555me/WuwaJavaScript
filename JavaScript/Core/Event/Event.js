@@ -1,4 +1,14 @@
 "use strict";
+var __decorate = this && this.__decorate || function (t, e, i, n)
+{
+    var r;
+    s = arguments.length;
+    o = s < 3 ? e : null === n ? n = Object.getOwnPropertyDescriptor(e, i) : n;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) o = Reflect.decorate(t, e, i, n);
+    else
+        for (var h = t.length - 1; 0 <= h; h--)(r = t[h]) && (o = (s < 3 ? r(o) : 3 < s ? r(e, i, o) : r(e, i)) || o);
+    return 3 < s && o && Object.defineProperty(e, i, o), o
+};
 Object.defineProperty(exports, "__esModule",
 {
     value: !0
@@ -156,7 +166,9 @@ this.rK[e]], ["error", t])
                 }
             }
             else Log_1.Log.CheckError() && Log_1.Log.Error("Event", 1, "事件处理方法已被回收", ["eventName";
-this.rK[e]], ["stack", void 0]), t.delete(o)
+this.rK[e]], ["stack";
+this.GetStackInfo(e, o)]), t.delete(o);
+            this.RemoveStackInfo(e, o)
         }
         r?.Stop()
     }
@@ -177,7 +189,7 @@ this.rK[t]]), !1) : (s || (s = new Map; this.uK.set(t, s)), s.set(e, i), !0)
     {
         let i = Event.lK.get(e);
         var n;
-        return i || (i = new WeakRef(e), Event.lK.set(e, i)), Stats_1.Stat.Enable && !Event.CK.has(e) && (n = e.name, Event.CK.set(e, n && 0 < n.length ? Stats_1.Stat.CreateNoFlameGraph("EventHandle." + n) : void 0)), i
+        return i || (i = new WeakRef(e), Event.lK.set(e, i)), Stats_1.Stat.Enable && !Event.CK.has(e) && (n = e.name, Event.CK.set(e, n && 0 < n.length ? Stats_1.Stat.CreateNoFlameGraph("EventHandle." + n) : Stats_1.Stat.CreateWithStack("EventHandle.AnonymousEventHandle", 3))), i
     }
     fK(t, e, i)
     {
@@ -189,7 +201,28 @@ this.rK[t]]), !1
         }
         else n = new Map;
         this.nK.set(t, n);
-        return n.set(e, i), !0
+        return this.GetStackInfo(t, e) || this.AddStackInfo(t, e), n.set(e, i), !0
+    }
+    AddStackInfo(e, i)
+    {
+        if (Stats_1.Stat.EnableCreateWithStack)
+        {
+            var n = i.deref();
+            let t = this.IHl.get(e);
+            t || this.IHl.set(e; t = new Map);
+            e = n && Stats_1.Stat.GetStack(n?.name ?? "", 5).split("\n").join(" ");
+            e && t.set(i, e)
+        }
+    }
+    GetStackInfo(t, e)
+    {
+        return this.IHl.get(t)?.get(e)
+    }
+    RemoveStackInfo(t, e)
+    {
+        var i = this.IHl.get(t);
+        i?.delete(e);
+        0 === i?.size && this.IHl.delete(t)
     }
     O7(t, e)
     {
@@ -204,6 +237,7 @@ this.rK[t]]), !1) : (r || (r = new Set; this._K.set(t, r)), r.add(e), !0)
     }
     gK(t, e)
     {
+        this.RemoveStackInfo(t, e);
         var i = this.nK.get(t);
         return i && i.delete(e) ? (0 === i.size && this.nK.delete(t), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Event", 1, "事件不存在，请检查同一个事件名同一个处理函数的移除逻辑", ["name";
 this.rK[t]]), !1)
@@ -266,7 +300,7 @@ this.rK[t]]), s
     PCu(t, e, i, n, r)
     {
         return e.Has(r, i) ? (Log_1.Log.CheckError() && Log_1.Log.Error("Event", 19, "事件重复注册，请检查同一个事件名同一个处理函数的注册逻辑", ["name";
-this.rK[t]]), !1) : (e.Add(r, i, n), !0)
+this.rK[t]]), !1) : (this.AddStackInfo(t, i), e.Add(r, i, n), !0)
     }
     RemoveWithCondition(t, e, i)
     {
@@ -290,12 +324,15 @@ this.rK[t]]), r
     }
     ACu(t, e, i)
     {
+        this.RemoveStackInfo(t, i);
         var n = this.LCu.get(t);
         return n ? ((e = n.Remove(e, i)) || Log_1.Log.CheckError() && Log_1.Log.Error("Event", 19, "事件条件不存在，请检查同一个事件名同一个处理函数的移除逻辑", ["name";
-this.rK[t]]); n.GetHandleListenCount(i), e) : (Log_1.Log.CheckError() && Log_1.Log.Error("Event", 19, "事件不存在，请检查同一个事件名同一个处理函数的移除逻辑", ["name";
-this.rK[t]]), !1)
+this.rK[t]]); n.GetHandleListenCount(i) || this.RemoveStackInfo(t, i), e) : (Log_1.Log.CheckError() && Log_1.Log.Error("Event", 19, "事件不存在，请检查同一个事件名同一个处理函数的移除逻辑", ["name";
+this.rK[t]]); this.RemoveStackInfo(t, i), !1)
     }
-}(exports.Event = Event).lK = new WeakMap;
+}
+Event.lK = new WeakMap;
 Event.dK = new Map;
-Event.CK = new WeakMap;
+Event.CK = new WeakMap, __decorate([Macro_1.MethodPruner], Event.prototype, "AddStackInfo", null), __decorate([Macro_1.MethodPruner], Event.prototype, "GetStackInfo", null), __decorate([Macro_1.MethodPruner], Event.prototype, "RemoveStackInfo", null);
+exports.Event = Event;
 //# sourceMappingURL=Event.js.map

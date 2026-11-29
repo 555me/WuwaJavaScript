@@ -14,12 +14,12 @@ class TsAnimNotifyStateNpcStateSwitching extends TsAnimNotifyStateBase_1.default
     K2_NotifyBegin(t, e, a)
     {
         t = t.GetOwner();
-        return !!t?.IsA(TsBaseCharacter_1.default.StaticClass()) && ((t.CharacterActorComponent?.Entity.GetComponent(208))?.MarkAnimStateSwitching(!0), !0)
+        return !!t?.IsA(TsBaseCharacter_1.default.StaticClass()) && ((t.CharacterActorComponent?.Entity.GetComponent(210))?.MarkAnimStateSwitching(!0), !0)
     }
     K2_NotifyEnd(t, e)
     {
         t = t.GetOwner();
-        return !!t?.IsA(TsBaseCharacter_1.default.StaticClass()) && ((t.CharacterActorComponent?.Entity.GetComponent(208))?.MarkAnimStateSwitching(!1), !0)
+        return !!t?.IsA(TsBaseCharacter_1.default.StaticClass()) && ((t.CharacterActorComponent?.Entity.GetComponent(210))?.MarkAnimStateSwitching(!1), !0)
     }
     GetNotifyName()
     {

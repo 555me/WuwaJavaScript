@@ -39,13 +39,13 @@ class LevelConditionCheckCharacterTagsRestrict extends LevelGeneralBase_1.LevelC
     }
     static WMy(e, t)
     {
-        var a = this.$My?.GetComponent(227);
+        var a = this.$My?.GetComponent(229);
         if (a)
             for (const r of t) a.AddTagAddOrRemoveListener(r, e)
     }
     static KMy(e, t)
     {
-        var a = this.$My?.GetComponent(227);
+        var a = this.$My?.GetComponent(229);
         if (a)
             for (const r of t) a.RemoveTagAddOrRemoveListener(r, e)
     }
@@ -68,7 +68,7 @@ class LevelConditionCheckCharacterTagsRestrict extends LevelGeneralBase_1.LevelC
         if (0 === a.RequireTags.length && 0 === a.BanTags.length) return !1;
         var r = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
         if (!r) return !1;
-        const i = r.Entity?.GetComponent(227);
+        const i = r.Entity?.GetComponent(229);
         if (!i) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelCondition", 88, "[CheckRoleStateTag]无法获取当前角色BaseTagComponent组件"), !1;
         let s = !0;
         n = !1;

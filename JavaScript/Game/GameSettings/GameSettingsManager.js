@@ -87,17 +87,17 @@ this.Fsc.get(i.FunctionId)?.Id], ["发生冲突的设置id", i.Id]) : this.Fsc.s
     }
     static SetResourceQualityTierForTest(e)
     {
-        Info_1.Info.IsBuildShipping || (this.GWM = e)
+        Info_1.Info.IsBuildShipping || (this.SpE = e)
     }
-    static OWM()
+    static ypE()
     {
-        return Info_1.Info.IsBuildShipping || void 0 === this.GWM ? HotFixManager_1.HotFixManager.LocalResourceQualityTier : this.GWM
+        return Info_1.Info.IsBuildShipping || void 0 === this.SpE ? HotFixManager_1.HotFixManager.LocalResourceQualityTier : this.SpE
     }
     static GetMaxQualityLevelByResourceTier()
     {
         if (!this.IsEditorImageQualityUnlocked() && HotFixManager_1.HotFixManager.IsTierEnabled())
         {
-            var e = this.OWM();
+            var e = this.ypE();
             if (Info_1.Info.IsPcPlatform()) switch (e)
             {
                 case LauncherDeviceTierLib_1.ETier.SD:
@@ -129,7 +129,7 @@ this.Fsc.get(i.FunctionId)?.Id], ["发生冲突的设置id", i.Id]) : this.Fsc.s
     {
         if (!this.IsEditorImageQualityUnlocked() && HotFixManager_1.HotFixManager.IsTierEnabled())
         {
-            var e = this.OWM();
+            var e = this.ypE();
             if (Info_1.Info.IsPcPlatform()) switch (e)
             {
                 case LauncherDeviceTierLib_1.ETier.SD:
@@ -143,7 +143,7 @@ this.Fsc.get(i.FunctionId)?.Id], ["发生冲突的设置id", i.Id]) : this.Fsc.s
             return Info_1.Info.IsMobilePlatform() ? e !== LauncherDeviceTierLib_1.ETier.SD ? void LauncherDeviceTierLib_1.ETier.HD : 1 : void 0
         }
     }
-    static UHM(e)
+    static HuE(e)
     {
         var t, i;
         a = this.GetMaxImageDetailByResourceTier();
@@ -293,18 +293,18 @@ this.Fsc.get(i.FunctionId)?.Id], ["发生冲突的设置id", i.Id]) : this.Fsc.s
         this.Nfg();
         this.WSC();
         this.TfC();
-        this.VYM();
-        this.v4S();
-        this.ybM();
+        this.tyE();
+        this.KYS();
+        this.x5M();
         this.CacheOverrideForRecommendImageQualityRelated()
     }
-    static v4S()
+    static KYS()
     {
         var e;
         t = this.GetMaxQualityLevelByResourceTier();
         void 0 === t || void 0 === (e = LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.ImageQuality) ?? GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetDefaultDeviceRenderFeature()?.QualityType) || e <= t || (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 5, "[画质预设刷新] 画质超过资源档位上限，夹降", ["cachedQuality", e], ["cap", t]), void 0 === (e = GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetDeviceRenderFeature(t)) ? Log_1.Log.CheckError() && Log_1.Log.Error("GameSettings", 5, "[画质预设刷新] 档位上限画质对应的渲染Feature不存在", ["cap", t]) : this.Hsc(e, 3))
     }
-    static ybM()
+    static x5M()
     {
         var e, t;
         i = this.GetMaxImageDetailByResourceTier();
@@ -344,7 +344,7 @@ this.Fsc.get(i.FunctionId)?.Id], ["发生冲突的设置id", i.Id]) : this.Fsc.s
     static Zsc()
     {
         var e, t;
-        ModelManager_1.ModelManager.RecommendQualityModel.IsNeedApply && (t = this.$sc.get(GameSettingsDefine_1.EFunction.IMAGEQUALITY); e = this.ClampQualityByResourceTier(ModelManager_1.ModelManager.RecommendQualityModel.NeedApplyQuality), t?.CacheValue(e, 1), void 0 !== (t = GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetDeviceRenderFeature(e)) && (this.Hsc(t, 1); this.UHM(1)); ModelManager_1.ModelManager.RecommendQualityModel.IsNeedApply = !1)
+        ModelManager_1.ModelManager.RecommendQualityModel.IsNeedApply && (t = this.$sc.get(GameSettingsDefine_1.EFunction.IMAGEQUALITY); e = this.ClampQualityByResourceTier(ModelManager_1.ModelManager.RecommendQualityModel.NeedApplyQuality), t?.CacheValue(e, 1), void 0 !== (t = GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetDeviceRenderFeature(e)) && (this.Hsc(t, 1); this.HuE(1)); ModelManager_1.ModelManager.RecommendQualityModel.IsNeedApply = !1)
     }
     static CacheOverrideForRecommendImageQualityRelated()
     {
@@ -355,7 +355,7 @@ this.Fsc.get(i.FunctionId)?.Id], ["发生冲突的设置id", i.Id]) : this.Fsc.s
             var t = GameSettingsDefine_1.function2GameSettings[e].GetCallbackOrGlobalKey;
             if ("number" == typeof t) return LocalStorage_1.LocalStorage.GetGlobal(t);
             Log_1.Log.CheckError() && Log_1.Log.Error("GameSettings", 96, "[画质预设刷新] 画质预设判断逻辑不适用当前配置", ["functionId", e])
-        }), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 96, "[画质预设刷新] 本地未保存是否使用画质预设，比较本地画质与推荐画质是否匹配", ["isMatchRecommendQuality", t]); this.SetIsUsingQualityPreset(t); e = t), e && (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 96, "[画质预设刷新] 应用推荐画质"); t = this.ClampQualityByResourceTier(i), void 0 === (i = GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetDeviceRenderFeature(t)) ? Log_1.Log.CheckError() && Log_1.Log.Error("GameSettings", 96, "[画质预设刷新] 推荐画质对应的渲染Feature不存在", ["cachedQuality", t]) : (this.Hsc(i, 3); this.UHM(3))))
+        }), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 96, "[画质预设刷新] 本地未保存是否使用画质预设，比较本地画质与推荐画质是否匹配", ["isMatchRecommendQuality", t]); this.SetIsUsingQualityPreset(t); e = t), e && (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 96, "[画质预设刷新] 应用推荐画质"); t = this.ClampQualityByResourceTier(i), void 0 === (i = GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetDeviceRenderFeature(t)) ? Log_1.Log.CheckError() && Log_1.Log.Error("GameSettings", 96, "[画质预设刷新] 推荐画质对应的渲染Feature不存在", ["cachedQuality", t]) : (this.Hsc(i, 3); this.HuE(3))))
     }
     static SetIsUsingQualityPreset(e)
     {
@@ -399,7 +399,7 @@ this.Fsc.get(i.FunctionId)?.Id], ["发生冲突的设置id", i.Id]) : this.Fsc.s
         var e, t;
         Info_1.Info.IsMobilePlatform() && (e = this.ValidApplyConfigMap.get(GameSettingsDefine_1.EFunction.SHADOWQUALITY); t = this.$sc.get(GameSettingsDefine_1.EFunction.SHADOWQUALITY), void 0 === e || void 0 === t || LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.HasResetMobileShadowQuality) || (e.OptionsValue.includes(2) && e.OptionsValue.includes(3) ? (3 === LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.ShadowQuality) && t.CacheValue(2, 3), LocalStorage_1.LocalStorage.SetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.HasResetMobileShadowQuality, !0)) : Log_1.Log.CheckError() && Log_1.Log.Error("GameSettings", 96, "移动端阴影质量重置逻辑不适用当前配置")))
     }
-    static VYM()
+    static tyE()
     {
         if (Platform_1.Platform.IsAndroidPlatform() && this.$sc.has(GameSettingsDefine_1.EFunction.Vulkan))
         {
@@ -626,7 +626,7 @@ this.Fsc.get(i.FunctionId)?.Id], ["发生冲突的设置id", i.Id]) : this.Fsc.s
         var i = GameSettingsDefine_1.function2GameSettings[e].GetCallbackOrGlobalKey;
         return "function" == typeof i ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("GameSettings", 65, "getter不必【Force Save】LocalStorage", ["functionId", e]), !1) : (LocalStorage_1.LocalStorage.SetGlobal(i, t), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 65, "设置项【Force Save】成功", ["functionId", e], ["value", t]), !0)
     }
-    static ucS(e)
+    static WgS(e)
     {
         let t = GameSettingsDefine_1.EFunction.TEXTLANGUAGE;
         if (e === GameSettingsDefine_1.EFunction.TEXTLANGUAGE) t = GameSettingsDefine_1.EFunction.VOICELANGUAGE;
@@ -638,7 +638,7 @@ this.Fsc.get(i.FunctionId)?.Id], ["发生冲突的设置id", i.Id]) : this.Fsc.s
     {
         var a = 1 === i && !this.IsGameSettingsAppliedOnOpenLoading;
         n = (a && (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 96, "【HandleValueChange】登录界面态：覆盖 InitValueSourceCache", ["functionId", e], ["value", t]); this.OverrideLoginCacheValue(e, t)); this.uac(e, t, i));
-        n ? (this.dac(e, t), a && this.ucS(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshMenuSetting, e), GameSettingsDefine_1.function2GameSettings[e].HandleDoneCallback?.(t, i), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 65, "设置项【Handle】成功", ["functionId", e], ["value", t], ["reason", i])) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("GameSettings", 65, "【HandleValueChange】设置项应用失败", ["functionId", e])
+        n ? (this.dac(e, t), a && this.WgS(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshMenuSetting, e), GameSettingsDefine_1.function2GameSettings[e].HandleDoneCallback?.(t, i), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 65, "设置项【Handle】成功", ["functionId", e], ["value", t], ["reason", i])) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("GameSettings", 65, "【HandleValueChange】设置项应用失败", ["functionId", e])
     }
     static ReApply(e; t = 0, i)
     {
@@ -706,5 +706,5 @@ this.Fsc.get(i.FunctionId)?.Id], ["发生冲突的设置id", i.Id]) : this.Fsc.s
 }(exports.GameSettingsManager = GameSettingsManager).$sc = new Map;
 GameSettingsManager.IsGameSettingsAppliedOnOpenLoading = !1;
 GameSettingsManager.Fsc = void 0;
-GameSettingsManager.GWM = void 0;
+GameSettingsManager.SpE = void 0;
 //# sourceMappingURL=GameSettingsManager.js.map

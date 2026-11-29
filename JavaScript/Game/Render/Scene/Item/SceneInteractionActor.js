@@ -1573,7 +1573,7 @@ this.HandleId])
                         s && (this.RangeOtherActorVelocityProxy = s.ActorVelocityProxy);
                         break;
                     case 1:
-                        s = e.Entity?.GetComponent(257);
+                        s = e.Entity?.GetComponent(259);
                         s && (this.RangeOtherActorVelocityProxy = s.ActorVelocityProxy)
                 }
                 else

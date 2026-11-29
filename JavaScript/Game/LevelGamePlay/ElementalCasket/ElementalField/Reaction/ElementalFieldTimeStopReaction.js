@@ -13,7 +13,7 @@ class ElementalFieldTimeStopReaction
     ExecuteEnter(e, t)
     {
         var i = t.Id;
-        this.xBy.has(i) || (t = t.Entity).GetComponent(385)?.IsImmuneTimeStop() || void 0 !== (t = t.GetComponent(140)?.SetForeverTimeScale(18, 0)) && this.xBy.set(i, t)
+        this.xBy.has(i) || (t = t.Entity).GetComponent(387)?.IsImmuneTimeStop() || void 0 !== (t = t.GetComponent(140)?.SetForeverTimeScale(18, 0)) && this.xBy.set(i, t)
     }
     ExecuteLeave(e, t)
     {

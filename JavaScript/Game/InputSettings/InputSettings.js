@@ -1,4 +1,14 @@
 "use strict";
+var __decorate = this && this.__decorate || function (t, i, e, n)
+{
+    var s;
+    a = arguments.length;
+    o = a < 3 ? i : null === n ? n = Object.getOwnPropertyDescriptor(i, e) : n;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) o = Reflect.decorate(t, i, e, n);
+    else
+        for (var r = t.length - 1; 0 <= r; r--)(s = t[r]) && (o = (a < 3 ? s(o) : 3 < a ? s(i, e, o) : s(i, e)) || o);
+    return 3 < a && o && Object.defineProperty(i, e, o), o
+};
 Object.defineProperty(exports, "__esModule",
 {
     value: !0
@@ -58,14 +68,14 @@ class InputSettings
         this.REe.clear();
         this.IEe()
     }
-    static jNM()
+    static KeE()
     {
-        this.$NM(GameSettingsDefine_1.EFunction.GamepadLeftStickDeadZone);
-        this.$NM(GameSettingsDefine_1.EFunction.GamepadRightStickDeadZone);
-        this.$NM(GameSettingsDefine_1.EFunction.GamepadLeftTriggerDeadZone);
-        this.$NM(GameSettingsDefine_1.EFunction.GamepadRightTriggerDeadZone)
+        this.QeE(GameSettingsDefine_1.EFunction.GamepadLeftStickDeadZone);
+        this.QeE(GameSettingsDefine_1.EFunction.GamepadRightStickDeadZone);
+        this.QeE(GameSettingsDefine_1.EFunction.GamepadLeftTriggerDeadZone);
+        this.QeE(GameSettingsDefine_1.EFunction.GamepadRightTriggerDeadZone)
     }
-    static $NM(t)
+    static QeE(t)
     {
         GameSettingsManager_1.GameSettingsManager.IsValid(t, !1) && GameSettingsManager_1.GameSettingsManager.ReApply(t, 0, !1)
     }
@@ -73,7 +83,8 @@ class InputSettings
     {
         this.tra();
         this.ira();
-        this.rra()
+        this.rra();
+        this.RefreshDebugKey()
     }
     static tra()
     {
@@ -197,6 +208,15 @@ class InputSettings
     {
         this.REe.clear()
     }
+    static RefreshDebugKey()
+    {
+        this.CEe.AddAxisMapping(InputAxisKey_1.InputAxisKey.New("Turn", -2.5, "Left").ToUeInputAxisKeyMapping());
+        this.CEe.AddAxisMapping(InputAxisKey_1.InputAxisKey.New("Turn", 2.5, "Right").ToUeInputAxisKeyMapping());
+        this.CEe.AddAxisMapping(InputAxisKey_1.InputAxisKey.New("LookUp", -1.45, "Up").ToUeInputAxisKeyMapping());
+        this.CEe.AddAxisMapping(InputAxisKey_1.InputAxisKey.New("LookUp", 1.45, "Down").ToUeInputAxisKeyMapping());
+        this.CEe.AddAxisMapping(InputAxisKey_1.InputAxisKey.New("Zoom", 1, "Comma").ToUeInputAxisKeyMapping());
+        this.CEe.AddAxisMapping(InputAxisKey_1.InputAxisKey.New("Zoom", -1, "Period").ToUeInputAxisKeyMapping())
+    }
     static RemoveCombinationAxisMapping(t, e, n)
     {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "删除组合Axis按键映射", ["axisName", t], ["mainKeyName", e], ["secondaryKeyName", n]);
@@ -309,7 +329,7 @@ class InputSettings
                 }
             }
             InputSettings.SetActionMappingApplyInputSettings(t, i, n, !0, !0);
-            this.jNM()
+            this.KeE()
         }
         else Log_1.Log.CheckError() && Log_1.Log.Error("InputSettings", 10, "设置Action按键映射时，InputSetting不可用", ["actionName", t])
     }
@@ -329,7 +349,7 @@ class InputSettings
                     s.Add(a.ToUeInputActionKeyMapping())
                 }
                 this.CEe.AddActionMappings(s);
-                this.jNM()
+                this.KeE()
             }
         else
             for (const r of i) this.xEe(t, r, e, !1)
@@ -341,7 +361,7 @@ class InputSettings
         a = (s || (s = new Map; this.SEe.set(t, s)), s.get(e));
         a || (a = new Map, s.set(e, a));
         e = InputSettings.Xfg(t, !1, !1, !1, !1, i);
-        return n && (this.CEe.AddActionMapping(e.ToUeInputActionKeyMapping()); this.jNM()), a.set(i, e), e
+        return n && (this.CEe.AddActionMapping(e.ToUeInputActionKeyMapping()); this.KeE()), a.set(i, e), e
     }
     static RemoveActionMapping(t, i, e, n, s)
     {
@@ -351,7 +371,7 @@ class InputSettings
     static wEe(t, i, e, n)
     {
         var s = t.KeyName;
-        e && (this.CEe.RemoveActionMapping(t.ToUeInputActionKeyMapping(), n), n) && this.jNM(), i.delete(s)
+        e && (this.CEe.RemoveActionMapping(t.ToUeInputActionKeyMapping(), n), n) && this.KeE(), i.delete(s)
     }
     static ClearActionMapping(t)
     {
@@ -369,7 +389,7 @@ class InputSettings
                 e.clear()
             }
             this.CEe.RemoveActionMappings(i);
-            this.jNM()
+            this.KeE()
         }
     }
     static BWf(t, i, e)
@@ -385,7 +405,7 @@ class InputSettings
                     var n = UE.NewArray(UE.InputActionKeyMapping);
                     for (const s of t.values()) n.Add(s.ToUeInputActionKeyMapping()), InputSettings.zfg(s);
                     this.CEe.RemoveActionMappings(n);
-                    this.jNM()
+                    this.KeE()
                 }
                 else
                     for (const a of t.values()) InputSettings.zfg(a);
@@ -425,8 +445,8 @@ class InputSettings
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "AddInputSettings设置Axis按键映射", ["actionName", t], ["keys", i]);
         var n = this.GetInputAxisKeyMap(t, e);
         if (n)
-            for (const g of n.values()) Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "AddInputSettings删除原先缓存的数据", ["AxisName", t], ["key", g.KeyName]);
-        this.BEe(g, n, !1);
+            for (const u of n.values()) Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "AddInputSettings删除原先缓存的数据", ["AxisName", t], ["key", u.KeyName]);
+        this.BEe(u, n, !1);
         var s, a;
         o = [];
         for ([s, a] of i) o.push(
@@ -437,14 +457,14 @@ class InputSettings
         if (0 < o.length)
         {
             var r = UE.NewArray(UE.InputAxisKeyMapping);
-            for (const u of o)
+            for (const g of o)
             {
-                Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "AddInputSettings新增不在当前的数据", ["axisName", t], ["key", u.KeyName]);
-                var p = this.bEe(t, u.Scale, u.KeyName, e, !1);
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "AddInputSettings新增不在当前的数据", ["axisName", t], ["key", g.KeyName]);
+                var p = this.bEe(t, g.Scale, g.KeyName, e, !1);
                 r.Add(p.ToUeInputAxisKeyMapping())
             }
             this.CEe.AddAxisMappings(r);
-            this.jNM()
+            this.KeE()
         }
     }
     static qWf(t, i, e)
@@ -462,34 +482,34 @@ class InputSettings
             if (0 < s.length)
             {
                 var o = UE.NewArray(UE.InputAxisKeyMapping);
-                for (const I of s) o.Add(I.ToUeInputAxisKeyMapping()), Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "ApplyInputSettings删除不在新数据里的数据", ["AxisName", t], ["key", I.KeyName]);
-                this.BEe(I, n, !1);
+                for (const f of s) o.Add(f.ToUeInputAxisKeyMapping()), Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "ApplyInputSettings删除不在新数据里的数据", ["AxisName", t], ["key", f.KeyName]);
+                this.BEe(f, n, !1);
                 this.CEe.RemoveAxisMappings(o);
-                this.jNM()
+                this.KeE()
             }
         }
         var r, p;
-        g = [];
+        u = [];
         for ([r, p] of i)
         {
-            var u = this.GetInputAxisKey(t, r, e);
-            u && u.Scale === i.get(r) || g.push(
+            var g = this.GetInputAxisKey(t, r, e);
+            g && g.Scale === i.get(r) || u.push(
             {
                 KeyName: r,
                 Scale: p
             })
         }
-        if (0 < g.length)
+        if (0 < u.length)
         {
             var h = UE.NewArray(UE.InputAxisKeyMapping);
-            for (const f of g)
+            for (const I of u)
             {
-                Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "ApplyInputSettings新增不在当前的数据", ["axisName", t], ["key", f.KeyName]);
-                var c = this.bEe(t, f.Scale, f.KeyName, e, !1);
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "ApplyInputSettings新增不在当前的数据", ["axisName", t], ["key", I.KeyName]);
+                var c = this.bEe(t, I.Scale, I.KeyName, e, !1);
                 h.Add(c.ToUeInputAxisKeyMapping())
             }
             this.CEe.AddAxisMappings(h);
-            this.jNM()
+            this.KeE()
         }
     }
     static SetAxisMappingWithoutInputSettings(t, i, e)
@@ -519,7 +539,7 @@ class InputSettings
                 InputSettings.kWf(t, i, n)
             }
             else InputSettings.qWf(t, i, n);
-            this.jNM()
+            this.KeE()
         }
         else Log_1.Log.CheckError() && Log_1.Log.Error("InputSettings", 10, "设置Axis按键映射时，InputSetting不可用", ["actionName", t])
     }
@@ -530,12 +550,12 @@ class InputSettings
         o = (a || (a = new Map; this.yEe.set(t, a)), a.get(n));
         o || (o = new Map, a.set(n, o));
         n = InputSettings.Jfg(t, i, e);
-        return s && (this.CEe.AddAxisMapping(n.ToUeInputAxisKeyMapping(), !0); this.jNM()), o.set(e, n), n
+        return s && (this.CEe.AddAxisMapping(n.ToUeInputAxisKeyMapping(), !0); this.KeE()), o.set(e, n), n
     }
     static BEe(t, i, e)
     {
         var n = t.KeyName;
-        e && (this.CEe.RemoveAxisMapping(t.ToUeInputAxisKeyMapping()); this.jNM()), InputSettings.egg(t), i.delete(n)
+        e && (this.CEe.RemoveAxisMapping(t.ToUeInputAxisKeyMapping()); this.KeE()), InputSettings.egg(t), i.delete(n)
     }
     static ClearAxisMapping(t)
     {
@@ -553,7 +573,7 @@ class InputSettings
                         n.clear()
                     }
                     this.CEe.RemoveAxisMappings(e);
-                    this.jNM()
+                    this.KeE()
                 }
                 Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "删除Axis所有按键映射", ["axisName", t])
             }
@@ -618,7 +638,8 @@ class InputSettings
         }
         return "Default"
     }
-}(exports.InputSettings = InputSettings).CEe = void 0;
+}
+InputSettings.CEe = void 0;
 InputSettings.UEe = new Map;
 InputSettings.SEe = new Map;
 InputSettings.yEe = new Map;
@@ -628,5 +649,6 @@ InputSettings.vEe = (0, puerts_1.$ref)(void 0);
 InputSettings.MEe = (0, puerts_1.$ref)(void 0);
 InputSettings.EEe = (0, puerts_1.$ref)(void 0);
 InputSettings.Yfg = [];
-InputSettings.Zfg = [];
+InputSettings.Zfg = [], __decorate([Macro_1.MethodPruner], InputSettings, "RefreshDebugKey", null);
+exports.InputSettings = InputSettings;
 //# sourceMappingURL=InputSettings.js.map

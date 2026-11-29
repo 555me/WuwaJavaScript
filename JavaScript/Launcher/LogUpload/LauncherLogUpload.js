@@ -145,11 +145,11 @@ LauncherLogUpload.PreSendFiles = a =>
         var o = a.Get(e);
         if (!_a.zvi(o))
         {
-            var n = o.split("/");
-            n = n[n.length - 1].toLowerCase();
-            s = n.split(".");
+            var s = o.split("/");
+            s = s[s.length - 1].toLowerCase();
+            n = s.split(".");
             let e = void 0;
-            1 < s.length && (e = s[s.length - 1]), !n.startsWith("client") || n.startsWith("client_") || !e && "log" !== e || (n.startsWith("client-") ? t.push(o) : r.Add(o))
+            1 < n.length && (e = n[n.length - 1]), "cgsdk_.log" == s ? r.Add(o) : !s.startsWith("client") || s.startsWith("client_") || !e && "log" !== e || (s.startsWith("client-") ? t.push(o) : r.Add(o))
         }
     }
     var e = UE.KuroLauncherLibrary.GameSavedDir() + _a.oMi;

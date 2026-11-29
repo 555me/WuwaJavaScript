@@ -53,13 +53,13 @@ this.OPt.TargetVehicle.Type])
     }
     guc()
     {
-        if (Global_1.Global.BaseCharacter) return Global_1.Global.BaseCharacter.CharacterActorComponent.Entity.GetComponent(252)?.VehicleEntity
+        if (Global_1.Global.BaseCharacter) return Global_1.Global.BaseCharacter.CharacterActorComponent.Entity.GetComponent(254)?.VehicleEntity
     }
     vuc()
     {
         if (this.Jh)
         {
-            var e = this.Jh?.GetComponent(256);
+            var e = this.Jh?.GetComponent(258);
             if (e) switch (e.VehicleType)
             {
                 case "Gongduola":

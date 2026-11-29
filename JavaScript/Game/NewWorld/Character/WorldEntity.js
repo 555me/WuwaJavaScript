@@ -44,16 +44,16 @@ class WorldEntity extends Entity_1.Entity
             }
             if (n.IsLowFrequencyUpdateStrategy()) return GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsStabilizeLowEntityGroupConfig;
             var i = t.GetComponent(146);
-            l = t.GetComponent(315);
+            l = t.GetComponent(317);
             if (i && l) return GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsMoveSceneItemEntityConfig;
-            l = t.GetComponent(361);
+            l = t.GetComponent(363);
             if (i && l) return GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsMoveSceneItemEntityConfig;
             i = n.GetBaseInfo();
             i && void 0 !== i.Category.MonsterMatchType && (a = i?.Category.MonsterMatchType)
         }
         switch (r)
         {
-            case Protocol_1.Aki.Protocol.kks.zAS:
+            case Protocol_1.Aki.Protocol.kks.X4S:
             case Protocol_1.Aki.Protocol.kks.Proto_PlayerEntity:
                 return GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsPlayerAlwaysTickConfig;
             case Protocol_1.Aki.Protocol.kks.Proto_Vision:
@@ -65,10 +65,10 @@ class WorldEntity extends Entity_1.Entity
                 if (t instanceof WorldEntity)
                 {
                     if (0 < o) return 652000002 === t.GetComponent(0).GetPbDataId() ? GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsBossEntityGroupConfig : GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsPlayerAlwaysTickConfig;
-                    if (t.GetComponent(245)) return GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsPlayerAlwaysTickConfig
+                    if (t.GetComponent(247)) return GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsPlayerAlwaysTickConfig
                 }
                 return 2 <= a ? GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsBossEntityGroupConfig : GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsCharacterEntityGroupConfig;
-            case Protocol_1.Aki.Protocol.kks.sDS:
+            case Protocol_1.Aki.Protocol.kks.oVS:
                 return 2 === e ? GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsCharacterEntityGroupConfig : 1 === e ? GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsSimpleNpcEntityGroupConfig : GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsNormalNpcEntityGroupConfig;
             case Protocol_1.Aki.Protocol.kks.Proto_Animal:
                 return GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsCharacterEntityGroupConfig;

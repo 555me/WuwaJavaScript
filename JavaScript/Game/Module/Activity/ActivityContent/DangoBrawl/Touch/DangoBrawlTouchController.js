@@ -26,29 +26,29 @@ class DangoBrawlTouchController
         this.nx = void 0;
         this.YQv = void 0;
         this._1y = void 0;
-        this.T7S = void 0;
+        this.PiM = void 0;
         this.u1y = void 0;
-        this.ZHS = void 0;
-        this.ojS = void 0;
-        this.njS = void 0;
-        this.Q8S = void 0;
-        this.X8S = void 0;
+        this.inM = void 0;
+        this.anM = void 0;
+        this.hnM = void 0;
+        this.JtM = void 0;
+        this.ZtM = void 0;
         this.LDe = void 0;
         this.J_ = t =>
         {
-            this.ojS.Current.OnTick(t)
+            this.anM.Current.OnTick(t)
         };
         this.lqt = (t, e) =>
         {
-            this.T7S.UpdatePlatform();
-            this.ojS.UpdatePlatform();
+            this.PiM.UpdatePlatform();
+            this.anM.UpdatePlatform();
             this.CancelInteractionIfAny()
         };
         this.TVv = t =>
         {
             this.CancelInteractionIfAny()
         };
-        this.sjS = () =>
+        this.lnM = () =>
         {
             this.nx.ClearSelection();
             this.u1y.Clear()
@@ -61,37 +61,37 @@ class DangoBrawlTouchController
         this.nx = new DragContext_1.DragContext;
         this.YQv = new DropResolver_1.DropResolver;
         this._1y = new InteractionStateMachine_1.InteractionStateMachine;
-        this.T7S = new DangoBrawlPlatformState_1.DangoBrawlPlatformState;
+        this.PiM = new DangoBrawlPlatformState_1.DangoBrawlPlatformState;
         this.u1y = new BagHighlightPresenter_1.BagHighlightPresenter(t; this.YQv);
-        this.ZHS = new DangoBrawlSourceAdapterRegistry_1.DangoBrawlSourceAdapterRegistry(t; this.nx; this.T7S);
-        this.njS = new DangoBrawlInteractionModeCtrl_1.DangoBrawlInteractionModeCtrl(t; this.YQv; this._1y);
-        this.Q8S = new DangoBrawlDragCtrl_1.DangoBrawlDragCtrl(t; this.nx; this.YQv; this._1y; this.ZHS; this.u1y; this.njS);
-        this.X8S = new DangoBrawlStickyCtrl_1.DangoBrawlStickyCtrl(t; this.YQv; this._1y; this.T7S; this.njS; this.ZHS; this.u1y);
-        this.ojS = new DangoBrawlPlatformAdapterRegistry_1.DangoBrawlPlatformAdapterRegistry(this.T7S; this._1y; this.Q8S; this.X8S)
+        this.inM = new DangoBrawlSourceAdapterRegistry_1.DangoBrawlSourceAdapterRegistry(t; this.nx; this.PiM);
+        this.hnM = new DangoBrawlInteractionModeCtrl_1.DangoBrawlInteractionModeCtrl(t; this.YQv; this._1y);
+        this.JtM = new DangoBrawlDragCtrl_1.DangoBrawlDragCtrl(t; this.nx; this.YQv; this._1y; this.inM; this.u1y; this.hnM);
+        this.ZtM = new DangoBrawlStickyCtrl_1.DangoBrawlStickyCtrl(t; this.YQv; this._1y; this.PiM; this.hnM; this.inM; this.u1y);
+        this.anM = new DangoBrawlPlatformAdapterRegistry_1.DangoBrawlPlatformAdapterRegistry(this.PiM; this._1y; this.JtM; this.ZtM)
     }
     Start()
     {
         this.YQv.Start();
         this.nx.Start();
-        this.ojS.Start(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlShopSold; this.TVv), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlBagUpdated; this.sjS), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlShopRefreshed; this.Qwv), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerChange; this.lqt);
-        this.ajS()
+        this.anM.Start(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlShopSold; this.TVv), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlBagUpdated; this.lnM), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlShopRefreshed; this.Qwv), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerChange; this.lqt);
+        this._nM()
     }
     Stop()
     {
-        this.hjS(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlShopSold; this.TVv), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlBagUpdated; this.sjS), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlShopRefreshed; this.Qwv), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerChange; this.lqt);
-        this.njS.Layer.Discard();
+        this.unM(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlShopSold; this.TVv), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlBagUpdated; this.lnM), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlShopRefreshed; this.Qwv), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerChange; this.lqt);
+        this.hnM.Layer.Discard();
         this.YQv.Stop();
         this.nx.Stop();
-        this.ojS.Stop();
+        this.anM.Stop();
         this.u1y.Clear();
         this.CancelInteractionIfAny()
     }
-    ajS()
+    _nM()
     {
-        this.hjS();
+        this.unM();
         this.LDe = TimerSystem_1.GameplayTimerSystem.Forever(this.J_, TimerSystem_1.MIN_TIME)
     }
-    hjS()
+    unM()
     {
         void 0 !== this.LDe && (TimerSystem_1.GameplayTimerSystem.Remove(this.LDe); this.LDe = void 0)
     }
@@ -121,31 +121,31 @@ class DangoBrawlTouchController
     }
     get DraggingUid()
     {
-        return this.Q8S.DraggingUid
+        return this.JtM.DraggingUid
     }
     get IsDragging()
     {
-        return this.Q8S.IsDragging
+        return this.JtM.IsDragging
     }
     get DraggingVisual()
     {
-        return this.Q8S.ActiveVisual
+        return this.JtM.ActiveVisual
     }
     GetSourceAdapter(t)
     {
-        return this.ZHS.Get(t)
+        return this.inM.Get(t)
     }
     GetBagSourceAdapter()
     {
-        return this.ZHS.Get(DangoBrawlDefine_1.EDragSourceKind.Bag)
+        return this.inM.Get(DangoBrawlDefine_1.EDragSourceKind.Bag)
     }
     get IsLayerMode()
     {
-        return this.njS.Layer.IsActive
+        return this.hnM.Layer.IsActive
     }
     get CurrentMode()
     {
-        return this.njS.Current
+        return this.hnM.Current
     }
     get CurrentCommitStrategy()
     {
@@ -153,7 +153,7 @@ class DangoBrawlTouchController
     }
     GetLayerMode()
     {
-        return this.njS.Layer
+        return this.hnM.Layer
     }
     GetCurrentLayerMode()
     {
@@ -189,27 +189,27 @@ class DangoBrawlTouchController
     }
     GetPlatformState()
     {
-        return this.T7S
+        return this.PiM
     }
     GetInputPlatform()
     {
-        return this.T7S.Current
+        return this.PiM.Current
     }
     async OnPointerClick(t, e, i)
     {
-        await this.ojS.Current.OnPointerClick(t, e, i)
+        await this.anM.Current.OnPointerClick(t, e, i)
     }
     async OnPointerBeginDrag(t, e, i)
     {
-        await this.ojS.Current.OnPointerBeginDrag(t, e, i)
+        await this.anM.Current.OnPointerBeginDrag(t, e, i)
     }
     OnPointerDrag(t)
     {
-        this.ojS.Current.OnPointerDrag(t)
+        this.anM.Current.OnPointerDrag(t)
     }
     async OnPointerEndDrag(t)
     {
-        await this.ojS.Current.OnPointerEndDrag(t)
+        await this.anM.Current.OnPointerEndDrag(t)
     }
     TryCancelInteraction()
     {
@@ -222,7 +222,7 @@ class DangoBrawlTouchController
     }
     CancelDragInAny()
     {
-        this.Q8S.CancelCurrent()
+        this.JtM.CancelCurrent()
     }
     CancelBlockingInAny()
     {
@@ -232,7 +232,7 @@ class DangoBrawlTouchController
     }
     ReleaseHoldingSourceView(t = void 0)
     {
-        this.Q8S.ReleaseHoldingSourceView(t)
+        this.JtM.ReleaseHoldingSourceView(t)
     }
     async TryCommit(t, e, i, r)
     {
@@ -240,19 +240,19 @@ class DangoBrawlTouchController
     }
     EnqueueLayerBagToBench(t)
     {
-        this.njS.Layer.EnqueueBagToBench(t)
+        this.hnM.Layer.EnqueueBagToBench(t)
     }
     TryEnterReplaceSticky(t, e)
     {
-        this.X8S.TryEnterReplaceSticky(t, e)
+        this.ZtM.TryEnterReplaceSticky(t, e)
     }
     RotateDrag()
     {
-        this.Q8S.RepositionAfterRotate()
+        this.JtM.RepositionAfterRotate()
     }
     RotateSticky()
     {
-        this.X8S.RotateVisual()
+        this.ZtM.RotateVisual()
     }
 }
 exports.DangoBrawlTouchController = DangoBrawlTouchController;

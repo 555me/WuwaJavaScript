@@ -6,16 +6,16 @@ Object.defineProperty(exports, "__esModule",
 exports.AlterMark = void 0;
 const puerts_1 = require("puerts");
 UE = require("ue");
+EntitySystem_1 = require("../../../../Core/Entity/EntitySystem");
 Vector_1 = require("../../../../Core/Utils/Math/Vector");
 Vector2D_1 = require("../../../../Core/Utils/Math/Vector2D");
-ObjectUtils_1 = require("../../../../Core/Utils/ObjectUtils");
 Global_1 = require("../../../Global");
 GlobalData_1 = require("../../../GlobalData");
 ModelManager_1 = require("../../../Manager/ModelManager");
 UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase");
 UiLayer_1 = require("../../../Ui/UiLayer");
-ActorUtils_1 = require("../../../Utils/ActorUtils");
 GeneralLogicTreeUtil_1 = require("../../GeneralLogicTree/GeneralLogicTreeUtil");
+AlertMarkScreenProjection_1 = require("./AlertMarks/AlertMarkScreenProjection");
 CENTER_Y = 62.5;
 MAX_A = 1176;
 MARGIN_A = 1008;
@@ -30,28 +30,24 @@ WARNING_COLOR = "EDDC4DFF";
 ERROR_COLOR = "F01D1BFF";
 class AlterMark extends UiPanelBase_1.UiPanelBase
 {
-    constructor(t, i, s)
+    constructor(t, i)
     {
+        var e;
         super();
-        this.M$e = void 0;
         this.E$e = void 0;
+        this.bre = void 0;
         this.S$e = (0, puerts_1.$ref)(void 0);
         this.y$e = 0;
         this.I$e = 0;
-        this.T$e = Vector_1.Vector.Create();
         this.L$e = void 0;
         this.D$e = void 0;
         this.$Pe = void 0;
-        this.R$e = void 0;
-        this.U$e = new UE.Vector2D(0, 0);
-        this.A$e = new UE.Vector2D(1, -1);
-        this.DXe = (0, puerts_1.$ref)(0);
+        this.iRS = new AlertMarkScreenProjection_1.AlertMarkScreenProjection;
+        this.rRS = Vector2D_1.Vector2D.Create();
         this.Due = Vector_1.Vector.Create();
         this.Nme = Vector_1.Vector.Create();
-        this.P$e = Vector_1.Vector.Create();
-        this.x$e = void 0;
-        this.w$e = Vector_1.Vector.Create();
-        this.B$e = 0, GlobalData_1.GlobalData.World && (this.CreateThenShowByResourceIdAsync("UiItem_SneakItem_Prefab", t); this.M$e = i ? i.ToUeVector() : new UE.VectorDouble; this.E$e = s; t = UiLayer_1.UiLayer.UiRootItem; this.y$e = Math.min(MAX_A, ((t?.GetWidth() ?? 0) - MARGIN_A) / 2); this.I$e = Math.min(MAX_B, ((t?.GetHeight() ?? 0) - MARGIN_B) / 2); this.R$e = Global_1.Global.CharacterController; this.x$e = Global_1.Global.CharacterCameraManager)
+        this.LYe = Vector_1.Vector.Create();
+        this.B$e = 0, GlobalData_1.GlobalData.World && (e = (i = EntitySystem_1.EntitySystem.Get(i))?.GetComponent(1); i = i?.GetComponent(54), e?.Valid) && i?.Valid && (this.E$e = e.Owner; this.bre = i; this.CreateThenShowByResourceIdAsync("UiItem_SneakItem_Prefab", t); e = UiLayer_1.UiLayer.UiRootItem; this.y$e = Math.min(MAX_A, ((e?.GetWidth() ?? 0) - MARGIN_A) / 2); this.I$e = Math.min(MAX_B, ((e?.GetHeight() ?? 0) - MARGIN_B) / 2))
     }
     OnRegisterComponent()
     {
@@ -72,80 +68,45 @@ class AlterMark extends UiPanelBase_1.UiPanelBase
     }
     OnBeforeDestroy()
     {
-        this.M$e = void 0;
         this.E$e = void 0;
+        this.bre = void 0;
         this.S$e = void 0;
-        this.T$e = void 0;
         this.L$e = void 0;
         this.D$e = void 0;
         this.$Pe = void 0;
-        this.R$e = void 0;
-        this.U$e = void 0;
-        this.A$e = void 0;
-        this.DXe = void 0;
         this.Due = void 0;
-        this.Nme = void 0;
-        this.P$e = void 0;
-        this.x$e = void 0;
-        this.w$e = void 0
+        this.Nme = void 0
     }
     Update()
     {
-        var t;
-        GlobalData_1.GlobalData.World && this.RootItem && (GeneralLogicTreeUtil_1.GeneralLogicTreeUtil.GetPlayerLocation() || this.RootItem.SetUIActive(!1); t = this.b$e(); this.T$e.Set(t.X, t.Y, t.Z); this.RootItem.SetUIActive(!0); this.$Pe.SetUIActive(!0); this.L$e.SetUIActive(!0); this.D$e.SetUIActive(!0); t = this.q$e(this.E$e); t = this.G$e(t); this.RootItem.SetUIRelativeRotation(new UE.Rotator(0, Math.atan2(t.Y, t.X) * RAD_2_DEG - 90, 0)); this.N$e())
+        var t, i, e, s;
+        GlobalData_1.GlobalData.World && this.RootItem && (i = GeneralLogicTreeUtil_1.GeneralLogicTreeUtil.GetPlayerLocation(); s = this.E$e; t = this.bre, i && s?.IsValid() && t?.Valid ? (this.RootItem.SetUIActive(!0); this.$Pe.SetUIActive(!0); this.L$e.SetUIActive(!0); this.D$e.SetUIActive(!0); i = Global_1.Global.CharacterController; e = Global_1.Global.CharacterCameraManager; s = s.D_K2_GetActorLocation(); s = this.G$e(s, i, e); this.RootItem.SetUIRelativeRotation(new UE.Rotator(0, Math.atan2(s.Y, s.X) * RAD_2_DEG - 90, 0)); this.N$e(t.AiController.AiAlert.AlertValue)) : this.RootItem.SetUIActive(!1))
     }
-    b$e()
+    G$e(t, i, e)
     {
-        return ObjectUtils_1.ObjectUtils.IsValid(this.E$e) ? this.E$e.D_K2_GetActorLocation() : this.M$e
-    }
-    q$e(t)
-    {
-        return t.D_K2_GetActorLocation()
-    }
-    G$e(t)
-    {
-        if (UE.GameplayStatics.D_ProjectWorldToScreen(this.R$e, t; this.S$e))
+        if (UE.GameplayStatics.D_ProjectWorldToScreen(i, t; this.S$e))
         {
-            const i = (0, puerts_1.$unref)(this.S$e);
-            return this.O$e(i, !0)
+            const s = (0, puerts_1.$unref)(this.S$e);
+            return this.O$e(s, !0, i)
         }
-        t = this.k$e(t);
-        UE.GameplayStatics.D_ProjectWorldToScreen(this.R$e, t.ToUeVector(); this.S$e);
-        const i = (0, puerts_1.$unref)(this.S$e);
-        return this.O$e(i, !1)
+        t = this.k$e(t, e);
+        UE.GameplayStatics.D_ProjectWorldToScreen(i, t.ToUeVector(); this.S$e);
+        const s = (0, puerts_1.$unref)(this.S$e);
+        return this.O$e(s, !1, i)
     }
-    O$e(t, i)
+    O$e(t, i, e)
     {
-        var s = this.F$e();
-        e = this.V$e();
-        t = t.op_Multiply(e.X / s).op_Subtraction(e.op_Multiply(.5)).op_Multiply(this.A$e);
-        return this.H$e(t; this.y$e; this.I$e, i).op_Addition(center.ToUeVector2D())
+        return this.iRS.Convert(t, e; this.rRS), AlertMarkScreenProjection_1.AlertMarkScreenProjection.ClampToEllipse(this.rRS; this.y$e; this.I$e, i);
+        this.rRS.AdditionEqual(center);
+        this.rRS.ToUeVector2D()
     }
-    F$e()
-    {
-        return this.R$e.GetViewportSize(this.DXe, void 0), (0, puerts_1.$unref)(this.DXe)
-    }
-    V$e()
-    {
-        var t = UiLayer_1.UiLayer.UiRootItem;
-        return this.U$e.X = t.GetWidth();
-        this.U$e.Y = t.GetHeight();
-        this.U$e
-    }
-    H$e(t, i, s, e)
-    {
-        var r = t.X;
-        h = t.Y;
-        return e && r * r / (i * i) + h * h / (s * s) <= 1 ? t : (e = i * s / Math.sqrt(s * s * r * r + i * i * h * h), t.op_Multiply(e))
-    }
-    k$e(t)
+    k$e(t, i)
     {
         this.Due.Set(t.X, t.Y, t.Z);
-        var t = this.j$e();
-        i = this.W$e(this.Due);
-        s = this.K$e();
-        s = UE.KismetMathLibrary.D_ProjectVectorOnToVector(i.ToUeVector(), s).op_Multiply(2);
-        return this.w$e.Set(s.X, s.Y, s.Z), i.SubtractionEqual(this.w$e), t.Addition(i; this.Due);
+        t = this.j$e();
+        i = i.GetCameraRotation().VectorDouble();
+        return this.LYe.Set(i.X, i.Y, i.Z);
+        this.iRS.ProjectTargetToCameraFront(this.Due, t; this.LYe; this.Due);
         this.Due
     }
     j$e()
@@ -154,19 +115,8 @@ class AlterMark extends UiPanelBase_1.UiPanelBase
         return this.Nme.Set(t.X, t.Y, t.Z);
         this.Nme
     }
-    W$e(t)
+    N$e(t)
     {
-        var i = this.j$e();
-        return t.Subtraction(i; this.P$e);
-        this.P$e
-    }
-    K$e()
-    {
-        return this.x$e.GetCameraRotation().VectorDouble()
-    }
-    N$e()
-    {
-        var t = ActorUtils_1.ActorUtils.GetEntityByActor(this.E$e).Entity.GetComponent(54).AiController.AiAlert.AlertValue;
         this.D$e.SetFillAmount(START_FILL_AMOUNT + t / MAX_ALERT / 2);
         this.L$e.SetFillAmount(START_FILL_AMOUNT + t / MAX_ALERT / 2), t < 50 ? 0 !== this.B$e && (this.B$e = 0; this.D$e.SetColor(UE.Color.FromHex(NORMAL_COLOR)); this.L$e.SetColor(UE.Color.FromHex(NORMAL_COLOR))) : t < 80 ? 50 !== this.B$e && (this.B$e = 50; this.D$e.SetColor(UE.Color.FromHex(WARNING_COLOR)); this.L$e.SetColor(UE.Color.FromHex(WARNING_COLOR))) : 80 !== this.B$e && (this.B$e = 80; this.D$e.SetColor(UE.Color.FromHex(ERROR_COLOR)); this.L$e.SetColor(UE.Color.FromHex(ERROR_COLOR)))
     }

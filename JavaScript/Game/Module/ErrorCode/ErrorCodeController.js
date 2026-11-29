@@ -52,11 +52,11 @@ class ErrorCodeController extends UiControllerBase_1.UiControllerBase
     }
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(25607; this.$5t), Net_1.Net.Register(23221; this.Y5t)
+        Net_1.Net.Register(23909; this.$5t), Net_1.Net.Register(15239; this.Y5t)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(25607), Net_1.Net.UnRegister(23221)
+        Net_1.Net.UnRegister(23909), Net_1.Net.UnRegister(15239)
     }
     static OpenErrorCodeScrollingTipsView(r, o)
     {
@@ -64,7 +64,7 @@ class ErrorCodeController extends UiControllerBase_1.UiControllerBase
         r = (r === Protocol_1.Aki.Protocol.Q4n.Proto_PropRewardTips && (r = o[0], o[0] = ConfigManager_1.ConfigManager.PropertyIndexConfig.GetPropertyIndexLocalName(Number(r))), ErrorCodeController.J5t(e, o));
         ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(r), Info_1.Info.IsBuildDevelopmentOrDebug && Log_1.Log.CheckError() && Log_1.Log.Error("ErrorCode", 10, "服务器错误信息", ["error", r], ["errorParams", o])
     }
-    static OpenErrorCodeTipView(o, e; t = void 0; i = !0; n = !0)
+    static OpenErrorCodeTipView(o, e; t = void 0; n = !0; i = !0)
     {
         if (o !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrorBanInteractEntity)
         {
@@ -73,13 +73,13 @@ class ErrorCodeController extends UiControllerBase_1.UiControllerBase
             let r = ErrorCodeController.J5t(C, t);
             C = l.IsTipsOnly(o);
             l = BaseConfigController_1.BaseConfigController.GetPackageConfigOrDefault(LoginModel_1.STREAM) === LoginModel_1.STREAM_MAINLINE;
-            if (i && ErrorCodeController.IsErrorCodeOpen)
+            if (n && ErrorCodeController.IsErrorCodeOpen)
             {
-                if (C && !l) return ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByItsType(9, void 0, void 0, [r]), void(Log_1.Log.CheckDebug() && Log_1.Log.Debug("ErrorCode", 8, "服务器错误信息", ["error", r], ["errorCode", o], ["errorParams", t]));
-                n && (r = ErrorCodeController.ljg(e, o, r));
-                i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(33);
-                i.SetTextArgs(r);
-                i.ErrorCode = o, ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(i)
+                if (C && !l) return Macro_1.NOT_SHIPPING_ENVIRONMENT && i && (r = ErrorCodeController.ljg(e, o, r)), ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByItsType(9, void 0, void 0, [r]), void(Log_1.Log.CheckDebug() && Log_1.Log.Debug("ErrorCode", 8, "服务器错误信息", ["error", r], ["errorCode", o], ["errorParams", t]));
+                i && (r = ErrorCodeController.ljg(e, o, r));
+                n = new ConfirmBoxDefine_1.ConfirmBoxDataNew(33);
+                n.SetTextArgs(r);
+                n.ErrorCode = o, ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(n)
             }
             Log_1.Log.CheckError() && Log_1.Log.Error("ErrorCode", 8, "服务器错误信息", ["error", r], ["errorCode", o], ["errorParams", t])
         }
@@ -101,8 +101,8 @@ class ErrorCodeController extends UiControllerBase_1.UiControllerBase
             for (let r = 0; r < o.length; r++)
             {
                 var t = o[r];
-                i = `{${r}}`;
-                e = e.split(i).join(t)
+                n = `{${r}}`;
+                e = e.split(n).join(t)
             }
         return e
     }
@@ -139,13 +139,21 @@ exports.ErrorCodeController = ErrorCodeController, (_a = ErrorCodeController).Is
 };
 ErrorCodeController.Y5t = r =>
 {
-    var o = r.lvs;
-    r = r.Q4n;
-    ErrorCodeController.OpenErrorCodeScrollingTipsView(r, o)
+    var o, e;
+    t = r.lvs;
+    n = r.Q4n;
+    if (Macro_1.NOT_SHIPPING_ENVIRONMENT)
+    {
+        if (GlobalData_1.GlobalData.IsPlayInEditor && n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrServerConfigReload) return void((o = ConfigManager_1.ConfigManager.ErrorCodeConfig.GetConfigByCode(n)) && ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(33)).SetTextArgs(o.DebugText); e.ErrorCode = n, ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)));
+        if (r.p3d) return o = ConfigManager_1.ConfigManager.ErrorCodeConfig.GetTextByErrorId(n);
+        e = ErrorCodeController.J5t(o, t), (r = new ConfirmBoxDefine_1.ConfirmBoxDataNew(33)).SetTextArgs(e);
+        r.ErrorCode = n, ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(r), void(Log_1.Log.CheckInfo() && Log_1.Log.Info("ErrorCode", 88, "服务端通知客户端展示错误弹窗", ["errorCode", n], ["errorParams", t], ["showText", e]))
+    }
+    ErrorCodeController.OpenErrorCodeScrollingTipsView(n, t)
 };
-ErrorCodeController.X5t = (r, o, e, t, i) =>
+ErrorCodeController.X5t = (r, o, e, t, n) =>
 {
-    o === Protocol_1.Aki.Protocol.Q4n.Proto_MsgFunctionClose ? (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("FunctionClose")), Log_1.Log.CheckInfo() && Log_1.Log.Info("ErrorCode", 38, "服务器异常: 功能关闭", ["errorCode", o], ["RpcId", r], ["msgId", e], ["message", t], ["errorMessage", i])) : (Info_1.Info.IsBuildShipping || _a.OpenErrorCodeTipView(o, e), Log_1.Log.CheckError() && Log_1.Log.Error("ErrorCode", 8, "服务器异常", ["errorCode", o], ["RpcId", r], ["msgId", e], ["message", t], ["errorMessage", i]))
+    o === Protocol_1.Aki.Protocol.Q4n.Proto_MsgFunctionClose ? (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("FunctionClose")), Log_1.Log.CheckInfo() && Log_1.Log.Info("ErrorCode", 38, "服务器异常: 功能关闭", ["errorCode", o], ["RpcId", r], ["msgId", e], ["message", t], ["errorMessage", n])) : (Info_1.Info.IsBuildShipping || _a.OpenErrorCodeTipView(o, e), Log_1.Log.CheckError() && Log_1.Log.Error("ErrorCode", 8, "服务器异常", ["errorCode", o], ["RpcId", r], ["msgId", e], ["message", t], ["errorMessage", n]))
 };
 ErrorCodeController.OpenConfirmBoxByText = r =>
 {

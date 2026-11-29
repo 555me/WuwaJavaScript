@@ -9,6 +9,7 @@ Log_1 = require("../../../../../../Core/Common/Log");
 CommonDefine_1 = require("../../../../../../Core/Define/CommonDefine");
 Quat_1 = require("../../../../../../Core/Utils/Math/Quat");
 Vector_1 = require("../../../../../../Core/Utils/Math/Vector");
+MathUtils_1 = require("../../../../../../Core/Utils/MathUtils");
 AiContollerLibrary_1 = require("../../../../../AI/Controller/AiContollerLibrary");
 GlobalData_1 = require("../../../../../GlobalData");
 ModelManager_1 = require("../../../../../Manager/ModelManager");
@@ -18,6 +19,7 @@ CharacterUnifiedStateTypes_1 = require("../Abilities/CharacterUnifiedStateTypes"
 MoveToLocationController_1 = require("./MoveToLocationController");
 WHILE_UPDATE_MOVE_POINT_COUNT = 2;
 RESET_LOCATION_TOLERANCE = 10;
+levitationPitchTrackingTagId = -670273120;
 class PatrolMoveLogic
 {
     constructor()
@@ -26,6 +28,7 @@ class PatrolMoveLogic
         this.Hte = void 0;
         this.oRe = void 0;
         this.mBe = void 0;
+        this.Lie = void 0;
         this.sJo = !1;
         this.lJo = 0;
         this.nJo = 0;
@@ -46,7 +49,8 @@ class PatrolMoveLogic
         this.Entity = t;
         this.Hte = t.CheckGetComponent(3);
         this.oRe = t.CheckGetComponent(196);
-        this.mBe = t.GetComponent(118)
+        this.mBe = t.GetComponent(118);
+        this.Lie = t.GetComponent(229)
     }
     GetMovePoint(t)
     {
@@ -81,7 +85,13 @@ class PatrolMoveLogic
         }
         var s;
         return this.WJo.Normalize();
-        this.mBe && this.mBe.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Climb ? (this.jJo.DeepCopy(this.Hte.ActorQuatProxy); this.jJo.Inverse(this.jJo); this.jJo.RotateVector(this.WJo; this.WJo); s = this.WJo.X; this.WJo.X = this.WJo.Z; this.WJo.Z = s; this.Hte.SetInputDirect(this.WJo, !1, 1)) : (this.Hte.SetOverrideTurnSpeed(this.lJo); this.sJo ? this.Hte.SetInputDirect(this.Hte.ActorForwardProxy) : this.Hte.SetInputDirect(this.WJo), AiContollerLibrary_1.AiControllerLibrary.TurnToDirect(this.Hte; this.WJo; this.lJo; this.sJo)), !0
+        this.mBe && this.mBe.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Climb ? (this.jJo.DeepCopy(this.Hte.ActorQuatProxy); this.jJo.Inverse(this.jJo); this.jJo.RotateVector(this.WJo; this.WJo); s = this.WJo.X; this.WJo.X = this.WJo.Z; this.WJo.Z = s; this.Hte.SetInputDirect(this.WJo, !1, 1)) : ((s = this.Hte).SetOverrideTurnSpeed(this.lJo); this.sJo ? this.Lie?.HasTag(levitationPitchTrackingTagId) ? (PatrolMoveLogic.ZtE(s.ActorForwardProxy; this.WJo, s.ActorGravityDirectProxy; this.jye); s.SetInputDirectByNumber(this.jye.X; this.jye.Y; this.jye.Z)) : s.SetInputDirect(s.ActorForwardProxy) : s.SetInputDirect(this.WJo), AiContollerLibrary_1.AiControllerLibrary.TurnToDirect(s; this.WJo; this.lJo; this.sJo)), !0
+    }
+    static ZtE(t, i, s, h)
+    {
+        var e = MathUtils_1.MathUtils.Clamp(GravityUtils_1.GravityUtils.GetZnInGravity(s, i), -1, 1);
+        o = Math.sqrt(Math.max(0, 1 - e * e));
+        h.DeepCopy(t), GravityUtils_1.GravityUtils.SetZnInGravity(s, h, 0), h.Normalize() || (h.DeepCopy(i), GravityUtils_1.GravityUtils.SetZnInGravity(s, h, 0), h.Normalize()), h.MultiplyEqual(o), GravityUtils_1.GravityUtils.SetZnInGravity(s, h, e)
     }
     ZJo(t)
     {

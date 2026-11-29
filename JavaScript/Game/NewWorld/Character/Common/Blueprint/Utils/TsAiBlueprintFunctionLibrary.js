@@ -29,7 +29,7 @@ class TsAiBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     static CheckPlayerGameplayTag(t, e)
     {
         var a = Global_1.Global.BaseCharacter;
-        return !!a && !!(a = a.CharacterActorComponent.Entity.GetComponent(227)) && a.HasTag(e?.TagId)
+        return !!a && !!(a = a.CharacterActorComponent.Entity.GetComponent(229)) && a.HasTag(e?.TagId)
     }
     static RestartBehaviorTree(t)
     {
@@ -62,50 +62,50 @@ class TsAiBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     }
     static OnPlayerAttack(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 208);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 210);
         t && t.OnPlayerAttack()
     }
     static OnPlayerImpact(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 208);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 210);
         t && t.OnPlayerImpact()
     }
     static OnPlayerAttackBegin(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 208);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 210);
         t && t.OnPlayerAttackBegin()
     }
     static OnPlayerImpactBegin(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 208);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 210);
         t && t.OnPlayerImpactBegin()
     }
     static OnPlayerAttackEnd(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 208);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 210);
         t && t.OnPlayerAttackEnd()
     }
     static OnPlayerImpactEnd(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 208);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 210);
         t && t.OnPlayerImpactEnd()
     }
     static UpdateNpcPerformData(t, e, a, r, i, n, l, s, y)
     {
-        var c = EntitySystem_1.EntitySystem.GetComponent(t, 208);
+        var c = EntitySystem_1.EntitySystem.GetComponent(t, 210);
         e = (c && ((0, puerts_1.$set)(e, c.IsBeingAttacked), (0, puerts_1.$set)(a, c.IsBeingImpacted), (0, puerts_1.$set)(r, c.CollisionDirection), (0, puerts_1.$set)(i, c.CollisionStrength), (0, puerts_1.$set)(y, c.IsForceUpdateSourceAnimation)), EntitySystem_1.EntitySystem.GetComponent(t, 51));
-        a = (e?.Valid && (0, puerts_1.$set)(n, e.IsRegionMoveMode), EntitySystem_1.EntitySystem.GetComponent(t, 201));
+        a = (e?.Valid && (0, puerts_1.$set)(n, e.IsRegionMoveMode), EntitySystem_1.EntitySystem.GetComponent(t, 203));
         (0, puerts_1.$set)(l, !!a?.Valid && a.EnableAdditiveTurn), (0, puerts_1.$set)(s, a?.Valid ? a.TurnYawRate : 0)
     }
     static UpdateNpcStateData(t, e)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 208);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 210);
         t && (0, puerts_1.$set)(e, t.CurAnimState)
     }
     static GetAndResetNoTransitionSwitch(t)
     {
         var e;
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 208);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 210);
         return !!t && (e = t.IsNoTransitionSwitch; t.IsNoTransitionSwitch = !1, e)
     }
     static IsAiDriver(t)

@@ -1,14 +1,14 @@
 "use strict";
 var CharacterSkillComponent_1;
-__decorate = this && this.__decorate || function (t, i, e, r)
+__decorate = this && this.__decorate || function (t, i, e, s)
 {
-    var s;
-    a = arguments.length;
-    h = a < 3 ? i : null === r ? r = Object.getOwnPropertyDescriptor(i, e) : r;
-    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) h = Reflect.decorate(t, i, e, r);
+    var r;
+    h = arguments.length;
+    a = h < 3 ? i : null === s ? s = Object.getOwnPropertyDescriptor(i, e) : s;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) a = Reflect.decorate(t, i, e, s);
     else
-        for (var o = t.length - 1; 0 <= o; o--)(s = t[o]) && (h = (a < 3 ? s(h) : 3 < a ? s(i, e, h) : s(i, e)) || h);
-    return 3 < a && h && Object.defineProperty(i, e, h), h
+        for (var o = t.length - 1; 0 <= o; o--)(r = t[o]) && (a = (h < 3 ? r(a) : 3 < h ? r(i, e, a) : r(i, e)) || a);
+    return 3 < h && a && Object.defineProperty(i, e, a), a
 };
 Object.defineProperty(exports, "__esModule",
 {
@@ -22,11 +22,14 @@ TimerSystem_1 = require("../../../../../../Core/Timer/TimerSystem");
 Vector_1 = require("../../../../../../Core/Utils/Math/Vector");
 MathUtils_1 = require("../../../../../../Core/Utils/MathUtils");
 Global_1 = require("../../../../../Global");
+InputEnums_1 = require("../../../../../Input/InputEnums");
 CombatLog_1 = require("../../../../../Utils/CombatLog");
 CharacterUnifiedStateTypes_1 = require("../Abilities/CharacterUnifiedStateTypes");
 CustomMovementDefine_1 = require("../Move/CustomMovementDefine");
 BaseSkillComponent_1 = require("./BaseSkillComponent");
 ROLLING_GROUNDED_RECOVER_TIME = 600;
+SKILL_INPUT_TURN_AROUND_THRESHOLD = 179;
+SKILL_INPUT_TURN_DIRECTION_OFFSET = .1;
 let CharacterSkillComponent = CharacterSkillComponent_1 = class CharacterSkillComponent extends BaseSkillComponent_1.BaseSkillComponent
 {
     constructor()
@@ -36,7 +39,8 @@ let CharacterSkillComponent = CharacterSkillComponent_1 = class CharacterSkillCo
         this.Gce = void 0;
         this.mBe = void 0;
         this.oRe = void 0;
-        this.osS = !1;
+        this.Nce = void 0;
+        this.TlS = !1;
         this.fZr = () =>
         {
             this.TagComp.HasTag(-1371021686) || (CombatLog_1.CombatLog.Info("Skill"; this.Entity, "疑难杂症debug日志，RollingGroundedDelay"); this.IsMainSkillReadyEnd = !0);
@@ -52,7 +56,7 @@ let CharacterSkillComponent = CharacterSkillComponent_1 = class CharacterSkillCo
     }
     OnInit()
     {
-        return !!super.OnInit() && (this.Gce = this.Entity.GetComponent(197); this.mBe = this.Entity.CheckGetComponent(194); this.oRe = this.Entity.GetComponent(196), !0)
+        return !!super.OnInit() && (this.Gce = this.Entity.GetComponent(197); this.mBe = this.Entity.CheckGetComponent(194); this.oRe = this.Entity.GetComponent(196); this.Nce = this.Entity.GetComponent(71), !0)
     }
     OnEnd()
     {
@@ -82,11 +86,11 @@ let CharacterSkillComponent = CharacterSkillComponent_1 = class CharacterSkillCo
     }
     SetDisableTurnToInputDir(t)
     {
-        this.osS = t, CombatLog_1.CombatLog.Info("Skill"; this.Entity, "SetDisableTurnToInputDir: " + t)
+        this.TlS = t, CombatLog_1.CombatLog.Info("Skill"; this.Entity, "SetDisableTurnToInputDir: " + t)
     }
     een()
     {
-        this.osS || this.ActorComp.IsAutonomousProxy && this.IsHasInputDir() && !this.Entity.GetComponent(71)?.IsLocalInput && (MathUtils_1.MathUtils.LookRotationUpFirst(this.ActorComp.InputDirectProxy; this.Gce.GravityUp; this.TmpRotator); this.TmpTransform.Set(this.ActorComp.ActorLocationProxy; this.TmpRotator.Quaternion(); this.ActorComp.ActorScaleProxy); this.ActorComp.SetActorTransform(this.TmpTransform.ToUeTransform(), "释放技能.转向输入方向", !1, 1))
+        this.TlS || this.ActorComp.IsAutonomousProxy && this.IsHasInputDir() && !this.Entity.GetComponent(71)?.IsLocalInput && (MathUtils_1.MathUtils.LookRotationUpFirst(this.ActorComp.InputDirectProxy; this.Gce.GravityUp; this.TmpRotator); this.TmpTransform.Set(this.ActorComp.ActorLocationProxy; this.TmpRotator.Quaternion(); this.ActorComp.ActorScaleProxy); this.ActorComp.SetActorTransform(this.TmpTransform.ToUeTransform(), "释放技能.转向输入方向", !1, 1))
     }
     IsHasInputDir()
     {
@@ -104,21 +108,17 @@ let CharacterSkillComponent = CharacterSkillComponent_1 = class CharacterSkillCo
     {
         this.SkillTarget && (this.TmpVector.FromUeVector(this.GetTargetTransform().GetLocation()); this.TmpVector.SubtractionEqual(this.ActorComp.ActorLocationProxy), MathUtils_1.MathUtils.LookRotationUpFirst(this.TmpVector; this.ActorComp?.MoveComp?.GravityUp ?? Vector_1.Vector.UpVectorProxy; this.TmpRotator); this.ActorComp.SetActorRotation(this.TmpRotator.ToUeRotator(), "释放技能.转向技能目标", !1))
     }
-    oen()
-    {
-        return this.ActorComp.InputRotatorProxy
-    }
     RGl(t, i)
     {
         if (i.WalkOffLedge && this.Gce.SetWalkOffLedgeRecord(!1), i.SkillStepUp && this.Gce.SetStepUpParamsRecord(!1); BaseSkillComponent_1.SKILL_GROUP_MAIN === i.GroupId)
         {
             this.Gce && 6 === this.Gce.CharacterMovement.MovementMode && ((i = this.Gce.CharacterMovement.CustomMovementMode) === CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_GLIDE ? (e = this.Entity.GetComponent(68)).Valid && e.ExitGlideState("Skill") : i === CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_SOAR && (e = this.Entity.GetComponent(68)).Valid && e.ExitSoarState(3, "Skill"));
-            var e, r;
+            var e, s;
             i = this.mBe.MoveState;
             switch (i)
             {
                 case CharacterUnifiedStateTypes_1.ECharMoveState.Sprint:
-                    this.TagComp.HasTag(-1800191060) || (this.TagComp.RemoveTag(r = 388142570); this.BuffComp?.RemoveBuffByTag(r, `技能${t}结束移动`); this.mBe.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Run));
+                    this.TagComp.HasTag(-1800191060) || (this.TagComp.RemoveTag(s = 388142570); this.BuffComp?.RemoveBuffByTag(s, `技能${t}结束移动`); this.mBe.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Run));
                     break;
                 case CharacterUnifiedStateTypes_1.ECharMoveState.WalkStop:
                 case CharacterUnifiedStateTypes_1.ECharMoveState.RunStop:
@@ -150,21 +150,28 @@ let CharacterSkillComponent = CharacterSkillComponent_1 = class CharacterSkillCo
         this.pZr = TimerSystem_1.TimerSystem.Delay(this.fZr, ROLLING_GROUNDED_RECOVER_TIME);
         this.mBe.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Ground && this.mBe.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.LandRoll)
     }
+    D_E(t)
+    {
+        var i;
+        e = this.Nce?.QueryInputAxis(InputEnums_1.EInputAxis.MoveRight) ?? 0;
+        return MathUtils_1.MathUtils.IsNearlyZero(e) || (i = this.Gce.GravityUp, Math.abs(MathUtils_1.MathUtils.SignedAngleOnPlaneDeg(this.ActorComp.ActorForwardProxy, t, i)) < SKILL_INPUT_TURN_AROUND_THRESHOLD) ? t : (t.RotateAngleAxis(0 < e ? -SKILL_INPUT_TURN_DIRECTION_OFFSET : SKILL_INPUT_TURN_DIRECTION_OFFSET, i; this.TmpVector); this.TmpVector)
+    }
     UpdateAllSkillRotator(t)
     {
-        if (!this.CheckIsLoaded() || !this.Gce) return !1;
+        if (!this.CheckIsLoaded() || !this.Gce || !this.ActorComp) return !1;
         if (this.TagComp.HasTag(504239013)) return !1;
         if (!this.SkillCanRotateInternal) return !1;
-        if (!this.ActorComp.IsMoveAutonomousProxy) return !1;
-        var i = Math.abs(this.SkillRotateSpeedInternal);
+        var i = this.ActorComp.IsMoveAutonomousProxy;
+        e = this.TagComp.HasTag(-670273120);
+        if (!i && !e) return !1;
+        var s = Math.abs(this.SkillRotateSpeedInternal);
         if (this.SkillRotateToTargetInternal)
         {
-            var e = this.GetCurrentSkillRotateDirect();
-            if (e.IsNearlyZero()) return !1;
-            MathUtils_1.MathUtils.LookRotationUpFirst(e; this.ActorComp?.MoveComp?.GravityUp ?? Vector_1.Vector.UpVectorProxy; this.TmpRotator);
-            this.Gce.SmoothCharacterRotation(this.TmpRotator, i, t, !1, "Skill.UpdateAllSkillRotator")
+            var r = this.GetCurrentSkillRotateDirect();
+            if (r.IsNearlyZero()) return !1;
+            e ? (MathUtils_1.MathUtils.LookRotationForwardFirst(r; this.ActorComp?.MoveComp?.GravityUp ?? Vector_1.Vector.UpVectorProxy; this.TmpRotator); this.Gce.UpdateLevitationRotation(this.TmpRotator, s, t, !1, "Skill.UpdateAllSkillRotator", !0, !i)) : (MathUtils_1.MathUtils.LookRotationUpFirst(r; this.ActorComp?.MoveComp?.GravityUp ?? Vector_1.Vector.UpVectorProxy; this.TmpRotator); this.Gce.SmoothCharacterRotation(this.TmpRotator, s, t, !1, "Skill.UpdateAllSkillRotator"))
         }
-        else this.Gce.SmoothCharacterRotation(this.oen(), i, t, !1, "Skill.UpdateAllSkillRotator");
+        else e ? this.Gce.UpdateLevitationRotation(this.ActorComp.InputRotatorProxy, s, t, !1, "Skill.UpdateAllSkillRotator", !0, !i) : (r = this.D_E(this.ActorComp.InputFacingProxy), MathUtils_1.MathUtils.LookRotationUpFirst(r; this.Gce.GravityUp; this.TmpRotator); this.Gce.SmoothCharacterRotation(this.TmpRotator, s, t, !1, "Skill.UpdateAllSkillRotator"));
         return !0
     }
     CheckJumpCanInterrupt()

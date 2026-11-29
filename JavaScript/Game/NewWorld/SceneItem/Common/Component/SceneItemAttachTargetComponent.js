@@ -59,7 +59,7 @@ let SceneItemAttachTargetComponent = SceneItemAttachTargetComponent_1 = class Sc
     }
     static get Dependencies()
     {
-        return [224, 0]
+        return [226, 0]
     }
     OnInitData(t)
     {
@@ -114,7 +114,7 @@ this.EIe?.GetPbDataId()]);
     }
     OnStart()
     {
-        return this.Hte = this.Entity.GetComponent(224);
+        return this.Hte = this.Entity.GetComponent(226);
         this.Hte ? this.WLy() && (this.Gce = this.Entity.GetComponent(146), !this.Gce) ? (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 7, "[SceneItemAttachTargetComponent] Invalid MoveComp", ["PbDataId:";
 this.EIe?.GetPbDataId()]), !1) : !!this.$Ly() || (this.zOc = this.Entity.GetComponent(143), !!this.zOc) || (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 7, "[SceneItemAttachTargetComponent] Invalid DynamicAttachComp", ["PbDataId:";
 this.EIe?.GetPbDataId()]), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 7, "[SceneItemAttachTargetComponent] Invalid ActorComp", ["PbDataId:";

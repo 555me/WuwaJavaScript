@@ -43,7 +43,7 @@ class PerformActionChangeMaterial extends(exports.PerformAction = PerformAction)
     Register(t)
     {
         super.Register(t);
-        t = t.GetComponent(209);
+        t = t.GetComponent(211);
         this.NpcMatController = t.MaterialController
     }
     UnRegister()
@@ -68,12 +68,12 @@ class PerformActionChangeBuffEffect extends PerformAction
         this.Type = 4;
         this.BuffEffectIds = new Array;
         this.CueComp = void 0;
-        this.NLM = new Array
+        this.c8M = new Array
     }
     Register(t)
     {
         super.Register(t);
-        this.CueComp = t.GetComponent(248)
+        this.CueComp = t.GetComponent(250)
     }
     UnRegister()
     {
@@ -85,15 +85,15 @@ class PerformActionChangeBuffEffect extends PerformAction
             for (const o of this.BuffEffectIds)
             {
                 var t = this.CueComp?.AddCue(o) ?? GameplayCueController_1.INVALID_CUE_HANDLE;
-                t !== GameplayCueController_1.INVALID_CUE_HANDLE && t !== GameplayCueController_1.INSTANT_CUE_HANDLE && this.NLM.push(t)
+                t !== GameplayCueController_1.INVALID_CUE_HANDLE && t !== GameplayCueController_1.INSTANT_CUE_HANDLE && this.c8M.push(t)
             }
     }
     End()
     {
         if (this.Entity)
         {
-            for (const t of this.NLM) this.CueComp?.RemoveCueByHandle(t);
-            this.NLM.length = 0
+            for (const t of this.c8M) this.CueComp?.RemoveCueByHandle(t);
+            this.c8M.length = 0
         }
     }
 }

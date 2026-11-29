@@ -59,7 +59,7 @@ this.PossessedPlayerHandle?.KscEntity])
     get PossessedFollowerEnabled()
     {
         var s = this.PossessedFollowerEntity;
-        return !!s && !s.HasDisableKey(2)
+        return !!s && (s = s.HasDisableKey(2), KscLog_1.KscLog.Debug("Common", 85, KscEnv_1.KscEnv.KscWorld, "塔防辅助机是否激活", ["disabled", s]), !s)
     }
     get PossessedFollowerActor()
     {

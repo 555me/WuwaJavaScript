@@ -72,7 +72,7 @@ e.GetName()]); ModelManager_1.ModelManager.ItemInspectModel.OriginItemActor = e)
         t = (0, ItemInspectPointManagerCreator_1.createPointManager)(r.InteractPointsConfig);
         o && t ? ModelManager_1.ModelManager.ItemInspectModel.OriginItemActor?.IsValid() ? ((_ = UE.NewObject(UE.TraceLineElement.StaticClass())).WorldContextObject = GlobalData_1.GlobalData.World; _.bIsSingle = !0, _.AddObjectTypeQuery(QueryTypeDefine_1.KuroObjectTypeQuery.WorldDynamic); n = r.TextUiConfig, ModelManager_1.ModelManager.ItemInspectModel.InitData(n.Type, r.RotateSpeed, o, t, r.ItemInteractFinishEffect, _, a), (o = ModelManager_1.ModelManager.ItemInspectModel.GetViewName()) ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 49, "物品检视玩法开始"), ControllerHolder_1.ControllerHolder.SequenceController.PauseSequence("ItemInspect"), e?.(o), UiManager_1.UiManager.OpenViewByPlot(o, n, () =>
         {
-            ModelManager_1.ModelManager.ItemInspectModel.OriginItemActor && (ModelManager_1.ModelManager.ItemInspectModel.OpenViewReady(); this.GrS())
+            ModelManager_1.ModelManager.ItemInspectModel.OriginItemActor && (ModelManager_1.ModelManager.ItemInspectModel.OpenViewReady(); this.VsS())
         }); this.u0d(() =>
         {
             var e, a;
@@ -84,7 +84,7 @@ e.GetName()]); ModelManager_1.ModelManager.ItemInspectModel.OriginItemActor = e)
                     var e = ModelManager_1.ModelManager.ItemInspectModel.CurItemId;
                     e = (this.sQu(e), SceneInteractionManager_1.SceneInteractionManager.Get().GetSceneInteractionMainActor(e));
                     e?.IsValid() && ModelManager_1.ModelManager.ItemInspectModel.TargetQuat.FromUeQuat(e.K2_GetActorQuaternion());
-                    this.GrS()
+                    this.VsS()
                 })
             }, !0, !1); ModelManager_1.ModelManager.ItemInspectModel.CurItemId = a ?? 0, (t = Transform_1.Transform.Create()).SetLocation(e), (a = ActorSystem_1.ActorSystem.Get(UE.StaticMeshActor.StaticClass(), t.ToUeTransform())).SetActorHiddenInGame(!0); ModelManager_1.ModelManager.ItemInspectModel.DarkStageActor = a, GlobalData_1.GlobalData.IsPlayInEditor && a.SetActorLabel("ItemInspectDarkStage"); this.i0d().finally(() =>
             {
@@ -200,7 +200,7 @@ e.GetName()]); ModelManager_1.ModelManager.ItemInspectModel.OriginItemActor = e)
                     this.hzu();
                     this.ResetRotateInput(), e.ResetDragRuntime(), TimerSystem_1.TimerSystem.Next(() =>
                     {
-                        e.GetPointManager() === n && this.qrS(t)
+                        e.GetPointManager() === n && this.HsS(t)
                     })
                 }
                 else t()
@@ -214,19 +214,19 @@ e.GetName()]); ModelManager_1.ModelManager.ItemInspectModel.OriginItemActor = e)
     static EnterInitialStage(e)
     {
         ModelManager_1.ModelManager.ItemInspectModel.RequestEnterInitialStage(e);
-        this.GrS()
+        this.VsS()
     }
     static IsStageInteractionEnabled()
     {
         var e = ModelManager_1.ModelManager.ItemInspectModel;
         return e.IsInspectReady() && !e.IsStageLifecycleLocked()
     }
-    static GrS()
+    static VsS()
     {
         var e = ModelManager_1.ModelManager.ItemInspectModel;
-        e.IsInspectReady() && e.IsPendingEnterInitialStage() && (e = e.ConsumeEnterInitialStageRequest()) && this.OrS(e)
+        e.IsInspectReady() && e.IsPendingEnterInitialStage() && (e = e.ConsumeEnterInitialStageRequest()) && this.jsS(e)
     }
-    static OrS(e)
+    static jsS(e)
     {
         const a = ModelManager_1.ModelManager.ItemInspectModel;
         t = a.GetPointManager();
@@ -237,7 +237,7 @@ e.GetName()]); ModelManager_1.ModelManager.ItemInspectModel.OriginItemActor = e)
 this.IsCurrentStageDragInteraction()]), e())
         }, !(o = t.GetCurrentStageEnterEffects()) || o.length <= 0 ? r() : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 27, "物品检视，执行阶段开始效果", ["效果数量", o.length]); a.GetEffectCenter().ExecuteEffects(o, !1, 0, r))) : e()
     }
-    static qrS(e)
+    static HsS(e)
     {
         const a = ModelManager_1.ModelManager.ItemInspectModel.GetPointManager();
         if (a)
@@ -245,7 +245,7 @@ this.IsCurrentStageDragInteraction()]), e())
             const r = a.HasNextStage();
             var t = () =>
             {
-                r ? a.AdvanceToNextStage() ? (this.POy(); this.OrS(e)) : e() : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 27, "物品检视，最终阶段结束并完成回正"), e())
+                r ? a.AdvanceToNextStage() ? (this.POy(); this.jsS(e)) : e() : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 27, "物品检视，最终阶段结束并完成回正"), e())
             };
             !r || a.ShouldResetAfterCurrentStageEnd() ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 27, "物品检视，阶段结束开始回正", ["是否最终阶段", !r]); this.ResetItemRotation(t)) : t()
         }
@@ -283,9 +283,9 @@ this.IsCurrentStageDragInteraction()]), e())
     static BeginDragInteraction(e, a)
     {
         var t = ModelManager_1.ModelManager.ItemInspectModel;
-        return !(!this.IsCurrentStageDragInteraction() || t.IsDragging || t.IsDragSnapping || t.IsDragSucceed || !this.DOy() || !this.LfS(e, a)) && this.wfS(e, a)
+        return !(!this.IsCurrentStageDragInteraction() || t.IsDragging || t.IsDragSnapping || t.IsDragSucceed || !this.DOy() || !this.CyS(e, a)) && this.pyS(e, a)
     }
-    static wfS(e, a)
+    static pyS(e, a)
     {
         var t = ModelManager_1.ModelManager.ItemInspectModel;
         r = t.DragItemActor;
@@ -300,7 +300,7 @@ this.IsCurrentStageDragInteraction()]), e())
         t.IsDragging = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 27, "物品检视，开始拖拽", ["目标TagId", t.DragTargetTagId]);
         this.TOy("开始拖拽"), !0
     }
-    static LfS(e, a)
+    static CyS(e, a)
     {
         var t = ModelManager_1.ModelManager.ItemInspectModel;
         r = t.DragItemActor;
@@ -389,7 +389,7 @@ this.IsCurrentStageDragInteraction()]), e())
                         if (!this.DOy()) return;
                         if (this.ROy.FromUeVector(a.DragItemActor.D_K2_GetActorLocation()), !UE.GameplayStatics.D_ProjectWorldToScreen(r; this.ROy.ToUeVector(); this.kOy)) return;
                         var o = (0, puerts_1.$unref)(this.kOy);
-                        if (this.wfS(o.X, o.Y), !a.IsDragging) return
+                        if (this.pyS(o.X, o.Y), !a.IsDragging) return
                     }
                     r.GetViewportSize(this.GOy; this.qOy);
                     var o = (0, puerts_1.$unref)(this.GOy);
@@ -403,7 +403,7 @@ this.IsCurrentStageDragInteraction()]), e())
             }
         }
     }
-    static FrS(e)
+    static $sS(e)
     {
         var a;
         t = ModelManager_1.ModelManager.ItemInspectModel;
@@ -460,7 +460,7 @@ this.IsCurrentStageDragInteraction()]), e())
     static UpdateItemInspect(e)
     {
         var a;
-        !ModelManager_1.ModelManager.ItemInspectModel.IsInspectReady() || (a = ModelManager_1.ModelManager.ItemInspectModel.CurItemId) <= 0 || (GlobalData_1.GlobalData.IsPlayInEditor && ModelManager_1.ModelManager.ItemInspectModel.OpenRangeDebug && this.RSd(), ModelManager_1.ModelManager.ItemInspectModel.FocusRotating ? (this.XEC(a, e); this.sQu(a)) : ModelManager_1.ModelManager.ItemInspectModel.ResettingItem ? (this.JWc(a, e); this.sQu(a)) : ModelManager_1.ModelManager.ItemInspectModel.IsStageLifecycleLocked() ? this.hzu() : this.IsCurrentStageDragInteraction() ? ModelManager_1.ModelManager.ItemInspectModel.IsDragSnapping ? this.WOy(e) : (this.BOy(e); this.FrS(e)) : this.aQu(a, e) && this.sQu(a))
+        !ModelManager_1.ModelManager.ItemInspectModel.IsInspectReady() || (a = ModelManager_1.ModelManager.ItemInspectModel.CurItemId) <= 0 || (GlobalData_1.GlobalData.IsPlayInEditor && ModelManager_1.ModelManager.ItemInspectModel.OpenRangeDebug && this.RSd(), ModelManager_1.ModelManager.ItemInspectModel.FocusRotating ? (this.XEC(a, e); this.sQu(a)) : ModelManager_1.ModelManager.ItemInspectModel.ResettingItem ? (this.JWc(a, e); this.sQu(a)) : ModelManager_1.ModelManager.ItemInspectModel.IsStageLifecycleLocked() ? this.hzu() : this.IsCurrentStageDragInteraction() ? ModelManager_1.ModelManager.ItemInspectModel.IsDragSnapping ? this.WOy(e) : (this.BOy(e); this.$sS(e)) : this.aQu(a, e) && this.sQu(a))
     }
     static RSd()
     {

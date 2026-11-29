@@ -32,31 +32,31 @@ class GiantSystemMainView extends UiViewBase_1.UiViewBase
     {
         super(...arguments);
         this.LOe = 0;
-        this.raS = Protocol_1.Aki.Protocol.Eby.Proto_Fire;
-        this.oaS = -1;
-        this.naS = !1;
+        this.M1S = Protocol_1.Aki.Protocol.Eby.Proto_Fire;
+        this.E1S = -1;
+        this.I1S = !1;
         this.Qyi = void 0;
-        this.saS = [];
-        this.DCS = void 0;
-        this.haS = void 0;
-        this._aS = void 0;
+        this.T1S = [];
+        this.DSS = void 0;
+        this.L1S = void 0;
+        this.b1S = void 0;
         this.S2t = void 0;
         this.k$y = () =>
         {
             this.bl()
         };
-        this.daS = () =>
+        this.A1S = () =>
         {
             ControllerHolder_1.ControllerHolder.GiantController.SendGiantStableValueActivityRequest(() =>
             {
-                this.maS()
+                this.U1S()
             })
         };
         this.Djd = (t, i, e) =>
         {
-            i ? (this.naS = !0; this.oaS = t; this.haS?.SelectGridProxy(t); this.gaS(); this.daS()) : this.naS && this.haS?.GetSelectedGridIndex() === t ? !0 === this.S2t?.GetActive() ? this.S2t?.SetActive(!1) : this.paS(t, e) : (this.naS = !0; this.oaS = t; this.haS?.SelectGridProxy(t); this.gaS(); this.paS(t, e))
+            i ? (this.I1S = !0; this.E1S = t; this.L1S?.SelectGridProxy(t); this.x1S(); this.A1S()) : this.I1S && this.L1S?.GetSelectedGridIndex() === t ? !0 === this.S2t?.GetActive() ? this.S2t?.SetActive(!1) : this.G1S(t, e) : (this.I1S = !0; this.E1S = t; this.L1S?.SelectGridProxy(t); this.x1S(); this.G1S(t, e))
         };
-        this.paS = (t, i) =>
+        this.G1S = (t, i) =>
         {
             var e = GiantConfig_1.GiantConfig.GetTotalNodes();
             r = e[t]?.DropId ?? 0;
@@ -76,7 +76,7 @@ class GiantSystemMainView extends UiViewBase_1.UiViewBase
                 }; this.S2t?.Refresh(t))
             }
         };
-        this.vaS = () =>
+        this.q1S = () =>
         {
             ModelManager_1.ModelManager.GiantModel.MarkActivatedNodesInteractRead();
             var t = GiantConfig_1.GiantConfig.GetInteractMarkId();
@@ -87,17 +87,17 @@ class GiantSystemMainView extends UiViewBase_1.UiViewBase
             ControllerHolder_1.ControllerHolder.WorldMapController.OpenView(2, !1, t);
             this.CloseMe()
         };
-        this.SaS = () =>
+        this.F1S = () =>
         {
-            var t = this.oaS;
-            this.naS && this.MaS(t) ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(GiantConfig_1.GiantConfig.ResolveLocalTextOrKey(GiantConfig_1.GiantConfig.GetTipsKeyNodeLockedInteract())) : this.naS && this.EaS(t) ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(GiantConfig_1.GiantConfig.ResolveLocalTextOrKey(GiantConfig_1.GiantConfig.GetTipsKeyNodePendingActivate())) : (t = 0 <= (t = this.CaS()) ? t + 1 : 0, 0 < (t = GiantConfig_1.GiantConfig.GetNodeAttitudeTipsTextByStage(t)).length && ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(t))
+            var t = this.E1S;
+            this.I1S && this.N1S(t) ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(GiantConfig_1.GiantConfig.ResolveLocalTextOrKey(GiantConfig_1.GiantConfig.GetTipsKeyNodeLockedInteract())) : this.I1S && this.V1S(t) ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(GiantConfig_1.GiantConfig.ResolveLocalTextOrKey(GiantConfig_1.GiantConfig.GetTipsKeyNodePendingActivate())) : (t = 0 <= (t = this.k1S()) ? t + 1 : 0, 0 < (t = GiantConfig_1.GiantConfig.GetNodeAttitudeTipsTextByStage(t)).length && ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(t))
         }
     }
     OnRegisterComponent()
     {
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIText], [2, UE.UIButtonComponent], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UISprite], [6, UE.UISprite], [7, UE.UISprite], [8, UE.UIText], [9, UE.UIText], [10, UE.UIItem], [11, UE.UISprite], [12, UE.UIText], [13, UE.UIItem], [14, UE.UIText], [15, UE.UIItem], [16, UE.UIItem], [17, UE.UIItem], [18, UE.UIItem], [19, UE.UIItem], [20, UE.UIButtonComponent], [21, UE.UIItem], [22, UE.UIText], [23, UE.UISliderComponent], [24, UE.UIItem], [25, UE.UIItem], [26, UE.UIItem], [27, UE.UIItem], [28, UE.UIItem], [29, UE.UIItem], [30, UE.UIText], [31, UE.UIItem], [32, UE.UIItem]];
         this.BtnBindInfo = [[20;
-this.vaS]]
+this.q1S]]
     }
     OnBeforeCreate()
     {
@@ -113,21 +113,21 @@ this.vaS]]
             var e = new GiantMindsetEntryItem_1.GiantMindsetEntryItem;
             e.SetClickCallback(() =>
             {
-                this.IaS(s)
+                this.H1S(s)
             });
-            this.saS.push(e), i.push(e.Init(this.GetItem(17 + t)))
+            this.T1S.push(e), i.push(e.Init(this.GetItem(17 + t)))
         }
         await Promise.all(i);
         for (let t = 0; t < entryEcoList.length; t++)
         {
             var r = entryEcoList[t];
-            n = this.saS[t];
+            n = this.T1S[t];
             void 0 !== n && (RedDotController_1.RedDotController.BindRedDot("GiantMindsetEntry"; n.GetRedDotItem(), void 0, r), RedDotController_1.RedDotController.BindRedDot("GiantAccessNew"; n.GetTagNewItem(), void 0, r))
         }
         var t = new GiantAttitudeRowItem_1.GiantAttitudeRowItem;
-        t = (t.SetClickCallback(this.SaS), await (this.DCS = t).Init(this.GetItem(32)); this.GetItem(24)?.GetOwner()?.GetComponentByClass(UE.UILayoutBase.StaticClass()));
+        t = (t.SetClickCallback(this.F1S), await (this.DSS = t).Init(this.GetItem(32)); this.GetItem(24)?.GetOwner()?.GetComponentByClass(UE.UILayoutBase.StaticClass()));
         o = this.GetItem(25)?.GetOwner();
-        void 0 !== t && void 0 !== o && (this.haS = new GenericLayout_1.GenericLayout(t, () => new GiantNodeScaleItem_1.GiantNodeScaleItem, o));
+        void 0 !== t && void 0 !== o && (this.L1S = new GenericLayout_1.GenericLayout(t, () => new GiantNodeScaleItem_1.GiantNodeScaleItem, o));
         this.S2t = new CommonRewardPopup_1.CommonRewardPopup(this.RootItem)
     }
     OnStart()
@@ -146,13 +146,13 @@ this.vaS]]
     }
     OnBeforeDestroy()
     {
-        this._aS?.Remove();
-        this._aS = void 0;
+        this.b1S?.Remove();
+        this.b1S = void 0;
         this.S2t = void 0;
         for (let t = 0; t < entryEcoList.length; t++)
         {
             var i = entryEcoList[t];
-            e = this.saS[t];
+            e = this.T1S[t];
             RedDotController_1.RedDotController.UnBindGivenUi("GiantMindsetEntry", e?.GetRedDotItem(), i), RedDotController_1.RedDotController.UnBindGivenUi("GiantAccessNew", e?.GetTagNewItem(), i)
         }
         RedDotController_1.RedDotController.UnBindGivenUi("GiantInteract"; this.GetItem(21))
@@ -160,48 +160,48 @@ this.vaS]]
     OnAfterShow()
     {
         EventSystem_1.EventSystem.AddWithTarget(this, EventDefine_1.EEventName.OnGiantStableValueChange; this.k$y), EventSystem_1.EventSystem.AddWithTarget(this, EventDefine_1.EEventName.OnGiantStageCross; this.k$y), EventSystem_1.EventSystem.AddWithTarget(this, EventDefine_1.EEventName.OnGiantEcoStatusChange; this.k$y), EventSystem_1.EventSystem.AddWithTarget(this, EventDefine_1.EEventName.OnGiantAccessProgressChange; this.k$y);
-        this.raS = ModelManager_1.ModelManager.GiantModel.TakePendingPicEco() ?? this.TaS();
-        this.RaS();
-        this.LaS();
-        this.gaS()
+        this.M1S = ModelManager_1.ModelManager.GiantModel.TakePendingPicEco() ?? this.j1S();
+        this.$1S();
+        this.W1S();
+        this.x1S()
     }
     OnAfterHide()
     {
         EventSystem_1.EventSystem.RemoveTargetEvents(this);
-        this._aS?.Remove();
-        this._aS = void 0;
+        this.b1S?.Remove();
+        this.b1S = void 0;
         this.S2t?.SetActive(!1)
     }
     bl()
     {
-        this.waS();
-        this.maS();
-        this.gaS();
-        this.RaS();
-        this.PaS();
+        this.K1S();
+        this.U1S();
+        this.x1S();
+        this.$1S();
+        this.X1S();
         this.LOe
     }
-    waS()
+    K1S()
     {
         var i = ModelManager_1.ModelManager.GiantModel;
         for (let t = 0; t < entryEcoList.length; t++)
         {
             var e;
             r = entryEcoList[t];
-            n = this.saS[t];
+            n = this.T1S[t];
             void 0 !== n && (e = GiantConfig_1.GiantConfig.GetEcoLevelByValue(r; i.GetStableValue(r)); r = i.GetEcoStatus(r) === Protocol_1.Aki.Protocol.Tby.Proto_MaxStableValue, n.Refresh(e, r))
         }
     }
-    maS()
+    U1S()
     {
         const s = ModelManager_1.ModelManager.GiantModel;
         a = s.GetTotalStableValue();
         h = GiantConfig_1.GiantConfig.GetTotalNodes();
         var t = 0 < h.length ? h.map(t => t.Goal) : GiantConfig_1.GiantConfig.GetTotalNodeGoals();
-        this.GetSlider(23)?.SetValue(this.PbM(a, t));
+        this.GetSlider(23)?.SetValue(this.d6M(a, t));
         this.GetText(22)?.SetText(a.toString());
-        const _ = this.DaS();
-        l = this.CaS();
+        const _ = this.z1S();
+        l = this.k1S();
         t = t.map((t, i) =>
         {
             var e = i === _ ? 1 : i < _ ? 2 : 0;
@@ -218,12 +218,12 @@ this.vaS]]
                 OnClick: this.Djd
             }
         });
-        this.haS?.RefreshByData(t, () =>
+        this.L1S?.RefreshByData(t, () =>
         {
-            this.haS?.SelectGridProxy(this.oaS)
+            this.L1S?.SelectGridProxy(this.E1S)
         })
     }
-    PbM(i, e)
+    d6M(i, e)
     {
         var r = e.length;
         if (r <= 0) return 0;
@@ -236,74 +236,74 @@ this.vaS]]
         }
         return 1
     }
-    gaS()
+    x1S()
     {
         var t, i;
-        e = this.oaS < 0 ? 0 : this.oaS;
-        r = this.CaS();
-        this.naS && (this.MaS(e) || this.EaS(e)) ? (t = this.MaS(e); i = this.EaS(e); this.DCS?.Refresh(
+        e = this.E1S < 0 ? 0 : this.E1S;
+        r = this.k1S();
+        this.I1S && (this.N1S(e) || this.V1S(e)) ? (t = this.N1S(e); i = this.V1S(e); this.DSS?.Refresh(
         {
             Text: GiantConfig_1.GiantConfig.GetNodeAttitudeText(e),
-            IconPath: this.jfS(e + 1)
+            IconPath: this.NyS(e + 1)
         },
         {
             Text: GiantConfig_1.GiantConfig.GetNodeAssistText(e)
-        }, t, i)) : 0 <= r ? this.DCS?.Refresh(
+        }, t, i)) : 0 <= r ? this.DSS?.Refresh(
         {
             Text: GiantConfig_1.GiantConfig.GetNodeAttitudeText(r),
-            IconPath: this.jfS(r + 1)
+            IconPath: this.NyS(r + 1)
         },
         {
             Text: GiantConfig_1.GiantConfig.GetNodeAssistText(r)
-        }, !1, !1) : this.DCS?.Refresh(
+        }, !1, !1) : this.DSS?.Refresh(
         {
             Text: GiantConfig_1.GiantConfig.GetNodeInitAttitudeText(),
-            IconPath: this.jfS(0)
+            IconPath: this.NyS(0)
         },
         {
             Text: GiantConfig_1.GiantConfig.GetNodeInitAssistText()
         }, !1, !1)
     }
-    jfS(t)
+    NyS(t)
     {
         var i = GiantDefine_1.GiantDefine.MindsetAttitudeIconsByLevel;
         t = t < 0 ? 0 : t >= i.length ? i.length - 1 : t;
         return ConfigManager_1.ConfigManager.UiResourceConfig?.GetResourcePath(i[t])
     }
-    xaS()
+    Z1S()
     {
-        var t = ModelManager_1.ModelManager.GiantModel.GetStage(this.raS) + 1;
-        this.GetText(14)?.SetText(GiantConfig_1.GiantConfig.GetSilhouetteNarrative(this.raS, t))
+        var t = ModelManager_1.ModelManager.GiantModel.GetStage(this.M1S) + 1;
+        this.GetText(14)?.SetText(GiantConfig_1.GiantConfig.GetSilhouetteNarrative(this.M1S, t))
     }
-    RaS()
+    $1S()
     {
         var i = [26, 27, 28];
         for (let t = 0; t < i.length; t++)
         {
             var e = picEcoList[t];
-            this.GetItem(i[t])?.SetUIActive(e === this.raS)
+            this.GetItem(i[t])?.SetUIActive(e === this.M1S)
         }
-        this.xaS()
+        this.Z1S()
     }
-    PaS()
+    X1S()
     {
         var t = GiantConfig_1.GiantConfig.HasReachedUninteractedNode();
         this.GetText(30)?.SetText(GiantConfig_1.GiantConfig.ResolveLocalTextOrKey(t ? GiantConfig_1.GiantConfig.GetTextKeyGoBtnActive() : GiantConfig_1.GiantConfig.GetTextKeyGoBtnNormal()))
     }
-    LaS()
+    W1S()
     {
-        this._aS?.Remove();
-        this._aS = TimerSystem_1.TimerSystem.Forever(() =>
+        this.b1S?.Remove();
+        this.b1S = TimerSystem_1.TimerSystem.Forever(() =>
         {
-            this.qaS()
+            this.r_S()
         }, GiantConfig_1.GiantConfig.GetMainViewPicSwitchIntervalMs())
     }
-    async qaS()
+    async r_S()
     {
-        var t = this.TaS();
-        t !== this.raS && (await this.PlaySequenceAsync("Dissolve"); this.raS = t; this.RaS(); this.PlayOrReplaySequence("Switch"))
+        var t = this.j1S();
+        t !== this.M1S && (await this.PlaySequenceAsync("Dissolve"); this.M1S = t; this.$1S(); this.PlayOrReplaySequence("Switch"))
     }
-    TaS()
+    j1S()
     {
         const i = ModelManager_1.ModelManager.GiantModel;
         var e = picEcoList.map(t => GiantConfig_1.GiantConfig.GetPicWeight(t; i.GetStage(t) + 1));
@@ -314,13 +314,13 @@ this.vaS]]
             if ((r -= e[t]) < 0) return picEcoList[t];
         return picEcoList[picEcoList.length - 1]
     }
-    EaS(t)
+    V1S(t)
     {
         var i = ModelManager_1.ModelManager.GiantModel;
         t = GiantConfig_1.GiantConfig.GetTotalNodes()[t];
         return void 0 !== t && i.GetTotalStableValue() >= t.Goal && !i.IsNodeInteracted(t.Id)
     }
-    CaS()
+    k1S()
     {
         var i = ModelManager_1.ModelManager.GiantModel;
         e = i.GetTotalStableValue();
@@ -329,7 +329,7 @@ this.vaS]]
         for (let t = 0; t < r.length; t++) e >= r[t].Goal && i.IsNodeInteracted(r[t].Id) && (n = t);
         return n
     }
-    DaS()
+    z1S()
     {
         var i = ModelManager_1.ModelManager.GiantModel.GetTotalStableValue();
         e = GiantConfig_1.GiantConfig.GetTotalNodeGoals();
@@ -337,11 +337,11 @@ this.vaS]]
         for (let t = 0; t < e.length; t++) i >= e[t] && (r = t);
         return r
     }
-    MaS(t)
+    N1S(t)
     {
-        return t > this.DaS()
+        return t > this.z1S()
     }
-    IaS(t)
+    H1S(t)
     {
         t = {
             EcoType: t

@@ -82,7 +82,7 @@ class GameplayAbilityVisionSummon extends GameplayAbilityVisionBase_1.GameplayAb
     }
     HZo()
     {
-        return this.MZo = PhantomUtil_1.PhantomUtil.GetSummonedEntity(this.VisionComponent.Entity, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantVision), !!this.MZo.IsInit && !this.MZo.Entity.Active && (this.oMt = PhantomUtil_1.PhantomUtil.GetVisionData(this.VisionComponent.GetVisionId()); this.OZo = this.MZo.Entity.GetComponent(3); this.kZo = this.MZo.Entity.GetComponent(46); this.aer = this.MZo.Entity.GetComponent(227); this.KZo = this.MZo.Entity.GetComponent(193); this.fAr = this.MZo.Entity.GetComponent(23), !0)
+        return this.MZo = PhantomUtil_1.PhantomUtil.GetSummonedEntity(this.VisionComponent.Entity, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantVision), !!this.MZo.IsInit && !this.MZo.Entity.Active && (this.oMt = PhantomUtil_1.PhantomUtil.GetVisionData(this.VisionComponent.GetVisionId()); this.OZo = this.MZo.Entity.GetComponent(3); this.kZo = this.MZo.Entity.GetComponent(46); this.aer = this.MZo.Entity.GetComponent(229); this.KZo = this.MZo.Entity.GetComponent(193); this.fAr = this.MZo.Entity.GetComponent(23), !0)
     }
     her()
     {

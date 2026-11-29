@@ -22,14 +22,14 @@ class PhotoFilterPointItem extends UiPanelBase_1.UiPanelBase
     {
         super(...arguments);
         this.yil = void 0;
-        this.WTM = !1;
+        this.sNM = !1;
         this.vWi = (t, e) =>
         {
-            this.KTM() && this.yil?.OnInputUiMoveForward?.(t, e)
+            this.aNM() && this.yil?.OnInputUiMoveForward?.(t, e)
         };
         this.MWi = (t, e) =>
         {
-            this.KTM() && this.yil?.OnInputUiMoveRight?.(t, e)
+            this.aNM() && this.yil?.OnInputUiMoveRight?.(t, e)
         };
         this.jtu = () =>
         {
@@ -81,19 +81,19 @@ this.jtu]]
     }
     OnBeforeDestroy()
     {
-        this.QTM()
+        this.hNM()
     }
-    QTM()
+    hNM()
     {
         InputDistributeController_1.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.UiMoveForward; this.vWi), InputDistributeController_1.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.UiMoveRight; this.MWi)
     }
-    KTM()
+    aNM()
     {
-        return !!this.WTM && "GroupFilter" === ControllerHolder_1.ControllerHolder.UiNavigationNewController.GetCurrentNavigationFocusListener()?.GetNavigationGroup()?.GroupName
+        return !!this.sNM && "GroupFilter" === ControllerHolder_1.ControllerHolder.UiNavigationNewController.GetCurrentNavigationFocusListener()?.GetNavigationGroup()?.GroupName
     }
     SetPointSubTabActive(t)
     {
-        this.WTM = t
+        this.sNM = t
     }
     RefreshTitle()
     {

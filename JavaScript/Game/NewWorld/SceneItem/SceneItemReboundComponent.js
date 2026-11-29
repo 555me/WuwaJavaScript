@@ -62,8 +62,8 @@ let SceneItemReboundComponent = SceneItemReboundComponent_1 = class SceneItemReb
     }
     OnStart()
     {
-        return this.Hte = this.Entity.GetComponent(224);
-        this.Lie = this.Entity.GetComponent(218);
+        return this.Hte = this.Entity.GetComponent(226);
+        this.Lie = this.Entity.GetComponent(220);
         this.Ovn = Vector_1.Vector.Create();
         this.kvn = Vector_1.Vector.Create();
         this.u9r = Vector_1.Vector.Create();
@@ -92,7 +92,7 @@ let SceneItemReboundComponent = SceneItemReboundComponent_1 = class SceneItemReb
     p9r()
     {
         this.l9r || (this.l9r = UE.NewObject(UE.TraceSphereElement.StaticClass()); this.l9r.bIsSingle = !1; this.l9r.bIgnoreSelf = !0; this.l9r.Radius = 75; this.l9r.SetTraceTypeQuery(QueryTypeDefine_1.KuroTraceTypeQuery.Visible));
-        this.l9r.WorldContextObject = this.Entity.GetComponent(224)?.Owner
+        this.l9r.WorldContextObject = this.Entity.GetComponent(226)?.Owner
     }
     CalculateReflectDir(t, e; i = void 0; s = !0)
     {

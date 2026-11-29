@@ -23,11 +23,11 @@ class SyncSplineMoveController extends ControllerBase_1.ControllerBase
 {
     static OnInit()
     {
-        return Net_1.Net.Register(17431; this.OnMoveSplineStatusNotify), !0
+        return Net_1.Net.Register(19802; this.OnMoveSplineStatusNotify), !0
     }
     static OnClear()
     {
-        return Net_1.Net.UnRegister(17431), !0
+        return Net_1.Net.UnRegister(19802), !0
     }
     static RecvSyncSplineMoveStatus(e, o)
     {
@@ -71,7 +71,7 @@ class SyncSplineMoveController extends ControllerBase_1.ControllerBase
         l.wAc.AAc = Protocol_1.Aki.Protocol.Gks.create();
         l.wAc.AAc.X = n.X;
         l.wAc.AAc.Y = n.Y;
-        l.wAc.AAc.Z = n.Z, r && (l.wAc.hXu = Protocol_1.Aki.Protocol.D2s.create(); l.wAc.hXu.Roll = r.Roll; l.wAc.hXu.Pitch = r.Pitch; l.wAc.hXu.Yaw = r.Yaw), Net_1.Net.Call(28835, l; e =>
+        l.wAc.AAc.Z = n.Z, r && (l.wAc.hXu = Protocol_1.Aki.Protocol.D2s.create(); l.wAc.hXu.Roll = r.Roll; l.wAc.hXu.Pitch = r.Pitch; l.wAc.hXu.Yaw = r.Yaw), Net_1.Net.Call(26731, l; e =>
         {
             e && e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs || Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 40, "[SyncSplineMoveController.SendSyncSceneItemSplineMoveRunning] 发送同步场景物件样条移动运行中信息: 失败", ["CreatureDataId", o], ["SplineId", t], ["ErrorCode", e?.Q4n])
         })
@@ -88,7 +88,7 @@ class SyncSplineMoveController extends ControllerBase_1.ControllerBase
         S.wAc.AAc = Protocol_1.Aki.Protocol.Gks.create();
         S.wAc.AAc.X = n.X;
         S.wAc.AAc.Y = n.Y;
-        S.wAc.AAc.Z = n.Z, r && (S.wAc.hXu = Protocol_1.Aki.Protocol.D2s.create(); S.wAc.hXu.Roll = r.Roll; S.wAc.hXu.Pitch = r.Pitch; S.wAc.hXu.Yaw = r.Yaw), Net_1.Net.Call(28835, S; e =>
+        S.wAc.AAc.Z = n.Z, r && (S.wAc.hXu = Protocol_1.Aki.Protocol.D2s.create(); S.wAc.hXu.Roll = r.Roll; S.wAc.hXu.Pitch = r.Pitch; S.wAc.hXu.Yaw = r.Yaw), Net_1.Net.Call(26731, S; e =>
         {
             e && e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs || Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 40, "[SyncSplineMoveController.SendSyncSceneItemSplineMoveEnd] 发送同步场景物件样条移动中断/结束信息: 失败", ["CreatureDataId", o], ["SplineId", t], ["ErrorCode", e?.Q4n])
         })
@@ -106,7 +106,7 @@ class SyncSplineMoveController extends ControllerBase_1.ControllerBase
         l.wAc.AAc = Protocol_1.Aki.Protocol.Gks.create();
         l.wAc.AAc.X = n.X;
         l.wAc.AAc.Y = n.Y;
-        l.wAc.AAc.Z = n.Z, r && (l.wAc.hXu = Protocol_1.Aki.Protocol.D2s.create(); l.wAc.hXu.Roll = r.Roll; l.wAc.hXu.Pitch = r.Pitch; l.wAc.hXu.Yaw = r.Yaw), Net_1.Net.Call(28835, l; e =>
+        l.wAc.AAc.Z = n.Z, r && (l.wAc.hXu = Protocol_1.Aki.Protocol.D2s.create(); l.wAc.hXu.Roll = r.Roll; l.wAc.hXu.Pitch = r.Pitch; l.wAc.hXu.Yaw = r.Yaw), Net_1.Net.Call(26731, l; e =>
         {
             e && e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs || Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 40, "[SyncSplineMoveController.SendSyncSceneItemSplineMoveSwitch] 发送同步场景物件样条移动切换样条信息: 失败", ["CreatureDataId", o], ["NewSplineId", t], ["ErrorCode", e?.Q4n])
         })
@@ -127,13 +127,13 @@ class SyncSplineMoveController extends ControllerBase_1.ControllerBase
     {
         var n;
         r = e.GetComponent(0);
-        r ? (r = r.GetCreatureDataId(), (n = Protocol_1.Aki.Protocol.gAc.create()).F4n = MathUtils_1.MathUtils.NumberToLong(r); n.dTs = o; n.LAc = t, Net_1.Net.Call(28704, n, () =>
+        r ? (r = r.GetCreatureDataId(), (n = Protocol_1.Aki.Protocol.gAc.create()).F4n = MathUtils_1.MathUtils.NumberToLong(r); n.dTs = o; n.LAc = t, Net_1.Net.Call(23489, n, () =>
         {})) : Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 51, "[SyncSplineMoveController.MoveSplineStatusNotify] 结束时无法获取对应实体CreatureData", ["EntityId", e.Id], ["SplineId", o], ["IsInterrupt", t])
     }
     static SyncVehicleMoveAlongPath(o, t)
     {
         var e;
-        n = o.GetComponent(259);
+        n = o.GetComponent(261);
         n && ((e = n.GetMovingSplineId()) && e !== t && n.StopMove(), n.MoveAlongPath(
         {
             SplineId: t,
@@ -146,7 +146,7 @@ class SyncSplineMoveController extends ControllerBase_1.ControllerBase
     }
     static SyncVehicleStopMove(e)
     {
-        e = e.GetComponent(259);
+        e = e.GetComponent(261);
         e && e.StopMove()
     }
 }

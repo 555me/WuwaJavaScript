@@ -50,7 +50,7 @@ class AnimNotifyStateGhost extends TsAnimNotifyStateBase_1.default
         f.UseBaseColorTex = this.UseBaseColorTex;
         f.SourceObject = i;
         f = EffectSystem_1.EffectSystem.SpawnEffect(i, new UE.TransformDouble(new UE.Rotator, i.D_K2_GetActorLocation(), new UE.VectorDouble(1, 1, 1)), r, "[AnimNotifyStateGhost.K2_NotifyBegin]", f, 0);
-        return i instanceof TsBaseCharacter_1.default && (i = i.CharacterActorComponent?.Entity?.GetComponent(329))?.Valid && i.AddEffect(f), f && EffectSystem_1.EffectSystem.IsValid(f) && (EffectSystem_1.EffectSystem.SetEffectNotRecord(f, !0); this.EffectHandleMap.set(t, f)), !1
+        return i instanceof TsBaseCharacter_1.default && (i = i.CharacterActorComponent?.Entity?.GetComponent(331))?.Valid && i.AddEffect(f), f && EffectSystem_1.EffectSystem.IsValid(f) && (EffectSystem_1.EffectSystem.SetEffectNotRecord(f, !0); this.EffectHandleMap.set(t, f)), !1
     }
     K2_NotifyEnd(t, e)
     {

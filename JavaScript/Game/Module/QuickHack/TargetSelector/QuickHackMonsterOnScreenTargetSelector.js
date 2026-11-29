@@ -16,7 +16,7 @@ class QuickHackMonsterOnScreenTargetSelector extends QuickHackBaseOnScreenTarget
     CheckEntityValid(e)
     {
         var t;
-        return !!e.IsInit && !(t = (e = e.Entity).GetComponent(0)).GetRemoveState() && !(!e.Active || e.GetComponent(227)?.HasTag(1659230325) || 2 !== CampUtils_1.CampUtils.GetCampRelationship(t.GetEntityCamp(), 0) || e.GetComponent(17)?.IsDead() || !e.GetComponent(1))
+        return !!e.IsInit && !(t = (e = e.Entity).GetComponent(0)).GetRemoveState() && !(!e.Active || e.GetComponent(229)?.HasTag(1659230325) || 2 !== CampUtils_1.CampUtils.GetCampRelationship(t.GetEntityCamp(), 0) || e.GetComponent(17)?.IsDead() || !e.GetComponent(1))
     }
     CheckEntityRendered(e)
     {

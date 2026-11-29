@@ -69,7 +69,7 @@ class PerformanceGmController
         {
             var t;
             o = r[e];
-            o.Entity.GetComponent(3)?.Owner !== Global_1.Global.BaseCharacter && (o = o.Entity.GetComponent(0).GetCreatureDataId(), (t = new Protocol_1.Aki.Protocol.Gzn).VVn = 0; t.P8n = "@GmRemoveMonster " + o, Net_1.Net.Call(28634, t, () =>
+            o.Entity.GetComponent(3)?.Owner !== Global_1.Global.BaseCharacter && (o = o.Entity.GetComponent(0).GetCreatureDataId(), (t = new Protocol_1.Aki.Protocol.Gzn).VVn = 0; t.P8n = "@GmRemoveMonster " + o, Net_1.Net.Call(25459, t, () =>
             {}))
         }
         return !0

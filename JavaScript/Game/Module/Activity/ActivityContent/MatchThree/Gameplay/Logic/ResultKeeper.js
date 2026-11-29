@@ -9,21 +9,21 @@ class ResultKeeper
     constructor()
     {
         this.Score = 0;
-        this.InM = new Map
+        this.wpM = new Map
     }
     ClearedCountOf(e)
     {
-        return this.InM.get(e) ?? 0
+        return this.wpM.get(e) ?? 0
     }
     OnSequencesSolved(e)
     {
         this.Score += e.SegmentScore;
-        for (const s of e.ClearedThisSegment) this.InM.set(s, (this.InM.get(s) ?? 0) + 1)
+        for (const s of e.ClearedThisSegment) this.wpM.set(s, (this.wpM.get(s) ?? 0) + 1)
     }
     Reset()
     {
         this.Score = 0;
-        this.InM.clear()
+        this.wpM.clear()
     }
 }
 exports.ResultKeeper = ResultKeeper;

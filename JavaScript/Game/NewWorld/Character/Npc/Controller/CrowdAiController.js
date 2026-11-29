@@ -164,7 +164,7 @@ class CrowdAiController extends ControllerBase_1.ControllerBase
     }
     static SpawnCrowdAiBoid(t, i; s = !0)
     {
-        return this.IsCrowdAiEnable && !(t >= this.BoidActorSystemPool.length) && (t = this.BoidActorSystemPool[t].SpawnBoidActor(i.ToUeTransformOld(), s) ?? 0) ? (this.CrowdAiBoidIdSet.add(t), Global_1.Global.BaseCharacter?.IsValid() && (s = (((i = Global_1.Global.BaseCharacter.CharacterActorComponent)?.Entity.GetComponent(353))?.BoidComponent)?.BoidId ?? 0) && (this.CurPlayerEntityId = i.Entity.Id; this.CrowdAiSubsystem?.SetWatchingBoidAndJoinGroup(t, s)), t) : 0
+        return this.IsCrowdAiEnable && !(t >= this.BoidActorSystemPool.length) && (t = this.BoidActorSystemPool[t].SpawnBoidActor(i.ToUeTransformOld(), s) ?? 0) ? (this.CrowdAiBoidIdSet.add(t), Global_1.Global.BaseCharacter?.IsValid() && (s = (((i = Global_1.Global.BaseCharacter.CharacterActorComponent)?.Entity.GetComponent(355))?.BoidComponent)?.BoidId ?? 0) && (this.CurPlayerEntityId = i.Entity.Id; this.CrowdAiSubsystem?.SetWatchingBoidAndJoinGroup(t, s)), t) : 0
     }
     static GetRandomExistBoidId()
     {
@@ -263,7 +263,7 @@ CrowdAiController.OnChangeRole = (t, i) =>
 {
     if (_a.IsCrowdAiEnable && _a.CrowdAiBoidIdSet.size)
     {
-        var s = (t.Entity?.GetComponent(353))?.BoidComponent;
+        var s = (t.Entity?.GetComponent(355))?.BoidComponent;
         if (s)
         {
             Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 51, "[KuroCrowdAi] 切换玩家实体，更换跟随对象", ["oldEntityId", i?.Id], ["newEntityId", t.Id]);

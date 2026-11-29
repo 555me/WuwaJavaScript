@@ -75,7 +75,7 @@ this.OPt.TargetVehicle.Type]);
     {
         if (Global_1.Global.BaseCharacter)
         {
-            var e = Global_1.Global.BaseCharacter.CharacterActorComponent.Entity.GetComponent(252)?.VehicleEntity;
+            var e = Global_1.Global.BaseCharacter.CharacterActorComponent.Entity.GetComponent(254)?.VehicleEntity;
             if (e) return e;
             Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelEvent", 51, "获取玩家载具失败，玩家当前表现上并未乘坐载具")
         }

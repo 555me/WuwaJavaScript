@@ -44,7 +44,8 @@ visionTypes = (exports.visionTriggerTag = -579527112,
     3: GameplayAbilityVisionControl_1.GameplayAbilityVisionControl,
     4: GameplayAbilityVisionPresent_1.GameplayAbilityVisionPresent,
     5: GameplayAbilityVisionBossRush_1.GameplayAbilityVisionBossRush,
-    6: GameplayAbilityVisionShowNew_1.GameplayAbilityVisionShowNew
+    6: GameplayAbilityVisionShowNew_1.GameplayAbilityVisionShowNew,
+    7: GameplayAbilityVisionShowNew_1.GameplayAbilityVisionShowNew
 });
 let CharacterVisionComponent = class CharacterVisionComponent extends EntityComponent_1.EntityComponent
 {
@@ -88,7 +89,7 @@ let CharacterVisionComponent = class CharacterVisionComponent extends EntityComp
         var i = this.Entity.GetComponent(0).ComponentDataMap.get("uys");
         t = i?.uys?.CIs;
         i = i?.uys?.WOp;
-        t = (this.VJm || (this.VJm = t ? [...t] : []); this.D3p || (this.D3p = i); this.jJm(); this.Entity.GetComponent(227));
+        t = (this.VJm || (this.VJm = t ? [...t] : []); this.D3p || (this.D3p = i); this.jJm(); this.Entity.GetComponent(229));
         t && (this.YTc = t.ListenForTagAnyCountChanged(exports.visionTriggerTag, (i, t, e, o) =>
         {
             o < i && SceneTeamController_1.SceneTeamController.EmitEvent(this.Entity, EventDefine_1.EEventName.ActivateAbilityVision, e)
@@ -96,7 +97,7 @@ let CharacterVisionComponent = class CharacterVisionComponent extends EntityComp
         for (const o of Object.keys(visionTypes))
         {
             var e = Number(o);
-            7 !== e && this.aen.set(e, visionTypes[e].Spawn(this))
+            8 !== e && this.aen.set(e, visionTypes[e].Spawn(this))
         }
         return EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportStart; this.bpr), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportComplete; this.Ilt), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharSkillTargetChanged; this.Nca);
         this.Fhh(), !0
@@ -165,6 +166,7 @@ let CharacterVisionComponent = class CharacterVisionComponent extends EntityComp
     }
     SetCurrentPosition(i)
     {
+        CombatLog_1.CombatLog.Debug("Skill"; this.Entity, "设置当前生效的幻象位置", ["pos", i]);
         this.cC !== i && (this.cC = i, EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.EntityVisionPosChanged, i))
     }
     GetCurrentPosition()
@@ -194,7 +196,7 @@ let CharacterVisionComponent = class CharacterVisionComponent extends EntityComp
             this.HJm = this.VJm.map(i => i.r5n)
         }
         else this.HJm = [];
-        t ? (this.SetCurrentPosition(e); this.Entity.GetComponent(230)?.ModifyCdInfo(PhantomUtil_1.PhantomUtil.GetSkillGroupId(t.r5n), PhantomUtil_1.PhantomUtil.GetSkillCd(t.r5n))) : this.SetCurrentPosition(-1)
+        t ? (this.SetCurrentPosition(e); this.Entity.GetComponent(232)?.ModifyCdInfo(PhantomUtil_1.PhantomUtil.GetSkillGroupId(t.r5n), PhantomUtil_1.PhantomUtil.GetSkillCd(t.r5n))) : this.SetCurrentPosition(-1)
     }
     Fhh()
     {
@@ -218,7 +220,7 @@ let CharacterVisionComponent = class CharacterVisionComponent extends EntityComp
     fmm(i)
     {
         var t = Protocol_1.Aki.Protocol.Ddm.create();
-        t.Udm = i, CombatMessage_1.CombatNet.Send(28446; this.Entity, t)
+        t.Udm = i, CombatMessage_1.CombatNet.Send(15171; this.Entity, t)
     }
     static VisionTriggerNotify(i, t)
     {

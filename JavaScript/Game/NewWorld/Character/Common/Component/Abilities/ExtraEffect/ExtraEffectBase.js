@@ -1,4 +1,14 @@
 "use strict";
+var __decorate = this && this.__decorate || function (e, t, r, s)
+{
+    var i;
+    a = arguments.length;
+    n = a < 3 ? t : null === s ? s = Object.getOwnPropertyDescriptor(t, r) : s;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) n = Reflect.decorate(e, t, r, s);
+    else
+        for (var u = e.length - 1; 0 <= u; u--)(i = e[u]) && (n = (a < 3 ? i(n) : 3 < a ? i(t, r, n) : i(t, r)) || n);
+    return 3 < a && n && Object.defineProperty(t, r, n), n
+};
 Object.defineProperty(exports, "__esModule",
 {
     value: !0
@@ -19,9 +29,9 @@ CampUtils_1 = require("../../../Blueprint/Utils/CampUtils");
 ActiveBuffConfigs_1 = require("../Buff/ActiveBuffConfigs");
 class BuffEffectBase
 {
-    constructor(t)
+    constructor(e)
     {
-        this.RequireAndLimits = t;
+        this.RequireAndLimits = e;
         this.BuffId = -1;
         this.LoopLock = -1;
         this.Level = 0;
@@ -72,111 +82,111 @@ class BuffEffectBase
     }
     IsPlayerBuff()
     {
-        return (0, RegisterComponent_1.isComponentInstance)(this.OwnerBuffComponent, 221)
+        return (0, RegisterComponent_1.isComponentInstance)(this.OwnerBuffComponent, 223)
     }
-    InitParameters(t)
+    InitParameters(e)
     {}
-    OnBuffStackOverflow(t, e, r, i)
+    OnBuffStackOverflow(e, t, r, s)
     {
-        this.DoBuffStackOverflow(e, r, i)
+        this.DoBuffStackOverflow(t, r, s)
     }
-    DoBuffStackOverflow(t, e, r)
+    DoBuffStackOverflow(e, t, r)
     {}
     CheckLoop()
     {
         return this.LoopLock !== Time_1.Time.Frame
     }
-    CheckRequirements(t)
+    CheckRequirements(e)
     {
         if (0 === this.RequireAndLimits.Requirements.length) return !0;
         switch (this.RequireAndLimits.CheckType)
         {
             case 0:
-                for (const e of this.RequireAndLimits.Requirements)
-                    if (!this.ZQo(e, t)) return !1;
+                for (const t of this.RequireAndLimits.Requirements)
+                    if (!this.ZQo(t, e)) return !1;
                 return !0;
             case 1:
                 for (const r of this.RequireAndLimits.Requirements)
-                    if (this.ZQo(r, t)) return !0;
+                    if (this.ZQo(r, e)) return !0;
                 return !1;
             default:
                 return !0
         }
     }
-    ZQo(e, r)
+    ZQo(t, r)
     {
-        switch (e.Type)
+        switch (t.Type)
         {
             case 1:
-                return Number.isInteger(r.SkillId) && e.SkillIds.includes(BigInt(r.SkillId ?? -1));
+                return Number.isInteger(r.SkillId) && t.SkillIds.includes(BigInt(r.SkillId ?? -1));
             case 2:
-                return !!r.SkillGenres?.some(t => e.SkillGenres.includes(t));
+                return !!r.SkillGenres?.some(e => t.SkillGenres.includes(e));
             case 3:
-                return e.RequireInterval.CheckActiveness(this.eXo(e.RequireTargetType).GetAttributeComponent());
+                return t.RequireInterval.CheckActiveness(this.eXo(t.RequireTargetType).GetAttributeComponent());
             case 4:
-                return Number.isInteger(r.SmashType) && e.SmashTypes.includes(r.SmashType ?? -1);
+                return Number.isInteger(r.SmashType) && t.SmashTypes.includes(r.SmashType ?? -1);
             case 5:
-                return void 0 !== r.BulletId && e.BulletIds.includes(r.BulletId);
+                return void 0 !== r.BulletId && t.BulletIds.includes(r.BulletId);
             case 22:
-                return void 0 !== r.DamageId && e.DamageIds.includes(r.DamageId);
+                return void 0 !== r.DamageId && t.DamageIds.includes(r.DamageId);
             case 6:
-                return e.IsCritical === r.IsCritical;
+                return t.IsCritical === r.IsCritical;
             case 7:
-                return Number.isInteger(r.ElementType) && e.ElementTypes.includes(r.ElementType);
+                return Number.isInteger(r.ElementType) && t.ElementTypes.includes(r.ElementType);
             case 8:
-                return Number.isInteger(r.WeaponType) && e.WeaponTypes.includes(r.WeaponType);
+                return Number.isInteger(r.WeaponType) && t.WeaponTypes.includes(r.WeaponType);
             case 9:
-                return this.eXo(e.RequireTargetType).GetTagComponent()?.HasAnyTag(e.RequireTagContainer) === e.IsExist;
+                return this.eXo(t.RequireTargetType).GetTagComponent()?.HasAnyTag(t.RequireTagContainer) === t.IsExist;
             case 10:
-                return GameplayTagUtils_1.GameplayTagUtils.Contains(e.RequirePartTags, r.PartTag);
+                return GameplayTagUtils_1.GameplayTagUtils.Contains(t.RequirePartTags, r.PartTag);
             case 11:
-                return GameplayTagUtils_1.GameplayTagUtils.HasAny(e.RequireBulletTags, r.BulletTags);
+                return GameplayTagUtils_1.GameplayTagUtils.HasAny(t.RequireBulletTags, r.BulletTags);
             case 12:
-                return e.DamageTypes.includes(r.DamageType ?? -1);
+                return t.DamageTypes.includes(r.DamageType ?? -1);
             case 17:
             {
-                const s = r.DamageSubTypes ?? [];
-                switch (e.IncludeType)
+                const i = r.DamageSubTypes ?? [];
+                switch (t.IncludeType)
                 {
                     case 1:
-                        return e.DamageSubTypes.every(t => s.includes(t));
+                        return t.DamageSubTypes.every(e => i.includes(e));
                     case 3:
-                        return e.DamageSubTypes.every(t => !s.includes(t));
+                        return t.DamageSubTypes.every(e => !i.includes(e));
                     case 2:
-                        return e.DamageSubTypes.some(t => !s.includes(t));
+                        return t.DamageSubTypes.some(e => !i.includes(e));
                     default:
-                        return e.DamageSubTypes.some(t => s.includes(t))
+                        return t.DamageSubTypes.some(e => i.includes(e))
                 }
             }
             case 13:
-                var t = this.eXo(e.RequireTargetType)?.GetEntity()?.GetComponent(0)?.GetMonsterMatchType();
-                return Number.isInteger(t) && e.MonsterGenres.includes(t);
+                var e = this.eXo(t.RequireTargetType)?.GetEntity()?.GetComponent(0)?.GetMonsterMatchType();
+                return Number.isInteger(e) && t.MonsterGenres.includes(e);
             case 14:
-                t = this.eXo(e.RequireTargetType);
-                return (t && t.GetBuffTotalStackById(e.BuffId) >= e.MinStack && t.GetBuffTotalStackById(e.BuffId) <= e.MaxStack) ?? !1;
+                e = this.eXo(t.RequireTargetType);
+                return (e && e.GetBuffTotalStackById(t.BuffId) >= t.MinStack && e.GetBuffTotalStackById(t.BuffId) <= t.MaxStack) ?? !1;
             case 15:
-                return ((0, SummonedEntityUtil_1.getSummonedEntity)(this.eXo(e.RequireTargetType).GetEntity(), e.SummonType, e.SummonIndex)?.Entity?.CheckGetComponent(227))?.HasAnyTag(e.RequireTagContainer) === e.IsExist;
+                return ((0, SummonedEntityUtil_1.getSummonedEntity)(this.eXo(t.RequireTargetType).GetEntity(), t.SummonType, t.SummonIndex)?.Entity?.CheckGetComponent(229))?.HasAnyTag(t.RequireTagContainer) === t.IsExist;
             case 16:
-                return e.CalculationTypes.includes(r.CalculateType ?? -1);
+                return t.CalculationTypes.includes(r.CalculateType ?? -1);
             case 18:
-                return e.BattleFlags.some(t => r.BattleFlags?.includes(t));
+                return t.BattleFlags.some(e => r.BattleFlags?.includes(e));
             case 19:
-                t = Number.isInteger(r.SourceType) && e.DamageSourceTypes.includes(r.SourceType);
-                return e.CheckInclude ? t : !t;
+                e = Number.isInteger(r.SourceType) && t.DamageSourceTypes.includes(r.SourceType);
+                return t.CheckInclude ? e : !e;
             case 20:
-                return e.ChangeWeaknessType === r.ChangeWeaknessType;
+                return t.ChangeWeaknessType === r.ChangeWeaknessType;
             case 21:
-                var t = this.eXo(e.RequireTargetType1)?.GetEntity()?.GetComponent(0)?.GetEntityCamp();
-                i = this.eXo(e.RequireTargetType2)?.GetEntity()?.GetComponent(0)?.GetEntityCamp();
-                return e.Relationship === CampUtils_1.CampUtils.GetCampRelationship(t, i);
+                var e = this.eXo(t.RequireTargetType1)?.GetEntity()?.GetComponent(0)?.GetEntityCamp();
+                s = this.eXo(t.RequireTargetType2)?.GetEntity()?.GetComponent(0)?.GetEntityCamp();
+                return t.Relationship === CampUtils_1.CampUtils.GetCampRelationship(e, s);
             default:
                 return !0
         }
         return !0
     }
-    eXo(t)
+    eXo(e)
     {
-        switch (t)
+        switch (e)
         {
             case 0:
                 return this.OwnerBuffComponent;
@@ -188,18 +198,139 @@ class BuffEffectBase
                 return
         }
     }
+    GetDebugTargetString(e)
+    {
+        switch (e)
+        {
+            case 1:
+                return "对方";
+            case 2:
+                return "Buff创建者";
+            default:
+                return "自身"
+        }
+    }
+    GetDebugFollowTypeString(e)
+    {
+        switch (e)
+        {
+            case Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeDefault:
+                return "默认伴生物";
+            case Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantVision:
+                return "幻象伴生物";
+            case Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantCustom:
+                return "角色伴生物";
+            case Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantPhantomRole:
+                return "操控幻象伴生物";
+            default:
+                return "未知"
+        }
+    }
+    GetDebugRequireString()
+    {
+        if (0 === this.RequireAndLimits.Requirements.length) return "";
+        var e = [];
+        for (const u of this.RequireAndLimits.Requirements) switch (u.Type)
+        {
+            case 1:
+                e.push(`技能Id为${u.SkillIds.join(", ")} `);
+                break;
+            case 2:
+                e.push(`技能类型为${u.SkillGenres.join(", ")} `);
+                break;
+            case 3:
+                var t = this.GetDebugTargetString(u.RequireTargetType);
+                e.push(t + "的" + u.RequireInterval.GetDebugString());
+                break;
+            case 4:
+                e.push("伤害冲击类型满足" + u.SmashTypes.join(", "));
+                break;
+            case 5:
+                e.push("子弹Id为" + u.BulletIds.join(", "));
+                break;
+            case 22:
+                e.push("结算Id为" + u.DamageIds.join(", "));
+                break;
+            case 6:
+                e.push(u.IsCritical ? "暴击" : "未暴击");
+                break;
+            case 7:
+                e.push("元素类型为" + u.ElementTypes.join(", "));
+                break;
+            case 8:
+                e.push("武器类型为" + u.WeaponTypes.join(", "));
+                break;
+            case 9:
+                var t = this.GetDebugTargetString(u.RequireTargetType);
+                r = u.RequireTagContainer.map(e => GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(e));
+                e.push(`${t}${u.IsExist?"存在":"没有"}标签${r.join(", ")}存在`);
+                break;
+            case 10:
+                r = u.RequirePartTags.map(e => GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(e));
+                e.push(`部位标签${r.join(", ")}存在`);
+                break;
+            case 11:
+                var s = u.RequireBulletTags.map(e => GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(e));
+                e.push(`子弹标签${s.join(", ")}存在`);
+                break;
+            case 12:
+                e.push("伤害类型为" + u.DamageTypes.join(", "));
+                break;
+            case 17:
+                e.push([`伤害子类型包括${u.DamageSubTypes.join(", ")}之一`, `伤害子类型包括${u.DamageSubTypes.join(", ")}所有`, `伤害子类型不包括${u.DamageSubTypes.join(", ")}其一`, `伤害子类型不包括${u.DamageSubTypes.join(", ")}所有`][u.IncludeType]);
+                break;
+            case 13:
+                e.push("怪物类型为" + u.MonsterGenres.join(", "));
+                break;
+            case 14:
+                s = this.GetDebugTargetString(u.RequireTargetType);
+                e.push(`${s}的buff${u.BuffId}层数在${u.MinStack}~${u.MaxStack}之间`);
+                break;
+            case 15:
+                var i = this.GetDebugTargetString(u.RequireTargetType);
+                a = this.GetDebugFollowTypeString(u.SummonType);
+                n = u.RequireTagContainer.map(e => GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(e));
+                e.push(`${i}的${a}${u.IsExist?"存在":"没有"}标签` + n.join(", "));
+                break;
+            case 16:
+                e.push("结算类型为" + u.CalculationTypes.join(", "));
+                break;
+            case 18:
+                e.push("战斗标记包括" + u.BattleFlags.join(", "));
+                break;
+            case 19:
+                e.push(`${u.CheckInclude?"包括":"不包括"}伤害来源类型` + u.DamageSourceTypes.join(", "));
+                break;
+            case 20:
+                e.push(["不存在弱点计算", "存在弱点值结算实际弱点值未变更", "存在弱点值结算实际弱点值变更"][u.ChangeWeaknessType]);
+                break;
+            case 21:
+                e.push(`${this.GetDebugTargetString(u.RequireTargetType1)}与${this.GetDebugTargetString(u.RequireTargetType2)}的关系为` + (0 === u.Relationship ? "无关系" : 1 === u.Relationship ? "友方" : "敌方"))
+        }
+        return `当${e.join(0===this.RequireAndLimits.CheckType?"且":"或")}时`
+    }
+    GetDebugEffectString()
+    {
+        return "" + this.constructor.name
+    }
+    GetDebugString()
+    {
+        var e = this.GetDebugRequireString();
+        return this.GetDebugEffectString() + (e ? `(${e})` : "")
+    }
 }
+__decorate([Macro_1.MethodPruner], BuffEffectBase.prototype, "GetDebugTargetString", null), __decorate([Macro_1.MethodPruner], BuffEffectBase.prototype, "GetDebugFollowTypeString", null), __decorate([Macro_1.MethodPruner], BuffEffectBase.prototype, "GetDebugRequireString", null), __decorate([Macro_1.MethodPruner], BuffEffectBase.prototype, "GetDebugEffectString", null), __decorate([Macro_1.MethodPruner], BuffEffectBase.prototype, "GetDebugString", null);
 class BuffEffect extends(exports.BuffEffectBase = BuffEffectBase)
 {
-    constructor(t, e, r, i, s)
+    constructor(e, t, r, s, i)
     {
         super(r);
-        this.ActiveHandleId = t;
-        this.Index = e;
+        this.ActiveHandleId = e;
+        this.Index = t;
         this.Timeout = 0;
         this.ExecuteContext = void 0;
-        r = (this.OwnerBuffComponent = i).GetBuffByHandle(t);
-        r && (this.Level = r.Level; this.ServerId = r.ServerId; this.BuffId = r.Id, s) && (this.InstigatorEntityId = s.Entity.Id)
+        r = (this.OwnerBuffComponent = s).GetBuffByHandle(e);
+        r && (this.Level = r.Level; this.ServerId = r.ServerId; this.BuffId = r.Id, i) && (this.InstigatorEntityId = i.Entity.Id)
     }
     get RemainCd()
     {
@@ -217,40 +348,54 @@ class BuffEffect extends(exports.BuffEffectBase = BuffEffectBase)
     {
         return this.OwnerBuffComponent.GetPendingBuffByHandle(this.ActiveHandleId)
     }
-    static Create(t, e, r, i, s, n)
+    static Create(e, t, r, s, i, a)
     {
-        t = new this(t, e, r, i, s);
-        return n && t.InitParameters(n), t
+        e = new this(e, t, r, s, i);
+        return a && e.InitParameters(a), e
     }
     OnCreated()
     {}
-    OnRemoved(t)
+    OnRemoved(e)
     {}
-    OnStackDecreased(t, e, r)
+    OnStackDecreased(e, t, r)
     {}
-    OnStackIncreased(t, e, r)
+    OnStackIncreased(e, t, r)
     {}
     OnPeriodCallback()
     {}
-    TryExecute(t, e, ...r)
+    TryExecute(e, t, ...r)
     {
-        return !(!this.Check(t, e) || (this.ExecuteContext = t; this.Execute(...r); this.ExecuteContext = void 0))
+        return !(!this.Check(e, t) || (this.ExecuteContext = e; this.Execute(...r); this.ExecuteContext = void 0))
     }
-    Check(t, e)
+    Check(e, t)
     {
-        return !!this.CheckExecutable() && (this.OpponentEntityId = e.GetEntity()?.Id ?? 0, !!this.CheckLoop()) && !!this.CheckRequirements(t) && (this.ActiveHandleId < 0 || !(0 < this.RemainCd || 0 < this.RemainCdForTarget || RandomSystem_1.default.GetRandomPercent() > this.RequireAndLimits.Limits.ExtraEffectProbability))
+        return this.CheckExecutable() ? (this.OpponentEntityId = t.GetEntity()?.Id ?? 0; this.CheckLoop() ? this.CheckRequirements(e) ? this.ActiveHandleId < 0 || (0 < this.RemainCd ? (CombatLog_1.CombatLog.DebugEx("Buff"; this.OwnerEntity, `尝试执行buff ${this.BuffId}的额外效果，因处于CD中（剩余时间${this.RemainCd/CommonDefine_1.MILLIONSECOND_PER_SECOND}秒）不会执行`, ["效果";
+this.GetDebugString()], ["handleId";
+this.ActiveHandleId]), !1) : 0 < this.RemainCdForTarget ? (CombatLog_1.CombatLog.DebugEx("Buff"; this.OwnerEntity, `尝试执行buff ${this.BuffId}的额外效果，因目标CD处于CD中（剩余时间${this.RemainCdForTarget/CommonDefine_1.MILLIONSECOND_PER_SECOND}秒）不会执行`, ["效果";
+this.GetDebugString()], ["handleId";
+this.ActiveHandleId], ["targetEntityId";
+this.OpponentEntityId]), !1) : !(RandomSystem_1.default.GetRandomPercent() > this.RequireAndLimits.Limits.ExtraEffectProbability && (CombatLog_1.CombatLog.DebugEx("Buff"; this.OwnerEntity, `尝试执行buff ${this.BuffId}的额外效果，因为未通过概率检测（${100*this.RequireAndLimits.Limits.ExtraEffectProbability}%触发概率）不会执行`, ["效果";
+this.GetDebugString()], ["handleId";
+this.ActiveHandleId]), 1))) : (CombatLog_1.CombatLog.DebugEx("Buff"; this.OwnerEntity, `尝试执行buff ${this.BuffId}的额外效果，因为不满足配置的执行条件，不会执行`, ["效果";
+this.GetDebugString()], ["handleId";
+this.ActiveHandleId]), !1) : (CombatLog_1.CombatLog.DebugEx("Buff"; this.OwnerEntity, `尝试执行buff ${this.BuffId}的额外效果，因为循环调用，不会执行`, ["效果";
+this.GetDebugString()], ["handleId";
+this.ActiveHandleId]), !1)) : (CombatLog_1.CombatLog.Debug("Buff"; this.OwnerEntity, "持续型buff的效果不在本端执行", ["buffId";
+this.BuffId], ["effectType";
+this.constructor?.name], ["handleId";
+this.ActiveHandleId]), !1)
     }
-    Execute(...t)
+    Execute(...e)
     {
         this.LoopLock = Time_1.Time.Frame;
-        t = this.OnExecute(...t);
+        e = this.OnExecute(...e);
         return this.PostExecuted();
-        this.LoopLock = -1, t
+        this.LoopLock = -1, e
     }
     PostExecuted()
     {
-        var t;
-        this.ActiveHandleId < 0 || !this.OwnerBuffComponent || (this.CheckAuthority() && (t = this.RequireAndLimits.Limits.ExtraEffectCd * CommonDefine_1.MILLIONSECOND_PER_SECOND; this.OwnerBuffComponent.SetBuffEffectCd(this.BuffId; this.Index, t), 0 < (t = this.RequireAndLimits.Limits.ExtraEffectCdForTarget * CommonDefine_1.MILLIONSECOND_PER_SECOND)) && this.OwnerBuffComponent.SetBuffEffectCdForTarget(this.BuffId; this.Index; this.OpponentEntityId, t); t = this.RequireAndLimits.Limits.ExtraEffectRemoveStackNum; this.CheckAuthority() && 0 < t && this.OwnerBuffComponent.RemoveBuffByHandle(this.ActiveHandleId, t, "buff额外效果触发后移除"))
+        var e;
+        this.ActiveHandleId < 0 || !this.OwnerBuffComponent || (this.CheckAuthority() && (e = this.RequireAndLimits.Limits.ExtraEffectCd * CommonDefine_1.MILLIONSECOND_PER_SECOND; this.OwnerBuffComponent.SetBuffEffectCd(this.BuffId; this.Index, e), 0 < (e = this.RequireAndLimits.Limits.ExtraEffectCdForTarget * CommonDefine_1.MILLIONSECOND_PER_SECOND)) && this.OwnerBuffComponent.SetBuffEffectCdForTarget(this.BuffId; this.Index; this.OpponentEntityId, e); e = this.RequireAndLimits.Limits.ExtraEffectRemoveStackNum; this.CheckAuthority() && 0 < e && this.OwnerBuffComponent.RemoveBuffByHandle(this.ActiveHandleId, e, "buff额外效果触发后移除"))
     }
 }
 exports.BuffEffect = BuffEffect;

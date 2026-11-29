@@ -20,19 +20,19 @@ class AiEditorContextProvider
 {
     constructor(e)
     {
-        this.sgS = e?.GetCurrentLevelId ?? (() => LevelEditorUtil_1.LevelEditorUtil.GetCurrentLevelId());
-        this.agS = e?.GetCurrentWorldName ?? (() => LevelEditorUtil_1.LevelEditorUtil.GetCurrentWorldName());
-        this.hgS = e?.GetCameraHitPosition ?? (() => LevelEditorUtil_1.LevelEditorUtil.GetCameraHitPosInfoOrNull());
-        this.lgS = e?.ListEntityFolders ?? (e => this._gS(e));
-        this.rQM = e?.IsMcpClientConnected ?? (() => EditorMcpConnectionState_1.EditorMcpConnectionState.Instance.HasConnectedClient)
+        this.WpS = e?.GetCurrentLevelId ?? (() => LevelEditorUtil_1.LevelEditorUtil.GetCurrentLevelId());
+        this.KpS = e?.GetCurrentWorldName ?? (() => LevelEditorUtil_1.LevelEditorUtil.GetCurrentWorldName());
+        this.QpS = e?.GetCameraHitPosition ?? (() => LevelEditorUtil_1.LevelEditorUtil.GetCameraHitPosInfoOrNull());
+        this.XpS = e?.ListEntityFolders ?? (e => this.YpS(e));
+        this.pCE = e?.IsMcpClientConnected ?? (() => EditorMcpConnectionState_1.EditorMcpConnectionState.Instance.HasConnectedClient)
     }
     GetCurrentLevelId()
     {
-        return this.sgS()
+        return this.WpS()
     }
     GetCurrentWorldName()
     {
-        return this.agS()
+        return this.KpS()
     }
     IsLevelLoaded(e)
     {
@@ -40,16 +40,16 @@ class AiEditorContextProvider
     }
     ListEntityFolders(e)
     {
-        return this.lgS(e)
+        return this.XpS(e)
     }
-    _gS(e)
+    YpS(e)
     {
         e = LevelDataManager_1.LevelDataManagerHub.Instance.GetLevelDataManagerById(e);
         return e ? EntityOutlinerManager_1.EntityOutlinerManager.Instance.ListFolderPaths(e) : []
     }
     GetCameraHitPosition()
     {
-        return this.hgS()
+        return this.QpS()
     }
     IsInPie()
     {
@@ -57,7 +57,7 @@ class AiEditorContextProvider
     }
     IsMcpClientConnected()
     {
-        return this.rQM()
+        return this.pCE()
     }
     OpenLevel(r)
     {

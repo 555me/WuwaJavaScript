@@ -33,7 +33,7 @@ const builtinFunc = {
     GetTags: e =>
     {
         var t = [];
-        for (const r of e.CheckGetComponent(227).TagContainer.GetAllExactTags() ?? []) t.push(GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(r));
+        for (const r of e.CheckGetComponent(229).TagContainer.GetAllExactTags() ?? []) t.push(GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(r));
         return t
     },
     GetAttributeByID(e, t)
@@ -43,8 +43,8 @@ const builtinFunc = {
     HasInt: (e, t) => !(!t || 0 === t.length) && t.includes(e),
     MatchAnyInt: (e, t) => !(!e || !t || 0 === e.length || 0 === t.length) && e.some(e => t.includes(e)),
     MatchAllInt: (e, t) => !(!e || !t || 0 === e.length || 0 === t.length) && e.every(e => t.includes(e)),
-    MatchAnyTag: (e, t) => e.CheckGetComponent(227).HasAnyTag(t.map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e))),
-    MatchAllTags: (e, t) => e.CheckGetComponent(227).HasAllTag(t.map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e))),
+    MatchAnyTag: (e, t) => e.CheckGetComponent(229).HasAnyTag(t.map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e))),
+    MatchAllTags: (e, t) => e.CheckGetComponent(229).HasAllTag(t.map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e))),
     GetShieldValue: e => e.CheckGetComponent(84)?.ShieldTotal ?? 0,
     Distance: (e, t) =>
     {
@@ -67,27 +67,27 @@ const builtinFunc = {
     GetBattleScore: () => ModelManager_1.ModelManager.BattleScoreModel.GetCurScore(),
     GetBuffStack: (e, t) =>
     {
-        var r = e.GetComponent(212);
+        var r = e.GetComponent(214);
         t = Number(t);
-        return r ? (r.GetFormationBuffComp()?.GetFormationBuffTotalStackById(t) ?? 0) + (r.GetBuffTotalStackById(t) ?? 0) : e.CheckGetComponent(232)?.GetBuffTotalStackById(t) ?? 0
+        return r ? (r.GetFormationBuffComp()?.GetFormationBuffTotalStackById(t) ?? 0) + (r.GetBuffTotalStackById(t) ?? 0) : e.CheckGetComponent(234)?.GetBuffTotalStackById(t) ?? 0
     },
     MatchAnyBattleFlags: (e, t) => !(!e || !t || 0 === e.length || 0 === t.length) && e.some(e => t.includes(e)),
-    GetTagStackCount: (e, t) => e.GetComponent(227)?.GetTagCount(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(t)) ?? 0,
+    GetTagStackCount: (e, t) => e.GetComponent(229)?.GetTagCount(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(t)) ?? 0,
     MatchAnyBuff: (e, t; r = !1) =>
     {
-        const n = e?.GetComponent(232);
+        const n = e?.GetComponent(234);
         return !(!n || !t || 0 === t.length) && t.some(e => n.HasBuff(e, r))
     },
     MatchAllBuff: (e, t; r = !1) =>
     {
-        const n = e?.GetComponent(232);
+        const n = e?.GetComponent(234);
         return !(!n || !t || 0 === t.length) && t.every(e => n.HasBuff(e, r))
     },
     GetMaxTagCountIndex: (e, t) =>
     {
         let r = 0;
         n = 0;
-        const a = e.GetComponent(227);
+        const a = e.GetComponent(229);
         return a && t && 0 !== t.length && t.forEach((e, t) =>
         {
             e = a.GetTagCount(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e));
@@ -106,10 +106,10 @@ const builtinFunc = {
     GetContainTagEntityCount: (e, t, r) =>
     {
         let n = 0;
-        if (0 === t) return e.GetComponent(227)?.HasTag(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(r)) ? 1 : 0;
+        if (0 === t) return e.GetComponent(229)?.HasTag(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(r)) ? 1 : 0;
         var a = ModelManager_1.ModelManager.SceneTeamModel.GetTeamEntities();
         o = e.GetComponent(0).GetPlayerId();
-        for (const i of a) 1 === t && i.Entity?.GetComponent(0).GetPlayerId() !== o || i.Entity?.GetComponent(227)?.HasTag(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(r)) && n++;
+        for (const i of a) 1 === t && i.Entity?.GetComponent(0).GetPlayerId() !== o || i.Entity?.GetComponent(229)?.HasTag(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(r)) && n++;
         return n
     },
     GetArrayElement: (e, t) => 0 <= t && t < e.length ? e[t] : (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 86, "被动获取数组元素异常index不合法", ["index", t], ["array", e]), 0),

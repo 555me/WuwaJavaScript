@@ -14,7 +14,7 @@ class DangoBrawlExchangeShopItem extends UiPanelBase_1.UiPanelBase
     constructor()
     {
         super(...arguments);
-        this.HtM = void 0
+        this.WgM = void 0
     }
     OnRegisterComponent()
     {
@@ -22,24 +22,24 @@ class DangoBrawlExchangeShopItem extends UiPanelBase_1.UiPanelBase
     }
     RefreshByData(e)
     {
-        this.HtM = e;
+        this.WgM = e;
         this.k3i();
-        this.jtM();
+        this.KgM();
         this.BOt();
-        this.$tM();
+        this.QgM();
         this.wke();
-        this.WtM();
-        this.KtM();
+        this.XgM();
+        this.YgM();
         this.U3i();
-        this.QtM();
-        this.XtM()
+        this.zgM();
+        this.JgM()
     }
     k3i()
     {
         var e, t;
-        void 0 !== this.HtM && (e = this.GetTexture(0), (t = this.HtM.QualityTexturePath) ? (e.SetUIActive(!0); this.SetTextureByPath(t, e)) : e.SetUIActive(!1))
+        void 0 !== this.WgM && (e = this.GetTexture(0), (t = this.WgM.QualityTexturePath) ? (e.SetUIActive(!0); this.SetTextureByPath(t, e)) : e.SetUIActive(!1))
     }
-    jtM()
+    KgM()
     {
         var e = this.GetTexture(4);
         t = this.GetText(5);
@@ -51,16 +51,16 @@ class DangoBrawlExchangeShopItem extends UiPanelBase_1.UiPanelBase
     BOt()
     {
         var e, t;
-        void 0 !== this.HtM && (e = this.GetTexture(1); t = this.HtM; e.SetUIActive(t.ItemTextureVisible), t.ItemTextureVisible) && (0 < t.ItemId ? this.SetItemIcon(e, t.ItemId) : this.SetTextureByPath(t.ItemTexturePath, e))
+        void 0 !== this.WgM && (e = this.GetTexture(1); t = this.WgM; e.SetUIActive(t.ItemTextureVisible), t.ItemTextureVisible) && (0 < t.ItemId ? this.SetItemIcon(e, t.ItemId) : this.SetTextureByPath(t.ItemTexturePath, e))
     }
-    $tM()
+    QgM()
     {
-        void 0 !== this.HtM && GameplayShopUtil_1.GameplayShopUtil.SetText(this.GetText(3); this.HtM.ItemNameTextData)
+        void 0 !== this.WgM && GameplayShopUtil_1.GameplayShopUtil.SetText(this.GetText(3); this.WgM.ItemNameTextData)
     }
-    WtM()
+    XgM()
     {
         var e, t, i;
-        void 0 !== this.HtM && (e = this.GetItem(9); t = this.HtM; e.SetUIActive(t.SoldOutItemVisible), t.SoldOutItemVisible) && void 0 !== t.SoldOutTextData && void 0 !== (i = this.I3p(e)) && GameplayShopUtil_1.GameplayShopUtil.SetText(i, t.SoldOutTextData)
+        void 0 !== this.WgM && (e = this.GetItem(9); t = this.WgM; e.SetUIActive(t.SoldOutItemVisible), t.SoldOutItemVisible) && void 0 !== t.SoldOutTextData && void 0 !== (i = this.I3p(e)) && GameplayShopUtil_1.GameplayShopUtil.SetText(i, t.SoldOutTextData)
     }
     I3p(e)
     {
@@ -70,9 +70,9 @@ class DangoBrawlExchangeShopItem extends UiPanelBase_1.UiPanelBase
             t = t.GetComponentByClass(UE.UIText.StaticClass());
             if (void 0 !== t) return t
         }
-        return this.YtM(e)
+        return this.ZgM(e)
     }
-    YtM(t)
+    ZgM(t)
     {
         var i = t.GetAttachUIChildren().Num();
         for (let e = 0; e < i; e++)
@@ -82,7 +82,7 @@ class DangoBrawlExchangeShopItem extends UiPanelBase_1.UiPanelBase
             {
                 var a = s.GetOwner()?.GetComponentByClass(UE.UIText.StaticClass());
                 if (void 0 !== a) return a;
-                a = this.YtM(s);
+                a = this.ZgM(s);
                 if (void 0 !== a) return a
             }
         }
@@ -91,24 +91,24 @@ class DangoBrawlExchangeShopItem extends UiPanelBase_1.UiPanelBase
     {
         this.GetItem(10).SetUIActive(!1)
     }
-    KtM()
+    YgM()
     {
         this.GetText(2).SetUIActive(!1)
     }
     U3i()
     {
         var e, t, i;
-        void 0 !== this.HtM && (e = this.GetItem(8); t = this.GetText(7); i = this.HtM; e.SetUIActive(i.DiscountItemVisible); t.SetUIActive(i.DiscountItemVisible), i.DiscountItemVisible) && void 0 !== i.DiscountTextData && GameplayShopUtil_1.GameplayShopUtil.SetText(t, i.DiscountTextData)
+        void 0 !== this.WgM && (e = this.GetItem(8); t = this.GetText(7); i = this.WgM; e.SetUIActive(i.DiscountItemVisible); t.SetUIActive(i.DiscountItemVisible), i.DiscountItemVisible) && void 0 !== i.DiscountTextData && GameplayShopUtil_1.GameplayShopUtil.SetText(t, i.DiscountTextData)
     }
-    QtM()
+    zgM()
     {
         var e;
         t = this.GetItem(12);
-        void 0 === this.HtM || this.HtM.LockItemVisible || (e = this.HtM.GoodsData?.GetGoodsId() ?? 0) <= 0 ? t.SetUIActive(!1) : (e = ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.PayShopTabItemChecked, e); t.SetUIActive(!e))
+        void 0 === this.WgM || this.WgM.LockItemVisible || (e = this.WgM.GoodsData?.GetGoodsId() ?? 0) <= 0 ? t.SetUIActive(!1) : (e = ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.PayShopTabItemChecked, e); t.SetUIActive(!e))
     }
-    XtM()
+    JgM()
     {
-        var e = !0 === this.HtM?.RaycastTarget;
+        var e = !0 === this.WgM?.RaycastTarget;
         this.RootItem?.SetRaycastTarget(e);
         this.GetItem(13)?.SetRaycastTarget(e)
     }

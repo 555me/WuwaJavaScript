@@ -1,13 +1,13 @@
 "use strict";
 var __decorate = this && this.__decorate || function (t, i, e, s)
 {
-    var h;
-    a = arguments.length;
-    r = a < 3 ? i : null === s ? s = Object.getOwnPropertyDescriptor(i, e) : s;
+    var a;
+    h = arguments.length;
+    r = h < 3 ? i : null === s ? s = Object.getOwnPropertyDescriptor(i, e) : s;
     if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) r = Reflect.decorate(t, i, e, s);
     else
-        for (var o = t.length - 1; 0 <= o; o--)(h = t[o]) && (r = (a < 3 ? h(r) : 3 < a ? h(i, e, r) : h(i, e)) || r);
-    return 3 < a && r && Object.defineProperty(i, e, r), r
+        for (var o = t.length - 1; 0 <= o; o--)(a = t[o]) && (r = (h < 3 ? a(r) : 3 < h ? a(i, e, r) : a(i, e)) || r);
+    return 3 < h && r && Object.defineProperty(i, e, r), r
 };
 Object.defineProperty(exports, "__esModule",
 {
@@ -65,7 +65,7 @@ class CharacterPart
         this.HitBoneName = "";
         this.BaseEntity = t;
         this.ActorComp = t.GetComponent(3);
-        this.TagComponent = t.GetComponent(227);
+        this.TagComponent = t.GetComponent(229);
         this.AttributeComp = t.GetComponent(191);
         this.Index = i;
         this.PartTag = GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagByName(e.部位标签.TagName);
@@ -111,10 +111,10 @@ this.PartTag.TagName], ["Activated", t._5n], ["LifeValue", t.eWn]);
     }
     OnDamage(t, i, e; s = !0)
     {
-        let h = !1;
-        var a = this.ActorComp.Actor;
+        let a = !1;
+        var h = this.ActorComp.Actor;
         r = this.RemainedLifeRate();
-        return s && (this.Life -= t; s = this.RemainedLifeRate(), GlobalData_1.GlobalData.BpEventManager.角色部位血量变化时.Broadcast(a; this.PartTag, r, s), EventSystem_1.EventSystem.EmitWithTarget(this.BaseEntity, EventDefine_1.EEventName.CharPartDamage, t, this), 0 < r) && s <= 0 && (h = !0), i && (t = e.GetComponent(3).Actor, GlobalData_1.GlobalData.BpEventManager.角色部位弱点打击时.Broadcast(a; this.PartTag, t)), h
+        return s && (this.Life -= t; s = this.RemainedLifeRate(), GlobalData_1.GlobalData.BpEventManager.角色部位血量变化时.Broadcast(h; this.PartTag, r, s), EventSystem_1.EventSystem.EmitWithTarget(this.BaseEntity, EventDefine_1.EEventName.CharPartDamage, t, this), 0 < r) && s <= 0 && (a = !0), i && (t = e.GetComponent(3).Actor, GlobalData_1.GlobalData.BpEventManager.角色部位弱点打击时.Broadcast(h; this.PartTag, t)), a
     }
     HandleChangeLife(t; i = !0)
     {
@@ -172,7 +172,7 @@ let CharacterPartComponent = class CharacterPartComponent extends EntityComponen
     }
     OnInit()
     {
-        return this.TagComponent = this.Entity.GetComponent(227);
+        return this.TagComponent = this.Entity.GetComponent(229);
         this.Entity.GetComponent(3).Actor?.DtCharacterPart && (this.ajr = !0), !0
     }
     OnActivate()
@@ -187,27 +187,27 @@ let CharacterPartComponent = class CharacterPartComponent extends EntityComponen
             for (let i = 0; i < t.length; i++)
             {
                 var s = t[i];
-                h = new CharacterPart(this.Entity, i, s);
-                a = (this.Parts.push(h); this.PartMapByBone.set(s.部位名, h), s.骨骼名.Num());
-                r = h.IsWeakness;
-                for (let t = 0; t < a; t++)
+                a = new CharacterPart(this.Entity, i, s);
+                h = (this.Parts.push(a); this.PartMapByBone.set(s.部位名, a), s.骨骼名.Num());
+                r = a.IsWeakness;
+                for (let t = 0; t < h; t++)
                 {
                     var o = s.骨骼名.Get(t);
-                    this.GroupMapByBone.set(o, s.部位名), r && this.WeaknessByBone.set(o, h)
+                    this.GroupMapByBone.set(o, s.部位名), r && this.WeaknessByBone.set(o, a)
                 }
                 var n;
                 l = s.碰撞框朝向;
                 if (l)
                 {
                     var v, _;
-                    m = l.GetMaxIndex();
-                    for (let t = 0; t < m; t++) l.IsValidIndex(t) && (v = l.GetKey(t), void 0 !== (_ = l.Get(v))) && this.PartForwardByBone.set(v, _)
+                    d = l.GetMaxIndex();
+                    for (let t = 0; t < d; t++) l.IsValidIndex(t) && (v = l.GetKey(t), void 0 !== (_ = l.Get(v))) && this.PartForwardByBone.set(v, _)
                 }
                 this.TagComponent.RemoveTag(s.部位标签?.TagId);
                 this.PartMapByTag.has(s.部位标签.TagName) && CombatLog_1.CombatLog.Error("Part"; this.Entity, "部位标签重复注册", ["v", s.部位标签.TagName]);
-                this.PartMapByTag.set(s.部位标签.TagName, h);
-                this.njr.push(this.hjr(h, s.部位激活标签)), FNameUtil_1.FNameUtil.IsNothing(s.合体骨骼名) || (this.PartMapByCombineBone || (this.PartMapByCombineBone = new Map); this.PartMapByCombineBone.set(s.合体骨骼名.toString(), h)), e ? (n = e.PTs.find(t => t.jjn === i)) && h.UpdatePartInfo(n) : (s.是否出生激活 && (this.TagComponent.HasTag(s.部位激活标签.TagId) && Log_1.Log.CheckError() && Log_1.Log.Error("Character", 21, "部位勾选了[是否出生激活]，但是在蓝图中提前加了标签，会导致标签添加时无法触发从无到有事件，引起功能失效", ["角色";
-this.BaseChar.GetName()], ["部位", s.部位名]); this.TagComponent.AddTag(s.部位激活标签?.TagId)), (n = Protocol_1.Aki.Protocol.lFs.create()).eWn = h.Life; n.l5n = h.LifeMax; n.jjn = h.Index; n._5n = s.是否出生激活; n.WWn = h.PartTag.TagId)
+                this.PartMapByTag.set(s.部位标签.TagName, a);
+                this.njr.push(this.hjr(a, s.部位激活标签)), FNameUtil_1.FNameUtil.IsNothing(s.合体骨骼名) || (this.PartMapByCombineBone || (this.PartMapByCombineBone = new Map); this.PartMapByCombineBone.set(s.合体骨骼名.toString(), a)), e ? (n = e.PTs.find(t => t.jjn === i)) && a.UpdatePartInfo(n) : (s.是否出生激活 && (this.TagComponent.HasTag(s.部位激活标签.TagId) && Log_1.Log.CheckError() && Log_1.Log.Error("Character", 21, "部位勾选了[是否出生激活]，但是在蓝图中提前加了标签，会导致标签添加时无法触发从无到有事件，引起功能失效", ["角色";
+this.BaseChar.GetName()], ["部位", s.部位名]); this.TagComponent.AddTag(s.部位激活标签?.TagId)), (n = Protocol_1.Aki.Protocol.lFs.create()).eWn = a.Life; n.l5n = a.LifeMax; n.jjn = a.Index; n._5n = s.是否出生激活; n.WWn = a.PartTag.TagId)
             }
         }
         return !0
@@ -255,8 +255,9 @@ this.BaseChar.GetName()], ["部位", s.部位名]); this.TagComponent.AddTag(s.�
         e = ModelManager_1.ModelManager.CreatureModel.GetEntity(e);
         if (e)
         {
+            CombatLog_1.CombatLog.Debug("Part", t, "PartUpdateNotify", ["data", JSON.stringify(i)]);
             var s = e.Entity.GetComponent(78);
-            for (const h of i.xTs) s.GetPartByIndex(h.jjn)?.UpdatePartInfo(h)
+            for (const a of i.xTs) s.GetPartByIndex(a.jjn)?.UpdatePartInfo(a)
         }
     }
     static PartComponentInitNotify(t, i)
@@ -267,7 +268,7 @@ this.BaseChar.GetName()], ["部位", s.部位名]); this.TagComponent.AddTag(s.�
         {
             CombatLog_1.CombatLog.Info("Part", t, "PartComponentInitNotify");
             var s = e.Entity.GetComponent(78);
-            for (const h of i._ys.PTs) s.GetPartByIndex(h.jjn)?.UpdatePartInfo(h)
+            for (const a of i._ys.PTs) s.GetPartByIndex(a.jjn)?.UpdatePartInfo(a)
         }
     }
     GetDebugText()

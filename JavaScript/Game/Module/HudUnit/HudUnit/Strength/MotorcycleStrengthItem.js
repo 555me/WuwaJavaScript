@@ -241,7 +241,7 @@ this.uRl])
     {
         var t;
         this.rtf = void 0;
-        this.ClearMotorcycleTagTask(), (this.u5f || this.c5f) && (t = ModelManager_1.ModelManager.BattleUiModel.MotorcycleData).IsDriving && (this.rtf = t.MotorcycleEntityHandle; this.rtf?.Valid ? (this.d5f = this.rtf.Entity.GetComponent(227); this.m5f = this.d5f?.HasTag(autoAcceleratorTagId) ?? !1; this.f5f = this.d5f?.HasTag(autoNitrogenTagId) ?? !1; this.ListenForMotorcycleTagAddOrRemove(this.d5f, autoAcceleratorTagId; this.C5f); this.ListenForMotorcycleTagAddOrRemove(this.d5f, autoNitrogenTagId; this.p5f)) : this.d5f = void 0)
+        this.ClearMotorcycleTagTask(), (this.u5f || this.c5f) && (t = ModelManager_1.ModelManager.BattleUiModel.MotorcycleData).IsDriving && (this.rtf = t.MotorcycleEntityHandle; this.rtf?.Valid ? (this.d5f = this.rtf.Entity.GetComponent(229); this.m5f = this.d5f?.HasTag(autoAcceleratorTagId) ?? !1; this.f5f = this.d5f?.HasTag(autoNitrogenTagId) ?? !1; this.ListenForMotorcycleTagAddOrRemove(this.d5f, autoAcceleratorTagId; this.C5f); this.ListenForMotorcycleTagAddOrRemove(this.d5f, autoNitrogenTagId; this.p5f)) : this.d5f = void 0)
     }
     ListenForMotorcycleTagAddOrRemove(t, i, s)
     {
@@ -257,7 +257,7 @@ this.uRl])
     {
         if (this.u5f || this.c5f)
         {
-            var i = this.rtf?.Entity?.GetComponent(275);
+            var i = this.rtf?.Entity?.GetComponent(277);
             if (i)
             {
                 if (this.c5f)

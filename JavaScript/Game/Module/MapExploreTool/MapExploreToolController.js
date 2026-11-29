@@ -57,7 +57,7 @@ class MapExploreToolController extends UiControllerBase_1.UiControllerBase
     }
     static IAi(e, o)
     {
-        ModelManager_1.ModelManager.MapExploreToolModel.SetCharExploreSkillBusy(!1), o || (ModelManager_1.ModelManager.CreatureModel.GetEntityById(e.CharId)?.Entity?.GetComponent(230))?.ModifyCdTime([e.SkillId], 0, -1)
+        ModelManager_1.ModelManager.MapExploreToolModel.SetCharExploreSkillBusy(!1), o || (ModelManager_1.ModelManager.CreatureModel.GetEntityById(e.CharId)?.Entity?.GetComponent(232))?.ModifyCdTime([e.SkillId], 0, -1)
     }
     static EAi(e)
     {
@@ -69,11 +69,11 @@ class MapExploreToolController extends UiControllerBase_1.UiControllerBase
         a = o?.Entity?.GetComponent(194);
         if (!o || !r || !a) return Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 40, "[MapExploreTool] 使用者异常", ["UsingInfo", e]), !1;
         if (!r.IsAutonomousProxy) return this.RAi(e, "OnylHostUse"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 40, "[MapExploreTool] 非主控使用", ["UsingInfo", e]), !1;
-        r = o?.Entity?.GetComponent(252);
+        r = o?.Entity?.GetComponent(254);
         r = r?.IsOnVehicle && "Motorcycle" === r?.VehicleType;
         if (a.PositionState !== CharacterUnifiedStateTypes_1.ECharPositionState.Ground)
         {
-            a = o?.Entity?.GetComponent(227);
+            a = o?.Entity?.GetComponent(229);
             if (!r || !a?.HasTag(-433207812)) return this.RAi(e, "ExploreStateError"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 40, "[MapExploreTool] 非贴地使用", ["UsingInfo", e]), !1
         }
         o = ModelManager_1.ModelManager.CreatureModel.GetInstanceId();
@@ -255,9 +255,9 @@ class MapExploreToolController extends UiControllerBase_1.UiControllerBase
     static Jcl(o)
     {
         var e = Protocol_1.Aki.Protocol.KC_.create();
-        Net_1.Net.Call(15919, e; e =>
+        Net_1.Net.Call(20421, e; e =>
         {
-            e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs && e.Cvs !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrSkillIsEffect ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 22512) : o(
+            e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs && e.Cvs !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrSkillIsEffect ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 29857) : o(
             {
                 PhantomSkillId: 1011,
                 Content: e
@@ -267,9 +267,9 @@ class MapExploreToolController extends UiControllerBase_1.UiControllerBase
     static Zcl(o)
     {
         var e = Protocol_1.Aki.Protocol.HC_.create();
-        Net_1.Net.Call(23884, e; e =>
+        Net_1.Net.Call(22510, e; e =>
         {
-            e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs && e.Cvs !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrTreasureBoxAllActive ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 16859) : (ModelManager_1.ModelManager.MapModel.UpdateBoxSlotInfo(e.IT_), o(
+            e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs && e.Cvs !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrTreasureBoxAllActive ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 19055) : (ModelManager_1.ModelManager.MapModel.UpdateBoxSlotInfo(e.IT_), o(
             {
                 PhantomSkillId: 1012,
                 Content: e
@@ -290,8 +290,8 @@ class MapExploreToolController extends UiControllerBase_1.UiControllerBase
             {
                 var e = ModelManager_1.ModelManager.MapModel.GetBoxSlotInfoByMarkId(r);
                 o = Protocol_1.Aki.Protocol.WC_.create();
-                o = (o.b7n = e.b7n, await Net_1.Net.CallAsync(21336, o));
-                o.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(o.Cvs, 24211) : ModelManager_1.ModelManager.MapModel.RemoveBoxSlotInfo(e.b7n)
+                o = (o.b7n = e.b7n, await Net_1.Net.CallAsync(29459, o));
+                o.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(o.Cvs, 23318) : ModelManager_1.ModelManager.MapModel.RemoveBoxSlotInfo(e.b7n)
             }
         };
         MapOperationQueue_1.MapOperationQueue.RunMapMark(e)
@@ -299,9 +299,9 @@ class MapExploreToolController extends UiControllerBase_1.UiControllerBase
     static eml(e, o)
     {
         var r;
-        ModelManager_1.ModelManager.OnlineModel.GetIsTeamModel() && !ModelManager_1.ModelManager.OnlineModel.GetIsMyTeam() || ((r = Protocol_1.Aki.Protocol.YC_.create()).l8n = e.Pos; r._8n = e.Rot; r.Suc = ModelManager_1.ModelManager.AreaModel.GetCurrentAreaId() ?? 0, Net_1.Net.Call(25491, r; e =>
+        ModelManager_1.ModelManager.OnlineModel.GetIsTeamModel() && !ModelManager_1.ModelManager.OnlineModel.GetIsMyTeam() || ((r = Protocol_1.Aki.Protocol.YC_.create()).l8n = e.Pos; r._8n = e.Rot; r.Suc = ModelManager_1.ModelManager.AreaModel.GetCurrentAreaId() ?? 0, Net_1.Net.Call(16085, r; e =>
         {
-            e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 20601) : o(
+            e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 15513) : o(
             {
                 PhantomSkillId: 1010,
                 Content: e
@@ -311,9 +311,9 @@ class MapExploreToolController extends UiControllerBase_1.UiControllerBase
     static RemoveTemporaryTeleportRequest(e, o)
     {
         var r = Protocol_1.Aki.Protocol.PCs.create();
-        r.R7n = e, Net_1.Net.Call(22106, r; e =>
+        r.R7n = e, Net_1.Net.Call(21399, r; e =>
         {
-            e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 28735) : ModelManager_1.ModelManager.MapModel.RemoveTemporaryTeleportInfo(o)
+            e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 27087) : ModelManager_1.ModelManager.MapModel.RemoveTemporaryTeleportInfo(o)
         })
     }
     static async CheckUseSoundBoxSkillRequestAsync()
@@ -321,7 +321,7 @@ class MapExploreToolController extends UiControllerBase_1.UiControllerBase
         var e = Protocol_1.Aki.Protocol.r0_.create();
         return {
             PhantomSkillId: 1011,
-            Content: await Net_1.Net.CallAsync(16116, e)
+            Content: await Net_1.Net.CallAsync(26947, e)
         }
     }
 }

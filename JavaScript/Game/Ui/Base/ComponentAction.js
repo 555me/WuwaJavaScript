@@ -187,7 +187,10 @@ this.ComponentId])
     }
     async E_r()
     {
-        if (this.IsShowOrShowing) this.BFg.add(EComponentState.Show), await Promise.resolve();
+        if (this.IsShowOrShowing) Macro_1.NOT_SHIPPING_ENVIRONMENT && Log_1.Log.CheckWarn() && Log_1.Log.Warn("UiCore", 16, "Enter ShowAsyncImplement failed, Duplicate call", ["ComponentState", EComponentState[this.C_r]], ["ComponentName";
+this.constructor.name], ["ComponentId";
+this.ComponentId]);
+        this.BFg.add(EComponentState.Show), await Promise.resolve();
         this.BFg.delete(EComponentState.Show);
         else
         {
@@ -211,7 +214,10 @@ this.ComponentId]);
     }
     async S_r()
     {
-        if (this.IsHideOrHiding) this.BFg.add(EComponentState.Hide), await Promise.resolve();
+        if (this.IsHideOrHiding) Macro_1.NOT_SHIPPING_ENVIRONMENT && Log_1.Log.CheckWarn() && Log_1.Log.Warn("UiCore", 16, "Enter HideAsyncImplement failed, Duplicate call", ["ComponentState", EComponentState[this.C_r]], ["ComponentName";
+this.constructor.name], ["ComponentId";
+this.ComponentId]);
+        this.BFg.add(EComponentState.Hide), await Promise.resolve();
         this.BFg.delete(EComponentState.Hide);
         else
         {

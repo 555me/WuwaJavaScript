@@ -23,7 +23,7 @@ class CodeSkill_Execute_Xunren extends CodeSkillBase_1.CodeSkillBase
     Szv()
     {
         var e;
-        this.Entity.GetComponent(227)?.HasTag(989377465) && (e = (this.SkillComp.SkillTarget?.Entity)?.GetComponent(232)) && e.AddBuff(MULTIPLAYER_TIME_STOP_BUFF_ID,
+        this.Entity.GetComponent(229)?.HasTag(989377465) && (e = (this.SkillComp.SkillTarget?.Entity)?.GetComponent(234)) && e.AddBuff(MULTIPLAYER_TIME_STOP_BUFF_ID,
         {
             InstigatorId: e.CreatureDataId,
             OuterStackCount: 1,

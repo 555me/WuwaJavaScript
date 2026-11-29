@@ -64,7 +64,7 @@ class ResPackageInfo
         this.V2C = [];
         this.H2C = !1;
         this.SpaceModel = new PackageSpaceModel;
-        this.GkS = new Map;
+        this.$8S = new Map;
         this.tgc.Init();
         this.rgc = this.tgc.LatestVersion;
         this.vgc = this.rgc !== this.tgc.RecordVersion
@@ -93,13 +93,13 @@ class ResPackageInfo
         var h, f;
         e = RemoteConfig_1.RemoteInfo.NewConfig.ResVersions.get("ManifestAggregated");
         e && (ResPackageInfo.Gov = new ResPackageInfo(n, new ResVersionInfo_1.AggregatedManifestVersionInfo(t, e.Version, e.IndexSha1)));
-        ResPackageInfo.FUS.length = 0;
+        ResPackageInfo.S3S.length = 0;
         for ([h, f] of RemoteConfig_1.RemoteInfo.NewTierConfig)
         {
             var c = ResPackageInfo.BuildTierPacks(f, (0, LauncherDeviceTierLib_1.TierToLabel)(h));
             if (h === RemoteConfig_1.RemoteInfo.ActiveTier)
             {
-                for (const l of c) ResPackageInfo.FUS.push(l);
+                for (const l of c) ResPackageInfo.S3S.push(l);
                 LauncherLog_1.LauncherLog.Info("已构建分级档位包", ["tier", (0, LauncherDeviceTierLib_1.TierToLabel)(h)], ["count", c.length])
             }
         }
@@ -127,7 +127,7 @@ class ResPackageInfo
     }
     static GetAllTierInfos()
     {
-        return ResPackageInfo.FUS
+        return ResPackageInfo.S3S
     }
     static GetAllTierableBaseInfos()
     {
@@ -290,19 +290,19 @@ class ResPackageInfo
     }
     SetTierPackageInfo(e, t)
     {
-        this.GkS.set(e, t)
+        this.$8S.set(e, t)
     }
     GetTierPackageInfo(e)
     {
-        if (e !== LauncherDeviceTierLib_1.ETier.None) return this.GkS.get(e)
+        if (e !== LauncherDeviceTierLib_1.ETier.None) return this.$8S.get(e)
     }
     HasTierPackageInfo(e)
     {
-        return e !== LauncherDeviceTierLib_1.ETier.None && this.GkS.has(e)
+        return e !== LauncherDeviceTierLib_1.ETier.None && this.$8S.has(e)
     }
     GetAllTierPackageInfos()
     {
-        return [...this.GkS.values()]
+        return [...this.$8S.values()]
     }
     EnumerateExpectedTargetFiles(e)
     {
@@ -419,10 +419,10 @@ this.igc]);
     {
         var i = this.AnalyzeSelfRequireFiles(e);
         s = this.GetTierPackageInfo(t);
-        return s ? (e = s.AnalyzeSelfRequireFiles(e); e = ResPackageInfo.OkS(i, e); this.SpaceModel.DownloadSize += s.SpaceModel.DownloadSize; this.SpaceModel.SavedSize += s.SpaceModel.SavedSize; this.SpaceModel.PatchPeak += s.SpaceModel.PatchPeak; this.SpaceModel.PatchNetDelta += s.SpaceModel.PatchNetDelta; this.SpaceModel.CopySize += s.SpaceModel.CopySize, e) : (t !== LauncherDeviceTierLib_1.ETier.None && LauncherLog_1.LauncherLog.Info("AnalyzeRequireFiles 无对应档位子包, 按 base 分析.", ["res";
+        return s ? (e = s.AnalyzeSelfRequireFiles(e); e = ResPackageInfo.W8S(i, e); this.SpaceModel.DownloadSize += s.SpaceModel.DownloadSize; this.SpaceModel.SavedSize += s.SpaceModel.SavedSize; this.SpaceModel.PatchPeak += s.SpaceModel.PatchPeak; this.SpaceModel.PatchNetDelta += s.SpaceModel.PatchNetDelta; this.SpaceModel.CopySize += s.SpaceModel.CopySize, e) : (t !== LauncherDeviceTierLib_1.ETier.None && LauncherLog_1.LauncherLog.Info("AnalyzeRequireFiles 无对应档位子包, 按 base 分析.", ["res";
 this.tgc.GetResType()], ["tier", (0, LauncherDeviceTierLib_1.TierToLabel)(t)]), i)
     }
-    static OkS(e, t)
+    static W8S(e, t)
     {
         return [[...e[0], ...t[0]], e[1] + t[1], e[2] + t[2], e[3] + t[3], e[4] + t[4], e[5] + t[5], e[6] + t[6], e[7] + t[7], e[8] + t[8]]
     }
@@ -823,5 +823,5 @@ ResPackageInfo.Egc = new Map;
 ResPackageInfo.QBm = new Map;
 ResPackageInfo.Gov = void 0;
 ResPackageInfo.qov = new Map;
-ResPackageInfo.FUS = [];
+ResPackageInfo.S3S = [];
 //# sourceMappingURL=ResPackageInfo.js.map

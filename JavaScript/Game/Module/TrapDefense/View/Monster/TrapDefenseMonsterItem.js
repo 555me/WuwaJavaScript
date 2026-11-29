@@ -1,4 +1,14 @@
 "use strict";
+var __decorate = this && this.__decorate || function (e, t, i, s)
+{
+    var o;
+    r = arguments.length;
+    h = r < 3 ? t : null === s ? s = Object.getOwnPropertyDescriptor(t, i) : s;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) h = Reflect.decorate(e, t, i, s);
+    else
+        for (var a = e.length - 1; 0 <= a; a--)(o = e[a]) && (h = (r < 3 ? o(h) : 3 < r ? o(t, i, h) : o(t, i)) || h);
+    return 3 < r && h && Object.defineProperty(t, i, h), h
+};
 Object.defineProperty(exports, "__esModule",
 {
     value: !0
@@ -28,10 +38,15 @@ class TrapDefenseMonsterItem extends LoopScrollMediumItemGrid_1.LoopScrollMedium
     {
         this.AllComponentLoadedCallback = this.r5d
     }
+    EditorShowActorLabel()
+    {
+        GlobalData_1.GlobalData.IsPlayInEditor && this.BdBuffData && this.RootItem?.GetOwner()?.SetActorLabel(this.BdBuffData.GetShowActorLabelStr())
+    }
     OnRefresh(e)
     {
         this.BdBuffData = e;
-        this.UpdateBuffInfo()
+        this.UpdateBuffInfo();
+        this.EditorShowActorLabel()
     }
     UpdateBuffInfo()
     {
@@ -73,5 +88,6 @@ class TrapDefenseMonsterItem extends LoopScrollMediumItemGrid_1.LoopScrollMedium
         this.OnClickMonsterItemCallback?.(this.BdBuffData)
     }
 }
+__decorate([Macro_1.MethodPruner], TrapDefenseMonsterItem.prototype, "EditorShowActorLabel", null);
 exports.TrapDefenseMonsterItem = TrapDefenseMonsterItem;
 //# sourceMappingURL=TrapDefenseMonsterItem.js.map

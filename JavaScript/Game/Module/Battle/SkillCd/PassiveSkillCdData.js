@@ -40,16 +40,16 @@ class WorldPassiveSkillCdData
     {
         let s = e.CdThreshold;
         return s < 0 && (s = CommonParamById_1.configCommonParamById.GetFloatConfig("PassiveSkillCdThreshold") ?? 0);
-        this.InitSkillCdCommon(i, e.Id, e.CDTime, e.IsShareAllCdSkill, s)
+        this.InitSkillCdCommon(i, e.Id, e.CDTime, e.IsShareAllCdSkill, s, e.MaxCount)
     }
-    InitSkillCdCommon(i, e, s, t, a)
+    InitSkillCdCommon(i, e, s, t, a; o = 1)
     {
-        let o = void 0;
-        var r, l;
-        n = i.Id;
-        t ? o = this.AllShareSkillCdData : (l = void 0, (o = this.EntitySkillCdMap.get(n)) || (o = i.GetComponent(0).IsRole() && (r = i.GetComponent(0).GetPbDataId(); l = this.OffRoleSkillCdMap.get(r)) ? (this.OffRoleSkillCdMap.delete(r), l) : new PassiveSkillCdData; this.EntitySkillCdMap.set(n, o)));
-        let d = o.SkillCdInfoMap.get(e);
-        return d || ((d = new PassiveSkillCdInfo_1.PassiveSkillCdInfo).SkillId = e; d.SkillCd = s, void 0 !== a && (d.Threshold = a); d.IsShareAllCdSkill = t; d.CurMaxCd = 0, (r = o.ServerSkillCd.get(e)) && ((l = Time_1.Time.ServerTimeStamp) < r && d.SkillCdFinishStampMap.set(n, Time_1.Time.FlowTime + (r - l)), o.ServerSkillCd.delete(e)), o.SkillCdInfoMap.set(e, d)), d.EntityIds.add(i.Id), d
+        let r = void 0;
+        var l, n;
+        d = i.Id;
+        t ? r = this.AllShareSkillCdData : (n = void 0, (r = this.EntitySkillCdMap.get(d)) || (r = i.GetComponent(0).IsRole() && (l = i.GetComponent(0).GetPbDataId(); n = this.OffRoleSkillCdMap.get(l)) ? (this.OffRoleSkillCdMap.delete(l), n) : new PassiveSkillCdData; this.EntitySkillCdMap.set(d, r)));
+        let h = r.SkillCdInfoMap.get(e);
+        return h || ((h = new PassiveSkillCdInfo_1.PassiveSkillCdInfo).SkillId = e; h.SkillCd = s, void 0 !== a && (h.Threshold = a); h.IsShareAllCdSkill = t; h.MaxUseCount = o; h.CurMaxCd = 0, (l = r.ServerSkillCd.get(e)) && ((n = Time_1.Time.ServerTimeStamp) < l && h.SkillCdFinishStampMap.set(d, Time_1.Time.FlowTime + (l - n)), r.ServerSkillCd.delete(e)), r.SkillCdInfoMap.set(e, h)), h.EntityIds.add(i.Id), h
     }
     RemoveEntity(i)
     {
@@ -74,7 +74,7 @@ class WorldPassiveSkillCdData
             {
                 var t, a;
                 o = MathUtils_1.MathUtils.LongToNumber(l.$Bs);
-                o <= s || (t = MathUtils_1.MathUtils.LongToNumber(l.r5n), (a = e.SkillCdInfoMap.get(t)) && i ? (a.SkillCdFinishStampMap.delete(i), a.SkillCdFinishStampMap.set(i, Time_1.Time.FlowTime + (o - s))) : e.ServerSkillCd.set(t, o))
+                o <= s || (t = MathUtils_1.MathUtils.LongToNumber(l.r5n), (a = e.SkillCdInfoMap.get(t)) && i ? (a.SkillCdFinishStampMap.delete(i), a.SkillCdFinishStampMap.set(i, Time_1.Time.FlowTime + (o - s)), a.UsedCountMap?.delete(i)) : e.ServerSkillCd.set(t, o))
             }
         }
     }

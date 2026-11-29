@@ -26,15 +26,15 @@ class PlayerElementalCoreDrawAbility extends PlayerElementalCoreFollowAbilityBas
     }
     ShouldActivate(t)
     {
-        return 1 === t.GetComponent(383).ElementalCoreState
+        return 1 === t.GetComponent(385).ElementalCoreState
     }
     ShouldDeactivate(t)
     {
-        return 1 !== t.GetComponent(383).ElementalCoreState
+        return 1 !== t.GetComponent(385).ElementalCoreState
     }
     OnActivated(t)
     {
-        var t = t.GetComponent(383);
+        var t = t.GetComponent(385);
         i = t.GetElementalCoreActor();
         i?.IsValid() && (this.j3 = 0; this._ae.FromUeVector(i.D_K2_GetActorLocation()); this.lwm.FromUeQuat(i.K2_GetActorQuaternion()), void 0 !== (t = t.GetCoreWhooshAudio())) && AudioSystem_1.AudioSystem.PostEvent(t, i)
     }
@@ -50,7 +50,7 @@ class PlayerElementalCoreDrawAbility extends PlayerElementalCoreFollowAbilityBas
     }
     OnTick(t, i)
     {
-        var t = t.GetComponent(383);
+        var t = t.GetComponent(385);
         e = t.Config.CoreConfig;
         if (e)
         {

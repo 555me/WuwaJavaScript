@@ -55,7 +55,7 @@ class LevelEventCaptureRequest extends LevelGeneralBase_1.LevelEventBase
                     o = (i(this.E0), ModelManager_1.ModelManager.VisionCaptureModel?.AllVisionEntityIds);
                     if (o)
                         for (const h of o.keys()) i(h);
-                    var o = EntitySystem_1.EntitySystem.Get(this.E0).GetComponent(224).ActorLocationProxy;
+                    var o = EntitySystem_1.EntitySystem.Get(this.E0).GetComponent(226).ActorLocationProxy;
                     s = Vector_1.Vector.Distance(o, l);
                     s = MathUtils_1.MathUtils.Clamp(s, e, p);
                     let n = MathUtils_1.MathUtils.GetNextPointWithDistance(l, o, s);

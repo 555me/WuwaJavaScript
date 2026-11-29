@@ -383,7 +383,7 @@ class SubPackageDownLoadModel extends ModelBase_1.ModelBase
     {
         var o, a;
         r = this.GetRecallResourceSize(e);
-        return r <= BigInt(0) ? this.zvM(e) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("SubPackageDownLoad", 5, "回顾资源完备但地块需重登，弹重启确认框", ["recallId", e]); this.OpenBlockNeedReLoginConfirm(), !1) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("SubPackageDownLoad", 5, "回顾资源完备", ["recallId", e]), !0) : (o = (Number(r) / GB_BYTES).toFixed(2), (a = new ConfirmBoxDefine_1.ConfirmBoxDataNew(558)).FunctionMap.set(1, () =>
+        return r <= BigInt(0) ? this.ixM(e) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("SubPackageDownLoad", 5, "回顾资源完备但地块需重登，弹重启确认框", ["recallId", e]); this.OpenBlockNeedReLoginConfirm(), !1) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("SubPackageDownLoad", 5, "回顾资源完备", ["recallId", e]), !0) : (o = (Number(r) / GB_BYTES).toFixed(2), (a = new ConfirmBoxDefine_1.ConfirmBoxDataNew(558)).FunctionMap.set(1, () =>
         {
             ControllerHolder_1.ControllerHolder.ConfirmBoxController.CloseConfirmBoxView()
         }), a.FunctionMap.set(2, () =>
@@ -391,7 +391,7 @@ class SubPackageDownLoadModel extends ModelBase_1.ModelBase
             this.DownLoadRecallResource(e)
         }); a.SetTextArgs(o), ControllerHolder_1.ControllerHolder.SubPackageController.ReportRecallDownLoadDialogLogEvent(e, r), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(a), !1)
     }
-    zvM(e)
+    ixM(e)
     {
         if (ResourceUpdateManager_1.ResourceDiffUpdaterManager.IsGrayBoxHit())
         {
@@ -431,12 +431,12 @@ class SubPackageDownLoadModel extends ModelBase_1.ModelBase
                     s && t.add(s)
                 }
             r.push(...t);
-            a = (await this.JvM(e, !0, !1))["dynamicId"];
+            a = (await this.rxM(e, !0, !1))["dynamicId"];
             a && !this.GetSubPackageDownLoadItemUpdater(a)[0]?.IsCompleteDownloaded() && r.push(a), 0 < r.length && (await ControllerHolder_1.ControllerHolder.SubPackageController.PrioritySubPackageDownLoading(r), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("SubPackageDownLoad_StartDownload")), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshSubPackDownLoadState)
         }
         else Log_1.Log.CheckError() && Log_1.Log.Error("SubPackageDownLoad", 5, "找不到回顾配置", ["recallId", e])
     }
-    ZvM(e)
+    oxM(e)
     {
         var o = new Set;
         for (const r of e.RecallQuests.values() ?? [])
@@ -446,14 +446,14 @@ class SubPackageDownLoadModel extends ModelBase_1.ModelBase
         }
         return o
     }
-    async JvM(e, o, a)
+    async rxM(e, o, a)
     {
         var r = RecallConfigByRecallId_1.configRecallConfigByRecallId.GetConfig(e);
         if (!r) return {
             dynamicId: void 0,
             cleared: !1
         };
-        var t = this.ZvM(r);
+        var t = this.oxM(r);
         if (!VideoResUpdate_1.VideoResUpdate.GetIsSeparateVideo() || t.size <= 0) return {
             dynamicId: void 0,
             cleared: !1
@@ -535,7 +535,7 @@ class SubPackageDownLoadModel extends ModelBase_1.ModelBase
         var o = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.SubDownLoadRecallProtectedIds);
         o && o.has(e) && (o.delete(e), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.SubDownLoadRecallProtectedIds, o), Log_1.Log.CheckInfo()) && Log_1.Log.Info("SubPackageDownLoad", 5, "移除受保护回顾资源recallId", ["recallId", e], ["protectedIds", [...o]])
     }
-    eyM(e)
+    nxM(e)
     {
         for (const o of this.S5y.values()) o.delete(e);
         this.jFm.delete(e);
@@ -569,8 +569,8 @@ class SubPackageDownLoadModel extends ModelBase_1.ModelBase
                         {
                             dynamicId: n,
                             cleared: i
-                        } = await this.JvM(s, !1, n);
-                    n ? (a.push(s); this.GetSubPackageDownLoadItemUpdater(n)[0]?.IsCompleteDownloaded() || t.push(n)) : i && (this.eyM((0, SubPackageDefine_1.getDynamicRecallId)(s)); this.RemoveRecallProtectedId(s), r.push(s))
+                        } = await this.rxM(s, !1, n);
+                    n ? (a.push(s); this.GetSubPackageDownLoadItemUpdater(n)[0]?.IsCompleteDownloaded() || t.push(n)) : i && (this.nxM((0, SubPackageDefine_1.getDynamicRecallId)(s)); this.RemoveRecallProtectedId(s), r.push(s))
                 }
                 Log_1.Log.CheckInfo() && Log_1.Log.Info("SubPackageDownLoad", 5, "按本地持久集合刷新回顾视频动态条目", ["rebuilt", a], ["removed", r], ["toDownLoad", t]), 0 < t.length && await ControllerHolder_1.ControllerHolder.SubPackageController.PushSubPackageDownLoading(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshSubPackageDownLoadByPriority)
             }

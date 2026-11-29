@@ -94,7 +94,7 @@ class QuickHackMarksIconItem extends UiPanelBase_1.UiPanelBase
     }
     Usi(i, e)
     {
-        1 === e ? this.XL0() : (1 === i && (this.QL0(), AudioSystem_1.AudioSystem.PostEvent(QuickHackDefine_1.QUICK_HACK_AUDIO_COMMON_MARKS_FINISH)); 2 === e && void 0 !== this.$Pe?.GetOwner()?.Entity?.GetComponent(378) && this.$D0(!1); 0 === e && (this.$Pe?.UnRegisterOnProgressChange(); this.$Pe?.UnRegisterOnStateChange(); this.j3 = TimerSystem_1.GameplayTimerSystem.Delay(this.b6p, 100)))
+        1 === e ? this.XL0() : (1 === i && (this.QL0(), AudioSystem_1.AudioSystem.PostEvent(QuickHackDefine_1.QUICK_HACK_AUDIO_COMMON_MARKS_FINISH)); 2 === e && void 0 !== this.$Pe?.GetOwner()?.Entity?.GetComponent(380) && this.$D0(!1); 0 === e && (this.$Pe?.UnRegisterOnProgressChange(); this.$Pe?.UnRegisterOnStateChange(); this.j3 = TimerSystem_1.GameplayTimerSystem.Delay(this.b6p, 100)))
     }
     XL0()
     {

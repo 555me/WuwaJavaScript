@@ -195,7 +195,7 @@ this.BlackBoard.CurrentRootDistance]);
         var s = Global_1.Global.BaseCharacter?.CharacterActorComponent;
         if (this.BlackBoard.IsInPlayerRange && !this.BlackBoard.RoadNetworkNavigationComponent.WasRecentlyRenderedOnScreen() && s)
         {
-            var h = this.BlackBoard.BlockTarget === Protocol_1.Aki.Protocol.kks.zAS;
+            var h = this.BlackBoard.BlockTarget === Protocol_1.Aki.Protocol.kks.X4S;
             if (!h)
             {
                 h = this.BlackBoard.CurrentRoadway?.RoadSpline;

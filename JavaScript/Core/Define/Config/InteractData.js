@@ -56,6 +56,10 @@ class InteractData
     {
         return this.longpressinteractconfig()
     }
+    get OptionUnlockTypeList()
+    {
+        return this.optionunlocktypelist()
+    }
     __init(t, i)
     {
         return this.z7 = t;
@@ -127,6 +131,12 @@ class InteractData
     longpressinteractconfig(t)
     {
         var i = this.J7.__offset(this.z7, 24);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
+    optionunlocktypelist(t)
+    {
+        var i = this.J7.__offset(this.z7, 26);
         i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }

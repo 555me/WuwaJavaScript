@@ -52,21 +52,21 @@ class SpecialEnergyBarJingRan extends SpecialEnergyBarBase_1.SpecialEnergyBarBas
         this.iTy = 0;
         this.vHy = !1;
         this.yHy = !1;
-        this.EeS = !1;
-        this.IeS = !1;
+        this.CtS = !1;
+        this.ptS = !1;
         this.bst = void 0;
         this.p2a = 0;
         this.Nml = !1;
-        this.guS = !1;
-        this.fuS = (t, i) =>
+        this.jmS = !1;
+        this.$mS = (t, i) =>
         {
-            this.IeS = !0;
+            this.ptS = !0;
             this.JIy?.MarkStateChange();
             this.ZIy?.MarkStateChange()
         };
-        this.CuS = (t, i) =>
+        this.WmS = (t, i) =>
         {
-            this.guS = i;
+            this.jmS = i;
             this.JIy?.SetStrengthState(i);
             this.ZIy?.SetStrengthState(i)
         };
@@ -87,11 +87,11 @@ class SpecialEnergyBarJingRan extends SpecialEnergyBarBase_1.SpecialEnergyBarBas
     AddEvents()
     {
         super.AddEvents();
-        this.ListenForTagAddOrRemoveChanged(StateYinTagId; this.fuS);
-        this.ListenForTagAddOrRemoveChanged(StateYangTagId; this.fuS);
+        this.ListenForTagAddOrRemoveChanged(StateYinTagId; this.$mS);
+        this.ListenForTagAddOrRemoveChanged(StateYangTagId; this.$mS);
         this.ListenForAttributeChanged(FISH_ENERGY_ATTR_ID; this.nTy);
         this.ListenForAttributeChanged(FISH_ENERGY_MAX_ATTR_ID; this.nTy);
-        this.ListenForTagAddOrRemoveChanged(StateStrengthTagId; this.CuS)
+        this.ListenForTagAddOrRemoveChanged(StateStrengthTagId; this.WmS)
     }
     async OnBeforeStartAsync()
     {
@@ -123,15 +123,15 @@ class SpecialEnergyBarJingRan extends SpecialEnergyBarBase_1.SpecialEnergyBarBas
         this.SHy();
         this.MHy(!0);
         var t = this.TagComponent?.HasTag(StateStrengthTagId) ?? !1;
-        this.CuS(StateStrengthTagId, t)
+        this.WmS(StateStrengthTagId, t)
     }
     Tick(t)
     {
-        super.Tick(t), (this.EeS || this.IeS) && this._Oe();
+        super.Tick(t), (this.CtS || this.ptS) && this._Oe();
         this.JIy?.Tick(t);
         this.ZIy?.Tick(t);
         this.aTy(t);
-        this.guS && (this.tst(); this.bst) ? this.bMc(this.bst.GetRemainDuration() < this.Config.ExtraFloatParams[2]) : this.bMc(!1)
+        this.jmS && (this.tst(); this.bst) ? this.bMc(this.bst.GetRemainDuration() < this.Config.ExtraFloatParams[2]) : this.bMc(!1)
     }
     OnAttributeChanged()
     {
@@ -146,7 +146,7 @@ class SpecialEnergyBarJingRan extends SpecialEnergyBarBase_1.SpecialEnergyBarBas
         var t = 0 < this.AttributeComponent.GetCurrentValue(this.AttributeId);
         t !== this.vHy && (this.vHy = t; this.GetItem(19)?.SetUIActive(t); this.GetItem(17)?.SetUIActive(t); this.MHy())
     }
-    TeS()
+    vtS()
     {
         switch (this._ii)
         {
@@ -160,7 +160,7 @@ class SpecialEnergyBarJingRan extends SpecialEnergyBarBase_1.SpecialEnergyBarBas
     }
     _Oe()
     {
-        this.TeS() ? this.EeS = !0 : (this.TagComponent?.HasTag(StateYangTagId) ? this.Owt(1) : this.Owt(0); this.IeS = !1; this.EeS = !1)
+        this.vtS() ? this.CtS = !0 : (this.TagComponent?.HasTag(StateYangTagId) ? this.Owt(1) : this.Owt(0); this.ptS = !1; this.CtS = !1)
     }
     Owt(t)
     {

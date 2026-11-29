@@ -141,12 +141,12 @@ this.Entity.Id]); 688751696 === this.fan?.GetPbDataId() && Log_1.Log.CheckError(
         };
         this.Fan = () =>
         {
-            if (this.fie === Protocol_1.Aki.Protocol.kks.sDS)
+            if (this.fie === Protocol_1.Aki.Protocol.kks.oVS)
             {
                 this.Nan = !0;
                 var t;
                 i = this.vzi.IsTurnAround;
-                i ? this.Tan?.HasTag(1325052483) ? this.Wan() : (t = this.Entity.GetComponent(209); this.vzi.IsWaitTurnComplete || this.jan ? t.OnPlayerInteractStart(i, !0; this.Wan) ? this.Oan = TimerSystem_1.TimerSystem.Delay(this.Wan, MAX_WAIT_NPC_TURN_TIME) : this.Wan() : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 43, "[ExecuteInteract]立即触发交互", ["EntityId";
+                i ? this.Tan?.HasTag(1325052483) ? this.Wan() : (t = this.Entity.GetComponent(211); this.vzi.IsWaitTurnComplete || this.jan ? t.OnPlayerInteractStart(i, !0; this.Wan) ? this.Oan = TimerSystem_1.TimerSystem.Delay(this.Wan, MAX_WAIT_NPC_TURN_TIME) : this.Wan() : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 43, "[ExecuteInteract]立即触发交互", ["EntityId";
 this.Entity.Id]), t.OnPlayerInteractStart(i, !1, void 0); this.Wan())) : this.Wan()
             }
         };
@@ -333,11 +333,11 @@ this.Entity.Id]); ModelManager_1.ModelManager.InteractionModel.InteractingEntity
     }
     Uan()
     {
-        Global_1.Global.BaseCharacter && (this.H4r = Global_1.Global.BaseCharacter.CharacterActorComponent; this.van = this.H4r.Entity.GetComponent(31); this.B6a && (this.Gan = !1; this.Han()); this.Tan = this.van.Entity.GetComponent(227); this.Dan = this.H4r.CreatureData.GetPlayerId() === ModelManager_1.ModelManager.CreatureModel.GetWorldOwner())
+        Global_1.Global.BaseCharacter && (this.H4r = Global_1.Global.BaseCharacter.CharacterActorComponent; this.van = this.H4r.Entity.GetComponent(31); this.B6a && (this.Gan = !1; this.Han()); this.Tan = this.van.Entity.GetComponent(229); this.Dan = this.H4r.CreatureData.GetPlayerId() === ModelManager_1.ModelManager.CreatureModel.GetWorldOwner())
     }
     nhn()
     {
-        return this.IsMatchRoleOption() ? this.ahn() ? this.hhn() ? this.lhn() ? (this.shn("[默认前置交互条件]自身被锁定"), !1) : this.IsInPlayerInteractiveRange() ? this.IsInScreenDetectRange() ? this.gan?.IsInInteractForbiddenRange ? (this.shn("[默认前置交互条件]在禁止触发范围内"), !1) : this.IsMatchRoleGravityDirect() ? this.HasLimitSitTag() ? this.IsOtherPlayerSummoned() ? (this.shn("[默认前置交互条件]其他玩家召唤物"), !1) : !((!this.Can || this.Can.HasMesh()) && (this.fie === Protocol_1.Aki.Protocol.kks.sDS || !this.San) && this._hn && (this.shn("[默认前置交互条件]NPC处于被控状态 " + this.ban), 1)) : (this.shn("[默认前置交互条件]含有不允许坐下Tag"), !1) : (this.shn("[默认前置交互条件]重力方向不匹配"), !1) : (this.shn("[默认前置交互条件]不在屏幕检测限制范围中"), !1) : (this.shn("[默认前置交互条件]不在交互范围中"), !1) : (this.shn("[默认前置交互条件]自身状态异常"), !1) : (this.shn("[默认前置交互条件]角色状态异常"), !1) : (this.shn("[默认前置交互条件]角色类型判断"), !1)
+        return this.IsMatchRoleOption() ? this.ahn() ? this.hhn() ? this.lhn() ? (this.shn("[默认前置交互条件]自身被锁定"), !1) : this.IsInPlayerInteractiveRange() ? this.IsInScreenDetectRange() ? this.gan?.IsInInteractForbiddenRange ? (this.shn("[默认前置交互条件]在禁止触发范围内"), !1) : this.IsMatchRoleGravityDirect() ? this.HasLimitSitTag() ? this.IsOtherPlayerSummoned() ? (this.shn("[默认前置交互条件]其他玩家召唤物"), !1) : !((!this.Can || this.Can.HasMesh()) && (this.fie === Protocol_1.Aki.Protocol.kks.oVS || !this.San) && this._hn && (this.shn("[默认前置交互条件]NPC处于被控状态 " + this.ban), 1)) : (this.shn("[默认前置交互条件]含有不允许坐下Tag"), !1) : (this.shn("[默认前置交互条件]重力方向不匹配"), !1) : (this.shn("[默认前置交互条件]不在屏幕检测限制范围中"), !1) : (this.shn("[默认前置交互条件]不在交互范围中"), !1) : (this.shn("[默认前置交互条件]自身状态异常"), !1) : (this.shn("[默认前置交互条件]角色状态异常"), !1) : (this.shn("[默认前置交互条件]角色类型判断"), !1)
     }
     ahn()
     {
@@ -349,17 +349,17 @@ this.Entity.Id]); ModelManager_1.ModelManager.InteractionModel.InteractingEntity
         if (t?.Valid) return t.IsInteractState;
         if (this.fie === Protocol_1.Aki.Protocol.kks.Proto_Animal || this.fie === Protocol_1.Aki.Protocol.kks.Proto_Monster)
         {
-            t = this.Entity.GetComponent(227);
+            t = this.Entity.GetComponent(229);
             if (t?.Valid && t.HasTag(1008164187)) return !1
         }
-        else if (this.fie === Protocol_1.Aki.Protocol.kks.sDS)
+        else if (this.fie === Protocol_1.Aki.Protocol.kks.oVS)
         {
-            t = this.Entity.GetComponent(209)?.GetCurrentState();
+            t = this.Entity.GetComponent(211)?.GetCurrentState();
             if (0 === t || 9 === t) return !1
         }
         else if (this.fie === Protocol_1.Aki.Protocol.kks.HI_)
         {
-            t = this.Entity.GetComponent(227);
+            t = this.Entity.GetComponent(229);
             if (t?.Valid && t.HasTag(786205849)) return !1
         }
         return !0
@@ -461,7 +461,7 @@ this.Entity.Id]); this.ban = !0; this.frC(t)))
     {
         var i;
         e = this.vzi.IsWaitMontageFinish;
-        s = this.Entity.GetComponent(209);
+        s = this.Entity.GetComponent(211);
         return "InterruptAtLoopEnd" === e && this.grC(CharacterNameDefines_1.CharacterNameDefines.LOOP_SECTION) ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 43, "[ExecuteInteract] 等待播完当前Loop片段后执行交互行为", ["EntityId";
 this.Entity.Id]); i = this.Entity.GetComponent(50)?.MainAnimInstance; this.crC = i?.GetCurrentActiveMontage(), !(s.StopPerformMontage(2,
         {
@@ -503,7 +503,7 @@ this.Entity.Id]);
         i.SetInterctCreatureDataId(e);
         ModelManager_1.ModelManager.ShopModel.InteractTarget = this.Entity.Id;
         const s = this.H4r.Entity;
-        e = s.GetComponent(227);
+        e = s.GetComponent(229);
         if (this.vzi.IsPlayerTurnAround && e?.HasTag(-1898186757))
         {
             this.H4r.ClearInput();
@@ -523,7 +523,7 @@ this.Entity.Id]);
         this.Fan();
         this.Han();
         this.CanRestartAi = !1;
-        this.fie === Protocol_1.Aki.Protocol.kks.sDS && this.Chn(t);
+        this.fie === Protocol_1.Aki.Protocol.kks.oVS && this.Chn(t);
         e = this.Yan(t);
         return this.XUa(), e
     }
@@ -613,8 +613,8 @@ this.Entity.Id]), TsInteractionUtils_1.TsInteractionUtils.HandleInteractionOptio
     }
     ehn()
     {
-        this.CanInteraction && (this.fie !== Protocol_1.Aki.Protocol.kks.sDS || !this.GetInteractController()?.IsTurnRecoveryImmediately && this.yan || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 37, "交互结束立即转回", ["EntityId";
-this.Entity.Id]); this.Entity.GetComponent(209)?.OnPlayerInteractEnd()); ModelManager_1.ModelManager.InteractionModel.InteractingEntity === this.Entity.Id) && (ModelManager_1.ModelManager.InteractionModel.InteractingEntity = void 0)
+        this.CanInteraction && (this.fie !== Protocol_1.Aki.Protocol.kks.oVS || !this.GetInteractController()?.IsTurnRecoveryImmediately && this.yan || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 37, "交互结束立即转回", ["EntityId";
+this.Entity.Id]); this.Entity.GetComponent(211)?.OnPlayerInteractEnd()); ModelManager_1.ModelManager.InteractionModel.InteractingEntity === this.Entity.Id) && (ModelManager_1.ModelManager.InteractionModel.InteractingEntity = void 0)
     }
     fhn()
     {
@@ -683,8 +683,8 @@ this.InteractRange]); this.fhn());
                 this.Ean && (this.ohn = !0)
             }
             else this.ohn = !0;
-            this.yan && (this.yan = !1; this.wan("离开交互范围"); this.fie === Protocol_1.Aki.Protocol.kks.sDS) && this.CanInteraction && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 37, "退出交互范围转身", ["EntityId";
-this.Entity.Id]); this.Entity.GetComponent(209)?.OnPlayerInteractEnd());
+            this.yan && (this.yan = !1; this.wan("离开交互范围"); this.fie === Protocol_1.Aki.Protocol.kks.oVS) && this.CanInteraction && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 37, "退出交互范围转身", ["EntityId";
+this.Entity.Id]); this.Entity.GetComponent(211)?.OnPlayerInteractEnd());
             this.Zan();
             this.Pan && !this.H3f() && (this.Pan = !1)
         }
@@ -830,6 +830,6 @@ this.Entity.Id]))
         this.vzi?.InitInteractPerceptionWithOffset(this.N3f)
     }
 };
-PawnInteractNewComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(219)], PawnInteractNewComponent);
+PawnInteractNewComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(221)], PawnInteractNewComponent);
 exports.PawnInteractNewComponent = PawnInteractNewComponent;
 //# sourceMappingURL=PawnInteractNewComponent.js.map

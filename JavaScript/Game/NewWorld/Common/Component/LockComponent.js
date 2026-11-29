@@ -28,7 +28,7 @@ let LockComponent = class LockComponent extends EntityComponent_1.EntityComponen
     }
     OnStart()
     {
-        this.inn = this.Entity.GetComponent(218);
+        this.inn = this.Entity.GetComponent(220);
         this.u1t = this.Entity.GetComponent(0);
         var t = this.u1t.GetEntityEnterComponentState();
         if (void 0 !== t) switch (t)

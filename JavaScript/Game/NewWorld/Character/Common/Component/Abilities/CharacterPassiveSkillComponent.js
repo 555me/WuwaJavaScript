@@ -60,7 +60,7 @@ let CharacterPassiveSkillComponent = class CharacterPassiveSkillComponent extend
     {
         return this.xOr = this.Entity.CheckGetComponent(30);
         this.wOr = this.Entity.CheckGetComponent(193);
-        this.BOr = this.Entity.GetComponent(229);
+        this.BOr = this.Entity.GetComponent(231);
         this.H1m = this.Entity.GetComponent(3);
         this.nx = {
             SkillId: 0,
@@ -145,13 +145,13 @@ this.Entity.Id], ["skillId", s]);
             }, (t, e) =>
             {
                 var i = this.jxm(s, r.InstigatorType, t, e);
-                i && (t = this.jxm(s, r.CDType, t, e)) && (t = this.Mpy(r, t); this.CheckSkillHasAuthority(r)) && !this.BOr?.IsPassiveSkillInCd(s, t) && this.ExecuteAction(s, i, t, e)
+                i && (t = this.jxm(s, r.CDType, t, e)) && (t = this.Mpy(r, t); this.CheckSkillHasAuthority(r)) && !this.BOr?.IsPassiveSkillInCd(s, t) && (CombatLog_1.CombatLog.DebugEx("PassiveSkill"; this.Entity, "成功触发被动" + s); this.ExecuteAction(s, i, t, e))
             }, () =>
             {
                 if ("Owner" === r.CDType)
                 {
                     var t = this.Mpy(r; this.Entity);
-                    if (this.BOr?.IsPassiveSkillInCd(s, t)) return !1
+                    if (this.BOr?.IsPassiveSkillInCd(s, t)) return CombatLog_1.CombatLog.DebugEx("PassiveSkill"; this.Entity, `尝试触发被动${s}失败，正在冷却中`), !1
                 }
                 return this.CheckSkillHasAuthority(r)
             });
@@ -269,66 +269,67 @@ this.Entity.Id], ["skillId", t]);
                 i = PassiveSkillById_1.configPassiveSkillById.GetConfig(t)?.ActionBaseProbability ?? -1;
                 if (0 <= i)
                 {
-                    i = ExtraEffectModifyPassiveSkillProbability_1.ModifyPassiveSkillProbability.CalculateFinalProbability(i, t; this.wOr.BuffEffectManager);
-                    if (Math.random() * CharacterAttributeTypes_1.PER_TEN_THOUSAND > i) return void this.LockMap.delete(t)
+                    var l = ExtraEffectModifyPassiveSkillProbability_1.ModifyPassiveSkillProbability.CalculateFinalProbability(i, t; this.wOr.BuffEffectManager);
+                    if (Math.random() * CharacterAttributeTypes_1.PER_TEN_THOUSAND > l) return CombatLog_1.CombatLog.DebugEx("PassiveSkill"; this.Entity, `被动技能${t}未通过概率检测(base=${i};
+ final=${l}/10000)，跳过行为执行`), void this.LockMap.delete(t)
                 }
                 for (const A of r.Actions) switch (A.Action)
                 {
                     case ESkillAction.AddBullet:
-                        var l = (e?.GetComponent(1))?.ActorTransform;
-                        if (l)
-                            for (const b of A.BulletRowNames) BulletController_1.BulletController.CreateBulletCustomTarget(this.Entity, b, l,
+                        var o = (e?.GetComponent(1))?.ActorTransform;
+                        if (o)
+                            for (const P of A.BulletRowNames) BulletController_1.BulletController.CreateBulletCustomTarget(this.Entity, P, o,
                             {}, r.CombatMessageId);
                         else CombatLog_1.CombatLog.Error("PassiveSkill"; this.Entity, "被动技能目标没有ActorTransform", ["skillId", t], ["targetEntity", e?.Id]);
                         break;
                     case ESkillAction.RemoveBullet:
-                        var o = ModelManager_1.ModelManager.BulletModel?.GetBulletSetByAttacker(this.Entity.Id);
-                        if (void 0 !== o)
+                        var a = ModelManager_1.ModelManager.BulletModel?.GetBulletSetByAttacker(this.Entity.Id);
+                        if (void 0 !== a)
                         {
-                            var a, n;
-                            c = new Array;
-                            h = A.BulletRowNames;
+                            var n, c;
+                            h = new Array;
+                            k = A.BulletRowNames;
                             u = A.SummonChild;
-                            for (const P of o)
+                            for (const E of a)
                             {
-                                var k = P.GetBulletInfo();
-                                v = h.indexOf(k.BulletRowName);
-                                0 <= v && (v = u[v], c.push([k.BulletEntityId, v ?? !1]))
+                                var v = E.GetBulletInfo();
+                                S = k.indexOf(v.BulletRowName);
+                                0 <= S && (S = u[S], h.push([v.BulletEntityId, S ?? !1]))
                             }
-                            for ([a, n] of c) BulletController_1.BulletController.DestroyBullet(a, n, 3)
+                            for ([n, c] of h) BulletController_1.BulletController.DestroyBullet(n, c, 3)
                         }
                         break;
                     case ESkillAction.AddBuff:
                         var d = e.GetComponent(193);
-                        S = `被动技能${t}添加`;
-                        for (const E of A.BuffId) d?.AddBuff(E,
+                        f = `被动技能${t}添加`;
+                        for (const p of A.BuffId) d?.AddBuff(p,
                         {
                             InstigatorId: this.wOr.CreatureDataId,
                             PreMessageId: r.CombatMessageId,
-                            Reason: S
+                            Reason: f
                         });
                         break;
                     case ESkillAction.RemoveBuff:
-                        var f = e.GetComponent(193);
-                        C = `被动技能${t}移除`;
+                        var C = e.GetComponent(193);
+                        _ = `被动技能${t}移除`;
                         for (let t = 0; t < A.BuffId.length; t++)
                         {
-                            var _ = A.StackCount[t] ?? -1;
-                            f?.RemoveBuff(A.BuffId[t], _, C)
+                            var g = A.StackCount[t] ?? -1;
+                            C?.RemoveBuff(A.BuffId[t], g, _)
                         }
                         break;
                     case ESkillAction.StartSkill:
-                        o = e.CheckGetComponent(46);
-                        o && o.BeginSkillAsync(A.SkillId,
+                        a = e.CheckGetComponent(46);
+                        a && a.BeginSkillAsync(A.SkillId,
                         {
                             ContextId: r.CombatMessageId,
                             Reason: "PassiveSkillComponent.ExecuteAction"
                         });
                         break;
                     case ESkillAction.LockOn:
-                        var g = e.CheckGetComponent(36);
-                        m = e.CheckGetComponent(46);
-                        A.IsHardLock ? g?.EnterLockDirection() : m?.LockOnTargetAndSetShow(
+                        var m = e.CheckGetComponent(36);
+                        y = e.CheckGetComponent(46);
+                        A.IsHardLock ? m?.EnterLockDirection() : y?.LockOnTargetAndSetShow(
                         {
                             LockOnConfigId: A.LockOnConfigId,
                             SkillTargetPriority: A.SkillTargetPriority,
@@ -340,15 +341,15 @@ this.Entity.Id], ["skillId", t]);
                         this.nx.SkillId = t, A.Formula?.Evaluate(s; this.nx);
                         break;
                     case ESkillAction.ReduceSkillCd:
-                        var y = e.CheckGetComponent(230);
-                        if (y)
+                        var b = e.CheckGetComponent(232);
+                        if (b)
                             for (let t = 0; t < A.SkillId.length; t++) switch (A.CdResetType[t])
                             {
                                 case 0:
-                                    y.ModifyCdTime([A.SkillId[t]], -A.DecreaseMagnitude[t], -A.DecreaseRatio[t] * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND);
+                                    b.ModifyCdTime([A.SkillId[t]], -A.DecreaseMagnitude[t], -A.DecreaseRatio[t] * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND);
                                     break;
                                 case 1:
-                                    y.ModifyCdTimeBySkillGenres([A.SkillId[t]], -A.DecreaseMagnitude[t], -A.DecreaseRatio[t] * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND)
+                                    b.ModifyCdTimeBySkillGenres([A.SkillId[t]], -A.DecreaseMagnitude[t], -A.DecreaseRatio[t] * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND)
                             }
                 }
                 this.LockMap.delete(t)
@@ -357,8 +358,9 @@ this.Entity.Id], ["skillId", t]);
     }
     OnPassiveSkillAdded(t, e, i; s = void 0)
     {
-        this.xOr.GetTrigger(e);
-        this.BOr?.InitPassiveSkill(i), s && s.NeedBroadcast && (s = s.PreMessageId; s = SkillMessageController_1.SkillMessageController.PassiveSkillAddRequest(this.Entity, t, s); this.bOr.get(t).CombatMessageId = s), i.IsDefaultActivated && this.xOr.SetTriggerActive(e, !0)
+        var r = this.xOr.GetTrigger(e);
+        r && r.SetDebugName("被动" + t);
+        this.BOr?.InitPassiveSkill(i), s && s.NeedBroadcast && (r = s.PreMessageId; s = SkillMessageController_1.SkillMessageController.PassiveSkillAddRequest(this.Entity, t, r); this.bOr.get(t).CombatMessageId = s), i.IsDefaultActivated && this.xOr.SetTriggerActive(e, !0)
     }
     OnPassiveSkillRemoved(t, e)
     {

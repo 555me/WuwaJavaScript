@@ -160,6 +160,6 @@ this.R4p])
         this.V0y.set(e, o), ControllerHolder_1.ControllerHolder.SplineConstrainedDragController.OnDraggableRegistered(o)
     }
 };
-DragActorPlayComponent = DragActorPlayComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(301)], DragActorPlayComponent);
+DragActorPlayComponent = DragActorPlayComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(303)], DragActorPlayComponent);
 exports.DragActorPlayComponent = DragActorPlayComponent;
 //# sourceMappingURL=DragActorPlayComponent.js.map

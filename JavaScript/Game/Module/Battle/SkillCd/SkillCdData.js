@@ -94,7 +94,7 @@ class WorldSkillCdData
         var l = t.get(i);
         if (l)
         {
-            if (0 < l.length)
+            if (e.IsInCd() && e.ResetAllCd(), 0 < l.length)
             {
                 var o = Time_1.Time.ServerTimeStamp;
                 let t = 0;

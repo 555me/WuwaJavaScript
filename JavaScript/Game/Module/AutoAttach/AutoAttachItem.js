@@ -21,10 +21,10 @@ class AutoAttachItem extends UiPanelBase_1.UiPanelBase
         this.AllData = void 0;
         this.DragState = !1;
         this.NQf = void 0;
-        this.jES = !1;
-        this.$ES = t =>
+        this.bDS = !1;
+        this.PDS = t =>
         {
-            this.WES();
+            this.DDS();
             this.OnSelectToggleClick()
         }, t && this.CreateThenShowByActor(t)
     }
@@ -51,7 +51,7 @@ class AutoAttachItem extends UiPanelBase_1.UiPanelBase
     }
     InitItem()
     {
-        this.KES();
+        this.ADS();
         this.RKe = this.SourceView.GetDataLength();
         this.DKe < this.RKe || !this.SourceView.GetIfCircle() ? this.CurrentShowItemIndex = this.DKe : this.CurrentShowItemIndex = this.DKe - this.SourceView.GetShowItemNum();
         this.PKe()
@@ -80,7 +80,7 @@ class AutoAttachItem extends UiPanelBase_1.UiPanelBase
         this.CurrentShowItemIndex = t[1];
         0 === this.CurrentMoveDirection ? this.RootItem.SetAnchorOffsetX(t[0]) : this.RootItem.SetAnchorOffsetY(t[0]);
         this.SourceView.GetIfCircle() || this.UKe || (t = 0 <= this.CurrentShowItemIndex && this.CurrentShowItemIndex < this.RKe || this.AKe; this.RootItem.SetUIActive(t)), i !== this.CurrentShowItemIndex && this.RefreshItem();
-        this.WES();
+        this.DDS();
         this.OnMoveItem()
     }
     GetCurrentMovePercentage()
@@ -147,7 +147,7 @@ class AutoAttachItem extends UiPanelBase_1.UiPanelBase
     }
     Select()
     {
-        this.SelectState || (this.SelectState = !0; this.WES(); this.OnSelect())
+        this.SelectState || (this.SelectState = !0; this.DDS(); this.OnSelect())
     }
     OnControllerDragStart()
     {
@@ -160,25 +160,25 @@ class AutoAttachItem extends UiPanelBase_1.UiPanelBase
     ForceUnSelectItem()
     {
         this.SelectState = !1;
-        this.WES();
+        this.DDS();
         this.OnUnSelect()
     }
     GetSelectToggle()
     {}
     OnSelectToggleClick()
     {}
-    KES()
+    ADS()
     {
-        this.jES || (this.jES = !0; this.NQf = this.GetSelectToggle(); this.NQf?.OnStateChange.Add(this.$ES))
+        this.bDS || (this.bDS = !0; this.NQf = this.GetSelectToggle(); this.NQf?.OnStateChange.Add(this.PDS))
     }
-    WES()
+    DDS()
     {
         this.NQf?.SetToggleStateForce(this.SelectState ? 1 : 0, !1)
     }
     OnBeforeDestroyImplement()
     {
         super.OnBeforeDestroyImplement();
-        this.NQf?.OnStateChange.Remove(this.$ES);
+        this.NQf?.OnStateChange.Remove(this.PDS);
         this.NQf = void 0
     }
     GetCurrentPosition()

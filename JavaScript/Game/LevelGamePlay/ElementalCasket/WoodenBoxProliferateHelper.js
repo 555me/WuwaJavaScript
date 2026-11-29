@@ -33,15 +33,15 @@ class WoodenBoxProliferateHelper
     }
     static Launch(e, t)
     {
-        t = this.LES(t);
+        t = this.iDS(t);
         e.RequestLaunch(t.PlantType, t.Radius, t.Count, t.Positions, t.Duration)
     }
     static Restore(e, t)
     {
-        t = this.LES(t);
+        t = this.iDS(t);
         e.RestorePlants(t.PlantType, t.Radius, t.Count, t.Positions)
     }
-    static LES(e)
+    static iDS(e)
     {
         var t = plantTypeMap[e.ProliferateVisualType] ?? 0;
         o = e.ProliferateDuration ?? DEFAULT_PROLIFERATE_DURATION;

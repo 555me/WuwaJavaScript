@@ -109,29 +109,29 @@ class UrlPrefixSelector
         }
         static Evaluated(e, r)
         {
-            UrlPrefixSelector.U2S = CdnScoreFormula_1.CLIENT_BUILTIN_CDN_SCORE_FORMULA_NAME, UrlPrefixSelector.x2S.clear();
+            UrlPrefixSelector.P9S = CdnScoreFormula_1.CLIENT_BUILTIN_CDN_SCORE_FORMULA_NAME, UrlPrefixSelector.D9S.clear();
             var t = BaseConfigController_1.BaseConfigController.GetCdnScoreCfg();
             o = (0, CdnScoreFormula_1.selectCdnScoreFormula)(t);
             i = o.Formula;
             let n = o.Reason;
             a = !1;
-            if (i && (void 0 !== (o = UrlPrefixSelector.B2S(i, e, r)) ? (n = o, LauncherLog_1.LauncherLog.Info("CDN评分公式执行失败，回退客户端默认公式", ["error", o])) : (UrlPrefixSelector.U2S = i.Name; a = !0)), UrlPrefixSelector.k2S(t?.UsedCandidate, n, a, e, r, a ? i?.Order : "desc"), 1 < UrlPrefixSelector.mSr.length && UrlPrefixSelector.mSr.sort((e, r) => r.EvalPoint - e.EvalPoint || e.OriginOrder - r.OriginOrder), UrlPrefixSelector.mSr && 0 < UrlPrefixSelector.mSr.length)
+            if (i && (void 0 !== (o = UrlPrefixSelector.A9S(i, e, r)) ? (n = o, LauncherLog_1.LauncherLog.Info("CDN评分公式执行失败，回退客户端默认公式", ["error", o])) : (UrlPrefixSelector.P9S = i.Name; a = !0)), UrlPrefixSelector.U9S(t?.UsedCandidate, n, a, e, r, a ? i?.Order : "desc"), 1 < UrlPrefixSelector.mSr.length && UrlPrefixSelector.mSr.sort((e, r) => r.EvalPoint - e.EvalPoint || e.OriginOrder - r.OriginOrder), UrlPrefixSelector.mSr && 0 < UrlPrefixSelector.mSr.length)
                 for (const l of UrlPrefixSelector.mSr) LauncherLog_1.LauncherLog.Info("整体完成评估", ["prefix", l.Address], ["size", l.DownloadedSize], ["speed", l.Speed], ["price", l.Price], ["originOrder", l.OriginOrder], ["raw";
 UrlPrefixSelector.GetLastRawValue(l.Address)], ["point", l.EvalPoint])
         }
-        static k2S(e, r, t, o, i, n)
+        static U9S(e, r, t, o, i, n)
         {
-            LauncherLog_1.LauncherLog.Info("CDN评分公式选择结果", ["source", t ? "cdn_config" : "client_builtin"], ["selected", UrlPrefixSelector.U2S], ["used", e], ["reason", r], ["remainSize", o], ["fileCount", i], ["order", n]);
+            LauncherLog_1.LauncherLog.Info("CDN评分公式选择结果", ["source", t ? "cdn_config" : "client_builtin"], ["selected", UrlPrefixSelector.P9S], ["used", e], ["reason", r], ["remainSize", o], ["fileCount", i], ["order", n]);
             t = new HotPatchLogReport_1.HotPatchLog;
             t.s_step_id = "cdn_score_cfg_select";
             o = {
-                Selected: UrlPrefixSelector.U2S,
+                Selected: UrlPrefixSelector.P9S,
                 Reason: r,
                 Used: e
             };
             t.s_step_result = LauncherSerialize_1.LauncherJson.Stringify(o), HotPatchLogReport_1.HotPatchLogReport.Report(t)
         }
-        static B2S(e, r, t)
+        static A9S(e, r, t)
         {
             var o = UrlPrefixSelector.mSr;
             if (o && !(o.length <= 0))
@@ -159,16 +159,16 @@ UrlPrefixSelector.GetLastRawValue(l.Address)], ["point", l.EvalPoint])
                 const d = "asc" === e.Order ? 1 : -1;
                 n.sort((e, r) => (e.Value - r.Value) * d || e.Info.OriginOrder - r.Info.OriginOrder);
                 var l = n.length;
-                for (let e = 0; e < l; e++) n[e].Info.EvalPoint = l - e, UrlPrefixSelector.x2S.set(n[e].Info.Address, n[e].Value)
+                for (let e = 0; e < l; e++) n[e].Info.EvalPoint = l - e, UrlPrefixSelector.D9S.set(n[e].Info.Address, n[e].Value)
             }
         }
         static GetLastFormulaName()
         {
-            return UrlPrefixSelector.U2S
+            return UrlPrefixSelector.P9S
         }
         static GetLastRawValue(e)
         {
-            return UrlPrefixSelector.x2S.get(e)
+            return UrlPrefixSelector.D9S.get(e)
         }
         static GetPrimaryPrefixList()
         {
@@ -208,8 +208,8 @@ UrlPrefixSelector.GetLastRawValue(l.Address)], ["point", l.EvalPoint])
         {
             UrlPrefixSelector.IsEvalShuffle() ? (0, ProcedureUtil_1.randomArray)(e) : 1 < e.length && e.sort((e, r) => e.OriginOrder - r.OriginOrder)
         }
-    }(exports.UrlPrefixSelector = UrlPrefixSelector).U2S = CdnScoreFormula_1.CLIENT_BUILTIN_CDN_SCORE_FORMULA_NAME;
-    UrlPrefixSelector.x2S = new Map;
+    }(exports.UrlPrefixSelector = UrlPrefixSelector).P9S = CdnScoreFormula_1.CLIENT_BUILTIN_CDN_SCORE_FORMULA_NAME;
+    UrlPrefixSelector.D9S = new Map;
     class RequestFileInfo
     {
         constructor()

@@ -178,7 +178,7 @@ this.Entity.Id]);
     }
     static get Dependencies()
     {
-        return [224, 0]
+        return [226, 0]
     }
     get IsMovingPrepareCompleted()
     {
@@ -212,11 +212,11 @@ this.Entity.Id]);
     OnStart()
     {
         var e;
-        return this.ActorComp = this.Entity.GetComponent(224);
+        return this.ActorComp = this.Entity.GetComponent(226);
         this.Nln = this.Entity.GetComponent(177);
         this.Oln = this.Entity.GetComponent(148);
-        this.Lie = this.Entity.GetComponent(227);
-        this.U4u = this.Entity.GetComponent(340);
+        this.Lie = this.Entity.GetComponent(229);
+        this.U4u = this.Entity.GetComponent(342);
         this.Nln?.SetEnableMovementSync(!1, "SceneItemMoveComponent OnStart");
         this.EIe && this.EIe.GetPbEntityInitData() && (this.Entity.GameBudgetConfig.GroupName.op_Equality(FNameUtil_1.FNameUtil.GetDynamicFName("MoveSceneItemEntity")) && (this.H7u = !0), Info_1.Info.EnableForceTick || (this.o4o = this.ActorComp.Owner.GetComponentByClass(UE.KuroSceneItemMoveComponent.StaticClass()); this.o4o?.IsValid() || (this.o4o = this.ActorComp.Owner.AddComponentByClass(UE.KuroSceneItemMoveComponent.StaticClass(), !1, new UE.Transform, !1)); this.o4o.Kuro_SetGravityDirect(this.ActorComp.ActorGravityDirectProxy.ToUeVectorOld()); this.o4o.SetTickingMoveEnable(!1); this.TZu(this.pZu); this.Qbu(this.yZu); this.H7u && this.o4o.SetKuroOnlyTickOutside(!0), (e = ModelManager_1.ModelManager.CreatureModel?.GetEntityById(this.Entity.Id)) && !EventSystem_1.EventSystem.HasWithTarget(e, EventDefine_1.EEventName.RemoveEntity; this.ued) && EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, e, EventDefine_1.EEventName.RemoveEntity; this.ued), ModelManager_1.ModelManager.AvoidanceModel.UseRVOAvoidance && (this.o4o.SetAvoidanceGroupMask(ModelManager_1.ModelManager.AvoidanceModel.SceneItemAvoidanceGroupMask); this.o4o.SetGroupsToAvoidMask(ModelManager_1.ModelManager.AvoidanceModel.SceneItemGroupsToAvoidMask); this.o4o.AvoidanceRadius = ModelManager_1.ModelManager.AvoidanceModel.SceneItemAvoidanceRadius; this.o4o.SetAvoidanceEnabled(!0)))), !0
     }
@@ -306,7 +306,7 @@ this.Entity.IsInit]),
         t.M0a.g0a = e.MoveTime;
         t.M0a.f0a = e.StayTime;
         t.M0a.v0a = e.MaxSpeed;
-        t.M0a.p0a = e.Acceleration, Net_1.Net.Call(24132, t; e =>
+        t.M0a.p0a = e.Acceleration, Net_1.Net.Call(26391, t; e =>
         {})
     }
     HandleMoveToTarget(e)

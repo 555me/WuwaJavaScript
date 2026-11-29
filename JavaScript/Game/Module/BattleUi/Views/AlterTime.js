@@ -12,7 +12,9 @@ class AlterTime extends UiPanelBase_1.UiPanelBase
     constructor()
     {
         super(...arguments);
-        this.TYe = void 0
+        this.TYe = void 0;
+        this.Lrt = !1;
+        this.Z$e = void 0
     }
     OnRegisterComponent()
     {
@@ -20,19 +22,35 @@ class AlterTime extends UiPanelBase_1.UiPanelBase
     }
     OnBeforeDestroy()
     {
-        this.TYe = void 0
+        this.TYe = void 0;
+        this.Lrt = !1;
+        this.Z$e = void 0
     }
     OnStart()
     {
         this.TYe = this.GetText(0);
-        this.SetUiActive(!1)
+        this.SetUiActive(this.Lrt);
+        this.hRS()
     }
-    SetCountdownText(e)
+    SetVisible(t)
     {
-        var t = Math.floor(e / TimeUtil_1.TimeUtil.InverseMillisecond);
-        let i = String(e % TimeUtil_1.TimeUtil.InverseMillisecond);
-        i = i.substring(0, 2);
-        this.TYe.SetText(t + ":" + i)
+        this.Lrt = t;
+        this.SetUiActive(t)
+    }
+    SetCountdownText(t)
+    {
+        this.Z$e = t;
+        this.hRS()
+    }
+    hRS()
+    {
+        if (this.TYe && void 0 !== this.Z$e)
+        {
+            var i = Math.floor(this.Z$e / TimeUtil_1.TimeUtil.InverseMillisecond);
+            let t = String(this.Z$e % TimeUtil_1.TimeUtil.InverseMillisecond);
+            t = t.substring(0, 2);
+            this.TYe.SetText(i + ":" + t)
+        }
     }
 }
 exports.AlterTime = AlterTime;

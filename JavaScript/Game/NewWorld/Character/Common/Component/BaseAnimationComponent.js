@@ -267,7 +267,7 @@ this.sh0[1] * MathUtils_1.MathUtils.RadToDeg]]
     }
     CheckNpcAnimationAssets()
     {
-        if (GlobalData_1.GlobalData.IsPlayInEditor && this.ActorComp?.Valid && 1 !== this.Mesh.AnimationMode && this.ActorComp.CreatureData.GetEntityType() === Protocol_1.Aki.Protocol.kks.sDS)
+        if (GlobalData_1.GlobalData.IsPlayInEditor && this.ActorComp?.Valid && 1 !== this.Mesh.AnimationMode && this.ActorComp.CreatureData.GetEntityType() === Protocol_1.Aki.Protocol.kks.oVS)
         {
             var t = this.MainAnimInstance;
             if (t?.IsValid())

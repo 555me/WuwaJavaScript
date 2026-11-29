@@ -107,7 +107,7 @@ class PawnInteractController
         this.x_d = void 0;
         this.PreTalkConfigs = void 0;
         this.PlayerInteractiveRange = void 0;
-        this.MRM = void 0;
+        this._3M = void 0;
         this.ForbiddenRange = 0;
         this.IsPlayerTurnAround = !1;
         this.NUe = 0;
@@ -149,7 +149,7 @@ class PawnInteractController
         this.PlayerInteractiveRange = void 0;
         this.PreTalkConfigs = void 0;
         this.SectorRange = void 0;
-        this.MRM = void 0;
+        this._3M = void 0;
         this.OnInteractionUpdate = void 0;
         this.OnInteractActionEnd = void 0, InteractConfirmController_1.InteractConfirmController.CheckHandleValid(this.SecondConfirmHandle) && InteractConfirmController_1.InteractConfirmController.CancelAction(this.SecondConfirmHandle);
         this.SecondConfirmHandle = 0;
@@ -193,7 +193,7 @@ class PawnInteractController
                         break;
                     case IComponent_1.EInteractPlayerDiractionType.Npc:
                 }
-                if (e.ScreenDetectLimit && (this.MRM = e.ScreenDetectLimit), e.ForbiddenRange && (this.ForbiddenRange = e.ForbiddenRange), e.InteractPointOffset && (this.LocationOffset = Vector_1.Vector.Create(e.InteractPointOffset.X || 0, e.InteractPointOffset.Y, e.InteractPointOffset.Z)), e.InteractCameraOffsetConfig && (this.InteractCameraOffsetConifg = e.InteractCameraOffsetConfig), e.TidContent && (this.yrr = e.TidContent), e.InterruptMontageType && (this.IsWaitMontageFinish = e.InterruptMontageType); this.Drr = e.DoIntactType, e.TurnAroundType)
+                if (e.ScreenDetectLimit && (this._3M = e.ScreenDetectLimit), e.ForbiddenRange && (this.ForbiddenRange = e.ForbiddenRange), e.InteractPointOffset && (this.LocationOffset = Vector_1.Vector.Create(e.InteractPointOffset.X || 0, e.InteractPointOffset.Y, e.InteractPointOffset.Z)), e.InteractCameraOffsetConfig && (this.InteractCameraOffsetConifg = e.InteractCameraOffsetConfig), e.TidContent && (this.yrr = e.TidContent), e.InterruptMontageType && (this.IsWaitMontageFinish = e.InterruptMontageType); this.Drr = e.DoIntactType, e.TurnAroundType)
                 {
                     switch (e.TurnAroundType)
                     {
@@ -366,7 +366,7 @@ t.GetPbDataId()])
     IsInScreenDetectRange()
     {
         var t, i, e;
-        return !this.MRM || !(i = Global_1.Global.CharacterController) || !!UE.GameplayStatics.D_ProjectWorldToScreen(i; this.GetInteractPoint().ToUeVector(), PawnInteractController.ERM, !1) && (t = (0, puerts_1.$unref)(PawnInteractController.ERM); i.GetViewportSize(PawnInteractController.IRM, PawnInteractController.TRM); i = (0, puerts_1.$unref)(PawnInteractController.IRM); e = (0, puerts_1.$unref)(PawnInteractController.TRM), TsInteractionUtils_1.TsInteractionUtils.IsScreenPositionInDetectShape(t, i, e; this.MRM))
+        return !this._3M || !(i = Global_1.Global.CharacterController) || !!UE.GameplayStatics.D_ProjectWorldToScreen(i; this.GetInteractPoint().ToUeVector(), PawnInteractController.u3M, !1) && (t = (0, puerts_1.$unref)(PawnInteractController.u3M); i.GetViewportSize(PawnInteractController.c3M, PawnInteractController.d3M); i = (0, puerts_1.$unref)(PawnInteractController.c3M); e = (0, puerts_1.$unref)(PawnInteractController.d3M), TsInteractionUtils_1.TsInteractionUtils.IsScreenPositionInDetectShape(t, i, e; this._3M))
     }
     Zuc()
     {
@@ -657,7 +657,7 @@ this.GetPbDataId()], ["IsMatch", n]), n
     {
         t >= this.prr.length || !(t = this.prr[t]).Disabled && this.Nrr(t) && (PlotController_1.PlotController.EndInteraction("Flow" === t.Type.Type), TsInteractionUtils_1.TsInteractionUtils.HandleInteractionOptionNew(t, this))
     }
-    MAM(t)
+    r9M(t)
     {
         if ("Direct" === t.DoIntactType && 0 === t.OptionType && !t.Disabled && !StringUtils_1.StringUtils.IsEmpty(t.TidContent))
         {
@@ -694,7 +694,7 @@ this.GetPbDataId()], ["IsMatch", n]), n
     }
     Nrr(i)
     {
-        if (this.MAM(i)) return !1;
+        if (this.r9M(i)) return !1;
         let t = !1;
         if (6 === i.Context?.Type && i.Condition && 0 < i.Condition.Conditions.length)
             for (const n of i.Condition.Conditions)
@@ -812,12 +812,12 @@ this.GetPbDataId()], ["IsMatch", n]), n
     }
     HandleInteractRequest()
     {
-        this.frr?.Valid && (WorldFunctionLibrary_1.default.GetEntityTypeByEntity(this.frr.Entity.Id) === Protocol_1.Aki.Protocol.kks.sDS && (this.frr.Entity.GetComponent(51)?.MoveController)?.PushMoveInfo(); this.frr.SetInteractionState(!1, "发送交互请求"), InputDistributeController_1.InputDistributeController.RefreshInputTag());
+        this.frr?.Valid && (WorldFunctionLibrary_1.default.GetEntityTypeByEntity(this.frr.Entity.Id) === Protocol_1.Aki.Protocol.kks.oVS && (this.frr.Entity.GetComponent(51)?.MoveController)?.PushMoveInfo(); this.frr.SetInteractionState(!1, "发送交互请求"), InputDistributeController_1.InputDistributeController.RefreshInputTag());
         this.OnInteractActionEnd && this.OnInteractActionEnd()
     }
     HandleInteractResponse(t, i)
     {
-        this.frr?.Valid && (this.frr.SetServerLockInteract(i, "Interaction Response"); this.frr.SetInteractionState(!0, "接收交互应答")), t !== Protocol_1.Aki.Protocol.Q4n.KRs ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Interaction", 37, "交互失败", ["errorCode", t]); this.frr.SetServerLockInteract(!1, "交互失败"), t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrSceneEntityNotExist && t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrInteractRange && t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrInteractCd && t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrPreCondition && t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrInteractOptionGuidInvalid && t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrInteractIsNotParticipant && t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrInteracTreeSuspend && t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrorBanInteractEntity && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t, 29979), !ModelManager_1.ModelManager.PlotModel.IsInPlot && UiManager_1.UiManager.IsViewShow("PlotView") && PlotController_1.PlotController.EndInteraction(!1, !0)) : ((i = this.Hte?.Entity?.GetComponent(159)) && i.CloseAllCollisions(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnInteractDropItemSuccess))
+        this.frr?.Valid && (this.frr.SetServerLockInteract(i, "Interaction Response"); this.frr.SetInteractionState(!0, "接收交互应答")), t !== Protocol_1.Aki.Protocol.Q4n.KRs ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Interaction", 37, "交互失败", ["errorCode", t]); this.frr.SetServerLockInteract(!1, "交互失败"), t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrSceneEntityNotExist && t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrInteractRange && t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrInteractCd && t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrPreCondition && t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrInteractOptionGuidInvalid && t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrInteractIsNotParticipant && t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrInteracTreeSuspend && t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrorBanInteractEntity && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t, 20646), !ModelManager_1.ModelManager.PlotModel.IsInPlot && UiManager_1.UiManager.IsViewShow("PlotView") && PlotController_1.PlotController.EndInteraction(!1, !0)) : ((i = this.Hte?.Entity?.GetComponent(159)) && i.CloseAllCollisions(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnInteractDropItemSuccess))
     }
     HandleInteractClientAction()
     {
@@ -904,7 +904,7 @@ this.GetPbDataId()], ["IsMatch", n]), n
 PawnInteractController.fz = Vector_1.Vector.Create();
 PawnInteractController.pz = Vector_1.Vector.Create();
 PawnInteractController.tdc = Vector_1.Vector.Create();
-PawnInteractController.ERM = (0, puerts_1.$ref)(void 0);
-PawnInteractController.IRM = (0, puerts_1.$ref)(0);
-PawnInteractController.TRM = (0, puerts_1.$ref)(0);
+PawnInteractController.u3M = (0, puerts_1.$ref)(void 0);
+PawnInteractController.c3M = (0, puerts_1.$ref)(0);
+PawnInteractController.d3M = (0, puerts_1.$ref)(0);
 //# sourceMappingURL=PawnInteractController.js.map

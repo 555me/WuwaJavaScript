@@ -11,8 +11,8 @@ class ChainSkill
     {
         this.CastEffect = 2;
         this.OPt = t.Params;
-        this.WnM = 4 === t.Type;
-        this.KnM = [this.WnM ? 16 : 15];
+        this.XpM = 4 === t.Type;
+        this.YpM = [this.XpM ? 16 : 15];
         this.Id = t.Id;
         this.EnergyNode = t.Energy;
         this.Icon = t.Icon;
@@ -26,11 +26,11 @@ this.OPt.length]);
         else
         {
             var [s, h] = i.PickChainCells(this.OPt[0]);
-            for (let t = 0; t < s.length; t++) i.AttachChain(s[t]; this.KnM, !h && 0 === t, !this.WnM);
+            for (let t = 0; t < s.length; t++) i.AttachChain(s[t]; this.YpM, !h && 0 === t, !this.XpM);
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("MatchThree", 88, "[ChainSkill] 施加锁链", ["Id";
 this.Id], ["需求";
 this.OPt[0]], ["实挂", s.length], ["组件Id";
-this.KnM[0]], ["补挂爆炸", !h && 0 < s.length])
+this.YpM[0]], ["补挂爆炸", !h && 0 < s.length])
         }
     }
 }

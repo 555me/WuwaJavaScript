@@ -11,7 +11,7 @@ class NpcPerformImpactedState extends NpcPerformBaseState_1.NpcPerformBaseState
 {
     OnEnter(e)
     {
-        var t = this.Owner.Entity.GetComponent(209);
+        var t = this.Owner.Entity.GetComponent(211);
         t?.IsMontagePlaying() && t.StopPerformMontage(3,
         {
             Method: 0,

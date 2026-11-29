@@ -163,6 +163,6 @@ this.Entity.Id], ["PbDataIds", t])
         }, EACH_WAIT_ENTITY_OVER_TIME * t.length, !1)
     }
 };
-GodKingFrequencyControllerComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(331)], GodKingFrequencyControllerComponent);
+GodKingFrequencyControllerComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(333)], GodKingFrequencyControllerComponent);
 exports.GodKingFrequencyControllerComponent = GodKingFrequencyControllerComponent;
 //# sourceMappingURL=GodKingFrequencyControllerComponent.js.map

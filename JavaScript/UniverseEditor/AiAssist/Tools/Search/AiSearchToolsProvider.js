@@ -32,13 +32,13 @@ let AiSearchToolsProvider = class AiSearchToolsProvider
 {
     constructor(e, r, i)
     {
-        this.nfS = e;
-        this.sfS = r;
-        this.KgS = i
+        this.$vS = e;
+        this.WvS = r;
+        this.UvS = i
     }
     GetTools()
     {
-        return [new SearchObjectTool_1.SearchObjectTool(this.nfS), new SearchFieldTool_1.SearchFieldTool(this.nfS), new SearchReferenceTool_1.SearchReferenceTool(this.sfS), new FindEntityTemplateTool_1.FindEntityTemplateTool(this.KgS)]
+        return [new SearchObjectTool_1.SearchObjectTool(this.$vS), new SearchFieldTool_1.SearchFieldTool(this.$vS), new SearchReferenceTool_1.SearchReferenceTool(this.WvS), new FindEntityTemplateTool_1.FindEntityTemplateTool(this.UvS)]
     }
 };
 AiSearchToolsProvider = __decorate([__param(0, IAiSearchService_1.IAiSearchService), __param(1, IAiRelationService_1.IAiRelationService), __param(2, IAiObjectReaderService_1.IAiObjectReaderService)], AiSearchToolsProvider);

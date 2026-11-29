@@ -14,7 +14,7 @@ class CodeSkill_Feixue_Burst02Alter extends CodeSkillBase_1.CodeSkillBase
 {
     OnBegin(_)
     {
-        (this.Entity.GetComponent(232)?.GetBuffTotalStackById(STACK_BUFF_ID) ?? 0) >= FULL_STACK_COUNT && (this.NEn(_, CLEAR_STACK_BUFF_ID); this.NEn(_, FULL_STACK_DAMAGE_BUFF_ID, FULL_STACK_COUNT));
+        (this.Entity.GetComponent(234)?.GetBuffTotalStackById(STACK_BUFF_ID) ?? 0) >= FULL_STACK_COUNT && (this.NEn(_, CLEAR_STACK_BUFF_ID); this.NEn(_, FULL_STACK_DAMAGE_BUFF_ID, FULL_STACK_COUNT));
         this.xzv(_)
     }
     NEn(_, e; t = 1)

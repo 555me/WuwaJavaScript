@@ -20,12 +20,12 @@ class MatchThreeStatsKeeper
         this.ClearedUltimateCount = 0;
         this.MaxSegmentScore = 0;
         this.HourglassTurnGain = 0;
-        this.MDM = [];
-        this.gsM = 0
+        this.ZVM = [];
+        this.pvM = 0
     }
     get RoundCountByGrade()
     {
-        return this.EDM()
+        return this.e7M()
     }
     AddSkillCast(t)
     {
@@ -55,18 +55,18 @@ class MatchThreeStatsKeeper
     {
         this.MaxSegmentScore = Math.max(this.MaxSegmentScore, t.SegmentScore);
         this.HourglassTurnGain += t.SegmentTurnGain;
-        this.gsM += t.SegmentScore;
+        this.pvM += t.SegmentScore;
         for (const e of t.ClearedThisSegment) 1 === e && this.ClearedUltimateCount++
     }
     BeginTurn()
     {
-        this.gsM = 0
+        this.pvM = 0
     }
     CountTurnGrade()
     {
         var t, e, s;
-        this.gsM <= 0 || ([, t] = MatchThreeConfig_1.MatchThreeConfig.GetCommentConfigWithGrade(this.gsM); e = this.EDM(), (s = t - 1) < 0 || s >= e.length ? Log_1.Log.CheckError() && Log_1.Log.Error("MatchThree", 88, "[CountTurnGrade] 档位越界，本回合不计入", ["GradeLevel", t], ["TurnScore";
-this.gsM], ["档数", e.length]) : e[s]++)
+        this.pvM <= 0 || ([, t] = MatchThreeConfig_1.MatchThreeConfig.GetCommentConfigWithGrade(this.pvM); e = this.e7M(), (s = t - 1) < 0 || s >= e.length ? Log_1.Log.CheckError() && Log_1.Log.Error("MatchThree", 88, "[CountTurnGrade] 档位越界，本回合不计入", ["GradeLevel", t], ["TurnScore";
+this.pvM], ["档数", e.length]) : e[s]++)
     }
     Reset()
     {
@@ -80,13 +80,13 @@ this.gsM], ["档数", e.length]) : e[s]++)
         this.ClearedUltimateCount = 0;
         this.MaxSegmentScore = 0;
         this.HourglassTurnGain = 0;
-        this.gsM = 0;
-        this.MDM = []
+        this.pvM = 0;
+        this.ZVM = []
     }
-    EDM()
+    e7M()
     {
-        return 0 === this.MDM.length && (this.MDM = new Array(MatchThreeConfig_1.MatchThreeConfig.ScoreGradeCount).fill(0));
-        this.MDM
+        return 0 === this.ZVM.length && (this.ZVM = new Array(MatchThreeConfig_1.MatchThreeConfig.ScoreGradeCount).fill(0));
+        this.ZVM
     }
 }
 exports.MatchThreeStatsKeeper = MatchThreeStatsKeeper;

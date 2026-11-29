@@ -408,7 +408,7 @@ class TsPhotographer extends UE.Actor
     }
     IsCharacterIgnoreNpcDither(t)
     {
-        return !!t.GetEntityNoBlueprint()?.GetComponent(227)?.HasTag(-1151151013)
+        return !!t.GetEntityNoBlueprint()?.GetComponent(229)?.HasTag(-1151151013)
     }
     UpdateDitheredNpcDistance(i)
     {

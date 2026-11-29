@@ -79,7 +79,7 @@ class BulletConfig extends ConfigBase_1.ConfigBase
         {
             var a = t.Id;
             i = t.GetComponent(45);
-            if (!i) return BulletConfig.fyS(t, e, l);
+            if (!i) return BulletConfig.gTS(t, e, l);
             var o, r, n,
             {
                 ModelId: u,
@@ -107,7 +107,7 @@ class BulletConfig extends ConfigBase_1.ConfigBase
             BulletConfig.dgy.Stop()
         }
     }
-    static fyS(t, e, l)
+    static gTS(t, e, l)
     {
         var a, i;
         o = (0, CharacterFightDataTables_1.findCommonBulletDataMain)(e);

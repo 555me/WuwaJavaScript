@@ -69,6 +69,14 @@ class NewTowerParam
     {
         return this.specialuproleids(t)?.value()
     }
+    get BurnableRoleIds()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.burnableroleidsLength(); this.burnableroleids, this)
+    }
+    get SpecialBuffTimes()
+    {
+        return this.specialbufftimes()
+    }
     get CycleName()
     {
         return this.cyclename()
@@ -164,9 +172,33 @@ class NewTowerParam
         var t = this.J7.__offset(this.z7, 22);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    cyclename(t)
+    GetBurnableroleidsAt(t)
+    {
+        return this.burnableroleids(t)
+    }
+    burnableroleids(t)
     {
         var i = this.J7.__offset(this.z7, 24);
+        return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
+    }
+    burnableroleidsLength()
+    {
+        var t = this.J7.__offset(this.z7, 24);
+        return t ? this.J7.__vector_len(this.z7 + t) : 0
+    }
+    burnableroleidsArray()
+    {
+        var t = this.J7.__offset(this.z7, 24);
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
+    }
+    specialbufftimes()
+    {
+        var t = this.J7.__offset(this.z7, 26);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    cyclename(t)
+    {
+        var i = this.J7.__offset(this.z7, 28);
         i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }

@@ -26,7 +26,7 @@ class TowerFormationRoleScrollItem extends UiPanelBase_1.UiPanelBase
         this.RoleSelectCallBack = void 0;
         this.Gua = (e, r, t) =>
         {
-            this.Vlo = this.suS(e);
+            this.Vlo = this.NmS(e);
             this.Flo?.RefreshByData(this.Vlo)
         };
         this.cHe = () =>
@@ -93,9 +93,9 @@ class TowerFormationRoleScrollItem extends UiPanelBase_1.UiPanelBase
     UpdateRoleListFilter()
     {
         var e = ConfigManager_1.ConfigManager.FilterConfig.GetFilterId(29);
-        0 < e ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFilterDataUpdate, e) : (this.Vlo = this.suS(this.Vlo); this.Flo?.RefreshByData(this.Vlo))
+        0 < e ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFilterDataUpdate, e) : (this.Vlo = this.NmS(this.Vlo); this.Flo?.RefreshByData(this.Vlo))
     }
-    suS(e)
+    NmS(e)
     {
         var r = ModelManager_1.ModelManager.RoleSelectModel.RoleIndexMap;
         const t = new Map;

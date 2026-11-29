@@ -273,10 +273,10 @@ let SceneItemExploreInteractComponent = SceneItemExploreInteractComponent_1 = cl
     }
     OnStart()
     {
-        this.Hte = this.Entity.GetComponent(224);
+        this.Hte = this.Entity.GetComponent(226);
         this.EIe = this.Entity.GetComponent(0);
         this.Oln = this.Entity.GetComponent(148);
-        this.Lie = this.Entity.GetComponent(218), EventSystem_1.EventSystem.OnceWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted; this.Rnn);
+        this.Lie = this.Entity.GetComponent(220), EventSystem_1.EventSystem.OnceWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted; this.Rnn);
         this.Lo.Option.Type !== IComponent_1.EExploreSkillInteractType.PullStatue && this.Disable("非拉取雕像类型不用tick");
         this.Lrl();
         var t = this.EIe?.GetBaseInfo();
@@ -556,7 +556,7 @@ this.EIe?.GetPbDataId()]);
                 if (void 0 !== o)
                 {
                     let t = void 0;
-                    o = (t = (UE.KuroStaticLibrary.IsImplementInterface(o.GetClass(), UE.BPI_CreatureInterface_C.StaticClass()) ? ActorUtils_1.ActorUtils : ModelManager_1.ModelManager.SceneInteractionModel).GetEntityByActor(o))?.Entity?.GetComponent(307);
+                    o = (t = (UE.KuroStaticLibrary.IsImplementInterface(o.GetClass(), UE.BPI_CreatureInterface_C.StaticClass()) ? ActorUtils_1.ActorUtils : ModelManager_1.ModelManager.SceneInteractionModel).GetEntityByActor(o))?.Entity?.GetComponent(309);
                     if (!t || !o) return !0
                 }
             }
@@ -587,9 +587,9 @@ this.EIe?.GetPbDataId()]);
         if (this.Lie?.HasTag(-709838471)) return !1;
         var t = this.AttachParent.Entity.GetComponent(148);
         if (void 0 === t || t.IsLocked) return !1;
-        t = this.AttachParent.Entity.GetComponent(218);
+        t = this.AttachParent.Entity.GetComponent(220);
         if (void 0 === t || t.HasTag(-709838471)) return !1;
-        t = this.AttachParent.Entity.GetComponent(224);
+        t = this.AttachParent.Entity.GetComponent(226);
         if (void 0 === t) return !1;
         var e = this.AttachParent.MatchRoleOption;
         if (e && 0 < e?.length && !SceneTeamController_1.SceneTeamController.IsMatchRoleOption(e)) return !1;
@@ -605,10 +605,10 @@ this.EIe?.GetPbDataId()]);
         let n = MathUtils_1.MathUtils.MaxFloat;
         for (const _ of this.DKo)
         {
-            var r = _.Entity?.GetComponent(307);
+            var r = _.Entity?.GetComponent(309);
             if (void 0 !== r && (!r.EntityInSocket && r.TryMatch(this.AttachParent.Entity)))
             {
-                var s = _.Entity?.GetComponent(224);
+                var s = _.Entity?.GetComponent(226);
                 if (void 0 !== s)
                 {
                     var h = Vector_1.Vector.Create(s.ActorLocationProxy);

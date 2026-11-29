@@ -9,10 +9,10 @@ class BtAddNodeTool
 {
     constructor(e, t, s, o)
     {
-        this.KgS = e;
-        this.rfS = t;
-        this.ofS = s;
-        this.QgS = o;
+        this.UvS = e;
+        this.HvS = t;
+        this.jvS = s;
+        this.xvS = o;
         this.Definition = {
             Name: "bt_add_node",
             Description: "向行为树添加节点",
@@ -51,15 +51,15 @@ class BtAddNodeTool
     {
         var s;
         o = String(e.Uid ?? "");
-        i = this.KgS.GetObjectData(o);
-        return i?.Tree?.Root ? (s = this.rfS.CreateSnapshot(o, "bt_add_node"), t.SnapshotStack.push(s); t = this.ofS.AddNode(i.Tree.Root, Number(e.ParentNodeId), String(e.NodeType), e.Index, e.NodeConfig); e = {
+        i = this.UvS.GetObjectData(o);
+        return i?.Tree?.Root ? (s = this.HvS.CreateSnapshot(o, "bt_add_node"), t.SnapshotStack.push(s); t = this.jvS.AddNode(i.Tree.Root, Number(e.ParentNodeId), String(e.NodeType), e.Index, e.NodeConfig); e = {
             ...i,
             Tree:
             {
                 ...i.Tree,
                 Root: t.NewRoot
             }
-        }; this.rfS.SaveObject(e, o), "error" === (i = (0, AiToolUtils_1.validateObjectAfterChange)(o; this.KgS; this.QgS)).Result ? (this.rfS.RestoreSnapshot(s),
+        }; this.HvS.SaveObject(e, o), "error" === (i = (0, AiToolUtils_1.validateObjectAfterChange)(o; this.UvS; this.xvS)).Result ? (this.HvS.RestoreSnapshot(s),
         {
             Success: !1,
             Error:

@@ -12,11 +12,11 @@ class PerformController extends ControllerBase_1.ControllerBase
 {
     static OnInit()
     {
-        return Net_1.Net.Register(24799; this.tX_), !0
+        return Net_1.Net.Register(19101; this.tX_), !0
     }
     static OnClear()
     {
-        return Net_1.Net.UnRegister(24799), !0
+        return Net_1.Net.UnRegister(19101), !0
     }
     static RecoverTreeInfo(e)
     {

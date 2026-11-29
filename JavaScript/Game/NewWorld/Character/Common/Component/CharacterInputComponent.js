@@ -56,6 +56,7 @@ CharacterUnifiedStateTypes_1 = require("./Abilities/CharacterUnifiedStateTypes")
 InputActiveCondition_1 = require("./Input/InputActive/InputActiveCondition");
 ExtraInputLayer_1 = require("./Input/InputLayer/ExtraInputLayer");
 InputLayerQueryHelper_1 = require("./Input/InputLayerHelper/InputLayerQueryHelper");
+QuadrupedControlLogic_1 = require("./Move/Quadruped/QuadrupedControlLogic");
 CustomMovementDefine_1 = require("./Move/CustomMovementDefine");
 ZERO_TIME = 0;
 NULL_CONFIG_TIME = -1;
@@ -71,6 +72,7 @@ STAND_INPUT_DELAY = 150;
 FACING_SHOULDER_STAND_INPUT_DELAY = 200;
 STAND_INPUT_TURN_THRESHOLD = Math.cos(60 * MathUtils_1.MathUtils.DegToRad);
 FACING_INPUT_THRESHOLD_IN_LOCK_MODE = 60;
+SPRINT_POSITION_STATES = new Set([CharacterUnifiedStateTypes_1.ECharPositionState.Ground, CharacterUnifiedStateTypes_1.ECharPositionState.Air, CharacterUnifiedStateTypes_1.ECharPositionState.Water, CharacterUnifiedStateTypes_1.ECharPositionState.MechAllTerrain]);
 interruptAutoMoving = [0, 1, 2, 3, 4, 5, 7, 8, 9];
 class InputEvent
 {
@@ -374,19 +376,21 @@ let CharacterInputComponent = CharacterInputComponent_1 = class CharacterInputCo
         this.Bhh = void 0;
         this.Gjd = void 0;
         this.H6r = new Array;
-        this.yxS = new Set;
+        this.o4S = new Set;
         this.j6r = new Array;
         this.QMe = new Map;
         this.XMe = void 0;
         this.W6r = Vector_1.Vector.Create();
-        this.K7M = Vector_1.Vector.Create();
-        this.Q7M = void 0;
-        this.bbM = 0;
+        this.p_E = Vector_1.Vector.Create();
+        this.v_E = void 0;
+        this.S6M = 0;
         this.K6r = Vector_1.Vector.Create();
         this.Q6r = Vector_1.Vector.Create();
         this.t6c = !1;
         this.awd = !1;
         this.X6r = INVALID_INPUT_TIME;
+        this.weS = !1;
+        this.beS = !1;
         this.uu1 = new Map;
         this.Rne = void 0;
         this.Y6r = !1;
@@ -426,7 +430,11 @@ let CharacterInputComponent = CharacterInputComponent_1 = class CharacterInputCo
         };
         this._7_ = (t, i) =>
         {
-            this.Bhh && (0 !== i ? (t = t.GetComponent(323)?.GetMorphBpInputComp(i); this.Bhh.SetBpInputComp(t); this.Gjd?.SetEnable(!1)) : (this.Bhh.ResetBpInputComp(); this.Gjd?.SetEnable(!0)))
+            this.Bhh && (0 !== i ? (t = t.GetComponent(325)?.GetMorphBpInputComp(i); this.Bhh.SetBpInputComp(t); this.Gjd?.SetEnable(!1)) : (this.Bhh.ResetBpInputComp(); this.Gjd?.SetEnable(!0)))
+        };
+        this.I3r = (t, i) =>
+        {
+            t?.Valid && (t = t.GetComponent(71))?.Valid && (this.weS = t.IsJumpPressing; this.beS = t.IsDropPressing)
         };
         this.n8r = this.s8r.bind(this);
         this.fPa = !1;
@@ -499,7 +507,8 @@ let CharacterInputComponent = CharacterInputComponent_1 = class CharacterInputCo
         this.Isp = !1;
         this.AAp = void 0;
         this.hpC = void 0;
-        this.lpC = Vector_1.Vector.Create()
+        this.lpC = Vector_1.Vector.Create();
+        this.TmE = void 0
     }
     static get Dependencies()
     {
@@ -512,6 +521,14 @@ let CharacterInputComponent = CharacterInputComponent_1 = class CharacterInputCo
     set IsLocalInput(t)
     {
         this.t6c = t
+    }
+    get IsJumpPressing()
+    {
+        return this.weS
+    }
+    get IsDropPressing()
+    {
+        return this.beS
     }
     GetPriority()
     {
@@ -526,7 +543,7 @@ let CharacterInputComponent = CharacterInputComponent_1 = class CharacterInputCo
         if (ModelManager_1.ModelManager.BattleInputModel?.GetInputEnable(t))
         {
             this.H6r.push(new InputEvent(t, 1, i));
-            for (const e of this.yxS) try
+            for (const e of this.o4S) try
             {
                 e.OnInputPress(t, i)
             }
@@ -546,7 +563,7 @@ let CharacterInputComponent = CharacterInputComponent_1 = class CharacterInputCo
         if (ModelManager_1.ModelManager.BattleInputModel?.GetInputEnable(t))
         {
             this.H6r.push(new InputEvent(t, 2, i)), CharacterInputComponent_1.T8r.set(t, !1);
-            for (const e of this.yxS) try
+            for (const e of this.o4S) try
             {
                 e.OnInputRelease(t, i)
             }
@@ -563,11 +580,11 @@ let CharacterInputComponent = CharacterInputComponent_1 = class CharacterInputCo
     }
     AddInputObserver(t)
     {
-        this.yxS.add(t)
+        this.o4S.add(t)
     }
     RemoveInputObserver(t)
     {
-        this.yxS.delete(t)
+        this.o4S.delete(t)
     }
     HandleInputAxis(t, i)
     {
@@ -693,12 +710,12 @@ let CharacterInputComponent = CharacterInputComponent_1 = class CharacterInputCo
     }
     SetMoveInputOuterRingEnabled(t)
     {
-        t ? ++this.bbM : this.bbM = Math.max(0; this.bbM - 1);
-        this.Entity.GetComponent(107)?.SetMoveInputGaitSwitchEnabled(0 === this.bbM)
+        t ? ++this.S6M : this.S6M = Math.max(0; this.S6M - 1);
+        this.Entity.GetComponent(107)?.SetMoveInputGaitSwitchEnabled(0 === this.S6M)
     }
     IsMoveInputOuterRingEnabled()
     {
-        return 0 < this.bbM
+        return 0 < this.S6M
     }
     GetMoveDirectionCache()
     {
@@ -706,14 +723,14 @@ let CharacterInputComponent = CharacterInputComponent_1 = class CharacterInputCo
     }
     GetWorldMoveDirectionCache()
     {
-        return this.Hte.IsAutonomousProxy && this.X7M(this.K6r; this.Q6r);
+        return this.Hte.IsAutonomousProxy && this.y_E(this.K6r; this.Q6r);
         this.Q6r
     }
     TryGetManualWorldMoveDirection(t)
     {
-        return !(!this.Hte?.IsAutonomousProxy || this.t6c || this.Y6r || this.Ukl || this.Gce?.MoveController.IsMoving() || this.W6r.IsNearlyZero() && (this.olc?.GetAutoMovingState() || this.Lie?.HasTag(1336868783)) || (this.cv0.DeepCopy(this.W6r); this.cv0.Normalize() && !1 !== this.Gce?.CanResponseInput() ? this.X7M(this.cv0, t) : t.Reset(), 0))
+        return !(!this.Hte?.IsAutonomousProxy || this.t6c || this.Y6r || this.Ukl || this.Gce?.MoveController.IsMoving() || this.W6r.IsNearlyZero() && (this.olc?.GetAutoMovingState() || this.Lie?.HasTag(1336868783)) || (this.cv0.DeepCopy(this.W6r); this.cv0.Normalize() && !1 !== this.Gce?.CanResponseInput() ? this.y_E(this.cv0, t) : t.Reset(), 0))
     }
-    X7M(t, i)
+    y_E(t, i)
     {
         var e, s;
         this.Edy() ? (this.vdy.DeepCopy(t); this.Sdy && (this.vdy.X = -this.vdy.X); this.Mdy && (this.vdy.Y = -this.vdy.Y); this.cie.DeepCopy(this.Hte.ActorRotationProxy), GravityUtils_1.GravityUtils.GetQuatFromRotatorAndGravityForActor(this.Hte; this.cie; this.h8r); this.h8r.RotateVector(this.vdy, i)) : (ControllerHolder_1.ControllerHolder.CameraController.GetCameraRotation(this.cie), GravityUtils_1.GravityUtils.GetQuatFromRotatorAndGravityForActor(this.Hte; this.cie; this.h8r); this.rJo?.DirectionState === CharacterUnifiedStateTypes_1.ECharDirectionState.LockDirection && (s = (e = ModelManager_1.ModelManager.CameraModel?.MainModel.FightCamera?.LogicComponent)?.TargetEntity) && this.GetNewQuatInLockMode(s, e.TargetSocketName; this.h8r); this.h8r.RotateVector(t, i))
@@ -770,7 +787,7 @@ let CharacterInputComponent = CharacterInputComponent_1 = class CharacterInputCo
     {
         return this.XMe = new InputFilter_1.InputFilter(InputFilterManager_1.InputFilterManager.CharacterActions, void 0, InputFilterManager_1.InputFilterManager.CharacterAxes, void 0);
         this.W6r.Reset();
-        this.bbM = 0;
+        this.S6M = 0;
         this.K6r.Reset();
         this.Q6r.Reset();
         this.Z6r = CommonParamById_1.configCommonParamById.GetIntConfig("MovementDirectionDistanceMin");
@@ -780,7 +797,7 @@ let CharacterInputComponent = CharacterInputComponent_1 = class CharacterInputCo
     }
     OnClear()
     {
-        return !(this.bbM = 0)
+        return this.DisableQuadrupedControl(), !(this.S6M = 0)
     }
     OnStart()
     {
@@ -789,37 +806,48 @@ let CharacterInputComponent = CharacterInputComponent_1 = class CharacterInputCo
         return this.SetCharacter(t);
         this.V6r && InputController_1.InputController.AddInputHandler(this);
         this.pZo = this.Entity.GetComponent(20);
-        this.Lie = this.Entity.GetComponent(227);
+        this.Lie = this.Entity.GetComponent(229);
         this.mBe = this.Entity.GetComponent(194);
         this.tRr = this.Entity.GetComponent(46);
         this.Gce = this.Entity.GetComponent(197);
         this.rJo = this.Entity.GetComponent(194);
         this.bhh();
-        this.Fjd(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharAnimBreakPoint; this.n8r), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharUseSkill; this.BJe), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharPossessed; this.PPr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharUnpossessed; this.xPr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged; this.DVr), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CameraModeChanged; this.cdu), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OpenView; this.YC1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotNetworkStart; this.AMe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AutoMovingSettingChanged; this.Duc), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf; this.Jze);
+        this.Fjd(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharAnimBreakPoint; this.n8r), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharUseSkill; this.BJe), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharPossessed; this.PPr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharUnpossessed; this.xPr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged; this.DVr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.RoleOnStateInherit; this.I3r), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CameraModeChanged; this.cdu), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OpenView; this.YC1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotNetworkStart; this.AMe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AutoMovingSettingChanged; this.Duc), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf; this.Jze);
         this.Xxp(), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRoleDrownInjure; this.o8r), Info_1.Info.AxisInputOptimize && EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnShowMouseCursor; this.fZt), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnCharacterMorphTypeChanged; this._7_);
         this.F8r(), ModelManager_1.ModelManager.InputModel?.InitInputCommandTransformMap(), !0
     }
     OnEnd()
     {
+        this.DisableQuadrupedControl();
         this.qhh();
-        this.Njd(), InputController_1.InputController.RemoveInputHandler(this), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharAnimBreakPoint; this.n8r), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharUseSkill; this.BJe), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharPossessed; this.PPr), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharUnpossessed; this.xPr), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged; this.DVr), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CameraModeChanged; this.cdu), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OpenView; this.YC1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotNetworkStart; this.AMe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AutoMovingSettingChanged; this.Duc), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf; this.Jze);
+        this.Njd(), InputController_1.InputController.RemoveInputHandler(this), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharAnimBreakPoint; this.n8r), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharUseSkill; this.BJe), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharPossessed; this.PPr), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharUnpossessed; this.xPr), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged; this.DVr), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.RoleOnStateInherit; this.I3r), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CameraModeChanged; this.cdu), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OpenView; this.YC1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotNetworkStart; this.AMe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AutoMovingSettingChanged; this.Duc), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf; this.Jze);
         this.Yxp(), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRoleDrownInjure; this.o8r), Info_1.Info.AxisInputOptimize && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnShowMouseCursor; this.fZt), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnCharacterMorphTypeChanged; this._7_);
         this.X6r = INVALID_INPUT_TIME;
         this.H6r.length = 0;
         this.j6r.length = 0;
         this.QMe.clear();
-        for (const t of this.yxS) t.OnObserverCleared?.();
-        return this.yxS.clear();
+        for (const t of this.o4S) t.OnObserverCleared?.();
+        return this.o4S.clear();
         this.V8r();
         this.b7g();
-        this.Q7M = void 0;
-        this.K7M.Reset(), !0
+        this.v_E = void 0;
+        this.p_E.Reset(), !0
+    }
+    OnEnable()
+    {
+        this.TmE && this.Entity.GetComponent(196)?.SetQuadrupedControl(this.TmE)
+    }
+    OnDisable(t)
+    {
+        this.TmE && (this.TmE.ResetRuntimeState(); this.Entity.GetComponent(196)?.SetQuadrupedControl(void 0))
     }
     OnTick(t)
     {
         this.Mqu(t);
         this.t6c = !1;
-        this.Y6r ? (this.H8r(t); this.bzg = 0) : this.apC ? this.kMC(t) : (this.i8r(t); this.Ukl && this.xkl(t))
+        this.TmE?.BeginUpdate();
+        this.Y6r ? (this.H8r(t); this.bzg = 0) : this.apC ? this.kMC(t) : (this.i8r(t); this.Ukl && this.xkl(t));
+        this.TmE?.EndUpdate(t)
     }
     Mqu(t)
     {
@@ -883,12 +911,13 @@ let CharacterInputComponent = CharacterInputComponent_1 = class CharacterInputCo
     }
     SetInputAngleRanges(t)
     {
-        this.Q7M = t && 0 < t.length ? t : void 0
+        this.v_E = t && 0 < t.length ? t : void 0
     }
     ApplyInputAngleRanges(t, i)
     {
         i.DeepCopy(t);
-        this.Hte && this.Q7M && !i.IsNearlyZero() && this.ZXy(t, i)
+        var e = this.TmE?.ControlsInputRanges ? this.TmE.InputRanges : this.v_E;
+        this.Hte && e && !i.IsNearlyZero() && this.ZXy(t, i, e)
     }
     static eYy(t, i, e)
     {
@@ -899,34 +928,34 @@ let CharacterInputComponent = CharacterInputComponent_1 = class CharacterInputCo
         t = Math.abs(t - i);
         return Math.min(t, 360 - t)
     }
-    ZXy(t, i)
+    ZXy(t, i, e)
     {
-        var e;
-        s = this.Hte.ActorForwardProxy;
-        h = this.Hte.ActorUpProxy;
-        r = (MathUtils_1.MathUtils.SignedAngleOnPlaneDeg(s, t, h) % 360 + 360) % 360;
-        for (const n of this.Q7M)
-            if (CharacterInputComponent_1.eYy(r, n.PassRange[0], n.PassRange[1])) return CharacterInputComponent_1.eYy(r, n.ClampRange[0], n.ClampRange[1]) ? void 0 : (e = CharacterInputComponent_1.tYy(r, n.ClampRange[0]) <= CharacterInputComponent_1.tYy(r, n.ClampRange[1]) ? n.ClampRange[0] : n.ClampRange[1], void s.RotateAngleAxis(e <= 180 ? e : e - 360, h, i))
+        var s;
+        h = this.Hte.ActorForwardProxy;
+        r = this.Hte.ActorUpProxy;
+        n = (MathUtils_1.MathUtils.SignedAngleOnPlaneDeg(h, t, r) % 360 + 360) % 360;
+        for (const a of e)
+            if (CharacterInputComponent_1.eYy(n, a.PassRange[0], a.PassRange[1])) return CharacterInputComponent_1.eYy(n, a.ClampRange[0], a.ClampRange[1]) ? void 0 : (s = CharacterInputComponent_1.tYy(n, a.ClampRange[0]) <= CharacterInputComponent_1.tYy(n, a.ClampRange[1]) ? a.ClampRange[0] : a.ClampRange[1], void h.RotateAngleAxis(s <= 180 ? s : s - 360, r, i))
     }
-    Y7M(t, i)
+    S_E(t, i; e = 0)
     {
-        this.t6c ? this.K7M.DeepCopy(t) : this.ApplyInputAngleRanges(t; this.K7M);
-        this.Hte.SetInputDirect(this.K7M, i)
+        this.TmE?.ControlsInputRanges && 0 === e && this.RmE(t, e), 0 !== e ? this.p_E.DeepCopy(t) : this.ApplyInputAngleRanges(t; this.p_E);
+        this.Hte.SetInputDirect(this.p_E, i, e)
     }
     i8r(t)
     {
         let i = Vector_1.Vector.ZeroVectorProxy;
         if (this.Lie?.Valid && this.mBe.Valid)
             if (this.Lie.HasTag(1996624497))(i = this.GetWorldMoveDirectionCache()).IsNearlyZero() && (this.Lie.HasTag(1336868783) || this.nlc.GetAutoMovingState()) && (i = this.Hte.InputDirectProxy).IsNearlyZero() && (i = this.Hte.ActorForwardProxy);
-        this.Y7M(i, !0);
+        this.S_E(i, !0);
         this.K8r() ? this.Hte.SetInputFacing(this.Hte.ActorForwardProxy) : this.Q8r();
         else
         {
             var e;
-            if (this.rJo?.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Climb ? (this.t6c = !0; i = this.GetMoveDirectionCache(); this._Cc(i, t); this.nlc.GetAutoMovingState() && (i = Vector_1.Vector.ForwardVectorProxy)) : this.rJo?.MoveState === CharacterUnifiedStateTypes_1.ECharMoveState.Soar ? (this.t6c = !0; this.cz.DeepCopy(this.GetMoveVectorCache()); 0 === GameSettingsManager_1.GameSettingsManager.GetCurrentValueSafely(GameSettingsDefine_1.EFunction.FlyControlMode) && (this.cz.X = -this.cz.X), 1 < (e = i.SizeSquared()) && this.cz.DivisionEqual(Math.sqrt(e)); i = this.cz; this.InterruptAutoMoving("翱翔状态")) : this.rJo?.MoveState === CharacterUnifiedStateTypes_1.ECharMoveState.FlowerFlying ? (this.t6c = !0; this.cz.DeepCopy(this.GetMoveVectorCache()), 0 !== GameSettingsManager_1.GameSettingsManager.GetCurrentValueSafely(GameSettingsDefine_1.EFunction.FlyControlMode) && (this.cz.X = -this.cz.X), 1 < (e = this.cz.SizeSquared()) && this.cz.DivisionEqual(Math.sqrt(e)); i = this.cz) : (i = this.GetWorldMoveDirectionCache(); this._Cc(i, t); e = this.nlc.GetAutoMovingState(), i.IsNearlyZero() && (this.Lie.HasTag(1336868783) || e) && ((i = this.Hte.InputDirectProxy).IsNearlyZero() && (i = this.Hte.ActorForwardProxy), e) && (this.zC1(this.fz); this.fz.IsNearlyZero() || (this.fz.Normalize(), i.DeepCopy(this.fz))), i.IsNearlyZero() || (FormationDataController_1.FormationDataController.GlobalIsInFight || !e && !ModelManager_1.ModelManager.BattleUiModel?.FormationData?.AutoSprintSettingEnable) && !this.CheckAutoSprintTag() ? this.jT1 = 0 : this.JC1(e, t)); this.rJo?.MoveState === CharacterUnifiedStateTypes_1.ECharMoveState.Stand && this.rJo?.IsWalkMode)
+            if (this.rJo?.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Climb ? (this.t6c = !0; i = this.GetMoveDirectionCache(); this._Cc(i, t); this.nlc.GetAutoMovingState() && (i = Vector_1.Vector.ForwardVectorProxy)) : this.rJo?.MoveState === CharacterUnifiedStateTypes_1.ECharMoveState.MechJetFlight ? (this.t6c = !0; i = this.GetMoveDirectionCache()) : this.rJo?.MoveState === CharacterUnifiedStateTypes_1.ECharMoveState.Soar ? (this.t6c = !0; this.cz.DeepCopy(this.GetMoveVectorCache()); 0 === GameSettingsManager_1.GameSettingsManager.GetCurrentValueSafely(GameSettingsDefine_1.EFunction.FlyControlMode) && (this.cz.X = -this.cz.X), 1 < (e = i.SizeSquared()) && this.cz.DivisionEqual(Math.sqrt(e)); i = this.cz; this.InterruptAutoMoving("翱翔状态")) : this.rJo?.MoveState === CharacterUnifiedStateTypes_1.ECharMoveState.FlowerFlying ? (this.t6c = !0; this.cz.DeepCopy(this.GetMoveVectorCache()), 1 < (e = this.cz.SizeSquared()) && this.cz.DivisionEqual(Math.sqrt(e)); i = this.cz) : (i = this.GetWorldMoveDirectionCache(); this._Cc(i, t); e = this.nlc.GetAutoMovingState(), i.IsNearlyZero() && (this.Lie.HasTag(1336868783) || e) && ((i = this.Hte.InputDirectProxy).IsNearlyZero() && (i = this.Hte.ActorForwardProxy), e) && (this.zC1(this.fz); this.fz.IsNearlyZero() || (this.fz.Normalize(), i.DeepCopy(this.fz))), i.IsNearlyZero() || (FormationDataController_1.FormationDataController.GlobalIsInFight || !e && !ModelManager_1.ModelManager.BattleUiModel?.FormationData?.AutoSprintSettingEnable) && !this.CheckAutoSprintTag() ? this.jT1 = 0 : this.JC1(e, t)), !this.TmE?.ControlsInputRanges && this.rJo?.MoveState === CharacterUnifiedStateTypes_1.ECharMoveState.Stand && this.rJo?.IsWalkMode)
                 if (i.IsNearlyZero()) this.bzg = STAND_INPUT_DELAY;
                 else if (0 < this.bzg && (this.bzg -= t, !i.IsNearlyZero()) && Vector_1.Vector.DotProduct(this.Hte.ActorForwardProxy, i) < STAND_INPUT_TURN_THRESHOLD) return void this.Hte.SetInputFacing(i);
-            if (this.Y7M(i, !this.t6c); this.Hte.UseControllerRotation) this.Hte.SetInputFacing(this.Hte.Actor.Controller.GetActorForwardVector(), !0);
+            if (this.S_E(i, !this.t6c; this.t6c ? 1 : 0); this.Hte.UseControllerRotation) this.Hte.SetInputFacing(this.Hte.Actor.Controller.GetActorForwardVector(), !0);
             else switch (this.mBe.PositionState)
             {
                 case CharacterUnifiedStateTypes_1.ECharPositionState.Ground:
@@ -939,12 +968,13 @@ let CharacterInputComponent = CharacterInputComponent_1 = class CharacterInputCo
                     this.Q8r();
                     break;
                 case CharacterUnifiedStateTypes_1.ECharPositionState.Floating:
+                case CharacterUnifiedStateTypes_1.ECharPositionState.MechAllTerrain:
                 case CharacterUnifiedStateTypes_1.ECharPositionState.FlowerAllTerrain:
                     this.X8r()
             }
         }
         else i = this.GetWorldMoveDirectionCache();
-        this.Y7M(i, !0);
+        this.S_E(i, !0);
         this.Q8r()
     }
     CheckAutoSprintTag()
@@ -972,7 +1002,7 @@ let CharacterInputComponent = CharacterInputComponent_1 = class CharacterInputCo
     {
         var i, e;
         this.Dkl = !1;
-        this.Akl && (this.Hte.InputDirectProxy.IsNearlyZero(MathUtils_1.MathUtils.KindaSmallNumber) ? (i = this.QueryInputAxis(InputEnums_1.EInputAxis.Turn) ?? 0, MathUtils_1.MathUtils.IsNearlyZero(i; this.Akl.AutoFlightStartAngleTolerance) || this.Rkl || (this.Rkl = !0); this.Rkl && (i = CameraUtility_1.CameraUtility.GetYawInGravity(this.Hte.ActorRotationProxy); e = CameraUtility_1.CameraUtility.GetYawInGravity(CameraController_1.CameraController.MainModel.FightCamera.LogicComponent.DesiredCamera.ArmRotation); i = MathUtils_1.MathUtils.WrapAngle(i - e), MathUtils_1.MathUtils.IsNearlyZero(i; this.Akl.AutoFlightFinishAngleTolerance) ? (this.Pkl = 0; this.Rkl = !1) : (this.Pkl += t; this.Pkl < this.Akl.AutoFlightEnableTime || (this.Dkl = !0; e = MathUtils_1.MathUtils.RangeClamp(Math.abs(i); this.Akl.AutoFlightInputAngleMin; this.Akl.AutoFlightInputAngleMax; this.Akl.AutoFlightInputMin; this.Akl.AutoFlightInputMax); this.Hte.SetInputDirectByNumber(this.Hte.InputDirectProxy.X, e * (0 < i ? -1 : 1), 0))))) : (this.Pkl = 0; this.Rkl = !1))
+        this.Akl && (this.Hte.InputDirectProxy.IsNearlyZero(MathUtils_1.MathUtils.KindaSmallNumber) ? (i = this.QueryInputAxis(InputEnums_1.EInputAxis.Turn) ?? 0, MathUtils_1.MathUtils.IsNearlyZero(i; this.Akl.AutoFlightStartAngleTolerance) || this.Rkl || (this.Rkl = !0); this.Rkl && (i = CameraUtility_1.CameraUtility.GetYawInGravity(this.Hte.ActorRotationProxy); e = CameraUtility_1.CameraUtility.GetYawInGravity(CameraController_1.CameraController.MainModel.FightCamera.LogicComponent.DesiredCamera.ArmRotation); i = MathUtils_1.MathUtils.WrapAngle(i - e), MathUtils_1.MathUtils.IsNearlyZero(i; this.Akl.AutoFlightFinishAngleTolerance) ? (this.Pkl = 0; this.Rkl = !1) : (this.Pkl += t; this.Pkl < this.Akl.AutoFlightEnableTime || (this.Dkl = !0; e = MathUtils_1.MathUtils.RangeClamp(Math.abs(i); this.Akl.AutoFlightInputAngleMin; this.Akl.AutoFlightInputAngleMax; this.Akl.AutoFlightInputMin; this.Akl.AutoFlightInputMax); this.Hte.SetInputDirectByNumber(this.Hte.InputDirectProxy.X, e * (0 < i ? -1 : 1), 0, 1))))) : (this.Pkl = 0; this.Rkl = !1))
     }
     X8r()
     {
@@ -990,7 +1020,7 @@ let CharacterInputComponent = CharacterInputComponent_1 = class CharacterInputCo
     }
     L8r()
     {
-        this.GetMoveVector(this.W6r), 0 < this.bbM && !this.W6r.IsNearlyZero() && this.Y8r(this.W6r) && this.W6r.Normalize();
+        this.GetMoveVector(this.W6r), 0 < this.S6M && !this.W6r.IsNearlyZero() && this.Y8r(this.W6r) && this.W6r.Normalize();
         this.Y8r(this.W6r) ? Time_1.Time.SystemNow - this.X6r > MOVE_VECTOR_CACHE_TIME && (this.K6r.DeepCopy(this.W6r); this.K6r.Normalize(); this.X6r = INVALID_INPUT_TIME) : (this.K6r.DeepCopy(this.W6r); this.K6r.Normalize(); this.X6r = Time_1.Time.SystemNow)
     }
     iHv()
@@ -1149,7 +1179,7 @@ let CharacterInputComponent = CharacterInputComponent_1 = class CharacterInputCo
     t9r(t)
     {
         var i = this.Entity.GetComponent(197);
-        i.Valid && (1 === t.IntValue ? i.JumpPress() : i.JumpRelease())
+        i.Valid && (1 === t.IntValue ? (this.weS = !0, i.JumpPress()) : (this.weS = !1, i.JumpRelease()))
     }
     i9r(t)
     {
@@ -1177,7 +1207,7 @@ let CharacterInputComponent = CharacterInputComponent_1 = class CharacterInputCo
     }
     PPf(t)
     {
-        this.Gce && (1 === t.IntValue ? this.Gce.OnDropPress() : this.Gce.OnDropRelease())
+        this.Gce && (1 === t.IntValue ? (this.beS = !0; this.Gce.OnDropPress()) : (this.beS = !1; this.Gce.OnDropRelease()))
     }
     s9r(t)
     {}
@@ -1469,7 +1499,7 @@ this.Hte?.Actor.GetName()]);
     zxp()
     {
         var t;
-        this.rJo?.PositionState !== CharacterUnifiedStateTypes_1.ECharPositionState.Ground && this.rJo?.PositionState !== CharacterUnifiedStateTypes_1.ECharPositionState.Air && this.rJo?.PositionState !== CharacterUnifiedStateTypes_1.ECharPositionState.Water ? this.a_m(!1) : (this.rJo?.MoveState !== CharacterUnifiedStateTypes_1.ECharMoveState.Sprint && this.a_m(!1); this.mBe.DirectionState !== CharacterUnifiedStateTypes_1.ECharDirectionState.CameraDirection && (this.mBe?.SetDirectionState(CharacterUnifiedStateTypes_1.ECharDirectionState.CameraDirection); this.Entity?.GetComponent(51)?.SetLockedRotation(!0)); this.rJo?.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Ground && !this.fz.IsNearlyZero() && !this.tRr?.CurrentSkill && this.Qxp?.DashInForwardAngle && (t = GravityUtils_1.GravityUtils.GetAngleOffsetInGravityForActor(this.Hte; this.Hte.ActorForwardProxy; this.Hte.InputDirectProxy), Math.abs(t) < (this.Qxp?.ForwardAngle ?? CAMERA_FOLLOW_FORWARD_ANGLE)) ? this.a_m(!0) : this.a_m(!1); this.Qxp && this.Lie?.HasAnyTag(this.Qxp.ForbidRotationTagList) || (this.zC1(this.fz); this.fz.IsNearlyZero()) || (MathUtils_1.MathUtils.LookRotationForwardFirst(this.fz; this.Hte.ActorUpProxy; this.cie); this.Hte.SetActorRotation(this.cie.ToUeRotator(), "CameraFollowInput.CameraDirection", !1); this.Hte.SetInputFacing(this.Hte.ActorForwardProxy)))
+        void 0 !== this.rJo?.PositionState && SPRINT_POSITION_STATES.has(this.rJo.PositionState) ? (this.rJo?.MoveState !== CharacterUnifiedStateTypes_1.ECharMoveState.Sprint && this.a_m(!1); this.mBe.DirectionState !== CharacterUnifiedStateTypes_1.ECharDirectionState.CameraDirection && (this.mBe?.SetDirectionState(CharacterUnifiedStateTypes_1.ECharDirectionState.CameraDirection); this.Entity?.GetComponent(51)?.SetLockedRotation(!0)); this.rJo?.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Ground && !this.fz.IsNearlyZero() && !this.tRr?.CurrentSkill && this.Qxp?.DashInForwardAngle && (t = GravityUtils_1.GravityUtils.GetAngleOffsetInGravityForActor(this.Hte; this.Hte.ActorForwardProxy; this.Hte.InputDirectProxy), Math.abs(t) < (this.Qxp?.ForwardAngle ?? CAMERA_FOLLOW_FORWARD_ANGLE)) ? this.a_m(!0) : this.a_m(!1); this.Qxp && this.Lie?.HasAnyTag(this.Qxp.ForbidRotationTagList) || (this.zC1(this.fz); this.fz.IsNearlyZero()) || (MathUtils_1.MathUtils.LookRotationForwardFirst(this.fz; this.Hte.ActorUpProxy; this.cie); this.Hte.SetActorRotation(this.cie.ToUeRotator(), "CameraFollowInput.CameraDirection", !1); this.Hte.SetInputFacing(this.Hte.ActorForwardProxy))) : this.a_m(!1)
     }
     SetUseActorRelativeMoveInput(t)
     {
@@ -1498,7 +1528,7 @@ this.Hte?.Actor.GetName()]);
     get nlc()
     {
         var t, i;
-        return this.olc || (t = this.Entity.GetComponent(227); i = this.Entity.GetComponent(232); this.olc = new InputContinuously(t, i); this.olc.InitConfig());
+        return this.olc || (t = this.Entity.GetComponent(229); i = this.Entity.GetComponent(234); this.olc = new InputContinuously(t, i); this.olc.InitConfig());
         this.olc
     }
     _Cc(t, i)
@@ -1598,12 +1628,12 @@ this.Lie?.Entity.Id], ["context", t]), !1))
         {
             var t = this.Lie.HasTag(1336868783);
             s = this.Lie.HasTag(1996624497);
-            if ((e = this.GetWorldMoveDirectionCache()).IsNearlyZero() && t && (e = this.Hte.InputDirectProxy).IsNearlyZero() && (e = this.Hte.ActorForwardProxy), s) this.Y7M(e, !0);
+            if ((e = this.GetWorldMoveDirectionCache()).IsNearlyZero() && t && (e = this.Hte.InputDirectProxy).IsNearlyZero() && (e = this.Hte.ActorForwardProxy), s) this.S_E(e, !0);
             this.K8r() ? this.Hte.SetInputFacing(this.Hte.ActorForwardProxy) : this.qMC(i);
             else
             {
                 let t = !1;
-                switch (this.rJo?.MoveState === CharacterUnifiedStateTypes_1.ECharMoveState.Stand && (e.IsNearlyZero() ? (this.bzg = FACING_SHOULDER_STAND_INPUT_DELAY; t = !0) : 0 < this.bzg && (this.bzg -= i; t = !0)), t || this.Y7M(e, !this.t6c); this.mBe.PositionState)
+                switch (this.rJo?.MoveState === CharacterUnifiedStateTypes_1.ECharMoveState.Stand && (e.IsNearlyZero() ? (this.bzg = FACING_SHOULDER_STAND_INPUT_DELAY; t = !0) : 0 < this.bzg && (this.bzg -= i; t = !0)), t || this.S_E(e, !this.t6c; this.t6c ? 1 : 0); this.mBe.PositionState)
                 {
                     case CharacterUnifiedStateTypes_1.ECharPositionState.Ground:
                         this.OMC(i);
@@ -1618,12 +1648,31 @@ this.Lie?.Entity.Id], ["context", t]), !1))
             }
         }
         else e = this.GetWorldMoveDirectionCache();
-        this.Y7M(e, !0);
+        this.S_E(e, !0);
         this.qMC(i)
     }
     OMC(t)
     {
         this.Lie?.HasTag(388142570) ? (this.wsp() || this.bsp(!1); this.mBe?.SetDirectionState(CharacterUnifiedStateTypes_1.ECharDirectionState.FaceDirection); this.Entity?.GetComponent(51)?.SetLockedRotation(!1); this.Q8r()) : (this.bsp(!1); this.qMC(t))
+    }
+    get QuadrupedControl()
+    {
+        return this.TmE
+    }
+    EnableQuadrupedControl(t)
+    {
+        var i;
+        return !(!(this.Hte?.Valid && this.Gce?.Valid && this.mBe?.Valid) || !(i = this.Entity.GetComponent(196))?.Valid || (QuadrupedControlLogic_1.QuadrupedControlLogic.IsValidConfig(t) ? (this.TmE ? this.TmE.Configure(t) : this.TmE = new QuadrupedControlLogic_1.QuadrupedControlLogic(this.Hte; this.Gce; this.mBe, t); this.Active && i.SetQuadrupedControl(this.TmE), 0) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Input", 43, "[QuadrupedControl] 四足操控参数无效", ["Entity";
+this.Entity.Id]), 1)))
+    }
+    DisableQuadrupedControl()
+    {
+        this.TmE && (this.TmE.ResetRuntimeState(); this.TmE = void 0; this.Entity.GetComponent(196)?.SetQuadrupedControl(void 0))
+    }
+    RmE(t, i)
+    {
+        var e = this.TryGetManualWorldMoveDirection(this.p_E);
+        this.TmE.CaptureInput(e ? this.p_E : t, i)
     }
 };
 CharacterInputComponent.x0l = Stats_1.Stat.Create("CharacterInputComponent.GetCommand");

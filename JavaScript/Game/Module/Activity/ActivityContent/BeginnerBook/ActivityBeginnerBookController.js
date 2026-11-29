@@ -41,7 +41,7 @@ class ActivityBeginnerBookController extends ActivityControllerBase_1.ActivityCo
     {
         const i = ModelManager_1.ModelManager.ActivityModel.GetActivityById(this.sNe);
         var e = Protocol_1.Aki.Protocol.Uhs.create();
-        e = (e.B6n = i.AllBeginnerTargetList, await Net_1.Net.CallAsync(21748, e));
+        e = (e.B6n = i.AllBeginnerTargetList, await Net_1.Net.CallAsync(17235, e));
         for (const r of e.eBs) i.UnLockBeginnerMap.set(r.Jbs, r.zbs), i.FinishBeginnerMap.set(r.Jbs, r.Zbs);
         i.AllBeginnerTargetList.sort((e, r) =>
         {

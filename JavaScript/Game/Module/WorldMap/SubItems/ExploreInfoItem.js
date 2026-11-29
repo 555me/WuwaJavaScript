@@ -414,6 +414,7 @@ this.zD0]
     n2l()
     {
         var t = this.ExploreItem?.ExploreData;
+        t?.LogInfo();
         this.O7l(t?.GetShowRecommendExploreItemDataList())
     }
     O7l(t)
@@ -471,7 +472,8 @@ this.zD0]
     }
     F7l()
     {
-        var t = (this.ExploreItem?.ExploreData)?.GetLocalFinishRecommendExploreItems();
+        var t = this.ExploreItem?.ExploreData;
+        t = (t?.LogInfo(), t?.GetLocalFinishRecommendExploreItems());
         t?.length && (this.O7l(t); this.N7l())
     }
     async ResumeMapNoteSequence()

@@ -288,6 +288,10 @@ class EffectSystem
     {
         return (this.Ndc ? this.Vdc : this.jdc).GetHideOnBurstSkill(t)
     }
+    static GetEffectHandlesFromSkeletalMesh(t)
+    {
+        if (this.Ndc) return this.Vdc.GetEffectHandlesFromSkeletalMesh(t)
+    }
     static RegisterCustomCheckOwnerFunc(t, i)
     {
         (this.Ndc ? this.Vdc : this.jdc).RegisterCustomCheckOwnerFunc(t, i)

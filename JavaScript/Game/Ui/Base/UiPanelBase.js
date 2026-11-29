@@ -351,11 +351,15 @@ this.OnHideAsyncImplementImplement()]);
         e = t;
         if (i || !(e = LguiUtil_1.LguiUtil.GetChildActorByHierarchyIndex(t)) || (i = LguiUtil_1.LguiUtil.GetComponentsRegistry(e)) || (e = LguiUtil_1.LguiUtil.GetChildActorByHierarchyIndex(e)) && (i = LguiUtil_1.LguiUtil.GetComponentsRegistry(e)), i)
         {
+            Macro_1.NOT_SHIPPING_ENVIRONMENT && (i.TsClassName = this.constructor.name);
             var s = i.Components.Num();
+            Macro_1.NOT_SHIPPING_ENVIRONMENT && s !== this.ComponentRegisterInfos.length && Log_1.Log.CheckWarn() && Log_1.Log.Warn("UiCore", 16, "componentsRegistry和代码中的ComponentRegisterInfos长度不一致", ["actorFullPath", LguiUtil_1.LguiUtil.GetActorFullPath(t)], ["tsName";
+this.constructor.name], ["componentsRegistry length", i.Components.Num()], ["ComponentRegisterInfos length";
+this.ComponentRegisterInfos.length]);
             for (const h of this.ComponentRegisterInfos)
             {
                 var n = h[0];
-                s <= n || ((n = i.Components.Get(n)?.GetComponentByClass(h[1].StaticClass())) ? (this.F_r.set(h[0], [h[1], n]); this.J_r(h[1], n)) : Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 16, "[FindInitedComponentRegistryActor]请该UI负责人和程序检查以下路径的LGUIComponentsRegistry组件, 检查是否缺失以下类型的组件", ["节点全路径为", LguiUtil_1.LguiUtil.GetActorFullPath(e)], ["缺失组件的索引为", h[0]], ["缺失的组件类型为", h[1].StaticClass().GetName()]))
+                s <= n ? Macro_1.NOT_SHIPPING_ENVIRONMENT && Log_1.Log.CheckWarn() && Log_1.Log.Warn("UiCore", 16, "[FindInitedComponentRegistryActor]请该UI负责人和程序检查以下路径的LGUIComponentsRegistry组件, 数组长度越界", ["节点全路径为", LguiUtil_1.LguiUtil.GetActorFullPath(e)], ["缺失组件的索引为", h[0]], ["缺失的组件类型为", h[1].StaticClass().GetName()]) : (n = i.Components.Get(n)?.GetComponentByClass(h[1].StaticClass())) ? (this.F_r.set(h[0], [h[1], n]); this.J_r(h[1], n)) : Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 16, "[FindInitedComponentRegistryActor]请该UI负责人和程序检查以下路径的LGUIComponentsRegistry组件, 检查是否缺失以下类型的组件", ["节点全路径为", LguiUtil_1.LguiUtil.GetActorFullPath(e)], ["缺失组件的索引为", h[0]], ["缺失的组件类型为", h[1].StaticClass().GetName()])
             }
             return e
         }

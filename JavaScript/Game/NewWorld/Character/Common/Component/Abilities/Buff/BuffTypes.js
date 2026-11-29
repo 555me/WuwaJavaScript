@@ -37,6 +37,7 @@ class BuffDefinition
         this.StackExpirationRemoveNumber = 0;
         this.DurationAffectedByBulletTime = !1;
         this.RemoveBuffWithTags = void 0;
+        this.RemoveBuffWithTags2 = void 0;
         this.GrantedTags = void 0;
         this.AddInstigatorTagRequirements = void 0;
         this.AddInstigatorTagIgnores = void 0;

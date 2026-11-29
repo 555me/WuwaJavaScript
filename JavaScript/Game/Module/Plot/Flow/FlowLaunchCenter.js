@@ -43,15 +43,15 @@ class FlowLaunchCenter extends ControllerAssistantBase_1.ControllerAssistantBase
         };
         this.Uxn = (e, _) => !!_.IsTeleportTransition || !(ModelManager_1.ModelManager.LoadingModel.IsLoading || !ModelManager_1.ModelManager.GameModeModel.WorldDoneAndLoadingClosed) || (_.FadeBegin && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "Loading期间准备播剧情，提前打开黑幕"), ControllerHolder_1.ControllerHolder.LevelLoadingController.OpenLoading(0, 3, "Flow_CheckLoading", void 0, 0, _.FadeBegin, !1, !1); _.FadeBegin = void 0), !1);
         this.o$i = new Set(["PlotView", "PlotSubtitleView"]);
-        this.CyS = 0;
+        this.MTS = 0;
         this.Rxn = (e, _) =>
         {
-            if (ControllerHolder_1.ControllerHolder.BlackScreenFadeController.GetIsFadeIn() && ControllerHolder_1.ControllerHolder.BlackScreenFadeController.CheckIfInCommon()) return !(this.CyS = 0);
+            if (ControllerHolder_1.ControllerHolder.BlackScreenFadeController.GetIsFadeIn() && ControllerHolder_1.ControllerHolder.BlackScreenFadeController.CheckIfInCommon()) return !(this.MTS = 0);
             if (_.Seamless) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "无缝剧情，不检查UI"), !0;
             if (_.UiParam?.ViewName)
             {
                 const t = "BattleView" === _.UiParam.ViewName ? UiModel_1.UiModel.MainViewName : _.UiParam.ViewName;
-                return UiManager_1.UiManager.IsViewShow(t) ? !(this.CyS = 0) : (this.CyS += e, !(!(_.CanBeAbandoned || this.CyS >= FlowActionRunner_1.HANG_COUNT_DOWN) || (_.IsBreakdown = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "剧情检查条件不通过，且允许被舍弃，丢了", ["incId", _.FlowIncId], ["flowListName", _.FlowListName], ["flowId", _.FlowId], ["stateId", _.StateId]); this.CyS = 0)))
+                return UiManager_1.UiManager.IsViewShow(t) ? !(this.MTS = 0) : (this.MTS += e, !(!(_.CanBeAbandoned || this.MTS >= FlowActionRunner_1.HANG_COUNT_DOWN) || (_.IsBreakdown = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "剧情检查条件不通过，且允许被舍弃，丢了", ["incId", _.FlowIncId], ["flowListName", _.FlowListName], ["flowId", _.FlowId], ["stateId", _.StateId]); this.MTS = 0)))
             }
             const t = UiModel_1.UiModel.GetTopView(UiLayerType_1.ELayerType.Plot)?.Info?.Name ?? UiModel_1.UiModel.GetTopView(UiLayerType_1.ELayerType.Normal)?.Info?.Name;
             if (t)
@@ -74,7 +74,7 @@ class FlowLaunchCenter extends ControllerAssistantBase_1.ControllerAssistantBase
         this.Bxn = (e, _) => !!ModelManager_1.ModelManager.AutoRunModel.IsInLogicTreeGmMode() || !!this.m_y.has(_.FormatId) || ModelManager_1.ModelManager.SceneTeamModel.IsTeamReady;
         this.bxn = (e, _) =>
         {
-            return !!ModelManager_1.ModelManager.AutoRunModel?.IsInLogicTreeGmMode() || !(("LevelC" === _.PlotLevel || _.IsWaitAnim) && (this.i$i > ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.WaitCalmTime ? this.i$i = 0 : (_ = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity.CheckGetComponent(227))?.Valid ? _.HasTag(-1371021686) ? (this.i$i += e, 1) : this.i$i = 0 : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "开始剧情检查人物站立时拿不到BaseTagComponent"); this.i$i = 0)))
+            return !!ModelManager_1.ModelManager.AutoRunModel?.IsInLogicTreeGmMode() || !(("LevelC" === _.PlotLevel || _.IsWaitAnim) && (this.i$i > ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.WaitCalmTime ? this.i$i = 0 : (_ = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity.CheckGetComponent(229))?.Valid ? _.HasTag(-1371021686) ? (this.i$i += e, 1) : this.i$i = 0 : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "开始剧情检查人物站立时拿不到BaseTagComponent"); this.i$i = 0)))
         };
         this.eI1 = (e, _) => !_.CheckPreload || 1 !== ModelManager_1.ModelManager.PreloadModelNew.PlotAssetManager.LoadStateMap.get(_.FormatId) && !ModelManager_1.ModelManager.PreloadModelNew.PlotUiAssetManager.IsLoading(_.FormatId) && !ModelManager_1.ModelManager.PreloadModelNew.PlotUiAssetManager.IsHanging(_.FormatId);
         this.AFv = (e, _) => !ControllerHolder_1.ControllerHolder.PlotCaptionImageController.IsInPlotCaption;
@@ -83,7 +83,7 @@ class FlowLaunchCenter extends ControllerAssistantBase_1.ControllerAssistantBase
             return !this.h7v.has(_.FormatId) || !(1 < (_ = ModelManager_1.ModelManager.GameModeModel.LoadingPhase) && _ < 18)
         };
         this.Agd = new Set(["剧情_2_6_狄斯台地主线_上半_1,25,1", "剧情_2_0_黎那汐塔主线_第一幕,1,1"]);
-        this.FHM = new Set(["剧情_3_7_一级POI_愧心域,50,1"]);
+        this.Zip = new Set(["剧情_3_7_一级POI_愧心域,50,1"]);
         this.Z8f = new Map([["剧情_2_5_隐海试验场_声骸培养场,1,23", Vector_1.Vector.Create(194400, 155500, -165850)], ["剧情_2_5_隐海试验场_声骸培养场,1,9", Vector_1.Vector.Create(161705, 133164, -166068)], ["剧情_2_5_隐海试验场_声骸培养场,6,1", Vector_1.Vector.Create(345600, -6581, -165980)]]);
         this.EGg = new Set(["剧情_3_0_主线_拉海洛主线_上半_1,35,1"]);
         this.h7v = new Set(["剧情_3_4_拉海洛主线,13,1", "剧情_3_4_拉海洛主线,6,2"]);
@@ -158,7 +158,7 @@ this.a7v]);
             t = ModelManager_1.ModelManager.AutoRunModel.IsInLogicTreeGmMode() || ModelManager_1.ModelManager.PlotModel.IsMuteAllPlot || e.IsBackground;
             t && Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "剧情开始时被跳过", ["IsInLogicTreeGmMode", ModelManager_1.ModelManager.AutoRunModel.IsInLogicTreeGmMode()], ["IsMuteAllPlot", ModelManager_1.ModelManager.PlotModel.IsMuteAllPlot], ["IsBackground", e.IsBackground]);
             const o = FlowData_1.FlowContext.Create();
-            r = (o.Init(e, t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "剧情行为组开始", ["id", o.FormatId], ["num", e.StateActions.length]); this.Agd.has(o.FormatId) && ControllerHolder_1.ControllerHolder.PlotController.TogglePlotStreamingSource(!0); this.Z8f.has(o.FormatId) && (_ = this.Z8f.get(o.FormatId)) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 71, "使用独立流源Start", ["id", o.FormatId], ["pos", _]), ControllerHolder_1.ControllerHolder.PlotController.TogglePlotIndependentStreaming(!0, _)), !t && !e.IsBreakdown && this.FHM.has(o.FormatId) && !ControllerHolder_1.ControllerHolder.WorldController.EnableWorldOrigin);
+            r = (o.Init(e, t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "剧情行为组开始", ["id", o.FormatId], ["num", e.StateActions.length]); this.Agd.has(o.FormatId) && ControllerHolder_1.ControllerHolder.PlotController.TogglePlotStreamingSource(!0); this.Z8f.has(o.FormatId) && (_ = this.Z8f.get(o.FormatId)) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 71, "使用独立流源Start", ["id", o.FormatId], ["pos", _]), ControllerHolder_1.ControllerHolder.PlotController.TogglePlotIndependentStreaming(!0, _)), !t && !e.IsBreakdown && this.Zip.has(o.FormatId) && !ControllerHolder_1.ControllerHolder.WorldController.EnableWorldOrigin);
             r && ControllerHolder_1.ControllerHolder.WorldController.SetEnableWorldOriginForPlot(!0, o.FormatId), FlowLaunchResCheckHardCodingList_1.FlowLaunchResCheckHardCodingList.TempDisableWorldOffsetZ.has(o.FormatId) && ControllerHolder_1.ControllerHolder.WorldController.SetEnableZAxisOffset(!1, "剧情流程开始"), Info_1.Info.IsLowMemoryDevice && this.EGg.has(o.FormatId) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "LowQualityPlot", ["id", o.FormatId]), FlowLaunchCenter.ApplyTemporaryLowQuality());
             this.$Wm.has(o.FormatId) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "DebugProtectedPlot", ["id", o.FormatId]); this.WWm = TimerSystem_1.TimerSystem.Delay(() =>
             {

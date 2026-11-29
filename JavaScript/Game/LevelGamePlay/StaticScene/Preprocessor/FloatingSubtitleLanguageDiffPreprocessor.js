@@ -15,12 +15,12 @@ class FloatingSubtitleLanguageDiffPreprocessor
         var t = this.GetLayoutTag();
         s = t === exports.FLOATING_SUBTITLE_VERTICAL_TAG ? exports.FLOATING_SUBTITLE_HORIZONTAL_TAG : exports.FLOATING_SUBTITLE_VERTICAL_TAG;
         UE.KuroSequenceRuntimeFunctionLibrary.MuteTrackByTag(e, new UE.FName(t), !1), UE.KuroSequenceRuntimeFunctionLibrary.MuteTrackByTag(e, new UE.FName(s), !0);
-        this.m2M(e)
+        this.MWM(e)
     }
     static Reset(e)
     {
         UE.KuroSequenceRuntimeFunctionLibrary.MuteTrackByTag(e, new UE.FName(exports.FLOATING_SUBTITLE_VERTICAL_TAG), !1), UE.KuroSequenceRuntimeFunctionLibrary.MuteTrackByTag(e, new UE.FName(exports.FLOATING_SUBTITLE_HORIZONTAL_TAG), !1);
-        this.m2M(e)
+        this.MWM(e)
     }
     static GetLayoutTag()
     {
@@ -39,7 +39,7 @@ class FloatingSubtitleLanguageDiffPreprocessor
     {
         return e === exports.FLOATING_SUBTITLE_VERTICAL_TAG || e === exports.FLOATING_SUBTITLE_HORIZONTAL_TAG
     }
-    static m2M(e)
+    static MWM(e)
     {
         e.SequenceFlags |= 1;
         e.Signature = UE.Guid.NewGuid();
@@ -54,7 +54,7 @@ class FloatingSubtitleLanguageDiffPreprocessor
                 for (let e = 0; e < a.Num(); e++)
                 {
                     var o = a.Get(e);
-                    o instanceof UE.MovieSceneSubSection && o.SubSequence && this.m2M(o.SubSequence)
+                    o instanceof UE.MovieSceneSubSection && o.SubSequence && this.MWM(o.SubSequence)
                 }
             }
         }

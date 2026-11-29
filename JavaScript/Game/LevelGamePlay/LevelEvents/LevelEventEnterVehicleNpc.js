@@ -32,7 +32,7 @@ class LevelEventEnterVehicleNpc extends LevelGeneralBase_1.LevelEventBase
     {
         var i = Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity;
         s = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e.Target)?.Entity;
-        i ? (s = s?.GetComponent(256)) ? (s.TryEnter(i, e.Seat); this.FinishExecute(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 51, "进入载具NPC时获取目标载具实体失败", ["TargetVehicle", e.Target]); this.FinishExecute(!1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 51, "进入载具NPC时无法获取目标乘客"); this.FinishExecute(!1))
+        i ? (s = s?.GetComponent(258)) ? (s.TryEnter(i, e.Seat); this.FinishExecute(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 51, "进入载具NPC时获取目标载具实体失败", ["TargetVehicle", e.Target]); this.FinishExecute(!1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 51, "进入载具NPC时无法获取目标乘客"); this.FinishExecute(!1))
     }
 }
 exports.LevelEventEnterVehicleNpc = LevelEventEnterVehicleNpc;

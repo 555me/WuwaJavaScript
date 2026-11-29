@@ -120,7 +120,7 @@ this.awi], ["from", EAirCurrentState[this.ac]], ["to", EAirCurrentState[t]], ["Z
     }
     Mmp(t)
     {
-        return !!this.Lo.Motor && !(!(t = t.GetComponent(252))?.IsDriver || "Motorcycle" !== t.VehicleType || !(t = t.VehicleEntity) || 5 !== t.GetComponent(276)?.MotorSubState)
+        return !!this.Lo.Motor && !(!(t = t.GetComponent(254))?.IsDriver || "Motorcycle" !== t.VehicleType || !(t = t.VehicleEntity) || 5 !== t.GetComponent(278)?.MotorSubState)
     }
     aB0(e)
     {
@@ -160,7 +160,7 @@ this.awi])
     nB0(t)
     {
         var e, r, i, n;
-        this.Qx0 || (e = this.Lo.Motor) && (t = t.GetComponent(252)?.VehicleEntity) && (r = t.GetComponent(288)) && (i = t.GetComponent(1)?.Owner?.D_GetTransform()) && (this.$x0.FromUeTransform(i); this.$x0.GetLocation().Z = this.Lo.FallTeleportHeight; i = this.$x0.ToUeTransform(); n = {
+        this.Qx0 || (e = this.Lo.Motor) && (t = t.GetComponent(254)?.VehicleEntity) && (r = t.GetComponent(290)) && (i = t.GetComponent(1)?.Owner?.D_GetTransform()) && (this.$x0.FromUeTransform(i); this.$x0.GetLocation().Z = this.Lo.FallTeleportHeight; i = this.$x0.ToUeTransform(); n = {
             Type: 0,
             Direction: e.Direction,
             Offset: e.Offset,
@@ -184,12 +184,12 @@ this.Xx0], ["windCompValid", !!t?.Valid]); this.Qx0 = !1; this.Xx0 = 0; this.Yx0
         this.zx0 || (this.zx0 = !0; t = (0, AreaFunctionTypes_1.getLocalRoleEntity)()?.GetComponent(1)?.ActorLocationProxy.Z, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Area", 102, "[AirCurrent] RequestTeleport 发起拉回请求", ["functionId";
 this.awi], ["playerZ", t?.toFixed(1) ?? "n/a"], ["fallZ";
 this.Lo.FallTeleportHeight], ["topZ";
-this.Lo.TopTeleportHeight ?? "n/a"]), (t = Protocol_1.Aki.Protocol.ECs.create()).x9n = Protocol_1.Aki.Protocol.v4s.Proto_StrongWindField; t.M90 = this.Lo.FallTeleportTransitionConfigId, Net_1.Net.Call(17532, t; t =>
+this.Lo.TopTeleportHeight ?? "n/a"]), (t = Protocol_1.Aki.Protocol.ECs.create()).x9n = Protocol_1.Aki.Protocol.v4s.Proto_StrongWindField; t.M90 = this.Lo.FallTeleportTransitionConfigId, Net_1.Net.Call(29247, t; t =>
         {
             t = t?.Q4n;
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("Area", 102, "[AirCurrent] RequestTeleport 回包", ["functionId";
 this.awi], ["errorCode", t ?? "undefined"]), void 0 === t ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Area", 102, "[AirCurrent] RequestTeleport 回包为空", ["functionId";
-this.awi]) : t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrPlayerIsTeleportCanNotDoTeleport && t !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t, 23277)
+this.awi]) : t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrPlayerIsTeleportCanNotDoTeleport && t !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t, 24386)
         }))
     }
     tB0(t)

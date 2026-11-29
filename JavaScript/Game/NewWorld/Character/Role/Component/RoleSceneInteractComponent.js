@@ -168,7 +168,7 @@ this.SyncEnabled], ["SkillId", e]), i.Point.ChangeHookPointState(0); this.SyncEn
         return super.OnStart();
         this.ActorComp = this.Entity.GetComponent(3);
         this.ExploreComponent = this.Entity.GetComponent(62);
-        this.Lie = this.Entity.GetComponent(227);
+        this.Lie = this.Entity.GetComponent(229);
         this.Mkg = this.ActorComp.IsRoleAndCtrlByMe;
         this.Mkg ? (this.Lie.ListenForTagAddOrRemove(283451623, (t, e) =>
         {
@@ -329,9 +329,9 @@ this.Gfg], ["Reason", t]);
         if (!t) return [!1, void 0];
         var n = ModelManager_1.ModelManager.PortalModel.GetPortal(t);
         if (!n || !n.Portal1Enable || !n.Portal2Enable) return [!1, void 0];
-        var s = ModelManager_1.ModelManager.CreatureModel?.GetEntity(t)?.Entity?.GetComponent(238);
+        var s = ModelManager_1.ModelManager.CreatureModel?.GetEntity(t)?.Entity?.GetComponent(240);
         if (!s) return [!1, void 0];
-        var o = ModelManager_1.ModelManager.CreatureModel?.GetEntity(s.GetPairCreatureDataId())?.Entity?.GetComponent(238);
+        var o = ModelManager_1.ModelManager.CreatureModel?.GetEntity(s.GetPairCreatureDataId())?.Entity?.GetComponent(240);
         if (!o) return [!1, void 0];
         this.chh.FromUeTransform(e ? n.PortalWorldTransform1 : n.PortalWorldTransform2);
         var h = this.chh;
@@ -436,7 +436,7 @@ this.Gfg], ["Reason", t]);
     {
         if (ModelManager_1.ModelManager.SunSpiritModel?.GetIsSunSpiritEnable())
         {
-            if (this.NextLegal && this.NextTarget) return (n = this.NextTarget.Point.Entity.GetComponent(358))?.Valid && n.GetCanBeWatchSelect() ? n : void 0;
+            if (this.NextLegal && this.NextTarget) return (n = this.NextTarget.Point.Entity.GetComponent(360))?.Valid && n.GetCanBeWatchSelect() ? n : void 0;
             if (this.bsr)
             {
                 var n = ModelManager_1.ModelManager.CameraModel?.MainModel.CurrentCameraActor;
@@ -459,7 +459,7 @@ this.Gfg], ["Reason", t]);
                     for (const I of GrapplingHookPointComponent_1.GrapplingHookPointComponent.PlayerDetectableHookPoints)
                         if ("SunSpiritLauncher" === I.GetHookInteractType() && !I.Entity.GetComponent(0)?.GetRemoveState())
                         {
-                            var l = I.Entity.GetComponent(358);
+                            var l = I.Entity.GetComponent(360);
                             if (l?.Valid && l.GetCanBeWatchSelect() && I.WasRecentlyRenderOnScreen() && this.x1h(I.MatchRoleOption) && !I.Entity.GetComponent(151)?.IsInState(3) && !I.IsHookDisabled)
                             {
                                 if (I.UseRangeComponent)
@@ -555,7 +555,7 @@ this.CurrentInteractingTarget?.Point.Entity.GetComponent(0)?.GetPbDataId()])
     {
         if (t)
         {
-            var o = e.Entity.GetComponent(224)?.Owner;
+            var o = e.Entity.GetComponent(226)?.Owner;
             if (!o) return !0;
             var h = e.IsIgnorePlayerCollision;
             for (let n = 0; n < s.Actors.Num(); n++)

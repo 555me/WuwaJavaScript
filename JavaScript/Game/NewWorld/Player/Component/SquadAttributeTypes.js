@@ -5,9 +5,9 @@ Object.defineProperty(exports, "__esModule",
 });
 exports.squadAttrIdsMaxToAttrId = exports.squadAttrIdsWithMax = exports.squadAttrsNotClampZero = exports.squadLocalAttributeIds = exports.squadWritableAttributeIds = exports.squadStateAttributeIds = exports.DIVIDED_TEN_THOUSAND = exports.PER_TEN_THOUSAND = exports.SQUAD_ATTRIBUTE_ID_MAX = exports.ESquadAttributeType = void 0;
 const Protocol_1 = require("../../../../Core/Define/Net/Protocol");
-var ESquadAttributeType = Protocol_1.Aki.Protocol.McS;
+var ESquadAttributeType = Protocol_1.Aki.Protocol.vfS;
 exports.ESquadAttributeType = ESquadAttributeType;
-exports.SQUAD_ATTRIBUTE_ID_MAX = Protocol_1.Aki.Protocol.McS.Proto_ESquadAttributeType_Max;
+exports.SQUAD_ATTRIBUTE_ID_MAX = Protocol_1.Aki.Protocol.vfS.Proto_ESquadAttributeType_Max;
 exports.PER_TEN_THOUSAND = 1e4;
 exports.DIVIDED_TEN_THOUSAND = 1e-4;
 exports.squadStateAttributeIds = new Set([ESquadAttributeType.Proto_EnsembleEnergy]);

@@ -22,12 +22,12 @@ class TowerDefenseInputLayer extends InputLayer_1.InputLayer
     {
         return 9
     }
-    HandlePress(e, r)
+    HandlePress(e, n)
     {
-        switch (e)
+        switch (KscLog_1.KscLog.Debug("Input", 85, KscEnv_1.KscEnv.KscWorld, "塔防输入层按下", ["action", e], ["action name", InputEnums_1.EInputAction[e]], ["time", n]), e)
         {
             case InputEnums_1.EInputAction.攻击:
-                return this.tWu(0, r);
+                return this.tWu(0, n);
                 TowerDefenseInputLayer.GetSwallowCommand();
             case InputEnums_1.EInputAction.跳跃:
                 return new UE.SInputCommand(2, 1, void 0);
@@ -41,12 +41,12 @@ class TowerDefenseInputLayer extends InputLayer_1.InputLayer
         }
         return TowerDefenseInputLayer.GetSwallowCommand()
     }
-    HandleRelease(e, r)
+    HandleRelease(e, n)
     {
-        switch (e)
+        switch (KscLog_1.KscLog.Debug("Input", 85, KscEnv_1.KscEnv.KscWorld, "塔防输入层抬起", ["action", e], ["action name", InputEnums_1.EInputAction[e]], ["time", n]), e)
         {
             case InputEnums_1.EInputAction.攻击:
-                return this.tWu(1, r);
+                return this.tWu(1, n);
                 TowerDefenseInputLayer.GetSwallowCommand();
             case InputEnums_1.EInputAction.幻象1:
                 return this.cid();
@@ -54,12 +54,12 @@ class TowerDefenseInputLayer extends InputLayer_1.InputLayer
         }
         return TowerDefenseInputLayer.GetSwallowCommand()
     }
-    HandleHold(e, r)
+    HandleHold(e, n)
     {
-        switch (e)
+        switch (KscLog_1.KscLog.Debug("Input", 85, KscEnv_1.KscEnv.KscWorld, "塔防输入层长按", ["action", e], ["action name", InputEnums_1.EInputAction[e]], ["time", n]), e)
         {
             case InputEnums_1.EInputAction.攻击:
-                return this.tWu(2, r);
+                return this.tWu(2, n);
                 TowerDefenseInputLayer.GetSwallowCommand();
             case InputEnums_1.EInputAction.幻象1:
                 return this.Fsd();
@@ -67,9 +67,9 @@ class TowerDefenseInputLayer extends InputLayer_1.InputLayer
         }
         return TowerDefenseInputLayer.GetSwallowCommand()
     }
-    tWu(e, r)
+    tWu(e, n)
     {
-        TDPlayerController_1.TowerDefensePlayerController.HandleTowerDefenseCommit(e, r)
+        TDPlayerController_1.TowerDefensePlayerController.HandleTowerDefenseCommit(e, n)
     }
     cid()
     {

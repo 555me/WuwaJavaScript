@@ -44,21 +44,21 @@ class FormationRoleItem extends FormationSlotBase_1.FormationSlotBase
         this.yLy = void 0;
         this.SLy = new SkillBranchExtension_1.FormationSkillBranchToggleHandler(() => this.yLy);
         this.pBy = void 0;
-        this.TCS = 0;
+        this.ISS = 0;
         this.y2y = !1;
-        this.UTS = !1;
+        this.DUS = !1;
         this.S2y = void 0;
         this.pun = !1;
         this.eL0 = 0;
-        this.Y0S = 0;
+        this.JMS = 0;
         this.a8y = !1;
         this.VQy = !1;
         this.HQy = !1;
         this.MWy = void 0;
-        this.RCS = void 0;
-        this.LCS = void 0;
-        this.wCS = !0;
-        this.bCS = !1;
+        this.TSS = void 0;
+        this.RSS = void 0;
+        this.LSS = !0;
+        this.wSS = !1;
         this.MLy = t =>
         {
             this.IsSelfSlot && this.ConfigId === t && (this.dVi?.Model?.CheckGetComponent(19))?.RefreshWeaponByRole()
@@ -102,15 +102,15 @@ this.OnClickChooseButton]]
         this.SetModelLoadingAnchor(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WeaponRoleEquipChanged; this.MLy), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.FightWeaponSkinChange; this.MLy), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnOrnamentChange; this.ELy), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleSkillBranchChanged; this.SLy.OnRoleSkillBranchChanged), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleSkillBranchInGamePlayChanged; this.SLy.OnRoleSkillBranchChanged);
         this.BindDragCallbacks(this.GetDraggable(22));
         this.c8y();
-        this.RCS = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem);
-        this.LCS = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
+        this.TSS = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem);
+        this.RSS = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
     }
     OnBeforeHide()
     {
         super.OnBeforeHide();
         this.pun = !1;
         this.u8y();
-        this.z0S()
+        this.ZMS()
     }
     OnBeforeDestroy()
     {
@@ -118,14 +118,14 @@ this.OnClickChooseButton]]
         this.d8y();
         this.pun = !1;
         this.u8y();
-        this.z0S(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WeaponRoleEquipChanged; this.MLy), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.FightWeaponSkinChange; this.MLy), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnOrnamentChange; this.ELy), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleSkillBranchChanged; this.SLy.OnRoleSkillBranchChanged), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleSkillBranchInGamePlayChanged; this.SLy.OnRoleSkillBranchChanged), super.OnBeforeDestroy(), UiSceneManager_1.UiSceneManager.DestroyRoleFormationActor(this.dVi);
+        this.ZMS(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WeaponRoleEquipChanged; this.MLy), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.FightWeaponSkinChange; this.MLy), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnOrnamentChange; this.ELy), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleSkillBranchChanged; this.SLy.OnRoleSkillBranchChanged), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleSkillBranchInGamePlayChanged; this.SLy.OnRoleSkillBranchChanged), super.OnBeforeDestroy(), UiSceneManager_1.UiSceneManager.DestroyRoleFormationActor(this.dVi);
         this.SLy.Clear();
         this.yLy = void 0;
         this.DestroyDragAvatarItem();
-        this.RCS?.Clear();
-        this.RCS = void 0;
-        this.LCS?.Clear();
-        this.LCS = void 0
+        this.TSS?.Clear();
+        this.TSS = void 0;
+        this.RSS?.Clear();
+        this.RSS = void 0
     }
     DestroyDragAvatarItem()
     {
@@ -134,16 +134,16 @@ this.OnClickChooseButton]]
     }
     SetSlotVisibleWithSequence(t; i = !1)
     {
-        this.wCS !== t && ((this.wCS = t) ? (this.SetUiActive(!0); this.bco()) : (this.RCS?.StopSequenceByKey("Start", !1, !0), i ? this.LCS?.PlayLevelSequenceByName("Close", !1, void 0, !0) : this.LCS?.PlayLevelSequenceByName("Close")))
+        this.LSS !== t && ((this.LSS = t) ? (this.SetUiActive(!0); this.bco()) : (this.TSS?.StopSequenceByKey("Start", !1, !0), i ? this.RSS?.PlayLevelSequenceByName("Close", !1, void 0, !0) : this.RSS?.PlayLevelSequenceByName("Close")))
     }
     bco()
     {
-        this.LCS?.StopSequenceByKey("Close", !1, !1);
-        this.RCS?.IsPlayingSequence("Start") ? this.RCS.ReplaySequenceByKey("Start") : this.RCS?.PlayLevelSequenceByName("Start")
+        this.RSS?.StopSequenceByKey("Close", !1, !1);
+        this.TSS?.IsPlayingSequence("Start") ? this.TSS.ReplaySequenceByKey("Start") : this.TSS?.PlayLevelSequenceByName("Start")
     }
     RequestStartSequenceOnRoleChanged()
     {
-        this.bCS = !0
+        this.wSS = !0
     }
     RefreshRoleOrnaments()
     {
@@ -170,9 +170,9 @@ this.OnClickChooseButton]]
     Hwc(t)
     {
         var i, e, s;
-        t.ConfigId ? (s = this.ConfigId !== t.ConfigId || this.SkinId !== t.SkinId; this.bCS && this.wCS && this.ConfigId !== t.ConfigId && this.bco(); this.bCS = !1; i = this.ConfigId !== t.ConfigId && !this.y2y; e = ++this.TCS; s = this.HQy || s && !this.VQy; this.HQy = !1, (i || s) && this.u8y(); this.PCS(t, s, i, e)) : this.ResetRole()
+        t.ConfigId ? (s = this.ConfigId !== t.ConfigId || this.SkinId !== t.SkinId; this.wSS && this.LSS && this.ConfigId !== t.ConfigId && this.bco(); this.wSS = !1; i = this.ConfigId !== t.ConfigId && !this.y2y; e = ++this.ISS; s = this.HQy || s && !this.VQy; this.HQy = !1, (i || s) && this.u8y(); this.bSS(t, s, i, e)) : this.ResetRole()
     }
-    PCS(h, r, o, n)
+    bSS(h, r, o, n)
     {
         this.ConfigId = h.ConfigId;
         this.SkinId = h.SkinId;
@@ -219,7 +219,7 @@ this.OnClickChooseButton]]
                     this.pBy(i ? Date.now() : void 0)
                 }
             }
-            if (!this.IsDestroyOrDestroying && t && n === this.TCS)
+            if (!this.IsDestroyOrDestroying && t && n === this.ISS)
             {
                 this.a8y = !1, a?.HasPendingContexts() && a.RefreshModels(a.ConsumePendingContexts());
                 const s = t.CheckGetComponent(1)?.MainMeshComponent;
@@ -233,13 +233,13 @@ this.OnClickChooseButton]]
     ResetRole()
     {
         this.vBy();
-        this.TCS++;
+        this.ISS++;
         this.a8y = !1;
         this.HQy = !1;
-        this.bCS = !1;
+        this.wSS = !1;
         this.jQy(!1);
         this.u8y();
-        this.z0S();
+        this.ZMS();
         var t = this.dVi.Model;
         this.ConfigId = void 0;
         this.SkinId = void 0;
@@ -349,7 +349,7 @@ this.OnClickChooseButton]]
     OnDragShowEnd()
     {
         this.M2y(0);
-        this.UTS = !1;
+        this.DUS = !1;
         this.S2y?.SetExchangeState(!1);
         this.S2y?.SetBgVisible(0 < (this.ConfigId ?? 0))
     }
@@ -364,7 +364,7 @@ this.OnClickChooseButton]]
     }
     ShowOtherItemUpState()
     {
-        this.IsSelfSlot && !this.StartDrag && (this.UTS || (this.UTS = !0, AudioSystem_1.AudioSystem.PostEvent("play_ui_team3d_role_select")); this.S2y?.SetExchangeState(!0); this.S2y?.SetBgVisible(!1))
+        this.IsSelfSlot && !this.StartDrag && (this.DUS || (this.DUS = !0, AudioSystem_1.AudioSystem.PostEvent("play_ui_team3d_role_select")); this.S2y?.SetExchangeState(!0); this.S2y?.SetBgVisible(!1))
     }
     RefreshLockItemState(t)
     {
@@ -373,7 +373,7 @@ this.OnClickChooseButton]]
     E2y()
     {
         this.u8y();
-        this.z0S();
+        this.ZMS();
         this.dVi?.Model && UiModelUtil_1.UiModelUtil.SetVisible(this.dVi.Model, !1);
         this.EWy();
         this.GetItem(4).SetUIActive(!1);
@@ -424,7 +424,7 @@ this.OnClickChooseButton]]
     }
     m8y()
     {
-        this.z0S();
+        this.ZMS();
         var t = this.dVi;
         if (t)
         {
@@ -435,7 +435,7 @@ this.OnClickChooseButton]]
                 t = t.CheckGetComponent(1)?.MainMeshComponent;
                 if (e && t)
                 {
-                    const s = this.TCS;
+                    const s = this.ISS;
                     var i = new UiModelEffectComponent_1.UiModelEffectPlayContext;
                     i.EffectPath = EffectUtil_1.EffectUtil.GetEffectPath(FORMATION_3D_DEPLOY_EFFECT_ID);
                     i.AttachTargetComponent = t;
@@ -443,18 +443,18 @@ this.OnClickChooseButton]]
                     i.IsForceShow = !1;
                     i.Callback = (t, i) =>
                     {
-                        s !== this.TCS && e.StopEffect(i, !0)
+                        s !== this.ISS && e.StopEffect(i, !0)
                     };
-                    this.Y0S = e.PlayEffectByContext(i)
+                    this.JMS = e.PlayEffectByContext(i)
                 }
             }
         }
         else Log_1.Log.CheckError() && Log_1.Log.Error("Role", 110, "PlayFormation3DDeployEffect roleActor is null")
     }
-    z0S()
+    ZMS()
     {
-        var t = this.Y0S;
-        this.Y0S = 0, t && (this.dVi?.Model?.CheckGetComponent(4))?.StopEffect(t, !0)
+        var t = this.JMS;
+        this.JMS = 0, t && (this.dVi?.Model?.CheckGetComponent(4))?.StopEffect(t, !0)
     }
     l8y()
     {
@@ -489,11 +489,11 @@ this.OnClickChooseButton]]
     OnHandleReleaseScene()
     {
         this.vBy();
-        this.TCS++;
+        this.ISS++;
         this.a8y = !1;
         this.pun = !1;
         this.u8y();
-        this.z0S();
+        this.ZMS();
         this.jQy(!1);
         var t = this.dVi.Model;
         UiModelUtil_1.UiModelUtil.SetVisible(t, !1)

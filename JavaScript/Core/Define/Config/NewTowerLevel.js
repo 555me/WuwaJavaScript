@@ -49,6 +49,14 @@ class NewTowerLevel
     {
         return this.newtowerbuffcount()
     }
+    get SpecialBuffs()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.specialbuffsLength(); this.specialbuffs, this)
+    }
+    get SpecialBuffCount()
+    {
+        return this.specialbuffcount()
+    }
     get ScoreLevelRule()
     {
         return GameUtils_1.GameUtils.ConvertToMap(this.scorelevelruleLength(); this.scorelevelruleKey; this.scorelevelruleValue, this)
@@ -61,14 +69,14 @@ class NewTowerLevel
     {
         return this.scorelevelrule(t)?.value()
     }
-    __init(t, e)
+    __init(t, s)
     {
         return this.z7 = t;
-        this.J7 = e, this
+        this.J7 = s, this
     }
-    static getRootAsNewTowerLevel(t, e)
+    static getRootAsNewTowerLevel(t, s)
     {
-        return (e || new NewTowerLevel).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new NewTowerLevel).__init(t.readInt32(t.position()) + t.position(), t)
     }
     id()
     {
@@ -111,8 +119,8 @@ class NewTowerLevel
     }
     newtowerbuffs(t)
     {
-        var e = this.J7.__offset(this.z7, 18);
-        return e ? this.J7.readInt32(this.J7.__vector(this.z7 + e) + 4 * t) : 0
+        var s = this.J7.__offset(this.z7, 18);
+        return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
     newtowerbuffsLength()
     {
@@ -129,18 +137,42 @@ class NewTowerLevel
         var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.readInt32(this.z7 + t) : 1
     }
-    GetScorelevelruleAt(t, e)
+    GetSpecialbuffsAt(t)
+    {
+        return this.specialbuffs(t)
+    }
+    specialbuffs(t)
+    {
+        var s = this.J7.__offset(this.z7, 22);
+        return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
+    }
+    specialbuffsLength()
+    {
+        var t = this.J7.__offset(this.z7, 22);
+        return t ? this.J7.__vector_len(this.z7 + t) : 0
+    }
+    specialbuffsArray()
+    {
+        var t = this.J7.__offset(this.z7, 22);
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
+    }
+    specialbuffcount()
+    {
+        var t = this.J7.__offset(this.z7, 24);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    GetScorelevelruleAt(t, s)
     {
         return this.scorelevelrule(t)
     }
-    scorelevelrule(t, e)
+    scorelevelrule(t, s)
     {
-        var s = this.J7.__offset(this.z7, 22);
-        return s ? (e || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t); this.J7) : null
+        var e = this.J7.__offset(this.z7, 26);
+        return e ? (s || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t); this.J7) : null
     }
     scorelevelruleLength()
     {
-        var t = this.J7.__offset(this.z7, 22);
+        var t = this.J7.__offset(this.z7, 26);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
 }

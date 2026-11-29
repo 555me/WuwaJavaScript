@@ -109,7 +109,7 @@ let CharacterPhysicsAssetComponent = CharacterPhysicsAssetComponent_1 = class Ch
     }
     static get Dependencies()
     {
-        return [3, 227, 196]
+        return [3, 229, 196]
     }
     OnInitData()
     {
@@ -118,8 +118,8 @@ let CharacterPhysicsAssetComponent = CharacterPhysicsAssetComponent_1 = class Ch
     }
     OnStart()
     {
-        if (this.Hte = this.Entity.GetComponent(3); this.Hte.CreatureData?.GetEntityType() !== Protocol_1.Aki.Protocol.kks.zAS || !this.Hte.IsAutonomousProxy) return this.Ijr = !1, !(this.Hte = void 0);
-        this.Lie = this.Entity.GetComponent(227);
+        if (this.Hte = this.Entity.GetComponent(3); this.Hte.CreatureData?.GetEntityType() !== Protocol_1.Aki.Protocol.kks.X4S || !this.Hte.IsAutonomousProxy) return this.Ijr = !1, !(this.Hte = void 0);
+        this.Lie = this.Entity.GetComponent(229);
         this.oRe = this.Entity.GetComponent(196);
         var t = this.Hte.CreatureData.GetRoleConfig().RoleBody;
         t = ConfigManager_1.ConfigManager.EntityPhysicsAssetConfig.GetPhysicsAssetConfigByRoleBody(t);

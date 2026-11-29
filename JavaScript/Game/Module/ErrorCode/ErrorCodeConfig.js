@@ -31,7 +31,7 @@ class ErrorCodeConfig extends ConfigBase_1.ConfigBase
     GetTextByErrorId(r)
     {
         r = this.GetConfigByCode(r);
-        return r ? StringUtils_1.StringUtils.IsEmpty(r.Text) ? ConfigManager_1.ConfigManager.TextConfig.GetTextById("UnknownErrorCodeText") : MultiTextLang_1.configMultiTextLang.GetLocalTextNew(r.Text) ?? "" : ""
+        return r ? Macro_1.NOT_SHIPPING_ENVIRONMENT && Info_1.Info.IsBuildDevelopmentOrDebug && 0 === this.Q5t ? r.DebugText : StringUtils_1.StringUtils.IsEmpty(r.Text) ? ConfigManager_1.ConfigManager.TextConfig.GetTextById("UnknownErrorCodeText") : MultiTextLang_1.configMultiTextLang.GetLocalTextNew(r.Text) ?? "" : ""
     }
     GetTextKeyByErrorId(r)
     {

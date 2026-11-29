@@ -20,6 +20,7 @@ MIN_DITHER = .01;
 MAX_VALUE = 9999999;
 PROBE_RATIO = 4;
 PLAYER_COLLISION_RADUIS = 20;
+DIVING_COLLISION_START_MARGIN = 1;
 PROFILE_KEY1 = "FightCameraLogicComponent_CheckCollision_Camera";
 PROFILE_KEY2 = "FightCameraLogicComponent_CheckCollision_Npc";
 PROFILE_KEY3 = "FightCameraLogicComponent_CheckCollision_Camera_Caught_PlayerLocation";
@@ -61,12 +62,15 @@ class CameraCollision
         this.Bae = Vector_1.Vector.Create();
         this.bae = Vector_1.Vector.Create();
         this.Lz = Vector_1.Vector.Create();
+        this.Tz = Vector_1.Vector.Create();
+        this.g9M = Vector_1.Vector.Create();
+        this.f9M = void 0;
         this.qae = 0;
         this.Gae = 0;
         this.Nae = 0;
         this.Oae = !1;
         this.vCy = !1;
-        this.kae = !1;
+        this.C9M = !1;
         this.IsLeftCollision = !1;
         this.IsRightCollision = !1;
         this.IsOpenBlend = !0;
@@ -163,7 +167,7 @@ class CameraCollision
         this.pCy && (this.pCy.Dispose(); this.pCy = void 0);
         this.Oae = !1;
         this.vCy = !1;
-        this.kae = !1;
+        this.C9M = !1;
         this.IsLeftCollision = !1;
         this.IsRightCollision = !1;
         this.Kae.clear();
@@ -183,10 +187,11 @@ class CameraCollision
     }
     yCy(t, i, s)
     {
-        this.IsCameraCollisionEnable() && this.GmCameraCollisionEnable && (this.pae(); this.Xae(t, i); this.$ae(t, i); this.Yae(); this.Jae(t, i); this.zae(t, i, s));
+        this.IsCameraCollisionEnable() && this.GmCameraCollisionEnable && (this.pae(); h = this.p9M(t); this.Xae(t, i, h); this.$ae(t, i, h); this.C9M = !1, h || this.v9M(); this.Jae(t, i); this.zae(t, i, s), h) && this.y9M();
         this.ResetAllOcclusionDither();
         this.Zae();
         this.Dvp(t);
+        var h;
         i = this.wvp && this._he(this.Rae.HitResult);
         this.ehe(i);
         this.xvp();
@@ -195,40 +200,67 @@ class CameraCollision
     }
     SCy(t, i, s)
     {
-        this.IsCameraCollisionEnable() && this.GmCameraCollisionEnable && (this.pae(); this.MCy(i); this.kae = !1; this.vCy && this.Xae(t, i); this.ECy(t, i); this.zae(t, i, s));
+        var h;
+        this.IsCameraCollisionEnable() && this.GmCameraCollisionEnable && (this.pae(); h = this.p9M(t); this.MCy(i); this.C9M = !1; this.vCy && this.Xae(t, i, h); this.ECy(t, i); this.zae(t, i, s), h) && this.y9M();
         this.ResetAllOcclusionDither();
         this.Zae();
         this.ehe(!0);
         this.CalculateAllOcclusionDitherValue(s);
         this.Bvp()
     }
-    Xae(t, i)
+    p9M(t)
     {
-        if (this.Tdc.DeepCopy(this.Hh.GravityDirect); this._ae.DeepCopy(t); this.uae.DeepCopy(i); this.Fse.WorldContextObject = GlobalData_1.GlobalData.World; this.Fse.Radius = this.Hh.CurrentCollisionSize; this.Lae)
-        {
-            const s = GravityUtils_1.GravityUtils.GetZnInGravityForDirect(this.Tdc; this._ae);
-            t = this.Lz;
-            i = (t.DeepCopy(this.Lae.GetWaterLocation()), GravityUtils_1.GravityUtils.AddZnInGravityForDirect(this.Tdc, t; this.Hh.CollisionAdditionalHeightInWater), GravityUtils_1.GravityUtils.GetZnInGravityForDirect(this.Tdc, t));
-            this._ae.Z = (s > i ? this._ae : t).Z
-        }
-        const s = GravityUtils_1.GravityUtils.GetZnInGravityForDirect(this.Tdc; this._ae);
-        i = this.Lz, i.DeepCopy(this.Hh.Character.CharacterActorComponent.FloorLocation), GravityUtils_1.GravityUtils.AddZnInGravityForDirect(this.Tdc, i; this._pa);
-        t = GravityUtils_1.GravityUtils.GetZnInGravityForDirect(this.Tdc, i);
-        this._ae.Z = (s > t ? this._ae : i).Z, TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.Fse; this._ae), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.Fse; this.uae);
+        var i = this.Hh.IsInDivingState();
+        if (this.f9M = void 0; this.g9M.DeepCopy(t), !i) return !1;
+        this.Tdc.DeepCopy(this.Hh.GravityDirect);
+        t = this.Lae;
+        if (!t) return Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 106, "潜水状态下角色缺少CharacterSwimComponent，回退普通相机碰撞处理"), !1;
+        var i = this.Lz;
+        t = (i.DeepCopy(t.GetWaterLocation()), GravityUtils_1.GravityUtils.AddZnInGravityForDirect(this.Tdc, i, -this.Hh.CurrentCollisionSize - DIVING_COLLISION_START_MARGIN), GravityUtils_1.GravityUtils.GetZnInGravityForDirect(this.Tdc, i));
+        i = GravityUtils_1.GravityUtils.GetZnInGravityForDirect(this.Tdc; this.g9M);
+        s = this.Lz;
+        s = (s.DeepCopy(this.Hh.Character.CharacterActorComponent.FloorLocation), GravityUtils_1.GravityUtils.AddZnInGravityForDirect(this.Tdc, s; this._pa), GravityUtils_1.GravityUtils.GetZnInGravityForDirect(this.Tdc, s));
+        if (t < s) return Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 106, "潜水状态下地面高度超过相机水面上限，回退普通相机碰撞处理", ["FloorZnInGravity", s], ["DivingWaterSurfaceLimitZn", t]), !1;
+        this.f9M = t;
+        s = Math.min(Math.max(i, s), t);
+        return GravityUtils_1.GravityUtils.AddZnInGravityForDirect(this.Tdc; this.g9M, s - i), !0
+    }
+    Xae(t, i, s)
+    {
+        this.Tdc.DeepCopy(this.Hh.GravityDirect);
+        this._ae.DeepCopy(s ? this.g9M : t);
+        this.uae.DeepCopy(i);
+        this.Fse.WorldContextObject = GlobalData_1.GlobalData.World;
+        this.Fse.Radius = this.Hh.CurrentCollisionSize, !s && this.Lae && (t = GravityUtils_1.GravityUtils.GetZnInGravityForDirect(this.Tdc; this._ae), (i = this.Lz).DeepCopy(this.Lae.GetWaterLocation()), GravityUtils_1.GravityUtils.AddZnInGravityForDirect(this.Tdc, i; this.Hh.CollisionAdditionalHeightInWater); i = GravityUtils_1.GravityUtils.GetZnInGravityForDirect(this.Tdc, i); i = Math.max(t, i), GravityUtils_1.GravityUtils.AddZnInGravityForDirect(this.Tdc; this._ae, i - t)), s || (i = GravityUtils_1.GravityUtils.GetZnInGravityForDirect(this.Tdc; this._ae), (t = this.Lz).DeepCopy(this.Hh.Character.CharacterActorComponent.FloorLocation), GravityUtils_1.GravityUtils.AddZnInGravityForDirect(this.Tdc, t; this._pa); t = GravityUtils_1.GravityUtils.GetZnInGravityForDirect(this.Tdc, t); t = Math.max(i, t), GravityUtils_1.GravityUtils.AddZnInGravityForDirect(this.Tdc; this._ae, t - i)), TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.Fse; this._ae), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.Fse; this.uae);
         this.Oae = !1;
         t = TraceElementCommon_1.TraceElementCommon.SphereTrace(this.Fse, PROFILE_KEY1);
-        t && (this.Nae = this.the(this._ae; this.uae; this.Fse.HitResult), 0 <= this.Nae) && (TraceElementCommon_1.TraceElementCommon.GetHitLocation(this.Fse.HitResult; this.Nae; this.Pae); this.Oae = !0)
+        t && (this.Nae = this.the(this._ae; this.uae; this.Fse.HitResult, s), 0 <= this.Nae) && (TraceElementCommon_1.TraceElementCommon.GetHitLocation(this.Fse.HitResult; this.Nae; this.Pae); this.Oae = !0)
     }
-    Yae()
+    y9M()
     {
-        var t, i;
-        this.kae = !1;
-        this.Oae && (t = this.Fse.HitResult?.Components?.Get(this.Nae); i = this.Fse.HitResult?.ItemArray?.Get(this.Nae) ?? 0, t?.IsValid()) && 2 === UE.KuroCollisionLibrary.GetCollisionResponseToChannel(t, QueryTypeDefine_1.KuroCollisionChannel.Water, i) && (this.kae = !0)
+        void 0 !== this.f9M && CameraCollision.TryCalculateDivingWaterSurfaceCompression(this.g9M; this.Pae; this.f9M; this.Tdc; this.Tz) && (this.Pae.DeepCopy(this.Tz); this.C9M = !0)
     }
-    $ae(t, i)
+    static TryCalculateDivingWaterSurfaceCompression(t, i, s, h, e)
     {
-        var s;
-        this.Oae && (t.Subtraction(i; this.Uae); this.Uae.Normalize(); s = (this.Hh.CheckWidth + this.Fae) / Vector_1.Vector.Dist(i; this.Pae); s = Vector_1.Vector.Dist(i, t) * s; this.Uae.CrossProduct(this.Tdc; this.Aae); this.Aae.MultiplyEqual(s), t.Addition(this.Aae; this._ae); this.jse.HitResult?.Clear(); this.jse.WorldContextObject = GlobalData_1.GlobalData.World; this.jse.Radius = this.Hh.CheckCollisionProbeSize; this._ae.DeepCopy(this.ihe(this._ae; this.Uae, -this.jse.Radius)); this.uae.DeepCopy(i), TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.jse; this._ae), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.jse; this.uae); this.IsRightCollision = TraceElementCommon_1.TraceElementCommon.SphereTrace(this.jse, PROFILE_KEY1); this.IsRightCollision || (TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.jse; this.uae), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.jse; this._ae); this.IsRightCollision = TraceElementCommon_1.TraceElementCommon.SphereTrace(this.jse, PROFILE_KEY1)); this.Aae.UnaryNegation(this.Aae), t.Addition(this.Aae; this._ae); this.Hse.HitResult?.Clear(); this.Hse.WorldContextObject = GlobalData_1.GlobalData.World; this.Hse.Radius = this.Hh.CheckCollisionProbeSize; this._ae.DeepCopy(this.ihe(this._ae; this.Uae, -this.Hse.Radius)), TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.Hse; this._ae), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.Hse; this.uae); this.IsLeftCollision = TraceElementCommon_1.TraceElementCommon.SphereTrace(this.Hse, PROFILE_KEY1); this.IsLeftCollision || (TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.Hse; this.uae), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.Hse; this._ae); this.IsLeftCollision = TraceElementCommon_1.TraceElementCommon.SphereTrace(this.Hse, PROFILE_KEY1)))
+        var r = GravityUtils_1.GravityUtils.GetZnInGravityForDirect(h, i);
+        return !(r <= s || (h = GravityUtils_1.GravityUtils.GetZnInGravityForDirect(h, t); s = MathUtils_1.MathUtils.Clamp((s - h) / (r - h), 0, 1), i.Subtraction(t, e), e.MultiplyEqual(s), t.Addition(e, e), 0))
+    }
+    v9M()
+    {
+        this.C9M = !1;
+        this.Oae && this.S9M(this.Fse; this.Nae) && (this.C9M = !0)
+    }
+    $ae(t, i, s)
+    {
+        var h;
+        this.Oae && (t.Subtraction(i; this.Uae); this.Uae.Normalize(); h = (this.Hh.CheckWidth + this.Fae) / Vector_1.Vector.Dist(i; this.Pae); h = Vector_1.Vector.Dist(i, t) * h; this.Uae.CrossProduct(this.Tdc; this.Aae); this.Aae.MultiplyEqual(h), t.Addition(this.Aae; this._ae); this.jse.HitResult?.Clear(); this.jse.WorldContextObject = GlobalData_1.GlobalData.World; this.jse.Radius = this.Hh.CheckCollisionProbeSize; this._ae.DeepCopy(this.ihe(this._ae; this.Uae, -this.jse.Radius)); this.uae.DeepCopy(i), TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.jse; this._ae), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.jse; this.uae); this.IsRightCollision = TraceElementCommon_1.TraceElementCommon.SphereTrace(this.jse, PROFILE_KEY1) && (!s || !this.S9M(this.jse, 0)); this.IsRightCollision || (TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.jse; this.uae), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.jse; this._ae); this.IsRightCollision = TraceElementCommon_1.TraceElementCommon.SphereTrace(this.jse, PROFILE_KEY1) && (!s || !this.S9M(this.jse, 0))); this.Aae.UnaryNegation(this.Aae), t.Addition(this.Aae; this._ae); this.Hse.HitResult?.Clear(); this.Hse.WorldContextObject = GlobalData_1.GlobalData.World; this.Hse.Radius = this.Hh.CheckCollisionProbeSize; this._ae.DeepCopy(this.ihe(this._ae; this.Uae, -this.Hse.Radius)), TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.Hse; this._ae), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.Hse; this.uae); this.IsLeftCollision = TraceElementCommon_1.TraceElementCommon.SphereTrace(this.Hse, PROFILE_KEY1) && (!s || !this.S9M(this.Hse, 0)); this.IsLeftCollision || (TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.Hse; this.uae), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.Hse; this._ae); this.IsLeftCollision = TraceElementCommon_1.TraceElementCommon.SphereTrace(this.Hse, PROFILE_KEY1) && (!s || !this.S9M(this.Hse, 0))))
+    }
+    S9M(t, i)
+    {
+        var s = t.HitResult?.Components?.Get(i);
+        t = t.HitResult?.ItemArray;
+        t = t && i < t.Num() ? t.Get(i) : 0;
+        return !0 === s?.IsValid() && 2 === UE.KuroCollisionLibrary.GetCollisionResponseToChannel(s, QueryTypeDefine_1.KuroCollisionChannel.Water, t)
     }
     Jae(t, i)
     {
@@ -264,7 +296,7 @@ class CameraCollision
     }
     zae(t, i, s)
     {
-        if (!this.kae) switch (this.CurrentBlendState)
+        if (!this.C9M) switch (this.CurrentBlendState)
         {
             case 1:
                 var h = this.qae - this.Hh.InSpeed * s;
@@ -381,7 +413,7 @@ this.Hh.NearCollisionProbeSize]) : (this.Fae = this.Hh.NearCollisionProbeSize - 
     hhe(t)
     {
         t = t.GetEntityNoBlueprint();
-        return !(!t?.Valid || !t.GetComponent(227)?.HasAnyTag([-1151151013, -1636232993]) && !t.GetComponent(208)?.IsNpcIgnoreCameraHide)
+        return !(!t?.Valid || !t.GetComponent(229)?.HasAnyTag([-1151151013, -1636232993]) && !t.GetComponent(210)?.IsNpcIgnoreCameraHide)
     }
     nhe()
     {
@@ -410,7 +442,7 @@ this.Hh.NearCollisionProbeSize]) : (this.Fae = this.Hh.NearCollisionProbeSize - 
                     if (h && h.CapsuleComponent && h.CapsuleComponent.GetCollisionObjectType() === QueryTypeDefine_1.KuroCollisionChannel.Vehicle)
                     {
                         e = h.GetEntityNoBlueprint();
-                        if (!e || !e.GetComponent(274) || 0 < ModelManager_1.ModelManager.VehicleModel.MaterialControllerHandles.size)
+                        if (!e || !e.GetComponent(276) || 0 < ModelManager_1.ModelManager.VehicleModel.MaterialControllerHandles.size)
                         {
                             this.Kae.delete(h);
                             continue
@@ -431,22 +463,24 @@ this.Hh.NearCollisionProbeSize]) : (this.Fae = this.Hh.NearCollisionProbeSize - 
         h = this.Hh.StartHideDistance;
         e = this.Hh.StartDitherValue;
         var r;
-        return t.CapsuleComponent.GetCollisionObjectType() === QueryTypeDefine_1.KuroCollisionChannel.PawnMonster ? (r = t.GetEntityNoBlueprint()?.GetComponent(3)) && (s = r.CompleteHideDistance; h = r.StartHideDistance; e = r.StartDitherValue) : t.CapsuleComponent.GetCollisionObjectType() === QueryTypeDefine_1.KuroCollisionChannel.Vehicle && (r = t.GetEntityNoBlueprint()?.GetComponent(257)) && 0 < r.StartHideDistance && (s = r.CompleteHideDistance; h = r.StartHideDistance; e = r.StartDitherValue), MathUtils_1.MathUtils.RangeClamp(i, s, h, MIN_DITHER, e)
+        return t.CapsuleComponent.GetCollisionObjectType() === QueryTypeDefine_1.KuroCollisionChannel.PawnMonster ? (r = t.GetEntityNoBlueprint()?.GetComponent(3)) && (s = r.CompleteHideDistance; h = r.StartHideDistance; e = r.StartDitherValue) : t.CapsuleComponent.GetCollisionObjectType() === QueryTypeDefine_1.KuroCollisionChannel.Vehicle && (r = t.GetEntityNoBlueprint()?.GetComponent(259)) && 0 < r.StartHideDistance && (s = r.CompleteHideDistance; h = r.StartHideDistance; e = r.StartDitherValue), MathUtils_1.MathUtils.RangeClamp(i, s, h, MIN_DITHER, e)
     }
-    the(i, t, s)
+    the(i, t, s, h)
     {
-        if (i.Z > t.Z) return 0;
-        let h = -1;
-        e = MAX_VALUE;
-        var r = s.GetHitCount();
-        for (let t = 0; t < r;
+        var e = GravityUtils_1.GravityUtils.GetZnInGravityForDirect(this.Tdc, i);
+        t = GravityUtils_1.GravityUtils.GetZnInGravityForDirect(this.Tdc, t);
+        if (!h && t < e) return 0;
+        let r = -1;
+        a = MAX_VALUE;
+        var o = s.GetHitCount();
+        for (let t = 0; t < o;
             ++t)
         {
-            var a, o;
-            n = this.Fse.HitResult?.Components?.Get(t);
-            n?.IsValid() && (a = this.Fse.HitResult?.ItemArray?.Get(t) ?? 0, TraceElementCommon_1.TraceElementCommon.GetImpactPoint(s, t; this.Lz); o = Vector_1.Vector.DistSquared(this.Lz, i); 2 === UE.KuroCollisionLibrary.GetCollisionResponseToChannel(n, QueryTypeDefine_1.KuroCollisionChannel.Water, a) && o <= this.Wae || o < e && (e = o; h = t))
+            var n, l;
+            _ = s.Components?.Get(t);
+            _?.IsValid() && (n = (n = s.ItemArray) && t < n.Num() ? n.Get(t) : 0, TraceElementCommon_1.TraceElementCommon.GetImpactPoint(s, t; this.Lz); l = Vector_1.Vector.DistSquared(this.Lz, i); 2 === UE.KuroCollisionLibrary.GetCollisionResponseToChannel(_, QueryTypeDefine_1.KuroCollisionChannel.Water, n) && (h || l <= this.Wae) || l < a && (a = l; r = t))
         }
-        return h
+        return r
     }
     _he(i)
     {
@@ -509,7 +543,7 @@ this.Hh.NearCollisionProbeSize]) : (this.Fae = this.Hh.NearCollisionProbeSize - 
     CheckOcclusionDitherActive(t)
     {
         var i;
-        return !!this.IsActiveOcclusionDither && !!(t = t.GetEntityNoBlueprint())?.Valid && !((i = t?.GetComponent(3)?.OcclusionDitherConfig)?.IgnoreOcclusionDitherTag && t.GetComponent(227)?.HasTag(i?.IgnoreOcclusionDitherTag?.TagId) || !0 !== i?.IsEnableOcclusionDither)
+        return !!this.IsActiveOcclusionDither && !!(t = t.GetEntityNoBlueprint())?.Valid && !((i = t?.GetComponent(3)?.OcclusionDitherConfig)?.IgnoreOcclusionDitherTag && t.GetComponent(229)?.HasTag(i?.IgnoreOcclusionDitherTag?.TagId) || !0 !== i?.IsEnableOcclusionDither)
     }
     CalculateAllOcclusionDitherValue(a)
     {

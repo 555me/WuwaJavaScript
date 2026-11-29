@@ -10,13 +10,13 @@ class DangoBrawlFightingClock
     constructor()
     {
         this.tXs = 0;
-        this.eHS = 0
+        this.ooM = 0
     }
     Tick(t)
     {
         this.tXs += t;
         t = ModelManager_1.ModelManager.DangoBrawlModel?.GetBattleManager(!1)?.BattleReportPlayer;
-        return t && t.IsFightOver() || (this.eHS = this.tXs);
+        return t && t.IsFightOver() || (this.ooM = this.tXs);
         this.tXs
     }
     get Elapsed()
@@ -25,7 +25,7 @@ class DangoBrawlFightingClock
     }
     get FightingElapsed()
     {
-        return this.eHS
+        return this.ooM
     }
 }
 exports.DangoBrawlFightingClock = DangoBrawlFightingClock;

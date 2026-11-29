@@ -28,18 +28,18 @@ class InputSettingsController extends ControllerBase_1.ControllerBase
 {
     static OnInit()
     {
-        return Net_1.Net.Register(25153, InputSettingsController.zih), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnGetPlayerBasicInfo; this.Wvi), !0
+        return Net_1.Net.Register(21201, InputSettingsController.zih), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnGetPlayerBasicInfo; this.Wvi), !0
     }
     static OnClear()
     {
-        return Net_1.Net.UnRegister(25153), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnGetPlayerBasicInfo; this.Wvi), !0
+        return Net_1.Net.UnRegister(21201), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnGetPlayerBasicInfo; this.Wvi), !0
     }
     static InputSettingRequest()
     {
         var t = new Protocol_1.Aki.Protocol.jf_;
-        Net_1.Net.Call(28228, Protocol_1.Aki.Protocol.jf_.create(t); this.Jih)
+        Net_1.Net.Call(29973, Protocol_1.Aki.Protocol.jf_.create(t); this.Jih)
     }
-    static DxM()
+    static N$M()
     {
         ModelManager_1.ModelManager.SkillButtonUiModel.GamepadData?.AddChangeKeyReason(1);
         try
@@ -50,25 +50,25 @@ class InputSettingsController extends ControllerBase_1.ControllerBase
         {
             ModelManager_1.ModelManager.SkillButtonUiModel.GamepadData?.RemoveChangeKeyReason(1)
         }
-        InputSettingsManager_1.InputSettingsManager.ClearAppliedServerOverrides(), GameSettingsUtils_1.GameSettingsUtils.RefreshViewRevertState(Info_1.Info.InputControllerMainType), Platform_1.Platform.IsMobilePlatform() || this.InputSettingUpdateRequest()
+        InputSettingsManager_1.InputSettingsManager.ClearAppliedServerOverrides(), GameSettingsUtils_1.GameSettingsUtils.RefreshViewRevertState(Info_1.Info.InputControllerMainType), InputSettings_1.InputSettings.RefreshDebugKey(), Platform_1.Platform.IsMobilePlatform() || this.InputSettingUpdateRequest()
     }
     static InputSettingUpdateRequest()
     {
         var t = new Protocol_1.Aki.Protocol.$f_;
-        t.Zih = this.Ttl(), Net_1.Net.Call(20344, Protocol_1.Aki.Protocol.$f_.create(t); this.erh)
+        t.Zih = this.Ttl(), Net_1.Net.Call(25729, Protocol_1.Aki.Protocol.$f_.create(t); this.erh)
     }
-    static AxM(t)
+    static V$M(t)
     {
         for (var [e, n] of this.G_f)
             if (n === t) return e
     }
-    static UxM(t)
+    static H$M(t)
     {
         return t === Protocol_1.Aki.Protocol.ZR_.Proto_Mouse ? 1 : t === Protocol_1.Aki.Protocol.ZR_.uVn ? 2 : void 0
     }
-    static BxM(e)
+    static j$M(e)
     {
-        e = this.xxM(e);
+        e = this.$$M(e);
         if (!e) return !1;
         var n = InputSettingsManager_1.InputSettingsManager.CurrentDeviceLang;
         i = e.KeyboardStorageLang ?? n;
@@ -76,24 +76,24 @@ class InputSettingsController extends ControllerBase_1.ControllerBase
         try
         {
             InputSettingsManager_1.InputSettingsManager.RebuildDefaultInputSnapshot(), InputSettingsManager_1.InputSettingsManager.ClearAppliedServerOverrides();
-            var o = this.kxM();
+            var o = this.W$M();
             let t = !1;
-            for (const s of e.DeviceSettings) t = this.GxM(s, o) || t;
+            for (const s of e.DeviceSettings) t = this.K$M(s, o) || t;
             var r = InputSettingsManager_1.InputSettingsManager.ConvertAppliedServerKeyboardOverrides(i, n);
-            a = (this.aY1(); this.HandleBothActionSyncAllExclusiveKey(); this.OxM(o), InputSettingsManager_1.InputSettingsManager.RebuildCurrentCombinationRuntimeMappings(), t || r);
-            return this.qxM(e.DeviceSettings.length, o, r, a);
-            this.FxM(a), !0
+            a = (this.aY1(); this.HandleBothActionSyncAllExclusiveKey(); this.Q$M(o), InputSettingsManager_1.InputSettingsManager.RebuildCurrentCombinationRuntimeMappings(), t || r);
+            return this.X$M(e.DeviceSettings.length, o, r, a);
+            this.Y$M(a), !0
         }
         catch (t)
         {
-            return this.NxM(t), !1
+            return this.z$M(t), !1
         }
         finally
         {
             ModelManager_1.ModelManager.SkillButtonUiModel.GamepadData?.RemoveChangeKeyReason(1)
         }
     }
-    static kxM()
+    static W$M()
     {
         return {
             ActionApplied: 0,
@@ -108,15 +108,15 @@ class InputSettingsController extends ControllerBase_1.ControllerBase
             ExclusivityCleared: 0
         }
     }
-    static qxM(t, e, n, i)
+    static X$M(t, e, n, i)
     {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("InputSettings", 96, "服务端键位数据应用完成", ["DeviceCount", t], ["ActionApplied", e.ActionApplied], ["ActionSkipped", e.ActionSkipped], ["AxisApplied", e.AxisApplied], ["AxisSkipped", e.AxisSkipped], ["CombinationActionApplied", e.CombinationActionApplied], ["CombinationActionSkipped", e.CombinationActionSkipped], ["CombinationAxisApplied", e.CombinationAxisApplied], ["CombinationAxisSkipped", e.CombinationAxisSkipped], ["VersionOutdated", e.VersionOutdated], ["ExclusivityCleared", e.ExclusivityCleared], ["DeviceLangChanged", n], ["NeedNormalizeUpload", i])
     }
-    static FxM(t)
+    static Y$M(t)
     {
-        t ? this.InputSettingUpdateRequest() : GameSettingsUtils_1.GameSettingsUtils.RefreshViewRevertState(Info_1.Info.InputControllerMainType)
+        InputSettings_1.InputSettings.RefreshDebugKey(), t ? this.InputSettingUpdateRequest() : GameSettingsUtils_1.GameSettingsUtils.RefreshViewRevertState(Info_1.Info.InputControllerMainType)
     }
-    static NxM(e)
+    static z$M(e)
     {
         try
         {
@@ -127,21 +127,21 @@ class InputSettingsController extends ControllerBase_1.ControllerBase
             Log_1.Log.CheckError() && Log_1.Log.Error("InputSettings", 96, "应用服务端键位数据失败，恢复配置表默认值也失败", ["error", String(e)], ["recoveryError", String(t)])
         }
     }
-    static xxM(t)
+    static $$M(t)
     {
         var e = [];
         let n = void 0;
         for (const r of t.trh ?? [])
         {
             var i = r.irh;
-            o = this.UxM(i);
+            o = this.H$M(i);
             void 0 === o ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("InputSettings", 96, "服务端键位数据存在未知设备，跳过该设备", ["Device", i]) : (i === Protocol_1.Aki.Protocol.ZR_.Proto_Mouse && (n = r.grh); o = {
                 Device: i,
                 InputControllerType: o,
-                ActionOverrides: this.VxM(r.zR_),
-                AxisOverrides: this.HxM(r.JR_),
-                CombinationActionOverrides: this.jxM(r.O1f),
-                CombinationAxisOverrides: this.$xM(r.G1f)
+                ActionOverrides: this.J$M(r.zR_),
+                AxisOverrides: this.Z$M(r.JR_),
+                CombinationActionOverrides: this.eWM(r.O1f),
+                CombinationAxisOverrides: this.tWM(r.G1f)
             }, Log_1.Log.CheckInfo() && Log_1.Log.Info("InputSettings", 96, "已解析服务端键位数据中一个设备的记录", ["Device", i], ["DeviceSubType", r.grh], ["ActionReceived", r.zR_.length], ["ActionKept", o.ActionOverrides.length], ["AxisReceived", r.JR_.length], ["AxisKept", o.AxisOverrides.length], ["CombinationActionReceived", r.O1f.length], ["CombinationActionKept", o.CombinationActionOverrides.length], ["CombinationAxisReceived", r.G1f.length], ["CombinationAxisKept", o.CombinationAxisOverrides.length]), e.push(o))
         }
         return {
@@ -149,12 +149,12 @@ class InputSettingsController extends ControllerBase_1.ControllerBase
             DeviceSettings: e
         }
     }
-    static WxM(t, e, n, i, o)
+    static iWM(t, e, n, i, o)
     {
         let r = t.get(e);
         r || (r = new Map, t.set(e, r)), r.has(n) && Log_1.Log.CheckWarn() && Log_1.Log.Warn("InputSettings", 96, "服务端键位数据中同一精确身份重复出现，只保留最后一条原始记录", ["Category", o], ["Name", e], ["bindingType", n]), r.set(n, i)
     }
-    static VxM(t)
+    static J$M(t)
     {
         var e = [];
         if (t && 0 !== t.length)
@@ -163,8 +163,8 @@ class InputSettingsController extends ControllerBase_1.ControllerBase
             o = new Map;
             for (const g of t)
             {
-                var r = this.AxM(g.q1f);
-                void 0 === r ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("InputSettings", 96, "Action记录存在未知InputType，跳过该记录", ["ActionName", g.urh]) : this.WxM(o, g.urh, r, g, "Action")
+                var r = this.V$M(g.q1f);
+                void 0 === r ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("InputSettings", 96, "Action记录存在未知InputType，跳过该记录", ["ActionName", g.urh]) : this.iWM(o, g.urh, r, g, "Action")
             }
             for ([n, i] of o)
                 if (InputSettingsManager_1.InputSettingsManager.GetActionBinding(n))
@@ -185,7 +185,7 @@ class InputSettingsController extends ControllerBase_1.ControllerBase
         }
         return e
     }
-    static HxM(t)
+    static Z$M(t)
     {
         var e = [];
         if (t && 0 !== t.length)
@@ -194,8 +194,8 @@ class InputSettingsController extends ControllerBase_1.ControllerBase
             o = new Map;
             for (const u of t)
             {
-                var r = this.AxM(u.q1f);
-                void 0 === r ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("InputSettings", 96, "Axis记录存在未知InputType，跳过该记录", ["AxisName", u.crh]) : this.WxM(o, u.crh, r, u, "Axis")
+                var r = this.V$M(u.q1f);
+                void 0 === r ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("InputSettings", 96, "Axis记录存在未知InputType，跳过该记录", ["AxisName", u.crh]) : this.iWM(o, u.crh, r, u, "Axis")
             }
             for ([n, i] of o)
                 if (InputSettingsManager_1.InputSettingsManager.GetAxisBinding(n))
@@ -221,7 +221,7 @@ class InputSettingsController extends ControllerBase_1.ControllerBase
         }
         return e
     }
-    static jxM(t)
+    static eWM(t)
     {
         var e = [];
         if (t && 0 !== t.length)
@@ -230,13 +230,13 @@ class InputSettingsController extends ControllerBase_1.ControllerBase
             o = new Map;
             for (const g of t)
             {
-                var r = this.AxM(g.q1f);
-                void 0 === r ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("InputSettings", 96, "组合Action记录存在未知InputType，跳过该记录", ["ActionName", g.urh]) : this.WxM(o, g.urh, r, g, "CombinationAction")
+                var r = this.V$M(g.q1f);
+                void 0 === r ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("InputSettings", 96, "组合Action记录存在未知InputType，跳过该记录", ["ActionName", g.urh]) : this.iWM(o, g.urh, r, g, "CombinationAction")
             }
             for ([n, i] of o)
                 for (var [a, s] of i)
                 {
-                    var p = this.KxM(s.yL_, n, a, !1);
+                    var p = this.rWM(s.yL_, n, a, !1);
                     p && e.push(
                     {
                         ActionName: n,
@@ -249,7 +249,7 @@ class InputSettingsController extends ControllerBase_1.ControllerBase
         }
         return e
     }
-    static $xM(t)
+    static tWM(t)
     {
         var e = [];
         if (t && 0 !== t.length)
@@ -258,8 +258,8 @@ class InputSettingsController extends ControllerBase_1.ControllerBase
             o = new Map;
             for (const l of t)
             {
-                var r = this.AxM(l.q1f);
-                void 0 === r ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("InputSettings", 96, "组合Axis记录存在未知InputType，跳过该记录", ["AxisName", l.crh]) : this.WxM(o, l.crh, r, l, "CombinationAxis")
+                var r = this.V$M(l.q1f);
+                void 0 === r ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("InputSettings", 96, "组合Axis记录存在未知InputType，跳过该记录", ["AxisName", l.crh]) : this.iWM(o, l.crh, r, l, "CombinationAxis")
             }
             for ([n, i] of o)
             {
@@ -267,7 +267,7 @@ class InputSettingsController extends ControllerBase_1.ControllerBase
                 if (a)
                     for (var [s, p] of i)
                     {
-                        var g = this.KxM(p.yL_, n, s, !0);
+                        var g = this.rWM(p.yL_, n, s, !0);
                         if (g)
                         {
                             let t = !0;
@@ -296,7 +296,7 @@ class InputSettingsController extends ControllerBase_1.ControllerBase
         }
         return e
     }
-    static KxM(t, e, n, i)
+    static rWM(t, e, n, i)
     {
         var o = new Map;
         for (const s of t ?? [])
@@ -310,18 +310,18 @@ class InputSettingsController extends ControllerBase_1.ControllerBase
         }
         return o
     }
-    static GxM(t, e)
+    static K$M(t, e)
     {
-        var n = this.QxM(t, e) || !1;
-        return n = this.XxM(t, e) || n;
-        n = this.YxM(t, e) || n;
-        this.zxM(t, e) || n
+        var n = this.oWM(t, e) || !1;
+        return n = this.nWM(t, e) || n;
+        n = this.sWM(t, e) || n;
+        this.aWM(t, e) || n
     }
-    static JxM(t, e, n)
+    static hWM(t, e, n)
     {
         n <= 0 || Log_1.Log.CheckInfo() && Log_1.Log.Info("InputSettings", 96, "服务端键位记录的版本号落后于配置表，这些键位保留配置表默认值", ["Category", t], ["InputControllerType", e], ["OutdatedCount", n])
     }
-    static QxM(t, e)
+    static oWM(t, e)
     {
         let n = !1;
         i = 0;
@@ -331,9 +331,9 @@ class InputSettingsController extends ControllerBase_1.ControllerBase
             var r = InputSettingsManager_1.InputSettingsManager.GetActionBinding(a.ActionName);
             r ? (o ? r.GetKeyboardVersion(a.ExclusiveType) : r.GetGamepadVersion(a.ExclusiveType)) > a.Version ? (n = !0, e.ActionSkipped++, e.VersionOutdated++, i++) : (o ? (r.SetKeyboardKeys(a.KeyNameList, a.BindingType); r.SetKeyboardVersion(a.Version, a.ExclusiveType), InputSettingsManager_1.InputSettingsManager.MarkAppliedKeyboardActionOverride(a.ActionName, a.BindingType)) : (r.SetGamepadKeys(a.KeyNameList, a.BindingType); r.SetGamepadVersion(a.Version, a.ExclusiveType)), e.ActionApplied++) : e.ActionSkipped++
         }
-        return this.JxM("Action", t.InputControllerType, i), n
+        return this.hWM("Action", t.InputControllerType, i), n
     }
-    static XxM(t, e)
+    static nWM(t, e)
     {
         let n = !1;
         i = 0;
@@ -343,9 +343,9 @@ class InputSettingsController extends ControllerBase_1.ControllerBase
             var r = InputSettingsManager_1.InputSettingsManager.GetAxisBinding(a.AxisName);
             r ? (o ? r.GetKeyboardVersion(a.ExclusiveType) : r.GetGamepadVersion(a.ExclusiveType)) > a.Version ? (n = !0, e.AxisSkipped++, e.VersionOutdated++, i++) : (o ? (r.SetKeyboardKeys(a.KeyScaleMap, a.BindingType); r.SetKeyboardVersion(a.Version, a.ExclusiveType), InputSettingsManager_1.InputSettingsManager.MarkAppliedKeyboardAxisOverride(a.AxisName, a.BindingType)) : (r.SetGamepadKeys(a.KeyScaleMap, a.BindingType); r.SetGamepadVersion(a.Version, a.ExclusiveType)), e.AxisApplied++) : e.AxisSkipped++
         }
-        return this.JxM("Axis", t.InputControllerType, i), n
+        return this.hWM("Axis", t.InputControllerType, i), n
     }
-    static YxM(t, e)
+    static sWM(t, e)
     {
         let n = !1;
         i = 0;
@@ -355,9 +355,9 @@ class InputSettingsController extends ControllerBase_1.ControllerBase
             var r = InputSettingsManager_1.InputSettingsManager.TryGetCombinationActionBinding(a.ActionName);
             r ? (o ? r.GetKeyboardVersion(a.ExclusiveType) : r.GetGamepadVersion(a.ExclusiveType)) > a.Version ? (n = !0, e.CombinationActionSkipped++, e.VersionOutdated++, i++) : InputSettingsManager_1.InputSettingsManager.IsNotInSettingsCombinationAction(a.ActionName, a.ExclusiveType, t.InputControllerType) ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("InputSettings", 96, "组合Action不在改键设置中，该身份保留默认值", ["ActionName", a.ActionName], ["InputControllerType", t.InputControllerType], ["bindingType", a.BindingType]), e.CombinationActionSkipped++) : (InputSettingsManager_1.InputSettingsManager.ReplaceCombinationActionDeviceKeyMap(a.ActionName, t.InputControllerType, a.BindingType, a.KeyMap), o ? (r.SetKeyboardVersion(a.Version, a.ExclusiveType), InputSettingsManager_1.InputSettingsManager.MarkAppliedKeyboardCombinationActionOverride(a.ActionName, a.BindingType)) : r.SetGamepadVersion(a.Version, a.ExclusiveType), e.CombinationActionApplied++) : e.CombinationActionSkipped++
         }
-        return this.JxM("CombinationAction", t.InputControllerType, i), n
+        return this.hWM("CombinationAction", t.InputControllerType, i), n
     }
-    static zxM(t, e)
+    static aWM(t, e)
     {
         let n = !1;
         i = 0;
@@ -367,7 +367,7 @@ class InputSettingsController extends ControllerBase_1.ControllerBase
             var r = InputSettingsManager_1.InputSettingsManager.GetCombinationAxisBindingByAxisName(a.AxisName);
             r ? (o ? r.GetKeyboardVersion(a.ExclusiveType) : r.GetGamepadVersion(a.ExclusiveType)) > a.Version ? (n = !0, e.CombinationAxisSkipped++, e.VersionOutdated++, i++) : (InputSettingsManager_1.InputSettingsManager.ReplaceCombinationAxisDeviceKeyMap(a.AxisName, t.InputControllerType, a.BindingType, a.KeyMap), o ? (r.SetKeyboardVersion(a.Version, a.ExclusiveType), InputSettingsManager_1.InputSettingsManager.MarkAppliedKeyboardCombinationAxisOverride(a.AxisName, a.BindingType)) : r.SetGamepadVersion(a.Version, a.ExclusiveType), e.CombinationAxisApplied++) : e.CombinationAxisSkipped++
         }
-        return this.JxM("CombinationAxis", t.InputControllerType, i), n
+        return this.hWM("CombinationAxis", t.InputControllerType, i), n
     }
     static lHg(t, e)
     {
@@ -406,11 +406,11 @@ class InputSettingsController extends ControllerBase_1.ControllerBase
             {
                 case 1:
                     u.GetPcKeyScaleMap(c, p);
-                    for (var [S, f] of c) f === l && (f = InputKeyUtils_1.InputKeyUtils.ConvertKeyToActionOrAxis(S, !0), a.push(f));
+                    for (var [S, I] of c) I === l && (I = InputKeyUtils_1.InputKeyUtils.ConvertKeyToActionOrAxis(S, !0), a.push(I));
                     break;
                 case 2:
                     u.GetGamepadKeyScaleMap(c, p);
-                    for (var [I, A] of c) A === v && (A = InputKeyUtils_1.InputKeyUtils.ConvertKeyToActionOrAxis(I, !0), a.push(A))
+                    for (var [f, A] of c) A === v && (A = InputKeyUtils_1.InputKeyUtils.ConvertKeyToActionOrAxis(f, !0), a.push(A))
             }
         }
         switch (e.InputControllerType)
@@ -451,7 +451,7 @@ class InputSettingsController extends ControllerBase_1.ControllerBase
                     }
                 }
     }
-    static OxM(t)
+    static Q$M(t)
     {
         var e = [];
         for (const r of InputSettingsManager_1.InputSettingsManager.GetCombinationActionBindingMap().keys()) e.push(r);
@@ -643,14 +643,14 @@ InputSettingsController.Wvi = () =>
 };
 InputSettingsController.zih = t =>
 {
-    Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "服务端通知更新按键信息"), t?.Zih ? _a.BxM(t.Zih) && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnInputSettingUpdateNotify) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("InputSettings", 96, "输入设置通知缺少InputSettingData，保留当前状态")
+    Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "服务端通知更新按键信息"), t?.Zih ? _a.j$M(t.Zih) && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnInputSettingUpdateNotify) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("InputSettings", 96, "输入设置通知缺少InputSettingData，保留当前状态")
 };
 InputSettingsController.Jih = t =>
 {
-    t?.Zih ? (t = t.Zih).trh.length <= 0 ? (_a.DxM(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnInputSettingResponse)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("InputSettings", 96, "使用服务端键位数据重建本地输入"), _a.BxM(t) && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnInputSettingResponse)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("InputSettings", 96, "输入设置响应缺少InputSettingData，保留当前状态")
+    t?.Zih ? (t = t.Zih).trh.length <= 0 ? (_a.N$M(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnInputSettingResponse)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("InputSettings", 96, "使用服务端键位数据重建本地输入"), _a.j$M(t) && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnInputSettingResponse)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("InputSettings", 96, "输入设置响应缺少InputSettingData，保留当前状态")
 };
 InputSettingsController.erh = t =>
 {
-    t && t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 20916)
+    t && t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 16404)
 };
 //# sourceMappingURL=InputSettingsController.js.map

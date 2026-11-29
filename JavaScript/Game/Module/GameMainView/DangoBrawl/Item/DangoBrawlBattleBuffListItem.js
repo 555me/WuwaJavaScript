@@ -15,31 +15,31 @@ class DangoBrawlBattleBuffListItem extends UiPanelBase_1.UiPanelBase
     constructor(t)
     {
         super();
-        this.vEM = void 0;
+        this.IGM = void 0;
         this.OnOpenDetailView = void 0;
         this.OVc = void 0;
-        this.yEM = [];
-        this.SEM = [];
-        this.MEM = [];
+        this.TGM = [];
+        this.RGM = [];
+        this.wGM = [];
         this.gDo = () =>
         {
             var t = new DangoBrawlBattleBuffItem_1.DangoBrawlBattleBuffItem;
-            return t.OnClickBuff = this.EEM, t
+            return t.OnClickBuff = this.LGM, t
         };
         this.BT1 = () =>
         {
-            this.OnOpenDetailView?.(this.vEM, 0)
+            this.OnOpenDetailView?.(this.IGM, 0)
         };
-        this.EEM = t =>
+        this.LGM = t =>
         {
-            this.OnOpenDetailView?.(this.vEM, t)
+            this.OnOpenDetailView?.(this.IGM, t)
         };
-        this.vEM = t
+        this.IGM = t
     }
-    IEM()
+    PGM()
     {
         var e = [];
-        for (const t of ConfigManager_1.ConfigManager.DangoBrawlConfig.GetBuffConfigList()) t.BuffType === this.vEM && e.push(Object.assign(new DangoBrawlInterface_1.DangoBrawlBattleBuffItemData,
+        for (const t of ConfigManager_1.ConfigManager.DangoBrawlConfig.GetBuffConfigList()) t.BuffType === this.IGM && e.push(Object.assign(new DangoBrawlInterface_1.DangoBrawlBattleBuffItemData,
         {
             ConfigId: t.Id,
             SortIndex: t.SortIndex,
@@ -48,11 +48,11 @@ class DangoBrawlBattleBuffListItem extends UiPanelBase_1.UiPanelBase
         }));
         e.sort((t, e) => t.SortIndex - e.SortIndex);
         var a = [];
-        i = Math.min(e.length, DangoBrawlBattleBuffListItem.TEM);
+        i = Math.min(e.length, DangoBrawlBattleBuffListItem.bGM);
         for (let t = 0; t < i; t++)
         {
             var s = e[t];
-            this.MEM.push(s.ConfigId), a.push(s)
+            this.wGM.push(s.ConfigId), a.push(s)
         }
         return a
     }
@@ -64,46 +64,46 @@ this.BT1]]
     }
     OnStart()
     {
-        this.yEM = this.IEM();
+        this.TGM = this.PGM();
         this.OVc = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1); this.gDo);
-        this.OVc.RefreshByData(this.yEM)
+        this.OVc.RefreshByData(this.TGM)
     }
-    REM(t)
+    DGM(t)
     {
-        return this.MEM.includes(t)
+        return this.wGM.includes(t)
     }
     RestoreFromSnapshot(t)
     {
-        this.SEM.length = 0;
-        for (const i of this.yEM) i.IsActivate = !1;
+        this.RGM.length = 0;
+        for (const i of this.TGM) i.IsActivate = !1;
         i.FloorValue = 0;
         i.Operation = void 0;
         for (const s of t)
         {
             var e;
             a = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetBuffConfigById(s.BuffConfigId);
-            void 0 !== a && a.BuffType === this.vEM && (void 0 !== (e = this.SEM.find(t => t.ConfigId === s.BuffConfigId)) ? e.FloorValue = s.Stack : this.SEM.push(Object.assign(new DangoBrawlInterface_1.DangoBrawlBattleBuffItemData,
+            void 0 !== a && a.BuffType === this.IGM && (void 0 !== (e = this.RGM.find(t => t.ConfigId === s.BuffConfigId)) ? e.FloorValue = s.Stack : this.RGM.push(Object.assign(new DangoBrawlInterface_1.DangoBrawlBattleBuffItemData,
             {
                 ConfigId: s.BuffConfigId,
                 SortIndex: a.SortIndex,
                 FloorValue: s.Stack,
                 IsActivate: !0
-            })), void 0 !== (e = this.yEM.find(t => t.ConfigId === s.BuffConfigId))) && (e.IsActivate = !0; e.FloorValue = s.Stack)
+            })), void 0 !== (e = this.TGM.find(t => t.ConfigId === s.BuffConfigId))) && (e.IsActivate = !0; e.FloorValue = s.Stack)
         }
-        this.OVc?.RefreshByData(this.yEM)
+        this.OVc?.RefreshByData(this.TGM)
     }
-    wEM(t)
+    AGM(t)
     {
         const e = t.BuffConfigId;
         var a = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetBuffConfigById(e);
-        i = this.SEM.find(t => t.ConfigId === e);
+        i = this.RGM.find(t => t.ConfigId === e);
         switch (t.Op)
         {
             case 0:
                 break;
             case 1:
             case 2:
-                void 0 !== i ? (i.FloorValue = t.NewStack; i.IsActivate = !0) : this.SEM.push(Object.assign(new DangoBrawlInterface_1.DangoBrawlBattleBuffItemData,
+                void 0 !== i ? (i.FloorValue = t.NewStack; i.IsActivate = !0) : this.RGM.push(Object.assign(new DangoBrawlInterface_1.DangoBrawlBattleBuffItemData,
                 {
                     ConfigId: e,
                     SortIndex: a?.SortIndex ?? 0,
@@ -112,10 +112,10 @@ this.BT1]]
                 }));
                 break;
             case 3:
-                void 0 !== i && this.SEM.splice(this.SEM.indexOf(i), 1)
+                void 0 !== i && this.RGM.splice(this.RGM.indexOf(i), 1)
         }
     }
-    LEM(t, e)
+    UGM(t, e)
     {
         switch (t.Operation = e.Op, e.Op)
         {
@@ -134,20 +134,20 @@ this.BT1]]
     }
     Refresh(t)
     {
-        this.wEM(t);
+        this.AGM(t);
         const e = t.BuffConfigId;
         var a;
-        this.REM(e) && void 0 !== (a = this.yEM.find(t => e === t.ConfigId)) && this.LEM(a, t)
+        this.DGM(e) && void 0 !== (a = this.TGM.find(t => e === t.ConfigId)) && this.UGM(a, t)
     }
     BuildBuffDetailDataList(t = 0)
     {
         var e = [];
-        for (const a of this.SEM) e.push(Object.assign(new DangoBrawlInterface_1.DangoBrawlBattleBuffDetailItemData,
+        for (const a of this.RGM) e.push(Object.assign(new DangoBrawlInterface_1.DangoBrawlBattleBuffDetailItemData,
         {
             BaseData: a,
             IsSelected: t === a.ConfigId
         }));
         return e
     }
-}(exports.DangoBrawlBattleBuffListItem = DangoBrawlBattleBuffListItem).TEM = 5;
+}(exports.DangoBrawlBattleBuffListItem = DangoBrawlBattleBuffListItem).bGM = 5;
 //# sourceMappingURL=DangoBrawlBattleBuffListItem.js.map

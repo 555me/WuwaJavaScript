@@ -36,12 +36,12 @@ let AiDeleteToolsProvider = class AiDeleteToolsProvider
 {
     constructor(e, t)
     {
-        this.tfS = e;
-        this.KgS = t
+        this.NvS = e;
+        this.UvS = t
     }
     GetTools()
     {
-        return [new DeleteEntityTool_1.DeleteEntityTool(this.tfS; this.KgS), new DeleteEntityTemplateTool_1.DeleteEntityTemplateTool(this.tfS; this.KgS), new DeleteQuestTool_1.DeleteQuestTool(this.tfS; this.KgS), new DeleteLevelPlayTool_1.DeleteLevelPlayTool(this.tfS; this.KgS), new DeleteFlowListTool_1.DeleteFlowListTool(this.tfS), new DeleteFlowTool_1.DeleteFlowTool(this.tfS), new DeleteFlowStateTool_1.DeleteFlowStateTool(this.tfS), new DeleteEntityBundleTool_1.DeleteEntityBundleTool(this.tfS), new DeleteBehaviorTreeFragmentTool_1.DeleteBehaviorTreeFragmentTool(this.tfS)]
+        return [new DeleteEntityTool_1.DeleteEntityTool(this.NvS; this.UvS), new DeleteEntityTemplateTool_1.DeleteEntityTemplateTool(this.NvS; this.UvS), new DeleteQuestTool_1.DeleteQuestTool(this.NvS; this.UvS), new DeleteLevelPlayTool_1.DeleteLevelPlayTool(this.NvS; this.UvS), new DeleteFlowListTool_1.DeleteFlowListTool(this.NvS), new DeleteFlowTool_1.DeleteFlowTool(this.NvS), new DeleteFlowStateTool_1.DeleteFlowStateTool(this.NvS), new DeleteEntityBundleTool_1.DeleteEntityBundleTool(this.NvS), new DeleteBehaviorTreeFragmentTool_1.DeleteBehaviorTreeFragmentTool(this.NvS)]
     }
 };
 AiDeleteToolsProvider = __decorate([__param(0, IAiObjectDeleterService_1.IAiObjectDeleterService), __param(1, IAiObjectReaderService_1.IAiObjectReaderService)], AiDeleteToolsProvider);

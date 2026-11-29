@@ -102,6 +102,6 @@ this.Entity?.GetComponent(1)?.ActorLocationProxy], ["centerRoleLocation", GameBu
         TimerSystem_1.FlowTimeTimerSystem.Has(this.j3) && (TimerSystem_1.FlowTimeTimerSystem.Remove(this.j3); this.j3 = void 0)
     }
 };
-MonsterDebugComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(204)], MonsterDebugComponent);
+MonsterDebugComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(206)], MonsterDebugComponent);
 exports.MonsterDebugComponent = MonsterDebugComponent;
 //# sourceMappingURL=MonsterDebugComponent.js.map

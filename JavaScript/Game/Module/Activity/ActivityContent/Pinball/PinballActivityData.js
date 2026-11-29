@@ -267,9 +267,8 @@ class PinballActivityData extends ActivityData_1.ActivityBaseData
     }
     GetChapterLockStatus(t)
     {
-        var e;
-        i = this.gNC.get(t);
-        return i && (t = ConfigManager_1.ConfigManager.PinballConfig.GetPinballChapterConfigById(t)) && (e = TimeUtil_1.TimeUtil.GetServerTime(), i.UnlockTime <= e) ? (i = t.PreChapterId; this.IsChapterPassed(i) ? 1 : 0) : -1
+        var e, i;
+        return Macro_1.NOT_SHIPPING_ENVIRONMENT && this.IsGmUnlockChapter(t) ? 1 : (i = this.gNC.get(t)) && (t = ConfigManager_1.ConfigManager.PinballConfig.GetPinballChapterConfigById(t)) && (e = TimeUtil_1.TimeUtil.GetServerTime(), i.UnlockTime <= e) ? (i = t.PreChapterId; this.IsChapterPassed(i) ? 1 : 0) : -1
     }
     imp()
     {
@@ -428,7 +427,7 @@ class PinballActivityData extends ActivityData_1.ActivityBaseData
     }
     GetLevelLockStatus(t)
     {
-        return this.x0f.get(t) && (t = ConfigManager_1.ConfigManager.PinballConfig.GetPinballLevelConfigById(t)) ? (t = t.PreLevelIds; this.IsLevelsPassed(t) ? 1 : 0) : -1
+        return Macro_1.NOT_SHIPPING_ENVIRONMENT && this.IsGmUnlockLevel(t) ? 1 : this.x0f.get(t) && (t = ConfigManager_1.ConfigManager.PinballConfig.GetPinballLevelConfigById(t)) ? (t = t.PreLevelIds; this.IsLevelsPassed(t) ? 1 : 0) : -1
     }
     GetLevelPreConditionLockTexts(t)
     {

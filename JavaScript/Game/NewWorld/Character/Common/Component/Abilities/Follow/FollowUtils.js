@@ -14,7 +14,7 @@ class FollowUtils
 {
     static GetPlayerFollowHandler(o, e)
     {
-        return ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(o)?.GetComponent(247)?.GetOrCreateHandler(e)
+        return ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(o)?.GetComponent(249)?.GetOrCreateHandler(e)
     }
     static GetPlayerFollowShooter(o)
     {
@@ -56,15 +56,15 @@ class FollowUtils
     }
     static IsFollowShooter(o)
     {
-        return o.Entity ? !!o.Entity?.GetComponent(245) : !!(o = ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(o.PbDataId)) && !!(0, IComponent_1.getComponent)(o.ComponentsData, "FollowShooterComponent")
+        return o.Entity ? !!o.Entity?.GetComponent(247) : !!(o = ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(o.PbDataId)) && !!(0, IComponent_1.getComponent)(o.ComponentsData, "FollowShooterComponent")
     }
     static IsFollowShooterByEntity(o)
     {
-        return !!o.GetComponent(245)
+        return !!o.GetComponent(247)
     }
     static ShouldForwardToFrontChar(o)
     {
-        o = o.GetComponent(245);
+        o = o.GetComponent(247);
         if (o.IsAutonomousProxy)
         {
             var e;
@@ -72,6 +72,11 @@ class FollowUtils
             if (l) return e = l.GetComponent(0).GetRoleId();
             o.GetApplyTriggerRoles().includes(e) ? l : void 0
         }
+    }
+    static GetPlayerFollowMecha(o)
+    {
+        o = FollowUtils.GetPlayerFollowHandler(o, IFollow_1.EPlayerFollowerHandlerType.Mecha)?.GetPlayerFollowMecha();
+        if (o) return ModelManager_1.ModelManager.CreatureModel.GetEntity(o)
     }
 }
 exports.FollowUtils = FollowUtils;

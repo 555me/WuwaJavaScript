@@ -65,11 +65,11 @@ class RoverlikeActivityController extends ActivityControllerBase_1.ActivityContr
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(23286; this.gay)
+        Net_1.Net.Register(21563; this.gay)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(23286)
+        Net_1.Net.UnRegister(21563)
     }
     OnShowActivityFirstUnlockView(e)
     {

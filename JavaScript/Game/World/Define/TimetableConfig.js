@@ -49,13 +49,13 @@ class TimeScheduleConfig extends ConfigBase_1.ConfigBase
             {
                 var i = TimeScheduleById_1.configTimeScheduleById.GetConfig(e);
                 if (!i) return;
-                this.sPd.set(e, TimeScheduleConfig.GUS(i))
+                this.sPd.set(e, TimeScheduleConfig.y3S(i))
             }
         }
         else this.ver();
         return this.sPd.get(e)
     }
-    static GUS(e)
+    static y3S(e)
     {
         var i = new RawTimeScheduleConfigData;
         return i.Id = e.Id;

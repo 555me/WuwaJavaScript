@@ -296,7 +296,7 @@ this.CurButtonTypeList]), !0
         var t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
         if (t?.Valid)
         {
-            var i = t.Entity.CheckGetComponent(227);
+            var i = t.Entity.CheckGetComponent(229);
             t = (this.Climbing = i.HasTag(504239013); this.CurStateTagId = 0; this.StateButtonTypeList = void 0, ModelManager_1.ModelManager.SkillButtonUiModel?.CurSkillButtonIndexData);
             if (t)
                 for (const n of t.ButtonIndexConfigList)

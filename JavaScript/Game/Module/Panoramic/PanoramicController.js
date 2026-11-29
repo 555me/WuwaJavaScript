@@ -68,24 +68,24 @@ class PanoramicController extends ControllerBase_1.ControllerBase
     static vIg(e)
     {
         var r;
-        a = e.Entity.GetComponent(219);
+        a = e.Entity.GetComponent(221);
         a && (r = a.GetInteractController(), a.ForceUpdate(), r) && r.CurrentInteractOption && (a.CanInteraction && a.IsPawnInteractive() && e.CheckInCircle() ? (e.ChangeNeedTickCheck(!0), e.ChangeSpotHidden(!1)) : (e.ChangeSpotHidden(!0), e.ChangeNeedTickCheck(!1)))
     }
     static InteractPawn()
     {
         var e, r, a;
-        this.CheckDisablePanoramic() || (this.CheckCanEnterCameraGuide() ? (e = this.Y6m.GetCurrentPanoramic()) && e.Entity ? e.CheckCondition() ? (r = e.Entity.GetComponent(219)) && (a = r.GetInteractController()) && a.CurrentInteractOption && r.PanoramicInteract(a.CurrentInteractOption.InstanceId) && (ControllerHolder_1.ControllerHolder.PanoramicUiDeferController.StartDefer(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Panoramic", 46, "[环视] InteractPawn成功", ["currentPanoramic";
+        this.CheckDisablePanoramic() || (this.CheckCanEnterCameraGuide() ? (e = this.Y6m.GetCurrentPanoramic()) && e.Entity ? e.CheckCondition() ? (r = e.Entity.GetComponent(221)) && (a = r.GetInteractController()) && a.CurrentInteractOption && r.PanoramicInteract(a.CurrentInteractOption.InstanceId) && (ControllerHolder_1.ControllerHolder.PanoramicUiDeferController.StartDefer(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Panoramic", 46, "[环视] InteractPawn成功", ["currentPanoramic";
 e.GetId()]), e.ChangeSpotHidden(!0)) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Panoramic", 46, "[环视] InteractPawn 检查未通过", ["currentPanoramic";
 e.GetId()]) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Panoramic", 46, "[环视] InteractPawn 现在的Panoramic为空") : Log_1.Log.CheckInfo() && Log_1.Log.Info("Panoramic", 75, "[环视] InteractPawn 当前无法进入CameraGuide"))
     }
     static wK()
     {
-        return Global_1.Global.BaseCharacter?.CharacterActorComponent.Entity.GetComponent(227)?.HasTag(1996802261) ?? !1
+        return Global_1.Global.BaseCharacter?.CharacterActorComponent.Entity.GetComponent(229)?.HasTag(1996802261) ?? !1
     }
     static Xb()
     {
         var e;
-        return !!ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(51)?.IsInAir() || !(!(e = this.I_g()) || !(e = e.GetComponent(276)?.GetMotorSubState()) || 3 !== e && 5 !== e)
+        return !!ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(51)?.IsInAir() || !(!(e = this.I_g()) || !(e = e.GetComponent(278)?.GetMotorSubState()) || 3 !== e && 5 !== e)
     }
     static CheckDisablePanoramic()
     {
@@ -99,13 +99,13 @@ e.GetId()]) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Panoramic", 46, "[环视]
     static Vff(e)
     {
         var r = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
-        a = r?.Valid && r.Entity?.GetComponent(252)?.IsOnVehicle && "Motorcycle" === r.Entity?.GetComponent(252)?.VehicleType;
-        r = a ? r.Entity?.GetComponent(252)?.VehicleEntity : void 0;
-        ModelManager_1.ModelManager.PanoramicModel && a && r && (a = r.GetComponent(265), e ? a?.HasTag(ModelManager_1.ModelManager.PanoramicModel.PlayMoveMotorTag) || a?.AddTag(ModelManager_1.ModelManager.PanoramicModel.PlayMoveMotorTag) : a?.HasTag(ModelManager_1.ModelManager.PanoramicModel.PlayMoveMotorTag) && a?.RemoveTag(ModelManager_1.ModelManager.PanoramicModel.PlayMoveMotorTag))
+        a = r?.Valid && r.Entity?.GetComponent(254)?.IsOnVehicle && "Motorcycle" === r.Entity?.GetComponent(254)?.VehicleType;
+        r = a ? r.Entity?.GetComponent(254)?.VehicleEntity : void 0;
+        ModelManager_1.ModelManager.PanoramicModel && a && r && (a = r.GetComponent(267), e ? a?.HasTag(ModelManager_1.ModelManager.PanoramicModel.PlayMoveMotorTag) || a?.AddTag(ModelManager_1.ModelManager.PanoramicModel.PlayMoveMotorTag) : a?.HasTag(ModelManager_1.ModelManager.PanoramicModel.PlayMoveMotorTag) && a?.RemoveTag(ModelManager_1.ModelManager.PanoramicModel.PlayMoveMotorTag))
     }
     static EnterPanoramic(r, e)
     {
-        ModelManager_1.ModelManager.PanoramicModel && ((ModelManager_1.ModelManager.PanoramicModel.IsPanoramic = r) && (void 0 !== e ? ModelManager_1.ModelManager.PanoramicModel.PlayMoveMotorTag = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e) : (this.I_g()?.GetComponent(275)?.ExternalResetAssistInput("进入环视"); ModelManager_1.ModelManager.PanoramicModel.PlayMoveMotorTag = 1325228559)); this.Vff(r));
+        ModelManager_1.ModelManager.PanoramicModel && ((ModelManager_1.ModelManager.PanoramicModel.IsPanoramic = r) && (void 0 !== e ? ModelManager_1.ModelManager.PanoramicModel.PlayMoveMotorTag = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e) : (this.I_g()?.GetComponent(277)?.ExternalResetAssistInput("进入环视"); ModelManager_1.ModelManager.PanoramicModel.PlayMoveMotorTag = 1325228559)); this.Vff(r));
         e = this.Y6m?.GetPoint();
         e && e.forEach(e =>
         {
@@ -115,7 +115,7 @@ e.GetId()]) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Panoramic", 46, "[环视]
     static I_g()
     {
         var e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
-        return e?.Valid && e.Entity?.GetComponent(252)?.IsOnVehicle && "Motorcycle" === e.Entity?.GetComponent(252)?.VehicleType ? e.Entity?.GetComponent(252)?.VehicleEntity : void 0
+        return e?.Valid && e.Entity?.GetComponent(254)?.IsOnVehicle && "Motorcycle" === e.Entity?.GetComponent(254)?.VehicleType ? e.Entity?.GetComponent(254)?.VehicleEntity : void 0
     }
 }
 exports.PanoramicController = PanoramicController, (_a = PanoramicController).Y6m = void 0;

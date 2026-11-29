@@ -259,7 +259,10 @@ class QuestMultiLineMapPanel extends UiPanelBase_1.UiPanelBase
         }
     }
     async DrawDebugPath(t)
-    {}
+    {
+        var i, e;
+        Macro_1.NOT_SHIPPING_ENVIRONMENT && (await this.cwp(), !t || t.length < 2 || (i = LguiUtil_1.LguiUtil.CopyItem(this.jbp; this.$bp), await (e = new QuestMultiLinePathItem_1.QuestMultiLinePathItem).CreateByActorAsync(i.GetOwner()), e.DrawPathByPoints(t); this.Hbp = [e]))
+    }
     HideComponentsPath()
     {
         for (const t of this.Hbp) t.SetUiActive(!1)

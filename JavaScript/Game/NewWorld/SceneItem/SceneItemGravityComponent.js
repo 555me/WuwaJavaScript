@@ -72,7 +72,7 @@ let SceneItemGravityComponent = SceneItemGravityComponent_1 = class SceneItemGra
         this.H0n = (t, e) =>
         {
             var e = e.Entity;
-            (e?.GetComponent(3) ?? !t) || !1 !== this.R0n.StopTeleControlMove && (t = e?.GetComponent(175); e = e?.GetComponent(224), t) && e?.IsAutonomousProxy && t.ForceStopDropping()
+            (e?.GetComponent(3) ?? !t) || !1 !== this.R0n.StopTeleControlMove && (t = e?.GetComponent(175); e = e?.GetComponent(226), t) && e?.IsAutonomousProxy && t.ForceStopDropping()
         };
         this.j0n = () =>
         {
@@ -87,8 +87,8 @@ let SceneItemGravityComponent = SceneItemGravityComponent_1 = class SceneItemGra
     }
     OnStart()
     {
-        return this.Hte = this.Entity.CheckGetComponent(224);
-        this.Lie = this.Entity.CheckGetComponent(218);
+        return this.Hte = this.Entity.CheckGetComponent(226);
+        this.Lie = this.Entity.CheckGetComponent(220);
         this.mBe = this.Entity.CheckGetComponent(151);
         this._un = this.Entity.CheckGetComponent(148), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnEntityInOutRangeLocal; this.H0n) || EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnEntityInOutRangeLocal; this.H0n), RangeComponentMessageManager_1.RangeComponentMessageManager.Instance.HasMessage(this.Entity, Protocol_1.Aki.Protocol.i6n.Proto_RangeEnter, Protocol_1.Aki.Protocol.WR_.Proto_Trample; this.ful) || RangeComponentMessageManager_1.RangeComponentMessageManager.Instance.RegisterMessage(this.Entity, Protocol_1.Aki.Protocol.i6n.Proto_RangeEnter, Protocol_1.Aki.Protocol.WR_.Proto_Trample; this.ful), !0
     }

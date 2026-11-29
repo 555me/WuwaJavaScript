@@ -43,7 +43,7 @@ this.Hte?.CreatureData.GetPbDataId()]);
         this.Yrr = () =>
         {
             var t;
-            this.Gce?.Valid ? (t = Global_1.Global.BaseCharacter.CharacterActorComponent; this.Gce.Entity.GetComponent(209)?.SightTarget(t, 4); this.WaitTurnEnd && (this.Jrr(!1); this.OnTurnToInteractTargetEndHandle) && this.OnTurnToInteractTargetEndHandle()) : this.OnTurnToInteractTargetEndHandle && this.OnTurnToInteractTargetEndHandle()
+            this.Gce?.Valid ? (t = Global_1.Global.BaseCharacter.CharacterActorComponent; this.Gce.Entity.GetComponent(211)?.SightTarget(t, 4); this.WaitTurnEnd && (this.Jrr(!1); this.OnTurnToInteractTargetEndHandle) && this.OnTurnToInteractTargetEndHandle()) : this.OnTurnToInteractTargetEndHandle && this.OnTurnToInteractTargetEndHandle()
         };
         this.zrr = () =>
         {
@@ -70,7 +70,7 @@ this.Hte?.CreatureData.GetPbDataId()]);
                 {
                     var t = Global_1.Global.BaseCharacter.CharacterActorComponent;
                     i = this.Gce.Entity;
-                    const o = i.GetComponent(209);
+                    const o = i.GetComponent(211);
                     i = i.GetComponent(3);
                     if (i)
                     {
@@ -117,7 +117,7 @@ this.Hte?.CreatureData.GetPbDataId()]);
         if (this.Gce?.Valid)
         {
             var t = this.Gce.Entity;
-            const i = t.GetComponent(209);
+            const i = t.GetComponent(211);
             if (i?.SightTarget(void 0, 4); this.NeedTurn && this.Krr)
                 if (1 === this.Gce.CharacterMovement.MovementMode || 6 === this.Gce.CharacterMovement.MovementMode && this.Gce.CharacterMovement.CustomMovementMode === CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_RIDE)
                 {

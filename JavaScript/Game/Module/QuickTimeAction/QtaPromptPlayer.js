@@ -36,7 +36,7 @@ class QtaPromptPlayer
     }
     SetQtaContext(t)
     {
-        (this.nx = t).ExtraParams?.EntityHandle && (this.JmC = t.ExtraParams.EntityHandle.Entity?.GetComponent(248))
+        (this.nx = t).ExtraParams?.EntityHandle && (this.JmC = t.ExtraParams.EntityHandle.Entity?.GetComponent(250))
     }
     StartUiEffect(e)
     {
@@ -67,7 +67,7 @@ class QtaPromptPlayer
     }
     PlayEffect(t, e)
     {
-        this.nx && e === this.nx.HandleId && this.nx.GetPromptResource(t) && (this.StopEffect(e); this.pag(t); this.mW_(t); this.GLe(t); this.QCg(t); this.StopQtaAudio(this.eGC); this.eGC = this.PlayQtaAudio(t))
+        this.nx && e === this.nx.HandleId && (this.nx.GetPromptResource(t) ? (this.StopEffect(e); this.pag(t); this.mW_(t); this.GLe(t); this.QCg(t); this.StopQtaAudio(this.eGC); this.eGC = this.PlayQtaAudio(t)) : QtaLog_1.QtaLog.Debug(this.nx, "PlayEffect:无配置", ["", t]))
     }
     StopEffect(t)
     {

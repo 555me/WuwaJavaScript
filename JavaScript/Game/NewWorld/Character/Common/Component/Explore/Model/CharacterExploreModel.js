@@ -36,7 +36,7 @@ this.qWC?.Entity.Id]);
     }
     zSy()
     {
-        var e = (Global_1.Global.BaseCharacter?.CharacterActorComponent)?.Entity.CheckGetComponent(252);
+        var e = (Global_1.Global.BaseCharacter?.CharacterActorComponent)?.Entity.CheckGetComponent(254);
         return "Motorcycle" === e?.VehicleType && (e = e.VehicleEntity?.GetComponent(63))?.Valid ? e : void 0
     }
     get AutoResetSkillFinished()
@@ -52,7 +52,7 @@ this.AutoResetSkillFinishedInternal], ["NewValue", e]);
     get IsPlayerDrivingMotorcycle()
     {
         var e = Global_1.Global.BaseCharacter?.CharacterActorComponent;
-        return !!e && !!(e = e.Entity.CheckGetComponent(252)) && "Motorcycle" === e.VehicleType
+        return !!e && !!(e = e.Entity.CheckGetComponent(254)) && "Motorcycle" === e.VehicleType
     }
     jAc(e)
     {

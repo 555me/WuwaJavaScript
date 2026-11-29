@@ -113,6 +113,14 @@ class RoleSkinAudio
     {
         return this.accelerateevent()
     }
+    get NatureEvent()
+    {
+        return this.natureevent()
+    }
+    get NatureDelay()
+    {
+        return this.naturedelay()
+    }
     __init(t, e)
     {
         return this.z7 = t;
@@ -275,6 +283,17 @@ class RoleSkinAudio
         var e = this.J7.__offset(this.z7, 48);
         e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+    }
+    natureevent(t)
+    {
+        var e = this.J7.__offset(this.z7, 50);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+    }
+    naturedelay()
+    {
+        var t = this.J7.__offset(this.z7, 52);
+        return t ? this.J7.readFloat32(this.z7 + t) : -1
     }
 }
 exports.RoleSkinAudio = RoleSkinAudio;

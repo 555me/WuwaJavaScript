@@ -40,7 +40,7 @@ class SearchObjectTool
 {
     constructor(e)
     {
-        this.nfS = e;
+        this.$vS = e;
         this.Definition = {
             Name: "search_object",
             Description: descriptions.join(" "),
@@ -142,7 +142,7 @@ class SearchObjectTool
             l = n(Number(t))
         }
         n = "boolean" == typeof e.WholeWord ? e.WholeWord : a;
-        e = this.nfS.SearchObjects(
+        e = this.$vS.SearchObjects(
         {
             Keyword: l,
             ObjectTypes: s,

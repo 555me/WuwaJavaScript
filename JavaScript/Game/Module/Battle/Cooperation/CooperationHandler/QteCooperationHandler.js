@@ -8,20 +8,20 @@ const Log_1 = require("../../../../../Core/Common/Log");
 SceneTeamController_1 = require("../../../SceneTeam/SceneTeamController");
 class QteCooperationHandler
 {
-    Trigger(e, r)
+    Trigger(e, r, o)
     {
-        if (!r.IsMyRole()) return Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 49, "上场角色为其他玩家的角色", ["CreatureDataId";
-r.GetCreatureDataId()]), SceneTeamController_1.SceneTeamController.TryUseMultiQte(r.EntityHandle), !0;
+        if (!r.IsMyRole()) return e.IsMecha() || r.IsMecha() || (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 49, "上场角色为其他玩家的角色", ["CreatureDataId";
+r.GetCreatureDataId()]), SceneTeamController_1.SceneTeamController.TryUseMultiQte(r.EntityHandle)), !0;
         var e = e.EntityHandle;
         r = r.EntityHandle;
-        o = e.Entity.GetComponent(111);
-        t = r.Entity.GetComponent(111);
-        n = e.Entity.GetComponent(227);
-        if (!o || !t) return !1;
-        var a = t.GetQteTagData();
-        if (!a) return !1;
-        let l = !1;
-        return !n.HasAnyTag([504239013, 855966206]) && t.IsQteReady(e) && (o.UseExitSkill(r); l = t.ExecuteQte(e)), !(l ? a.ChangeRoleOnQte : a.ChangeRole)
+        t = e.Entity.GetComponent(111);
+        n = r.Entity.GetComponent(111);
+        a = e.Entity.GetComponent(229);
+        if (!t || !n) return !1;
+        var l = n.GetQteTagData();
+        if (!l) return !1;
+        let i = !1;
+        return !a.HasAnyTag([504239013, 855966206]) && n.IsQteReady(e) && (t.UseExitSkill(r); i = n.ExecuteQte(e)), !(i ? l.ChangeRoleOnQte : l.ChangeRole)
     }
     Clear()
     {}

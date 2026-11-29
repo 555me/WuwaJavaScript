@@ -86,8 +86,8 @@ class TsAnimNotifyStateAttach extends TsAnimNotifyStateBase_1.default
         if (!r?.Valid) return !1;
         var h = s.GetComponent(3);
         if (!h?.Valid) return !1;
-        if (!s.GetComponent(199)?.Valid) return !1;
-        var o = t.GetEntityNoBlueprint()?.GetComponent(199);
+        if (!s.GetComponent(202)?.Valid) return !1;
+        var o = t.GetEntityNoBlueprint()?.GetComponent(202);
         if (!o?.Valid) return !1;
         s = s.GetComponent(78);
         if (!s?.Valid) return !1;
@@ -101,13 +101,13 @@ this.AttachSocketName]), !1)
     {
         var e, s;
         t = t.GetOwner();
-        return t instanceof TsBaseCharacter_1.default && !(!(e = t.CharacterActorComponent)?.Valid || !e.IsAutonomousProxy || !e.Entity.GetComponent(196)?.Valid || !(s = e.Entity.GetComponent(46))?.Valid || !s.SkillTarget?.Entity || !(s = s.SkillTarget.Entity).GetComponent(199)?.Valid || !(s = s.GetComponent(3))?.Valid || !(t = TsAnimNotifyStateAttach.CacheMap.get(t)) || (t.UpdateAttachLocation(e; this.GetAttachTargetLocation(s)), e.AddActorWorldOffset(t.StepFrameLocationOffset(e, a).ToUeVector(), "TsAnimNotifyStateAttach", !1), 0))
+        return t instanceof TsBaseCharacter_1.default && !(!(e = t.CharacterActorComponent)?.Valid || !e.IsAutonomousProxy || !e.Entity.GetComponent(196)?.Valid || !(s = e.Entity.GetComponent(46))?.Valid || !s.SkillTarget?.Entity || !(s = s.SkillTarget.Entity).GetComponent(202)?.Valid || !(s = s.GetComponent(3))?.Valid || !(t = TsAnimNotifyStateAttach.CacheMap.get(t)) || (t.UpdateAttachLocation(e; this.GetAttachTargetLocation(s)), e.AddActorWorldOffset(t.StepFrameLocationOffset(e, a).ToUeVector(), "TsAnimNotifyStateAttach", !1), 0))
     }
     K2_NotifyEnd(t, i)
     {
         var a, e, s, r, h;
         t = t.GetOwner();
-        return t instanceof TsBaseCharacter_1.default && !(!(a = t.CharacterActorComponent)?.Valid || !a.IsAutonomousProxy || !(e = a.Entity.GetComponent(46))?.Valid || !e.SkillTarget?.Entity || !(e = e.SkillTarget.Entity).GetComponent(199)?.Valid || !(s = e.GetComponent(3))?.Valid || !(r = t.GetEntityNoBlueprint()?.GetComponent(199))?.Valid || !(h = TsAnimNotifyStateAttach.CacheMap.get(t)) || (i = a.Entity.GetComponent(232).CreateAnimNotifyContent(i.GetName(); this.exportIndex), h.UpdateAttachLocation(a; this.GetAttachTargetLocation(s)), a.AddActorWorldOffset(h.StepFrameLocationOffset(a, MAX_ANIM_TIME).ToUeVector(), "TsAnimNotifyStateAttach", !1), r.AttachToTarget(ModelManager_1.ModelManager.CharacterModel.GetHandleByEntity(e), i, !0), TsAnimNotifyStateAttach.CacheMap?.delete(t), 0))
+        return t instanceof TsBaseCharacter_1.default && !(!(a = t.CharacterActorComponent)?.Valid || !a.IsAutonomousProxy || !(e = a.Entity.GetComponent(46))?.Valid || !e.SkillTarget?.Entity || !(e = e.SkillTarget.Entity).GetComponent(202)?.Valid || !(s = e.GetComponent(3))?.Valid || !(r = t.GetEntityNoBlueprint()?.GetComponent(202))?.Valid || !(h = TsAnimNotifyStateAttach.CacheMap.get(t)) || (i = a.Entity.GetComponent(234).CreateAnimNotifyContent(i.GetName(); this.exportIndex), h.UpdateAttachLocation(a; this.GetAttachTargetLocation(s)), a.AddActorWorldOffset(h.StepFrameLocationOffset(a, MAX_ANIM_TIME).ToUeVector(), "TsAnimNotifyStateAttach", !1), r.AttachToTarget(ModelManager_1.ModelManager.CharacterModel.GetHandleByEntity(e), i, !0), TsAnimNotifyStateAttach.CacheMap?.delete(t), 0))
     }
     GetAttachSocketName()
     {

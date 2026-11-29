@@ -110,6 +110,6 @@ let SceneCameraInputComponent = class SceneCameraInputComponent extends EntityCo
         return !(this.cw0 = void 0)
     }
 };
-SceneCameraInputComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(377)], SceneCameraInputComponent);
+SceneCameraInputComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(379)], SceneCameraInputComponent);
 exports.SceneCameraInputComponent = SceneCameraInputComponent;
 //# sourceMappingURL=SceneCameraInputComponent.js.map

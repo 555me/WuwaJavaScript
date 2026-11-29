@@ -63,7 +63,7 @@ class MotorcycleSpecialEnergyBar
     }
     WBf(t)
     {
-        t = t.GetComponent(227);
+        t = t.GetComponent(229);
         this.OBf = t.ListenForTagAddOrRemove(923901365; this.VBf), t.HasTag(923901365) && this.HBf()
     }
     $Bf()

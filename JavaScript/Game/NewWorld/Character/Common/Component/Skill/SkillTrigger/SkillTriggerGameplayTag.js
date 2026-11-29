@@ -60,7 +60,7 @@ class SkillTriggerGameplayTagHandle extends SkillTriggerBase_1.SkillTriggerBaseH
     {
         this.cBe = this.Entity.CheckGetComponent(45);
         this.pZo = this.Entity.CheckGetComponent(19);
-        this.Xte = this.Entity.CheckGetComponent(227)
+        this.Xte = this.Entity.CheckGetComponent(229)
     }
     Destroy()
     {

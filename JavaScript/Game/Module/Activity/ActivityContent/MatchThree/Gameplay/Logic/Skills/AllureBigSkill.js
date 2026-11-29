@@ -13,12 +13,12 @@ class AllureBigSkill
         this.EnergyNode = s.Energy;
         this.Icon = s.Icon;
         this.Name = s.Name;
-        this.yyM = s.Params;
-        this.SyM = 0 < s.ExtraParams.length ? s.ExtraParams[0] : 0
+        this.IxM = s.Params;
+        this.TxM = 0 < s.ExtraParams.length ? s.ExtraParams[0] : 0
     }
     Release(s)
     {
-        s.ApplyAllureUltimateRecolor(this.Id; this.yyM; this.SyM)
+        s.ApplyAllureUltimateRecolor(this.Id; this.IxM; this.TxM)
     }
 }
 exports.AllureBigSkill = AllureBigSkill;

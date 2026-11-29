@@ -10,7 +10,7 @@ class ElementalFieldBlockReactionForFire
 {
     constructor()
     {
-        this.J9M = new Set
+        this.buE = new Set
     }
     iwy(e, r)
     {
@@ -20,12 +20,12 @@ class ElementalFieldBlockReactionForFire
     ExecuteEnter(e, r)
     {
         var t = ModelManager_1.ModelManager.ElementalCasketModel;
-        t && !this.J9M.has(r.Id) && this.iwy(e, r) && (t.RequestFireFieldBlock(); this.J9M.add(r.Id))
+        t && !this.buE.has(r.Id) && this.iwy(e, r) && (t.RequestFireFieldBlock(); this.buE.add(r.Id))
     }
     ExecuteLeave(e, r)
     {
         var t = ModelManager_1.ModelManager.ElementalCasketModel;
-        t && this.J9M.has(r.Id) && (t.ReleaseFireFieldBlock(); this.J9M.delete(r.Id))
+        t && this.buE.has(r.Id) && (t.ReleaseFireFieldBlock(); this.buE.delete(r.Id))
     }
 }
 exports.ElementalFieldBlockReactionForFire = ElementalFieldBlockReactionForFire;

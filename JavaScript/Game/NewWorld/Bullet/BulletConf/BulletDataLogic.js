@@ -14,8 +14,6 @@ class BulletDataLogic
     constructor(t)
     {
         this.Data = void 0;
-        this._8o = void 0;
-        this.u8o = !1;
         this.c8o = void 0;
         this.m8o = void 0;
         this.d8o = void 0;
@@ -36,11 +34,6 @@ class BulletDataLogic
         this.T8o = !1;
         this.L8o = void 0;
         this.D8o = void 0, !Info_1.Info.IsBuildDevelopmentOrDebug || t && UE.KismetSystemLibrary.IsValidSoftObjectReference(t) ? (this.Data = ResourceSystem_1.ResourceSystem.Load(t.ToAssetPathName(), UE.BulletLogicType_C), Info_1.Info.IsBuildDevelopmentOrDebug && !this.ProfileName.toString().toLowerCase().startsWith("bullet_") && CombatLog_1.CombatLog.Error("Bullet", void 0, "子弹配置出错，逻辑设置.预设.子弹碰撞预设 填写的值不对", ["配置路径:", t.ToAssetPathName()])) : CombatLog_1.CombatLog.Error("Bullet", void 0, "子弹配置出错，没有配置逻辑设置.预设", ["配置路径:", t.ToAssetPathName()])
-    }
-    get ComponentName()
-    {
-        return this.u8o || (this.u8o = !0; this._8o = this.Data.只碰撞胶囊体);
-        this._8o
     }
     get HitDirectionType()
     {

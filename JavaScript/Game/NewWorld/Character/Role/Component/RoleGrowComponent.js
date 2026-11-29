@@ -29,7 +29,7 @@ let RoleGrowComponent = class RoleGrowComponent extends EntityComponent_1.Entity
     }
     OnStart()
     {
-        this.Xte = this.Entity.CheckGetComponent(227);
+        this.Xte = this.Entity.CheckGetComponent(229);
         this.ron();
         var e = this.Entity.CheckGetComponent(0);
         t = e.GetPlayerId();

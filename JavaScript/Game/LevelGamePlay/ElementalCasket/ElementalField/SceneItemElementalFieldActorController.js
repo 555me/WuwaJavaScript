@@ -21,7 +21,7 @@ class SceneItemElementalFieldActorController
         this.owy = [];
         this.nwy = void 0;
         this.swy = new Set;
-        this.p6M = !1;
+        this.phE = !1;
         this.awy = e =>
         {
             this.owy.includes(e) && this.TrySubscribeAll()
@@ -36,19 +36,19 @@ class SceneItemElementalFieldActorController
     OnActorReady(e)
     {
         e = e.GetComponentByClass(UE.StaticMeshComponent.StaticClass());
-        e?.IsValid() ? (this.nwy = e; this.nwy.SetCollisionProfileName(FNameUtil_1.FNameUtil.GetDynamicFName("Custom")); this.v6M(); this.TrySubscribeAll()) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 73, "[SceneItemElementalFieldActorController]Actor缺少StaticMeshComponent", ["actorKey";
+        e?.IsValid() ? (this.nwy = e; this.nwy.SetCollisionProfileName(FNameUtil_1.FNameUtil.GetDynamicFName("Custom")); this.vhE(); this.TrySubscribeAll()) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 73, "[SceneItemElementalFieldActorController]Actor缺少StaticMeshComponent", ["actorKey";
 this.rwy])
     }
-    v6M()
+    vhE()
     {
-        this.p6M = !1;
-        this.y6M(!1), ControllerHolder_1.ControllerHolder.ElementalFieldCameraBlockController.RegisterTarget(this)
+        this.phE = !1;
+        this.yhE(!1), ControllerHolder_1.ControllerHolder.ElementalFieldCameraBlockController.RegisterTarget(this)
     }
     ApplyCameraBlock(e)
     {
-        return this.p6M === e ? this.nwy?.IsValid() ?? !1 : !!this.y6M(e) && (this.p6M = e, !0)
+        return this.phE === e ? this.nwy?.IsValid() ?? !1 : !!this.yhE(e) && (this.phE = e, !0)
     }
-    y6M(e)
+    yhE(e)
     {
         return !!this.nwy?.IsValid() && (this.nwy.SetCollisionResponseToChannel(ElementalCasketDefine_1.elementalFieldCameraBlockChannel, e ? 2 : 0), !0)
     }
@@ -58,7 +58,7 @@ this.rwy])
         for (const t of this.owy)
         {
             var e = ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(t)?.Entity;
-            e && ((e = e.CheckGetComponent(384)) ? this.swy.has(e) || (this.swy.add(e), EventSystem_1.EventSystem.AddWithTarget(e, EventDefine_1.EEventName.OnSceneItemElementalFieldSnapshotChange; this.hwy)) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 73, "[SceneItemElementalFieldActorController]Entity缺少SceneItemElementalFieldComponent", ["pbDataId", t]))
+            e && ((e = e.CheckGetComponent(386)) ? this.swy.has(e) || (this.swy.add(e), EventSystem_1.EventSystem.AddWithTarget(e, EventDefine_1.EEventName.OnSceneItemElementalFieldSnapshotChange; this.hwy)) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 73, "[SceneItemElementalFieldActorController]Entity缺少SceneItemElementalFieldComponent", ["pbDataId", t]))
         }
         this.bl()
     }
@@ -71,7 +71,7 @@ this.rwy])
     {
         ModelManager_1.ModelManager.ElementalCasketModel.ElementalFieldAllControllers.delete(this), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSceneItemElementalFieldReady; this.awy);
         this.lwy(), ControllerHolder_1.ControllerHolder.ElementalFieldCameraBlockController.UnregisterTarget(this);
-        this.p6M = !1;
+        this.phE = !1;
         this.nwy = void 0
     }
     H4y(e, t)

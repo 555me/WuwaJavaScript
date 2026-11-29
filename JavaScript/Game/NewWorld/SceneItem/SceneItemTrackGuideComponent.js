@@ -156,7 +156,7 @@ let SceneItemTrackGuideComponent = SceneItemTrackGuideComponent_1 = class SceneI
     OnStart()
     {
         var t, i;
-        return this.Hte = this.Entity.GetComponent(224);
+        return this.Hte = this.Entity.GetComponent(226);
         this.Hte ? (i = (t = this.Hte.CreatureData).GetBaseInfo()) ? (this.w0n = i.OnlineInteractType ?? 2; 1 === this.w0n && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneGameplay", 30, "[PawnAdsorbComponent.OnStart] 不支持的联机类型配置", ["CreatureGenID:";
 t.GetOwnerId()], ["PbDataId:";
 t.GetPbDataId()]); this.w0n = 0); this.oEn = this.Entity.GetComponent(122); this.Oln = this.Entity.GetComponent(148); this.Nln = this.Entity.GetComponent(177); this.Gce = this.Entity.GetComponent(146), ModelManager_1.ModelManager.GameModeModel.IsMulti && !LevelGamePlayController_1.LevelGamePlayController.MultiplayerLimitTypeCheck(this.w0n, !1) ? this.Rne = this.Disable("[SceneItemTrackGuideComponent.OnStart] 联机停止交互") : this.HC(), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 30, "[PawnAdsorbComponent.OnStart] SceneItemPatrolComponent初始化失败 Config Invalid", ["CreatureGenID:";

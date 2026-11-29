@@ -30,7 +30,7 @@ class CharacterFlowLogic
         this.TempFlowInfoList = new Array;
         this.CurrentFlowInfo = void 0;
         this.EntityList = new Array;
-        this.ODM = void 0;
+        this.v7M = void 0;
         this.CurrentTalkItems = void 0;
         this.CurrentTalkId = 0;
         this.DynamicFlowData = void 0;
@@ -42,7 +42,7 @@ class CharacterFlowLogic
         this.ActorComp = t;
         this.HeadInfoComp = t.Entity.GetComponent(91);
         this.TempFlowInfoList = new Array;
-        this.HYo = this.ActorComp.CreatureData.GetPbDataId(), i && (this.EntityList = i.NpcIds; this.FlowInfoList = i.Flows; this.ODM = i.IsAudioOccludedByScene)
+        this.HYo = this.ActorComp.CreatureData.GetPbDataId(), i && (this.EntityList = i.NpcIds; this.FlowInfoList = i.Flows; this.v7M = i.IsAudioOccludedByScene)
     }
     get IsExecuteFlowEnd()
     {
@@ -54,7 +54,7 @@ class CharacterFlowLogic
     }
     get IsAudioOccludedByScene()
     {
-        return this.DynamicFlowData?.IsAudioOccludedByScene ?? this.ODM ?? !1
+        return this.DynamicFlowData?.IsAudioOccludedByScene ?? this.v7M ?? !1
     }
     Tick(t)
     {

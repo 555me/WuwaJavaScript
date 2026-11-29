@@ -95,9 +95,9 @@ class QuestTrackAssistant extends ControllerAssistantBase_1.ControllerAssistantB
                 fHn: r ? 1 : 2,
                 gHn: t
             });
-            void Net_1.Net.Call(25878, n; e =>
+            void Net_1.Net.Call(23776, n; e =>
             {
-                e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 28806), o?.())
+                e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 25276), o?.())
             })
         }
         else
@@ -108,9 +108,9 @@ class QuestTrackAssistant extends ControllerAssistantBase_1.ControllerAssistantB
                 fHn: r ? 1 : 2,
                 gHn: t
             });
-            Net_1.Net.Call(26774, n; e =>
+            Net_1.Net.Call(28781, n; e =>
             {
-                e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 15680), o?.()
+                e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 19202), o?.()
             })
         }
     }

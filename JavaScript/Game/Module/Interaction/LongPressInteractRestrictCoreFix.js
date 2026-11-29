@@ -18,21 +18,21 @@ class CoreFixLongPressRestriction
     {}
     Press()
     {
-        this.VXu || (this.VXu = !0; this.x4S(!1); this.dkS(!1))
+        this.VXu || (this.VXu = !0; this.xzS(!1); this.u8S(!1))
     }
     Release()
     {
-        this.VXu && (this.VXu = !1; this.x4S(!0); this.dkS(!0))
+        this.VXu && (this.VXu = !1; this.xzS(!0); this.u8S(!0))
     }
     Exit()
     {
         this.Release()
     }
-    x4S(e)
+    xzS(e)
     {
         (ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera?.LogicComponent)?.SetInputEnable(this, e)
     }
-    dkS(e)
+    u8S(e)
     {
         !e && ModelManager_1.ModelManager.InputDistributeModel?.IsActionInPress(InputMappingsDefine_1.actionMappings.组合主键) && ControllerHolder_1.ControllerHolder.InputDistributeController.InputAction(InputMappingsDefine_1.actionMappings.组合主键, !1), Global_1.Global.CharacterController?.SetActionEnable(InputMappingsDefine_1.actionMappings.组合主键, e)
     }

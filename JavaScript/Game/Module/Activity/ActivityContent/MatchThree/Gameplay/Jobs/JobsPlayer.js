@@ -8,26 +8,26 @@ class JobsPlayer
 {
     constructor()
     {
-        this.ziM = (s, t) => s.ExecutionOrder - t.ExecutionOrder;
-        this.JiM = [];
-        this.WlS = void 0;
+        this.eCM = (s, t) => s.ExecutionOrder - t.ExecutionOrder;
+        this.tCM = [];
+        this.acS = void 0;
         this.Muted = !1
     }
     BindPresenter(s)
     {
-        this.WlS = s
+        this.acS = s
     }
     async RunAsync(t)
     {
-        if (this.WlS && !this.Muted && 0 !== t.length)
+        if (this.acS && !this.Muted && 0 !== t.length)
         {
-            t.sort(this.ziM);
+            t.sort(this.eCM);
             let s = 0;
             for (; s < t.length;)
             {
                 var i = t[s].ExecutionOrder;
-                for (this.JiM.length = 0; s < t.length && t[s].ExecutionOrder === i;) this.JiM.push(t[s].ExecuteAsync(this.WlS)), s++;
-                await Promise.all(this.JiM)
+                for (this.tCM.length = 0; s < t.length && t[s].ExecutionOrder === i;) this.tCM.push(t[s].ExecuteAsync(this.acS)), s++;
+                await Promise.all(this.tCM)
             }
         }
     }

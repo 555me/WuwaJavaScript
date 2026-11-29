@@ -16,18 +16,18 @@ class InputBehaviorInputHandler
     {
         this.RCp = t;
         this.RSo = s;
-        this.wxS = new Set;
-        this.bxS = [];
-        this.PxS = new Map;
-        this.G1S = !1;
-        this.AxS = 0;
-        this.DxS = (e, t) =>
+        this.c4S = new Set;
+        this.d4S = [];
+        this.m4S = new Map;
+        this.jcS = !1;
+        this.g4S = 0;
+        this.f4S = (e, t) =>
         {
-            if (this.G1S && !t && this.UxS.has(e))
+            if (this.jcS && !t && this.C4S.has(e))
             {
-                this.wxS.delete(e);
-                this.PxS.delete(e);
-                for (let t = this.bxS.length - 1; 0 <= t; t--) this.bxS[t].Action === e && this.bxS.splice(t, 1)
+                this.c4S.delete(e);
+                this.m4S.delete(e);
+                for (let t = this.d4S.length - 1; 0 <= t; t--) this.d4S[t].Action === e && this.d4S.splice(t, 1)
             }
         };
         var n = new Set;
@@ -40,7 +40,7 @@ class InputBehaviorInputHandler
                 1 !== r.ConditionType && 2 !== r.ConditionType && 3 !== r.ConditionType || void 0 !== (r = InputBehaviorInputHandler.GetInputAction(r.InputType)) && n.add(r)
             }
         }
-        this.UxS = n
+        this.C4S = n
     }
     static GetInputAction(t)
     {
@@ -70,45 +70,45 @@ class InputBehaviorInputHandler
                 return
         }
     }
-    xxS(t)
+    p4S(t)
     {
         return !0 === ModelManager_1.ModelManager.BattleInputModel?.GetInputEnable(t) && !this.RSo.GetInputFilter().BlockAction(t)
     }
     Start()
     {
-        if (!this.G1S && 0 !== this.UxS.size)
+        if (!this.jcS && 0 !== this.C4S.size)
         {
-            for (const t of this.UxS) this.xxS(t) && InputController_1.InputController.IsKeyDown(t) && this.PxS.set(t,
+            for (const t of this.C4S) this.p4S(t) && InputController_1.InputController.IsKeyDown(t) && this.m4S.set(t,
             {
                 StartTime: this.RCp,
                 PressedInNotify: !1,
-                PressId: ++this.AxS
+                PressId: ++this.g4S
             });
-            this.RSo.AddInputObserver(this), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleInputEnableChanged; this.DxS);
-            this.G1S = !0
+            this.RSo.AddInputObserver(this), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleInputEnableChanged; this.f4S);
+            this.jcS = !0
         }
     }
     Clear()
     {
-        this.G1S && this.RSo.RemoveInputObserver(this);
+        this.jcS && this.RSo.RemoveInputObserver(this);
         this.OnObserverCleared()
     }
     OnObserverCleared()
     {
-        this.G1S && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleInputEnableChanged; this.DxS); this.G1S = !1);
-        this.wxS.clear();
-        this.bxS.length = 0;
-        this.PxS.clear()
+        this.jcS && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleInputEnableChanged; this.f4S); this.jcS = !1);
+        this.c4S.clear();
+        this.d4S.length = 0;
+        this.m4S.clear()
     }
     ConsumeInputFrame()
     {
-        for (const r of this.PxS.keys()) InputController_1.InputController.IsKeyDown(r) && this.xxS(r) || this.PxS.delete(r);
-        if (0 !== this.wxS.size || 0 !== this.bxS.length || 0 !== this.PxS.size)
+        for (const r of this.m4S.keys()) InputController_1.InputController.IsKeyDown(r) && this.p4S(r) || this.m4S.delete(r);
+        if (0 !== this.c4S.size || 0 !== this.d4S.length || 0 !== this.m4S.size)
         {
             var t, e;
             s = Time_1.Time.WorldTimeSeconds;
             n = [];
-            for ([t, e] of this.PxS) n.push(
+            for ([t, e] of this.m4S) n.push(
             {
                 Action: t,
                 HoldDuration: Math.max(0, s - e.StartTime),
@@ -116,31 +116,31 @@ class InputBehaviorInputHandler
                 PressId: e.PressId
             });
             var i = {
-                PressedActions: new Set(this.wxS),
-                ReleaseEvents: this.bxS.slice(),
+                PressedActions: new Set(this.c4S),
+                ReleaseEvents: this.d4S.slice(),
                 HoldStates: n
             };
-            return this.wxS.clear();
-            this.bxS.length = 0, i
+            return this.c4S.clear();
+            this.d4S.length = 0, i
         }
     }
     OnInputPress(t, e)
     {
-        this.UxS.has(t) && (this.wxS.add(t); this.PxS.set(t,
+        this.C4S.has(t) && (this.c4S.add(t); this.m4S.set(t,
         {
             StartTime: e,
             PressedInNotify: !0,
-            PressId: ++this.AxS
+            PressId: ++this.g4S
         }))
     }
     OnInputRelease(t, e)
     {
         var s;
-        this.UxS.has(t) && (s = Time_1.Time.WorldTimeSeconds; this.bxS.push(
+        this.C4S.has(t) && (s = Time_1.Time.WorldTimeSeconds; this.d4S.push(
         {
             Action: t,
             ElapsedSinceAnsBegin: Math.max(0, s - this.RCp)
-        }); this.PxS.delete(t))
+        }); this.m4S.delete(t))
     }
 }
 exports.InputBehaviorInputHandler = InputBehaviorInputHandler;

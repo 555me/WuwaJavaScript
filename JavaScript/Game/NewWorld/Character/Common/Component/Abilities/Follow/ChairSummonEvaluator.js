@@ -33,11 +33,11 @@ class ChairSummonEvaluator
 {
     constructor()
     {
-        this.g7M = void 0;
-        this.f7M = void 0;
-        this.C7M = void 0;
-        this.p7M = void 0;
-        this.v7M = void 0
+        this.O1E = void 0;
+        this.q1E = void 0;
+        this.F1E = void 0;
+        this.N1E = void 0;
+        this.V1E = void 0
     }
     static SetDebugDraw(e; r = 5)
     {
@@ -47,7 +47,7 @@ class ChairSummonEvaluator
     Evaluate(e, r)
     {
         cpp_1.FKuroPerfSightHelper.BeginExtTag(PERF_TAG_EVALUATE);
-        e = this.VTS(e, r);
+        e = this.UxS(e, r);
         return cpp_1.FKuroPerfSightHelper.EndExtTag(PERF_TAG_EVALUATE), e
     }
     EvaluateTickGroundCheck(e, r)
@@ -58,30 +58,30 @@ class ChairSummonEvaluator
         o = o?.GetComponent(197);
         a = e.GetComponent(1);
         i = a?.Owner;
-        return _ && o && a && i ? (i = Vector_1.Vector.Create(o.GravityUp); o = Vector_1.Vector.Create(a.ActorLocationProxy), (t = Vector_1.Vector.Create(i)).MultiplyEqual(r.SummonHeightOffset), o.SubtractionEqual(t); t = a.ActorRotationProxy.Yaw; a = this.jTS(); this.$TS(a, t, o, i, r); this.KTS(_, e, i, r, a, !1)) : "缺少玩家或椅子的组件(ActorComponent/MoveComponent)"
+        return _ && o && a && i ? (i = Vector_1.Vector.Create(o.GravityUp); o = Vector_1.Vector.Create(a.ActorLocationProxy), (t = Vector_1.Vector.Create(i)).MultiplyEqual(r.SummonHeightOffset), o.SubtractionEqual(t); t = a.ActorRotationProxy.Yaw; a = this.BxS(); this.kxS(a, t, o, i, r); this.OxS(_, e, i, r, a, !1)) : "缺少玩家或椅子的组件(ActorComponent/MoveComponent)"
     }
-    VTS(e, r)
+    UxS(e, r)
     {
         var t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity;
         o = t?.GetComponent(3);
         t = t?.GetComponent(197);
         _ = e.GetComponent(1)?.Owner;
-        return o && t && _ ? (_ = Vector_1.Vector.Create(t.GravityUp); this.HTS(e, o, _, r)) : ((t = this.jTS()).FailReason = "缺少玩家或椅子的组件(ActorComponent/MoveComponent)", t)
+        return o && t && _ ? (_ = Vector_1.Vector.Create(t.GravityUp); this.xxS(e, o, _, r)) : ((t = this.BxS()).FailReason = "缺少玩家或椅子的组件(ActorComponent/MoveComponent)", t)
     }
-    HTS(e, r, t, o)
+    xxS(e, r, t, o)
     {
         var _;
-        a = this.jTS();
+        a = this.BxS();
         i = (a.Yaw = r.ActorRotationProxy.Yaw - o.ChairFrontYawOffset, Vector_1.Vector.Create(r.ActorLocationProxy)), [n, c] = (0, SkillBehaviorMisc_1.traceGroundWithGravity)(r, i, !1);
-        return n && c ? (n = Vector_1.Vector.Create(c), (c = Vector_1.Vector.Create(t)).MultiplyEqual(r.ScaledHalfHeight), n.SubtractionEqual(c), (_ = Vector_1.Vector.Create(r.ActorLocationProxy)).SubtractionEqual(c), (c = Vector_1.Vector.Create(n)).SubtractionEqual(_), (_ = c.DotProduct(t)) > o.MaxSummonHeightUp ? a.FailReason = "落点比玩家高出过多(防坐下卡点)" : _ < -o.MaxSummonHeightDown ? a.FailReason = "落点比玩家低出过多(悬崖下/深坑)" : (c = this.fFM(r, e, i, n, t, o)) ? a.FailReason = c : (this.$TS(a, a.Yaw, n, t, o), (_ = this.KTS(r, e, t, o, a, o.CheckGroundMobility)) ? a.FailReason = _ : this.CFM(r, e, n, t, o) ? a.FailReason = "椅子占用空间被阻挡(TraceType)" : this.pFM(r, e, n, t, o) ? a.FailReason = "椅子占用空间被阻挡(ObjectType)" : this.y7M(r, e, n, t, o) ? a.FailReason = "椅子占用空间被阻挡(Profile)" : (i = Vector_1.Vector.Create(n), (c = Vector_1.Vector.Create(t)).MultiplyEqual(o.SummonHeightOffset), i.AdditionEqual(c), a.FinalLocation.Set(i.X, i.Y, i.Z); a.Success = !0))) : a.FailReason = "地检未命中地面", a
+        return n && c ? (n = Vector_1.Vector.Create(c), (c = Vector_1.Vector.Create(t)).MultiplyEqual(r.ScaledHalfHeight), n.SubtractionEqual(c), (_ = Vector_1.Vector.Create(r.ActorLocationProxy)).SubtractionEqual(c), (c = Vector_1.Vector.Create(n)).SubtractionEqual(_), (_ = c.DotProduct(t)) > o.MaxSummonHeightUp ? a.FailReason = "落点比玩家高出过多(防坐下卡点)" : _ < -o.MaxSummonHeightDown ? a.FailReason = "落点比玩家低出过多(悬崖下/深坑)" : (c = this.jZM(r, e, i, n, t, o)) ? a.FailReason = c : (this.kxS(a, a.Yaw, n, t, o), (_ = this.OxS(r, e, t, o, a, o.CheckGroundMobility)) ? a.FailReason = _ : this.$ZM(r, e, n, t, o) ? a.FailReason = "椅子占用空间被阻挡(TraceType)" : this.WZM(r, e, n, t, o) ? a.FailReason = "椅子占用空间被阻挡(ObjectType)" : this.H1E(r, e, n, t, o) ? a.FailReason = "椅子占用空间被阻挡(Profile)" : (i = Vector_1.Vector.Create(n), (c = Vector_1.Vector.Create(t)).MultiplyEqual(o.SummonHeightOffset), i.AdditionEqual(c), a.FinalLocation.Set(i.X, i.Y, i.Z); a.Success = !0))) : a.FailReason = "地检未命中地面", a
     }
-    fFM(r, t, o, _, a, i)
+    jZM(r, t, o, _, a, i)
     {
         if (!(i.MaxWaterDepth <= 0))
         {
             cpp_1.FKuroPerfSightHelper.BeginExtTag(PERF_TAG_WATER);
-            var n = this.v7M ??= new UE.TraceLineElement;
-            t = (n.WorldContextObject = GlobalData_1.GlobalData.World; n.bIsSingle = !0; n.bIgnoreSelf = !0; n.bIsProfile = !1; n.SetTraceTypeQuery(QueryTypeDefine_1.KuroTraceTypeQuery.Water); this.S7M(n), n.ActorsToIgnore.Empty(), n.ActorsToIgnore.Add(r.Actor); this.LHM(t));
+            var n = this.V1E ??= new UE.TraceLineElement;
+            t = (n.WorldContextObject = GlobalData_1.GlobalData.World; n.bIsSingle = !0; n.bIgnoreSelf = !0; n.bIsProfile = !1; n.SetTraceTypeQuery(QueryTypeDefine_1.KuroTraceTypeQuery.Water); this.j1E(n), n.ActorsToIgnore.Empty(), n.ActorsToIgnore.Add(r.Actor); this.hcE(t));
             for (const c of t) n.ActorsToIgnore.Add(c);
             var t = Vector_1.Vector.Create(a);
             r = (t.MultiplyEqual(r.ScaledHalfHeight), t.AdditionEqual(o), Vector_1.Vector.Create(a));
@@ -92,7 +92,7 @@ class ChairSummonEvaluator
         }
         Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 80, "[ChairSummonEvaluator] MaxWaterDepth 小于等于 0,跳过水深检测", ["MaxWaterDepth", i.MaxWaterDepth])
     }
-    jTS()
+    BxS()
     {
         return {
             Success: !1,
@@ -102,12 +102,12 @@ class ChairSummonEvaluator
             DownRayLines: []
         }
     }
-    XTS(e, r, t)
+    FxS(e, r, t)
     {
         r = Vector_1.Vector.Create(r);
         return r.MultiplyEqual(t.SummonHeightOffset + t.BoxCenterOffsetZ), r.AdditionEqual(e), r
     }
-    $TS(e, r, t, o, _)
+    kxS(e, r, t, o, _)
     {
         var a, i;
         r = r * Math.PI / 180;
@@ -127,12 +127,12 @@ class ChairSummonEvaluator
             h.MultiplyEqual(-s), h.AdditionEqual(C), e.DownRayLines.push([m, h])
         }
     }
-    KTS(e, r, t, o, _, a)
+    OxS(e, r, t, o, _, a)
     {
         cpp_1.FKuroPerfSightHelper.BeginExtTag(PERF_TAG_DOWN_RAY);
         var i, n;
-        c = this.g7M ??= new UE.TraceLineElement;
-        E = (c.WorldContextObject = GlobalData_1.GlobalData.World; c.bIsSingle = !0; c.bIgnoreSelf = !0; c.bIsProfile = !1; c.SetTraceTypeQuery(QueryTypeDefine_1.KuroTraceTypeQuery.Visible); this.S7M(c); this.LHM(r));
+        c = this.O1E ??= new UE.TraceLineElement;
+        E = (c.WorldContextObject = GlobalData_1.GlobalData.World; c.bIsSingle = !0; c.bIgnoreSelf = !0; c.bIsProfile = !1; c.SetTraceTypeQuery(QueryTypeDefine_1.KuroTraceTypeQuery.Visible); this.j1E(c); this.hcE(r));
         let l = Number.POSITIVE_INFINITY;
         s = Number.NEGATIVE_INFINITY;
         C = void 0;
@@ -165,11 +165,11 @@ class ChairSummonEvaluator
         }
         return void 0 === C && s - l > o.GroundFlatTolerance && (C = "向下五点射线: 地面不平整(五点高度差过大)"), c.ClearCacheData(!0), cpp_1.FKuroPerfSightHelper.EndExtTag(PERF_TAG_DOWN_RAY), C
     }
-    LHM(e)
+    hcE(e)
     {
         var r = [];
         t = e.GetComponent(1)?.Owner;
-        o = (t?.IsValid() && r.push(t); e.GetComponent(224)?.GetAllActorsInSceneInteractionLevel());
+        o = (t?.IsValid() && r.push(t); e.GetComponent(226)?.GetAllActorsInSceneInteractionLevel());
         if (o)
             for (let e = 0; e < o.Num(); e++)
             {
@@ -178,74 +178,74 @@ class ChairSummonEvaluator
             }
         return r
     }
-    CFM(e, r, t, o, _)
+    $ZM(e, r, t, o, _)
     {
         if (!_.EnableBlockTraceCheck) return !1;
         cpp_1.FKuroPerfSightHelper.BeginExtTag(PERF_TAG_BLOCK_TRACE);
-        var a = this.p7M ??= new UE.TraceBoxElement;
+        var a = this.N1E ??= new UE.TraceBoxElement;
         a.WorldContextObject = GlobalData_1.GlobalData.World;
         a.bIsSingle = !0;
         a.bIgnoreSelf = !0;
         a.bIsProfile = !1;
         a.bTraceComplex = !1;
         a.SetTraceTypeQuery(_.BlockCheckTraceType);
-        this.S7M(a);
+        this.j1E(a);
         try
         {
-            return this.vFM(a, e, r, t, o, _);
-            this.yFM(a, e.Actor, r, TRACE_KEY_BLOCK_TRACE_BOX)
+            return this.KZM(a, e, r, t, o, _);
+            this.QZM(a, e.Actor, r, TRACE_KEY_BLOCK_TRACE_BOX)
         }
         finally
         {
             a.ClearCacheData(!0), cpp_1.FKuroPerfSightHelper.EndExtTag(PERF_TAG_BLOCK_TRACE)
         }
     }
-    pFM(e, r, t, o, _)
+    WZM(e, r, t, o, _)
     {
         if (!_.EnableBlockObjectCheck) return !1;
         if (0 === _.BlockCheckObjectTypes.length) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 80, "[ChairSummonEvaluator] 已开启ObjectType检测,但BlockCheckObjectTypes为空"), !1;
         cpp_1.FKuroPerfSightHelper.BeginExtTag(PERF_TAG_BLOCK_OBJECT);
-        var a = this.f7M ??= new UE.TraceBoxElement;
+        var a = this.q1E ??= new UE.TraceBoxElement;
         i = (a.WorldContextObject = GlobalData_1.GlobalData.World; a.bIsSingle = !0; a.bIgnoreSelf = !0; a.bIsProfile = !1; a.bTraceComplex = !1, UE.NewArray(UE.BuiltinByte));
         for (const n of _.BlockCheckObjectTypes) i.Add(n);
         a.SetObjectTypesQuery((0, puerts_1.$ref)(i));
-        this.S7M(a);
+        this.j1E(a);
         try
         {
-            return this.vFM(a, e, r, t, o, _);
-            this.yFM(a, e.Actor, r, TRACE_KEY_BLOCK_OBJECT_BOX)
+            return this.KZM(a, e, r, t, o, _);
+            this.QZM(a, e.Actor, r, TRACE_KEY_BLOCK_OBJECT_BOX)
         }
         finally
         {
             a.ClearCacheData(!0), cpp_1.FKuroPerfSightHelper.EndExtTag(PERF_TAG_BLOCK_OBJECT)
         }
     }
-    y7M(e, r, t, o, _)
+    H1E(e, r, t, o, _)
     {
         if (!_.EnableBlockProfileCheck) return !1;
         cpp_1.FKuroPerfSightHelper.BeginExtTag(PERF_TAG_BLOCK_PROFILE);
-        var a = this.C7M ??= new UE.TraceBoxElement;
+        var a = this.F1E ??= new UE.TraceBoxElement;
         a.WorldContextObject = GlobalData_1.GlobalData.World;
         a.bIsSingle = !0;
         a.bIgnoreSelf = !0;
         a.bIsProfile = !0;
         a.ProfileName = _.BlockCheckProfileName;
         a.bTraceComplex = !1;
-        this.S7M(a);
+        this.j1E(a);
         try
         {
-            return this.vFM(a, e, r, t, o, _);
-            this.yFM(a, e.Actor, r, TRACE_KEY_BLOCK_PROFILE_BOX)
+            return this.KZM(a, e, r, t, o, _);
+            this.QZM(a, e.Actor, r, TRACE_KEY_BLOCK_PROFILE_BOX)
         }
         finally
         {
             a.ClearCacheData(!0), cpp_1.FKuroPerfSightHelper.EndExtTag(PERF_TAG_BLOCK_PROFILE)
         }
     }
-    vFM(e, r, t, o, _, a)
+    KZM(e, r, t, o, _, a)
     {
-        o = this.XTS(o, _, a), e.ActorsToIgnore.Empty(), e.ActorsToIgnore.Add(r.Actor);
-        t = this.LHM(t);
+        o = this.FxS(o, _, a), e.ActorsToIgnore.Empty(), e.ActorsToIgnore.Add(r.Actor);
+        t = this.hcE(t);
         for (const i of t) e.ActorsToIgnore.Add(i);
         e.HalfSizeX = a.BoxHalfSizeX;
         e.HalfSizeY = a.BoxHalfSizeY;
@@ -256,13 +256,13 @@ class ChairSummonEvaluator
         t = r.ActorRotationProxy.Yaw - a.ChairFrontYawOffset;
         TraceElementCommon_1.TraceElementCommon.SetBoxOrientation(e, Rotator_1.Rotator.Create(0, t, 0))
     }
-    yFM(e, r, t, o)
+    QZM(e, r, t, o)
     {
         var _ = TraceElementCommon_1.TraceElementCommon.BoxTrace(e, o);
         a = e.HitResult;
         if (!_ || !a?.bBlockingHit) return !1;
         var i = a.GetHitCount();
-        n = this.LHM(t);
+        n = this.hcE(t);
         let c = !1;
         for (let e = 0; e < i;
             ++e)
@@ -271,12 +271,12 @@ class ChairSummonEvaluator
             if (E && E !== r && !n.includes(E))
             {
                 if (c = !0, !ChairSummonEvaluator.DebugDraw) break;
-                this.M7M(o, a, e)
+                this.$1E(o, a, e)
             }
         }
         return c
     }
-    M7M(e, r, t)
+    $1E(e, r, t)
     {
         var o = r.Actors.Get(t);
         _ = r.Components.Get(t);
@@ -311,29 +311,29 @@ _.GetName()], ["HitItem", a], ["CollisionEnabled", r.CollisionEnabled], ["Collis
     }
     StopDebugDraw()
     {
-        this.v7M?.SetDrawDebugTrace(0);
-        this.g7M?.SetDrawDebugTrace(0);
-        this.p7M?.SetDrawDebugTrace(0);
-        this.f7M?.SetDrawDebugTrace(0);
-        this.C7M?.SetDrawDebugTrace(0)
+        this.V1E?.SetDrawDebugTrace(0);
+        this.O1E?.SetDrawDebugTrace(0);
+        this.N1E?.SetDrawDebugTrace(0);
+        this.q1E?.SetDrawDebugTrace(0);
+        this.F1E?.SetDrawDebugTrace(0)
     }
-    S7M(e)
+    j1E(e)
     {
         ChairSummonEvaluator.DebugDraw ? ChairSummonEvaluator.DebugDrawDuration < 0 ? e.SetDrawDebugTrace(3) : (e.DrawTime = ChairSummonEvaluator.DebugDrawDuration; e.SetDrawDebugTrace(2)) : e.SetDrawDebugTrace(0)
     }
     Dispose()
     {
         this.StopDebugDraw();
-        this.v7M?.Dispose();
-        this.v7M = void 0;
-        this.g7M?.Dispose();
-        this.g7M = void 0;
-        this.p7M?.Dispose();
-        this.p7M = void 0;
-        this.f7M?.Dispose();
-        this.f7M = void 0;
-        this.C7M?.Dispose();
-        this.C7M = void 0
+        this.V1E?.Dispose();
+        this.V1E = void 0;
+        this.O1E?.Dispose();
+        this.O1E = void 0;
+        this.N1E?.Dispose();
+        this.N1E = void 0;
+        this.q1E?.Dispose();
+        this.q1E = void 0;
+        this.F1E?.Dispose();
+        this.F1E = void 0
     }
 }(exports.ChairSummonEvaluator = ChairSummonEvaluator).DebugDraw = !1;
 ChairSummonEvaluator.DebugDrawDuration = 0;

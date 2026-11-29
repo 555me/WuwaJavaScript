@@ -21,10 +21,10 @@ class FixCheckResultItemTool
 {
     constructor(e, t, r, s)
     {
-        this.KgS = e;
-        this.rfS = t;
-        this.QgS = r;
-        this.afS = s;
+        this.UvS = e;
+        this.HvS = t;
+        this.xvS = r;
+        this.KvS = s;
         this.Definition = {
             Name: "fix_check_result_item",
             Description: "执行当前 Scheme 检查项提供的精确修复，可能同时改动多个对象；CheckResultId 必须来自 get_object_check_result_by_uid",
@@ -63,7 +63,7 @@ class FixCheckResultItemTool
     {
         var r = String(e.Uid ?? "");
         const s = String(e.CheckResultId ?? "");
-        var i = this.afS(r);
+        var i = this.KvS(r);
         if (!i) return {
             Success: !1,
             Error:
@@ -104,7 +104,7 @@ class FixCheckResultItemTool
         u = [];
         for ([a, n] of c)
         {
-            var d = this.FWM(o, a, n);
+            var d = this.ZgE(o, a, n);
             if (!d.Success) return d;
             u.push(d.Applied)
         }
@@ -134,7 +134,7 @@ class FixCheckResultItemTool
         {
             u.forEach(e =>
             {
-                _.push(this.rfS.CreateSnapshot(e.Uid, "fix_check_result_item:" + s))
+                _.push(this.HvS.CreateSnapshot(e.Uid, "fix_check_result_item:" + s))
             })
         }
         catch (e)
@@ -153,12 +153,12 @@ class FixCheckResultItemTool
         {
             u.forEach(e =>
             {
-                this.rfS.SaveObject(e.Data, e.Uid)
+                this.HvS.SaveObject(e.Data, e.Uid)
             });
             var l = u.map(e => (
             {
                 Uid: e.Uid,
-                Validation: (0, AiToolUtils_1.validateObjectAfterChange)(e.Uid; this.KgS; this.QgS)
+                Validation: (0, AiToolUtils_1.validateObjectAfterChange)(e.Uid; this.UvS; this.xvS)
             }));
             return {
                 Success: !0,
@@ -188,7 +188,7 @@ class FixCheckResultItemTool
         {
             return [..._].reverse().forEach(e =>
             {
-                this.rfS.RestoreSnapshot(e)
+                this.HvS.RestoreSnapshot(e)
             }),
             {
                 Success: !1,
@@ -200,10 +200,10 @@ class FixCheckResultItemTool
             }
         }
     }
-    FWM(i, e, o)
+    ZgE(i, e, o)
     {
-        var t = this.KgS.GetObjectData(e);
-        if (!t || !this.KgS.GetSchemeType(e)) return {
+        var t = this.UvS.GetObjectData(e);
+        if (!t || !this.UvS.GetSchemeType(e)) return {
             Success: !1,
             Error:
             {

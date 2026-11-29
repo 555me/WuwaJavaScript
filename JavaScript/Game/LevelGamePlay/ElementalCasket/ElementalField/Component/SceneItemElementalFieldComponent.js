@@ -36,7 +36,7 @@ let SceneItemElementalFieldComponent = class SceneItemElementalFieldComponent ex
         this.QJr = void 0;
         this.oIy = void 0;
         this.nIy = void 0;
-        this.RtS = !1;
+        this.XoS = !1;
         this.sIy = !1;
         this.tCy = void 0;
         this.zRy = void 0;
@@ -46,7 +46,7 @@ let SceneItemElementalFieldComponent = class SceneItemElementalFieldComponent ex
         {
             this.SyncShapeTransform()
         };
-        this.z9M = (e, t) =>
+        this.PuE = (e, t) =>
         {
             this.Entity.Id === t.Id && this.ewy()
         }
@@ -55,13 +55,13 @@ let SceneItemElementalFieldComponent = class SceneItemElementalFieldComponent ex
     {
         var t = this.Entity?.GetComponent(0);
         i = t?.GetPbEntityInitData();
-        return !!i && ((i = (0, IComponent_1.getComponent)(i.ComponentsData, "ElementalHolderComponent")?.AbilityConfig) && (this.oIy = i.Range; this.nIy = i.ElementalType; this.RtS = i.IsEnableEnvEffect ?? !1); this.sIy = t.ComponentDataMap.get("BMy")?.BMy?.tWn ?? !1, !0)
+        return !!i && ((i = (0, IComponent_1.getComponent)(i.ComponentsData, "ElementalHolderComponent")?.AbilityConfig) && (this.oIy = i.Range; this.nIy = i.ElementalType; this.XoS = i.IsEnableEnvEffect ?? !1); this.sIy = t.ComponentDataMap.get("BMy")?.BMy?.tWn ?? !1, !0)
     }
     OnStart()
     {
         if (this.QJr = this.Entity.GetComponent(1), !(this.QJr?.Owner)?.IsValid()) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 73, "[SceneItemElementalFieldComponent]实体没有Owner Actor"), !1;
         this.JRy = {
-            GetIgnoreActors: () => this.Entity.CheckGetComponent(224)?.GetAllActorsInSceneInteractionLevel(),
+            GetIgnoreActors: () => this.Entity.CheckGetComponent(226)?.GetAllActorsInSceneInteractionLevel(),
             GetBaseActorComponent: () => this.QJr,
             GetShapeConfig: () => this.oIy
         }, EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnEntitySelfDirectionUpdate; this.ZRy);
@@ -105,11 +105,11 @@ let SceneItemElementalFieldComponent = class SceneItemElementalFieldComponent ex
     }
     UpdateFieldOpened(e)
     {
-        e !== this.sIy && (this.sIy = e, ControllerHolder_1.ControllerHolder.ElementalFieldVolumeController.MarkDirty(); this.Entity.IsInit) && (this.aIy(); this.LtS())
+        e !== this.sIy && (this.sIy = e, ControllerHolder_1.ControllerHolder.ElementalFieldVolumeController.MarkDirty(); this.Entity.IsInit) && (this.aIy(); this.YoS())
     }
-    LtS()
+    YoS()
     {
-        this.RtS && "Sphere" === this.oIy?.Type && (this.sIy ? ControllerHolder_1.ControllerHolder.ElementalCasketController.RegisterSceneItemFieldRenderMask(this.Entity.Id) : ControllerHolder_1.ControllerHolder.ElementalCasketController.UnregisterSceneItemFieldRenderMask(this.Entity.Id))
+        this.XoS && "Sphere" === this.oIy?.Type && (this.sIy ? ControllerHolder_1.ControllerHolder.ElementalCasketController.RegisterSceneItemFieldRenderMask(this.Entity.Id) : ControllerHolder_1.ControllerHolder.ElementalCasketController.UnregisterSceneItemFieldRenderMask(this.Entity.Id))
     }
     aIy()
     {
@@ -132,7 +132,7 @@ this.Entity.Id]));
                     e.QueryMask = ElementalCasketDefine_1.SCENE_ITEM_FIELD_QUERY_MASK, ControllerHolder_1.ControllerHolder.ElementalCasketController.RegisterField(this.Entity.Id, e), ControllerHolder_1.ControllerHolder.ElementalCasketController.SetFieldReactions(this.Entity.Id; this.twy(this.nIy)), ControllerHolder_1.ControllerHolder.ElementalCasketController.RegisterFieldNeedPlayerDetectable(this.Entity.Id);
                     this.tCy = e;
                     e = ModelManager_1.ModelManager.CreatureModel.GetEntityById(this.Entity.Id);
-                    void 0 !== e && EventSystem_1.EventSystem.AddWithTarget(e, EventDefine_1.EEventName.RemoveEntity; this.z9M)
+                    void 0 !== e && EventSystem_1.EventSystem.AddWithTarget(e, EventDefine_1.EEventName.RemoveEntity; this.PuE)
                 }
                 this.SyncShapeTransform()
             }
@@ -143,7 +143,7 @@ this.Entity.Id]));
     ewy()
     {
         var e = ModelManager_1.ModelManager.CreatureModel.GetEntityById(this.Entity.Id);
-        e = (void 0 !== e && EventSystem_1.EventSystem.HasWithTarget(e, EventDefine_1.EEventName.RemoveEntity; this.z9M) && EventSystem_1.EventSystem.RemoveWithTarget(e, EventDefine_1.EEventName.RemoveEntity; this.z9M), ControllerHolder_1.ControllerHolder.ElementalCasketController.ClearFieldReactions(this.Entity.Id), ControllerHolder_1.ControllerHolder.ElementalCasketController.UnregisterField(this.Entity.Id), ControllerHolder_1.ControllerHolder.ElementalCasketController.UnregisterFieldNeedPlayerDetectable(this.Entity.Id); this.tCy);
+        e = (void 0 !== e && EventSystem_1.EventSystem.HasWithTarget(e, EventDefine_1.EEventName.RemoveEntity; this.PuE) && EventSystem_1.EventSystem.RemoveWithTarget(e, EventDefine_1.EEventName.RemoveEntity; this.PuE), ControllerHolder_1.ControllerHolder.ElementalCasketController.ClearFieldReactions(this.Entity.Id), ControllerHolder_1.ControllerHolder.ElementalCasketController.UnregisterField(this.Entity.Id), ControllerHolder_1.ControllerHolder.ElementalCasketController.UnregisterFieldNeedPlayerDetectable(this.Entity.Id); this.tCy);
         e && (this.tCy = void 0, e.IsValid()) && e.K2_DestroyComponent(e)
     }
     SyncShapeTransform()
@@ -160,6 +160,6 @@ this.Entity.Id]));
         return this.zRy?.FillSnapshot(e)
     }
 };
-SceneItemElementalFieldComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(384)], SceneItemElementalFieldComponent);
+SceneItemElementalFieldComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(386)], SceneItemElementalFieldComponent);
 exports.SceneItemElementalFieldComponent = SceneItemElementalFieldComponent;
 //# sourceMappingURL=SceneItemElementalFieldComponent.js.map

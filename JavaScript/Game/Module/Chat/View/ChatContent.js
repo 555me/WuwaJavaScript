@@ -159,7 +159,7 @@ class ChatContent extends UiPanelBase_1.UiPanelBase
         s = this.GetItem(5);
         const r = this.GetItem(3);
         this.yOd.ContentType === Protocol_1.Aki.Protocol.p8n.DIs && (e = this.GetText(1); t = this.yOd.Content; e.SetText(t); s.SetUIActive(!0); r.SetUIActive(!1), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Chat", 5, "表情:" + this.yOd.Content, ["expressionItemActive", r?.IsUIActiveSelf()]);
-        this.yOd.ContentType === Protocol_1.Aki.Protocol.p8n.Proto_Emoji && (e = this.GetTexture(4); t = Number(this.yOd.Content), ((i = ConfigManager_1.ConfigManager.ChatConfig.GetExpressionConfig(t)) ? (i = i.ExpressionTexturePath; this.SetTextureByPath(i, e, void 0; e =>
+        this.yOd.ContentType === Protocol_1.Aki.Protocol.p8n.YFS && (e = this.GetTexture(4); t = Number(this.yOd.Content), ((i = ConfigManager_1.ConfigManager.ChatConfig.GetExpressionConfig(t)) ? (i = i.ExpressionTexturePath; this.SetTextureByPath(i, e, void 0; e =>
         {
             r.SetUIActive(e)
         }), s) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Chat", 5, "表情表找不到对应的Id", ["expressionId", t]); s.SetUIActive(!1), r)).SetUIActive(!1))

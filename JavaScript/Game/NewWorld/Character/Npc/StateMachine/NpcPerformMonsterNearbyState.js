@@ -23,7 +23,7 @@ class NpcPerformMonsterNearbyState extends NpcPerformBaseState_1.NpcPerformBaseS
     }
     CanChangeFrom(e)
     {
-        var t = this.Owner.Entity.GetComponent(209);
+        var t = this.Owner.Entity.GetComponent(211);
         return this.wtr && 1 === e && !t.IsInPlot
     }
     OnCreate(e)
@@ -33,7 +33,7 @@ class NpcPerformMonsterNearbyState extends NpcPerformBaseState_1.NpcPerformBaseS
     OnEnter(e)
     {
         this.Gtr = e;
-        e = this.Owner.Entity.GetComponent(209), e?.HasBrain && this.Owner.Entity.GetComponent(51)?.StopMove(!1);
+        e = this.Owner.Entity.GetComponent(211), e?.HasBrain && this.Owner.Entity.GetComponent(51)?.StopMove(!1);
         e = e?.GetMontagePath(this.Btr);
         this.PlayMontage(
         {

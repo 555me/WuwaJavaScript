@@ -31,21 +31,21 @@ class SpecialSkillMorphBase extends SpecialSkillBase_1.SpecialSkillBase
         this.GlideStateListener = void 0;
         this.ForceResetTagListener = void 0;
         this.IsEnableOptimize = !0;
-        this.OnBeforeChangeRole = (t, e) =>
+        this.OnBeforeChangeRole = (e, t) =>
         {
-            this.RoleQteComp?.IsInQte || void 0 !== (t = this.ShouldResetMorphOnChangeRole(t, e)) && (this.LogResetMorph(3, ["TagId", t]); this.ResetMorph())
+            this.RoleQteComp?.IsInQte || void 0 !== (e = this.ShouldResetMorphOnChangeRole(e, t)) && (this.LogResetMorph(3, ["TagId", e]); this.ResetMorph())
         };
-        this.OnCharBeforeSkill = (t, e) =>
+        this.OnCharBeforeSkill = (e, t) =>
         {
-            this.ShouldResetMorphBeforeSkill(t) && (this.LogResetMorph(0, ["SkillId", t]); this.ResetMorph())
+            this.ShouldResetMorphBeforeSkill(e) && (this.LogResetMorph(0, ["SkillId", e]); this.ResetMorph())
         };
-        this.OnBeforeCharAction = t =>
+        this.OnBeforeCharAction = e =>
         {
-            this.MorphComp?.IsMorphing() && (this.LogResetMorph(1, ["ActionType", t]); this.ResetMorph())
+            this.MorphComp?.IsMorphing() && (this.LogResetMorph(1, ["ActionType", e]); this.ResetMorph())
         };
-        this.OnCharOnUnifiedMoveStateChanged = (t, e) =>
+        this.OnCharOnUnifiedMoveStateChanged = (e, t) =>
         {
-            this.MorphComp?.IsMorphing() && e === CharacterUnifiedStateTypes_1.ECharMoveState.NormalSki && (this.LogResetMorph(7, ["OldMoveState", t], ["NewMoveState", e]); this.ResetMorph())
+            this.MorphComp?.IsMorphing() && t === CharacterUnifiedStateTypes_1.ECharMoveState.NormalSki && (this.LogResetMorph(7, ["OldMoveState", e], ["NewMoveState", t]); this.ResetMorph())
         };
         this.OnRoleDeadEnd = () =>
         {
@@ -59,21 +59,21 @@ class SpecialSkillMorphBase extends SpecialSkillBase_1.SpecialSkillBase
         {
             this.ShouldResetMorphOnPlotMode() && (this.LogResetMorph(2); this.ResetMorph())
         };
-        this.OnCharacterMorphTypeChanged = (t, e, i) =>
+        this.OnCharacterMorphTypeChanged = (e, t, i) =>
         {
-            this.RefreshNoUpdateMeshes(e)
+            this.RefreshNoUpdateMeshes(t)
         };
-        this.OnBeforeSkillSimulateMontage = (t, e, i, s) =>
+        this.OnBeforeSkillSimulateMontage = (e, t, i, s) =>
         {
-            this.ActorComp?.IsRoleAndCtrlByMe || this.SyncRemoteSkillMontage(e)
+            this.ActorComp?.IsRoleAndCtrlByMe || this.SyncRemoteSkillMontage(t)
         };
-        this.OnGlideStateChanged = (t, e) =>
+        this.OnGlideStateChanged = (e, t) =>
         {
-            e && this.MorphComp?.IsMorphing() && this.SpecialSkillComponent.Entity.Id === ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Entity?.Id && (this.LogResetMorph(6); this.ResetMorph())
+            t && this.MorphComp?.IsMorphing() && this.SpecialSkillComponent.Entity.Id === ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Entity?.Id && (this.LogResetMorph(6); this.ResetMorph())
         };
-        this.OnForceResetTagChanged = (t, e) =>
+        this.OnForceResetTagChanged = (e, t) =>
         {
-            e && (this.LogResetMorph(8); this.ResetMorph())
+            t && (this.LogResetMorph(8); this.ResetMorph())
         }
     }
     get LogPrefix()
@@ -82,16 +82,16 @@ class SpecialSkillMorphBase extends SpecialSkillBase_1.SpecialSkillBase
     }
     OnStart()
     {
-        var t = this.SpecialSkillComponent.Entity;
-        this.ActorComp = t.GetComponent(3);
-        this.AnimComp = t.GetComponent(50);
-        this.MorphComp = t.GetComponent(323);
-        this.SkillComp = t.GetComponent(45);
-        this.MontageComp = t.GetComponent(27);
-        this.BuffComp = t.GetComponent(232);
-        this.CueComp = t.GetComponent(248);
-        this.TagComp = t.GetComponent(227);
-        this.RoleQteComp = t.GetComponent(111);
+        var e = this.SpecialSkillComponent.Entity;
+        this.ActorComp = e.GetComponent(3);
+        this.AnimComp = e.GetComponent(50);
+        this.MorphComp = e.GetComponent(325);
+        this.SkillComp = e.GetComponent(45);
+        this.MontageComp = e.GetComponent(27);
+        this.BuffComp = e.GetComponent(234);
+        this.CueComp = e.GetComponent(250);
+        this.TagComp = e.GetComponent(229);
+        this.RoleQteComp = e.GetComponent(111);
         this.RegisterMorphEvents()
     }
     OnEnd()
@@ -104,28 +104,28 @@ class SpecialSkillMorphBase extends SpecialSkillBase_1.SpecialSkillBase
     }
     OnActivate()
     {
-        var t = this.MorphComp?.GetMorphType();
-        void 0 !== t && this.RefreshNoUpdateMeshes(t)
+        var e = this.MorphComp?.GetMorphType();
+        void 0 !== e && this.RefreshNoUpdateMeshes(e)
     }
     RegisterMorphEvents()
     {
-        var t = this.SpecialSkillComponent.Entity;
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBeforeChangeRole; this.OnBeforeChangeRole), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnExecuteAfterSetPlotMode; this.OnExecuteAfterSetPlotMode), EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.CharBeforeSkillWithTarget; this.OnCharBeforeSkill), EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.OnBeforeCharActionWithTarget; this.OnBeforeCharAction), EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.CharOnUnifiedMoveStateChanged; this.OnCharOnUnifiedMoveStateChanged), EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.CharOnRoleDeadEnd; this.OnRoleDeadEnd), EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.CharOnRevive; this.OnRoleRevive), EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.OnCharacterMorphTypeChanged; this.OnCharacterMorphTypeChanged), EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.OnBeforeSkillSimulateMontage; this.OnBeforeSkillSimulateMontage);
+        var e = this.SpecialSkillComponent.Entity;
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBeforeChangeRole; this.OnBeforeChangeRole), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnExecuteAfterSetPlotMode; this.OnExecuteAfterSetPlotMode), EventSystem_1.EventSystem.AddWithTarget(e, EventDefine_1.EEventName.CharBeforeSkillWithTarget; this.OnCharBeforeSkill), EventSystem_1.EventSystem.AddWithTarget(e, EventDefine_1.EEventName.OnBeforeCharActionWithTarget; this.OnBeforeCharAction), EventSystem_1.EventSystem.AddWithTarget(e, EventDefine_1.EEventName.CharOnUnifiedMoveStateChanged; this.OnCharOnUnifiedMoveStateChanged), EventSystem_1.EventSystem.AddWithTarget(e, EventDefine_1.EEventName.CharOnRoleDeadEnd; this.OnRoleDeadEnd), EventSystem_1.EventSystem.AddWithTarget(e, EventDefine_1.EEventName.CharOnRevive; this.OnRoleRevive), EventSystem_1.EventSystem.AddWithTarget(e, EventDefine_1.EEventName.OnCharacterMorphTypeChanged; this.OnCharacterMorphTypeChanged), EventSystem_1.EventSystem.AddWithTarget(e, EventDefine_1.EEventName.OnBeforeSkillSimulateMontage; this.OnBeforeSkillSimulateMontage);
         this.GlideStateListener = this.TagComp?.ListenForTagAddOrRemove(262865373; this.OnGlideStateChanged);
         this.ForceResetTagListener = this.TagComp?.ListenForTagAddOrRemove(1037857257; this.OnForceResetTagChanged)
     }
     UnregisterMorphEvents()
     {
-        var t = this.SpecialSkillComponent.Entity;
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBeforeChangeRole; this.OnBeforeChangeRole), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnExecuteAfterSetPlotMode; this.OnExecuteAfterSetPlotMode), EventSystem_1.EventSystem.RemoveWithTarget(t, EventDefine_1.EEventName.CharBeforeSkillWithTarget; this.OnCharBeforeSkill), EventSystem_1.EventSystem.RemoveWithTarget(t, EventDefine_1.EEventName.OnBeforeCharActionWithTarget; this.OnBeforeCharAction), EventSystem_1.EventSystem.RemoveWithTarget(t, EventDefine_1.EEventName.CharOnUnifiedMoveStateChanged; this.OnCharOnUnifiedMoveStateChanged), EventSystem_1.EventSystem.RemoveWithTarget(t, EventDefine_1.EEventName.CharOnRoleDeadEnd; this.OnRoleDeadEnd), EventSystem_1.EventSystem.RemoveWithTarget(t, EventDefine_1.EEventName.CharOnRevive; this.OnRoleRevive), EventSystem_1.EventSystem.RemoveWithTarget(t, EventDefine_1.EEventName.OnCharacterMorphTypeChanged; this.OnCharacterMorphTypeChanged), EventSystem_1.EventSystem.RemoveWithTarget(t, EventDefine_1.EEventName.OnBeforeSkillSimulateMontage; this.OnBeforeSkillSimulateMontage)
+        var e = this.SpecialSkillComponent.Entity;
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBeforeChangeRole; this.OnBeforeChangeRole), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnExecuteAfterSetPlotMode; this.OnExecuteAfterSetPlotMode), EventSystem_1.EventSystem.RemoveWithTarget(e, EventDefine_1.EEventName.CharBeforeSkillWithTarget; this.OnCharBeforeSkill), EventSystem_1.EventSystem.RemoveWithTarget(e, EventDefine_1.EEventName.OnBeforeCharActionWithTarget; this.OnBeforeCharAction), EventSystem_1.EventSystem.RemoveWithTarget(e, EventDefine_1.EEventName.CharOnUnifiedMoveStateChanged; this.OnCharOnUnifiedMoveStateChanged), EventSystem_1.EventSystem.RemoveWithTarget(e, EventDefine_1.EEventName.CharOnRoleDeadEnd; this.OnRoleDeadEnd), EventSystem_1.EventSystem.RemoveWithTarget(e, EventDefine_1.EEventName.CharOnRevive; this.OnRoleRevive), EventSystem_1.EventSystem.RemoveWithTarget(e, EventDefine_1.EEventName.OnCharacterMorphTypeChanged; this.OnCharacterMorphTypeChanged), EventSystem_1.EventSystem.RemoveWithTarget(e, EventDefine_1.EEventName.OnBeforeSkillSimulateMontage; this.OnBeforeSkillSimulateMontage)
     }
-    ResetMorph(t = !0)
+    ResetMorph(e = !0)
     {
         if (this.MorphComp?.IsMorphing())
         {
             this.OnBeforeResetMorph();
-            for (const e of SpecialSkillMorphBase.ofg(this.MorphBuffsConfigKey)) this.BuffComp?.HasBuff(e) && this.BuffComp.RemoveBuff(e, -1; this.LogPrefix + ".ResetMorph");
-            if (t)
+            for (const t of SpecialSkillMorphBase.ofg(this.MorphBuffsConfigKey)) this.BuffComp?.HasBuff(t) && this.BuffComp.RemoveBuff(t, -1; this.LogPrefix + ".ResetMorph");
+            if (e)
                 for (const i of SpecialSkillMorphBase.nfg(this.MorphCueIdConfigKey)) 0 < i && this.CueComp?.AddCue(i,
                 {
                     Instant: !0
@@ -134,39 +134,39 @@ class SpecialSkillMorphBase extends SpecialSkillBase_1.SpecialSkillBase
     }
     OnBeforeResetMorph()
     {}
-    RefreshNoUpdateMeshes(t)
+    RefreshNoUpdateMeshes(e)
     {
         if (this.IsEnableOptimize)
         {
-            var e = this.ActorComp?.Actor;
-            if (e && this.AnimComp)
+            var t = this.ActorComp?.Actor;
+            if (t && this.AnimComp)
             {
                 SpecialSkillMorphBase.eNu.clear();
                 var i = [];
                 s = this.MorphComp?.GetMorphDataMap();
                 if (s)
-                    for (const n of s.keys())
-                        if (n !== t)
+                    for (const r of s.keys())
+                        if (r !== e)
                         {
-                            var h = this.GetSubMeshConfigKey(n);
+                            var h = this.GetSubMeshConfigKey(r);
                             for (const l of SpecialSkillMorphBase.nng(h)) i.includes(l) || i.push(l)
                         } if (0 < i.length)
                 {
-                    var r = e.K2_GetComponentsByClass(UE.SkeletalMeshComponent.StaticClass());
-                    for (let t = 0; t < r.Num(); t++)
+                    var a = t.K2_GetComponentsByClass(UE.SkeletalMeshComponent.StaticClass());
+                    for (let e = 0; e < a.Num(); e++)
                     {
-                        var a = r.Get(t);
-                        o = a.GetName();
-                        i.includes(o) && SpecialSkillMorphBase.eNu.add(a)
+                        var o = a.Get(e);
+                        n = o.GetName();
+                        i.includes(n) && SpecialSkillMorphBase.eNu.add(o)
                     }
                 }
                 this.AnimComp.SetNoUpdateMeshes(SpecialSkillMorphBase.eNu), SpecialSkillMorphBase.eNu.clear()
             }
         }
     }
-    LogResetMorph(t, ...e)
+    LogResetMorph(e, ...t)
     {
-        CombatLog_1.CombatLog.Info("Skill"; this.SpecialSkillComponent.Entity, "还原形态", ["Reason", t], ...e)
+        CombatLog_1.CombatLog.Info("Skill"; this.SpecialSkillComponent.Entity, "还原形态", ["Reason", e], ...t)
     }
     ShouldResetMorphBeforeSkill(t)
     {
@@ -177,33 +177,33 @@ class SpecialSkillMorphBase extends SpecialSkillBase_1.SpecialSkillBase
         SpecialSkillMorphBase.Jog(t; this.ResetMorphSkillsConfigKey, SpecialSkillMorphBase.Zog) ? i = !0 : SpecialSkillMorphBase.Jog(t; this.NotResetMorphSkillsConfigKey, SpecialSkillMorphBase.tng) || e.GroupId !== BaseSkillComponent_1.SKILL_GROUP_MAIN ? i = !1 : this.SkillComp.HasSkillGenre(t, 10) && (i = !0);
         var s = Boolean(this.MorphComp?.IsMorphing()) && !i;
         h = this.SkillComp.GetSkill(t);
-        this.SkillComp.Entity;
+        a = this.SkillComp.Entity;
         if (h && 0 < e.MontagePaths.Num())
         {
-            var r = e.MontagePaths;
-            for (let t = 0; t < r.Num();
-                ++t)
+            var o = e.MontagePaths;
+            for (let e = 0; e < o.Num();
+                ++e)
             {
-                var a = r.Get(t);
-                o = h.GetMontageByIndex(t);
-                n = s ? this.MorphComp?.GetMontageByName(a) : this.MontageComp?.GetMontageByName(a, !1);
-                o && n && o !== n || !o && n ? h.SetMontageByIndex(t, n) : o && !n && s && (i = !0; o = this.MontageComp?.GetMontageByName(a, !1)) && h.SetMontageByIndex(t, o)
+                var n = o.Get(e);
+                r = h.GetMontageByIndex(e);
+                l = s ? this.MorphComp?.GetMontageByName(n) : this.MontageComp?.GetMontageByName(n, !1);
+                r && l && r !== l ? (h.SetMontageByIndex(e, l), a && CombatLog_1.CombatLog.Debug("Skill", a; this.LogPrefix + "替换技能动画", ["SkillId", t], ["MontageName", n], ["LoadedMontage", r], ["NeedMontage", l])) : !r && l ? (h.SetMontageByIndex(e, l), a && CombatLog_1.CombatLog.Debug("Skill", a; this.LogPrefix + "填充技能动画", ["SkillId", t], ["MontageName", n], ["LoadedMontage", r], ["NeedMontage", l])) : r && !l && (s ? (a && CombatLog_1.CombatLog.Debug("Skill", a; this.LogPrefix + "变身状态下不存在技能动画", ["SkillId", t], ["MontageName", n], ["LoadedMontage", r]); i = !0, (l = this.MontageComp?.GetMontageByName(n, !1)) && h.SetMontageByIndex(e, l)) : a && CombatLog_1.CombatLog.Debug("Skill", a; this.LogPrefix + "加载的技能动画有异常", ["SkillId", t], ["MontageName", n], ["LoadedMontage", r]))
             }
         }
         return i
     }
-    ShouldResetMorphOnChangeRole(t, e)
+    ShouldResetMorphOnChangeRole(e, t)
     {
-        if (t.Entity?.Id === this.SpecialSkillComponent.Entity.Id && this.MorphComp?.IsMorphing())
+        if (e.Entity?.Id === this.SpecialSkillComponent.Entity.Id && this.MorphComp?.IsMorphing())
         {
-            t = e?.Entity?.GetComponent(194)?.PositionState;
-            if (t !== CharacterUnifiedStateTypes_1.ECharPositionState.Ground)
+            e = t?.Entity?.GetComponent(194)?.PositionState;
+            if (e !== CharacterUnifiedStateTypes_1.ECharPositionState.Ground)
             {
-                t = SpecialSkillMorphBase.sfg(SpecialSkillMorphBase.ong; this.ChangeRoleResetMorphTagsConfigKey);
-                if (0 < t.length)
+                e = SpecialSkillMorphBase.sfg(SpecialSkillMorphBase.ong; this.ChangeRoleResetMorphTagsConfigKey);
+                if (0 < e.length)
                 {
-                    var i = e?.Entity?.GetComponent(227);
-                    for (const s of t)
+                    var i = t?.Entity?.GetComponent(229);
+                    for (const s of e)
                         if (i?.HasTag(s)) return s
                 }
             }
@@ -211,64 +211,64 @@ class SpecialSkillMorphBase extends SpecialSkillBase_1.SpecialSkillBase
     }
     ShouldResetMorphOnPlotMode()
     {
-        var t;
-        e = ModelManager_1.ModelManager.PlotModel?.PlotConfig;
-        return !(!e || (t = e.PlotLevel; e = e.ShouldSwitchMainRole, !t) || "LevelC" !== t || e || (ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity)?.Entity?.Id !== this.SpecialSkillComponent.Entity.Id || !this.MorphComp?.IsMorphing())
+        var e;
+        t = ModelManager_1.ModelManager.PlotModel?.PlotConfig;
+        return !(!t || (e = t.PlotLevel; t = t.ShouldSwitchMainRole, !e) || "LevelC" !== e || t || (ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity)?.Entity?.Id !== this.SpecialSkillComponent.Entity.Id || !this.MorphComp?.IsMorphing())
     }
     SyncRemoteSkillMontage(t)
     {
-        var e = this.SkillComp?.GetSkill(t);
-        t = e?.SkillInfo;
-        if (e && t)
+        var i = this.SkillComp?.GetSkill(t);
+        e = i?.SkillInfo;
+        if (i && e)
         {
-            var i = this.MorphComp?.IsMorphing() ?? !1;
-            if (0 < t.MontagePaths.Num())
+            var s = this.MorphComp?.IsMorphing() ?? !1;
+            if (0 < e.MontagePaths.Num())
             {
-                var s = t.MontagePaths;
-                for (let t = 0; t < s.Num();
-                    ++t)
+                var h = e.MontagePaths;
+                for (let e = 0; e < h.Num();
+                    ++e)
                 {
-                    var h = s.Get(t);
-                    r = e.GetMontageByIndex(t);
-                    h = i ? this.MorphComp?.GetMontageByName(h) : this.MontageComp?.GetMontageByName(h, !1);
-                    (r && h && r !== h || !r && h) && (e.SetMontageByIndex(t, h); this.SkillComp?.Entity)
+                    var a = h.Get(e);
+                    o = i.GetMontageByIndex(e);
+                    n = s ? this.MorphComp?.GetMontageByName(a) : this.MontageComp?.GetMontageByName(a, !1);
+                    (o && n && o !== n || !o && n) && (i.SetMontageByIndex(e, n); this.SkillComp?.Entity) && CombatLog_1.CombatLog.Debug("Skill"; this.SkillComp.Entity; this.LogPrefix + "远端角色替换技能动画", ["SkillId", t], ["MontageName", a], ["LoadedMontage", o], ["NeedMontage", n])
                 }
             }
         }
     }
-    static ing(t, e)
+    static ing(e, t)
     {
-        return e ? (t.has(e) || t.set(e, [...CommonParamById_1.configCommonParamById.GetIntArrayConfig(e) ?? []]), t.get(e)) : []
+        return t ? (e.has(t) || e.set(t, [...CommonParamById_1.configCommonParamById.GetIntArrayConfig(t) ?? []]), e.get(t)) : []
     }
-    static Jog(t, e, i)
+    static Jog(e, t, i)
     {
-        return !!e && this.ing(i, e).includes(t)
+        return !!t && this.ing(i, t).includes(e)
     }
-    static sfg(t, e)
+    static sfg(e, t)
     {
-        if (!e) return [];
-        if (!t.has(e))
+        if (!t) return [];
+        if (!e.has(t))
         {
-            var i = CommonParamById_1.configCommonParamById.GetStringArrayConfig(e);
+            var i = CommonParamById_1.configCommonParamById.GetStringArrayConfig(t);
             s = [];
             if (i)
                 for (const h of i) s.push(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(h));
-            t.set(e, s)
+            e.set(t, s)
         }
-        return t.get(e)
+        return e.get(t)
     }
-    static nng(t)
+    static nng(e)
     {
-        var e;
-        return t ? (this.sng.has(t) || (e = CommonParamById_1.configCommonParamById.GetStringArrayConfig(t); this.sng.set(t, e ? [...e] : [])); this.sng.get(t)) : []
+        var t;
+        return e ? (this.sng.has(e) || (t = CommonParamById_1.configCommonParamById.GetStringArrayConfig(e); this.sng.set(e, t ? [...t] : [])); this.sng.get(e)) : []
     }
-    static ofg(t)
+    static ofg(e)
     {
-        return t ? (this.afg.has(t) || this.afg.set(t, [...CommonParamById_1.configCommonParamById.GetLong54ArrayConfig(t) ?? []]); this.afg.get(t)) : []
+        return e ? (this.afg.has(e) || this.afg.set(e, [...CommonParamById_1.configCommonParamById.GetLong54ArrayConfig(e) ?? []]); this.afg.get(e)) : []
     }
-    static nfg(t)
+    static nfg(e)
     {
-        return t ? (this.hfg.has(t) || this.hfg.set(t, [...CommonParamById_1.configCommonParamById.GetLong54ArrayConfig(t) ?? []]); this.hfg.get(t)) : []
+        return e ? (this.hfg.has(e) || this.hfg.set(e, [...CommonParamById_1.configCommonParamById.GetLong54ArrayConfig(e) ?? []]); this.hfg.get(e)) : []
     }
 }(exports.SpecialSkillMorphBase = SpecialSkillMorphBase).Zog = new Map;
 SpecialSkillMorphBase.tng = new Map;

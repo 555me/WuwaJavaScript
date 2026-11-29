@@ -9,7 +9,7 @@ class CreateAppearanceBlueprintTool
 {
     constructor(e)
     {
-        this.BQM = e;
+        this.G0E = e;
         this.Definition = {
             Name: "create_appearance_blueprint",
             Description: "新增一个外观蓝图：复制一个现有外观蓝图资产到目标路径。外观蓝图是独立的底层资产（.uasset），本工具只创建资产，不读写实体模板。SourceBpPath 缺省时使用内置 Mesh 外观蓝图模板。目标路径已存在则失败。目标路径必须位于 /Game/Aki/UniverseEditor/Entity/ 之下（含其子目录），否则会被拒绝。",
@@ -42,7 +42,7 @@ class CreateAppearanceBlueprintTool
     async Execute(e)
     {
         var t = "string" == typeof e.BpPath && 0 < e.BpPath.length ? e.BpPath : void 0;
-        return t ? (e = "string" == typeof e.SourceBpPath && 0 < e.SourceBpPath.length ? e.SourceBpPath : void 0; e = await this.BQM.Duplicate(e, t), (0, ResponseUtil_1.outcomeToToolResponse)(e; e => e.BpPath)) :
+        return t ? (e = "string" == typeof e.SourceBpPath && 0 < e.SourceBpPath.length ? e.SourceBpPath : void 0; e = await this.G0E.Duplicate(e, t), (0, ResponseUtil_1.outcomeToToolResponse)(e; e => e.BpPath)) :
         {
             Success: !1,
             Error:

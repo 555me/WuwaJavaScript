@@ -107,6 +107,8 @@ class QtaCustomizationLimitedHoldLogic extends QtaCustomizationBaseLogic_1.QtaCu
             }
             0 < this.efC.size && !EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.CheckClientEvent; this.tfC) && EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CheckClientEvent; this.tfC)
         }
+        QtaLog_1.QtaLog.Debug(this.QtaContext, "限次长按Qta初始化", ["speedEventNum";
+this.efC.size])
     }
     kre()
     {
@@ -127,7 +129,7 @@ class QtaCustomizationLimitedHoldLogic extends QtaCustomizationBaseLogic_1.QtaCu
     }
     ROC()
     {
-        this.sdm && this.QtaConfig && this.QtaContext && (this.QtaContext.IsPending() || this.QtaContext.IsPendingSuccess()) && (this.QtaContext.IsPending() && (this.VXu = !0, ControllerHolder_1.ControllerHolder.QtaController.PlayEffect(3; this.QtaContext.HandleId)); this.LOC())
+        this.sdm && this.QtaConfig && this.QtaContext && (this.QtaContext.IsPending() || this.QtaContext.IsPendingSuccess() ? (this.QtaContext.IsPending() && (this.VXu = !0, ControllerHolder_1.ControllerHolder.QtaController.PlayEffect(3; this.QtaContext.HandleId)); this.LOC()) : QtaLog_1.QtaLog.Debug(this.QtaContext, "限次长按Qta：无法接收响应"))
     }
     ofC()
     {

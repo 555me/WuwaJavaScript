@@ -27,7 +27,7 @@ class LauncherLogUploadView extends LaunchComponentsAction_1.LaunchComponentsAct
         this.pBi = void 0;
         this.ErrorCode = void 0;
         this.AutoStartUpload = !1;
-        this.SkM = void 0;
+        this.ZQM = void 0;
         this.MBi = i =>
         {
             this.AutoStartUpload || (this.cBi = 1 === i)
@@ -56,16 +56,16 @@ class LauncherLogUploadView extends LaunchComponentsAction_1.LaunchComponentsAct
                     this.IBi()
             }
         };
-        this.MkM = (i, t) =>
+        this.eXM = (i, t) =>
         {
             var e;
-            1 === this.SBi && (this.pBi = i; 5 === this.pBi || 4 === this.pBi ? this.LBi() : this.dBi === t || 1 !== this.pBi && 2 !== this.pBi || (i = Math.floor(100 * t) + "%", (e = this.GetText(0)) && (e.SetUIActive(!0); 1 === this.pBi ? HotFixManager_1.HotFixManager.SetLocalText(e, "LogUpload_Compressing", i) : HotFixManager_1.HotFixManager.SetLocalText(e, "LogUpload_Uploading", i)); this.EkM?.SetFillAmount(t); this.dBi = t))
+            1 === this.SBi && (this.pBi = i; 5 === this.pBi || 4 === this.pBi ? this.LBi() : this.dBi === t || 1 !== this.pBi && 2 !== this.pBi || (i = Math.floor(100 * t) + "%", (e = this.GetText(0)) && (e.SetUIActive(!0); 1 === this.pBi ? HotFixManager_1.HotFixManager.SetLocalText(e, "LogUpload_Compressing", i) : HotFixManager_1.HotFixManager.SetLocalText(e, "LogUpload_Uploading", i)); this.tXM?.SetFillAmount(t); this.dBi = t))
         }
     }
-    get EkM()
+    get tXM()
     {
-        return this.SkM || (this.SkM = this.GetTexture(2));
-        this.SkM
+        return this.ZQM || (this.ZQM = this.GetTexture(2));
+        this.ZQM
     }
     Ost(i)
     {
@@ -123,9 +123,9 @@ class LauncherLogUploadView extends LaunchComponentsAction_1.LaunchComponentsAct
     IBi()
     {
         this.dBi = 0;
-        this.EkM?.SetFillAmount(0);
+        this.tXM?.SetFillAmount(0);
         this.DBi();
-        this.nZa || (this.nZa = (0, puerts_1.toManualReleaseDelegate)(this.MkM));
+        this.nZa || (this.nZa = (0, puerts_1.toManualReleaseDelegate)(this.eXM));
         var i = {
             Reason: LauncherUploadDefine_1.ELauncherLogUploadReason.Manual
         };
@@ -144,7 +144,7 @@ class LauncherLogUploadView extends LaunchComponentsAction_1.LaunchComponentsAct
     DBi()
     {
         UE.KuroTencentCOSLibrary.ClearAllProgressCallback();
-        this.nZa && ((0, puerts_1.releaseManualReleaseDelegate)(this.MkM); this.nZa = void 0)
+        this.nZa && ((0, puerts_1.releaseManualReleaseDelegate)(this.eXM); this.nZa = void 0)
     }
 }
 exports.LauncherLogUploadView = LauncherLogUploadView;

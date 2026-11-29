@@ -77,8 +77,8 @@ let ClientTriggerComponent = ClientTriggerComponent_1 = class ClientTriggerCompo
         this.GAa = void 0;
         this.DIy = void 0;
         this.OAa = void 0;
-        this.RyS = [];
-        this.LyS = !1;
+        this.TRS = [];
+        this.RRS = !1;
         this.dwl = !1;
         this.Cwl = void 0;
         this.s11 = 0;
@@ -185,8 +185,8 @@ this.HYo]), 1)))
     {
         return EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnEntityInOutRangeLocal; this.zKC) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnEntityInOutRangeLocal; this.zKC), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal; this.Q1n) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal; this.Q1n), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnActorInOutRangeLocal; this.AIy) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnActorInOutRangeLocal; this.AIy);
         this.Lo = void 0;
-        this.RyS.length = 0;
-        this.LyS = !1;
+        this.TRS.length = 0;
+        this.RRS = !1;
         this.HAa(), !0
     }
     CreateTriggerContext(t, e)
@@ -259,7 +259,7 @@ this.HYo]), 1)))
     GIy(t)
     {
         var e = t ? this.Lo?.OnTriggerEnter.OnlineDisableTip ?? !1 : this.Lo?.OnTriggerExit.OnlineDisableTip ?? !1;
-        this.Utc(e) && ((e = t ? this.Actions : this.ExitActions) ? this.wyS(e; this.CreateTriggerContext(0, t ? 1 : 2)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 32, "[ClientTriggerComponent] 没有配置触发行为"))
+        this.Utc(e) && ((e = t ? this.Actions : this.ExitActions) ? this.LRS(e; this.CreateTriggerContext(0, t ? 1 : 2)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 32, "[ClientTriggerComponent] 没有配置触发行为"))
     }
     ZKC()
     {
@@ -321,29 +321,29 @@ this.HYo]), 1)))
     }
     NAa(t)
     {
-        t?.Valid && this.Utc(this.Lo?.OnTriggerEnter.OnlineDisableTip ?? !1) && (t.Entity.GetComponent(0)?.GetCreatureDataId() ? this.Actions ? this.wyS(this.Actions; this.CreateTriggerContext(t.Id, 1)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 32, "[ClientTriggerComponent] 没有配置触发行为") : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 32, "[ClientTriggerComponent] 找不到target对应的CreatureId"))
+        t?.Valid && this.Utc(this.Lo?.OnTriggerEnter.OnlineDisableTip ?? !1) && (t.Entity.GetComponent(0)?.GetCreatureDataId() ? this.Actions ? this.LRS(this.Actions; this.CreateTriggerContext(t.Id, 1)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 32, "[ClientTriggerComponent] 没有配置触发行为") : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 32, "[ClientTriggerComponent] 找不到target对应的CreatureId"))
     }
     FAa(t)
     {
-        t?.Valid && this.Utc(this.Lo?.OnTriggerExit.OnlineDisableTip ?? !1) && (t.Entity.GetComponent(0)?.GetCreatureDataId() ? this.ExitActions ? this.wyS(this.ExitActions; this.CreateTriggerContext(t.Id, 2)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 7, "[ClientTriggerComponent] 没有配置触发行为") : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 32, "[ClientTriggerComponent] 找不到target对应的CreatureId"))
+        t?.Valid && this.Utc(this.Lo?.OnTriggerExit.OnlineDisableTip ?? !1) && (t.Entity.GetComponent(0)?.GetCreatureDataId() ? this.ExitActions ? this.LRS(this.ExitActions; this.CreateTriggerContext(t.Id, 2)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 7, "[ClientTriggerComponent] 没有配置触发行为") : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 32, "[ClientTriggerComponent] 找不到target对应的CreatureId"))
     }
-    wyS(t, e)
+    LRS(t, e)
     {
-        this.RyS.length >= ClientTriggerComponent_1.byS ? Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 40, "[ClientTriggerComponent] 行为组队列已满，丢弃本次待执行行为组", ["EntityConfigId";
+        this.TRS.length >= ClientTriggerComponent_1.wRS ? Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 40, "[ClientTriggerComponent] 行为组队列已满，丢弃本次待执行行为组", ["EntityConfigId";
 this.HYo], ["QueueSize";
-this.RyS.length]) : (this.RyS.push(
+this.TRS.length]) : (this.TRS.push(
         {
             Actions: t,
             Context: e
-        }); this.PyS())
+        }); this.bRS())
     }
-    PyS()
+    bRS()
     {
         var t;
-        this.LyS || (t = this.RyS.shift()) && (this.LyS = !0, LevelGeneralController_1.LevelGeneralController.ExecuteActionsNew(t.Actions, t.Context, () =>
+        this.RRS || (t = this.TRS.shift()) && (this.RRS = !0, LevelGeneralController_1.LevelGeneralController.ExecuteActionsNew(t.Actions, t.Context, () =>
         {
-            this.LyS = !1;
-            this.PyS()
+            this.RRS = !1;
+            this.bRS()
         }))
     }
     QAa()
@@ -367,7 +367,7 @@ this.RyS.length]) : (this.RyS.push(
         return LevelGamePlayController_1.LevelGamePlayController.MultiplayerLimitTypeCheck(this.EIe.GetEntityOnlineInteractType(), t)
     }
 };
-ClientTriggerComponent.byS = 64;
-ClientTriggerComponent = ClientTriggerComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(291)], ClientTriggerComponent);
+ClientTriggerComponent.wRS = 64;
+ClientTriggerComponent = ClientTriggerComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(293)], ClientTriggerComponent);
 exports.ClientTriggerComponent = ClientTriggerComponent;
 //# sourceMappingURL=ClientTriggerComponent.js.map

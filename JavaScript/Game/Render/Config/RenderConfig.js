@@ -21,7 +21,7 @@ class RenderConfig
     static GetEntityRenderPriority(e, n)
     {
         if (e) return 3;
-        this.Klr || (this.Klr = new Map([[Protocol_1.Aki.Protocol.kks.zAS, 1], [Protocol_1.Aki.Protocol.kks.sDS, 2], [Protocol_1.Aki.Protocol.kks.Proto_Monster, 4], [Protocol_1.Aki.Protocol.kks.Proto_Vision, 5], [Protocol_1.Aki.Protocol.kks.Proto_Animal, 6], [Protocol_1.Aki.Protocol.kks.Proto_SceneItem, 7], [Protocol_1.Aki.Protocol.kks.Proto_Custom, 8]]));
+        this.Klr || (this.Klr = new Map([[Protocol_1.Aki.Protocol.kks.X4S, 1], [Protocol_1.Aki.Protocol.kks.oVS, 2], [Protocol_1.Aki.Protocol.kks.Proto_Monster, 4], [Protocol_1.Aki.Protocol.kks.Proto_Vision, 5], [Protocol_1.Aki.Protocol.kks.Proto_Animal, 6], [Protocol_1.Aki.Protocol.kks.Proto_SceneItem, 7], [Protocol_1.Aki.Protocol.kks.Proto_Custom, 8]]));
         e = this.Klr.get(n);
         return e || 0
     }

@@ -47,7 +47,7 @@ class ManipulateCursorHandle extends HudUnitHandleBase_1.HudUnitHandleBase
             this.X9e = t;
             this.dri = this.X9e.Entity.GetComponent(1);
             this.Cri = this.X9e.Entity.GetComponent(74);
-            this.fri = t.Entity.GetComponent(227);
+            this.fri = t.Entity.GetComponent(229);
             this.Eri();
             for (const s of this.pri)
             {
@@ -95,7 +95,7 @@ class ManipulateCursorHandle extends HudUnitHandleBase_1.HudUnitHandleBase
     {
         if (this.InitCursorAxis(); this.X9e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity; this.X9e?.Valid)
         {
-            this.fri = this.X9e.Entity.GetComponent(227);
+            this.fri = this.X9e.Entity.GetComponent(229);
             this.dri = this.X9e.Entity.GetComponent(1);
             this.Cri = this.X9e.Entity.GetComponent(74);
             this.gri = CameraController_1.CameraController.MainModel.FightCamera.GetComponent(5);
@@ -154,7 +154,7 @@ class ManipulateCursorHandle extends HudUnitHandleBase_1.HudUnitHandleBase
     foi(t)
     {
         this.lri = t;
-        this._ri = t.GetComponent(1), (0, RegisterComponent_1.isComponentInstance)(this._ri, 224) && (this.cri = SceneInteractionManager_1.SceneInteractionManager.Get().GetMainCollisionActor(this._ri.GetSceneInteractionLevelHandleId()); this.cri?.IsValid()) || (this.cri = this._ri.Owner);
+        this._ri = t.GetComponent(1), (0, RegisterComponent_1.isComponentInstance)(this._ri, 226) && (this.cri = SceneInteractionManager_1.SceneInteractionManager.Get().GetMainCollisionActor(this._ri.GetSceneInteractionLevelHandleId()); this.cri?.IsValid()) || (this.cri = this._ri.Owner);
         this.yri(1);
         this.hri ? this.hri.InAsyncLoading() || (this.bl(); this.Lri(); this.Rri(); this.H7l()) : this.Uri()
     }

@@ -1,4 +1,14 @@
 "use strict";
+var __decorate = this && this.__decorate || function (e, t, r, a)
+{
+    var s;
+    i = arguments.length;
+    o = i < 3 ? t : null === a ? a = Object.getOwnPropertyDescriptor(t, r) : a;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) o = Reflect.decorate(e, t, r, a);
+    else
+        for (var n = e.length - 1; 0 <= n; n--)(s = e[n]) && (o = (i < 3 ? s(o) : 3 < i ? s(t, r, o) : s(t, r)) || o);
+    return 3 < i && o && Object.defineProperty(t, r, o), o
+};
 Object.defineProperty(exports, "__esModule",
 {
     value: !0
@@ -43,6 +53,10 @@ class TrapDefenseBdSumBdDescPanel extends UiPanelBase_1.UiPanelBase
     {
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIText], [3, UE.UIText], [4, UE.UIItem], [5, UE.UILayoutBase], [6, UE.UIItem]]
     }
+    EditorShowActorLabel()
+    {
+        GlobalData_1.GlobalData.IsPlayInEditor && this.BdData && this.RootItem?.GetOwner()?.SetActorLabel(this.BdData.GetShowActorLabelStr())
+    }
     async OnBeforeStartAsync()
     {
         await super.OnBeforeStartAsync();
@@ -58,7 +72,9 @@ class TrapDefenseBdSumBdDescPanel extends UiPanelBase_1.UiPanelBase
     {}
     UpdateData(e)
     {
-        var t = !(this.BdData = e).IsUnlockInTheUi();
+        this.BdData = e;
+        this.EditorShowActorLabel();
+        var t = !e.IsUnlockInTheUi();
         this.GetItem(1)?.SetUIActive(t);
         this.GetItem(0)?.SetUIActive(!t), t || (this.GetText(2)?.ShowTextNew(e.Config.Name); this.GetText(3)?.ShowTextNew(e.Config.Desc); this.UpdateGoldQualityBuffShow())
     }
@@ -73,5 +89,6 @@ class TrapDefenseBdSumBdDescPanel extends UiPanelBase_1.UiPanelBase
         return !!ModelManager_1.ModelManager.TrapDefenseModel?.ViewModelBdSum.IsInstance && e.GetCurActiveQualityPool() === t
     }
 }
+__decorate([Macro_1.MethodPruner], TrapDefenseBdSumBdDescPanel.prototype, "EditorShowActorLabel", null);
 exports.TrapDefenseBdSumBdDescPanel = TrapDefenseBdSumBdDescPanel;
 //# sourceMappingURL=TrapDefenseBdSumBdDescPanel.js.map

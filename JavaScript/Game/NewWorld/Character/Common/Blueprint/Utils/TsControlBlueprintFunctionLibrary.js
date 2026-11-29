@@ -8,8 +8,10 @@ Info_1 = require("../../../../../../Core/Common/Info");
 Log_1 = require("../../../../../../Core/Common/Log");
 EntitySystem_1 = require("../../../../../../Core/Entity/EntitySystem");
 Vector_1 = require("../../../../../../Core/Utils/Math/Vector");
+ModelManager_1 = require("../../../../..//Manager/ModelManager");
 Global_1 = require("../../../../../Global");
 ControllerHolder_1 = require("../../../../../Manager/ControllerHolder");
+CharacterUtils_1 = require("../../../../../NewWorld/Character/CharacterUtils");
 tmpVector2D = new UE.Vector2D;
 tmpVector = Vector_1.Vector.Create();
 class TsControlBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
@@ -51,9 +53,9 @@ class TsControlBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
         tmpVector2D.X = tmpVector.X;
         tmpVector2D.Y = tmpVector.Y, tmpVector2D
     }
-    static PlayKuroForceFeedback(t, e, r, o, c)
+    static PlayKuroForceFeedback(t, e, r, o, i)
     {
-        Info_1.Info.IsInGamepad() && Global_1.Global.CharacterController && ControllerHolder_1.ControllerHolder.GamepadController.PlayKuroForceFeedback(t, e, r, o, c)
+        Info_1.Info.IsInGamepad() && Global_1.Global.CharacterController && ControllerHolder_1.ControllerHolder.GamepadController.PlayKuroForceFeedback(t, e, r, o, i)
     }
     static StopKuroForceFeedback(t, e)
     {
@@ -75,6 +77,24 @@ t.GetComponent(3)?.Actor?.GetName()])
         var r = EntitySystem_1.EntitySystem.GetComponent(t, 71);
         t = EntitySystem_1.EntitySystem.GetComponent(t, 3);
         r && (r.SetBpInputComp(e), t?.Actor) && (e.OwnerActor = t.Actor)
+    }
+    static LoadAiConfigs(t, e)
+    {
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 54);
+        t && t.LoadAiConfigs(e)
+    }
+    static SetEntityPossessedByAi(t, e)
+    {
+        t = ModelManager_1.ModelManager.CreatureModel?.GetEntityById(t);
+        t && CharacterUtils_1.CharacterUtils.SetEntityPossessedByAi(t, e)
+    }
+    static SetEntityPossessedByPlayer(t)
+    {
+        var e = EntitySystem_1.EntitySystem.GetComponent(t, 54);
+        r = EntitySystem_1.EntitySystem.GetComponent(t, 3);
+        o = EntitySystem_1.EntitySystem.GetComponent(t, 71);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 197);
+        r && o && t && (e?.SetAiEnableByPlayerControl(!1); e = Global_1.Global.CharacterController; r = r.Actor, e.Pawn !== r) && (r.Mesh.AddTickPrerequisiteActor(e), e.Possess(r), t.StopMove(!1, "SetEntityPossessedByPlayer"), o.Active || o.SetActive(!0))
     }
 }
 exports.default = TsControlBlueprintFunctionLibrary;

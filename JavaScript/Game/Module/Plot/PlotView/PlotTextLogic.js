@@ -139,7 +139,7 @@ class PlotTextCommonLogic
         this.lZi = AudioSystem_1.INVALID_AUDIO_EVENT_VALUE;
         this.Drc = 0;
         this.QAy = 0;
-        this.mOM = void 0;
+        this.IXM = void 0;
         this.XAy = () =>
         {
             var t;
@@ -200,7 +200,7 @@ class PlotTextCommonLogic
             this.y$t = !0;
             this.dZi?.()
         };
-        this.$qM = void 0;
+        this.jJM = void 0;
         this.fZi = void 0;
         this.PlotItem.SetUIActive(!1);
         this.LineItem.SetUIActive(!1);
@@ -403,7 +403,7 @@ class PlotTextCommonLogic
                 CallbackMask: 8,
                 CallbackHandler: (t, i) =>
                 {
-                    o !== PlotTextCommonLogic.Ybn ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "[PlotTextLogic] 废弃的音频回调", ["id", o], ["mediaName", s], ["type", t]) : 0 === t ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "[PlotTextLogic] 音频播放完毕", ["mediaName", s]); this.$2n = !0; this.lZi = AudioSystem_1.INVALID_AUDIO_EVENT_VALUE; this.YAy(), PlotTextCommonLogic.Ybn++; this.mOM?.(e)) : 3 === t && (t = i.Duration + e; this.zAy(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "[PlotTextLogic] 音频播放开始", ["mediaName", s], ["duration", t]); this.aZi(), ModelManager_1.ModelManager.PlotModel.PlotTemplate.HandleMouthAnim(this.CurrentContent); this.X2n || this.hZi())
+                    o !== PlotTextCommonLogic.Ybn ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "[PlotTextLogic] 废弃的音频回调", ["id", o], ["mediaName", s], ["type", t]) : 0 === t ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "[PlotTextLogic] 音频播放完毕", ["mediaName", s]); this.$2n = !0; this.lZi = AudioSystem_1.INVALID_AUDIO_EVENT_VALUE; this.YAy(), PlotTextCommonLogic.Ybn++; this.IXM?.(e)) : 3 === t && (t = i.Duration + e; this.zAy(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "[PlotTextLogic] 音频播放开始", ["mediaName", s], ["duration", t]); this.aZi(), ModelManager_1.ModelManager.PlotModel.PlotTemplate.HandleMouthAnim(this.CurrentContent); this.X2n || this.hZi())
                 }
             });
             this.K2n = TimerSystem_1.GameplayTimerSystem.Delay(() =>
@@ -412,7 +412,7 @@ class PlotTextCommonLogic
                 this.ClearCurPlayAudio();
                 this.PlayDelayTime = void 0;
                 this.$2n = !0;
-                this.mOM?.(0);
+                this.IXM?.(0);
                 this.hZi()
             }, MAX_LOAD_AUDIO_TIME)
         }
@@ -434,7 +434,7 @@ class PlotTextCommonLogic
                 CallbackMask: 8,
                 CallbackHandler: (t, i) =>
                 {
-                    o !== PlotTextCommonLogic.Ybn ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 27, "[PlotViewHud] 废弃的音频回调", ["id", o], ["eventName", s], ["type", t]) : 0 === t ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "[PlotTextLogic] 音频播放完毕", ["eventName", s]); this.$2n = !0; this.lZi = AudioSystem_1.INVALID_AUDIO_EVENT_VALUE; this.YAy(), PlotTextCommonLogic.Ybn++, e && this.mOM?.(0)) : 3 === t && (t = i.Duration; this.zAy(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "[PlotTextLogic] 音频播放开始", ["eventName", s], ["duration", t]); this.aZi(), !this.X2n) && e && this.hZi()
+                    o !== PlotTextCommonLogic.Ybn ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 27, "[PlotViewHud] 废弃的音频回调", ["id", o], ["eventName", s], ["type", t]) : 0 === t ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "[PlotTextLogic] 音频播放完毕", ["eventName", s]); this.$2n = !0; this.lZi = AudioSystem_1.INVALID_AUDIO_EVENT_VALUE; this.YAy(), PlotTextCommonLogic.Ybn++, e && this.IXM?.(0)) : 3 === t && (t = i.Duration; this.zAy(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "[PlotTextLogic] 音频播放开始", ["eventName", s], ["duration", t]); this.aZi(), !this.X2n) && e && this.hZi()
                 }
             }), e && (this.K2n = TimerSystem_1.GameplayTimerSystem.Delay(() =>
             {
@@ -442,7 +442,7 @@ class PlotTextCommonLogic
                 this.ClearCurPlayAudio();
                 this.PlayDelayTime = void 0;
                 this.$2n = !0;
-                this.mOM?.(0);
+                this.IXM?.(0);
                 this.hZi()
             }, MAX_LOAD_AUDIO_TIME))
         }
@@ -481,9 +481,9 @@ class PlotTextCommonLogic
             var i = this.CurrentContent.CaptionParams;
             if (this.uZi = SpeakerById_1.configSpeakerById.GetConfig(this.CurrentContent.WhoId), i && !i.StartTime) return Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "配置了字幕参数的无法播放语音", ["textId", t?.TidTalk], ["id", t?.Id], ["param", t?.CaptionParams]);
             this.$2n = !0;
-            this.mOM?.(0);
+            this.IXM?.(0);
             this.CurrentContent !== t ? void 0 : void this.hZi(i.TotalTime, i.IntervalTime);
-            this.EZi() || this.pZi() || (this.$2n = !0; this.mOM?.(0); this.CurrentContent === t && this.hZi())
+            this.EZi() || this.pZi() || (this.$2n = !0; this.IXM?.(0); this.CurrentContent === t && this.hZi())
         }
     }
     PauseSubtitle()
@@ -527,7 +527,7 @@ this.CurrentContent.TidTalk]); t = this.CurrentContent.TidTalk);
             t = ModelManager_1.ModelManager.PlotModel.PlotTextReplacer.Replace(t, i);
             this.PlotContent.SetGameRichText(!0);
             this.PlotContent.SetText(t);
-            this.$qM?.(t)
+            this.jJM?.(t)
         }
     }
     Qbn()
@@ -585,11 +585,11 @@ this.Q2n]);
     }
     SetPlotContentUpdateCallback(t)
     {
-        this.$qM = t
+        this.jJM = t
     }
     SetPlotAudioEndCallback(t)
     {
-        this.mOM = t
+        this.IXM = t
     }
     ForceSkipPlotContentAnim()
     {

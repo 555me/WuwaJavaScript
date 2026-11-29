@@ -37,45 +37,45 @@ class LauncherPackageStateLib
             const a = LauncherStorageLib_1.LauncherStorageLib.GetDeviceSaved(LauncherStorageLib_1.ELauncherStorageDeviceKey.SelectedMaxOrMinPackType, 0);
             return 1 === a || 2 === a ? a : 0
         }
-        if (!LauncherPackageStateLib.HWM(e)) return 0;
-        const a = LauncherStorageLib_1.LauncherStorageLib.GetDeviceSavedString(LauncherPackageStateLib.jWM(e));
+        if (!LauncherPackageStateLib.afE(e)) return 0;
+        const a = LauncherStorageLib_1.LauncherStorageLib.GetDeviceSavedString(LauncherPackageStateLib.hfE(e));
         var r;
         t = void 0 === a ? 0 : Number(a);
         return 1 === t || 2 === t ? t : (t = LauncherStorageLib_1.LauncherStorageLib.GetDeviceSaved(LauncherStorageLib_1.ELauncherStorageDeviceKey.ResourceQualityTier, LauncherDeviceTierLib_1.ETier.None); r = LauncherStorageLib_1.LauncherStorageLib.GetDeviceSaved(LauncherStorageLib_1.ELauncherStorageDeviceKey.SelectedMaxOrMinPackType, 0), t !== e || 1 !== r && 2 !== r ? 0 : (LauncherPackageStateLib.SetSavedPackageType(e, r), r))
     }
     static SetSavedPackageType(e, a)
     {
-        return LauncherPackageStateLib.$WM(a) ? e === LauncherDeviceTierLib_1.ETier.None ? (LauncherStorageLib_1.LauncherStorageLib.SetDeviceSaved(LauncherStorageLib_1.ELauncherStorageDeviceKey.SelectedMaxOrMinPackType, a), !0) : LauncherPackageStateLib.HWM(e) ? LauncherStorageLib_1.LauncherStorageLib.SetDeviceSavedString(LauncherPackageStateLib.jWM(e), a.toString()) : (LauncherLog_1.LauncherLog.Error("Optional package 拒绝记录非法档位包体类型", ["tier", e], ["packageType", a]), !1) : (LauncherLog_1.LauncherLog.Error("Optional package 拒绝记录非法档位包体类型", ["tier", e], ["packageType", a]), !1)
+        return LauncherPackageStateLib.lfE(a) ? e === LauncherDeviceTierLib_1.ETier.None ? (LauncherStorageLib_1.LauncherStorageLib.SetDeviceSaved(LauncherStorageLib_1.ELauncherStorageDeviceKey.SelectedMaxOrMinPackType, a), !0) : LauncherPackageStateLib.afE(e) ? LauncherStorageLib_1.LauncherStorageLib.SetDeviceSavedString(LauncherPackageStateLib.hfE(e), a.toString()) : (LauncherLog_1.LauncherLog.Error("Optional package 拒绝记录非法档位包体类型", ["tier", e], ["packageType", a]), !1) : (LauncherLog_1.LauncherLog.Error("Optional package 拒绝记录非法档位包体类型", ["tier", e], ["packageType", a]), !1)
     }
     static ClearSavedPackageTypes()
     {
-        for (const e of [LauncherDeviceTierLib_1.ETier.SD, LauncherDeviceTierLib_1.ETier.HD, LauncherDeviceTierLib_1.ETier.UHD]) LauncherStorageLib_1.LauncherStorageLib.DeleteDeviceSavedString(LauncherPackageStateLib.jWM(e));
+        for (const e of [LauncherDeviceTierLib_1.ETier.SD, LauncherDeviceTierLib_1.ETier.HD, LauncherDeviceTierLib_1.ETier.UHD]) LauncherStorageLib_1.LauncherStorageLib.DeleteDeviceSavedString(LauncherPackageStateLib.hfE(e));
         LauncherStorageLib_1.LauncherStorageLib.DeleteDeviceSaved(LauncherStorageLib_1.ELauncherStorageDeviceKey.SelectedMaxOrMinPackType)
     }
     static SetPackageType(e, a)
     {
-        return LauncherPackageStateLib.HWM(e) ? 1 !== a && 2 !== a ? (LauncherLog_1.LauncherLog.Error("Optional package 拒绝记录非法包体类型", ["packageType", a]), !1) : LauncherPackageStateLib.WWM(e, a) : (LauncherLog_1.LauncherLog.Error("Optional package 拒绝同步非法资源档位", ["tier", e]), !1)
+        return LauncherPackageStateLib.afE(e) ? 1 !== a && 2 !== a ? (LauncherLog_1.LauncherLog.Error("Optional package 拒绝记录非法包体类型", ["packageType", a]), !1) : LauncherPackageStateLib._fE(e, a) : (LauncherLog_1.LauncherLog.Error("Optional package 拒绝同步非法资源档位", ["tier", e]), !1)
     }
-    static HWM(e)
+    static afE(e)
     {
         return e === LauncherDeviceTierLib_1.ETier.SD || e === LauncherDeviceTierLib_1.ETier.HD || e === LauncherDeviceTierLib_1.ETier.UHD
     }
-    static $WM(e)
+    static lfE(e)
     {
         return 1 === e || 2 === e
     }
-    static jWM(e)
+    static hfE(e)
     {
         return "SelectedMaxOrMinPackType_" + (0, LauncherDeviceTierLib_1.TierToLabel)(e)
     }
-    static KWM()
+    static ufE()
     {
         return "" + UE.KuroLauncherLibrary.GameSavedDir() + STATE_DIRECTORY + "/" + STATE_FILE_NAME
     }
-    static WWM(a, r)
+    static _fE(a, r)
     {
         var t = "" + UE.KuroLauncherLibrary.GameSavedDir() + STATE_DIRECTORY;
-        i = LauncherPackageStateLib.KWM();
+        i = LauncherPackageStateLib.ufE();
         c = t + `/${STATE_FILE_NAME}.${UE.KismetGuidLibrary.NewGuid().ToString()}.tmp`;
         try
         {

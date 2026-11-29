@@ -18,146 +18,146 @@ class PianoGameplayModel extends ModelBase_1.ModelBase
     constructor()
     {
         super(...arguments);
-        this.PtS = void 0;
-        this.cmS = void 0;
-        this.AtS = void 0;
-        this.DtS = void 0;
-        this.UtS = ResourceSystem_1.ResourceSystem.InvalidId;
-        this.xtS = ResourceSystem_1.ResourceSystem.InvalidId;
-        this.BtS = ResourceSystem_1.ResourceSystem.InvalidId;
-        this.ktS = 0;
-        this.GtS = 0;
-        this.qtS = !1;
-        this.OtS = void 0;
-        this.FtS = void 0;
-        this.dmS = void 0;
-        this.mmS = void 0;
-        this.gmS = void 0;
-        this.fmS = void 0;
+        this.CnS = void 0;
+        this.mpS = void 0;
+        this.pnS = void 0;
+        this.vnS = void 0;
+        this.ynS = ResourceSystem_1.ResourceSystem.InvalidId;
+        this.SnS = ResourceSystem_1.ResourceSystem.InvalidId;
+        this.MnS = ResourceSystem_1.ResourceSystem.InvalidId;
+        this.EnS = 0;
+        this.InS = 0;
+        this.TnS = !1;
+        this.RnS = void 0;
+        this.LnS = void 0;
+        this.gpS = void 0;
+        this.fpS = void 0;
+        this.CpS = void 0;
+        this.ppS = void 0;
         this.BtnPianoItemList = [];
-        this.sOS = 0;
-        this.ADM = !1;
-        this.UDM = void 0;
-        this.BDM = !1
+        this.ZjS = 0;
+        this.U$M = !1;
+        this.B$M = void 0;
+        this.x$M = !1
     }
     get PianoGameplaySetting()
     {
-        return this.PtS
+        return this.CnS
     }
     get SplitScreenBpClass()
     {
-        return this.AtS
+        return this.pnS
     }
     get SplitScreenMaterial()
     {
-        return this.DtS
+        return this.vnS
     }
     get SplineComponent()
     {
-        return this.dmS
+        return this.gpS
     }
     get SplineLength()
     {
-        return this.mmS
+        return this.fpS
     }
     get PianoGameplayAlphaPositionCurve()
     {
-        return this.cmS
+        return this.mpS
     }
     get UiTextDebugFixedDuration()
     {
-        return this.UDM
+        return this.B$M
     }
     get UiTextDebugEnable()
     {
-        return this.ADM
+        return this.U$M
     }
     get UiTextDebugShowWidthHeightRatio()
     {
-        return this.BDM
+        return this.x$M
     }
     set GameplayStage(e)
     {
-        this.sOS = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("PianoGameplay", 94, "[PianoGameplayModel] 玩法阶段变化", ["stage", e.toString()]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPianoGameplayStageChanged, e)
+        this.ZjS = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("PianoGameplay", 94, "[PianoGameplayModel] 玩法阶段变化", ["stage", e.toString()]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPianoGameplayStageChanged, e)
     }
     get GameplayStage()
     {
-        return this.sOS
+        return this.ZjS
     }
     LoadPianoGameplaySetting()
     {
-        if (!this.PtS && !this.qtS)
+        if (!this.CnS && !this.TnS)
         {
-            this.qtS = !0;
-            const i = this.ktS;
+            this.TnS = !0;
+            const i = this.EnS;
             ResourceSystem_1.ResourceSystem.LoadTypeAsync("BP_PianoGameplaySetting_C", () =>
             {
-                if (i === this.ktS)
+                if (i === this.EnS)
                 {
                     let t = !1;
                     var e = ResourceSystem_1.ResourceSystem.LoadAsync(PianoGameplayDefine_1.PIANO_GAMEPLAY_SETTING_DA_PATH, UE.BP_PianoGameplaySetting_C; e =>
                     {
                         t = !0;
-                        i === this.ktS && (this.UtS = ResourceSystem_1.ResourceSystem.InvalidId; this.qtS = !1; this.PtS = e; this.cmS = this.PianoGameplaySetting?.FlowMaskAlphaPositionCurve)
+                        i === this.EnS && (this.ynS = ResourceSystem_1.ResourceSystem.InvalidId; this.TnS = !1; this.CnS = e; this.mpS = this.PianoGameplaySetting?.FlowMaskAlphaPositionCurve)
                     });
-                    t || e === ResourceSystem_1.ResourceSystem.InvalidId || (this.UtS = e)
+                    t || e === ResourceSystem_1.ResourceSystem.InvalidId || (this.ynS = e)
                 }
             })
         }
     }
-    async NtS()
+    async wnS()
     {
-        if (!this.AtS && this.PtS)
+        if (!this.pnS && this.CnS)
         {
-            if (this.OtS) return this.OtS.Promise;
+            if (this.RnS) return this.RnS.Promise;
             const i = new CustomPromise_1.CustomPromise;
-            s = (this.OtS = i; this.GtS);
+            s = (this.RnS = i; this.InS);
             let t = !1;
-            var e = ResourceSystem_1.ResourceSystem.LoadAsync(this.PtS.SplitScreenView.ToAssetPathName(), UE.Class; e =>
+            var e = ResourceSystem_1.ResourceSystem.LoadAsync(this.CnS.SplitScreenView.ToAssetPathName(), UE.Class; e =>
             {
                 t = !0;
-                s === this.GtS && (this.xtS = ResourceSystem_1.ResourceSystem.InvalidId; this.OtS = void 0; this.AtS = e);
+                s === this.InS && (this.SnS = ResourceSystem_1.ResourceSystem.InvalidId; this.RnS = void 0; this.pnS = e);
                 i.SetResult()
             });
-            return t || e === ResourceSystem_1.ResourceSystem.InvalidId || (this.xtS = e), i.Promise
+            return t || e === ResourceSystem_1.ResourceSystem.InvalidId || (this.SnS = e), i.Promise
         }
     }
-    async VtS()
+    async bnS()
     {
-        if (!this.DtS && this.PtS)
+        if (!this.vnS && this.CnS)
         {
-            if (this.FtS) return this.FtS.Promise;
+            if (this.LnS) return this.LnS.Promise;
             const i = new CustomPromise_1.CustomPromise;
-            s = (this.FtS = i; this.GtS);
+            s = (this.LnS = i; this.InS);
             let t = !1;
-            var e = ResourceSystem_1.ResourceSystem.LoadAsync(this.PtS.SplitScreenUIMaterial.ToAssetPathName(), UE.Material; e =>
+            var e = ResourceSystem_1.ResourceSystem.LoadAsync(this.CnS.SplitScreenUIMaterial.ToAssetPathName(), UE.Material; e =>
             {
                 t = !0;
-                s === this.GtS && (this.BtS = ResourceSystem_1.ResourceSystem.InvalidId; this.FtS = void 0; this.DtS = e);
+                s === this.InS && (this.MnS = ResourceSystem_1.ResourceSystem.InvalidId; this.LnS = void 0; this.vnS = e);
                 i.SetResult()
             });
-            return t || e === ResourceSystem_1.ResourceSystem.InvalidId || (this.BtS = e), i.Promise
+            return t || e === ResourceSystem_1.ResourceSystem.InvalidId || (this.MnS = e), i.Promise
         }
     }
     EnterGameplay()
     {
         var e = [];
-        return e.push(this.NtS()), e.push(this.VtS()), e
+        return e.push(this.wnS()), e.push(this.bnS()), e
     }
     ExitGameplay()
     {
-        ++this.GtS;
-        this.xtS !== ResourceSystem_1.ResourceSystem.InvalidId && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.xtS); this.xtS = ResourceSystem_1.ResourceSystem.InvalidId);
-        this.BtS !== ResourceSystem_1.ResourceSystem.InvalidId && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.BtS); this.BtS = ResourceSystem_1.ResourceSystem.InvalidId);
-        this.OtS?.SetResult();
-        this.FtS?.SetResult();
-        this.OtS = void 0;
-        this.FtS = void 0;
-        this.AtS = void 0, (this.DtS = void 0) !== this.gmS && ModelManager_1.ModelManager.GameSplineModel.ReleaseSpline(this.gmS; this.fmS);
-        this.gmS = void 0;
-        this.fmS = void 0;
-        this.dmS = void 0;
-        this.mmS = 0
+        ++this.InS;
+        this.SnS !== ResourceSystem_1.ResourceSystem.InvalidId && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.SnS); this.SnS = ResourceSystem_1.ResourceSystem.InvalidId);
+        this.MnS !== ResourceSystem_1.ResourceSystem.InvalidId && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.MnS); this.MnS = ResourceSystem_1.ResourceSystem.InvalidId);
+        this.RnS?.SetResult();
+        this.LnS?.SetResult();
+        this.RnS = void 0;
+        this.LnS = void 0;
+        this.pnS = void 0, (this.vnS = void 0) !== this.CpS && ModelManager_1.ModelManager.GameSplineModel.ReleaseSpline(this.CpS; this.ppS);
+        this.CpS = void 0;
+        this.ppS = void 0;
+        this.gpS = void 0;
+        this.fpS = 0
     }
     AddPianoQteBtnItem(e)
     {
@@ -169,28 +169,28 @@ class PianoGameplayModel extends ModelBase_1.ModelBase
     }
     OnClear()
     {
-        return ++this.ktS;
-        this.UtS !== ResourceSystem_1.ResourceSystem.InvalidId && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.UtS); this.UtS = ResourceSystem_1.ResourceSystem.InvalidId);
-        this.qtS = !1;
-        this.ExitGameplay(), (this.PtS = void 0) !== this.gmS && ModelManager_1.ModelManager.GameSplineModel.ReleaseSpline(this.gmS; this.fmS);
-        this.gmS = void 0;
-        this.fmS = void 0;
-        this.dmS = void 0;
-        this.mmS = 0, !(this.BDM = !1)
+        return ++this.EnS;
+        this.ynS !== ResourceSystem_1.ResourceSystem.InvalidId && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.ynS); this.ynS = ResourceSystem_1.ResourceSystem.InvalidId);
+        this.TnS = !1;
+        this.ExitGameplay(), (this.CnS = void 0) !== this.CpS && ModelManager_1.ModelManager.GameSplineModel.ReleaseSpline(this.CpS; this.ppS);
+        this.CpS = void 0;
+        this.ppS = void 0;
+        this.gpS = void 0;
+        this.fpS = 0, !(this.x$M = !1)
     }
     SetSplineComponent(e, t)
     {
         var i = ModelManager_1.ModelManager.GameSplineModel.LoadAndGetSplineComponent(e, t);
-        i ? (this.dmS = i; this.gmS = e; this.fmS = t; this.mmS = i.GetSplineLength()) : Log_1.Log.CheckError() && Log_1.Log.Error("PianoGameplay", 94, "[SetSplineComponent] 获取样条组件失败", ["splineId", e], ["Id", t])
+        i ? (this.gpS = i; this.CpS = e; this.ppS = t; this.fpS = i.GetSplineLength()) : Log_1.Log.CheckError() && Log_1.Log.Error("PianoGameplay", 94, "[SetSplineComponent] 获取样条组件失败", ["splineId", e], ["Id", t])
     }
     SetUiTextDebugEnable(e, t)
     {
-        this.ADM = e;
-        this.UDM = 1e3 * t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnUiTextEnableUseDebugFixedDuration, e; this.UDM)
+        this.U$M = e;
+        this.B$M = 1e3 * t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnUiTextEnableUseDebugFixedDuration, e; this.B$M)
     }
     SetUiTextDebugShowWidthHeightRatio(e)
     {
-        this.BDM = e
+        this.x$M = e
     }
 }
 exports.PianoGameplayModel = PianoGameplayModel;

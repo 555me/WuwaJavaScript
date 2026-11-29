@@ -30,18 +30,19 @@ class BulletBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     {
         return "" !== e ? e : (e = CharacterBuffIds_1.specialBulletToSkillIdMap.get(t)) ? e.toString() : ""
     }
-    static CreateBulletFromGA(t, e, r, l; a = !0; o = void 0)
+    static CreateBulletFromGA(t, e, r, l; a = !0; o = void 0; i = "")
     {
-        var i;
+        var u;
         l = BulletBlueprintFunctionLibrary.GetSpecialBulletToSkillId(e, l);
-        return "" === l ? (Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 36, "CreateBulletFromGA的SkillId为空", ["bullet", e]), -1) : (i = BulletUtil_1.BulletUtil.GetSkillContextId(t.GetEntityNoBlueprint(), Number(l)), (e = BulletController_1.BulletController.CreateBulletCustomTarget(t, e, r,
+        return "" === l ? (Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 36, "CreateBulletFromGA的SkillId为空", ["bullet", e]), -1) : (u = BulletUtil_1.BulletUtil.GetSkillContextId(t.GetEntityNoBlueprint(), Number(l)), (e = BulletController_1.BulletController.CreateBulletCustomTarget(t, e, r,
         {
             SkillId: Number(l),
-            SkillContextId: i,
+            SkillContextId: u,
             SyncType: a ? 1 : 0,
             InitTargetLocation: o,
-            BattleContext: t.GetEntityNoBlueprint()?.GetComponent(45)?.GetSkill(Number(l))?.BattleContext
-        }, i, 1)) ? e.Id : -1)
+            BattleContext: t.GetEntityNoBlueprint()?.GetComponent(45)?.GetSkill(Number(l))?.BattleContext,
+            TrackTargetSocket: i
+        }, u, 1)) ? e.Id : -1)
     }
     static GetBulletActorById(t)
     {

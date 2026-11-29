@@ -1,4 +1,14 @@
 "use strict";
+var __decorate = this && this.__decorate || function (e, t, i, s)
+{
+    var o;
+    r = arguments.length;
+    a = r < 3 ? t : null === s ? s = Object.getOwnPropertyDescriptor(t, i) : s;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) a = Reflect.decorate(e, t, i, s);
+    else
+        for (var h = e.length - 1; 0 <= h; h--)(o = e[h]) && (a = (r < 3 ? o(a) : 3 < r ? o(t, i, a) : o(t, i)) || a);
+    return 3 < r && a && Object.defineProperty(t, i, a), a
+};
 Object.defineProperty(exports, "__esModule",
 {
     value: !0
@@ -48,17 +58,17 @@ class CombatMessageBuffer
     }
     AddToQueue(e, t, i, s)
     {
-        var r, o, a;
-        t ? (r = t?.GetComponent(60)) ? e ? (o = i.J8n) ? (a = t?.GetComponent(0); this.RecordMessageTime(o; a.GetPbDataId()); a = o + this.TimelineOffset, r.AddToQueue(e, i, s, a)) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("MultiplayerCombat", 14, "[CombatMessageModel.Push]失败, messageTime非法", ["CreatureDataId";
-this.CreatureDataId], ["id", e], ["messageTime", o]), CombatMessageController_1.CombatMessageController.Process(e, t, s, i)) : Log_1.Log.CheckError() && Log_1.Log.Error("MultiplayerCombat", 14, "[CombatMessageModel.Push]失败, id非法", ["CreatureDataId";
+        var o, r, a;
+        t ? (o = t?.GetComponent(60)) ? e ? (r = i.J8n) ? (a = t?.GetComponent(0); this.RecordMessageTime(r; a.GetPbDataId()); a = r + this.TimelineOffset, o.AddToQueue(e, i, s, a)) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("MultiplayerCombat", 14, "[CombatMessageModel.Push]失败, messageTime非法", ["CreatureDataId";
+this.CreatureDataId], ["id", e], ["messageTime", r]), CombatMessageController_1.CombatMessageController.Process(e, t, s, i)) : Log_1.Log.CheckError() && Log_1.Log.Error("MultiplayerCombat", 14, "[CombatMessageModel.Push]失败, id非法", ["CreatureDataId";
 this.CreatureDataId], ["id", e]) : CombatMessageController_1.CombatMessageController.Process(e, t, s, i) : Log_1.Log.CheckError() && Log_1.Log.Error("MultiplayerCombat", 20, "[CombatMessageModel.Push]失败, entity非法", ["CreatureDataId";
 this.CreatureDataId], ["id", e])
     }
     RecordMessageTime(e, t; i = !1)
     {
         var s = Time_1.Time.NowSeconds;
-        r = ((!i || s - this.lwl > RECORD_UDP_MESSAGE_INTERNAL) && (this.yIt.Push([e, s]); this.yIt.Size >= TIME_BUFFER_SIZE && this.yIt.Pop(); this.lwl = s); this.IIt(), e + this.TimelineOffset);
-        r > this.LastNotifyExecuteTime && (this.LastNotifyExecuteTime = r);
+        o = ((!i || s - this.lwl > RECORD_UDP_MESSAGE_INTERNAL) && (this.yIt.Push([e, s]); this.yIt.Size >= TIME_BUFFER_SIZE && this.yIt.Pop(); this.lwl = s); this.IIt(), e + this.TimelineOffset);
+        o > this.LastNotifyExecuteTime && (this.LastNotifyExecuteTime = o);
         this.ReportMoveDataReceiveInfo(s - e, t, i)
     }
     IIt()
@@ -66,22 +76,22 @@ this.CreatureDataId], ["id", e])
         if (0 !== this.yIt.Size)
         {
             let e = this.yIt.Size - 1;
-            var r = this.yIt.Get(e);
-            let t = r[1] - r[0];
+            var o = this.yIt.Get(e);
+            let t = o[1] - o[0];
             i = t;
-            var o = r[0];
+            var r = o[0];
             let s = 0;
             for (; 0 < e; e--)
             {
                 s++;
                 var [a, h] = this.yIt.Get(e);
-                if (s > TIME_BUFFER_CHECK_TIME_MAX && o - a > TIME_BUFFER_CHECK_COUNT_MIN) break;
+                if (s > TIME_BUFFER_CHECK_TIME_MAX && r - a > TIME_BUFFER_CHECK_COUNT_MIN) break;
                 h = h - a;
                 t > h ? t = h : i < h && (i = h)
             }
-            r = i - t;
-            r = MathUtils_1.MathUtils.Clamp(r, r, MAX_FLUCTUATE);
-            this.TimelineOffsetBase = t, ModelManager_1.ModelManager.CombatMessageModel.MoveSyncUdpMode ? this.DesiredBuffer = r * BUFFER_TIME_RATE + ModelManager_1.ModelManager.CombatMessageModel.MoveSyncUdpSendInterval : this.DesiredBuffer = r * BUFFER_TIME_RATE + FIX_BUFFER_TIME;
+            o = i - t;
+            o = MathUtils_1.MathUtils.Clamp(o, o, MAX_FLUCTUATE);
+            this.TimelineOffsetBase = t, ModelManager_1.ModelManager.CombatMessageModel.MoveSyncUdpMode ? this.DesiredBuffer = o * BUFFER_TIME_RATE + ModelManager_1.ModelManager.CombatMessageModel.MoveSyncUdpSendInterval : this.DesiredBuffer = o * BUFFER_TIME_RATE + FIX_BUFFER_TIME;
             this.TIt(0)
         }
     }
@@ -195,7 +205,7 @@ class CombatMessageModel extends ModelBase_1.ModelBase
     }
     TryClearSkillCount(e)
     {
-        0 === (this.go_.get(e) ?? 0) && (this.go_.delete(e); this.po_.delete(e); this.Mep.delete(e); this.fo_.delete(e); this.Eep.delete(e))
+        0 === (this.go_.get(e) ?? 0) && (this.go_.delete(e); this.po_.delete(e); this.Mep.delete(e); this.fo_.delete(e); this.Eep.delete(e); this.ClearDebugSkillContextInfo(e))
     }
     AddSkillRefCount(e)
     {
@@ -209,13 +219,35 @@ class CombatMessageModel extends ModelBase_1.ModelBase
     }
     OnBulletAdded(e, t, i)
     {
-        this.AddSkillRefCount(e), t && 0 < t && this.vo_.set(t, 0)
+        this.AddSkillRefCount(e), t && 0 < t && (this.vo_.set(t, 0); this.RecordDebugBulletContextInfo(t, i))
     }
     OnBulletRemoved(e, t)
     {
-        this.RemoveSkillRefCount(e), t && 0 < t && TimerSystem_1.TimerSystem.Delay(() =>
+        this.RemoveSkillRefCount(e), t && 0 < t && (TimerSystem_1.TimerSystem.Delay(() =>
         {
             this.vo_.delete(t)
+        }, COUNT_CONTEXT_REMOVE_DELAY); this.ClearDebugBulletContextInfo(t))
+    }
+    RecordDebugSkillContextInfo(e, t)
+    {
+        !Info_1.Info.IsBuildDevelopmentOrDebug || !e || e <= 0 || this.yo_.set(e, t)
+    }
+    ClearDebugSkillContextInfo(e)
+    {
+        !Info_1.Info.IsBuildDevelopmentOrDebug || !e || e <= 0 || TimerSystem_1.TimerSystem.Delay(() =>
+        {
+            this.yo_.delete(e)
+        }, COUNT_CONTEXT_REMOVE_DELAY)
+    }
+    RecordDebugBulletContextInfo(e, t)
+    {
+        !Info_1.Info.IsBuildDevelopmentOrDebug || !e || e <= 0 || this.So_.set(e, t)
+    }
+    ClearDebugBulletContextInfo(e)
+    {
+        !Info_1.Info.IsBuildDevelopmentOrDebug || !e || e <= 0 || TimerSystem_1.TimerSystem.Delay(() =>
+        {
+            this.So_.delete(e)
         }, COUNT_CONTEXT_REMOVE_DELAY)
     }
     AddSkillHitCount(e)
@@ -265,6 +297,40 @@ class CombatMessageModel extends ModelBase_1.ModelBase
             CombatLog_1.CombatLog.Warn("Message", void 0, "子弹命中计数器不存在", ["bulletContextId", e])
         }
     }
+    GetDebugCountInfo()
+    {
+        if (!Info_1.Info.IsBuildDevelopmentOrDebug) return "";
+        let e = "";
+        for (var [t, i] of this.po_)
+        {
+            var s = this.yo_.get(t) ?? "未知";
+            e += `技能${s}(上下文Id${t}) 当前命中次数` + i
+        }
+        for (var [o, r] of this.Mep)
+        {
+            var a, h;
+            _ = this.yo_.get(o) ?? "未知";
+            for ([a, h] of r) e += `技能${_}(上下文Id${o}) 对受害者${a} 当前命中次数` + h
+        }
+        for (var [n, l] of this.fo_)
+        {
+            var M = this.yo_.get(n) ?? "未知";
+            e += `技能${M}(上下文Id${n}) 当前造成结算次数` + l
+        }
+        for (var [C, u] of this.Eep)
+        {
+            var d, f;
+            E = this.yo_.get(C) ?? "未知";
+            for ([d, f] of u) e += `技能${E}(上下文Id${C}) 对受害者${d} 当前造成结算次数` + f
+        }
+        for (var [g, m] of this.vo_)
+        {
+            var I = this.So_.get(g) ?? "未知";
+            e += `子弹${I}(上下文Id${g}) 当前造成结算次数` + m
+        }
+        return e
+    }
 }
+__decorate([Macro_1.MethodPruner], CombatMessageModel.prototype, "RecordDebugSkillContextInfo", null), __decorate([Macro_1.MethodPruner], CombatMessageModel.prototype, "ClearDebugSkillContextInfo", null), __decorate([Macro_1.MethodPruner], CombatMessageModel.prototype, "RecordDebugBulletContextInfo", null), __decorate([Macro_1.MethodPruner], CombatMessageModel.prototype, "ClearDebugBulletContextInfo", null), __decorate([Macro_1.MethodPruner], CombatMessageModel.prototype, "GetDebugCountInfo", null);
 exports.CombatMessageModel = CombatMessageModel;
 //# sourceMappingURL=CombatMessageModel.js.map

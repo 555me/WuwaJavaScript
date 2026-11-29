@@ -53,7 +53,7 @@ class TsTaskFindNearestInteractiveTarget extends TsTaskAbortImmediatelyBase_1.de
                 let t = !1;
                 switch (i.CreatureData.GetEntityType())
                 {
-                    case Protocol_1.Aki.Protocol.kks.sDS:
+                    case Protocol_1.Aki.Protocol.kks.oVS:
                     case Protocol_1.Aki.Protocol.kks.Proto_SceneItem:
                         t = !0;
                         break;

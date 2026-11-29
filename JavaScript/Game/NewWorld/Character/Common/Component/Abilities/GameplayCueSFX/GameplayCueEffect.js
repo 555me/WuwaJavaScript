@@ -66,7 +66,7 @@ this.CueConfig.Id]);
         e = Rotator_1.Rotator.Create(this.CueConfig.Rotation.X; this.CueConfig.Rotation.Y; this.CueConfig.Rotation.Z);
         s = Vector_1.Vector.Create(this.CueConfig.Scale.X; this.CueConfig.Scale.Y; this.CueConfig.Scale.Z);
         this.RelativeTransform = Transform_1.Transform.Create(e.Quaternion(), t, s);
-        this.NcS(this.InitCueParam.RelativePositionOverride; this.InitCueParam.RelativeRotationOverride; this.InitCueParam.ScaleOverride);
+        this.nfS(this.InitCueParam.RelativePositionOverride; this.InitCueParam.RelativeRotationOverride; this.InitCueParam.ScaleOverride);
         0 === this.CueConfig.Parameters.length || "0" !== this.CueConfig.Parameters[0] ? this.IsSeekNeedProcess = !0 : this.IsSeekNeedProcess = !1
     }
     OnTick(t)
@@ -137,9 +137,9 @@ this.CueConfig.Id], ["SocketOverride", e]))
     }
     OnGameplayCueEffectOverride(t)
     {
-        t.SocketName && this.SetSocketAndReattach(t.SocketName), (t.RelativePosition || t.RelativeRotation || t.Scale) && (this.NcS(t.RelativePosition, t.RelativeRotation, t.Scale); this.AttachEffect())
+        t.SocketName && this.SetSocketAndReattach(t.SocketName), (t.RelativePosition || t.RelativeRotation || t.Scale) && (this.nfS(t.RelativePosition, t.RelativeRotation, t.Scale); this.AttachEffect())
     }
-    NcS(t, e, s)
+    nfS(t, e, s)
     {
         var i;
         this.RelativeTransform && (t && (i = this.RelativeTransform.GetLocation(); this.RelativeTransform.SetLocation(
@@ -162,7 +162,7 @@ this.CueConfig.Id], ["SocketOverride", e]))
     {
         var t = new SkeletalMeshEffectContext_1.SkeletalMeshEffectContext(void 0);
         return t.SkeletalMeshComp = this.TargetMesh;
-        t.EntityId = this.EntityHandle.Id, t
+        t.EntityId = this.EntityHandle.Id, Macro_1.NOT_SHIPPING_ENVIRONMENT && require("../../../../../../Debug/SceneActivityDebug").SceneActivityDebug.IsEnabled() && (t.SkillMessageId = this.InitCueParam.SkillMessageId; t.SceneActivityComponent = this.TargetMesh ? UE.KismetSystemLibrary.GetPathName(this.TargetMesh) : void 0; t.SceneActivitySocket = this.TargetSocket?.toString()), t
     }
     kBu()
     {
@@ -210,7 +210,7 @@ this.CueConfig.Id])
         var e;
         s = this.CueConfig.TargetScaleUp[0];
         i = this.CueConfig.TargetScaleUp[1];
-        i <= s || (this.IsInitScaleEffect || (this.IsInitScaleEffect = !0; this.OriginScale = Vector_1.Vector.Create(t.D_GetActorScale3D()); this.EntityHandle.Entity?.GetComponent(323)?.IsEnableMorph() && (this.IsListenScaleChanged = !0; this.DWg())); e = (0, puerts_1.$ref)(new UE.Vector), UE.KismetSystemLibrary.GetComponentBounds(this.TargetMesh, (0, puerts_1.$ref)(new UE.Vector), e, (0, puerts_1.$ref)(0)); e = (e = (0, puerts_1.$unref)(e)).X / RATE * e.Y / RATE * e.Z / RATE; e = ((e = MathUtils_1.MathUtils.Clamp(e, VOLUME_MIN, VOLUME_MAX)) - VOLUME_MIN) / (VOLUME_MAX - VOLUME_MIN) * (i - s) + s, t.D_SetActorScale3D(this.OriginScale.ToUeVector().op_Multiply(e)))
+        i <= s || (this.IsInitScaleEffect || (this.IsInitScaleEffect = !0; this.OriginScale = Vector_1.Vector.Create(t.D_GetActorScale3D()); this.EntityHandle.Entity?.GetComponent(325)?.IsEnableMorph() && (this.IsListenScaleChanged = !0; this.DWg())); e = (0, puerts_1.$ref)(new UE.Vector), UE.KismetSystemLibrary.GetComponentBounds(this.TargetMesh, (0, puerts_1.$ref)(new UE.Vector), e, (0, puerts_1.$ref)(0)); e = (e = (0, puerts_1.$unref)(e)).X / RATE * e.Y / RATE * e.Z / RATE; e = ((e = MathUtils_1.MathUtils.Clamp(e, VOLUME_MIN, VOLUME_MAX)) - VOLUME_MIN) / (VOLUME_MAX - VOLUME_MIN) * (i - s) + s, t.D_SetActorScale3D(this.OriginScale.ToUeVector().op_Multiply(e)))
     }
     y$o()
     {
@@ -227,7 +227,7 @@ this.CueConfig.Id])
     D9u()
     {
         var t;
-        return 0 < this.BuffHandleId && (t = (this.EntityHandle.Entity?.GetComponent(232))?.GetBuffByHandle(this.BuffHandleId)) && t.GetInstigator()?.GetComponent(0)?.IsRole() ? 1 : 0
+        return 0 < this.BuffHandleId && (t = (this.EntityHandle.Entity?.GetComponent(234))?.GetBuffByHandle(this.BuffHandleId)) && t.GetInstigator()?.GetComponent(0)?.IsRole() ? 1 : 0
     }
     gmd()
     {

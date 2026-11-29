@@ -17,15 +17,15 @@ class MatchThreeDifficultyTabItem extends GridProxyAbstract_1.GridProxyAbstract
     constructor()
     {
         super(...arguments);
-        this.i_M = void 0;
+        this.nIM = void 0;
         this.aui = !1;
         this.bbg = !0;
-        this.r_M = 0;
+        this.sIM = 0;
         this.Lbg = e =>
         {
-            this.i_M && 1 === e && UiManager_1.UiManager.GetViewByName("MatchThreeLevelDetailView")?.ChangeDifficultyIndex(this.GridIndex)
+            this.nIM && 1 === e && UiManager_1.UiManager.GetViewByName("MatchThreeLevelDetailView")?.ChangeDifficultyIndex(this.GridIndex)
         };
-        this.DiM = e =>
+        this.BfM = e =>
         {
             this.DSC()
         }
@@ -38,15 +38,15 @@ this.Lbg]]
     }
     OnStart()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMatchThreeChallengeStateUpdate; this.DiM)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMatchThreeChallengeStateUpdate; this.BfM)
     }
     SetNormalLevelId(e)
     {
-        this.r_M = e
+        this.sIM = e
     }
     Refresh(e, t, i)
     {
-        this.i_M = e;
+        this.nIM = e;
         this.mGe();
         this.DSC()
     }
@@ -57,13 +57,13 @@ this.Lbg]]
     }
     mGe()
     {
-        var e = 0 === this.i_M?.Difficulty ? MatchThreeDefine_1.DIFFICULTY_NORMAL_TEXT_ID : MatchThreeDefine_1.DIFFICULTY_HARD_TEXT_ID;
+        var e = 0 === this.nIM?.Difficulty ? MatchThreeDefine_1.DIFFICULTY_NORMAL_TEXT_ID : MatchThreeDefine_1.DIFFICULTY_HARD_TEXT_ID;
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e)
     }
     DSC()
     {
         var e = ActivityControllerHolder_1.ActivityControllerHolder.ActivityMatchThreeController?.GetMatchThreeData();
-        e && this.i_M && (this.bbg = this.i_M.Difficulty <= 0 || this.r_M <= 0 || e.CheckChallengeComplete(this.r_M); e = e.CheckChallengeComplete(this.i_M.Id); this.GetItem(2)?.SetUIActive(!this.bbg); this.GetItem(3)?.SetUIActive(e && this.bbg); this.GetItem(4)?.SetUIActive(!1); this.Oqe())
+        e && this.nIM && (this.bbg = this.nIM.Difficulty <= 0 || this.sIM <= 0 || e.CheckChallengeComplete(this.sIM); e = e.CheckChallengeComplete(this.nIM.Id); this.GetItem(2)?.SetUIActive(!this.bbg); this.GetItem(3)?.SetUIActive(e && this.bbg); this.GetItem(4)?.SetUIActive(!1); this.Oqe())
     }
     Oqe()
     {
@@ -72,7 +72,7 @@ this.Lbg]]
     }
     OnBeforeDestroy()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMatchThreeChallengeStateUpdate; this.DiM)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMatchThreeChallengeStateUpdate; this.BfM)
     }
 }
 exports.MatchThreeDifficultyTabItem = MatchThreeDifficultyTabItem;

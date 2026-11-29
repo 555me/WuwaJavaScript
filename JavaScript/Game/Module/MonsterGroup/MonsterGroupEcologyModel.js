@@ -37,7 +37,7 @@ class MonsterEcologyInfo
         this.EntityId = o.Entity.Id;
         this.ActorComp = o;
         this.MoveComp = this.ActorComp.Entity.GetComponent(51);
-        this.GroupAiComp = this.ActorComp.Entity.GetComponent(351);
+        this.GroupAiComp = this.ActorComp.Entity.GetComponent(353);
         this.Group = e;
         this.IsCaptain = r
     }

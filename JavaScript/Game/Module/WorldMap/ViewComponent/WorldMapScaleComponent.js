@@ -25,12 +25,12 @@ class WorldMapScaleComponent extends MapComponent_1.MapComponent
         this.OnScaleSliderValueChanged = e =>
         {
             var t = ModelManager_1.ModelManager.WorldMapModel;
-            2 !== this.ScaleSlider.GetSelectionState() ? this.ScaleSlider.SetValue(WorldMapScaleComponent.svM(t.ScaleTier; this.MapScale), !1) : this.avM(t.ScaleTier, e, 3, !0, !1)
+            2 !== this.ScaleSlider.GetSelectionState() ? this.ScaleSlider.SetValue(WorldMapScaleComponent.uBM(t.ScaleTier; this.MapScale), !1) : this.cBM(t.ScaleTier, e, 3, !0, !1)
         };
-        this.hvM = e =>
+        this.dBM = e =>
         {
             var t;
-            2 !== ModelManager_1.ModelManager.WorldMapModel.ScaleTier && (t = this.ScaleSlider.GetValue(); this.avM(WorldMapScaleComponent.lvM(t) ? 1 : 0, t, 3))
+            2 !== ModelManager_1.ModelManager.WorldMapModel.ScaleTier && (t = this.ScaleSlider.GetValue(); this.cBM(WorldMapScaleComponent.mBM(t) ? 1 : 0, t, 3))
         };
         this.AddMapScale = (e, t) =>
         {
@@ -80,22 +80,22 @@ class WorldMapScaleComponent extends MapComponent_1.MapComponent
     {
         this.HYa = e
     }
-    static get _vM()
+    static get gBM()
     {
         var e = ModelManager_1.ModelManager.WorldMapModel;
-        return e.IsBoxBarEnabled ? (e.MapScaleMax - e.MapScaleMin) * this.uvM : 0
+        return e.IsBoxBarEnabled ? (e.MapScaleMax - e.MapScaleMin) * this.fBM : 0
     }
-    static get cvM()
+    static get CBM()
     {
-        return ModelManager_1.ModelManager.WorldMapModel.MapScaleMin - this._vM
+        return ModelManager_1.ModelManager.WorldMapModel.MapScaleMin - this.gBM
     }
-    static svM(e, t)
+    static uBM(e, t)
     {
-        return 1 === e ? this.cvM : t
+        return 1 === e ? this.CBM : t
     }
-    static lvM(e)
+    static mBM(e)
     {
-        return this._vM > MathCommon_1.MathCommon.SmallNumber && e < ModelManager_1.ModelManager.WorldMapModel.MapScaleMin
+        return this.gBM > MathCommon_1.MathCommon.SmallNumber && e < ModelManager_1.ModelManager.WorldMapModel.MapScaleMin
     }
     Initialize()
     {
@@ -103,29 +103,29 @@ class WorldMapScaleComponent extends MapComponent_1.MapComponent
         this.ScaleSlider.OnValueChangeCb.Unbind();
         this.ScaleSlider.OnValueChangeCb.Bind(this.OnScaleSliderValueChanged);
         this.ScaleSlider.OnPointUpCallBack.Unbind();
-        this.ScaleSlider.OnPointUpCallBack.Bind(this.hvM);
-        this.dvM();
+        this.ScaleSlider.OnPointUpCallBack.Bind(this.dBM);
+        this.pBM();
         this.SetMapScale(e.MapScale, 0);
-        this.ScaleSlider.SetMinValue(WorldMapScaleComponent.cvM, !1, !1);
+        this.ScaleSlider.SetMinValue(WorldMapScaleComponent.CBM, !1, !1);
         this.ScaleSlider.SetMaxValue(e.MapScaleMax, !1, !1);
-        this.ScaleSlider.SetValue(WorldMapScaleComponent.svM(e.ScaleTier; this.MapScale), !1)
+        this.ScaleSlider.SetValue(WorldMapScaleComponent.uBM(e.ScaleTier; this.MapScale), !1)
     }
-    dvM()
+    pBM()
     {
         var e = ModelManager_1.ModelManager.WorldMapModel;
         this.BoxPanel?.SetUIActive(e.IsBoxBarEnabled);
-        this.BoxSwitchButton?.SetUiActive(e.IsBoxBarEnabled), e.IsBoxBarEnabled && (this.BoxThresholdSprite?.SetFillAmount(WorldMapScaleComponent._vM / (e.MapScaleMax - WorldMapScaleComponent.cvM)); this.mvM(); this.gvM())
+        this.BoxSwitchButton?.SetUiActive(e.IsBoxBarEnabled), e.IsBoxBarEnabled && (this.BoxThresholdSprite?.SetFillAmount(WorldMapScaleComponent.gBM / (e.MapScaleMax - WorldMapScaleComponent.CBM)); this.vBM(); this.yBM())
     }
     OnScaleTierChanged()
     {
         var e = ModelManager_1.ModelManager.WorldMapModel;
-        e.HasOutBoxTier && (this.dvM(); this.ScaleSlider.SetMinValue(WorldMapScaleComponent.cvM, !1, !1); this.ScaleSlider.SetValue(WorldMapScaleComponent.svM(e.ScaleTier; this.MapScale), !1), e.IsBoxBarEnabled) && this.BoxBarSequencer?.PlayOrReplaySequenceByName(1 === e.ScaleTier ? "BoxSwitchIn" : "BoxSwitchOut")
+        e.HasOutBoxTier && (this.pBM(); this.ScaleSlider.SetMinValue(WorldMapScaleComponent.CBM, !1, !1); this.ScaleSlider.SetValue(WorldMapScaleComponent.uBM(e.ScaleTier; this.MapScale), !1), e.IsBoxBarEnabled) && this.BoxBarSequencer?.PlayOrReplaySequenceByName(1 === e.ScaleTier ? "BoxSwitchIn" : "BoxSwitchOut")
     }
-    gvM()
+    yBM()
     {
         this.BoxSwitchButton?.SetLocalTextNew(1 === ModelManager_1.ModelManager.WorldMapModel.ScaleTier ? "BoxMapChangeIn_Text" : "BoxMapChangeOut_Text")
     }
-    mvM()
+    vBM()
     {
         var e;
         this.BoxHandleTexture && this.SetHandleTextureFunction && (e = 1 === ModelManager_1.ModelManager.WorldMapModel.ScaleTier ? "T_MapCaseBarHandle" : "T_MapBarHandle"; this.SetHandleTextureFunction(ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e); this.BoxHandleTexture))
@@ -133,24 +133,24 @@ class WorldMapScaleComponent extends MapComponent_1.MapComponent
     SetScaleTier(e, t)
     {
         var a = ModelManager_1.ModelManager.WorldMapModel;
-        1 === e && !a.HasOutBoxTier || this.avM(e; 1 === e ? a.OutBoxScale : a.MapScaleMin, t)
+        1 === e && !a.HasOutBoxTier || this.cBM(e; 1 === e ? a.OutBoxScale : a.MapScaleMin, t)
     }
     SetMapScale(e, t; a = !0; i = !0)
     {
-        this.avM(ModelManager_1.ModelManager.WorldMapModel.ScaleTier, e, t, a, i)
+        this.cBM(ModelManager_1.ModelManager.WorldMapModel.ScaleTier, e, t, a, i)
     }
     ApplyMapScaleToView()
     {
         var e = this.NYa.Map;
         e.SetMapScale(this.MapScale), e.SelfPlayerNode.D_SetRelativeScale3D(new UE.VectorDouble(1 / this.MapScale, 1 / this.MapScale, 1 / this.MapScale))
     }
-    avM(e, t, a; i = !0; r = !0)
+    cBM(e, t, a; i = !0; r = !0)
     {
         var o;
         s = ModelManager_1.ModelManager.WorldMapModel;
         h = this.MapScale;
         t = 1 === e ? s.OutBoxScale : MathCommon_1.MathCommon.Clamp(t, s.MapScaleMin, s.MapScaleMax);
-        0 !== a && e === s.ScaleTier && Math.abs(t - h) < MathCommon_1.MathCommon.SmallNumber || (this.MapScale = t; s.MapScale = t, (o = e !== s.ScaleTier && 0 !== a && 6 !== a) || this.ApplyMapScaleToView(), r && this.ScaleSlider.SetValue(WorldMapScaleComponent.svM(e, t), !1), i && !o && this.ScaleChangeEvent?.(h, t, a); s.SetScaleTier(e, a))
+        0 !== a && e === s.ScaleTier && Math.abs(t - h) < MathCommon_1.MathCommon.SmallNumber || (this.MapScale = t; s.MapScale = t, (o = e !== s.ScaleTier && 0 !== a && 6 !== a) || this.ApplyMapScaleToView(), r && this.ScaleSlider.SetValue(WorldMapScaleComponent.uBM(e, t), !1), i && !o && this.ScaleChangeEvent?.(h, t, a); s.SetScaleTier(e, a))
     }
-}(exports.WorldMapScaleComponent = WorldMapScaleComponent).uvM = .2;
+}(exports.WorldMapScaleComponent = WorldMapScaleComponent).fBM = .2;
 //# sourceMappingURL=WorldMapScaleComponent.js.map

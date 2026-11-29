@@ -56,7 +56,7 @@ this.O9C.CreateThenShowByActorAsync(this.GetItem(3).GetOwner())]);
     RefreshUi()
     {
         var e;
-        this.Pe && (e = this.Pe.WeaponData; this.q9C?.Refresh(e); this.G9C?.Refresh(e); this.RefreshRoleItem(); this.RefreshStateItem())
+        this.Pe && (e = this.Pe.WeaponData; this.q9C?.Refresh(e); this.G9C?.Refresh(e); this.RefreshRoleItem(); this.RefreshStateItem(), Macro_1.NOT_SHIPPING_ENVIRONMENT) && this.GetText(7).SetText(e.Id.toString())
     }
     RefreshLockToggleShowState()
     {

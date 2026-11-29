@@ -48,7 +48,7 @@ let MotorAnimationSyncComponent = MotorAnimationSyncComponent_1 = class MotorAni
     OnActivate()
     {
         var t = super.OnActivate();
-        return this.Vog = this.Entity.CheckGetComponent(261);
+        return this.Vog = this.Entity.CheckGetComponent(263);
         this.VehicleMovement = this.ActorComp.Owner.GetComponentByClass(UE.KuroVehicleMovementComponent.StaticClass()), t
     }
     AfterTickInner(t)
@@ -89,7 +89,7 @@ let MotorAnimationSyncComponent = MotorAnimationSyncComponent_1 = class MotorAni
     Kog()
     {
         var t, o;
-        0 !== this.PendingAnimInfos.length && ((t = Protocol_1.Aki.Protocol.Aog.create()).F4n = MathUtils_1.MathUtils.NumberToLong(this.ActorComp.CreatureData.GetCreatureDataId()); t.Tog = this.PendingAnimInfos, (o = Protocol_1.Aki.Protocol.dog.create()).bog.push(t); o.uhh = ModelManager_1.ModelManager.OnlineModel.OwnerId, Net_1.Net.Send(18728, o); this.jog = Time_1.Time.NowSeconds; this.PendingAnimInfos = [])
+        0 !== this.PendingAnimInfos.length && ((t = Protocol_1.Aki.Protocol.Aog.create()).F4n = MathUtils_1.MathUtils.NumberToLong(this.ActorComp.CreatureData.GetCreatureDataId()); t.Tog = this.PendingAnimInfos, (o = Protocol_1.Aki.Protocol.dog.create()).bog.push(t); o.uhh = ModelManager_1.ModelManager.OnlineModel.OwnerId, Net_1.Net.Send(15134, o); this.jog = Time_1.Time.NowSeconds; this.PendingAnimInfos = [])
     }
     ReceiveMotorAnimSample(t)
     {
@@ -113,6 +113,6 @@ let MotorAnimationSyncComponent = MotorAnimationSyncComponent_1 = class MotorAni
 };
 MotorAnimationSyncComponent.zog = (0, puerts_1.$ref)(void 0);
 MotorAnimationSyncComponent.Yog = void 0;
-MotorAnimationSyncComponent = MotorAnimationSyncComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(284)], MotorAnimationSyncComponent);
+MotorAnimationSyncComponent = MotorAnimationSyncComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(286)], MotorAnimationSyncComponent);
 exports.MotorAnimationSyncComponent = MotorAnimationSyncComponent;
 //# sourceMappingURL=MotorAnimationSyncComponent.js.map

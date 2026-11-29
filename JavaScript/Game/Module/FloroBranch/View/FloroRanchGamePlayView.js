@@ -316,7 +316,7 @@ this.Vzc]]
         var i = this.GetItem(7);
         this.d3u = new FloroRanchTerrainTipItem_1.FloroRanchTerrainTipItem, await this.d3u.CreateByResourceIdAsync("PnlMapInfo", i, !1);
         this.c3u = new FloroRanchCommonTipItem_1.FloroRanchCommonTipItem, await this.c3u.CreateByResourceIdAsync("PnlCardItemInfo", i, !1);
-        this.GetButton(56).RootUIComp.SetUIActive(!1)
+        this.GetButton(56).RootUIComp.SetUIActive(!1), Macro_1.NOT_SHIPPING_ENVIRONMENT && ModelManager_1.ModelManager.FloroRanchGamePlayModel.ShowEntityDebugInfo && (i = this.GetItem(57); this.P9u = new FloroRanchDebugInfoPanel_1.FloroRanchDebugInfoPanel, await this.P9u.CreateByResourceIdAsync("UiItem_FloroRanchDebugInfoPanel", i, !1); this.GetButton(56).RootUIComp.SetUIActive(!0))
     }
     async pSu()
     {
@@ -414,18 +414,18 @@ this.Vzc]]
         t ? this.C3u(r) : i && this.p3u(r), s ? this.y3u(r) : e && this.S3u(r);
         this.wOu()
     }
-    bkM(i, e)
+    sXM(i, e)
     {
         i.IsPlayingSequence(e) && i.StopSequenceByKey(e)
     }
     S3u(i = !0)
     {
-        this.bkM(this.f3u, "Start");
+        this.sXM(this.f3u, "Start");
         this.f3u.PlayLevelSequenceByName("Close"), i || (this.f3u.EndSequenceLastFrame("Close"); this.d3u?.SetUiActive(!1))
     }
     p3u(i = !0)
     {
-        this.bkM(this.m3u, "Start");
+        this.sXM(this.m3u, "Start");
         this.m3u.PlayLevelSequenceByName("Close"), i || (this.m3u.EndSequenceLastFrame("Close"); this.c3u?.SetUiActive(!1))
     }
     y3u(i = !0)
@@ -433,7 +433,7 @@ this.Vzc]]
         var e = this.IOu.SubEntityData;
         e = (this.d3u.RefreshInfoTipByEntity(e); this.IOu.MainEntityData);
         this.iVu(!!e ? FloroRanchDefine_1.FLORO_RANCH_TERRAIN_TIP_HEIGHT_SHORT : FloroRanchDefine_1.FLORO_RANCH_TERRAIN_TIP_HEIGHT_HIGHER);
-        this.bkM(this.f3u, "Close");
+        this.sXM(this.f3u, "Close");
         this.f3u.PlayLevelSequenceByName("Start"), i || this.f3u.EndSequenceLastFrame("Start");
         this.MLt()
     }
@@ -447,7 +447,7 @@ this.Vzc]]
             RemoveCallback: this.zpe,
             CurrencyData: void 0
         });
-        this.bkM(this.m3u, "Close");
+        this.sXM(this.m3u, "Close");
         this.m3u.PlayLevelSequenceByName("Start"), i || this.m3u.EndSequenceLastFrame("Start");
         this.MLt()
     }

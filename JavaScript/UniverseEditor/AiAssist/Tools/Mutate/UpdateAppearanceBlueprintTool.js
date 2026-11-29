@@ -10,7 +10,7 @@ class UpdateAppearanceBlueprintTool
 {
     constructor(e)
     {
-        this.BQM = e;
+        this.G0E = e;
         this.Definition = {
             Name: "update_appearance_blueprint",
             Description: '更新外观蓝图内容（对应"一键更新外观蓝图"）：根据外部数据源重建指定外观蓝图资产。数据来源由调用方传入，ModelId 与 PrefabPath 必须二选一。耗时操作（会 spawn 临时 Actor 并回写资产），避免批量循环调用，不要并发调用。目标路径必须位于 /Game/Aki/UniverseEditor/Entity/ 之下（含其子目录），否则会被拒绝。外观蓝图不允许是纯数据蓝图（IsDataOnly 必须为 false），因此 NeedCleanBp 默认 false：清空蓝图组件后若未能重新填入组件（如预制体缺少交互主 Actor），蓝图会退化为纯数据蓝图；确有必要时才显式传 NeedCleanBp=true（仅预制体分支生效）。',
@@ -83,7 +83,7 @@ class UpdateAppearanceBlueprintTool
         };
         if (void 0 !== r)
         {
-            const s = await this.BQM.UpdateByModel(t, r);
+            const s = await this.G0E.UpdateByModel(t, r);
             return (0, ResponseUtil_1.outcomeToToolResponse)(s; e => e.BpPath)
         }
         var r = (0, AiToolUtils_1.parseOptionalBoolean)(e.NeedCleanBp, "NeedCleanBp");
@@ -91,7 +91,7 @@ class UpdateAppearanceBlueprintTool
         e = (0, AiToolUtils_1.parseOptionalBoolean)(e.NeedSyncNiagara, "NeedSyncNiagara");
         o = r.Error ?? i.Error ?? e.Error;
         if (o) return o;
-        const s = await this.BQM.UpdateByPrefab(t,
+        const s = await this.G0E.UpdateByPrefab(t,
         {
             PrefabPath: a,
             NeedCleanBp: r.Value ?? !1,

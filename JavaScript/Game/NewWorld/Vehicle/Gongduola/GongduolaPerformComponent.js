@@ -123,7 +123,7 @@ this.CollisionDirection])
     }
     OnStart()
     {
-        return !!super.OnStart() && (this.UeMovementMgr = this.Entity.GetComponent(270), "AutoMoveGongduola" === this.VehicleType && (this.CanBeenManipulated = !1; this.UeMovementMgr?.Disable("城区贡多拉默认关闭移动组件")); this.EnterSprintTagListenTask = this.TagComp?.ListenForTagAddOrRemove(653152204; this.EnterSprintTagListenTaskCallback); this.InitWaterfallMoveMontage(); this.InitWaterTraceElement(), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.TeleportChangeLocation; this.OnTeleport), !0)
+        return !!super.OnStart() && (this.UeMovementMgr = this.Entity.GetComponent(272), "AutoMoveGongduola" === this.VehicleType && (this.CanBeenManipulated = !1; this.UeMovementMgr?.Disable("城区贡多拉默认关闭移动组件")); this.EnterSprintTagListenTask = this.TagComp?.ListenForTagAddOrRemove(653152204; this.EnterSprintTagListenTaskCallback); this.InitWaterfallMoveMontage(); this.InitWaterTraceElement(), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.TeleportChangeLocation; this.OnTeleport), !0)
     }
     OnActivate()
     {
@@ -358,7 +358,7 @@ this.IsWaterfallMoveDown], ["Direct", t.Direct])
     OnWaterfallMoveBeginEnd()
     {
         var t;
-        this.IsWaterfallMove && (this.TagComp?.RemoveTag(-360496329); this.TagComp?.AddTag(-1801973972); t = this.IsWaterfallDynamicGravity ? this.WaterfallGravity : this.ActorComp?.ActorGravityDirectProxy; this.Entity.GetComponent(260)?.SetGravityDirectForVehicle(0, t), t.UnaryNegation(this.TmpVector1), MathUtils_1.MathUtils.LookRotationUpFirst(this.WaterfallDirect; this.TmpVector1; this.TmpRotator); this.ActorComp.SetActorRotation(this.TmpRotator.ToUeRotator(), "攀瀑三阶段设置旋转", !1); this.MoveComp.SetForceSpeed(Vector_1.Vector.ZeroVector); this.AnimComp.ConsumeRootMotion(); this.AnimComp.PlayFromEnd(this.GetWatefallMontage()); this.AnimComp.StartForceDisableAnimOptimization(3, !1), TimerSystem_1.TimerSystem.Next(() =>
+        this.IsWaterfallMove && (this.TagComp?.RemoveTag(-360496329); this.TagComp?.AddTag(-1801973972); t = this.IsWaterfallDynamicGravity ? this.WaterfallGravity : this.ActorComp?.ActorGravityDirectProxy; this.Entity.GetComponent(262)?.SetGravityDirectForVehicle(0, t), t.UnaryNegation(this.TmpVector1), MathUtils_1.MathUtils.LookRotationUpFirst(this.WaterfallDirect; this.TmpVector1; this.TmpRotator); this.ActorComp.SetActorRotation(this.TmpRotator.ToUeRotator(), "攀瀑三阶段设置旋转", !1); this.MoveComp.SetForceSpeed(Vector_1.Vector.ZeroVector); this.AnimComp.ConsumeRootMotion(); this.AnimComp.PlayFromEnd(this.GetWatefallMontage()); this.AnimComp.StartForceDisableAnimOptimization(3, !1), TimerSystem_1.TimerSystem.Next(() =>
         {
             this.WaterfallHideVehicleAndPassenger(!1, "贡多拉攀瀑出水")
         }), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Vehicle", 51, "贡多拉攀瀑进入三阶段", ["PbDataId";
@@ -510,6 +510,6 @@ this.ActorComp.Actor.D_K2_GetActorLocation()], ["Context", e])
         return !!t && (this.MoveComp?.IsStandardGravity ? i.FromUeRotator(t) : (this.TmpRotator.FromUeRotator(t), GravityUtils_1.GravityUtils.GetBaseQuatInGravityForActor(this.ActorComp; this.TmpQuat1); this.TmpQuat1.Inverse(this.TmpQuat2), GravityUtils_1.GravityUtils.GetRotInInverseQuat(this.TmpRotator; this.TmpQuat2, i)), !0)
     }
 };
-GongduolaPerformComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(271)], GongduolaPerformComponent);
+GongduolaPerformComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(273)], GongduolaPerformComponent);
 exports.GongduolaPerformComponent = GongduolaPerformComponent;
 //# sourceMappingURL=GongduolaPerformComponent.js.map

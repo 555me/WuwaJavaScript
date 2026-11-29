@@ -18,11 +18,11 @@ class GachaAccumulateStageBigRewardPanel extends UiPanelBase_1.UiPanelBase
         super(...arguments);
         this.sft = void 0;
         this.Oqp = 0;
-        this.miS = void 0;
+        this.tnS = void 0;
         this.XZ0 = () =>
         {
             var e;
-            this.miS && (1 !== this.miS.Status ? ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(this.miS.GetRewardItemList()[0].ConfigId) : (e = ModelManager_1.ModelManager.GachaAccumulateModel.GetAccumulateData(this.Oqp)) && (e = e.CollectAllClaimableRewardIds(), ControllerHolder_1.ControllerHolder.GachaAccumulateController.ClaimAccumulateRewardAsync(this.Oqp, e, [])))
+            this.tnS && (1 !== this.tnS.Status ? ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(this.tnS.GetRewardItemList()[0].ConfigId) : (e = ModelManager_1.ModelManager.GachaAccumulateModel.GetAccumulateData(this.Oqp)) && (e = e.CollectAllClaimableRewardIds(), ControllerHolder_1.ControllerHolder.GachaAccumulateController.ClaimAccumulateRewardAsync(this.Oqp, e, [])))
         }
     }
     OnRegisterComponent()
@@ -35,8 +35,8 @@ class GachaAccumulateStageBigRewardPanel extends UiPanelBase_1.UiPanelBase
         this.sft.Initialize(this.GetItem(1).GetOwner());
         this.sft.SetAllowClickBack(!1);
         this.sft.BindOnExtendToggleClicked(this.XZ0);
-        this.sft.ShowReceivedCallBack = () => 2 === this.miS?.Status;
-        this.sft.ShowReceivableCallBack = () => 1 === this.miS?.Status;
+        this.sft.ShowReceivedCallBack = () => 2 === this.tnS?.Status;
+        this.sft.ShowReceivableCallBack = () => 1 === this.tnS?.Status;
         this.GetExtendToggle(0).OnStateChange.Add(this.XZ0);
         this.GetExtendToggle(0).OnUndeterminedClicked.Add(this.XZ0)
     }
@@ -47,7 +47,7 @@ class GachaAccumulateStageBigRewardPanel extends UiPanelBase_1.UiPanelBase
     }
     Refresh(e, t)
     {
-        this.Oqp = e, (this.miS = t) ? (this.SetUiActive(!0); e = t.GetRewardItemList()[0]; this.sft.Refresh([
+        this.Oqp = e, (this.tnS = t) ? (this.SetUiActive(!0); e = t.GetRewardItemList()[0]; this.sft.Refresh([
         {
             ItemId: e.ConfigId,
             IncId: 0

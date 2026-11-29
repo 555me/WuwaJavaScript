@@ -11,7 +11,7 @@ class DeleteFlowTool
 {
     constructor(e, o)
     {
-        this.tfS = e;
+        this.NvS = e;
         this.Definition = {
             Name: "delete_flow",
             Description: "删除一个 Flow；当所属 FlowList 中的最后一个 Flow 被删除时，整个 FlowList 文件也会被一并清理。优先使用 Uid。",
@@ -44,7 +44,7 @@ class DeleteFlowTool
                 Description: "删除结果 { Uid, FlowListId, FlowId }"
             }
         };
-        this.dgS = o ?? FlowListManager_1.FlowListManager.Instance
+        this.ZpS = o ?? FlowListManager_1.FlowListManager.Instance
     }
     Execute(e, o)
     {
@@ -70,7 +70,7 @@ class DeleteFlowTool
                 Message: "需要提供 Uid，或同时提供 FlowListId 与 FlowId"
             }
         };
-        s = this.dgS.GetById(i);
+        s = this.ZpS.GetById(i);
         if (!s) return {
             Success: !1,
             Error:
@@ -89,7 +89,7 @@ class DeleteFlowTool
         };
         try
         {
-            this.tfS.DeleteFlow(i, r)
+            this.NvS.DeleteFlow(i, r)
         }
         catch (e)
         {

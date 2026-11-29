@@ -121,7 +121,7 @@ this.erl ? GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(this.erl) : "undef
     OnStart()
     {
         this.vsg = this.Entity.GetComponent(3);
-        this.Gs0 = this.Entity.GetComponent(227);
+        this.Gs0 = this.Entity.GetComponent(229);
         this.Os0 = this.Entity.GetComponent(193);
         this.Fs0 = this.Entity.GetComponent(0);
         this.gri = CameraController_1.CameraController.MainModel.FightCamera.GetComponent(5);
@@ -293,9 +293,9 @@ this.erl ? GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(this.erl) : "undef
         var t;
         e = this.SelectedTargetInternal?.CreatureDataId;
         void 0 !== e && (!(t = this.SelectedTargetInternal?.InteractActions) || t.length <= 0 ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 32, "[CharacterManipulateInteractComponent]请求执行的行为组为空", ["PbDataId";
-this.SelectedTargetInternal?.Entity.GetComponent(0)?.GetPbDataId()]) : ((t = Protocol_1.Aki.Protocol.Jhf.create()).F4n = MathUtils_1.MathUtils.NumberToLong(e), Net_1.Net.Call(17369, t; t =>
+this.SelectedTargetInternal?.Entity.GetComponent(0)?.GetPbDataId()]) : ((t = Protocol_1.Aki.Protocol.Jhf.create()).F4n = MathUtils_1.MathUtils.NumberToLong(e), Net_1.Net.Call(20712, t; t =>
         {
-            this.SelectedTargetInternal = void 0, t.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Cvs, 19712)
+            this.SelectedTargetInternal = void 0, t.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Cvs, 20783)
         })))
     }
     GetTargetLocation()

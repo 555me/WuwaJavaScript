@@ -16,16 +16,15 @@ class SceneTeamItem
         this.Mne = 0;
         this.Wpo = 0;
         this.Kpo = void 0;
+        this.g9S = !1;
         this.Qpo = !1
     }
     static Create(t, e, r, s)
     {
         var i = new SceneTeamItem;
-        return i.Opo = t;
-        i.jpo = e === ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
-        i.j8 = e;
-        i.Mne = r;
-        i.Wpo = s, i.UpdateEntityHandle(), (i.Kpo?.Entity?.GetComponent(0))?.IsAutoRole() && (i.zZa = !0), i
+        t = (i.Opo = t; i.jpo = e === ModelManager_1.ModelManager.CreatureModel.GetPlayerId(); i.j8 = e; i.Mne = r; i.Wpo = s, i.UpdateEntityHandle(), i.Kpo?.Entity?.GetComponent(0));
+        return t?.IsAutoRole() && (i.zZa = !0);
+        i.g9S = t?.IsMecha(), i
     }
     Reset()
     {
@@ -47,6 +46,11 @@ class SceneTeamItem
     IsAutoRole()
     {
         return this.zZa
+    }
+    IsMecha()
+    {
+        var t;
+        return void 0 !== this.g9S ? this.g9S : (t = this.Kpo?.Entity?.GetComponent(0); this.g9S = t?.IsMecha(); this.g9S ?? !1)
     }
     IsControl()
     {
@@ -84,7 +88,7 @@ class SceneTeamItem
     {
         var t;
         e = this.EntityHandle?.Entity;
-        return e ? e.GetComponent(0)?.GetRemoveState() ? 5 : !(t = e.GetComponent(17)) || t.IsDead() ? 4 : (t = e.CheckGetComponent(227)).HasTag(-2100129479) && !t.HasTag(781722537) ? 2 : 0 : 1
+        return e ? e.GetComponent(0)?.GetRemoveState() ? 5 : !(t = e.GetComponent(17)) || t.IsDead() ? 4 : (t = e.CheckGetComponent(229)).HasTag(-2100129479) && !t.HasTag(781722537) ? 2 : 0 : 1
     }
     CanControl(t = !1)
     {

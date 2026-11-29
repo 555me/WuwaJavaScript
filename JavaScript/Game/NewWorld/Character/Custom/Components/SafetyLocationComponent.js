@@ -49,6 +49,6 @@ let SafetyLocationComponent = SafetyLocationComponent_1 = class SafetyLocationCo
         this.Rya && this.Aya(!1), !0
     }
 };
-SafetyLocationComponent = SafetyLocationComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(290)], SafetyLocationComponent);
+SafetyLocationComponent = SafetyLocationComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(292)], SafetyLocationComponent);
 exports.SafetyLocationComponent = SafetyLocationComponent;
 //# sourceMappingURL=SafetyLocationComponent.js.map

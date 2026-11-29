@@ -63,14 +63,14 @@ class DropResolver
     }
     p9v(e, a, r)
     {
-        e = DropResolver._jS(e.BagExtra, a, r);
+        e = DropResolver.dnM(e.BagExtra, a, r);
         if (void 0 !== e) return Object.assign(new DangoBrawlInterface_1.DragTarget,
         {
             Kind: DangoBrawlDefine_1.EDragTargetKind.Bag,
             Bag: Object.assign(new DangoBrawlInterface_1.DragTargetBag,
             {
                 LeftTopPos: e,
-                Rotate: DropResolver.ujS(a)
+                Rotate: DropResolver.mnM(a)
             })
         })
     }
@@ -100,7 +100,7 @@ class DropResolver
             })
         })
     }
-    static _jS(e, a, r)
+    static dnM(e, a, r)
     {
         if (void 0 !== e)
         {
@@ -110,7 +110,7 @@ class DropResolver
             {
                 RowSize: a,
                 ColSize: t
-            } = DangoBrawlUtil_1.DangoBrawlUtil.GetBoundSize(DangoBrawlUtil_1.DangoBrawlUtil.RotatePanelPosList(a.ConfigId, DropResolver.ujS(a)));
+            } = DangoBrawlUtil_1.DangoBrawlUtil.GetBoundSize(DangoBrawlUtil_1.DangoBrawlUtil.RotatePanelPosList(a.ConfigId, DropResolver.mnM(a)));
             t = r.X - .5 * (t * n);
             r = r.Y + .5 * (a * n);
             a = e.GetLGUISpaceAbsolutePosition();
@@ -118,7 +118,7 @@ class DropResolver
             t = DangoBrawlUtil_1.DangoBrawlUtil.SnapGridIndex(a.Y - r, n), new DangoBrawlInterface_1.PanelPos(t, e)
         }
     }
-    static ujS(e)
+    static mnM(e)
     {
         return e.TemplateType !== DangoBrawlDefine_1.EDangoBrawlTemplateType.Bag && e.TemplateType !== DangoBrawlDefine_1.EDangoBrawlTemplateType.Item ? DangoBrawlDefine_1.EDangoBrawlRotate.Direction0 : e.Rotate
     }

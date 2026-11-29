@@ -47,7 +47,7 @@ let CharacterSplineMoveComponent = CharacterSplineMoveComponent_1 = class Charac
         this.Gce = void 0;
         this.oRe = void 0;
         this.osn = void 0;
-        this.z7M = Vector_1.Vector.Create();
+        this.M_E = Vector_1.Vector.Create();
         this.LastRightSpeed = 0;
         this.LastForward = !0;
         this.MinTurnAngle = 0;
@@ -267,11 +267,11 @@ this.CurMaxHeight]); this.DrawDebugInfo()))
     {
         var i = this.CurrentSplineMoveParamsInternal;
         s = this.Entity.GetComponent(71);
-        if (i.OnlyForward && !0 === s?.TryGetManualWorldMoveDirection(this.z7M) || this.z7M.DeepCopy(t), !t.IsNearlyZero())
-            if (this.z7M.IsNearlyZero()) this.isn.ClearInput(!0);
+        if (i.OnlyForward && !0 === s?.TryGetManualWorldMoveDirection(this.M_E) || this.M_E.DeepCopy(t), !t.IsNearlyZero())
+            if (this.M_E.IsNearlyZero()) this.isn.ClearInput(!0);
             else
             {
-                s = this.z7M.DotProduct(this.SplineDirection);
+                s = this.M_E.DotProduct(this.SplineDirection);
                 let t = 0;
                 if (i.OnlyForward)
                 {

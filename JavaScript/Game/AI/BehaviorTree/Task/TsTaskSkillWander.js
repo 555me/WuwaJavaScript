@@ -152,7 +152,7 @@ t.GetClass().GetName()]);
     FindArea(t, i, s, e, r)
     {
         var h = t.CharAiDesignComp.Entity.CheckGetComponent(46);
-        o = h.Entity.GetComponent(227);
+        o = h.Entity.GetComponent(229);
         this.TmpForward.DeepCopy(r), GravityUtils_1.GravityUtils.ConvertToPlanarVectorForActor(t.CharActorComp; this.TmpForward);
         this.TmpForward.Normalize();
         this.TmpForward.UnaryNegation(this.TmpBackward);

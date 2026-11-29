@@ -43,7 +43,7 @@ class DangoBrawlAchievementTips extends UiPanelBase_1.UiPanelBase
         i = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetItemConfigById(e);
         i && ((a = new DangoBrawlInterface_1.DangoBrawlOccupationWeaponItemData).WeaponId = e; this.fcl?.Refresh(a), (e = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetItemQualityConfigById(i.Quality)) && this.SetTextureByPath(e.CombineAchievementBgIcon; this.GetTexture(3)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), DangoBrawlDefine_1.EDangoBrawlTextKey.FirstCombineTipsTitle), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), i.Name); this.$pt?.PlaySequencePurely(DangoBrawlDefine_1.DangoBrawlSeqKey.BackpackAchievenmentTips))
     }
-    static RjS(e)
+    static PnM(e)
     {
         e = 0 < e.SpeEffectDescParam.length ? e.SpeEffectDescParam[0] : void 0;
         return e ? [...e.ArrayString] : []

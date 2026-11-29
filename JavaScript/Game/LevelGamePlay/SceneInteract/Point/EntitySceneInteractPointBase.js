@@ -33,9 +33,11 @@ class EntitySceneInteractPointBase
     {
         var t = this.GetEntityHandle().Entity?.GetComponent(1);
         if (t?.Owner) return this.UAe || (this.UAe = Vector_1.Vector.Create());
-        this.UAe.DeepCopy(t.ActorLocationProxy);
+        this.UAe.DeepCopy(t.ActorLocationProxy), (t = this.GetOffsetLocation()) && this.UAe.AdditionEqual(t);
         this.UAe
     }
+    GetOffsetLocation()
+    {}
 }
 exports.EntitySceneInteractPointBase = EntitySceneInteractPointBase;
 //# sourceMappingURL=EntitySceneInteractPointBase.js.map

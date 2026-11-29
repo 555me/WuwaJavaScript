@@ -213,6 +213,11 @@ let SceneItemOutletComponent = SceneItemOutletComponent_1 = class SceneItemOutle
         t = this.Gvn(t);
         if (t) return t.Callback.DischargeSequence
     }
+    GetDelayDischarge(t)
+    {
+        t = this.Gvn(t);
+        if (t) return t.Callback.DelayDischarge
+    }
     GetMatchSequenceOffset(t)
     {
         t = this.Gvn(t)?.Animation.MatchSequenceOffset;
@@ -287,7 +292,7 @@ let SceneItemOutletComponent = SceneItemOutletComponent_1 = class SceneItemOutle
     OnInitData(t)
     {
         t = t.GetParam(SceneItemOutletComponent_1)[0];
-        if (this.n$t = this.Entity.GetComponent(224); this.Lie = this.Entity.GetComponent(227); this.Config = t; this.Config.Config.Type === IComponent_1.EItemFoundation.CategoryMatching)
+        if (this.n$t = this.Entity.GetComponent(226); this.Lie = this.Entity.GetComponent(229); this.Config = t; this.Config.Config.Type === IComponent_1.EItemFoundation.CategoryMatching)
             for (const i of this.Config.Config.MatchingConfigs)
             {
                 var e = i.Condition.EntityMatch;
@@ -302,7 +307,7 @@ let SceneItemOutletComponent = SceneItemOutletComponent_1 = class SceneItemOutle
         this.n$t.Owner.Tags.Add(SCENE_ITEM_OUTLET_TAG);
         this.Lie?.AddTagAddOrRemoveListener(-662723379; this.BJa);
         this.Lie?.AddTagAddOrRemoveListener(-709838471; this.BJa), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange; this.oFe);
-        var t = this.Entity.GetComponent(218);
+        var t = this.Entity.GetComponent(220);
         return t.HasTag(-662723379) || t.HasTag(-709838471) ? t.AddTag(-1381638598) : t.HasTag(-3775711) && t.AddTag(-171146886), !0
     }
     OnActivate()
@@ -342,7 +347,7 @@ let SceneItemOutletComponent = SceneItemOutletComponent_1 = class SceneItemOutle
     CheckCategoryMatchingMatchManipulatable(t)
     {
         var e, i;
-        n = this.Entity.GetComponent(218);
+        n = this.Entity.GetComponent(220);
         for ([e, i] of this.Bvn)
             if (this.YCa(e, t))
             {
@@ -363,7 +368,7 @@ let SceneItemOutletComponent = SceneItemOutletComponent_1 = class SceneItemOutle
             if (e.Condition.SelfState)
             {
                 t = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e.Condition.SelfState);
-                e = this.Entity.GetComponent(218);
+                e = this.Entity.GetComponent(220);
                 if (!e) return !1;
                 if (!e.HasTag(t)) return !1
             }
@@ -372,7 +377,7 @@ let SceneItemOutletComponent = SceneItemOutletComponent_1 = class SceneItemOutle
     }
     ChangeSilentTag()
     {
-        var t = this.Entity.GetComponent(218);
+        var t = this.Entity.GetComponent(220);
         t.HasTag(-1381638598) && (t.RemoveTag(-1381638598), t.AddTag(-1603486396)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 32, "[底座] ChangeSilentTag", ["State";
 t.GetTagNames()])
     }
@@ -382,7 +387,7 @@ t.GetTagNames()])
     }
     IsLockOrSlient()
     {
-        var t = this.Entity.GetComponent(218);
+        var t = this.Entity.GetComponent(220);
         return t.HasTag(-662723379) || t.HasTag(-709838471)
     }
     MultiplayerLimitTypeCheck()
@@ -424,7 +429,7 @@ t.GetTagNames()])
         var i = e.GetComponent(0).GetBaseInfo();
         if (!i) return !1;
         if (!(0, IUtil_1.isEntitiyMatch)(t, i.Category)) return !1;
-        if (t.State?.State && !e.GetComponent(218)?.ContainsTagByName(t.State.State)) return !1;
+        if (t.State?.State && !e.GetComponent(220)?.ContainsTagByName(t.State.State)) return !1;
         if (t.EntityIds?.length)
         {
             i = e.GetComponent(0).GetPbDataId();
@@ -449,7 +454,7 @@ t.GetTagNames()])
     {
         var e = this.Entity.GetComponent(0).GetCreatureDataId();
         i = t.GetComponent(0).GetCreatureDataId();
-        n = t.GetComponent(224);
+        n = t.GetComponent(226);
         const r = t.GetComponent(175);
         t = Protocol_1.Aki.Protocol.Sds.create();
         t.F4n = MathUtils_1.MathUtils.NumberToLong(e);
@@ -466,9 +471,9 @@ t.GetTagNames()])
         i.Roll = n.Roll;
         i.Yaw = n.Yaw;
         t.l8n = e;
-        t._8n = i, Net_1.Net.Call(23886, t; t =>
+        t._8n = i, Net_1.Net.Call(17734, t; t =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 32, "[Manipulate] Match outlet net response!", ["active", t.uKn]), t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 24551) : r.AfterRequestMatch(1 === t.uKn; this.Entity)
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 32, "[Manipulate] Match outlet net response!", ["active", t.uKn]), t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 29276) : r.AfterRequestMatch(1 === t.uKn; this.Entity)
         })
     }
     fza(t)
@@ -479,7 +484,7 @@ t.GetTagNames()])
         r = Protocol_1.Aki.Protocol.Gks.create();
         o = Protocol_1.Aki.Protocol.D2s.create();
         s = t.GetComponent(156);
-        a = t.GetComponent(224);
+        a = t.GetComponent(226);
         h = a.ActorLocationProxy;
         a = a.ActorRotationProxy;
         i.N5n = this.qvn.Row;
@@ -497,9 +502,9 @@ t.GetTagNames()])
         e.O5n = MathUtils_1.MathUtils.NumberToLong(t.GetComponent(0).GetCreatureDataId());
         e.H5n = 1;
         e.k5n = i;
-        e.sKn = n, Net_1.Net.Call(23598, e; t =>
+        e.sKn = n, Net_1.Net.Call(18028, e; t =>
         {
-            t.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.G9n, 24551)
+            t.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.G9n, 29276)
         })
     }
     GetType()

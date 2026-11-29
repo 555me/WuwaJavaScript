@@ -149,6 +149,7 @@ let CharacterActorComponent = CharacterActorComponent_1 = class CharacterActorCo
         this.IsChangingMeshAnim = !1;
         this.ShowDebug = !1;
         this.Z2r = void 0;
+        this.mnS = Vector_1.Vector.Create(0, 0, 0);
         this.IsPartHitInternal = !1;
         this.eFr = !1;
         this.NeedFixBornLocation = !0;
@@ -205,6 +206,11 @@ this.CreatureDataInternal.GetPbDataId()])
     get InputDirectProxy()
     {
         return this.V2r
+    }
+    GetInputDirect(t)
+    {
+        return t === this.pZy ? this.V2r : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 6, "GetInputDirect 请求坐标系与当前缓存不一致,已进行转换", ["request", t], ["cached";
+this.pZy]); 0 === t ? this.ActorQuatProxy.RotateVector(this.V2r; this.mnS) : this.ActorQuatProxy.UnRotateVector(this.V2r; this.mnS); this.mnS)
     }
     get InputDirect()
     {
@@ -305,10 +311,10 @@ this.CreatureData.GetPbDataId()]), !1;
         r = (t?.Start(); this.ActorInternal = i; this.ActorInternal.OnDestroyed.Add(this.v9e); this.IsRoleAndCtrlByMe = !1, s.Mesh);
         switch (this.EntityType)
         {
-            case Protocol_1.Aki.Protocol.kks.zAS:
+            case Protocol_1.Aki.Protocol.kks.X4S:
                 ModelManager_1.ModelManager.CreatureModel.GetPlayerId() === this.CreatureDataInternal.GetPlayerId() ? (s.RenderType = 0; this.IsRoleAndCtrlByMe = !0) : s.RenderType = 1;
                 break;
-            case Protocol_1.Aki.Protocol.kks.sDS:
+            case Protocol_1.Aki.Protocol.kks.oVS:
                 s.RenderType = 3;
                 var o = this.Actor.K2_GetComponentsByClass(UE.SkeletalMeshComponent.StaticClass());
                 for (let t = 0; t < o.Num(); t++)
@@ -349,7 +355,7 @@ this.CreatureDataInternal.GetCreatureDataId()], ["ModelId", e]);
     InitDefaultController(t)
     {
         this.Oea = t.GetController();
-        this.EntityType !== Protocol_1.Aki.Protocol.kks.zAS && this.EntityType !== Protocol_1.Aki.Protocol.kks.Proto_Vision && this.EntityType !== Protocol_1.Aki.Protocol.kks.sDS ? this.EntityType === Protocol_1.Aki.Protocol.kks.Proto_Animal && this.SetDefaultMovementMode(t) : this.DefaultController ? (this.DefaultController instanceof UE.AIController || Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 58, "Character初始化的默认Controller基类为非AiController", ["CreatureData";
+        this.EntityType !== Protocol_1.Aki.Protocol.kks.X4S && this.EntityType !== Protocol_1.Aki.Protocol.kks.Proto_Vision && this.EntityType !== Protocol_1.Aki.Protocol.kks.oVS ? this.EntityType === Protocol_1.Aki.Protocol.kks.Proto_Animal && this.SetDefaultMovementMode(t) : this.DefaultController ? (this.DefaultController instanceof UE.AIController || Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 58, "Character初始化的默认Controller基类为非AiController", ["CreatureData";
 this.CreatureDataInternal.GetCreatureDataId()], ["ConfigType";
 this.CreatureDataInternal.GetEntityConfigType()], ["PbDataId";
 this.CreatureDataInternal.GetPbDataId()], ["DefaultController";
@@ -429,7 +435,7 @@ this.ActorRotationProxy]), s && EventSystem_1.EventSystem.EmitWithTarget(this.En
         super.OnStart(), AoiController_1.AoiController.AddMonsterSizeTag(this.Entity);
         var t;
         e = this.Actor;
-        return this.DebugMovementComp = this.Entity.GetComponent(33), e ? ((t = this.GetBodyTagFromBodyType(this.CreatureData.GetRoleConfig()?.RoleBody)) && this.Entity.GetComponent(227)?.AddTag(t), Info_1.Info.IsBuildShipping || ((t = GlobalData_1.GlobalData.BpFightManager).添加Debug的对象(this.Actor), t.AddDebugEntity(this.Entity.Id, UE.KismetSystemLibrary.GetObjectName(this.Actor))); this.uFr(); e.SetPrimitiveEntityType(RenderConfig_1.RenderConfig.GetEntityRenderPriority(this.IsBoss; this.EntityType)), GlobalData_1.GlobalData.IsPlayInEditor && (t = e.TsCharacterDebugComponent) && (t.DebugCreatureId = this.CreatureDataInternal.GetOwnerId(); t.DebugEntityId = this.Entity.Id); this.cFr(), ModelManager_1.ModelManager.SundryModel.RoleMoveDebugLogOn && this.IsRoleAndCtrlByMe && (e.RootComponent.bKuroMoveDebugLog = !0), CameraController_1.CameraController.LoadCharacterCameraConfig(e.DtCameraConfig), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.FixBornLocation; this.iFr), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 3, "[CharacterActorComponent.OnInit] 加载actor失败。", ["EntityId";
+        return this.DebugMovementComp = this.Entity.GetComponent(33), e ? ((t = this.GetBodyTagFromBodyType(this.CreatureData.GetRoleConfig()?.RoleBody)) && this.Entity.GetComponent(229)?.AddTag(t), Info_1.Info.IsBuildShipping || ((t = GlobalData_1.GlobalData.BpFightManager).添加Debug的对象(this.Actor), t.AddDebugEntity(this.Entity.Id, UE.KismetSystemLibrary.GetObjectName(this.Actor))); this.uFr(); e.SetPrimitiveEntityType(RenderConfig_1.RenderConfig.GetEntityRenderPriority(this.IsBoss; this.EntityType)), GlobalData_1.GlobalData.IsPlayInEditor && (t = e.TsCharacterDebugComponent) && (t.DebugCreatureId = this.CreatureDataInternal.GetOwnerId(); t.DebugEntityId = this.Entity.Id); this.cFr(), ModelManager_1.ModelManager.SundryModel.RoleMoveDebugLogOn && this.IsRoleAndCtrlByMe && (e.RootComponent.bKuroMoveDebugLog = !0), CameraController_1.CameraController.LoadCharacterCameraConfig(e.DtCameraConfig), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.FixBornLocation; this.iFr), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 3, "[CharacterActorComponent.OnInit] 加载actor失败。", ["EntityId";
 this.Entity.Id], ["CreatureDataId";
 this.CreatureDataInternal.GetCreatureDataId()], ["PlayerId";
 this.CreatureDataInternal.GetPlayerId()], ["PbDataId";
@@ -488,7 +494,7 @@ this.CreatureData.GetPbDataId()]), !1)
     }
     dFr()
     {
-        this.ActorInternal ? GameBudgetInterfaceController_1.GameBudgetInterfaceController.IsOpen && (void 0 !== this.Entity.GameBudgetManagedToken ? (cpp_1.FKuroGameBudgetAllocatorInterface.UpdateActor(this.Entity.GameBudgetConfig.GroupName; this.Entity.GameBudgetManagedToken; this.ActorInternal); this.G61()) : (this.Entity.RegisterToGameBudgetController(this.ActorInternal); this.Entity.GetComponent(139)?.RegisterPerceptionEvent()); this.EntityType === Protocol_1.Aki.Protocol.kks.zAS || this.EntityType === Protocol_1.Aki.Protocol.kks.Proto_Vision || this.IsSummonsAndCtrlByMe ? cpp_1.FKuroGameBudgetAllocatorInterface.SetActorCavernMode(this.Entity.GameBudgetConfig.GroupName; this.Entity.GameBudgetManagedToken, 3) : cpp_1.FKuroGameBudgetAllocatorInterface.SetActorCavernMode(this.Entity.GameBudgetConfig.GroupName; this.Entity.GameBudgetManagedToken; this.Entity.IsEncloseSpace ? 2 : 1)) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 25, "[CharacterActorComponent.OnActivate] 没有找到Actor", ["EntityId";
+        this.ActorInternal ? GameBudgetInterfaceController_1.GameBudgetInterfaceController.IsOpen && (void 0 !== this.Entity.GameBudgetManagedToken ? (cpp_1.FKuroGameBudgetAllocatorInterface.UpdateActor(this.Entity.GameBudgetConfig.GroupName; this.Entity.GameBudgetManagedToken; this.ActorInternal); this.G61()) : (this.Entity.RegisterToGameBudgetController(this.ActorInternal); this.Entity.GetComponent(139)?.RegisterPerceptionEvent()); this.EntityType === Protocol_1.Aki.Protocol.kks.X4S || this.EntityType === Protocol_1.Aki.Protocol.kks.Proto_Vision || this.IsSummonsAndCtrlByMe ? cpp_1.FKuroGameBudgetAllocatorInterface.SetActorCavernMode(this.Entity.GameBudgetConfig.GroupName; this.Entity.GameBudgetManagedToken, 3) : cpp_1.FKuroGameBudgetAllocatorInterface.SetActorCavernMode(this.Entity.GameBudgetConfig.GroupName; this.Entity.GameBudgetManagedToken; this.Entity.IsEncloseSpace ? 2 : 1)) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 25, "[CharacterActorComponent.OnActivate] 没有找到Actor", ["EntityId";
 this.Entity.Id], ["CreatureDataId";
 this.CreatureDataInternal.GetCreatureDataId()], ["PlayerId";
 this.CreatureDataInternal.GetPlayerId()], ["PbDataId";
@@ -838,7 +844,7 @@ this.Actor.GetName()])
         var t = this.Entity.GetComponent(0)?.GetEntityType();
         if (Protocol_1.Aki.Protocol.kks.Proto_Monster === t)
         {
-            var e = this.Entity.GetComponent(227);
+            var e = this.Entity.GetComponent(229);
             if (this.LockOnConfig?.IsOpened)
             {
                 CharacterLockOnComponent_1.CharacterLockOnComponent.EnhancedEntityIds.add(this.Entity.Id);
@@ -855,7 +861,7 @@ this.Actor.GetName()])
     }
     fFr(t)
     {
-        this.EntityType === Protocol_1.Aki.Protocol.kks.zAS || 0 === this.Entity.GetComponent(0)?.GetEntityCamp() ? t.SetCollisionObjectType(QueryTypeDefine_1.KuroCollisionChannel.PawnPlayer) : 1 === this.Entity.GetComponent(0)?.GetEntityCamp() ? t.SetCollisionObjectType(QueryTypeDefine_1.KuroCollisionChannel.PawnMonster) : t.SetCollisionObjectType(QueryTypeDefine_1.KuroCollisionChannel.Pawn)
+        this.EntityType === Protocol_1.Aki.Protocol.kks.X4S || 0 === this.Entity.GetComponent(0)?.GetEntityCamp() ? t.SetCollisionObjectType(QueryTypeDefine_1.KuroCollisionChannel.PawnPlayer) : 1 === this.Entity.GetComponent(0)?.GetEntityCamp() ? t.SetCollisionObjectType(QueryTypeDefine_1.KuroCollisionChannel.PawnMonster) : t.SetCollisionObjectType(QueryTypeDefine_1.KuroCollisionChannel.Pawn)
     }
     SetInitLocation(t)
     {
@@ -1046,7 +1052,7 @@ this.CreatureData.GetPbDataId()]);
         });
         var e = this.Entity.GetComponent(54);
         e && e.SetLoadCompletePlayer(ModelManager_1.ModelManager.CreatureModel.GetPlayerId());
-        this.EntityType !== Protocol_1.Aki.Protocol.kks.zAS && this.EntityType !== Protocol_1.Aki.Protocol.kks.Proto_Vision || this.SetSceneTrailState(!0);
+        this.EntityType !== Protocol_1.Aki.Protocol.kks.X4S && this.EntityType !== Protocol_1.Aki.Protocol.kks.Proto_Vision || this.SetSceneTrailState(!0);
         this.CFr();
         this.kNn = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CharBornFinished; this.Entity.Id), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.CharBornFinished; this.Entity.Id)
     }

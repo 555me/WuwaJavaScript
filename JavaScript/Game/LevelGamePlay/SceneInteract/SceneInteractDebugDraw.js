@@ -54,12 +54,12 @@ class SceneInteractDebugDraw
         var n;
         i = a.GetLocation();
         i && (o = void 0 === o ? "" : " Enable=" + o; n = void 0 === t ? "" : " W=" + (t === -MathUtils_1.MathUtils.MaxFloat ? "-Max" : t.toFixed(1)); r = r ? ` [${r}]` : ""; t = void 0 === t ? "" : `
-` + a.BuildLockWeightDebugText(e); a = "[范围内]FoxJump E=" + a.GetEntityId() + o + n + r + t; this.mMS(e, i, a))
+` + a.BuildLockWeightDebugText(e); a = "[范围内]FoxJump E=" + a.GetEntityId() + o + n + r + t; this.AwS(e, i, a))
     }
     static DrawSelectedPoint(e, a, t, r)
     {
         var o = a.GetLocation();
-        o && (r = `[${r?`候选被拒[${r}]`:"选中"}]FoxJump E=${a.GetEntityId()} W=` + t.toFixed(1); this.gMS(e, o, r))
+        o && (r = `[${r?`候选被拒[${r}]`:"选中"}]FoxJump E=${a.GetEntityId()} W=` + t.toFixed(1); this.UwS(e, o, r))
     }
     static DrawSplineLandingCandidate(e, a)
     {
@@ -69,21 +69,21 @@ class SceneInteractDebugDraw
     {
         UE.KismetSystemLibrary.D_DrawDebugLine(GlobalData_1.GlobalData.World, e.ToUeVector(), a.ToUeVector(), splineLandingColor, DRAW_DURATION, SELECTED_LINE_THICKNESS), UE.KismetSystemLibrary.D_DrawDebugPoint(GlobalData_1.GlobalData.World, a.ToUeVector(), SPLINE_LANDING_POINT_SIZE, splineLandingColor, DRAW_DURATION);
         e = `[样条落点]${t?"平面交点":"非交点"} ` + `D=${(r/100).toFixed(1)}m 候选=${o} 交点=` + n;
-        UE.KismetSystemLibrary.D_DrawDebugString(GlobalData_1.GlobalData.World, a.ToUeVector(); this.fMS(a, e), void 0, splineLandingTextColor, DRAW_DURATION)
+        UE.KismetSystemLibrary.D_DrawDebugString(GlobalData_1.GlobalData.World, a.ToUeVector(); this.xwS(a, e), void 0, splineLandingTextColor, DRAW_DURATION)
     }
     static DrawRangeGateBoxes(e, a, t)
     {
-        this.sAS(e, rangeGateEnableColor, `[Enable盒]E=${t} Box=` + e);
-        this.sAS(a, rangeGateDisableColor, `[Disable盒]E=${t} Box=` + a)
+        this.fKS(e, rangeGateEnableColor, `[Enable盒]E=${t} Box=` + e);
+        this.fKS(a, rangeGateDisableColor, `[Disable盒]E=${t} Box=` + a)
     }
-    static sAS(e, a, t)
+    static fKS(e, a, t)
     {
-        this.aAS("box_" + e) && (e = InteractBoxQueryManager_1.InteractBoxQueryManager.Instance.GetBoxSnapshot(e)) && (e.Rotation.Rotator(this.Gue), UE.KismetSystemLibrary.D_DrawDebugBox(GlobalData_1.GlobalData.World, e.WorldPosition.ToUeVector(), e.HalfExtent.ToUeVector(), a; this.Gue.ToUeRotator(), DRAW_DURATION, LINE_THICKNESS), UE.KismetSystemLibrary.D_DrawDebugString(GlobalData_1.GlobalData.World, e.WorldPosition.ToUeVector(); this.fMS(e.WorldPosition, t), void 0, a, DRAW_DURATION))
+        this.CKS("box_" + e) && (e = InteractBoxQueryManager_1.InteractBoxQueryManager.Instance.GetBoxSnapshot(e)) && (e.Rotation.Rotator(this.Gue), UE.KismetSystemLibrary.D_DrawDebugBox(GlobalData_1.GlobalData.World, e.WorldPosition.ToUeVector(), e.HalfExtent.ToUeVector(), a; this.Gue.ToUeRotator(), DRAW_DURATION, LINE_THICKNESS), UE.KismetSystemLibrary.D_DrawDebugString(GlobalData_1.GlobalData.World, e.WorldPosition.ToUeVector(); this.xwS(e.WorldPosition, t), void 0, a, DRAW_DURATION))
     }
     static DrawEntityTriggerRange(e)
     {
         var a = e?.Entity;
-        if (a && this.aAS("entity_" + a.Id))
+        if (a && this.CKS("entity_" + a.Id))
         {
             var t = a.GetComponent(95);
             if (t)
@@ -93,63 +93,63 @@ class SceneInteractDebugDraw
                 {
                     var o = t.GetShapeComps();
                     o = (0 < o.length ? o[0] : t.GetMeshComp())?.D_K2_GetComponentLocation() ?? a.GetComponent(1)?.ActorLocationProxy.ToUeVector();
-                    switch (o && (this.hAS.FromUeVector(o); a = `[触发范围]E=${e.Id} Pb=` + e.PbDataId, UE.KismetSystemLibrary.D_DrawDebugString(GlobalData_1.GlobalData.World, o; this.fMS(this.hAS, a), void 0, entityRangeColor, DRAW_DURATION)), r.Type)
+                    switch (o && (this.pKS.FromUeVector(o); a = `[触发范围]E=${e.Id} Pb=` + e.PbDataId, UE.KismetSystemLibrary.D_DrawDebugString(GlobalData_1.GlobalData.World, o; this.xwS(this.pKS, a), void 0, entityRangeColor, DRAW_DURATION)), r.Type)
                     {
                         case "Box":
                         case "Sphere":
                         case "HollowSphere":
                         case "Combination":
                             var n = t.GetShapeComps();
-                            for (const i of n) this.lAS(i);
+                            for (const i of n) this.vKS(i);
                             "HollowSphere" === r.Type && 0 < n.length && UE.KismetSystemLibrary.D_DrawDebugSphere(GlobalData_1.GlobalData.World, n[0].D_K2_GetComponentLocation(), r.InnerRadius, RANGE_DRAW_SEGMENTS, entityRangeColor, DRAW_DURATION);
                             break;
                         case "Cylinder":
-                            this._AS(t.GetMeshComp(), r.Height, r.Radius, 0);
+                            this.yKS(t.GetMeshComp(), r.Height, r.Radius, 0);
                             break;
                         case "HollowCylinder":
-                            this._AS(t.GetMeshComp(), r.Height, r.Radius, r.InnerRadius)
+                            this.yKS(t.GetMeshComp(), r.Height, r.Radius, r.InnerRadius)
                     }
                 }
             }
         }
     }
-    static aAS(e)
+    static CKS(e)
     {
         var a = UE.KismetSystemLibrary.GetFrameCount();
-        return a !== this.uAS && (this.uAS = a; this.cAS.clear()), !this.cAS.has(e) && (this.cAS.add(e), !0)
+        return a !== this.SKS && (this.SKS = a; this.MKS.clear()), !this.MKS.has(e) && (this.MKS.add(e), !0)
     }
-    static lAS(e)
+    static vKS(e)
     {
         e instanceof UE.BoxComponent ? UE.KismetSystemLibrary.D_DrawDebugBox(GlobalData_1.GlobalData.World, e.D_K2_GetComponentLocation(), new UE.VectorDouble(e.BoxExtent), entityRangeColor, e.K2_GetComponentRotation(), DRAW_DURATION, LINE_THICKNESS) : e instanceof UE.SphereComponent && UE.KismetSystemLibrary.D_DrawDebugSphere(GlobalData_1.GlobalData.World, e.D_K2_GetComponentLocation(), e.SphereRadius, RANGE_DRAW_SEGMENTS, entityRangeColor, DRAW_DURATION)
     }
-    static _AS(e, a, t, r)
+    static yKS(e, a, t, r)
     {
         var o;
         e && (a = a / 2; o = e.D_K2_GetComponentLocation(); e = e.D_GetUpVector().op_Multiply(a); a = o.op_Addition(e); o = o.op_Subtraction(e), UE.KismetSystemLibrary.D_DrawDebugCylinder(GlobalData_1.GlobalData.World, a, o, t, RANGE_DRAW_SEGMENTS, entityRangeColor, DRAW_DURATION), 0 < r) && UE.KismetSystemLibrary.D_DrawDebugCylinder(GlobalData_1.GlobalData.World, a, o, r, RANGE_DRAW_SEGMENTS, entityRangeColor, DRAW_DURATION)
     }
     static DrawTraceSegment(e, a, t, r)
     {
-        UE.KismetSystemLibrary.D_DrawDebugLine(GlobalData_1.GlobalData.World, e.ToUeVector(), a.ToUeVector(), t ? traceBlockedColor : traceOkColor, DRAW_DURATION, t ? SELECTED_LINE_THICKNESS : LINE_THICKNESS), t && (t = Vector_1.Vector.Create(), e.Addition(a, t), t.MultiplyEqual(.5), UE.KismetSystemLibrary.D_DrawDebugString(GlobalData_1.GlobalData.World, t.ToUeVector(); this.fMS(t, r), void 0, blockedTextColor, DRAW_DURATION))
+        UE.KismetSystemLibrary.D_DrawDebugLine(GlobalData_1.GlobalData.World, e.ToUeVector(), a.ToUeVector(), t ? traceBlockedColor : traceOkColor, DRAW_DURATION, t ? SELECTED_LINE_THICKNESS : LINE_THICKNESS), t && (t = Vector_1.Vector.Create(), e.Addition(a, t), t.MultiplyEqual(.5), UE.KismetSystemLibrary.D_DrawDebugString(GlobalData_1.GlobalData.World, t.ToUeVector(); this.xwS(t, r), void 0, blockedTextColor, DRAW_DURATION))
     }
-    static fMS(e, a)
+    static xwS(e, a)
     {
         var t = UE.KismetSystemLibrary.GetFrameCount();
-        t = (t !== this.CMS && (this.CMS = t; this.pMS.clear()), `${Math.round(e.X/TEXT_STACK_QUANTIZE)}_${Math.round(e.Y/TEXT_STACK_QUANTIZE)}_` + Math.round(e.Z / TEXT_STACK_QUANTIZE));
-        e = this.pMS.get(t) ?? 0;
-        return this.pMS.set(t, e + a.split("\n").length), 0 < e ? "\n".repeat(e) + a : a
+        t = (t !== this.BwS && (this.BwS = t; this.kwS.clear()), `${Math.round(e.X/TEXT_STACK_QUANTIZE)}_${Math.round(e.Y/TEXT_STACK_QUANTIZE)}_` + Math.round(e.Z / TEXT_STACK_QUANTIZE));
+        e = this.kwS.get(t) ?? 0;
+        return this.kwS.set(t, e + a.split("\n").length), 0 < e ? "\n".repeat(e) + a : a
     }
-    static mMS(e, a, t)
+    static AwS(e, a, t)
     {
-        UE.KismetSystemLibrary.D_DrawDebugLine(GlobalData_1.GlobalData.World, e.ToUeVector(), a.ToUeVector(), inRangeLineColor, DRAW_DURATION, LINE_THICKNESS), UE.KismetSystemLibrary.D_DrawDebugString(GlobalData_1.GlobalData.World, a.ToUeVector(); this.fMS(a, t), void 0, inRangeTextColor, DRAW_DURATION)
+        UE.KismetSystemLibrary.D_DrawDebugLine(GlobalData_1.GlobalData.World, e.ToUeVector(), a.ToUeVector(), inRangeLineColor, DRAW_DURATION, LINE_THICKNESS), UE.KismetSystemLibrary.D_DrawDebugString(GlobalData_1.GlobalData.World, a.ToUeVector(); this.xwS(a, t), void 0, inRangeTextColor, DRAW_DURATION)
     }
-    static gMS(e, a, t)
+    static UwS(e, a, t)
     {
-        UE.KismetSystemLibrary.D_DrawDebugLine(GlobalData_1.GlobalData.World, e.ToUeVector(), a.ToUeVector(), selectedLineColor, DRAW_DURATION, SELECTED_LINE_THICKNESS), UE.KismetSystemLibrary.D_DrawDebugString(GlobalData_1.GlobalData.World, a.ToUeVector(); this.fMS(a, t), void 0, selectedTextColor, DRAW_DURATION)
+        UE.KismetSystemLibrary.D_DrawDebugLine(GlobalData_1.GlobalData.World, e.ToUeVector(), a.ToUeVector(), selectedLineColor, DRAW_DURATION, SELECTED_LINE_THICKNESS), UE.KismetSystemLibrary.D_DrawDebugString(GlobalData_1.GlobalData.World, a.ToUeVector(); this.xwS(a, t), void 0, selectedTextColor, DRAW_DURATION)
     }
-}(exports.SceneInteractDebugDraw = SceneInteractDebugDraw).pMS = new Map;
-SceneInteractDebugDraw.CMS = -1n;
-SceneInteractDebugDraw.cAS = new Set;
-SceneInteractDebugDraw.uAS = -1n;
+}(exports.SceneInteractDebugDraw = SceneInteractDebugDraw).kwS = new Map;
+SceneInteractDebugDraw.BwS = -1n;
+SceneInteractDebugDraw.MKS = new Set;
+SceneInteractDebugDraw.SKS = -1n;
 SceneInteractDebugDraw.Gue = Rotator_1.Rotator.Create();
-SceneInteractDebugDraw.hAS = Vector_1.Vector.Create();
+SceneInteractDebugDraw.pKS = Vector_1.Vector.Create();
 //# sourceMappingURL=SceneInteractDebugDraw.js.map

@@ -72,7 +72,7 @@ this.EIe?.GetPbDataId()]), !1)
     }
     OnStart()
     {
-        return this.Hte = this.Entity.GetComponent(224);
+        return this.Hte = this.Entity.GetComponent(226);
         this.Hte.GetIsSceneInteractionLoadCompleted() ? this.Rnn() : EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionShowCompleted; this.Rnn), !0
     }
     OnEnd()
@@ -116,7 +116,7 @@ this.EIe?.GetPbDataId()], ["KeyPrefix", r.KeyPrefix])
                 {
                     var e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(i);
                     if (!e || !e.Entity) return;
-                    e = e.Entity.GetComponent(371);
+                    e = e.Entity.GetComponent(373);
                     if (!e) return;
                     e.ConstructCustomPrimitiveDataConfigByMainEntity(this.EIe.GetPbDataId())
                 }
@@ -148,7 +148,7 @@ this.EIe?.GetPbDataId()], ["KeyPrefix", r.KeyPrefix])
         t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t);
         if (t && t.Entity)
         {
-            var e = (this.aXy = t).Entity.GetComponent(224);
+            var e = (this.aXy = t).Entity.GetComponent(226);
             if (e)
             {
                 e = e.GetInteractionMainActor();
@@ -165,6 +165,6 @@ this.EIe?.GetPbDataId()], ["KeyPrefix", r.KeyPrefix])
         }
     }
 };
-SceneItemProceduralMaterialComponent = SceneItemProceduralMaterialComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(371)], SceneItemProceduralMaterialComponent);
+SceneItemProceduralMaterialComponent = SceneItemProceduralMaterialComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(373)], SceneItemProceduralMaterialComponent);
 exports.SceneItemProceduralMaterialComponent = SceneItemProceduralMaterialComponent;
 //# sourceMappingURL=SceneItemProceduralMaterialComponent.js.map

@@ -45,57 +45,59 @@ class QtaController extends ControllerBase_1.ControllerBase
     }
     static RecoverTimeDilationAfterTeleport()
     {
-        this.IsInQta() && this.nx?.IsActive() && this.nx?.IsPending() && this.SetQtaTimeDilation(this.nx.Config.BaseConfig.TimeDilation)
+        this.IsInQta() && this.nx?.IsActive() && this.nx?.IsPending() && (QtaLog_1.QtaLog.Debug(this.nx, "传送状态结束, 尝试恢复Qta时停"); this.SetQtaTimeDilation(this.nx.Config.BaseConfig.TimeDilation))
     }
     static qFt()
     {
         this.IsInQta() && this.ResetQtaTimeDilation();
         this.ClearQta()
     }
-    static StartQta(t; e = void 0; i = 0; a = void 0)
+    static StartQta(t; e = void 0; a = 0; i = void 0)
     {
         let s = void 0;
-        if (this.IsInQta() ? (r = ModelManager_1.ModelManager.QtaModel?.GetQtaConfig(t)?.Priority ?? 0, (o = this.nx?.QtaPriority ?? 0) < r && this.nx ? this.StopCurrentQta() : s = r < o && this.nx ? "当前存在优先级更高的执行中的Qta, 无法开始新的Qta" : "当前存在执行中的Qta, 无法开始新的Qta") : this.qOC && (s = "Qta预加载中, 无法开始新的Qta"), !s)
+        if (this.IsInQta() ? (r = ModelManager_1.ModelManager.QtaModel?.GetQtaConfig(t)?.Priority ?? 0, (o = this.nx?.QtaPriority ?? 0) < r && this.nx ? (QtaLog_1.QtaLog.Debug(this.nx, "将执行优先级更高的Qta", ["newQtaId", t]); this.StopCurrentQta()) : s = r < o && this.nx ? "当前存在优先级更高的执行中的Qta, 无法开始新的Qta" : "当前存在执行中的Qta, 无法开始新的Qta") : this.qOC && (s = "Qta预加载中, 无法开始新的Qta"), s) QtaLog_1.QtaLog.Info(this.nx, s);
+        else
         {
             if (ModelManager_1.ModelManager.GameModeModel.IsMulti)
                 if ((ModelManager_1.ModelManager.QtaModel?.GetQtaConfig(t))?.AutonomousOnly)
                 {
-                    var r = a?.EntityHandle?.Entity?.GetComponent(3);
+                    var r = i?.EntityHandle?.Entity?.GetComponent(3);
                     if (r && !r.IsMyRoleAndCtrlByMe()) return void QtaLog_1.QtaLog.Info(this.nx, "Qta开始失败, 配置了仅主控端可执行", ["qtaId", t])
-                } var o = a?.EntityHandle?.Entity?.GetComponent(45);
-            r = (o && !a.FromSkill && (a.FromSkill = o.CurrentSkill?.SkillId ?? 0), ModelManager_1.ModelManager.QtaModel?.CreateQtaContext(t, e, i, a));
-            return r && this.OOC(r) ? r : void 0
+                } var o = i?.EntityHandle?.Entity?.GetComponent(45);
+            r = (o && !i.FromSkill && (i.FromSkill = o.CurrentSkill?.SkillId ?? 0), ModelManager_1.ModelManager.QtaModel?.CreateQtaContext(t, e, a, i));
+            if (r) return this.OOC(r) ? r : void 0;
+            QtaLog_1.QtaLog.Debug(this.nx, "Qta开始失败, 获取context为空", ["qtaId", t])
         }
-        QtaLog_1.QtaLog.Info(this.nx, s)
     }
-    static OOC(a)
+    static OOC(i)
     {
-        QtaLog_1.QtaLog.Info(a, "Qta开始"), ModelManager_1.ModelManager.QtaModel?.SetCurrentQta(a);
-        const s = a.QtaId;
-        r = (this.GOC = !0; this.nx = a; this.FOC.SetQtaContext(a), ModelManager_1.ModelManager.QtaModel?.GetQtaItemName(s));
-        this.V3C([s], a.HandleId).then(t =>
+        QtaLog_1.QtaLog.Info(i, "Qta开始"), ModelManager_1.ModelManager.QtaModel?.SetCurrentQta(i);
+        const s = i.QtaId;
+        r = (this.GOC = !0; this.nx = i; this.FOC.SetQtaContext(i), ModelManager_1.ModelManager.QtaModel?.GetQtaItemName(s));
+        this.V3C([s], i.HandleId).then(t =>
         {
-            var e = this.GOC && this.nx?.HandleId === a.HandleId;
+            var e = this.GOC && this.nx?.HandleId === i.HandleId;
             if (e)
             {
                 if (t)
                 {
-                    var i = this.NOC.get(s);
-                    if (i) return a.Resource = ModelManager_1.ModelManager.QtaModel?.GetQtaPromptObj(s);
-                    a.UiActor = i.GetRootActor(), a.OnResourceReady();
-                    i.SetQtaContext(a), i.PlayQtaStart(), a.OnQtaReady(), void this.FOC.PlayEffect(0, a.HandleId);
-                    if (a.IsQtaView()) return a.Resource = ModelManager_1.ModelManager.QtaModel?.GetQtaPromptObj(s), a.OnResourceReady(), a.OnQtaReady(), void this.FOC.PlayEffect(0, a.HandleId);
-                    if (a.IsNoUi()) return a.Resource = ModelManager_1.ModelManager.QtaModel?.GetQtaPromptObj(s), a.OnResourceReady(), a.OnQtaReady(), void this.FOC.PlayEffect(0, a.HandleId)
+                    var a = this.NOC.get(s);
+                    if (a) return i.Resource = ModelManager_1.ModelManager.QtaModel?.GetQtaPromptObj(s);
+                    i.UiActor = a.GetRootActor(), i.OnResourceReady();
+                    a.SetQtaContext(i), a.PlayQtaStart(), i.OnQtaReady(), void this.FOC.PlayEffect(0, i.HandleId);
+                    if (i.IsQtaView()) return i.Resource = ModelManager_1.ModelManager.QtaModel?.GetQtaPromptObj(s), i.OnResourceReady(), i.OnQtaReady(), void this.FOC.PlayEffect(0, i.HandleId);
+                    if (i.IsNoUi()) return QtaLog_1.QtaLog.Debug(i, "无界面的Qta");
+                    i.Resource = ModelManager_1.ModelManager.QtaModel?.GetQtaPromptObj(s), i.OnResourceReady(), i.OnQtaReady(), void this.FOC.PlayEffect(0, i.HandleId)
                 }
-                QtaLog_1.QtaLog.Info(a, "Qta加载失败, 停止当前Qta", ["ItemName", r], ["Success", t]);
+                QtaLog_1.QtaLog.Info(i, "Qta加载失败, 停止当前Qta", ["ItemName", r], ["Success", t]);
                 this.VOC()
             }
-            else QtaLog_1.QtaLog.Info(a, "Qta预加载完成后, Qta已结束或已过期", ["IsInQta";
-this.GOC], ["isQtaValid", e], ["itemName", r]), (i = this.NOC.get(s)) && !i.IsDestroyOrDestroying && i.Destroy();
+            else QtaLog_1.QtaLog.Info(i, "Qta预加载完成后, Qta已结束或已过期", ["IsInQta";
+this.GOC], ["isQtaValid", e], ["itemName", r]), (a = this.NOC.get(s)) && !a.IsDestroyOrDestroying && a.Destroy();
             this.NOC.delete(s), ModelManager_1.ModelManager.QtaModel?.ClearPreloadCache(s)
         });
-        var t = a.Config;
-        return t && (t.BaseConfig.IsBlockFightInput && this.kfc("QtaView"); this.FOC.PlayEffect(0, a.HandleId); this.FOC.StartUiEffect(t.BaseConfig); this.SetQtaTimeDilation(t.BaseConfig.TimeDilation)), InputManager_1.InputManager.PauseImmersiveMouseMode("Qta"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.QtaStart; this.nx.HandleId), !0
+        var t = i.Config;
+        return t && (t.BaseConfig.IsBlockFightInput && this.kfc("QtaView"); this.FOC.PlayEffect(0, i.HandleId); this.FOC.StartUiEffect(t.BaseConfig); this.SetQtaTimeDilation(t.BaseConfig.TimeDilation)), InputManager_1.InputManager.PauseImmersiveMouseMode("Qta"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.QtaStart; this.nx.HandleId), !0
     }
     static SetExpiredTimer(t)
     {
@@ -103,7 +105,7 @@ this.GOC], ["isQtaValid", e], ["itemName", r]), (i = this.NOC.get(s)) && !i.IsDe
         var e = t.IsPermanent ? MAX_EXPIRED_TIME : t.Duration + EXTRA_EXPIRED_TIME;
         this.Ed_ = TimerSystem_1.TimerSystem.Delay(() =>
         {
-            t.IsSuccess() ? t.SetQtaResult(2) : this.VOC()
+            QtaLog_1.QtaLog.Debug(t, "Qta超时, 强制结束"), t.IsSuccess() ? t.SetQtaResult(2) : this.VOC()
         }, MathUtils_1.MathUtils.Clamp(e, TimerSystem_1.MIN_TIME, TimerSystem_1.MAX_TIME))
     }
     static EnableExternalConditionMet(t, e)
@@ -112,7 +114,7 @@ this.GOC], ["isQtaValid", e], ["itemName", r]), (i = this.NOC.get(s)) && !i.IsDe
     }
     static OnExternalConditionMet(t, e)
     {
-        t === this.nx?.HandleId && this.nx?.OnExternalConditionMet(e)
+        t !== this.nx?.HandleId ? QtaLog_1.QtaLog.Debug(this.nx, "OnExternalConditionMet", ["inHdId", t], ["reason", e]) : this.nx?.OnExternalConditionMet(e)
     }
     static GetCurrentQtaHandleId()
     {
@@ -120,19 +122,19 @@ this.GOC], ["isQtaValid", e], ["itemName", r]), (i = this.NOC.get(s)) && !i.IsDe
     }
     static ResolveQta(t)
     {
-        t === this.nx?.HandleId && (this.nx?.OnPreEndQta(); this.nx) && this.VOC()
+        t === this.nx?.HandleId && (QtaLog_1.QtaLog.Debug(this.nx, "结算并停止Qta"); this.nx?.OnPreEndQta(); this.nx) && this.VOC()
     }
     static StopQta(t; e = !1)
     {
-        t === this.nx?.HandleId && this.VOC(e)
+        t === this.nx?.HandleId && (QtaLog_1.QtaLog.Debug(this.nx, "停止Qta"); this.VOC(e))
     }
     static StopQtaByResult(t)
     {
-        this.nx && (this.nx.SetQtaResult(t); this.VOC())
+        this.nx && (QtaLog_1.QtaLog.Debug(this.nx, "停止QtaByResult", ["", QtaDefine_1.descQtaResult.get(t) ?? 0]); this.nx.SetQtaResult(t); this.VOC())
     }
     static StopCurrentQta()
     {
-        void 0 !== this.nx && this.VOC()
+        void 0 !== this.nx && (QtaLog_1.QtaLog.Debug(this.nx, "停止当前Qta"); this.VOC())
     }
     static VOC(t = !1)
     {
@@ -141,12 +143,12 @@ this.nx?.State], ["result";
 this.nx?.ResultType], ["pendingResult";
 this.nx?.PendingResultType]);
         this.ResetQtaTimeDilation();
-        this.nx?.QtaViewName && (i = this.nx.QtaViewName, UiManager_1.UiManager.IsViewShow(i)) && UiManager_1.UiManager.CloseView(i);
+        this.nx?.QtaViewName && (a = this.nx.QtaViewName, UiManager_1.UiManager.IsViewShow(a)) && UiManager_1.UiManager.CloseView(a);
         var e;
-        i = this.nx?.GetConfig();
-        t = (i?.HandleFailWhenInvalidStop && this.nx && !this.nx.IsEnd() && this.nx.ForceEnd(), i?.EndSkillWhenDeactive && 4 === this.nx?.ResultType && (e = this.nx?.ExtraParams)?.FromSkill && e.EntityHandle?.Entity?.GetComponent(45)?.EndSkill(e.FromSkill, "Qta:结束源技能, 原因是失活"), i && this.nx.IsEnd() && !t && (e = this.nx.ResultType; this.FOC.PlayEffectByResult(e; this.nx.HandleId); i = this.nx.ExtraParams, !0 === this.nx.Config?.EndActiveSkill && 0 !== i?.FromSkill && (t = i.EntityHandle?.Entity?.GetComponent(45)) && t.EndSkill(i.FromSkill, "Qta:结束掉激活Qta时的技能"); t = this.nx.GetResultActions(e)) && i?.EntityHandle?.Entity && (QtaLog_1.QtaLog.Info(this.nx, "Qta结束动作", ["ret", e]); e = `Qta结束时执行的动作 qtaId:${this.nx?.QtaId} ret:` + this.nx?.ResultType, BattleQteContext_1.BattleQteContext.HandleActionTest(t, i.EntityHandle.Entity, i.MessageId, e)); this.nx);
+        a = this.nx?.GetConfig();
+        t = (a?.HandleFailWhenInvalidStop && this.nx && !this.nx.IsEnd() && this.nx.ForceEnd(), a?.EndSkillWhenDeactive && 4 === this.nx?.ResultType && (e = this.nx?.ExtraParams)?.FromSkill && e.EntityHandle?.Entity?.GetComponent(45)?.EndSkill(e.FromSkill, "Qta:结束源技能, 原因是失活"), a && this.nx.IsEnd() && !t && (e = this.nx.ResultType; this.FOC.PlayEffectByResult(e; this.nx.HandleId); a = this.nx.ExtraParams, !0 === this.nx.Config?.EndActiveSkill && 0 !== a?.FromSkill && (t = a.EntityHandle?.Entity?.GetComponent(45)) && t.EndSkill(a.FromSkill, "Qta:结束掉激活Qta时的技能"); t = this.nx.GetResultActions(e)) && a?.EntityHandle?.Entity && (QtaLog_1.QtaLog.Info(this.nx, "Qta结束动作", ["ret", e]); e = `Qta结束时执行的动作 qtaId:${this.nx?.QtaId} ret:` + this.nx?.ResultType, BattleQteContext_1.BattleQteContext.HandleActionTest(t, a.EntityHandle.Entity, a.MessageId, e)); this.nx);
         InputManager_1.InputManager.ResumeImmersiveMouseMode("Qta"), ModelManager_1.ModelManager.QtaModel?.ClearQtaHandleId();
-        this.ClearQta(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.QtaEnd, t?.HandleId)
+        this.ClearQta(), QtaLog_1.QtaLog.Debug(t, "Qta清理"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.QtaEnd, t?.HandleId)
     }
     static PauseQta(t)
     {
@@ -195,53 +197,55 @@ this.nx?.PendingResultType]);
     }
     static SetQtaTimeDilation(t)
     {
-        !this.IsInQta() || ModelManager_1.ModelManager.GameModeModel?.IsMulti || 0 === t || ModelManager_1.ModelManager.TeleportModel?.IsTeleport || 0 !== Time_1.Time.TimeDilation && (this.HOC = !0, GameModeController_1.GameModeController.SetTimeDilation(t))
+        !this.IsInQta() || ModelManager_1.ModelManager.GameModeModel?.IsMulti || (0 === t ? QtaLog_1.QtaLog.Debug(this.nx, "Qta时停系数不能为0") : ModelManager_1.ModelManager.TeleportModel?.IsTeleport ? QtaLog_1.QtaLog.Debug(this.nx, "当前处于传送状态, 无法设置Qta时停") : 0 !== Time_1.Time.TimeDilation && (this.HOC = !0, GameModeController_1.GameModeController.SetTimeDilation(t)))
     }
     static ResetQtaTimeDilation()
     {
         this.HOC && (this.HOC = !1, GameModeController_1.GameModeController.SetTimeDilation(1))
     }
-    static async V3C(t; e = -1, i)
+    static async V3C(t; e = -1, a)
     {
-        var a = this.nx;
-        if (0 !== t.length)
+        var i = this.nx;
+        if (0 === t.length) QtaLog_1.QtaLog.Debug(i, "Qta预加载 列表为空, 不需要预加载");
+        else
         {
-            if (a && e !== a.HandleId) return !1;
+            if (i && e !== i.HandleId) return QtaLog_1.QtaLog.Debug(i, "Qta预加载 失败, 当前有正在进行的Qta", ["qtaIdList", t]), !1;
+            QtaLog_1.QtaLog.Debug(i, "Qta预加载 开始", ["qtaIdList", t]);
             this.qOC = !0;
             var s = [];
             r = [];
-            for (const M of t) ModelManager_1.ModelManager.QtaModel?.GetQtaDa(M, r);
+            for (const l of t) ModelManager_1.ModelManager.QtaModel?.GetQtaDa(l, r);
             if (0 < r.length)
-                for (const Q of r)
+                for (const d of r)
                 {
-                    var o = new Promise(i =>
+                    var o = new Promise(a =>
                     {
-                        ResourceSystem_1.ResourceSystem.LoadAsync(Q, UE.PrimaryDataAsset, (t, e) =>
+                        ResourceSystem_1.ResourceSystem.LoadAsync(d, UE.PrimaryDataAsset, (t, e) =>
                         {
-                            i(void 0 !== t)
+                            a(void 0 !== t)
                         }, 103)
                     });
                     s.push(o)
                 }
             await Promise.allSettled(s);
             var n = [];
-            for (const d of t)
+            for (const M of t)
             {
                 var h;
-                l = ModelManager_1.ModelManager.QtaModel?.GetQtaItemName(d);
-                l ? (h = defQtaItemClasses.get(l)) ? (h = new h) && (h.SetPreloadQta(d); this.NOC.set(d, h), n.push(h.CreateByResourceIdAsync(l))) : QtaLog_1.QtaLog.Error(a, "Qta预加载 缺少界面Class", ["itemName", l]) : (h = ModelManager_1.ModelManager.QtaModel?.GetQtaViewName(d)) && (a.QtaViewName = h ?? ""; l = {
-                    QtaHandleId: a.HandleId,
+                _ = ModelManager_1.ModelManager.QtaModel?.GetQtaItemName(M);
+                QtaLog_1.QtaLog.Debug(i, "Qta预加载 准备界面", ["itemName", _]), _ ? (h = defQtaItemClasses.get(_)) ? (h = new h) && (h.SetPreloadQta(M); this.NOC.set(M, h), n.push(h.CreateByResourceIdAsync(_))) : QtaLog_1.QtaLog.Error(i, "Qta预加载 缺少界面Class", ["itemName", _]) : (h = ModelManager_1.ModelManager.QtaModel?.GetQtaViewName(M), QtaLog_1.QtaLog.Debug(i, "Qta预加载 界面配置", ["viewName", h]), h ? (i.QtaViewName = h ?? ""; _ = {
+                    QtaHandleId: i.HandleId,
                     FinishCallback: (t, e) =>
                     {
                         QtaController.StopQtaByResult(e)
                     }
-                }, UiManager_1.UiManager.IsViewShow(h) ? UiManager_1.UiManager.GetViewByName(h)?.SetQtaParam(l) : await UiManager_1.UiManager.OpenViewAsync(h, l))
+                }, UiManager_1.UiManager.IsViewShow(h) ? UiManager_1.UiManager.GetViewByName(h)?.SetQtaParam(_) : await UiManager_1.UiManager.OpenViewAsync(h, _)) : QtaLog_1.QtaLog.Debug(i, "Qta预加载 无界面的Qta"))
             }
-            await Promise.allSettled(n);
-            var _ = [];
+            await Promise.allSettled(n), QtaLog_1.QtaLog.Debug(i, "Qta预加载 界面完成", ["qtaIdList", t]);
+            var Q = [];
             for (const m of t)
-                for (const v of ModelManager_1.ModelManager.QtaModel.LoadQtaResource(m)) _.push(v);
-            await Promise.all(_), QtaLog_1.QtaLog.Info(a, "Qta预加载 全部完成", ["qtaIdList", t]);
+                for (const g of ModelManager_1.ModelManager.QtaModel.LoadQtaResource(m)) Q.push(g);
+            await Promise.all(Q), QtaLog_1.QtaLog.Info(i, "Qta预加载 全部完成", ["qtaIdList", t]);
             this.qOC = !1
         }
         return !0
@@ -274,10 +278,10 @@ QtaController.HOC = !1;
 QtaController.FOC = new QtaPromptPlayer_1.QtaPromptPlayer;
 QtaController.qsm = () =>
 {
-    _a.IsInQta() && _a.StopCurrentQta()
+    _a.IsInQta() && (QtaLog_1.QtaLog.Debug(_a.nx, "开始QTE时 结束Qta"), _a.StopCurrentQta())
 };
 QtaController.Ilt = () =>
 {
-    _a.IsInQta() && _a.nx?.IsActive() && _a.nx?.IsPending() && _a.SetQtaTimeDilation(_a.nx.Config.BaseConfig.TimeDilation)
+    _a.IsInQta() && _a.nx?.IsActive() && _a.nx?.IsPending() && (QtaLog_1.QtaLog.Debug(_a.nx, "传送状态结束, 尝试恢复Qta时停"); _a.SetQtaTimeDilation(_a.nx.Config.BaseConfig.TimeDilation))
 };
 //# sourceMappingURL=QtaController.js.map

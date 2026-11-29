@@ -158,8 +158,8 @@ class InteractionModel extends ModelBase_1.ModelBase
                 }
             } return this.x_i = e.length, e.sort((t, e) =>
         {
-            t = t.GetComponent(219);
-            e = e.GetComponent(219);
+            t = t.GetComponent(221);
+            e = e.GetComponent(221);
             t = t.GetInteractController().InteractEntity.Priority;
             return e.GetInteractController().InteractEntity.Priority - t
         }), t
@@ -171,7 +171,7 @@ class InteractionModel extends ModelBase_1.ModelBase
     CanAutoPickUp(t)
     {
         var e;
-        return !!t?.Valid && !t.GetComponent(292)?.GetIsDisableOneClickCollection() && !(!(e = t.GetComponent(219))?.IsPawnInteractive() || !t.GetComponent(135)?.IsDropItem() && !e.IsCollection() && (!e.IsAnimationItem() || !(e = t.GetComponent(0))?.Valid || !(t = e.GetPbEntityInitData()) || !(e = t.ComponentsData) || e.CollectComponent.Disabled))
+        return !!t?.Valid && !t.GetComponent(294)?.GetIsDisableOneClickCollection() && !(!(e = t.GetComponent(221))?.IsPawnInteractive() || !t.GetComponent(135)?.IsDropItem() && !e.IsCollection() && (!e.IsAnimationItem() || !(e = t.GetComponent(0))?.Valid || !(t = e.GetPbEntityInitData()) || !(e = t.ComponentsData) || e.CollectComponent.Disabled))
     }
     GetOptionInstanceIdByIndex(t)
     {
@@ -326,7 +326,7 @@ t.GetComponent(0)?.GetPbDataId()]), -1)
     {
         if (t)
         {
-            t = t.GetComponent(219);
+            t = t.GetComponent(221);
             if (t) return t.GetInteractController()
         }
     }
@@ -412,7 +412,7 @@ t.GetComponent(0)?.GetPbDataId()]), -1)
     }
     LockInteraction(t, e)
     {
-        t = t?.GetComponent(219);
+        t = t?.GetComponent(221);
         t && t.Valid && t.SetServerLockInteract(e, "Interacting Notify")
     }
     GetInteractEntityIds()
@@ -426,7 +426,7 @@ t.GetComponent(0)?.GetPbDataId()]), -1)
     RecoverInteractFromLock()
     {
         var t;
-        this.LockInteractionEntity && (t = EntitySystem_1.EntitySystem.GetComponent(this.LockInteractionEntity, 219); this.LockInteractionEntity = void 0, ModelManager_1.ModelManager.BattleUiModel.ChildViewData.ShowBattleView(1), t?.AfterUnlockInteractionEntity(), InputDistributeController_1.InputDistributeController.RefreshInputTag())
+        this.LockInteractionEntity && (t = EntitySystem_1.EntitySystem.GetComponent(this.LockInteractionEntity, 221); this.LockInteractionEntity = void 0, ModelManager_1.ModelManager.BattleUiModel.ChildViewData.ShowBattleView(1), t?.AfterUnlockInteractionEntity(), InputDistributeController_1.InputDistributeController.RefreshInputTag())
     }
     RegisterExternalInteractInfo(t)
     {

@@ -10,8 +10,8 @@ class QueryAkiExcelFieldValuesTool
 {
     constructor(e, i)
     {
-        this.KgS = e;
-        this.fIS = i;
+        this.UvS = e;
+        this.tAS = i;
         this.Definition = {
             Name: "query_aki_excel_field_values",
             Description: ["查询对象字段对应的 AkiBase 配置候选或指定 Key 详情。字段必须是 AkiExcelKeySelectorScheme；", "工具会从真实 Scheme 推导 ExcelType，禁止自行指定表。先用 read_object 或检查结果获取含数组下标的 FieldPath；", "可根据 AvailableDetailFields 追加 IncludeFields。写入候选后应调用 validate 做完整对象检查。"].join(" "),
@@ -85,8 +85,8 @@ class QueryAkiExcelFieldValuesTool
     {
         var i = String(e.Uid ?? "");
         r = String(e.FieldPath ?? "");
-        t = this.KgS.GetObjectData(i);
-        s = this.KgS.GetSchemeType(i);
+        t = this.UvS.GetObjectData(i);
+        s = this.UvS.GetSchemeType(i);
         if (!t || !s) return {
             Success: !1,
             Error:
@@ -99,7 +99,7 @@ class QueryAkiExcelFieldValuesTool
         {
             return {
                 Success: !0,
-                Data: this.fIS.QueryFieldValues(
+                Data: this.tAS.QueryFieldValues(
                 {
                     ObjectUid: i,
                     SchemeType: s,

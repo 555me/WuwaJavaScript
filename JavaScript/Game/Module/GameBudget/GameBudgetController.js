@@ -63,7 +63,7 @@ class GameBudgetController extends ControllerBase_1.ControllerBase
             {
                 let e = void 0;
                 var r;
-                t && t instanceof TsBaseCharacter_1.default && (r = ModelManager_1.ModelManager.CreatureModel?.GetEntityById(t.EntityId)?.Entity) && (e = r.GetComponent(323)?.GetCenterActorLocationOffset()), GameBudgetInterfaceController_1.GameBudgetInterfaceController.OnChangeCenterRole(t, e)
+                t && t instanceof TsBaseCharacter_1.default && (r = ModelManager_1.ModelManager.CreatureModel?.GetEntityById(t.EntityId)?.Entity) && (e = r.GetComponent(325)?.GetCenterActorLocationOffset()), GameBudgetInterfaceController_1.GameBudgetInterfaceController.OnChangeCenterRole(t, e)
             }
         else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Game", 62, "[GameBudget]当前模式不允许自由设置CenterActor", ["CurrentMode";
 this.bj_?.GameBudgetModeName])

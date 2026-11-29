@@ -33,12 +33,12 @@ this.eTt]]
     }
     Refresh(t, s, i, e)
     {
-        this.ACS(3, 4, 5, 6, t, i);
-        this.ACS(7, 8, 9, 10, s, i);
+        this.PSS(3, 4, 5, 6, t, i);
+        this.PSS(7, 8, 9, 10, s, i);
         this.GetItem(1)?.SetUIActive(!e);
         this.GetItem(2)?.SetUIActive(e)
     }
-    ACS(t, s, i, e, h, a)
+    PSS(t, s, i, e, h, a)
     {
         this.GetText(e)?.SetText(h.Text);
         this.GetItem(i)?.SetUIActive(a);

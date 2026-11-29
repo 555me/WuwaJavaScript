@@ -92,12 +92,12 @@ let SceneBulletComponent = SceneBulletComponent_1 = class SceneBulletComponent e
         var i = this.Entity.GetComponent(0)?.ComponentDataMap.get("Kys");
         return this.JUn = MathUtils_1.MathUtils.LongToBigInt(i?.Kys?._Vn);
         this.V4l = t.DisableGenerateByRange ?? !1;
-        this.zQf = this.Entity.GetComponent(361), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange; this.m1n), !0
+        this.zQf = this.Entity.GetComponent(363), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange; this.m1n), !0
     }
     OnStart()
     {
         var t = this.Entity.GetComponent(95);
-        e = (!this.V4l && t ? (this.vtn = t; this.vtn.AddOnEntityOverlapCallback(this.zcn)) : this.Jcn = !0; this.Entity.GetComponent(218));
+        e = (!this.V4l && t ? (this.vtn = t; this.vtn.AddOnEntityOverlapCallback(this.zcn)) : this.Jcn = !0; this.Entity.GetComponent(220));
         for (const i of this.Ycn.keys())
             if (e.HasTag(i))
             {

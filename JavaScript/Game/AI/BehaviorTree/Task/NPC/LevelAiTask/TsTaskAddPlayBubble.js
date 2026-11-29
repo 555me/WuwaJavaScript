@@ -17,6 +17,7 @@ class TsTaskAddPlayBubble extends TsTaskAbortImmediatelyBase_1.default
         this.FlowListName = "";
         this.FlowId = 0;
         this.StateId = 0;
+        this.WaitTime = 0;
         this.PbDataIds = void 0;
         this.IsRangeFollowEntity = !1;
         this.EnterRadius = 0;
@@ -127,7 +128,7 @@ t.GetClass().GetName()]);
                 OuterConfig: o
             } : void 0,
             Flow: s,
-            WaitTime: 0,
+            WaitTime: this.WaitTime,
             RedDot: !1
         };
         o = new DynamicFlowController_1.DynamicFlowActorInfo;

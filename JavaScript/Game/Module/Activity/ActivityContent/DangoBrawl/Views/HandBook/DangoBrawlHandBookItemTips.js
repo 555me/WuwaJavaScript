@@ -25,9 +25,9 @@ class DangoBrawlHandBookItemTips extends UiPanelBase_1.UiPanelBase
     constructor()
     {
         super(...arguments);
-        this.XzS = "T_DangoBrawl_TipsIconDamage";
-        this.YzS = "T_DangoBrawl_TipsIconCd";
-        this.zzS = "T_DangoBrawl_TipsIconCost";
+        this.JuM = "T_DangoBrawl_TipsIconDamage";
+        this.ZuM = "T_DangoBrawl_TipsIconCd";
+        this.ecM = "T_DangoBrawl_TipsIconCost";
         this.R0m = void 0;
         this.Gxt = void 0;
         this.ESc = void 0;
@@ -54,17 +54,17 @@ class DangoBrawlHandBookItemTips extends UiPanelBase_1.UiPanelBase
         var a = [];
         return 0 < t && a.push(Object.assign(new DangoBrawlInterface_1.DangoBrawlItemTipsAttrData,
         {
-            AttrIcon: ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(this.XzS),
+            AttrIcon: ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(this.JuM),
             AttrName: DangoBrawlDefine_1.EDangoBrawlTextKey.ItemTipsDamage,
             AttrValue: t.toString()
         })), 0 < e && (t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(DangoBrawlDefine_1.EDangoBrawlTextKey.ItemTipsCd2Second) ?? "", a.push(Object.assign(new DangoBrawlInterface_1.DangoBrawlItemTipsAttrData,
         {
-            AttrIcon: ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(this.YzS),
+            AttrIcon: ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(this.ZuM),
             AttrName: DangoBrawlDefine_1.EDangoBrawlTextKey.ItemTipsCd,
             AttrValue: StringUtils_1.StringUtils.Format(t, e.toFixed(1).replace(/\.0$/, ""))
         }))), 0 < i && a.push(Object.assign(new DangoBrawlInterface_1.DangoBrawlItemTipsAttrData,
         {
-            AttrIcon: ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(this.zzS),
+            AttrIcon: ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(this.ecM),
             AttrName: DangoBrawlDefine_1.EDangoBrawlTextKey.ItemTipsCost,
             AttrValue: i.toString()
         })), a
@@ -78,16 +78,16 @@ class DangoBrawlHandBookItemTips extends UiPanelBase_1.UiPanelBase
             i.push(Object.assign(new DangoBrawlInterface_1.DangoBrawlItemTipsDescData,
             {
                 Desc: e.SpeEffectDesc[t] ?? "",
-                DescParams: this.JzS(a)
+                DescParams: this.tcM(a)
             }))
         }
         return i
     }
-    JzS(t)
+    tcM(t)
     {
         return void 0 === t ? [] : [...t.ArrayString]
     }
-    ZzS(t)
+    icM(t)
     {
         return [...t.StarDescParam]
     }
@@ -130,7 +130,7 @@ this.U1a.CreateThenShowByActorAsync(this.GetItem(17).GetOwner())])
         this.fGt = t;
         var e, i, a, r, n, s;
         o = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetItemConfigById(t.ItemId);
-        void 0 !== o && (e = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetItemQualityConfigById(t.ItemQuality), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), t.ItemName); this.GetItem(1)?.SetUIActive(!t.IsUnlocked); n = o.OccupationId; n = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetOccupationConfigById(n)?.TagIdList ?? []; s = o.Damage; r = o.Cd / 1e3; i = o.Cost; a = o.IsSpeItem; s = this.NSy(s, r, i); r = this.VSy(o); this.ESc?.RefreshByData(n); this.R0m?.RefreshByData(s); this.Gxt?.RefreshByData(r), (n = []).push(this.SetTextureAsync(e.HandBookBgIcon; this.GetTexture(0))), void 0 !== this.B1c && n.push(this.B1c.RefreshAsync(t.ItemId)), await Promise.all(n); this.pXv(i); s = !StringUtils_1.StringUtils.IsBlank(o.StarDesc); this.GetSprite(11)?.SetUIActive(s); this.GetItem(12)?.SetUIActive(s), s && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(13), o.StarDesc, ...this.ZzS(o)); this.GetButton(14)?.RootUIComp.SetUIActive(this.HSy()); this.GetItem(18)?.SetUIActive(a))
+        void 0 !== o && (e = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetItemQualityConfigById(t.ItemQuality), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), t.ItemName); this.GetItem(1)?.SetUIActive(!t.IsUnlocked); n = o.OccupationId; n = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetOccupationConfigById(n)?.TagIdList ?? []; s = o.Damage; r = o.Cd / 1e3; i = o.Cost; a = o.IsSpeItem; s = this.NSy(s, r, i); r = this.VSy(o); this.ESc?.RefreshByData(n); this.R0m?.RefreshByData(s); this.Gxt?.RefreshByData(r), (n = []).push(this.SetTextureAsync(e.HandBookBgIcon; this.GetTexture(0))), void 0 !== this.B1c && n.push(this.B1c.RefreshAsync(t.ItemId)), await Promise.all(n); this.pXv(i); s = !StringUtils_1.StringUtils.IsBlank(o.StarDesc); this.GetSprite(11)?.SetUIActive(s); this.GetItem(12)?.SetUIActive(s), s && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(13), o.StarDesc, ...this.icM(o)); this.GetButton(14)?.RootUIComp.SetUIActive(this.HSy()); this.GetItem(18)?.SetUIActive(a))
     }
     pXv(t)
     {

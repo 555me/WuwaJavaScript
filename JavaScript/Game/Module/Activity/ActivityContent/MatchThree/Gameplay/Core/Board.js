@@ -31,16 +31,16 @@ class Board
 {
     constructor()
     {
-        this.AiM = [];
-        this.UiM = [];
-        this.BiM = [];
-        this.xiM = [];
-        this.kiM = new Map;
+        this.xfM = [];
+        this.kfM = [];
+        this.GfM = [];
+        this.OfM = [];
+        this.qfM = new Map;
         for (let e = 0; e < MatchThreeGameplayDefine_1.ROWS; e++)
         {
             var t = [];
             for (let e = 0; e < MatchThreeGameplayDefine_1.COLS; e++) t.push(new Cell);
-            this.AiM.push(t)
+            this.xfM.push(t)
         }
     }
     InBounds(e, t)
@@ -49,17 +49,17 @@ class Board
     }
     GetPiece(e, t)
     {
-        return this.AiM[e][t].Piece
+        return this.xfM[e][t].Piece
     }
     SetPiece(e, t, r)
     {
-        this.AiM[e][t].Piece = r
+        this.xfM[e][t].Piece = r
     }
     SwapPiece(e, t)
     {
-        var r = this.AiM[e.Row][e.Col].Piece;
-        this.AiM[e.Row][e.Col].Piece = this.AiM[t.Row][t.Col].Piece;
-        this.AiM[t.Row][t.Col].Piece = r
+        var r = this.xfM[e.Row][e.Col].Piece;
+        this.xfM[e.Row][e.Col].Piece = this.xfM[t.Row][t.Col].Piece;
+        this.xfM[t.Row][t.Col].Piece = r
     }
     HasPieceWithComponentType(e)
     {
@@ -71,7 +71,7 @@ class Board
             for (let t = 0; t < MatchThreeGameplayDefine_1.ROWS; t++)
                 for (let e = 0; e < MatchThreeGameplayDefine_1.COLS; e++)
                 {
-                    var i = this.AiM[t][e].Piece;
+                    var i = this.xfM[t][e].Piece;
                     if (i)
                         for (const a of i.Components)
                             if (r.includes(PieceComponentFactory_1.PieceComponentFactory.GetComponentType(a))) return new MatchThreeGameplayDefine_1.GridPosition(t, e)
@@ -79,22 +79,22 @@ class Board
     }
     RentPiece(e, t)
     {
-        var r = this.UiM.pop() ?? new Piece_1.Piece;
-        return r.Reset(), void 0 !== e && this.GiM(r, e, t), r
+        var r = this.kfM.pop() ?? new Piece_1.Piece;
+        return r.Reset(), void 0 !== e && this.FfM(r, e, t), r
     }
     ReplacePiece(e, t, r, i)
     {
-        if (this.AiM[e][t].Piece) return r = this.RentPiece(r, i);
-        this.OiM(e, t, r), r
+        if (this.xfM[e][t].Piece) return r = this.RentPiece(r, i);
+        this.NfM(e, t, r), r
     }
     RecolorPiece(e, t, r)
     {
-        var i = this.AiM[e][t].Piece;
-        if (i && MatchThreeGameplayDefine_1.NormalPieceTypes.has(i.Type) && MatchThreeGameplayDefine_1.NormalPieceTypes.has(r)) return i.Type === r ? i : (i = this.qiM(e, t)) ? (i.Type = r; this.OiM(e, t, i), i) : void 0
+        var i = this.xfM[e][t].Piece;
+        if (i && MatchThreeGameplayDefine_1.NormalPieceTypes.has(i.Type) && MatchThreeGameplayDefine_1.NormalPieceTypes.has(r)) return i.Type === r ? i : (i = this.VfM(e, t)) ? (i.Type = r; this.NfM(e, t, i), i) : void 0
     }
     AppendComponents(e, t, r)
     {
-        var i = this.qiM(e, t);
+        var i = this.VfM(e, t);
         if (i)
         {
             for (const h of r)
@@ -102,22 +102,22 @@ class Board
                 var a = PieceComponentFactory_1.PieceComponentFactory.Create(h);
                 a && i.Append(a)
             }
-            return this.OiM(e, t, i), i
+            return this.NfM(e, t, i), i
         }
     }
-    qiM(e, t)
+    VfM(e, t)
     {
-        e = this.AiM[e][t].Piece;
+        e = this.xfM[e][t].Piece;
         if (e) return (t = this.RentPiece()).CopyFrom(e), t
     }
-    OiM(e, t, r)
+    NfM(e, t, r)
     {
-        var i = this.AiM[e][t].Piece;
-        this.AiM[e][t].Piece = r, i && this.ReturnPiece(i)
+        var i = this.xfM[e][t].Piece;
+        this.xfM[e][t].Piece = r, i && this.ReturnPiece(i)
     }
-    GiM(t, e, r)
+    FfM(t, e, r)
     {
-        var i = this.FiM(e);
+        var i = this.HfM(e);
         if (t.Type = e, r && 0 !== r.length)
         {
             var a = [...i.Components];
@@ -133,29 +133,29 @@ class Board
     }
     ReturnPiece(e)
     {
-        this.BiM.push(e)
+        this.GfM.push(e)
     }
     RotateRecycleBuffer()
     {
-        this.UiM.push(...this.xiM);
-        this.xiM.length = 0;
-        var e = this.xiM;
-        this.xiM = this.BiM;
-        this.BiM = e
+        this.kfM.push(...this.OfM);
+        this.OfM.length = 0;
+        var e = this.OfM;
+        this.OfM = this.GfM;
+        this.GfM = e
     }
     ClearPiece(e, t)
     {
-        var r = this.AiM[e][t].Piece;
-        r && (this.AiM[e][t].Piece = void 0; this.ReturnPiece(r))
+        var r = this.xfM[e][t].Piece;
+        r && (this.xfM[e][t].Piece = void 0; this.ReturnPiece(r))
     }
     GetPieceGain(e)
     {
-        e = this.FiM(e);
+        e = this.HfM(e);
         return [e.Energy, e.Score]
     }
-    FiM(e)
+    HfM(e)
     {
-        var t = this.kiM.get(e);
+        var t = this.qfM.get(e);
         if (t) return t;
         var t = MatchThreeConfig_1.MatchThreeConfig.GetPieceConfig(e);
         r = [];
@@ -166,7 +166,7 @@ class Board
             a && (r.push(a), i |= a.Caps)
         }
         t = new PiecePrototype(r, i, t?.Energy ?? 0, t?.Score ?? 0);
-        return this.kiM.set(e, t), t
+        return this.qfM.set(e, t), t
     }
     Apply(e)
     {
@@ -176,12 +176,12 @@ class Board
             for (let e = 0; e < MatchThreeGameplayDefine_1.COLS; e++)
             {
                 this.ClearPiece(t, e);
-                var i = this.NiM(r[t], e);
+                var i = this.jfM(r[t], e);
                 i && 0 !== i.length && 0 !== i[0] && this.SetPiece(t, e; this.RentPiece(i[0], 1 < i.length ? i.slice(1) : void 0))
             }
         return !0
     }
-    NiM(e, t)
+    jfM(e, t)
     {
         switch (t)
         {

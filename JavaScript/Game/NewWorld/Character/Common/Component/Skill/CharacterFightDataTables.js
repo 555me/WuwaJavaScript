@@ -58,7 +58,7 @@ function getCommonSkillInfoTable(e)
 {
     switch (e)
     {
-        case Protocol_1.Aki.Protocol.kks.zAS:
+        case Protocol_1.Aki.Protocol.kks.X4S:
             return ConfigManager_1.ConfigManager.WorldConfig.GetRoleCommonSkillInfo();
         case Protocol_1.Aki.Protocol.kks.Proto_Monster:
             return ConfigManager_1.ConfigManager.WorldConfig.GetMonsterCommonSkillInfo();
@@ -73,7 +73,7 @@ function getCommonSkillRowNames(e)
 {
     switch (e)
     {
-        case Protocol_1.Aki.Protocol.kks.zAS:
+        case Protocol_1.Aki.Protocol.kks.X4S:
             return ConfigManager_1.ConfigManager.WorldConfig.GetRoleCommonSkillRowNames();
         case Protocol_1.Aki.Protocol.kks.Proto_Monster:
             return ConfigManager_1.ConfigManager.WorldConfig.GetMonsterCommonSkillRowNames();

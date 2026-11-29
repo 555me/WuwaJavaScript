@@ -20,17 +20,18 @@ class AiStateMachineTaskPatrol extends AiStateMachineTask_1.AiStateMachineTask
         this.Hte = void 0;
         this.Bte = void 0;
         this.MoveState = 0;
-        this.OpenDebugMode = !1
+        this.OpenDebugMode = !1;
+        this.SplineIndex = -1
     }
     OnInit(t)
     {
         return this.MoveState = t.TaskPatrol.MoveState;
-        this.OpenDebugMode = t.TaskPatrol.OpenDebugMode, !0
+        this.OpenDebugMode = t.TaskPatrol.OpenDebugMode;
+        this.SplineIndex = t.TaskPatrol.SplineIndex ?? -1, !0
     }
     OnEnter(t)
     {
-        this.Bte = this.Node.AiComponent.AiController;
-        this.Bte && (this.JLn = this.Bte.AiPatrol; this.$ie = this.JLn.GetConfig(); this.$ie) && (this.Jh = this.Bte.CharAiDesignComp.Entity; this.Gce = this.Jh.GetComponent(51); this.mBe = this.Jh.GetComponent(118); this.zLn = this.Jh.GetComponent(55); this.Hte = this.Bte.CharActorComp; this.zLn) ? this.ZLn() : this.$ne()
+        this.Bte = this.Node.AiComponent.AiController, !this.Bte || (this.JLn = this.Bte.AiPatrol; this.$ie = this.JLn.GetConfig(), !this.$ie) || (this.Jh = this.Bte.CharAiDesignComp.Entity; this.Gce = this.Jh.GetComponent(51); this.mBe = this.Jh.GetComponent(118); this.zLn = this.Jh.GetComponent(55); this.Hte = this.Bte.CharActorComp, !this.zLn) || 0 <= this.SplineIndex && !this.JLn.SwitchPatrolSplineByIndex(this.SplineIndex) ? this.$ne() : this.ZLn()
     }
     OnExit(t)
     {
@@ -59,7 +60,7 @@ class AiStateMachineTaskPatrol extends AiStateMachineTask_1.AiStateMachineTask
     {
         const i = this.JLn?.PatrolPoint;
         var t;
-        i && (this.zLn.HasPatrolRecord() ? this.zLn.ResumePatrol(this.$ie.SplineEntityId, "AiStateMachineTaskPatrol") : (t = {
+        i && (this.zLn.HasPatrolRecord(this.$ie.SplineEntityId) ? this.zLn.ResumePatrol(this.$ie.SplineEntityId, "AiStateMachineTaskPatrol") : (t = {
             DebugMode: this.OpenDebugMode,
             StartMode: 1,
             ReturnFalseWhenNavigationFailed: !1,

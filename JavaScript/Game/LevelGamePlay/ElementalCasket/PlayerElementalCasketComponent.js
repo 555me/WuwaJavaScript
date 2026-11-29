@@ -59,8 +59,8 @@ let PlayerElementalCasketComponent = class PlayerElementalCasketComponent extend
         super(...arguments);
         this.pwy = void 0;
         this.Config = new PlayerElementalCasketConfig_1.PlayerElementalCasketConfig;
-        this.i3S = !1;
-        this.pES = !1;
+        this.wWS = !1;
+        this.KPS = !1;
         this.FieldElementType = void 0;
         this.mCy = void 0;
         this.FieldShapeComp = void 0;
@@ -69,71 +69,71 @@ let PlayerElementalCasketComponent = class PlayerElementalCasketComponent extend
         this.pjy = !1;
         this.vjy = void 0;
         this.zWy = void 0;
-        this.cqS = void 0;
+        this.j$S = void 0;
         this.ElementalCoreHandleId = 0;
-        this.I9M = 0;
+        this.tuE = 0;
         this.ElementalCoreVisible = !1;
-        this.sGS = void 0;
+        this.rHS = void 0;
         this.MatchWell = void 0;
         this.PendingMismatch = !1;
-        this.T9M = !1;
+        this.iuE = !1;
         this.tz_ = void 0;
-        this.iPM = !1;
-        this.r3S = !1;
+        this.I8M = !1;
+        this.bWS = !1;
         this.IsBlockElemental = !1;
-        this.vES = () =>
+        this.QPS = () =>
         {
-            0 !== this.ElementalCoreState && (this.ElementalCoreVisible = !0; this.pjy ? this.sGS && this.Bhi(this.sGS) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 49, "匣子核心加载结束"); this.pjy = !0; this.wjy()))
+            0 !== this.ElementalCoreState && (this.ElementalCoreVisible = !0; this.pjy ? this.rHS && this.Bhi(this.rHS) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 49, "匣子核心加载结束"); this.pjy = !0; this.wjy()))
         };
-        this.yES = () =>
+        this.XPS = () =>
         {
             this.ElementalCoreVisible = !1
         };
         this.ddu = t =>
         {
             t = t.PlotLevel;
-            this.r3S = "LevelA" === t || "LevelB" === t || "LevelC" === t;
-            this.SES()
+            this.bWS = "LevelA" === t || "LevelB" === t || "LevelC" === t;
+            this.YPS()
         };
         this.hWe = t =>
         {
-            this.r3S = !1;
-            this.SES()
+            this.bWS = !1;
+            this.YPS()
         };
         this.Zpe = t =>
         {
-            this.SES()
+            this.YPS()
         };
         this.t$s = (t, e, i, s) =>
         {
-            t && this.SES()
+            t && this.YPS()
         };
         this.xie = () =>
         {
             this.iz_();
-            this.SES()
+            this.YPS()
         };
-        this.MES = (t, e) =>
+        this.zPS = (t, e) =>
         {
-            this.SES()
+            this.YPS()
         }
     }
     get FieldOpened()
     {
-        return this.pES
+        return this.KPS
     }
     set FieldOpened(t)
     {
-        this.IsBlockElemental && t || (this.pES = t)
+        this.IsBlockElemental && t || (this.KPS = t)
     }
     get ElementalCoreState()
     {
-        return this.I9M
+        return this.tuE
     }
     set ElementalCoreState(t)
     {
-        this.I9M = t;
-        this.T9M && !this.R9M() && (this.T9M = !1, Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 49, "匣子核心延迟隐藏兑现", ["state", t]); this.TES(!1))
+        this.tuE = t;
+        this.iuE && !this.ruE() && (this.iuE = !1, Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 49, "匣子核心延迟隐藏兑现", ["state", t]); this.eDS(!1))
     }
     get cCy()
     {
@@ -146,7 +146,7 @@ let PlayerElementalCasketComponent = class PlayerElementalCasketComponent extend
     }
     OnPostActivate()
     {
-        this.Entity.GetComponent(0).GetPlayerId() === ModelManager_1.ModelManager.CreatureModel.GetPlayerId() && (this.TryRefreshElementalCorePassively(); this.gCy(); this.umS(); this.yjy(); this.H9y = {
+        this.Entity.GetComponent(0).GetPlayerId() === ModelManager_1.ModelManager.CreatureModel.GetPlayerId() && (this.TryRefreshElementalCorePassively(); this.gCy(); this.D0S(); this.yjy(); this.H9y = {
             GetElementalType: () => this.FieldElementType,
             IsEnabled: () => this.FieldOpened,
             GetVolume: () =>
@@ -174,7 +174,7 @@ let PlayerElementalCasketComponent = class PlayerElementalCasketComponent extend
     {
         return this.H9y && (ControllerHolder_1.ControllerHolder.ElementalFieldVolumeController.UnregisterProvider(this.Entity.Id); this.H9y = void 0);
         this.DestroyElementalCore();
-        this.IES();
+        this.ZPS();
         this.pwy?.Destroy();
         this.pwy = void 0;
         this.FieldOpened = !1;
@@ -192,9 +192,9 @@ let PlayerElementalCasketComponent = class PlayerElementalCasketComponent extend
     RefreshPlayerFieldType()
     {
         var t = ModelManager_1.ModelManager.ElementalCasketModel.PlayerFieldElementalType;
-        void 0 === t ? this.ESS() : this.ISS(t)
+        void 0 === t ? this.cLS() : this.dLS(t)
     }
-    ISS(t)
+    dLS(t)
     {
         this.FieldElementType = t;
         this.Config.EnsureLoaded(() =>
@@ -202,18 +202,18 @@ let PlayerElementalCasketComponent = class PlayerElementalCasketComponent extend
             this.gCy()
         })
     }
-    umS()
+    D0S()
     {
         var t = ModelManager_1.ModelManager.ElementalCasketModel;
         t && 0 !== t.PlayerElementalFieldBlockHolders.size && this.cCy.AddAbilities([5])
     }
     gCy()
     {
-        !this.i3S && void 0 !== this.FieldElementType && this.Config.Loaded && this.Entity.IsInit && (this.i3S = !0; this.cCy.AddAbilities(playerElementalFieldAbilities); this.r3S = ModelManager_1.ModelManager.PlotModel.IsInHighLevelPlot(); this.EES(); this.SES())
+        !this.wWS && void 0 !== this.FieldElementType && this.Config.Loaded && this.Entity.IsInit && (this.wWS = !0; this.cCy.AddAbilities(playerElementalFieldAbilities); this.bWS = ModelManager_1.ModelManager.PlotModel.IsInHighLevelPlot(); this.JPS(); this.YPS())
     }
-    ESS()
+    cLS()
     {
-        void 0 !== this.FieldElementType && (this.FieldElementType = void 0; this.i3S = !1; this.FieldOpened = !1; this.pwy?.RemoveAbilities(playerElementalFieldAbilities); this.IES(); this.IsBlockElemental = !1; this.r3S = !1)
+        void 0 !== this.FieldElementType && (this.FieldElementType = void 0; this.wWS = !1; this.FieldOpened = !1; this.pwy?.RemoveAbilities(playerElementalFieldAbilities); this.ZPS(); this.IsBlockElemental = !1; this.bWS = !1)
     }
     CreateShape()
     {
@@ -253,15 +253,15 @@ let PlayerElementalCasketComponent = class PlayerElementalCasketComponent extend
     {
         return 1 === this.ElementalCoreState
     }
-    R9M()
+    ruE()
     {
-        return 4 === this.I9M || 5 === this.I9M || 6 === this.I9M
+        return 4 === this.tuE || 5 === this.tuE || 6 === this.tuE
     }
     RefreshElementalCore(t)
     {
         var e, i;
         s = ModelManager_1.ModelManager.ElementalCasketModel.PlayerElementalCoreData;
-        s && (e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(s.FoundationPbDataId); i = this.Tjy(e)) && ((i = i.GetCoreTransform()) ? (this.ElementalCoreState = t; this.cqS = {
+        s && (e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(s.FoundationPbDataId); i = this.Tjy(e)) && ((i = i.GetCoreTransform()) ? (this.ElementalCoreState = t; this.j$S = {
             Location: Vector_1.Vector.Create(i.GetLocation()),
             Rotation: Rotator_1.Rotator.Create(i.Rotator()),
             Foundation: e,
@@ -277,31 +277,31 @@ let PlayerElementalCasketComponent = class PlayerElementalCasketComponent extend
         var t = ModelManager_1.ModelManager.ElementalCasketModel.PlayerElementalCoreData;
         if (t)
         {
-            this.WrS();
+            this.zsS();
             const i = t.FoundationPbDataId;
             var e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(i);
-            e?.IsInit ? this.dqS(e, t.CoreResourcePath) : this.zWy = WaitEntityTask_1.WaitEntityTask.CreateWithPbDataId("ElementalCasketPassiveHold", i; t =>
+            e?.IsInit ? this.$$S(e, t.CoreResourcePath) : this.zWy = WaitEntityTask_1.WaitEntityTask.CreateWithPbDataId("ElementalCasketPassiveHold", i; t =>
             {
                 this.zWy = void 0;
                 var e = ModelManager_1.ModelManager.ElementalCasketModel.PlayerElementalCoreData;
-                t && e ? (t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(i); this.dqS(t, e.CoreResourcePath)) : this.ResetElementalCore()
+                t && e ? (t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(i); this.$$S(t, e.CoreResourcePath)) : this.ResetElementalCore()
             }, void 0, !1)
         }
         else this.ResetElementalCore()
     }
-    dqS(t, e)
+    $$S(t, e)
     {
-        var i = this.cqS;
+        var i = this.j$S;
         i && t.Id === i.Foundation.Id && e === i.OverridePath || (this.DestroyElementalCore(); this.RefreshElementalCore(2))
     }
-    WrS()
+    zsS()
     {
         this.zWy && (this.zWy.Cancel(); this.zWy = void 0)
     }
     ResetElementalCore()
     {
         var t, e;
-        0 === this.ElementalCoreState ? this.WrS() : (this.IsBlockElemental || (t = this.GetElementalCoreActor()?.D_GetTransform(); e = (e = this.cqS?.ElementalType) ? this.Config.CoreConfig?.ResetCoreEffectMap.get(e) : void 0, t && e && EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, t, e, "SpawnResetElementalCoreEffect", new EffectContext_1.EffectContext(this.Entity.Id))); this.DestroyElementalCore())
+        0 === this.ElementalCoreState ? this.zsS() : (this.IsBlockElemental || (t = this.GetElementalCoreActor()?.D_GetTransform(); e = (e = this.j$S?.ElementalType) ? this.Config.CoreConfig?.ResetCoreEffectMap.get(e) : void 0, t && e && EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, t, e, "SpawnResetElementalCoreEffect", new EffectContext_1.EffectContext(this.Entity.Id))); this.DestroyElementalCore())
     }
     OnDrawAnimationFinished()
     {
@@ -310,7 +310,7 @@ let PlayerElementalCasketComponent = class PlayerElementalCasketComponent extend
     }
     iKy()
     {
-        1 === this.ElementalCoreState ? this.Tjy(this.cqS?.Foundation)?.SetAnimating(!1) : 3 === this.ElementalCoreState && this.Tjy(this.vjy)?.SetAnimating(!1)
+        1 === this.ElementalCoreState ? this.Tjy(this.j$S?.Foundation)?.SetAnimating(!1) : 3 === this.ElementalCoreState && this.Tjy(this.vjy)?.SetAnimating(!1)
     }
     ReturnElementalCore(t)
     {
@@ -320,7 +320,7 @@ let PlayerElementalCasketComponent = class PlayerElementalCasketComponent extend
     }
     GetCoreFoundationEntityHandle()
     {
-        return this.cqS?.Foundation
+        return this.j$S?.Foundation
     }
     GetLandedFoundationCoreTransform()
     {
@@ -328,7 +328,7 @@ let PlayerElementalCasketComponent = class PlayerElementalCasketComponent extend
     }
     DestroyElementalCore()
     {
-        this.WrS();
+        this.zsS();
         this.iKy();
         this.vjy = void 0;
         this.MatchWell = void 0;
@@ -336,12 +336,12 @@ let PlayerElementalCasketComponent = class PlayerElementalCasketComponent extend
         this.cCy.RemoveAbilities(playerElementalCoreAbilities), 0 < this.ElementalCoreHandleId && (SceneInteractionManager_1.SceneInteractionManager.Get().DestroySceneInteraction(this.ElementalCoreHandleId); this.ElementalCoreHandleId = 0);
         this.pjy = !1;
         this.ElementalCoreVisible = !1;
-        this.cqS = void 0;
+        this.j$S = void 0;
         this.ElementalCoreState = 0
     }
     Tjy(t)
     {
-        return t?.IsInit ? t.Entity.GetComponent(391) : void 0
+        return t?.IsInit ? t.Entity.GetComponent(394) : void 0
     }
     GetElementalCoreActor()
     {
@@ -350,60 +350,60 @@ let PlayerElementalCasketComponent = class PlayerElementalCasketComponent extend
     yjy()
     {
         var t, e;
-        0 !== this.ElementalCoreState && this.Entity.IsInit && this.cqS && (this.pjy ? this.wjy() : 0 < this.ElementalCoreHandleId || (e = (t = this.cqS).OverridePath; e = StringUtils_1.StringUtils.IsBlank(e) ? this.Config.CoreConfig?.ResourcePath ?? "" : e, StringUtils_1.StringUtils.IsBlank(e)) || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 49, "匣子核心加载开始"); this.ElementalCoreHandleId = SceneInteractionManager_1.SceneInteractionManager.Get().CreateSceneInteractionLevel(e, 0, t.Location.ToUeVector(), t.Rotation.ToUeRotator(); this.vES, !0)))
+        0 !== this.ElementalCoreState && this.Entity.IsInit && this.j$S && (this.pjy ? this.wjy() : 0 < this.ElementalCoreHandleId || (e = (t = this.j$S).OverridePath; e = StringUtils_1.StringUtils.IsBlank(e) ? this.Config.CoreConfig?.ResourcePath ?? "" : e, StringUtils_1.StringUtils.IsBlank(e)) || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 49, "匣子核心加载开始"); this.ElementalCoreHandleId = SceneInteractionManager_1.SceneInteractionManager.Get().CreateSceneInteractionLevel(e, 0, t.Location.ToUeVector(), t.Rotation.ToUeRotator(); this.QPS, !0)))
     }
     wjy()
     {
-        this.cqS && (this.IsBlockElemental && this.TES(!1); this.Tjy(this.cqS.Foundation)?.RefreshCoreVisual(); this.cCy.AddAbilities(playerElementalCoreAbilities); this.sGS) && this.Bhi(this.sGS)
+        this.j$S && (this.IsBlockElemental && this.eDS(!1); this.Tjy(this.j$S.Foundation)?.RefreshCoreVisual(); this.cCy.AddAbilities(playerElementalCoreAbilities); this.rHS) && this.Bhi(this.rHS)
     }
-    TES(t)
+    eDS(t)
     {
-        this.ElementalCoreHandleId <= 0 || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 49, "匣子核心显隐更新", ["visible", t]), t ? SceneInteractionManager_1.SceneInteractionManager.Get().ToggleSceneInteractionVisible(this.ElementalCoreHandleId, !0, !1; this.vES) : SceneInteractionManager_1.SceneInteractionManager.Get().ToggleSceneInteractionVisible(this.ElementalCoreHandleId, !1, !1; this.yES))
+        this.ElementalCoreHandleId <= 0 || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 49, "匣子核心显隐更新", ["visible", t]), t ? SceneInteractionManager_1.SceneInteractionManager.Get().ToggleSceneInteractionVisible(this.ElementalCoreHandleId, !0, !1; this.QPS) : SceneInteractionManager_1.SceneInteractionManager.Get().ToggleSceneInteractionVisible(this.ElementalCoreHandleId, !1, !1; this.XPS))
     }
     OnEnterMatchWell(t)
     {
-        this.sGS = ModelManager_1.ModelManager.CreatureModel.GetEntityById(t);
+        this.rHS = ModelManager_1.ModelManager.CreatureModel.GetEntityById(t);
         this.MatchWell?.Id === t && (this.PendingMismatch = !1);
-        this.Bhi(this.sGS)
+        this.Bhi(this.rHS)
     }
     OnLeaveMatchWell(t)
     {
-        this.sGS?.Id === t && (this.sGS = void 0);
+        this.rHS?.Id === t && (this.rHS = void 0);
         this.MatchWell?.Id === t && (5 === this.ElementalCoreState ? this.ElementalCoreState = 6 : 4 === this.ElementalCoreState && (this.PendingMismatch = !0))
     }
     Bhi(t)
     {
         var e;
-        this.IsBlockElemental || !this.ElementalCoreVisible || 2 !== this.ElementalCoreState && 1 !== this.ElementalCoreState || (e = t?.Entity?.GetComponent(390); this.GetElementalCoreActor()?.IsValid() && e?.GetCoreBindActor()?.IsValid() && (this.iKy(); this.MatchWell = t; this.ElementalCoreState = 4))
+        this.IsBlockElemental || !this.ElementalCoreVisible || 2 !== this.ElementalCoreState && 1 !== this.ElementalCoreState || (e = t?.Entity?.GetComponent(393); this.GetElementalCoreActor()?.IsValid() && e?.GetCoreBindActor()?.IsValid() && (this.iKy(); this.MatchWell = t; this.ElementalCoreState = 4))
     }
     BackToHolding()
     {
         this.ElementalCoreState = 2;
-        this.sGS && this.Bhi(this.sGS)
+        this.rHS && this.Bhi(this.rHS)
     }
-    EES()
+    JPS()
     {
-        this.iPM || (this.iPM = !0, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotNetworkStart; this.ddu), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotNetworkEnd; this.hWe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBattleStateChanged; this.Zpe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnTeamLivingStateChange; this.t$s), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole; this.xie); this.iz_())
+        this.I8M || (this.I8M = !0, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotNetworkStart; this.ddu), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotNetworkEnd; this.hWe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBattleStateChanged; this.Zpe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnTeamLivingStateChange; this.t$s), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole; this.xie); this.iz_())
     }
-    IES()
+    ZPS()
     {
-        this.iPM && (this.iPM = !1, EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotNetworkStart; this.ddu), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotNetworkEnd; this.hWe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBattleStateChanged; this.Zpe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnTeamLivingStateChange; this.t$s), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole; this.xie); this.nz_())
+        this.I8M && (this.I8M = !1, EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotNetworkStart; this.ddu), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotNetworkEnd; this.hWe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBattleStateChanged; this.Zpe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnTeamLivingStateChange; this.t$s), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole; this.xie); this.nz_())
     }
     iz_()
     {
         this.nz_();
-        var t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(227);
+        var t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(229);
         if (t)
         {
             this.tz_ || (this.tz_ = []);
             for (const s of ElementalCasketDefine_1.blockElementalTagList)
             {
-                var e = t.ListenForTagAddOrRemove(s; this.MES);
+                var e = t.ListenForTagAddOrRemove(s; this.zPS);
                 e && this.tz_.push(e)
             }
             for (const r of ElementalCasketDefine_1.inFightAllowElementalTagList)
             {
-                var i = t.ListenForTagAddOrRemove(r; this.MES);
+                var i = t.ListenForTagAddOrRemove(r; this.zPS);
                 i && this.tz_.push(i)
             }
         }
@@ -416,32 +416,32 @@ let PlayerElementalCasketComponent = class PlayerElementalCasketComponent extend
             this.tz_.length = 0
         }
     }
-    SES()
+    YPS()
     {
-        var t = this.RES();
+        var t = this.tDS();
         if (t !== this.IsBlockElemental)
         {
             if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 49, "匣子能力屏蔽", ["isBlock", t]); this.IsBlockElemental = t) return this.FieldOpened = !1;
-            this.R9M() ? void(this.T9M = !0) : void this.TES(!1);
-            this.T9M ? this.T9M = !1 : this.TES(!0)
+            this.ruE() ? void(this.iuE = !0) : void this.eDS(!1);
+            this.iuE ? this.iuE = !1 : this.eDS(!0)
         }
     }
-    RES()
+    tDS()
     {
         var t;
-        return !!this.r3S || (t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(227), !(!ControllerHolder_1.ControllerHolder.FormationDataController.GlobalIsInFight || t?.HasAnyTag(ElementalCasketDefine_1.inFightAllowElementalTagList))) || !!t?.HasAnyTag(ElementalCasketDefine_1.blockElementalTagList) || (t = ModelManager_1.ModelManager.CreatureModel.GetPlayerId(); 2 === ModelManager_1.ModelManager.SceneTeamModel.GetTeamPlayerData(t)?.GetCurrentGroup()?.GetLivingState())
+        return !!this.bWS || (t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(229), !(!ControllerHolder_1.ControllerHolder.FormationDataController.GlobalIsInFight || t?.HasAnyTag(ElementalCasketDefine_1.inFightAllowElementalTagList))) || !!t?.HasAnyTag(ElementalCasketDefine_1.blockElementalTagList) || (t = ModelManager_1.ModelManager.CreatureModel.GetPlayerId(); 2 === ModelManager_1.ModelManager.SceneTeamModel.GetTeamPlayerData(t)?.GetCurrentGroup()?.GetLivingState())
     }
     GetCoreWhooshAudio()
     {
-        var t = this.cqS?.ElementalType;
+        var t = this.j$S?.ElementalType;
         if (void 0 !== t) return this.Config.CoreConfig?.CoreAudioMap?.get(t)?.WhooshEventName
     }
     GetCoreLoopAudio()
     {
-        var t = this.cqS?.ElementalType;
+        var t = this.j$S?.ElementalType;
         if (void 0 !== t) return this.Config.CoreConfig?.CoreAudioMap?.get(t)?.LoopEventName
     }
 };
-PlayerElementalCasketComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(383)], PlayerElementalCasketComponent);
+PlayerElementalCasketComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(385)], PlayerElementalCasketComponent);
 exports.PlayerElementalCasketComponent = PlayerElementalCasketComponent;
 //# sourceMappingURL=PlayerElementalCasketComponent.js.map

@@ -33,6 +33,7 @@ EventDefine_1 = require("../../../../../../Common/Event/EventDefine");
 EventSystem_1 = require("../../../../../../Common/Event/EventSystem");
 Global_1 = require("../../../../../../Global");
 InputController_1 = require("../../../../../../Input/InputController");
+LevelEntityAbilityContainer_1 = require("../../../../../../LevelEntityAbility/LevelEntityAbilityContainer");
 ControllerHolder_1 = require("../../../../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../../../../Manager/ModelManager");
 LogReportController_1 = require("../../../../../../Module/LogReport/LogReportController");
@@ -43,6 +44,7 @@ GravityUtils_1 = require("../../../../../../Utils/GravityUtils");
 CustomPriorityManager_1 = require("../../../../../../Utils/Priority/CustomPriorityManager");
 FollowShooterDrone_1 = require("./FollowShooterDrone");
 FollowUtils_1 = require("./FollowUtils");
+FollowShooterProcessorFactory_1 = require("./Processor/FollowShooterProcessorFactory");
 DELAY_DISAPPEAR_MAX_TIME = 5e3;
 lockOnTargetTag = 199201016;
 FOLLOW_SHOOTER_DEBUG_KEY = "FollowShooterComponent";
@@ -129,6 +131,8 @@ let FollowShooterComponent = class FollowShooterComponent extends EntityComponen
         this.IsEnable = !1;
         this.c3g = !1;
         this.H9g = void 0;
+        this.TsS = void 0;
+        this.cCy = void 0;
         this.xie = () =>
         {
             this.iz_();
@@ -162,7 +166,7 @@ let FollowShooterComponent = class FollowShooterComponent extends EntityComponen
                 {
                     ParamType: 2,
                     IsControl: !0
-                })?.EntityHandle?.Entity)?.GetComponent(227);
+                })?.EntityHandle?.Entity)?.GetComponent(229);
                 t = this.kZm.get(t);
                 if (t)
                     for (const i of t) this.BZm[i].TriggerModifyTag(e; this.Xte)
@@ -199,12 +203,12 @@ this.MaterialControllerHandles]);
         this.noC = (t, e, i) =>
         {
             var s = FollowUtils_1.FollowUtils.ShouldForwardToFrontChar(this.Entity);
-            s && buffTriggerTypesToForward.includes(t) && (s = s.GetComponent(232)) && s.TriggerEvents(t, e, i)
+            s && buffTriggerTypesToForward.includes(t) && (s = s.GetComponent(234)) && s.TriggerEvents(t, e, i)
         }
     }
     static get Dependencies()
     {
-        return [46, 227, 3, 329]
+        return [46, 229, 3, 331]
     }
     OnInitData(t)
     {
@@ -212,7 +216,7 @@ this.MaterialControllerHandles]);
         this.EIe = this.Entity.GetComponent(0);
         this.PlayerId = this.EIe?.GetPlayerId() ?? 0;
         this.IsAutonomousProxy = this.PlayerId === ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
-        this.IsAutonomousProxy && (t = this.EIe?.GetPbEntityInitData())?.ComponentsData && (this.rXg(); this.H9g = new CustomPriorityManager_1.CustomPriorityManager("FollowShooterComponent: " + t.Id); t = (0, IComponent_1.getComponent)(t.ComponentsData, "FollowShooterComponent")) && (this.LockableCategories = t.LockableCategories; this.Bhh = InputController_1.InputController.CreateInputLayer(6); this.LoadPromise = new CustomPromise_1.CustomPromise, ResourceSystem_1.ResourceSystem.LoadAsync(t.Config, UE.BP_FollowShooterConfig_C; t =>
+        this.IsAutonomousProxy && (t = this.EIe?.GetPbEntityInitData())?.ComponentsData && (this.rXg(); this.H9g = new CustomPriorityManager_1.CustomPriorityManager("FollowShooterComponent: " + t.Id); t = (0, IComponent_1.getComponent)(t.ComponentsData, "FollowShooterComponent")) && (this.LockableCategories = t.LockableCategories; this.cCy = new LevelEntityAbilityContainer_1.LevelEntityAbilityContainer(this.Entity); this.TsS = FollowShooterProcessorFactory_1.FollowShooterProcessorFactory.CreateProcessor(t.TypeConfig); this.TsS.SetEntity(this.Entity); this.TsS.Init(this.cCy); this.Bhh = InputController_1.InputController.CreateInputLayer(6); this.LoadPromise = new CustomPromise_1.CustomPromise, ResourceSystem_1.ResourceSystem.LoadAsync(t.Config, UE.BP_FollowShooterConfig_C; t =>
         {
             this.ResetConfig(t);
             this.LoadPromise?.SetResult();
@@ -222,7 +226,7 @@ this.MaterialControllerHandles]);
     OnStart()
     {
         return super.OnStart();
-        this.IsAutonomousProxy && (this.tRr = this.Entity.GetComponent(46); this.Xte = this.Entity.GetComponent(227); this.n$t = this.Entity.GetComponent(3); this.w3f = this.Entity.GetComponent(329); this.Bhh?.Start(this); this.dnm = new Map; this.l$g(); this.soC(); this.aoC(); this.n$t?.Actor.CharRenderingComponent) && (EventSystem_1.EventSystem.AddWithTarget(this.n$t.Actor.CharRenderingComponent, EventDefine_1.EEventName.OnAddMaterialController; this.par), EventSystem_1.EventSystem.AddWithTarget(this.n$t.Actor.CharRenderingComponent, EventDefine_1.EEventName.OnRemoveMaterialController; this.var)), !0
+        this.IsAutonomousProxy && (this.tRr = this.Entity.GetComponent(46); this.Xte = this.Entity.GetComponent(229); this.n$t = this.Entity.GetComponent(3); this.w3f = this.Entity.GetComponent(331); this.Bhh?.Start(this); this.dnm = new Map; this.l$g(); this.soC(); this.aoC(); this.n$t?.Actor.CharRenderingComponent) && (EventSystem_1.EventSystem.AddWithTarget(this.n$t.Actor.CharRenderingComponent, EventDefine_1.EEventName.OnAddMaterialController; this.par), EventSystem_1.EventSystem.AddWithTarget(this.n$t.Actor.CharRenderingComponent, EventDefine_1.EEventName.OnRemoveMaterialController; this.var)), !0
     }
     OnEnd()
     {
@@ -232,8 +236,12 @@ this.MaterialControllerHandles]);
         this.mUa();
         this.Bhh?.Clear();
         this.Bhh = void 0;
+        this.TsS.Clear();
+        this.TsS = void 0;
         this.dnm?.clear();
         this.dnm = void 0;
+        this.cCy?.Destroy();
+        this.cCy = void 0;
         this._$g();
         this.hoC();
         this.loC();
@@ -257,7 +265,12 @@ this.MaterialControllerHandles]);
     {
         var e = this.w3f?.SelfCenterTimeDilation ?? 1;
         this.Pxl(e * t);
-        this.JCe(e * t)
+        this.JCe(e * t);
+        this.cCy?.Tick(t)
+    }
+    OnAfterTick(t)
+    {
+        this.cCy?.AfterTick(t)
     }
     GetEnable()
     {
@@ -315,7 +328,7 @@ this.MaterialControllerHandles]);
     {
         if (1 !== ModelManager_1.ModelManager.SceneTeamModel.CurrentGroupType) return !1;
         if (!this.FollowShooterConfig || !this.IsAutonomousProxy) return !1;
-        var e = (ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity)?.GetComponent(227);
+        var e = (ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity)?.GetComponent(229);
         if (!e) return !1;
         for (let t = 0; t < this.FollowShooterConfig.DisableWhenCurrentRoleHasTags.Num();
             ++t)
@@ -473,7 +486,7 @@ this.MaterialControllerHandles]);
             {
                 ParamType: 2,
                 IsControl: !0
-            })?.EntityHandle?.Entity)?.GetComponent(227);
+            })?.EntityHandle?.Entity)?.GetComponent(229);
             for (const e of this.BZm.values()) e.TriggerModifyTag(t; this.Xte)
         }
     }
@@ -515,7 +528,7 @@ this.MaterialControllerHandles]);
             {
                 ParamType: 2,
                 IsControl: !0
-            })?.EntityHandle?.Entity)?.GetComponent(227);
+            })?.EntityHandle?.Entity)?.GetComponent(229);
             if (e)
             {
                 for (let t = 0; t < this.FollowShooterConfig.DisableWhenCurrentRoleHasTags.Num();
@@ -545,8 +558,8 @@ this.MaterialControllerHandles]);
             this.mUa();
             var e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
             let t = e?.Id;
-            e = e?.Entity?.CheckGetComponent(252);
-            (t = e && e.VehicleEntity?.Valid && e.VehicleEntity.GetComponent(275) ? e.VehicleEntity?.Id : t) && (this.c3g = !0, InputController_1.InputController.AddInputLayer(t; this.Bhh))
+            e = e?.Entity?.CheckGetComponent(254);
+            (t = e && e.VehicleEntity?.Valid && e.VehicleEntity.GetComponent(277) ? e.VehicleEntity?.Id : t) && (this.c3g = !0, InputController_1.InputController.AddInputLayer(t; this.Bhh))
         }
     }
     mUa()
@@ -619,7 +632,11 @@ this.MaterialControllerHandles]);
         var i = FollowUtils_1.FollowUtils.ShouldForwardToFrontChar(this.Entity);
         i && SceneTeamController_1.SceneTeamController.EmitEvent(i, EventDefine_1.EEventName.FollowShooterForwardEvent, t, ...e)
     }
+    GetFollowProcessor()
+    {
+        return this.TsS
+    }
 };
-FollowShooterComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(245)], FollowShooterComponent);
+FollowShooterComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(247)], FollowShooterComponent);
 exports.FollowShooterComponent = FollowShooterComponent;
 //# sourceMappingURL=FollowShooterComponent.js.map

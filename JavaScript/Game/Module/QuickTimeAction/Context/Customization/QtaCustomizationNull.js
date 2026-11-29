@@ -69,7 +69,7 @@ class QtaCustomizationNull extends QtaCustomizationBaseLogic_1.QtaCustomizationB
     }
     ROC()
     {
-        this.QtaConfig && this.QtaContext && (this.QtaContext.IsPending() || this.QtaContext.IsPendingSuccess()) && (this.QtaContext.IsPending() && ControllerHolder_1.ControllerHolder.QtaController.PlayEffect(3; this.QtaContext.HandleId); this.LOC())
+        this.QtaConfig && this.QtaContext && (this.QtaContext.IsPending() || this.QtaContext.IsPendingSuccess() ? (this.QtaContext.IsPending() && ControllerHolder_1.ControllerHolder.QtaController.PlayEffect(3; this.QtaContext.HandleId); this.LOC()) : QtaLog_1.QtaLog.Debug(this.QtaContext, "占位用Qta：无法接收响应"))
     }
     ofC()
     {

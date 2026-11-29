@@ -18,25 +18,25 @@ class DangoBrawlShopState extends ActivityGameplayTurnStateBase_1.ActivityGamepl
     constructor()
     {
         super(...arguments);
-        this.n4M = !1;
+        this.qiE = !1;
         this.nye = () =>
         {
-            this.s4M();
+            this.FiE();
             this.fNv();
-            this.D8S()
+            this.xtM()
         }
     }
     Enter(e)
     {}
     async EnterAsync(e)
     {
-        ModelManager_1.ModelManager.LoadingModel?.IsLoading ? (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone; this.nye); this.n4M = !0) : await this.A8S()
+        ModelManager_1.ModelManager.LoadingModel?.IsLoading ? (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone; this.nye); this.qiE = !0) : await this.ktM()
     }
-    async D8S()
+    async xtM()
     {
-        await this.A8S()
+        await this.ktM()
     }
-    async A8S()
+    async ktM()
     {
         var e;
         a = ActivityControllerHolder_1.ActivityControllerHolder.ActivityDangoBrawlController?.MyActivityData;
@@ -54,12 +54,12 @@ class DangoBrawlShopState extends ActivityGameplayTurnStateBase_1.ActivityGamepl
     {}
     async ExitAsync(e)
     {
-        this.s4M(), ModelManager_1.ModelManager.DangoBrawlModel.GetTouchController()?.CancelInteractionIfAny();
+        this.FiE(), ModelManager_1.ModelManager.DangoBrawlModel.GetTouchController()?.CancelInteractionIfAny();
         e === DangoBrawlDefine_1.EDangoBrawlFsmState.TrashTalkState ? await UiManager_1.UiManager.CloseAndOpenViewAsync("DangoBrawlBackpackView", "DangoBrawlLoadingView", void 0) : e !== DangoBrawlDefine_1.EDangoBrawlFsmState.FinalSettle && UiManager_1.UiManager.CloseView("DangoBrawlBackpackView"), ModelManager_1.ModelManager.DangoBrawlModel.CleanViewData()
     }
-    s4M()
+    FiE()
     {
-        this.n4M && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone; this.nye); this.n4M = !1)
+        this.qiE && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone; this.nye); this.qiE = !1)
     }
     fNv()
     {

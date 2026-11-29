@@ -39,7 +39,7 @@ class TotalTopUpPickRoleRewardView extends UiViewBase_1.UiViewBase
             var t = 0 <= this.Yja && this.Yja !== i.Index;
             this.Yja = i.Index;
             this.yil?.SelectItem(i.Index);
-            this.bl(), t && this.PlayOrReplaySequence(TotalTopUpPickRoleRewardView.LcM)
+            this.bl(), t && this.PlayOrReplaySequence(TotalTopUpPickRoleRewardView.bRM)
         }
     }
     OnRegisterComponent()
@@ -62,5 +62,5 @@ this.sOt]]
         var i;
         this.yil && (i = this.yil.CanClaim; this.GetItem(4).SetUIActive(!i); this.GetButton(5).RootUIComp.SetUIActive(i); this.GetItem(1).SetUIActive(this.yil.IsRole); this.GetItem(2).SetUIActive(!this.yil.IsRole); this.vwc?.Refresh(this.yil); this.ykg?.Refresh(this.yil))
     }
-}(exports.TotalTopUpPickRoleRewardView = TotalTopUpPickRoleRewardView).LcM = "Switch";
+}(exports.TotalTopUpPickRoleRewardView = TotalTopUpPickRoleRewardView).bRM = "Switch";
 //# sourceMappingURL=TotalTopUpPickRoleRewardView.js.map

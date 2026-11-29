@@ -40,7 +40,7 @@ class AwakeAndLoadEntityNode extends TickBehaviorNode_1.TickBehaviorNode
                             if (!e.IsInit) return;
                             var t = e.Entity.GetComponent(175);
                             if (t && !t.LoadingBaseConfigFinish) return;
-                            t = e.Entity.GetComponent(224);
+                            t = e.Entity.GetComponent(226);
                             if (this.pzd && t && !t.GetIsSceneInteractionLoadCompleted()) return
                         }
                         else Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 19, "GeneralLogicTree.AwakeAndLoadEntityNode AOI范围外的实体", ["TreeConfigId";

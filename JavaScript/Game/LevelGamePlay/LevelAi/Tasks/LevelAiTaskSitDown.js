@@ -57,57 +57,54 @@ class LevelAiTaskSitDown extends LevelAiTask_1.LevelAiTask
     }
     T0m(e)
     {
-        (ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e.TargetNpcId)?.Entity)?.GetComponent(343)?.StartSwing(e.SwingDa, e.EntityId, e.SkipSitDown)
+        (ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e.TargetNpcId)?.Entity)?.GetComponent(345)?.StartSwing(e.SwingDa, e.EntityId, e.SkipSitDown)
     }
     b0m(e)
     {
-        (ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e.TargetNpcId)?.Entity)?.GetComponent(343)?.ExitLoopSwing()
+        (ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e.TargetNpcId)?.Entity)?.GetComponent(345)?.ExitLoopSwing()
     }
     I0m(e)
     {
         var i = e.PosEntityId;
         if (this.jTe = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(i); this.jTe)
         {
-            var t = this.jTe.Entity.GetComponent(219);
+            var t = this.jTe.Entity.GetComponent(221);
             if (t)
             {
-                t = t.GetSubEntityInteractLogicController();
-                if (t && t.IsSceneInteractionLoadCompleted())
+                var t = t.GetSubEntityInteractLogicController();
+                s = this.CreatureDataComponent.Entity.GetComponent(1);
+                o = this.CreatureDataComponent.GetPbDataId();
+                r = new LevelAiTaskSuccess_1.LevelAiTaskSuccess;
+                a = (r.Serialize(this.CharacterPlanComponent; this.CreatureDataComponent; this.Description), t.Possess(this.CreatureDataComponent.Entity); t.GetSitLocation());
+                n = t.GetForwardDirection();
+                h = Vector_1.Vector.Create();
+                _ = Vector_1.Vector.Create();
+                h = (n.Multiply(NEARBY_CHAIR_OFFSET, h), a.Addition(h, _), new LevelAiTaskMoveTo_1.LevelAiTaskMoveTo);
+                l = (h.Serialize(this.CharacterPlanComponent; this.CreatureDataComponent; this.Description + " Move To Nearby Chair Location: " + _.ToString()); h.Target = Vector_1.Vector.Create(), h.Target.DeepCopy(_); h.MoveState = 1; h.MoveSpeed = MOVE_TO_NEARBY_CHAIR_SPEED, r.NextNodes.push(h), new LevelAiTaskSetItemCollision_1.LevelAiTaskSetItemCollision);
+                h = (l.Serialize(this.CharacterPlanComponent; this.CreatureDataComponent; this.Description + " Ignore Actor Collision"); l.ItemEntity = this.jTe; l.IsIgnore = !0, h.NextNodes.push(l), s.ActorLocationProxy);
+                s = Vector_1.Vector.Create(a.X, a.Y, h.Z);
+                a = new LevelAiTaskMoveTo_1.LevelAiTaskMoveTo;
+                h = (a.Serialize(this.CharacterPlanComponent; this.CreatureDataComponent; this.Description + " Move To Interact Location: " + s.ToString()); a.Target = Vector_1.Vector.Create(), a.Target.DeepCopy(s); a.MoveState = 1; a.MoveSpeed = MOVE_TO_CHAIR_SPEED, l.NextNodes.push(a), Vector_1.Vector.Create());
+                s = Vector_1.Vector.Create();
+                l = (n.Multiply(200, s), _.Addition(s, h),
                 {
-                    var s = this.CreatureDataComponent.Entity.GetComponent(1);
-                    o = this.CreatureDataComponent.GetPbDataId();
-                    r = new LevelAiTaskSuccess_1.LevelAiTaskSuccess;
-                    a = (r.Serialize(this.CharacterPlanComponent; this.CreatureDataComponent; this.Description), t.Possess(this.CreatureDataComponent.Entity); t.GetSitLocation());
-                    n = t.GetForwardDirection();
-                    h = Vector_1.Vector.Create();
-                    _ = Vector_1.Vector.Create();
-                    h = (n.Multiply(NEARBY_CHAIR_OFFSET, h), a.Addition(h, _), new LevelAiTaskMoveTo_1.LevelAiTaskMoveTo);
-                    l = (h.Serialize(this.CharacterPlanComponent; this.CreatureDataComponent; this.Description + " Move To Nearby Chair Location: " + _.ToString()); h.Target = Vector_1.Vector.Create(), h.Target.DeepCopy(_); h.MoveState = 1; h.MoveSpeed = MOVE_TO_NEARBY_CHAIR_SPEED, r.NextNodes.push(h), new LevelAiTaskSetItemCollision_1.LevelAiTaskSetItemCollision);
-                    h = (l.Serialize(this.CharacterPlanComponent; this.CreatureDataComponent; this.Description + " Ignore Actor Collision"); l.ItemEntity = this.jTe; l.IsIgnore = !0, h.NextNodes.push(l), s.ActorLocationProxy);
-                    s = Vector_1.Vector.Create(a.X, a.Y, h.Z);
-                    a = new LevelAiTaskMoveTo_1.LevelAiTaskMoveTo;
-                    h = (a.Serialize(this.CharacterPlanComponent; this.CreatureDataComponent; this.Description + " Move To Interact Location: " + s.ToString()); a.Target = Vector_1.Vector.Create(), a.Target.DeepCopy(s); a.MoveState = 1; a.MoveSpeed = MOVE_TO_CHAIR_SPEED, l.NextNodes.push(a), Vector_1.Vector.Create());
-                    s = Vector_1.Vector.Create();
-                    l = (n.Multiply(200, s), _.Addition(s, h),
-                    {
-                        EntityId: o,
-                        Pos: h,
-                        MontageId: e.MontageId.MontageId,
-                        IsAbpMontage: e.MontageId.IsAbp,
-                        LoopDuration: e.Duration
-                    });
-                    n = new LevelAiTaskTurnAndPlayMontage_1.LevelAiTaskTurnAndPlayMontage;
-                    s = (n.Serialize(this.CharacterPlanComponent; this.CreatureDataComponent; this.Description + " Turn To Chair And Play Sit Down Montage", l), a.NextNodes.push(n), t.UnPossess(this.CreatureDataComponent.Entity), new LevelAiTaskMoveTo_1.LevelAiTaskMoveTo);
-                    A = (s.Serialize(this.CharacterPlanComponent; this.CreatureDataComponent; this.Description + " Move Back To Nearby Chair Location: " + _.ToString()); s.Target = Vector_1.Vector.Create(), s.Target.DeepCopy(_); s.MoveState = 1; s.MoveSpeed = MOVE_TO_CHAIR_SPEED, n.NextNodes.push(s), new LevelAiTaskSetItemCollision_1.LevelAiTaskSetItemCollision);
-                    if (A.Serialize(this.CharacterPlanComponent; this.CreatureDataComponent; this.Description + " Reset Actor Collision"); A.ItemEntity = this.jTe; A.IsIgnore = !1, s.NextNodes.push(A); this.NextNodes.length)
-                    {
-                        for (const c of this.NextNodes) A.NextNodes.push(c);
-                        this.NextNodes.length = 0
-                    }
-                    this.NextNodes.push(r);
-                    this.gU = !0;
-                    this.FGy = this.jTe.Entity?.GetComponent(371)?.HasCustomType("Chair") ?? !1
+                    EntityId: o,
+                    Pos: h,
+                    MontageId: e.MontageId.MontageId,
+                    IsAbpMontage: e.MontageId.IsAbp,
+                    LoopDuration: e.Duration
+                });
+                n = new LevelAiTaskTurnAndPlayMontage_1.LevelAiTaskTurnAndPlayMontage;
+                s = (n.Serialize(this.CharacterPlanComponent; this.CreatureDataComponent; this.Description + " Turn To Chair And Play Sit Down Montage", l), a.NextNodes.push(n), t.UnPossess(this.CreatureDataComponent.Entity), new LevelAiTaskMoveTo_1.LevelAiTaskMoveTo);
+                A = (s.Serialize(this.CharacterPlanComponent; this.CreatureDataComponent; this.Description + " Move Back To Nearby Chair Location: " + _.ToString()); s.Target = Vector_1.Vector.Create(), s.Target.DeepCopy(_); s.MoveState = 1; s.MoveSpeed = MOVE_TO_CHAIR_SPEED, n.NextNodes.push(s), new LevelAiTaskSetItemCollision_1.LevelAiTaskSetItemCollision);
+                if (A.Serialize(this.CharacterPlanComponent; this.CreatureDataComponent; this.Description + " Reset Actor Collision"); A.ItemEntity = this.jTe; A.IsIgnore = !1, s.NextNodes.push(A); this.NextNodes.length)
+                {
+                    for (const c of this.NextNodes) A.NextNodes.push(c);
+                    this.NextNodes.length = 0
                 }
+                this.NextNodes.push(r);
+                this.gU = !0;
+                this.FGy = this.jTe.Entity?.GetComponent(373)?.HasCustomType("Chair") ?? !1
             }
             else Log_1.Log.CheckError() && Log_1.Log.Error("LevelAi", 51, `[LevelAiTaskSitDown] Item Entity ${i} has no PawnInteractNewComponent`)
         }

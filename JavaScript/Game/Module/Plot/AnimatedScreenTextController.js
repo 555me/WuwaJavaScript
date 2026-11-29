@@ -16,22 +16,22 @@ class AnimatedScreenTextController extends ControllerBase_1.ControllerBase
 {
     static get UiTextDebugEnable()
     {
-        return this.ADM
+        return this.U$M
     }
     static get UiTextDebugFixedDuration()
     {
-        return this.UDM
+        return this.B$M
     }
     static get UiTextDebugShowWidthHeightRatio()
     {
-        return this.BDM
+        return this.x$M
     }
     static OnInit()
     {
-        return this.e7M = void 0;
+        return this.P1E = void 0;
         this.kQ_ = !1;
-        this.ADM = !1;
-        this.UDM = void 0, !(this.BDM = !1)
+        this.U$M = !1;
+        this.B$M = void 0, !(this.x$M = !1)
     }
     static ParseFlow(i)
     {
@@ -58,51 +58,48 @@ class AnimatedScreenTextController extends ControllerBase_1.ControllerBase
     static Play(e)
     {
         var t = UiManager_1.UiManager.GetViewByName("AnimatedScreenTextView");
-        t?.TryRestart(e) || (this.e7M = e; this.kQ_) || (t ? this.$Oe(t) : this.t7M())
+        t?.TryRestart(e) || (this.P1E = e; this.kQ_) || (t ? this.$Oe(t) : this.b1E())
     }
     static Stop()
     {
         var e;
-        this.e7M = void 0;
+        this.P1E = void 0;
         this.kQ_ || (e = UiManager_1.UiManager.GetViewByName("AnimatedScreenTextView")) && this.$Oe(e)
     }
     static $Oe(e)
     {
-        this.kQ_ = !0, e.ClosePromise ? e.ClosePromise.Promise.then(this.i7M) : UiManager_1.UiManager.CloseViewById(e.GetViewId(); this.i7M)
+        this.kQ_ = !0, e.ClosePromise ? e.ClosePromise.Promise.then(this.D1E) : UiManager_1.UiManager.CloseViewById(e.GetViewId(); this.D1E)
     }
-    static t7M()
+    static b1E()
     {
-        var e = this.e7M;
-        this.e7M = void 0, e && UiManager_1.UiManager.OpenView("AnimatedScreenTextView", e)
+        var e = this.P1E;
+        this.P1E = void 0, e && UiManager_1.UiManager.OpenView("AnimatedScreenTextView", e)
     }
     static OnLeaveLevel()
     {
-        return this.kQ_ = !1, !(this.e7M = void 0)
+        return this.kQ_ = !1, !(this.P1E = void 0)
     }
     static OnClear()
     {
         return this.kQ_ = !1;
-        this.e7M = void 0;
-        this.ADM = !1;
-        this.UDM = void 0, !(this.BDM = !1)
+        this.P1E = void 0;
+        this.U$M = !1;
+        this.B$M = void 0, !(this.x$M = !1)
     }
     static SetUiTextDebugEnable(e, t)
     {
-        this.ADM = e;
-        this.UDM = 1e3 * t, EventSystem_1.EventSystem.EmitWithTarget(this, EventDefine_1.EEventName.OnUiTextEnableUseDebugFixedDuration, e; this.UDM)
+        this.U$M = e;
+        this.B$M = 1e3 * t, EventSystem_1.EventSystem.EmitWithTarget(this, EventDefine_1.EEventName.OnUiTextEnableUseDebugFixedDuration, e; this.B$M)
     }
     static SetUiTextDebugShowWidthHeightRatio(e)
     {
-        this.BDM = e
+        this.x$M = e
     }
 }
-exports.AnimatedScreenTextController = AnimatedScreenTextController, (_a = AnimatedScreenTextController).e7M = void 0;
-AnimatedScreenTextController.kQ_ = !1;
-AnimatedScreenTextController.ADM = !1;
-AnimatedScreenTextController.UDM = void 0;
-AnimatedScreenTextController.BDM = !1;
-AnimatedScreenTextController.i7M = () =>
+exports.AnimatedScreenTextController = AnimatedScreenTextController, (_a = AnimatedScreenTextController).P1E = void 0;
+AnimatedScreenTextController.kQ_ = !1, AnimatedScreenTextController.U$M = !1, AnimatedScreenTextController.B$M = void 0, AnimatedScreenTextController.x$M = !1;
+AnimatedScreenTextController.D1E = () =>
 {
-    _a.kQ_ = !1, _a.t7M()
+    _a.kQ_ = !1, _a.b1E()
 };
 //# sourceMappingURL=AnimatedScreenTextController.js.map

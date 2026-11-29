@@ -33,11 +33,11 @@ class RecallQuestController extends UiControllerBase_1.UiControllerBase
 {
     static OnRegisterNetEvent()
     {
-        super.OnRegisterNetEvent(), Net_1.Net.Register(19235, RecallQuestController.SF0), Net_1.Net.Register(16968, RecallQuestController.EF0), Net_1.Net.Register(26450, RecallQuestController.IF0), Net_1.Net.Register(16440, RecallQuestController.TF0), Net_1.Net.Register(20978, RecallQuestController.glv), Net_1.Net.Register(25321, RecallQuestController.RF0), Net_1.Net.Register(20622, RecallQuestController.flv), Net_1.Net.Register(22535, RecallQuestController.LF0), Net_1.Net.Register(22097, RecallQuestController.bF0), Net_1.Net.Register(22471, RecallQuestController.qqM), Net_1.Net.Register(27494, RecallQuestController.Clv), Net_1.Net.Register(15236, RecallQuestController.CpM), Net_1.Net.Register(16591, RecallQuestController.plv), Net_1.Net.Register(27085, ItemHintController_1.ItemHintController.HandleRecallItemRewardNotify), Net_1.Net.Register(27174, RecallQuestController.hEy), Net_1.Net.Register(22163, RecallQuestController.ppM), Net_1.Net.Register(15791, RecallQuestController.vpM)
+        super.OnRegisterNetEvent(), Net_1.Net.Register(22473, RecallQuestController.SF0), Net_1.Net.Register(21520, RecallQuestController.EF0), Net_1.Net.Register(17631, RecallQuestController.IF0), Net_1.Net.Register(22519, RecallQuestController.TF0), Net_1.Net.Register(23747, RecallQuestController.glv), Net_1.Net.Register(28194, RecallQuestController.RF0), Net_1.Net.Register(24022, RecallQuestController.flv), Net_1.Net.Register(18350, RecallQuestController.LF0), Net_1.Net.Register(21037, RecallQuestController.bF0), Net_1.Net.Register(20360, RecallQuestController.KJM), Net_1.Net.Register(21677, RecallQuestController.Clv), Net_1.Net.Register(23519, RecallQuestController.MUM), Net_1.Net.Register(29489, RecallQuestController.plv), Net_1.Net.Register(24918, ItemHintController_1.ItemHintController.HandleRecallItemRewardNotify), Net_1.Net.Register(25160, RecallQuestController.hEy), Net_1.Net.Register(18288, RecallQuestController.EUM), Net_1.Net.Register(28295, RecallQuestController.IUM)
     }
     static OnUnRegisterNetEvent()
     {
-        super.OnUnRegisterNetEvent(), Net_1.Net.UnRegister(19235), Net_1.Net.UnRegister(22097), Net_1.Net.UnRegister(16968), Net_1.Net.UnRegister(26450), Net_1.Net.UnRegister(16440), Net_1.Net.UnRegister(20978), Net_1.Net.UnRegister(25321), Net_1.Net.UnRegister(20622), Net_1.Net.UnRegister(22535), Net_1.Net.UnRegister(22471), Net_1.Net.UnRegister(27494), Net_1.Net.UnRegister(15236), Net_1.Net.UnRegister(16591), Net_1.Net.UnRegister(27085), Net_1.Net.UnRegister(27174), Net_1.Net.UnRegister(22163), Net_1.Net.UnRegister(15791)
+        super.OnUnRegisterNetEvent(), Net_1.Net.UnRegister(22473), Net_1.Net.UnRegister(21037), Net_1.Net.UnRegister(21520), Net_1.Net.UnRegister(17631), Net_1.Net.UnRegister(22519), Net_1.Net.UnRegister(23747), Net_1.Net.UnRegister(28194), Net_1.Net.UnRegister(24022), Net_1.Net.UnRegister(18350), Net_1.Net.UnRegister(20360), Net_1.Net.UnRegister(21677), Net_1.Net.UnRegister(23519), Net_1.Net.UnRegister(29489), Net_1.Net.UnRegister(24918), Net_1.Net.UnRegister(25160), Net_1.Net.UnRegister(18288), Net_1.Net.UnRegister(28295)
     }
     static OnAddEvents()
     {
@@ -59,7 +59,7 @@ class RecallQuestController extends UiControllerBase_1.UiControllerBase
         e = ModelManager_1.ModelManager.QuestNewModel.GetQuest(e);
         15 === e?.Type && 0 !== (e = e.GetCanAcceptMapMarkId()) && (12 === (l = (t = ModelManager_1.ModelManager.MapModel).GetCurTrackMark())?.MarkType && l.MarkId === e && t.SetCurTrackMark(void 0), ControllerHolder_1.ControllerHolder.TrackController.EndTrack(5, e), ControllerHolder_1.ControllerHolder.TrackController.EndTrack(1, e))
     }
-    static AZy(e)
+    static TZy(e)
     {
         var t;
         l = ModelManager_1.ModelManager.RouletteModel?.RouletteListDataMap.get(0);
@@ -71,9 +71,9 @@ class RecallQuestController extends UiControllerBase_1.UiControllerBase
         {
             QHn: e
         });
-        Net_1.Net.Call(29727, e; e =>
+        Net_1.Net.Call(20218, e; e =>
         {
-            e ? e.BEs === Protocol_1.Aki.Protocol.Q4n.KRs ? t?.(!0) : (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 25464), t?.(!1)) : t?.(!1)
+            e ? e.BEs === Protocol_1.Aki.Protocol.Q4n.KRs ? t?.(!0) : (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 25830), t?.(!1)) : t?.(!1)
         })
     }
     static RequestRecallQuestFinishAction(e, t, l, o)
@@ -85,9 +85,9 @@ class RecallQuestController extends UiControllerBase_1.UiControllerBase
             uHn: l,
             zBs: o
         });
-        Net_1.Net.Call(28969, e; e =>
+        Net_1.Net.Call(23709, e; e =>
         {
-            e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 15780)
+            e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 23111)
         })
     }
     static RequestRecallAction(e, t, l, o)
@@ -99,9 +99,9 @@ class RecallQuestController extends UiControllerBase_1.UiControllerBase
             uHn: l,
             zBs: o
         });
-        Net_1.Net.Call(28770, e; e =>
+        Net_1.Net.Call(24826, e; e =>
         {
-            e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 22619)
+            e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 22724)
         })
     }
     static RequestRecallQuestNpcMoveOver(e)
@@ -110,9 +110,9 @@ class RecallQuestController extends UiControllerBase_1.UiControllerBase
         {
             F4n: e
         });
-        Net_1.Net.Call(26604, e; e =>
+        Net_1.Net.Call(19796, e; e =>
         {
-            e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 19333)
+            e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 28003)
         })
     }
     static RequestRecallTeleportToMarkId(e)
@@ -121,9 +121,9 @@ class RecallQuestController extends UiControllerBase_1.UiControllerBase
         {
             T7n: e
         });
-        Net_1.Net.Call(23922, e; e =>
+        Net_1.Net.Call(21693, e; e =>
         {
-            e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 19697)
+            e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 21293)
         })
     }
     static RequestRecallFinishActionEnd(e)
@@ -132,19 +132,19 @@ class RecallQuestController extends UiControllerBase_1.UiControllerBase
         {
             LM0: e
         });
-        Net_1.Net.Call(21179, e; e =>
+        Net_1.Net.Call(21535, e; e =>
         {
-            e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 18345)
+            e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 21871)
         })
     }
     static RequestItemUse(e, t, l)
     {
-        e = Protocol_1.Aki.Protocol.PoS.create(
+        e = Protocol_1.Aki.Protocol.KhS.create(
         {
             L8n: e,
             m9n: t
         });
-        Net_1.Net.Call(18849, e; e =>
+        Net_1.Net.Call(23998, e; e =>
         {
             l(e?.G9n)
         })
@@ -168,10 +168,10 @@ class RecallQuestController extends UiControllerBase_1.UiControllerBase
             ghp: o,
             NId: e
         });
-        Net_1.Net.Call(18032, e; e =>
+        Net_1.Net.Call(29155, e; e =>
         {
             var t, l;
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22108) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestRecall", 28, "开始回顾", ["CanContinue", e.php]), ModelManager_1.ModelManager.RecallQuestModel.SetCurrentRecallId(o); t = {
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24478) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestRecall", 28, "开始回顾", ["CanContinue", e.php]), ModelManager_1.ModelManager.RecallQuestModel.SetCurrentRecallId(o); t = {
                 ghp: o,
                 NId: e.php
             }; l = ModelManager_1.ModelManager.FormationModel.CurrentFormationData?.RoleIdList; ModelManager_1.ModelManager.InstanceDungeonModel.InstanceEnterContentText.dS0 = t, InstanceDungeonController_1.InstanceDungeonController.PrewarTeamFightRequest(e.k_0, l ?? [], 0, 0))
@@ -185,9 +185,9 @@ RecallQuestController.PF0 = e =>
     {
         LM0: e
     });
-    Net_1.Net.Call(17217, e; e =>
+    Net_1.Net.Call(27176, e; e =>
     {
-        e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 21194)
+        e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 18020)
     })
 };
 RecallQuestController.LF0 = e =>
@@ -211,7 +211,7 @@ RecallQuestController.Clv = e =>
     }
     0 < r.length && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRemoveCommonItem, r), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAddCommonItemNotify, o), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAddCommonItemList, o), 0 < l.length && ItemHintController_1.ItemHintController.AddRecallItemList(l)
 };
-RecallQuestController.CpM = e =>
+RecallQuestController.MUM = e =>
 {
     var t = e.bMs.map(e => new RewardItemData_1.RewardItemData(e.L8n, e.m9n));
     0 < t.length && ItemRewardController_1.ItemRewardController.DispatchPackagedReward(e.x9n, t, [], [], [], [], [], 0)
@@ -242,14 +242,14 @@ RecallQuestController.ylv = e =>
 RecallQuestController.nye = () =>
 {
     var e = ModelManager_1.ModelManager.RecallQuestModel;
-    e.IsInRecallInstance() && !e.HasQueriedItemBag && (ModelManager_1.ModelManager.RecallQuestModel.CacheRecallExploreSkillRouletteData && (_a.AZy(ModelManager_1.ModelManager.RecallQuestModel.CacheRecallExploreSkillRouletteData); ModelManager_1.ModelManager.RecallQuestModel.CacheRecallExploreSkillRouletteData = void 0); e.HasQueriedItemBag = !0; e = Protocol_1.Aki.Protocol.WO0.create(
+    e.IsInRecallInstance() && !e.HasQueriedItemBag && (ModelManager_1.ModelManager.RecallQuestModel.CacheRecallExploreSkillRouletteData && (_a.TZy(ModelManager_1.ModelManager.RecallQuestModel.CacheRecallExploreSkillRouletteData); ModelManager_1.ModelManager.RecallQuestModel.CacheRecallExploreSkillRouletteData = void 0); e.HasQueriedItemBag = !0; e = Protocol_1.Aki.Protocol.WO0.create(
     {
         ghp: e.GetCurrentRecallId()
-    }), Net_1.Net.Call(20446, e, RecallQuestController.ylv))
+    }), Net_1.Net.Call(29419, e, RecallQuestController.ylv))
 };
 RecallQuestController.Cu1 = () =>
 {};
-RecallQuestController.qqM = e =>
+RecallQuestController.KJM = e =>
 {
     ModelManager_1.ModelManager.RecallQuestModel.SetInstanceIdsWithSaveData(e.ghp, e.BVn.map(e => MathUtils_1.MathUtils.LongToNumber(e)))
 };
@@ -306,7 +306,7 @@ RecallQuestController.glv = e =>
 };
 RecallQuestController.hEy = e =>
 {
-    ModelManager_1.ModelManager.GameModeModel.WorldDone ? _a.AZy(e) : ModelManager_1.ModelManager.RecallQuestModel.CacheRecallExploreSkillRouletteData = e
+    ModelManager_1.ModelManager.GameModeModel.WorldDone ? _a.TZy(e) : ModelManager_1.ModelManager.RecallQuestModel.CacheRecallExploreSkillRouletteData = e
 };
 RecallQuestController.RF0 = e =>
 {
@@ -317,11 +317,11 @@ RecallQuestController.flv = e =>
     e = e.tY0 ?? 0;
     Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestRecall", 28, "玩家当前回顾信息推送", ["CurRecallId", e]), ModelManager_1.ModelManager.RecallQuestModel.SetCurrentRecallId(e)
 };
-RecallQuestController.ppM = e =>
+RecallQuestController.EUM = e =>
 {
     for (const t of e.Fjy) ModelManager_1.ModelManager.MapModel.SetMarkExtraShowState(t.T7n, !1, t.Cbs)
 };
-RecallQuestController.vpM = e =>
+RecallQuestController.IUM = e =>
 {
     e = e.B7n;
     e && ModelManager_1.ModelManager.MapModel.SetMarkExtraShowState(e.T7n, !1, e.Cbs)

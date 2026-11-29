@@ -53,7 +53,7 @@ class PotatoSubController extends KscSubControllerBase_1.KscSubControllerBase
         };
         this.mcC = e =>
         {
-            3 === e && (this.ECp++, KscEnv_1.KscEnv.KscWorld?.SetWorldAttr(3; this.ECp); this.mMp(); this.Jl0 = ModelManager_1.ModelManager.KurotatoModel.GetIsSpecialWave(); this.Jl0)
+            3 === e && (this.ECp++, KscEnv_1.KscEnv.KscWorld?.SetWorldAttr(3; this.ECp); this.mMp(); this.Jl0 = ModelManager_1.ModelManager.KurotatoModel.GetIsSpecialWave(); this.Jl0) && KscLog_1.KscLog.Debug("Common", 17, KscEnv_1.KscEnv.KscWorld, "Potato 进入隐藏Boss关")
         }
     }
     OnInit()
@@ -109,10 +109,10 @@ class PotatoSubController extends KscSubControllerBase_1.KscSubControllerBase
             e.SetCameraShakeCooldown(s.CameraShakeCd), e.RegisterBulletActionClassByTag(GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(-1077252969), UE.ActionInitExplosionBulletPTT.StaticClass())
         }
         var s = ResourceSystem_1.ResourceSystem.Load(PotatoSubModel_1.PotatoSubModel.BulletDtPath, UE.DataTable);
-        i = (s?.IsValid() ? this.GetModel().BulletDataTable = s : Log_1.Log.CheckError() && Log_1.Log.Error("SurvivorsRogue", 21, "加载子弹DT失败"), ModelManager_1.ModelManager.BulletModel.GetKuroBulletWorld());
-        i = (i && s && i.AddCommonBulletDataTable(s), KscEnv_1.KscEnv.KscWorld);
+        n = (s?.IsValid() ? this.GetModel().BulletDataTable = s : Log_1.Log.CheckError() && Log_1.Log.Error("SurvivorsRogue", 21, "加载子弹DT失败"), ModelManager_1.ModelManager.BulletModel.GetKuroBulletWorld());
+        n = (n && s && n.AddCommonBulletDataTable(s), KscEnv_1.KscEnv.KscWorld);
         s = ResourceSystem_1.ResourceSystem.Load(PotatoSubModel_1.PotatoSubModel.HitContextTextDaPath, UE.DataAsset);
-        i && s && i.SetHitContextTextData(s)
+        n && s && n.SetHitContextTextData(s)
     }
     OnWorldDone()
     {
@@ -120,7 +120,7 @@ class PotatoSubController extends KscSubControllerBase_1.KscSubControllerBase
         var e;
         t = ModelManager_1.ModelManager.BulletModel.GetKuroBulletWorld();
         o = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity;
-        o?.Valid ? (e = o.Entity.GetComponent(3).ActorLocation, t?.EnableFlatGroundByAbovePoint(e); this.gAd = o; this.dZr = o.Entity.GetComponent(230); this.cBe = o.Entity.GetComponent(46)) : KscLog_1.KscLog.Warn("Common", 17, KscEnv_1.KscEnv.KscWorld, "Ksc找不到玩家角色,未设置地面坐标");
+        o?.Valid ? (e = o.Entity.GetComponent(3).ActorLocation, t?.EnableFlatGroundByAbovePoint(e); this.gAd = o; this.dZr = o.Entity.GetComponent(232); this.cBe = o.Entity.GetComponent(46)) : KscLog_1.KscLog.Warn("Common", 17, KscEnv_1.KscEnv.KscWorld, "Ksc找不到玩家角色,未设置地面坐标");
         this.j3 = TimerSystem_1.TimerSystem.Forever(e =>
         {
             this.gMp();
@@ -169,28 +169,29 @@ class PotatoSubController extends KscSubControllerBase_1.KscSubControllerBase
         if (s)
         {
             1 === s.EntityType ? this.NotifyMonsterUpdate(s.ConfigId, a, !1) : 5 === s.EntityType && this.NotifyStructureUpdate(s.ConfigId, a, !1);
-            var i = Protocol_1.Aki.Protocol.RWc.create();
-            n = Protocol_1.Aki.Protocol.Gks.create();
-            n = (n.X = e.Location.X; n.Y = e.Location.Y; n.Z = e.Location.Z; i.DJc = n, FNameUtil_1.FNameUtil.GetDynamicFName(e.ReasonName.toString()));
-            switch (n)
+            var n = Protocol_1.Aki.Protocol.RWc.create();
+            i = Protocol_1.Aki.Protocol.Gks.create();
+            i = (i.X = e.Location.X; i.Y = e.Location.Y; i.Z = e.Location.Z; n.DJc = i, FNameUtil_1.FNameUtil.GetDynamicFName(e.ReasonName.toString()));
+            switch (i)
             {
                 case KscData_1.KscEntityRemoveReason.Dead:
-                    2 === s.EntityType ? (l = Protocol_1.Aki.Protocol.dJg.create(); i.dJg = l; this.bwv(); this.Fom()) : 5 === s.EntityType ? i.lN0 = Protocol_1.Aki.Protocol.lN0.create() : ((l = Protocol_1.Aki.Protocol.uJg.create()).F4n = e.KillerId; i.uJg = l);
+                    2 === s.EntityType ? (_ = Protocol_1.Aki.Protocol.dJg.create(); n.dJg = _; this.bwv(); this.Fom()) : 5 === s.EntityType ? n.lN0 = Protocol_1.Aki.Protocol.lN0.create() : ((_ = Protocol_1.Aki.Protocol.uJg.create()).F4n = e.KillerId; n.uJg = _);
                     break;
                 case KscData_1.KscEntityRemoveReason.Coin:
-                    var l = Protocol_1.Aki.Protocol.cJg.create();
-                    i.cJg = l;
+                    var _ = Protocol_1.Aki.Protocol.cJg.create();
+                    n.cJg = _;
                     break;
                 default:
                     return void(Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefenseEvent", 21, "移除Potato实体失败: 未处理移除原因", ["creatureDataId", e.CreatureDataId], ["reasonName", e.ReasonName]))
             }
-            t[e.CreatureDataId] = i
+            t[e.CreatureDataId] = n
         }
     }
     Fom()
     {
         TimerSystem_1.TimerSystem.Next(() =>
         {
+            KscLog_1.KscLog.Debug("Common", 21, KscEnv_1.KscEnv.KscWorld, "角色死亡清理所有实体");
             var e = [];
             this.GetModel().GetAllEntities(e);
             for (const t of e) 1 === t.EntityType ? ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.RemoveEntityByReasonType(t.Uid, 0) : 4 !== t.EntityType && 3 !== t.EntityType && 5 !== t.EntityType || ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.RemoveEntityByReasonType(t.Uid, 4)
@@ -272,7 +273,7 @@ class PotatoSubController extends KscSubControllerBase_1.KscSubControllerBase
     OnHandlePlayerHeadHpInfo(e, t)
     {
         super.OnHandlePlayerHeadHpInfo(e, t);
-        this.Jl0 && e.Hp <= 1 && (this.Jl0 = !1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.KurotatoPlayerOneHpLeft))
+        this.Jl0 && e.Hp <= 1 && (this.Jl0 = !1, KscLog_1.KscLog.Debug("Common", 17, KscEnv_1.KscEnv.KscWorld, "Potato 广播玩家剩1血事件"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.KurotatoPlayerOneHpLeft))
     }
     GmPrintInfo()
     {
@@ -287,21 +288,21 @@ class PotatoSubController extends KscSubControllerBase_1.KscSubControllerBase
         t.push("-------------------");
         var r;
         a = t.join("\n");
-        UE.KuroStaticLibrary.IsEditor(GlobalData_1.GlobalData.World) && (r = GlobalData_1.GlobalData.World.GetWorld()) && UE.KismetSystemLibrary.PrintString(r, a, !0, !1, new UE.LinearColor(0, .66, 1, 1), 10)
+        KscLog_1.KscLog.Debug("Common", 21, void 0, a), UE.KuroStaticLibrary.IsEditor(GlobalData_1.GlobalData.World) && (r = GlobalData_1.GlobalData.World.GetWorld()) && UE.KismetSystemLibrary.PrintString(r, a, !0, !1, new UE.LinearColor(0, .66, 1, 1), 10)
     }
     InitDamageConfigs()
     {
         var e;
         t = KscEnv_1.KscEnv.KscWorld;
         o = (t || KscLog_1.KscLog.Error("Load", 21, KscEnv_1.KscEnv.KscWorld, "Potato InitDamageIdConfig failed"), t?.DamageData);
-        o && o.IsValid() || KscLog_1.KscLog.Error("Load", 21, KscEnv_1.KscEnv.KscWorld, "Potato InitDamageIdConfig failed");
+        o && o.IsValid() || KscLog_1.KscLog.Error("Load", 21, KscEnv_1.KscEnv.KscWorld, "Potato InitDamageIdConfig failed"), KscLog_1.KscLog.Debug("Load", 21, KscEnv_1.KscEnv.KscWorld, "Potato InitDamageIdConfig");
         for (const r of KSCDamageByKscGameplayType_1.configKSCDamageByKscGameplayType.GetConfigList(this.Model.GameplayType)) r.CalculateType === MULTI_RELATED_DAMAGE ? ((e = new UE.KSCDamage).DamageID = r.Id; e.Knocked = r.Knocked; e.CalculateType = r.CalculateType; e.Element = r.Element; e.CritAttrType = r.CritAttrType, 0 < r.Amplify && e.RelatedInfos.Add(new UE.KSCDamageRelated(r.Amplify * KscSubControllerBase_1.DIVIDED_TEN_THOUSAND, r.RelatedProperty, r.MainDamageType, r.SubDamageType)), 0 < r.Amplify1 && e.RelatedInfos.Add(new UE.KSCDamageRelated(r.Amplify1 * KscSubControllerBase_1.DIVIDED_TEN_THOUSAND, r.RelatedProperty1, r.MainDamageType1, r.SubDamageType1)), 0 < r.Amplify2 && e.RelatedInfos.Add(new UE.KSCDamageRelated(r.Amplify2 * KscSubControllerBase_1.DIVIDED_TEN_THOUSAND, r.RelatedProperty2, r.MainDamageType2, r.SubDamageType2)), 0 < r.Amplify3 && e.RelatedInfos.Add(new UE.KSCDamageRelated(r.Amplify3 * KscSubControllerBase_1.DIVIDED_TEN_THOUSAND, r.RelatedProperty3, r.MainDamageType3, r.SubDamageType3)), o.AddDamageData(r.Id, e)) : ((e = new UE.KSCDamage).DamageID = r.Id; e.CalculateType = r.CalculateType; e.Element = r.Element; e.Amplify = r.Amplify * KscSubControllerBase_1.DIVIDED_TEN_THOUSAND; e.RelatedProperty = r.RelatedProperty; r.CalculateType === ITEM_HEAL && e.RelatedInfos.Add(new UE.KSCDamageRelated(0, 0, r.MainDamageType, 0)); e.CritAttrType = r.CritAttrType, o.AddDamageData(r.Id, e))
     }
     SetAttrs(t, e, o)
     {
         if (t)
         {
-            Info_1.Info.IsBuildDevelopmentOrDebug;
+            Info_1.Info.IsBuildDevelopmentOrDebug && KscLog_1.KscLog.Debug("Attr", 21, KscEnv_1.KscEnv.KscWorld, "Potato 属性设置成功", ["entityId", t.EntityId_], ["propertyId", e]);
             var r = this.SubModel?.KscEntities.get(t.EntityId_);
             if (o && r)
             {
@@ -310,17 +311,17 @@ class PotatoSubController extends KscSubControllerBase_1.KscSubControllerBase
                 if (s)
                 {
                     s.Attrs_.Empty(), s.SourceAttrs_.Empty();
-                    var i, n, l, _;
+                    var n, i, _, l;
                     v = this.GetModel();
-                    for ([i, n] of v.PropertyUpperBoundMap) s.AddUpperBoundLocker(i, n);
-                    for ([l, _] of v.PropertyLowerBoundMap) s.AddLowerBoundLocker(l, _)
+                    for ([n, i] of v.PropertyUpperBoundMap) s.AddUpperBoundLocker(n, i);
+                    for ([_, l] of v.PropertyLowerBoundMap) s.AddLowerBoundLocker(_, l)
                 }
-                for (const c of Object.keys(o))
+                for (const d of Object.keys(o))
                 {
-                    var d = Number(c);
-                    let e = o[d];
-                    2 === d ? (e = a; r.SetAttr(d, e)) : 3 === d ? e = Math.min(a, e) : r.SetAttr(d, e);
-                    t.SetAttr(d, e)
+                    var c = Number(d);
+                    let e = o[c];
+                    2 === c ? (e = a; r.SetAttr(c, e)) : 3 === c ? e = Math.min(a, e) : r.SetAttr(c, e);
+                    t.SetAttr(c, e)
                 }
             }
             else KscLog_1.KscLog.Error("Attr", 21, KscEnv_1.KscEnv.KscWorld, "属性没有下发", ["entityId", t.EntityId_])
@@ -341,7 +342,7 @@ class PotatoSubController extends KscSubControllerBase_1.KscSubControllerBase
             var s = this.GetModel().GetKscEntityHandle(e);
             s?.Valid && (s = s.KscEntity?.GetSkillComp()?.AttrSet_?.Attrs_) && (s = s.Get(225) ?? 0) !== t && (this.GetModel().DamageMap.set(e, s), r[e] = s; a = !0)
         }
-        a && ((o = Protocol_1.Aki.Protocol.fgp.create()).Mgp = r, Net_1.Net.Send(23335, o))
+        a && ((o = Protocol_1.Aki.Protocol.fgp.create()).Mgp = r, Net_1.Net.Send(29411, o))
     }
     V7v()
     {

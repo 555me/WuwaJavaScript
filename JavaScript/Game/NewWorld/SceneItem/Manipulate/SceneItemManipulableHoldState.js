@@ -73,7 +73,7 @@ class SceneItemManipulableHoldState extends SceneItemManipulableBaseState_1.Scen
         this.EnterCallback && this.EnterCallback(), FNameUtil_1.FNameUtil.IsNothing(this.SceneItem.ManipulateBaseConfig.保持状态碰撞预设) || this.SceneItem.ActorComp.GetPrimitiveComponent().SetCollisionProfileName(this.SceneItem.ManipulateBaseConfig.保持状态碰撞预设);
         this.SceneItem.Config?.HoldCfg?.TrackTarget && this.gsr();
         this.SceneItem.IsProjectileAimMode && this.Qnr();
-        var t = Global_1.Global.BaseCharacter.CharacterActorComponent.Entity.GetComponent(227);
+        var t = Global_1.Global.BaseCharacter.CharacterActorComponent.Entity.GetComponent(229);
         e = (t.AddTag(-1011082332); this.SceneItem.ManipulateBaseConfig?.抛物瞄准模式开关 || t.AddTag(510134989); this.SceneItem.Entity.GetComponent(156));
         e?.Valid ? t.AddTag(882475449) : t.AddTag(1892366727)
     }
@@ -89,7 +89,7 @@ class SceneItemManipulableHoldState extends SceneItemManipulableBaseState_1.Scen
         this._sr.Empty();
         this.SceneItem.Config?.HoldCfg?.TrackTarget && this.vsr();
         this.Msr();
-        var t = Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity?.GetComponent(227);
+        var t = Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity?.GetComponent(229);
         t?.RemoveTag(-1011082332), t?.RemoveTag(510134989), t?.RemoveTag(-624589333), t?.RemoveTag(-1070569477);
         this.SceneItem?.LastHoldingLocation.DeepCopy(this.SceneItem.ActorComp.ActorLocationProxy);
         this.SceneItem.IsEnableTargetLocationCalculation && this.SceneItem.ActorComp.Owner.K2_DetachFromActor(1, 1, 1)
@@ -193,7 +193,7 @@ class SceneItemManipulableHoldState extends SceneItemManipulableBaseState_1.Scen
                 do {
                     var _ = this.asr.Actor;
                     let t = void 0;
-                    _ = (t = (UE.KuroStaticLibrary.IsImplementInterface(_.GetClass(), UE.BPI_CreatureInterface_C.StaticClass()) ? ActorUtils_1.ActorUtils : ModelManager_1.ModelManager.SceneInteractionModel).GetEntityByActor(_))?.Entity?.GetComponent(238);
+                    _ = (t = (UE.KuroStaticLibrary.IsImplementInterface(_.GetClass(), UE.BPI_CreatureInterface_C.StaticClass()) ? ActorUtils_1.ActorUtils : ModelManager_1.ModelManager.SceneInteractionModel).GetEntityByActor(_))?.Entity?.GetComponent(240);
                     if (_)
                     {
                         var c = _.GetPortalModel();

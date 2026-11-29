@@ -51,6 +51,6 @@ this.Entity.Id]), !1)
         return FormationDataController_1.FormationDataController.UnRegisterPlayerEntity(this.PlayerId), !0
     }
 };
-PlayerLifeCycleComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(223)], PlayerLifeCycleComponent);
+PlayerLifeCycleComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(225)], PlayerLifeCycleComponent);
 exports.PlayerLifeCycleComponent = PlayerLifeCycleComponent;
 //# sourceMappingURL=PlayerLifeCycleComponent.js.map

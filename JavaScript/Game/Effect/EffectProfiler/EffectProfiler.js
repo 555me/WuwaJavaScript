@@ -21,7 +21,7 @@ class EffectProfiler
     static NoticeUsed(t)
     {
         var e, r;
-        this.Vge && (e = t.Path, (r = this.Wge.get(e)) ? this.Wge.set(e, r + 1) : this.Wge.set(e, 1); this.Kge.set(t, ""); this.Qge.set(t, cpp_1.KuroTime.GetMilliseconds64()))
+        this.Vge && (e = t.Path, (r = this.Wge.get(e)) ? this.Wge.set(e, r + 1) : this.Wge.set(e, 1); r = Stats_1.Stat.GetStack(t.Path, 1); this.Kge.set(t, r); this.Qge.set(t, cpp_1.KuroTime.GetMilliseconds64()))
     }
     static NoticeAddedToLru(r)
     {

@@ -200,11 +200,11 @@ this.EIe?.GetPbDataId()]), !1;
     }
     OnStart()
     {
-        if (this.vtn = this.Entity.GetComponent(95); this.mBe = this.Entity.GetComponent(151); this.Hte = this.Entity.GetComponent(224); this.Lie = this.Entity.GetComponent(218), !(this.vtn && this.mBe && this.Hte && this.Lie)) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 40, "[BeamCastComp] 组件缺失", ["PbDataId";
+        if (this.vtn = this.Entity.GetComponent(95); this.mBe = this.Entity.GetComponent(151); this.Hte = this.Entity.GetComponent(226); this.Lie = this.Entity.GetComponent(220), !(this.vtn && this.mBe && this.Hte && this.Lie)) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 40, "[BeamCastComp] 组件缺失", ["PbDataId";
 this.EIe?.GetPbDataId()], ["RangeComponent", !!this.vtn], ["SceneItemStateComponent", !!this.mBe], ["SceneItemActorComponent", !!this.Hte], ["EntityCommonTagComponent", !!this.Lie]), !1;
         if (this.Lo.Reflection)
         {
-            if (this.zdC = this.Entity.GetComponent(235), !this.zdC) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 94, "[BeamCastComp] 光线接收组件缺失，无法进行反射", ["PbDataId";
+            if (this.zdC = this.Entity.GetComponent(237), !this.zdC) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 94, "[BeamCastComp] 光线接收组件缺失，无法进行反射", ["PbDataId";
 this.EIe?.GetPbDataId()]), !1;
             EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.BeamReflectStop; this.imC), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.BeamReflectStart; this.emC)
         }
@@ -459,7 +459,7 @@ this.EIe?.GetPbDataId()]);
         var e;
         this.Lo?.TriggerActions?.length && Global_1.Global.BaseCharacter?.EntityId === t.Id && ((e = Protocol_1.Aki.Protocol.l2m.create()).F4n = MathUtils_1.MathUtils.NumberToLong(this.EIe.GetCreatureDataId()), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 94, "玩家接触光线，发送触发行为请求", ["实体Id";
 this.Entity.Id], ["进入光线角色实体Id", t.Id], ["实体CreatureDataId";
-this.EIe.GetCreatureDataId()]), Net_1.Net.Call(24426, e; t =>
+this.EIe.GetCreatureDataId()]), Net_1.Net.Call(25566, e; t =>
         {
             t && (t.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs ? Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 94, "玩家接触光线，收到触发行为请求的答复，请求失败", ["实体Id";
 this.Entity.Id], ["错误码", t.Cvs]) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 94, "玩家接触光线，收到触发行为请求的答复，请求成功", ["实体Id";
@@ -509,6 +509,6 @@ this.Entity.Id]))
         this.SceneInteractionActor && ((t = MathUtils_1.MathUtils.CommonTempRotator).FromUeRotator(this.Hte.ActorTransform.InverseTransformRotation(this.gii.Quaternion().ToUeQuat()).Rotator()); e = MathUtils_1.MathUtils.CommonTempQuat, t.AdditionEqual(this.gpC), e.FromUeQuat(this.Hte.ActorTransform.TransformRotation(t.Quaternion().ToUeQuat())); e.GetForwardVector(this.ZdC))
     }
 };
-SceneItemBeamCastComponent = SceneItemBeamCastComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(237)], SceneItemBeamCastComponent);
+SceneItemBeamCastComponent = SceneItemBeamCastComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(239)], SceneItemBeamCastComponent);
 exports.SceneItemBeamCastComponent = SceneItemBeamCastComponent;
 //# sourceMappingURL=SceneItemBeamCastComponent.js.map

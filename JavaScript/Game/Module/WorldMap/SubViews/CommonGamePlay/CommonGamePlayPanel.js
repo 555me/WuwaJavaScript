@@ -75,20 +75,20 @@ this.CreateRewardItemBar()])
         this.UpdateTopRightIconActive();
         this.UpdateDeliveryPropLayout() || this.UpdateMoraleFlagReward(e);
         1 === e.MarkConfig.RelativeType && this.L3f(e);
-        this.DIM(e)
+        this.kOM(e)
     }
-    DIM(e)
+    kOM(e)
     {
         var t = e.IsRedNameProGameplay();
-        i = t ? this.evM() : [];
-        t = t ? [] : this.AIM(e.MarkConfig);
+        i = t ? this.nBM() : [];
+        t = t ? [] : this.GOM(e.MarkConfig);
         this.GetItem(14)?.SetUIActive(0 < i.length || 0 < t.length);
         this.GetVerticalLayout(5)?.RootUIComp.SetUIActive(0 < i.length);
         this.GetVerticalLayout(16)?.RootUIComp.SetUIActive(0 < t.length);
         this.cT1?.RefreshByData(i);
         this.ZGl?.RefreshByData(t)
     }
-    AIM(e)
+    GOM(e)
     {
         e = e.TreasureChestCountTarget;
         if (e.length < 2) return [];
@@ -97,13 +97,13 @@ this.CreateRewardItemBar()])
         for (const o of e.slice(1))
             for (const s of ModelManager_1.ModelManager.MapModel.GetTreasureChestCountList(t, o))
             {
-                var a = s._uS;
+                var a = s.igS;
                 r = i.get(a) ??
                 {
                     CurrentCount: 0,
                     TotalCount: 0
                 };
-                r.CurrentCount += s.uuS, r.TotalCount += s.dvs, i.set(a, r)
+                r.CurrentCount += s.rgS, r.TotalCount += s.dvs, i.set(a, r)
             }
         return [...i.entries()].map(([e, t]) => (
         {
@@ -113,21 +113,21 @@ this.CreateRewardItemBar()])
             IconPath: ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(MapDefine_1.treasureChestIconResourceId.get(e))
         }))
     }
-    evM()
+    nBM()
     {
         var e = ConfigManager_1.ConfigManager.WorldMapConfig.GetCommonValue("RedNameStartTimestamp");
         e = Math.max(0, TimeUtil_1.TimeUtil.GetServerTime() - e);
         return [
         {
             LeftTextId: "MapMark_3750004_RedNameProDefeatsNum",
-            RightText: this.tvM(e).toString(),
+            RightText: this.sBM(e).toString(),
             ShowBtnHelp: !1,
             ShowIcon: !1,
             ShowSprite: !1,
             ShowScaleIcon: !1
         }]
     }
-    tvM(e)
+    sBM(e)
     {
         var t = ConfigManager_1.ConfigManager.WorldMapConfig.GetCommonValue("RedNameProBase");
         i = ConfigManager_1.ConfigManager.WorldMapConfig.GetCommonValue("RedNameProPerMinute");
@@ -139,7 +139,7 @@ this.CreateRewardItemBar()])
         let s = Math.floor(e / a);
         h = (s >= r.length && (s = r.length - 1), 0);
         for (let e = 0; e <= s; e++) h += r[e];
-        return Math.min(t + o * i + h, CommonGamePlayPanel.UGM)
+        return Math.min(t + o * i + h, CommonGamePlayPanel.hXM)
     }
     UpdateMoraleFlagReward(e)
     {
@@ -240,5 +240,5 @@ this.CreateRewardItemBar()])
         this.F2o = void 0;
         this.V2o = void 0, ModelManager_1.ModelManager.CalabashModel.ClearOnlyShowData(), super.OnBeforeDestroy()
     }
-}(exports.CommonGamePlayPanel = CommonGamePlayPanel).UGM = 999999;
+}(exports.CommonGamePlayPanel = CommonGamePlayPanel).hXM = 999999;
 //# sourceMappingURL=CommonGamePlayPanel.js.map

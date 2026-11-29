@@ -1,4 +1,14 @@
 "use strict";
+var __decorate = this && this.__decorate || function (e, t, o, a)
+{
+    var r;
+    i = arguments.length;
+    s = i < 3 ? t : null === a ? a = Object.getOwnPropertyDescriptor(t, o) : a;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) s = Reflect.decorate(e, t, o, a);
+    else
+        for (var p = e.length - 1; 0 <= p; p--)(r = e[p]) && (s = (i < 3 ? r(s) : 3 < i ? r(t, o, s) : r(t, o)) || s);
+    return 3 < i && s && Object.defineProperty(t, o, s), s
+};
 Object.defineProperty(exports, "__esModule",
 {
     value: !0
@@ -187,10 +197,15 @@ this.GameOpList.length - 1], ["Data", o.ToString()])
         for (const t of this.GameInfo.MapGrids) e += t.IsExplore ? 1 : 0;
         return e
     }
+    GetDebugMode()
+    {
+        return this.mmu
+    }
     SetDebugMode(e)
     {
         this.mmu = e
     }
 }
+__decorate([Macro_1.MethodPruner], MapRogueModel.prototype, "GetDebugMode", null);
 exports.MapRogueModel = MapRogueModel;
 //# sourceMappingURL=MapRogueModel.js.map

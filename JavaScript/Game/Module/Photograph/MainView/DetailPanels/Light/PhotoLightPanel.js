@@ -16,24 +16,24 @@ class PhotoLightPanel extends PhotoDetailPanelBase_1.PhotoDetailPanelBase
     constructor()
     {
         super(...arguments);
-        this.AfM = void 0;
+        this.ObM = void 0;
         this.Ppp = void 0;
-        this.UfM = [];
-        this.l6M = !0;
-        this.BfM = t =>
+        this.qbM = [];
+        this.hhE = !0;
+        this.FbM = t =>
         {
             var i, e;
-            t < 0 || t >= this.UfM.length || (this.AfM?.SelectGridProxy(t); i = (t = this.UfM[t]).IsDefault; this.l6M = i; this._6M(); e = this.JgM()?.SelectLight(t) ?? t.Direction; this.ViewModel.CurrentLightId = t.Id; this.ViewModel.CurrentLightDirection = i ? 0 : Math.trunc(e), i) || this.Ppp?.SetDirection(e, t.Direction)
+            t < 0 || t >= this.qbM.length || (this.ObM?.SelectGridProxy(t); i = (t = this.qbM[t]).IsDefault; this.hhE = i; this.lhE(); e = this.obM()?.SelectLight(t) ?? t.Direction; this.ViewModel.CurrentLightId = t.Id; this.ViewModel.CurrentLightDirection = i ? 0 : Math.trunc(e), i) || this.Ppp?.SetDirection(e, t.Direction)
         };
-        this.oDM = t =>
+        this.N6M = t =>
         {
-            this.JgM()?.SetLightDirection(t);
+            this.obM()?.SetLightDirection(t);
             this.ViewModel.CurrentLightDirection = Math.trunc(t)
         };
-        this.kfM = () =>
+        this.VbM = () =>
         {
             var t = new PhotoLightItem_1.PhotoLightItem;
-            return t.OnLightClick = this.BfM, t
+            return t.OnLightClick = this.FbM, t
         }
     }
     OnRegisterComponent()
@@ -51,29 +51,29 @@ class PhotoLightPanel extends PhotoDetailPanelBase_1.PhotoDetailPanelBase
     async OnBeforeStartAsync()
     {
         this.GetItem(0)?.SetUIActive(!1);
-        this.AfM = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(1); this.GetItem(2).GetOwner(); this.kfM);
+        this.ObM = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(1); this.GetItem(2).GetOwner(); this.VbM);
         this.Ppp = new PhotoLightDirectionItem_1.PhotoLightDirectionItem;
-        this.Ppp.OnDirectionChanged = this.oDM, await this.Ppp.CreateThenShowByActorAsync(this.GetItem(4).GetOwner()), await this.GfM()
+        this.Ppp.OnDirectionChanged = this.N6M, await this.Ppp.CreateThenShowByActorAsync(this.GetItem(4).GetOwner()), await this.HbM()
     }
-    async GfM()
+    async HbM()
     {
-        this.UfM = [];
+        this.qbM = [];
         var t = PhotoLightAll_1.configPhotoLightAll.GetConfigList();
-        t && (this.UfM.push(...t); this.UfM.sort((t, i) => t.Id - i.Id)), await this.AfM.RefreshByDataAsync(this.UfM, !1, !0), 0 < this.UfM.length && (t = this.UfM.findIndex(t => t.IsDefault); this.BfM(0 <= t ? t : 0))
+        t && (this.qbM.push(...t); this.qbM.sort((t, i) => t.Id - i.Id)), await this.ObM.RefreshByDataAsync(this.qbM, !1, !0), 0 < this.qbM.length && (t = this.qbM.findIndex(t => t.IsDefault); this.FbM(0 <= t ? t : 0))
     }
     RefreshContentVisible()
     {
         var t = !this.IsCurrentTabBanned;
         this.GetLoopScrollViewComponent(1)?.RootUIComp.SetUIActive(t);
-        this._6M()
+        this.lhE()
     }
-    _6M()
+    lhE()
     {
         var t = !this.IsCurrentTabBanned;
-        this.GetItem(3)?.SetUIActive(t && !this.l6M);
-        this.GetItem(5)?.SetUIActive(t && this.l6M)
+        this.GetItem(3)?.SetUIActive(t && !this.hhE);
+        this.GetItem(5)?.SetUIActive(t && this.hhE)
     }
-    JgM()
+    obM()
     {
         return PhotographController_1.PhotographController.GetPhotoCameraComponent(8)
     }

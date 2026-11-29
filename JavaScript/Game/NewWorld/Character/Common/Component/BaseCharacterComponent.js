@@ -39,7 +39,7 @@ let BaseCharacterComponent = class BaseCharacterComponent extends BaseActorCompo
     {
         super(...arguments);
         this.SubEntityType = 0;
-        this.EntityType = Protocol_1.Aki.Protocol.kks.sDS;
+        this.EntityType = Protocol_1.Aki.Protocol.kks.oVS;
         this.ModelResPath = "";
         this.ClassDefaultObject = void 0;
         this.wBn = !1;
@@ -56,7 +56,7 @@ let BaseCharacterComponent = class BaseCharacterComponent extends BaseActorCompo
     SetCamp(t)
     {
         var e = this.Entity.GetComponent(0);
-        e?.GetEntityType() !== Protocol_1.Aki.Protocol.kks.sDS && e?.GetEntityType() !== Protocol_1.Aki.Protocol.kks.Proto_Monster && e?.GetEntityType() !== Protocol_1.Aki.Protocol.kks.Proto_Vision && e?.GetEntityType() !== Protocol_1.Aki.Protocol.kks.Proto_Animal || ((e = e?.GetEntityCamp()) || 0 === e) && t instanceof TsBaseCharacter_1.default && (t.Camp = e)
+        e?.GetEntityType() !== Protocol_1.Aki.Protocol.kks.oVS && e?.GetEntityType() !== Protocol_1.Aki.Protocol.kks.Proto_Monster && e?.GetEntityType() !== Protocol_1.Aki.Protocol.kks.Proto_Vision && e?.GetEntityType() !== Protocol_1.Aki.Protocol.kks.Proto_Animal || ((e = e?.GetEntityCamp()) || 0 === e) && t instanceof TsBaseCharacter_1.default && (t.Camp = e)
     }
     FixActorLocation(t; e = !0; o = void 0; r = "unknown.FixActorLocation"; i = !0; a = !1)
     {
@@ -141,7 +141,7 @@ o.GetCreatureDataId()], ["ModelId", t])
     }
     UpdateModelResPath()
     {
-        if (this.CreatureDataInternal.GetEntityType() === Protocol_1.Aki.Protocol.kks.sDS)
+        if (this.CreatureDataInternal.GetEntityType() === Protocol_1.Aki.Protocol.kks.oVS)
         {
             var e = this.CreatureDataInternal.GetModelConfig();
             if (e)
@@ -161,7 +161,7 @@ o.GetCreatureDataId()], ["ModelId", t])
     SwitchFace(t, e)
     {
         var o;
-        this.CreatureDataInternal.GetEntityType() === Protocol_1.Aki.Protocol.kks.sDS && (o = this.CreatureDataInternal.GetModelConfig(), ObjectUtils_1.ObjectUtils.SoftObjectPathIsValid(o.DA)) && (t ? e?.IsValid() && this.ActorInternal instanceof TsBaseCharacter_1.default && CombineMeshTool_1.CombineMeshTool.SetFace(this.ActorInternal, e) : (t = o.DA.AssetPathName?.toString())?.length && "None" !== t && (e = ResourceSystem_1.ResourceSystem.GetLoadedAsset(o.DA.AssetPathName?.toString(), UE.PD_NpcSetupData_C))?.IsValid() && this.ActorInternal instanceof TsBaseCharacter_1.default && e.Skel_Face?.IsValid() && CombineMeshTool_1.CombineMeshTool.SetFace(this.ActorInternal, e.Skel_Face))
+        this.CreatureDataInternal.GetEntityType() === Protocol_1.Aki.Protocol.kks.oVS && (o = this.CreatureDataInternal.GetModelConfig(), ObjectUtils_1.ObjectUtils.SoftObjectPathIsValid(o.DA)) && (t ? e?.IsValid() && this.ActorInternal instanceof TsBaseCharacter_1.default && CombineMeshTool_1.CombineMeshTool.SetFace(this.ActorInternal, e) : (t = o.DA.AssetPathName?.toString())?.length && "None" !== t && (e = ResourceSystem_1.ResourceSystem.GetLoadedAsset(o.DA.AssetPathName?.toString(), UE.PD_NpcSetupData_C))?.IsValid() && this.ActorInternal instanceof TsBaseCharacter_1.default && e.Skel_Face?.IsValid() && CombineMeshTool_1.CombineMeshTool.SetFace(this.ActorInternal, e.Skel_Face))
     }
     GetWatchedPoint()
     {

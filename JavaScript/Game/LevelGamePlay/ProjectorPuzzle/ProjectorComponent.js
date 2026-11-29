@@ -74,7 +74,7 @@ let ProjectorComponent = ProjectorComponent_1 = class ProjectorComponent extends
     }
     static get Dependencies()
     {
-        return [224, 0]
+        return [226, 0]
     }
     get ProjectorConfig()
     {
@@ -127,7 +127,7 @@ this.EIe?.GetPbDataId()]), !1)
     }
     OnStart()
     {
-        return this.Hte = this.Entity.GetComponent(224);
+        return this.Hte = this.Entity.GetComponent(226);
         this.BUC || (this.BUC = new CustomPromise_1.CustomPromise);
         this.Lo && this.wUC ? this.Hte ? this.Hte.GetIsSceneInteractionLoadCompleted() ? this.Rnn() : EventSystem_1.EventSystem.OnceWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionShowCompleted; this.Rnn) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("ProjectorPuzzle", 102, "ProjectorComponent缺少SceneItemActorComponent", ["PbDataId";
 this.EIe?.GetPbDataId()]); this.qUC(!1)) : this.qUC(!1), !0
@@ -174,6 +174,6 @@ this.EIe?.GetPbDataId()]); this.qUC(!1)) : this.qUC(!1), !0
         this.BUC && !this.BUC.IsFulfilled() && this.BUC.SetResult(t)
     }
 };
-ProjectorComponent = ProjectorComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(372)], ProjectorComponent);
+ProjectorComponent = ProjectorComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(374)], ProjectorComponent);
 exports.ProjectorComponent = ProjectorComponent;
 //# sourceMappingURL=ProjectorComponent.js.map

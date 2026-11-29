@@ -38,13 +38,13 @@ class KscEntityRedirectFilter
         {
             var t = KscEntityRedirectFilter.KNu;
             t.clear();
-            for (const r of e.zEs)
+            for (const o of e.zEs)
             {
-                var i = r.C3s;
-                t.set(i, r)
+                var i = o.C3s;
+                t.set(i, o)
             }
             var s = t.has("sEu");
-            return void 0 !== t.get("WVu")?.WVu?.KVu?.GNc ? (Info_1.Info.IsBuildDevelopmentOrDebug, !1) : (s && (this.lYc.add(MathUtils_1.MathUtils.LongToNumber(e.s5n)); this.OnCreateEntity(e, t) || KscLog_1.KscLog.Error("Common", 61, void 0, "创建KSC实体数据失败", ["CreatureDataId", e.s5n])), t.clear(), s)
+            return void 0 !== t.get("WVu")?.WVu?.KVu?.GNc ? (Info_1.Info.IsBuildDevelopmentOrDebug && KscLog_1.KscLog.Debug("Common", 61, void 0, "塔防辅助机不拦截", ["CreatureDataId", e.s5n]), !1) : (s && (this.lYc.add(MathUtils_1.MathUtils.LongToNumber(e.s5n)); this.OnCreateEntity(e, t) || KscLog_1.KscLog.Error("Common", 61, void 0, "创建KSC实体数据失败", ["CreatureDataId", e.s5n])), t.clear(), s)
         };
         this.InstantiateEntities = () =>
         {
@@ -74,8 +74,8 @@ class KscSubControllerBase
         this.PAd = 1;
         this.SubModel = void 0;
         this.EnableSyncEntityTimeScaleToPlayer = !1;
-        this.OmS = void 0;
-        this.qmS = 1;
+        this.upS = void 0;
+        this.cpS = 1;
         this.RedirectFilter = void 0;
         this.HeadInfos = (0, puerts_1.$ref)(UE.NewArray(UE.KSC_HeadHpContext));
         this.HeadStateScaleCurve = void 0;
@@ -137,10 +137,10 @@ class KscSubControllerBase
     WorldReset()
     {
         this.wcv();
-        this.RemoveInputLayer(), void 0 !== this.OmS && (this.GetPossessedPlayerEntity()?.Entity?.GetComponent(140))?.RemoveForeverTimeScale(this.OmS);
+        this.RemoveInputLayer(), void 0 !== this.upS && (this.GetPossessedPlayerEntity()?.Entity?.GetComponent(140))?.RemoveForeverTimeScale(this.upS);
         this.EnableSyncEntityTimeScaleToPlayer = !1;
-        this.OmS = void 0;
-        this.qmS = 1;
+        this.upS = void 0;
+        this.cpS = 1;
         this.OnWorldReset();
         this.yYc()
     }
@@ -246,20 +246,20 @@ this.Model.GameplayType])
             {
                 var s = this.GetAttrsDefault(t);
                 if (!s || s.size <= 0) KscLog_1.KscLog.Warn("Attr", 17, KscEnv_1.KscEnv.KscWorld, "塔防属性设置失败:异常配置", ["entityId", e.EntityId_], ["propertyId", t]);
-                else if (Info_1.Info.IsBuildDevelopmentOrDebug, i)
-                    for (var [r, o] of s)
+                else if (Info_1.Info.IsBuildDevelopmentOrDebug && KscLog_1.KscLog.Debug("Attr", 17, KscEnv_1.KscEnv.KscWorld, "塔防属性设置成功", ["entityId", e.EntityId_], ["propertyId", t], ["attrConfig", s]), i)
+                    for (var [o, r] of s)
                     {
-                        o = i[r] ?? o;
-                        if (3 === r)
+                        r = i[o] ?? r;
+                        if (3 === o)
                         {
                             var a = i[2] ?? s.get(2);
-                            if (a && a < o)
+                            if (a && a < r)
                             {
-                                e.SetAttr(r, a);
+                                e.SetAttr(o, a);
                                 continue
                             }
                         }
-                        e.SetAttr(r, o)
+                        e.SetAttr(o, r)
                     }
                 else
                     for (var [n, l] of s) e.SetAttr(n, l)
@@ -275,17 +275,17 @@ this.Model.GameplayType])
     {
         var e = KscEnv_1.KscEnv.KscWorld;
         t = (e || KscLog_1.KscLog.Error("Load", 86, KscEnv_1.KscEnv.KscWorld, "塔防InitDamageIdConfig failed"), e?.DamageData);
-        i = (t && t.IsValid() || KscLog_1.KscLog.Error("Load", 86, KscEnv_1.KscEnv.KscWorld, "塔防InitDamageIdConfig failed"); this.Model.DamageIds);
-        for (const r of KSCDamageByKscGameplayType_1.configKSCDamageByKscGameplayType.GetConfigList(this.Model.GameplayType) ?? [])
+        i = (t && t.IsValid() || KscLog_1.KscLog.Error("Load", 86, KscEnv_1.KscEnv.KscWorld, "塔防InitDamageIdConfig failed"), KscLog_1.KscLog.Debug("Load", 86, KscEnv_1.KscEnv.KscWorld, "塔防InitDamageIdConfig "); this.Model.DamageIds);
+        for (const o of KSCDamageByKscGameplayType_1.configKSCDamageByKscGameplayType.GetConfigList(this.Model.GameplayType) ?? [])
         {
             var s = new UE.KSCDamage;
-            s.DamageID = r.Id;
-            s.CalculateType = r.CalculateType;
-            s.Element = r.Element;
-            s.Amplify = r.Amplify * exports.DIVIDED_TEN_THOUSAND;
-            s.RelatedProperty = r.RelatedProperty;
-            s.CritAttrType = r.CritAttrType;
-            s.Knocked = r.Knocked, i.set(r.Id, s), t.AddDamageData(r.Id, s)
+            s.DamageID = o.Id;
+            s.CalculateType = o.CalculateType;
+            s.Element = o.Element;
+            s.Amplify = o.Amplify * exports.DIVIDED_TEN_THOUSAND;
+            s.RelatedProperty = o.RelatedProperty;
+            s.CritAttrType = o.CritAttrType;
+            s.Knocked = o.Knocked, i.set(o.Id, s), t.AddDamageData(o.Id, s)
         }
     }
     InitEntityAndSkillDt()
@@ -330,14 +330,14 @@ this.Model.GameplayType])
         var s = i.DaPath;
         if (!s) return KscLog_1.KscLog.Warn("Common", 17, KscEnv_1.KscEnv.KscWorld, "Ksc添加玩家角色失败,配置DaPath非法", ["SimpleCombatId", e.SimpleCombatId], ["SubTypeId", e.SubTypeId], ["PrefabPath", i.PrefabPath], ["DaPath", s]), !1;
         KscLog_1.KscLog.Info("Common", 17, KscEnv_1.KscEnv.KscWorld, "Ksc添加玩家角色使用SimpleCombatDetailConfig", ["SimpleCombatId", e.SimpleCombatId], ["SubTypeId", e.SubTypeId], ["PropertyId", i.PropertyId], ["DaPath", s]);
-        var r = t.Entity.GetComponent(3).ActorTransform;
+        var o = t.Entity.GetComponent(3).ActorTransform;
         return ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.AsyncAddEntity(
         {
             CreatureId: t.CreatureDataId,
             SimpleCombatId: e.SimpleCombatId,
             AssetPath: s,
             PropertyId: i.PropertyId,
-            Transform: r,
+            Transform: o,
             FinishCallback: e =>
             {
                 this.cq0(e, t.CreatureDataId)
@@ -370,11 +370,11 @@ this.Model.GameplayType])
     SyncPlayerTimeScale()
     {
         var e, t;
-        this.EnableSyncEntityTimeScaleToPlayer && (e = this.Model?.KscPlayerEntity)?.IsValid() && (e = e.GetTimeScale(), MathUtils_1.MathUtils.IsNearlyEqual(e; this.qmS) || (t = this.GetPossessedPlayerEntity())?.Entity && (t = t.Entity.GetComponent(140)) && (this.FmS(t, e); this.qmS = e))
+        this.EnableSyncEntityTimeScaleToPlayer && (e = this.Model?.KscPlayerEntity)?.IsValid() && (e = e.GetTimeScale(), MathUtils_1.MathUtils.IsNearlyEqual(e; this.cpS) || (t = this.GetPossessedPlayerEntity())?.Entity && (t = t.Entity.GetComponent(140)) && (this.dpS(t, e); this.cpS = e))
     }
-    FmS(e, t)
+    dpS(e, t)
     {
-        t < 1 ? (void 0 !== this.OmS && e.RemoveForeverTimeScale(this.OmS); this.OmS = e.SetForeverTimeScale(19, t, 100)) : void 0 !== this.OmS && (e.RemoveForeverTimeScale(this.OmS); this.OmS = void 0)
+        t < 1 ? (void 0 !== this.upS && e.RemoveForeverTimeScale(this.upS); this.upS = e.SetForeverTimeScale(19, t, 100)) : void 0 !== this.upS && (e.RemoveForeverTimeScale(this.upS); this.upS = void 0)
     }
     lId()
     {
@@ -389,6 +389,7 @@ this.Model.GameplayType])
     }
     async PreloadHeadStateRes()
     {
+        KscLog_1.KscLog.Debug("Common", 17, KscEnv_1.KscEnv.KscWorld, "PreloadHeadHpUI");
         var e = [];
         e.push(this.LoadHeadStateCurve()), e.push(this.LoadHeadStateDynamicBatchActor()), e.push(this.LoadHeadStateViewActor()), await Promise.all(e)
     }
@@ -424,12 +425,12 @@ this.Model.GameplayType])
             e.GetHeadHpInfos(this.HeadInfos);
             var i = (0, puerts_1.$unref)(this.HeadInfos);
             s = i.Num();
-            r = this.Model?.KscPlayerHeadStateData;
-            if (r)
+            o = this.Model?.KscPlayerHeadStateData;
+            if (o)
                 for (let e = 0; e < s; e++)
                 {
-                    var o = i.Get(e);
-                    o.EntityId === r.EntityId ? (this.SubModel.IsHpModify = !0; this.OnHandlePlayerHeadHpInfo(r, o)) : this.OnHandleHeadHpInfo(o)
+                    var r = i.Get(e);
+                    r.EntityId === o.EntityId ? (this.SubModel.IsHpModify = !0; this.OnHandlePlayerHeadHpInfo(o, r)) : this.OnHandleHeadHpInfo(r)
                 }
             else
                 for (let e = 0; e < s; e++)

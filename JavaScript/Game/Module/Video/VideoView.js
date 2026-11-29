@@ -370,13 +370,13 @@ this.ONo], ["source", i], ["playTime", e]))
                 CallbackMask: 8,
                 CallbackHandler: (i, e) =>
                 {
-                    3 !== i || t || (t = !0; this.YIS(s, h, o, e.Duration))
+                    3 !== i || t || (t = !0; this.GAS(s, h, o, e.Duration))
                 }
             });
             h !== AudioSystem_1.INVALID_AUDIO_EVENT_VALUE && (i = i.EndMoment < 0 ? -1 : i.EndMoment * CommonDefine_1.MILLIONSECOND_PER_SECOND; this.xdp.push(new VideoSoundPlay(h, i)); this.xdp.sort((i, e) => e.EndMomentMs - i.EndMomentMs), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Video", 27, "播放视频音效", ["eventName", s], ["endMomentMs", i])
         }
     }
-    YIS(i, e, t, s)
+    GAS(i, e, t, s)
     {
         var o;
         this.Pbn || !this.VNo || !this.wNo || (t = (o = UE.KismetMathLibrary.GetTotalMilliseconds(this.wNo.GetTime())) - t) < VIDEO_SOUND_SYNC_MIN_DELAY_MS || 0 < s && s <= t || (AudioSystem_1.AudioSystem.SeekOnEvent(i, t,

@@ -38,11 +38,11 @@ class ActivityNoviceJourneyController extends ActivityControllerBase_1.ActivityC
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(18692; this.w2e)
+        Net_1.Net.Register(24115; this.w2e)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(18692)
+        Net_1.Net.UnRegister(24115)
     }
     OnOpenView(e)
     {}
@@ -65,9 +65,9 @@ class ActivityNoviceJourneyController extends ActivityControllerBase_1.ActivityC
     RequestReward(t)
     {
         var e = Protocol_1.Aki.Protocol.Ahs.create();
-        e.F6n = t, Net_1.Net.Call(28328, e; e =>
+        e.F6n = t, Net_1.Net.Call(28784, e; e =>
         {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 17644) : (ModelManager_1.ModelManager.ActivityModel.GetActivityById(this.sNe).AddReceivedData(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.sNe))
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 26083) : (ModelManager_1.ModelManager.ActivityModel.GetActivityById(this.sNe).AddReceivedData(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.sNe))
         })
     }
 }

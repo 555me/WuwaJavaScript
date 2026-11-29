@@ -49,7 +49,7 @@ let CharacterSelfCenterComponent = class CharacterSelfCenterComponent extends En
         this.tZ = !1;
         this.W8c = t =>
         {
-            var t = EntitySystem_1.EntitySystem.GetComponent(t, 329);
+            var t = EntitySystem_1.EntitySystem.GetComponent(t, 331);
             t?.$8c && (t = t.vHr?.GetForeverTimeScale(t.gdu) ?? 1; this.SetSelfCenterTimeDilation(t))
         };
         this.lSl = () =>
@@ -79,7 +79,7 @@ let CharacterSelfCenterComponent = class CharacterSelfCenterComponent extends En
         return this.tZ = !0;
         this.EIe = this.Entity.GetComponent(0);
         this.Hte = this.Entity.GetComponent(3);
-        this.vHr = this.Entity.GetComponent(198);
+        this.vHr = this.Entity.GetComponent(201);
         this.H8c = this.Entity.GetComponent(65);
         this.uZr = this.Entity.GetComponent(18);
         this.hed = this.Entity.GetComponent(140);
@@ -97,10 +97,10 @@ this.Hte?.Actor.GetName()], ["TimeDilation", t]), 0 < this.gdu && this.vHr?.Remo
         {
             var i = this.H8c?.AttributeSharerIds;
             if (i)
-                for (const s of i) EntitySystem_1.EntitySystem.GetComponent(s, 329)?.SetSelfCenterTimeDilation(t, e);
+                for (const s of i) EntitySystem_1.EntitySystem.GetComponent(s, 331)?.SetSelfCenterTimeDilation(t, e);
             i = this.EIe.CustomServerEntityIds;
             if (0 < i.length)
-                for (const h of i) EntitySystem_1.EntitySystem.GetComponent(ModelManager_1.ModelManager.CreatureModel.GetEntityId(h), 329)?.SetSelfCenterTimeDilation(t, e)
+                for (const h of i) EntitySystem_1.EntitySystem.GetComponent(ModelManager_1.ModelManager.CreatureModel.GetEntityId(h), 331)?.SetSelfCenterTimeDilation(t, e)
         }
         this.$8c = 1 !== t && e
     }
@@ -154,6 +154,6 @@ this.Hte?.Actor.GetName()]);
         return this.tZ
     }
 };
-CharacterSelfCenterComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(329)], CharacterSelfCenterComponent);
+CharacterSelfCenterComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(331)], CharacterSelfCenterComponent);
 exports.CharacterSelfCenterComponent = CharacterSelfCenterComponent;
 //# sourceMappingURL=CharacterSelfCenterComponent.js.map

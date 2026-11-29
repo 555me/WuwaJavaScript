@@ -11,7 +11,7 @@ class PhotoEnvStrengthItem extends UiPanelBase_1.UiPanelBase
     constructor()
     {
         super(...arguments);
-        this.FgM = 0;
+        this.WPM = 0;
         this.OnStrengthChanged = t =>
         {};
         this.pQi = t =>
@@ -21,7 +21,7 @@ class PhotoEnvStrengthItem extends UiPanelBase_1.UiPanelBase
         };
         this.jtu = () =>
         {
-            this.GetSlider(1)?.SetValue(this.FgM, !0)
+            this.GetSlider(1)?.SetValue(this.WPM, !0)
         }
     }
     OnRegisterComponent()
@@ -41,7 +41,7 @@ this.jtu]]
     }
     SetStrength(t, e)
     {
-        this.FgM = e;
+        this.WPM = e;
         this.GetSlider(1)?.SetValue(t, !1);
         this.Jkl(t)
     }

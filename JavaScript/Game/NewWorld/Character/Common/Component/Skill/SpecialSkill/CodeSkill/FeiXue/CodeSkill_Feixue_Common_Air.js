@@ -35,7 +35,7 @@ class CodeSkill_Feixue_Common_Air extends CodeSkillBase_1.CodeSkillBase
     OnTick(i, s)
     {
         var t;
-        this.Hzv && !this.uzv && (t = this.Entity.GetComponent(227)) && !t.HasAllTag([40422668, -1867662364]) && (this.uzv = !0, t.HasAnyTag([-1898186757])) && this.EndSelf(s)
+        this.Hzv && !this.uzv && (t = this.Entity.GetComponent(229)) && !t.HasAllTag([40422668, -1867662364]) && (this.uzv = !0, t.HasAnyTag([-1898186757])) && this.EndSelf(s)
     }
     OnEnd(i)
     {

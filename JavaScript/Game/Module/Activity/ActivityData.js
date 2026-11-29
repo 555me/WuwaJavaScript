@@ -46,7 +46,7 @@ class ActivityBaseData
         this.CTg = 0;
         this.LocalConfig = void 0;
         this.SortSinkStateCached = !1;
-        this.cOS = !1;
+        this.n$S = !1;
         this.YKy = !1
     }
     get Id()
@@ -380,11 +380,11 @@ this.Id])
     {}
     RegisterEvents()
     {
-        this.cOS || (this.cOS = !0; this.OnAddEvents())
+        this.n$S || (this.n$S = !0; this.OnAddEvents())
     }
     UnRegisterEvents()
     {
-        this.cOS && (this.cOS = !1; this.OnRemoveEvents())
+        this.n$S && (this.n$S = !1; this.OnRemoveEvents())
     }
     Init(t)
     {

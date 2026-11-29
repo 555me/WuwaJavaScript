@@ -66,12 +66,12 @@ class BulletLogicForceController extends BulletLogicController_1.BulletLogicCont
         if (this.g7o)
         {
             this.p7o || (t = this.v7o; this.v7o = this.M7o; this.M7o = t; this.v7o.clear());
-            for ([i] of this.a7o.CollisionInfo.CharacterEntityMap) !i || this.T7o && !i.GetComponent(227).HasAnyTag(e) || this.R7o(i)
+            for ([i] of this.a7o.CollisionInfo.CharacterEntityMap) !i || this.T7o && !i.GetComponent(229).HasAnyTag(e) || this.R7o(i)
         }
         else
             for (var [s] of this.a7o.CollisionInfo.CharacterEntityMap)
             {
-                var o = s.GetComponent(227);
+                var o = s.GetComponent(229);
                 !s || this.T7o && !o.HasAnyTag(e) || o.HasTag(1077681329) || this.U7o(s)
             }
     }

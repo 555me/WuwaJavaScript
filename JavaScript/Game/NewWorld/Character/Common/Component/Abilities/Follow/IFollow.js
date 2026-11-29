@@ -23,7 +23,8 @@ var EPlayerFollowerHandlerType;
     {
         e[e.FollowShooter = 0] = "FollowShooter";
         e[e.Vehicle = 1] = "Vehicle";
-        e[e.Chair = 2] = "Chair"
+        e[e.Chair = 2] = "Chair";
+        e[e.Mecha = 3] = "Mecha"
     }(EPlayerFollowerHandlerType = exports.EPlayerFollowerHandlerType || (exports.EPlayerFollowerHandlerType = {}));
 class PlayerFollowerSwallowHandler
 {

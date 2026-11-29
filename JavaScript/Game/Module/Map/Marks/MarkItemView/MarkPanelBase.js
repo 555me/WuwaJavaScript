@@ -34,19 +34,19 @@ class MarkPanelBase extends UiPanelBase_1.UiPanelBase
     async Bh_(i, t)
     {
         i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(i);
-        if (MarkPanelBase.OVM(t))
+        if (MarkPanelBase.VnE(t))
         {
             i = await UiActorPool_1.UiActorPool.GetAsync(i);
             if (i)
             {
                 var e = i.UiItem;
-                if (!this.IsDestroyOrDestroying && !this.WaitToDestroy && MarkPanelBase.OVM(t) && i.IsValid && e?.IsValid()) return e.SetUIParent(t);
+                if (!this.IsDestroyOrDestroying && !this.WaitToDestroy && MarkPanelBase.VnE(t) && i.IsValid && e?.IsValid()) return e.SetUIParent(t);
                 this.Dh_ = i;
                 UiActorPool_1.UiActorPool.RecycleAsync(i, i.Path)
             }
         }
     }
-    static OVM(i)
+    static VnE(i)
     {
         return !0 === i?.IsValid() && !0 === i.GetOwner()?.IsValid()
     }

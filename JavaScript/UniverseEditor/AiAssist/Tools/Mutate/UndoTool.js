@@ -8,7 +8,7 @@ class UndoTool
 {
     constructor(e)
     {
-        this.rfS = e;
+        this.HvS = e;
         this.Definition = {
             Name: "undo",
             Description: "撤销最近一次修改",
@@ -45,7 +45,7 @@ class UndoTool
                 Code: "NO_SNAPSHOT",
                 Message: `对象 ${e} 没有可撤销快照`
             }
-        } : ([s] = t.SnapshotStack.splice(s, 1); this.rfS.RestoreSnapshot(s),
+        } : ([s] = t.SnapshotStack.splice(s, 1); this.HvS.RestoreSnapshot(s),
         {
             Success: !0,
             Data:

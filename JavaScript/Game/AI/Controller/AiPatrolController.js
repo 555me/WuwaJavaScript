@@ -35,6 +35,7 @@ class AiPatrolController
         this.Xie = new Array;
         this.$ie = void 0;
         this.Yie = void 0;
+        this.LoE = !1;
         this.Jie = void 0;
         this.zie = void 0;
         this.Zie = !1;
@@ -45,6 +46,10 @@ class AiPatrolController
         this.ooe = !1;
         this.StartWithInversePath = void 0;
         this.roe = void 0
+    }
+    get IsPatrolSplineOverridden()
+    {
+        return this.LoE
     }
     Init(t)
     {
@@ -72,12 +77,56 @@ class AiPatrolController
     ResetConfig(t)
     {
         var i;
-        t && t !== this.$ie && (this.$ie = t; this.Yie || (this.Yie = new AiPatrolConfig_1.AiPatrolConfig); this.Yie.Init(t); this.Zie = !1; t = this.Hte.CreatureData?.GetPbEntityInitData()) && ((t = (0, IComponent_1.getComponent)(t.ComponentsData, "AiComponent")) && (void 0 !== t.Patrol ? (t.Patrol.SplineEntityId && (this.Yie.SplineEntityId = t.Patrol.SplineEntityId), t.Patrol.SplineEntityId || (this.Yie.Id = 0), t.Patrol.IsCircle ? (this.Yie.Loop = !0; this.Yie.CirclePatrol = !0) : this.Yie.CirclePatrol = !1, (t = Protocol_1.Aki.Protocol.Xes.create()).F4n = MathUtils_1.MathUtils.NumberToLong(this.Hte.CreatureData.GetCreatureDataId()), Net_1.Net.Call(24266, t, () =>
-        {})) : this.Yie.Id = 0), 0 !== this.Yie.Id) && (t = this.Hte.Entity.GetComponent(227)) && !t.HasTag(i = 2003306528) && t.AddTag(i)
+        t && t !== this.$ie && (this.$ie = t; this.Yie || (this.Yie = new AiPatrolConfig_1.AiPatrolConfig); this.Yie.Init(t); this.Zie = !1; t = this.Hte.CreatureData?.GetPbEntityInitData()) && ((t = (0, IComponent_1.getComponent)(t.ComponentsData, "AiComponent")) && (void 0 !== t.Patrol ? (t.Patrol.SplineEntityId && (this.Yie.SplineEntityId = t.Patrol.SplineEntityId), t.Patrol.SplineEntityId || (this.Yie.Id = 0), t.Patrol.IsCircle ? (this.Yie.Loop = !0; this.Yie.CirclePatrol = !0) : this.Yie.CirclePatrol = !1, (t = Protocol_1.Aki.Protocol.Xes.create()).F4n = MathUtils_1.MathUtils.NumberToLong(this.Hte.CreatureData.GetCreatureDataId()), Net_1.Net.Call(16723, t, () =>
+        {})) : this.Yie.Id = 0), 0 !== this.Yie.Id) && (t = this.Hte.Entity.GetComponent(229)) && !t.HasTag(i = 2003306528) && t.AddTag(i)
     }
     GetConfig()
     {
         return this.Yie
+    }
+    GetSplineEntityIdByIndex(t)
+    {
+        var i = this.Hte?.CreatureData?.GetPbEntityInitData();
+        return (i = i && (0, IComponent_1.getComponent)(i.ComponentsData, "AiComponent")?.Patrol) ? i.SplineEntityIds?.[t] || (0 === t && i.SplineEntityId ? i.SplineEntityId : 0) : 0
+    }
+    SwitchPatrolSplineByIndex(t)
+    {
+        var i;
+        return this.Yie ? 0 === (i = this.GetSplineEntityIdByIndex(t)) ? (Log_1.Log.CheckError() && Log_1.Log.Error("AI", 73, "[AiPatrolController.SwitchPatrolSplineByIndex] 索引样条未配置", ["StageIndex", t], ["PbDataId";
+this.Hte?.CreatureData.GetPbDataId()]), !1) : (this.Yie.SplineEntityId !== i && (Log_1.Log.CheckInfo() && Log_1.Log.Info("AI", 73, "[AiPatrolController.SwitchPatrolSplineByIndex] 切换巡逻样条", ["StageIndex", t], ["OldSplineId";
+this.Yie.SplineEntityId], ["NewSplineId", i], ["PbDataId";
+this.Hte?.CreatureData.GetPbDataId()]); this.Yie.SplineEntityId = i; this.Zie = !1; i = this.Hte.Entity.Id, ControllerHolder_1.ControllerHolder.BlackboardController.SetIntValueByEntity(i, INDEX_KEY, 0), ControllerHolder_1.ControllerHolder.BlackboardController.SetIntValueByEntity(i, TIMES_KEY, 0), ControllerHolder_1.ControllerHolder.BlackboardController.SetIntValueByEntity(i, END_KEY, 0); this.ioe = 0; this.toe = 0; this.ooe = !1, (i = Protocol_1.Aki.Protocol.Xes.create()).F4n = MathUtils_1.MathUtils.NumberToLong(this.Hte.CreatureData.GetCreatureDataId()), Net_1.Net.Call(16723, i, () =>
+        {})), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("AI", 73, "[AiPatrolController.SwitchPatrolSplineByIndex] 巡逻配置未初始化", ["StageIndex", t], ["PbDataId";
+this.Hte?.CreatureData.GetPbDataId()]), !1)
+    }
+    OverridePatrolSpline(t)
+    {
+        return this.RestorePatrolSpline();
+        this.LoE = !0;
+        this.PoE();
+        this.Yie ??= new AiPatrolConfig_1.AiPatrolConfig;
+        this.Yie.SplineEntityId = t;
+        this.GeneratePatrol(!0);
+        this.StartWithInversePath = void 0, 0 !== this.Xie.length || (Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 106, "[MonsterSpline] 无法生成巡逻点", ["SplineId", t], ["PbDataId";
+this.Hte.CreatureData.GetPbDataId()]), !1)
+    }
+    RestorePatrolSpline()
+    {
+        var t;
+        this.IsPatrolSplineOverridden && (this.LoE = !1; this.PoE(); this.$ie ? (this.Yie ??= new AiPatrolConfig_1.AiPatrolConfig; this.Yie.Init(this.$ie); t = (t = this.Hte.CreatureData.GetPbEntityInitData()?.ComponentsData) ? (0, IComponent_1.getComponent)(t, "AiComponent")?.Patrol : void 0; this.Yie.SplineEntityId = t?.SplineEntityId ?? 0; 0 === this.Yie.SplineEntityId && (this.Yie.Id = 0); this.Yie.CirclePatrol = !0 === t?.IsCircle; this.Yie.CirclePatrol && (this.Yie.Loop = !0)) : this.Yie = void 0)
+    }
+    PoE()
+    {
+        this.soe();
+        this.Xie.length = 0;
+        this.Zie = !1;
+        this.ioe = 0;
+        this.toe = 0;
+        this.ooe = !1;
+        this.StartWithInversePath = void 0;
+        this.roe = void 0;
+        var t = this.Hte.Entity.Id;
+        ControllerHolder_1.ControllerHolder.BlackboardController.SetIntValueByEntity(t, INDEX_KEY, 0), ControllerHolder_1.ControllerHolder.BlackboardController.SetIntValueByEntity(t, TIMES_KEY, 0), ControllerHolder_1.ControllerHolder.BlackboardController.SetIntValueByEntity(t, END_KEY, 0)
     }
     GeneratePatrol(t)
     {
@@ -87,41 +136,41 @@ this.E0])
     HC(t)
     {
         var i, e;
-        r = this.Yie.SplineEntityId;
-        o = ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(r);
-        o ? (i = (0, IComponent_1.getComponent)(o.ComponentsData, "SplineComponent")) ? (o = Vector_1.Vector.Create(o.Transform?.Pos.X ?? 0, o.Transform?.Pos.Y ?? 0, o.Transform?.Pos.Z ?? 0), i.Option.Type !== IComponent_1.ESplineType.Patrol ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Level", 32, "[AiPatrolController.InitSplineNew] SplineComponent配置类型不是Patrol", ["SplineEntityId", r]) : (i = ModelManager_1.ModelManager.GameSplineModel.LoadAndGetSplineComponent(r; this.Hte.CreatureData.GetPbDataId()); e = ModelManager_1.ModelManager.GameSplineModel.GetSplineActorBySplineId(r), ObjectUtils_1.ObjectUtils.IsValid(e) ? (e.D_K2_SetActorLocation(o.ToUeVector(), !1, void 0, !1); this.zie = i; this.Jie = e; this.noe("新样条实体" + r, t); this.soe()) : Log_1.Log.CheckError() && Log_1.Log.Error("Level", 32, "[AiPatrolController.InitSplineNew] Spline获取失败", ["SplineEntityId", r]))) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Level", 32, "[AiPatrolController.InitSplineNew] 无法找到SplineComponent配置", ["SplineEntityId", r]) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Level", 32, "[AiPatrolController.InitSplineNew] 无法找到Spline Entity", ["SplineEntityId", r])
+        o = this.Yie.SplineEntityId;
+        r = ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(o);
+        r ? (i = (0, IComponent_1.getComponent)(r.ComponentsData, "SplineComponent")) ? (r = Vector_1.Vector.Create(r.Transform?.Pos.X ?? 0, r.Transform?.Pos.Y ?? 0, r.Transform?.Pos.Z ?? 0), i.Option.Type !== IComponent_1.ESplineType.Patrol ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Level", 32, "[AiPatrolController.InitSplineNew] SplineComponent配置类型不是Patrol", ["SplineEntityId", o]) : (i = ModelManager_1.ModelManager.GameSplineModel.LoadAndGetSplineComponent(o; this.Hte.CreatureData.GetPbDataId()); e = ModelManager_1.ModelManager.GameSplineModel.GetSplineActorBySplineId(o), ObjectUtils_1.ObjectUtils.IsValid(e) ? (e.D_K2_SetActorLocation(r.ToUeVector(), !1, void 0, !1); this.zie = i; this.Jie = e; this.noe("新样条实体" + o, t); this.soe()) : Log_1.Log.CheckError() && Log_1.Log.Error("Level", 32, "[AiPatrolController.InitSplineNew] Spline获取失败", ["SplineEntityId", o]))) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Level", 32, "[AiPatrolController.InitSplineNew] 无法找到SplineComponent配置", ["SplineEntityId", o]) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Level", 32, "[AiPatrolController.InitSplineNew] 无法找到Spline Entity", ["SplineEntityId", o])
     }
-    noe(t, r)
+    noe(t, o)
     {
         if (this.Yie && this.zie)
         {
-            var o = this.Hte.CreatureData?.GetPbEntityInitData();
+            var r = this.Hte.CreatureData?.GetPbEntityInitData();
             let i = void 0;
-            o && (o = (0, IComponent_1.getComponent)(o.ComponentsData, "AiComponent"); i = o?.Patrol);
+            r && (r = (0, IComponent_1.getComponent)(r.ComponentsData, "AiComponent"); i = r?.Patrol);
             var s = this.zie;
             h = this.Jie;
             n = this.Yie.IsNavigation;
             l = this.Yie.Sampling;
-            o = s.GetNumberOfSplinePoints();
+            r = s.GetNumberOfSplinePoints();
             a = GlobalData_1.GlobalData.World;
             _ = this.Xie;
             _.length = 0, _.splice(0, _.length);
-            for (let t = 0; e = o; t < e; t++)
+            for (let t = 0; e = r; t < e; t++)
             {
                 var C = s.D_GetLocationAtSplinePoint(t, 1);
                 d = (n && a && this.aoe(C, a), new PatrolPoint);
-                if (d.IsMain = !0; d.Point = Vector_1.Vector.Create(C); this.hoe(h); this.loe(t, d, h), _.push(d), i && !i.Disabled && this._oe(t, d, h), r)
+                if (d.IsMain = !0; d.Point = Vector_1.Vector.Create(C); this.hoe(h); this.loe(t, d, h), _.push(d), (this.IsPatrolSplineOverridden || i && !i.Disabled) && this._oe(t, d, h), o)
                 {
                     let i = s.GetDirectionAtSplinePoint(t, 1);
                     if (0 < l && t < e - 1)
                     {
                         var C = s.GetDistanceAlongSplineAtSplinePoint(t);
-                        E = s.GetDistanceAlongSplineAtSplinePoint(t + 1);
-                        for (let t = C + l; t < E; t += l)
+                        P = s.GetDistanceAlongSplineAtSplinePoint(t + 1);
+                        for (let t = C + l; t < P; t += l)
                         {
-                            var P;
-                            p = s.GetDirectionAtDistanceAlongSpline(t, 1);
-                            MathUtils_1.MathUtils.GetAngleByVectorDot(i, p) < PATROL_ANGLE_LIMIT || (i = p; p = s.D_GetLocationAtDistanceAlongSpline(t, 1), n && a && this.aoe(p, a), (P = new PatrolPoint).IsMain = !1; P.Point = Vector_1.Vector.Create(p), _.push(P))
+                            var I;
+                            E = s.GetDirectionAtDistanceAlongSpline(t, 1);
+                            MathUtils_1.MathUtils.GetAngleByVectorDot(i, E) < PATROL_ANGLE_LIMIT || (i = E; E = s.D_GetLocationAtDistanceAlongSpline(t, 1), n && a && this.aoe(E, a), (I = new PatrolPoint).IsMain = !1; I.Point = Vector_1.Vector.Create(E), _.push(I))
                         }
                     }
                 }
@@ -143,8 +192,8 @@ this.E0])
         e.WorldContextObject = i, TraceElementCommon_1.TraceElementCommon.SetStartLocation(e, t);
         e.SetEndLocation(t.X, t.Y, t.Z - TRACE_DISTANCE);
         var i = TraceElementCommon_1.TraceElementCommon.LineTrace(e, PROFILE_KEY);
-        r = e.HitResult;
-        (i || (e.SetEndLocation(t.X, t.Y, t.Z + TRACE_DISTANCE), TraceElementCommon_1.TraceElementCommon.LineTrace(e, PROFILE_KEY))) && TraceElementCommon_1.TraceElementCommon.GetHitLocation(r, 0, t)
+        o = e.HitResult;
+        (i || (e.SetEndLocation(t.X, t.Y, t.Z + TRACE_DISTANCE), TraceElementCommon_1.TraceElementCommon.LineTrace(e, PROFILE_KEY))) && TraceElementCommon_1.TraceElementCommon.GetHitLocation(o, 0, t)
     }
     hoe(t)
     {
@@ -166,16 +215,16 @@ this.E0])
     }
     GetNearestPatrolPointIndex(e)
     {
-        let r = 0;
-        o = Number.MAX_VALUE;
+        let o = 0;
+        r = Number.MAX_VALUE;
         for (let t = 0; i = this.Xie.length; t < i; t++)
         {
             var s = this.Xie[t];
-            s.IsMain && (s = Vector_1.Vector.DistSquared(e, s.Point)) < o && (o = s; r = t)
+            s.IsMain && (s = Vector_1.Vector.DistSquared(e, s.Point)) < r && (r = s; o = t)
         }
-        return r
+        return o
     }
-    ResetBaseInfoByMainPoint(e, r, o)
+    ResetBaseInfoByMainPoint(e, o, r)
     {
         var s = this.ioe;
         if (!(0 === this.Xie.length || this.Xie.length <= s))
@@ -192,9 +241,9 @@ this.E0])
                         break
                     }
                 }
-            let t = o;
+            let t = r;
             i?.IsMain && 0 < i.MoveState && (t = i.MoveState);
-            this.ChangeMoveState(r, t), i?.IsMain && (this.ChangeMoveSpeed(e, r, i.MoveSpeed), (s = this.Hte).SkeletalMesh?.SetVisibility(!i.IsHide); o = s.Entity.GetComponent(227)) && (e = -841499802, i.IsHide ? o.HasTag(e) || o.AddTag(e) : o.HasTag(e) && o.RemoveTag(e))
+            this.ChangeMoveState(o, t), i?.IsMain && (this.ChangeMoveSpeed(e, o, i.MoveSpeed), (s = this.Hte).SkeletalMesh?.SetVisibility(!i.IsHide); r = s.Entity.GetComponent(229)) && (e = -841499802, i.IsHide ? r.HasTag(e) || r.AddTag(e) : r.HasTag(e) && r.RemoveTag(e))
         }
     }
     ChangeMoveSpeed(t, i, e)
@@ -233,7 +282,7 @@ this.Hte.CreatureData.GetPbDataId()], ["CorrectState", e], ["NowState", i]), !1
         this.eoe || (this.eoe = new Array);
         for (let t = 0; i = e.length; t < i; t++) this.eoe.push(e[t]);
         var t;
-        i = this.Hte.Entity.GetComponent(227);
+        i = this.Hte.Entity.GetComponent(229);
         i && !i.HasTag(t = -1645015979) && i.AddTag(t)
     }
     GetNextPerformanceTag()
@@ -317,6 +366,7 @@ this.Hte.CreatureData.GetPbDataId()], ["CorrectState", e], ["NowState", i]), !1
     }
     Clear()
     {
+        this.LoE = !1;
         this.Xie.length = 0;
         this.$ie = void 0;
         this.Yie = void 0;

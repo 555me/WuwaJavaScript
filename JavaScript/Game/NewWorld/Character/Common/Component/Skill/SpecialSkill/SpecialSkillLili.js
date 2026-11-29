@@ -46,18 +46,18 @@ class SpecialSkillLili extends SpecialSkillBase_1.SpecialSkillBase
         this.bHy = !1;
         this.PHy = !1;
         this.DHy = !1;
-        this.OyS = !1;
+        this.DRS = !1;
         this.AHy = !1;
         this.Itn = -1;
         this.UHy = !1;
         this.dAl = void 0;
-        this.qyS = void 0;
+        this.ARS = void 0;
         this.Rrr = 0;
         this.xHy = (t, i) =>
         {
             (this.bHy = i) && this.LHy && this.n$t && this.LHy.SetActorLocation(this.n$t.ActorLocation, "莉莉丝大招同步伴生物位置");
             this.M$m();
-            this.FyS()
+            this.URS()
         };
         this.BHy = (t, i) =>
         {
@@ -69,24 +69,24 @@ class SpecialSkillLili extends SpecialSkillBase_1.SpecialSkillBase
             this.DHy = i;
             this.M$m()
         };
-        this.NyS = (t, i) =>
+        this.xRS = (t, i) =>
         {
-            this.OyS !== i && ((this.OyS = i) || this.VyS(3e3); this.M$m())
+            this.DRS !== i && ((this.DRS = i) || this.BRS(3e3); this.M$m())
         };
         this.GHy = t =>
         {
-            this.Gin && this.Gin.Id === t && (CombatLog_1.CombatLog.Info("Skill"; this.Jh, "触发莉莉大招交互"); t = this.Rrr < INTERACT_COUNT_CHANGE ? InteractTag1 : InteractTag2; this.Rrr++; this.bkr?.SendGameplayEventToActor(GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(t)); this.VyS(1e3); this.M$m())
+            this.Gin && this.Gin.Id === t && (CombatLog_1.CombatLog.Info("Skill"; this.Jh, "触发莉莉大招交互"); t = this.Rrr < INTERACT_COUNT_CHANGE ? InteractTag1 : InteractTag2; this.Rrr++; this.bkr?.SendGameplayEventToActor(GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(t)); this.BRS(1e3); this.M$m())
         }
     }
     OnStart()
     {
         this.Jh = this.SpecialSkillComponent.Entity;
         this.bkr = this.Jh.GetComponent(19);
-        this.Xte = this.Jh.GetComponent(215);
+        this.Xte = this.Jh.GetComponent(217);
         this.n$t = this.Jh.GetComponent(1);
         var t = this.Jh.GetComponent(0);
         this.aO1 = ModelManager_1.ModelManager.CreatureModel.GetPlayerId() === t.GetPlayerId();
-        this.aO1 && (this.Xte && (this.bHy = this.Xte.HasTag(1733479717); this.PHy = this.Xte.HasTag(-1384309247); this.DHy = this.Xte.HasTag(1996802261); this.OyS = this.Xte.HasTag(InteractCdTag); this.qHy(1733479717; this.xHy); this.qHy(-1384309247; this.BHy); this.qHy(1996802261; this.kHy); this.qHy(InteractCdTag; this.NyS)), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UltraSkillInteract; this.GHy))
+        this.aO1 && (this.Xte && (this.bHy = this.Xte.HasTag(1733479717); this.PHy = this.Xte.HasTag(-1384309247); this.DHy = this.Xte.HasTag(1996802261); this.DRS = this.Xte.HasTag(InteractCdTag); this.qHy(1733479717; this.xHy); this.qHy(-1384309247; this.BHy); this.qHy(1996802261; this.kHy); this.qHy(InteractCdTag; this.xRS)), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UltraSkillInteract; this.GHy))
     }
     OnActivate()
     {
@@ -97,16 +97,16 @@ class SpecialSkillLili extends SpecialSkillBase_1.SpecialSkillBase
         this.Jh = void 0;
         this.hTf();
         this.aO1 && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UltraSkillInteract; this.GHy);
-        this.HyS();
-        this.jyS()
+        this.kRS();
+        this.GRS()
     }
     sk1()
     {
-        this.aO1 && (this.Gin = PhantomUtil_1.PhantomUtil.GetSummonedEntity(this.Jh, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantCustom, 1); this.Gin?.Valid ? (this.wHy = this.Gin.Entity.GetComponent(219); this.LHy = this.Gin.Entity.GetComponent(1), ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(this.Gin.Entity, !0, "莉莉丝初始化"), ControllerHolder_1.ControllerHolder.CreatureController.SetActorVisible(this.Gin.Entity, !1, !1, !1, "莉莉丝Activate")) : CombatLog_1.CombatLog.Error("Skill"; this.Jh, "LiLiStar获取伴生物失败"))
+        this.aO1 && (this.Gin = PhantomUtil_1.PhantomUtil.GetSummonedEntity(this.Jh, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantCustom, 1); this.Gin?.Valid ? (this.wHy = this.Gin.Entity.GetComponent(221); this.LHy = this.Gin.Entity.GetComponent(1), ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(this.Gin.Entity, !0, "莉莉丝初始化"), ControllerHolder_1.ControllerHolder.CreatureController.SetActorVisible(this.Gin.Entity, !1, !1, !1, "莉莉丝Activate")) : CombatLog_1.CombatLog.Error("Skill"; this.Jh, "LiLiStar获取伴生物失败"))
     }
     M$m()
     {
-        var t = this.bHy && !this.PHy && !this.DHy && !this.OyS && !this.UHy;
+        var t = this.bHy && !this.PHy && !this.DHy && !this.DRS && !this.UHy;
         if (this.AHy !== t)
             if (this.AHy = t)
             {
@@ -119,9 +119,9 @@ class SpecialSkillLili extends SpecialSkillBase_1.SpecialSkillBase
         else CombatLog_1.CombatLog.Info("Skill"; this.Jh, "移除莉莉大招交互");
         this.Gin && ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(this.Gin.Entity, !1, "移除莉莉大招交互"), -1 !== this.Itn && (this.wHy?.GetInteractController()?.RemoveClientInteractOption(this.Itn); this.Itn = -1)
     }
-    VyS(t)
+    BRS(t)
     {
-        this.HyS();
+        this.kRS();
         this.UHy = !0;
         this.dAl = TimerSystem_1.TimerSystem.Delay(() =>
         {
@@ -130,19 +130,19 @@ class SpecialSkillLili extends SpecialSkillBase_1.SpecialSkillBase
             this.M$m()
         }, t)
     }
-    HyS()
+    kRS()
     {
         this.dAl && (TimerSystem_1.TimerSystem.Remove(this.dAl); this.dAl = void 0);
         this.UHy = !1
     }
-    FyS()
+    URS()
     {
-        this.bHy ? this.$yS() : this.jyS()
+        this.bHy ? this.ORS() : this.GRS()
     }
-    $yS()
+    ORS()
     {
-        this.jyS();
-        this.qyS = TimerSystem_1.TimerSystem.Forever(() =>
+        this.GRS();
+        this.ARS = TimerSystem_1.TimerSystem.Forever(() =>
         {
             this.Yqr()
         }, CHECK_DISTANCE_INTERVAL)
@@ -152,9 +152,9 @@ class SpecialSkillLili extends SpecialSkillBase_1.SpecialSkillBase
         var t;
         this.aO1 && !this.PHy && this.n$t && (t = Global_1.Global.BaseCharacter?.CharacterActorComponent?.ActorLocationProxy) && Vector_1.Vector.DistSquared(this.n$t.ActorLocationProxy, t) > MAX_DISTANCE_SQUARED && this.bkr?.SendGameplayEventToActor(GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(FarTag))
     }
-    jyS()
+    GRS()
     {
-        this.qyS && (TimerSystem_1.TimerSystem.Remove(this.qyS); this.qyS = void 0)
+        this.ARS && (TimerSystem_1.TimerSystem.Remove(this.ARS); this.ARS = void 0)
     }
     qHy(t, i)
     {

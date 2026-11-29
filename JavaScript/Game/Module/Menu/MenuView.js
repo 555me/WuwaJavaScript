@@ -377,12 +377,12 @@ this.uWa]]
     Fwi()
     {
         var e = MenuController_1.MenuController.GetTargetBaseConfigData(this.Gwi.MenuViewDataCurMainType; this.a0p);
-        2 === this.Gwi.MenuViewDataCurMainType && (Platform_1.Platform.IsMobilePlatform() || Platform_1.Platform.IsPcPlatform()) ? (this.P9M(); this.GetItem(3)?.SetUIActive(!0); this.Vwi()) : this.GetItem(3)?.SetUIActive(!1);
+        2 === this.Gwi.MenuViewDataCurMainType && (Platform_1.Platform.IsMobilePlatform() || Platform_1.Platform.IsPcPlatform()) ? (this.suE(); this.GetItem(3)?.SetUIActive(!0); this.Vwi()) : this.GetItem(3)?.SetUIActive(!1);
         this.Gwi.MenuViewDataLastSubType = 0;
         this.Jwi();
         this.zwi(e)
     }
-    P9M()
+    suE()
     {
         if (UE.KuroStaticLibrary.IsWithEditor() && Info_1.Info.IsPcPlatform() && !GameSettingsManager_1.GameSettingsManager.IsEditorImageQualityUnlocked())
         {

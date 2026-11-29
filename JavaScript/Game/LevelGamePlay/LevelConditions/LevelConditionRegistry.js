@@ -1,4 +1,14 @@
 "use strict";
+var __decorate = this && this.__decorate || function (e, t, i, n)
+{
+    var o;
+    s = arguments.length;
+    r = s < 3 ? t : null === n ? n = Object.getOwnPropertyDescriptor(t, i) : n;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) r = Reflect.decorate(e, t, i, n);
+    else
+        for (var a = e.length - 1; 0 <= a; a--)(o = e[a]) && (r = (s < 3 ? o(r) : 3 < s ? o(t, i, r) : o(t, i)) || r);
+    return 3 < s && r && Object.defineProperty(t, i, r), r
+};
 Object.defineProperty(exports, "__esModule",
 {
     value: !0
@@ -41,7 +51,7 @@ class LevelConditionRegData
             }; this.Owner = e; this.ConditionConfig = t; this.EventNames = i; this.ConditionConfig.Type === LevelGeneralDefine_1.ELevelGeneralCondition.PawnInRange && (e = this.ConditionConfig.LimitParams.get("PawnId"); t = Number(this.ConditionConfig.LimitParams.get("Distance")), LevelConditionRegistry.AddPawnInRangeMap(e, t)); this.ConditionConfig.Type === LevelGeneralDefine_1.ELevelGeneralCondition.CheckRangeByPbDataId && (i = this.ConditionConfig.LimitParams.get("PbDataId"); e = Number(this.ConditionConfig.LimitParams.get("Distance")), LevelConditionRegistry.AddPbDataInRangeMap(parseInt(i), e)); this.ConditionConfig.Type === LevelGeneralDefine_1.ELevelGeneralCondition.CheckCharacterMotionState) LevelConditionCheckCharacterMotionState_1.LevelConditionCheckCharacterMotionState.RegisterEvents(this.sLe);
         else if (this.ConditionConfig.Type === LevelGeneralDefine_1.ELevelGeneralCondition.CheckCharacterTagsRestrict) LevelConditionCheckCharacterTagsRestrict_1.LevelConditionCheckCharacterTagsRestrict.RegisterEvents(this.ConditionConfig; this.sLe);
         else
-            for (const s of this.EventNames) s === EventDefine_1.EEventName.OnGlobalGameplayTagChanged ? EventSystem_1.EventSystem.AddWithTarget(GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagByName(this.ConditionConfig.LimitParams.get("Tag")), s; this.sLe) : s === EventDefine_1.EEventName.OnEntityFightByBpType && this.ConditionConfig.Type === LevelGeneralDefine_1.ELevelGeneralCondition.FightWithMonster ? (n = this.ConditionConfig.LimitParams.get("MonsterId")) ? EventSystem_1.EventSystem.AddWithCondition(EventDefine_1.EEventName.OnEntityFightByBpType; this.sLe, n) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 16, `配置错误！条件${this.ConditionConfig.Id}的MonsterId参数不符合条件类型${LevelGeneralDefine_1.ELevelGeneralCondition.FightWithMonster}的定义`) : EventSystem_1.EventSystem.Add(s; this.sLe)
+            for (const o of this.EventNames) o === EventDefine_1.EEventName.OnGlobalGameplayTagChanged ? EventSystem_1.EventSystem.AddWithTarget(GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagByName(this.ConditionConfig.LimitParams.get("Tag")), o; this.sLe) : o === EventDefine_1.EEventName.OnEntityFightByBpType && this.ConditionConfig.Type === LevelGeneralDefine_1.ELevelGeneralCondition.FightWithMonster ? (n = this.ConditionConfig.LimitParams.get("MonsterId")) ? EventSystem_1.EventSystem.AddWithCondition(EventDefine_1.EEventName.OnEntityFightByBpType; this.sLe, n) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 16, `配置错误！条件${this.ConditionConfig.Id}的MonsterId参数不符合条件类型${LevelGeneralDefine_1.ELevelGeneralCondition.FightWithMonster}的定义`) : EventSystem_1.EventSystem.Add(o; this.sLe)
     }
     Destroy()
     {
@@ -107,6 +117,7 @@ this.ConditionGroupId])
         return this.aLe.clear(), !0
     }
 }
+__decorate([(0, Stats_1.statDecorator)("LevelConditionGroupRegData.InvokeCallbacks")], LevelConditionGroupRegData.prototype, "InvokeCallbacks", null), __decorate([(0, Stats_1.statDecorator)("LevelConditionGroupRegData.CheckReached")], LevelConditionGroupRegData.prototype, "CheckReached", null);
 class LevelConditionRegistry
 {
     static RegisterConditionGroup(e, t)

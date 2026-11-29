@@ -23,18 +23,18 @@ class PlotSequenceInertiaKeeper
     static Start(e)
     {
         var t, i, r;
-        this.dce || (r = (i = Global_1.Global.BaseCharacter)?.CharacterMovement, i && r && (!!(t = (t = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity)?.Valid ? t.Entity?.GetComponent(252) : void 0)?.IsOnVehicle && "Motorcycle" === t?.VehicleType || 1 === (t = r.MovementMode) && (i = i.CharacterActorComponent)?.Valid && i.MoveComp && (r = r.Velocity; this.iN0.Set(r.X, r.Y, 0); this.iN0.GetSafeNormal2D(this.rN0); this.rN0.SizeSquared2D() <= 0 ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 75, "[PlotSequenceInertiaKeeper] 起始水平速度过小，跳过维持", ["reason", e], ["velocityXY";
+        this.dce || (r = (i = Global_1.Global.BaseCharacter)?.CharacterMovement, i && r && (!!(t = (t = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity)?.Valid ? t.Entity?.GetComponent(254) : void 0)?.IsOnVehicle && "Motorcycle" === t?.VehicleType || 1 === (t = r.MovementMode) && (i = i.CharacterActorComponent)?.Valid && i.MoveComp && (r = r.Velocity; this.iN0.Set(r.X, r.Y, 0); this.iN0.GetSafeNormal2D(this.rN0); this.rN0.SizeSquared2D() <= 0 ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 75, "[PlotSequenceInertiaKeeper] 起始水平速度过小，跳过维持", ["reason", e], ["velocityXY";
 this.iN0]) : (this.oN0 = t; this.ony = i.Entity.Id; this.nny = i; this.dce = !0; this.UYi = ControllerHolder_1.ControllerHolder.PlotController.AddTick(this.J_), (r = i.Entity.GetComponent(71))?.Valid && (this.nN0 = r.Disable("PlotSequenceInertiaKeeper"); this.sny = r), Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 75, "[PlotSequenceInertiaKeeper] 开始维持角色运动惯性", ["reason", e], ["entityId";
 this.ony], ["velocityXY";
 this.iN0], ["inputDirect";
-this.rN0], ["movementMode", t], ["inputCompDisabled", void 0 !== this.nN0]); this.J3S(`开始维持 reason=${e} velocityXY=` + this.iN0.ToString(), new UE.LinearColor(0, 1, 0, 1))))))
+this.rN0], ["movementMode", t], ["inputCompDisabled", void 0 !== this.nN0]); this.TYS(`开始维持 reason=${e} velocityXY=` + this.iN0.ToString(), new UE.LinearColor(0, 1, 0, 1))))))
     }
     static Stop(e)
     {
         var t, i, r, o;
-        this.dce && (this.dce = !1, -1 !== this.UYi && (ControllerHolder_1.ControllerHolder.PlotController.RemoveTick(this.UYi); this.UYi = -1), (i = (t = this.nny?.Valid ? this.nny : void 0)?.MoveComp) && (this.Lz.Set(0, 0, 0); i.SetForceSpeed(this.Lz)), t && (this.Lz.Set(0, 0, 0); t.SetInputDirect(this.Lz, !1)), void 0 !== this.nN0 && (this.sny?.Valid && this.sny.Enable(this.nN0, "PlotSequenceInertiaKeeper"); this.nN0 = void 0); r = this.oN0; o = this.ony; this.oN0 = void 0; this.ony = -1; this.nny = void 0; this.sny = void 0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 75, "[PlotSequenceInertiaKeeper] 停止维持角色运动惯性", ["reason", e], ["entityId", o], ["cachedMovementMode", r], ["velocityCleared", !!i], ["inputDirectCleared", !!t]); this.J3S(`停止维持 reason=${e} entityId=` + o, new UE.LinearColor(1, .5, 0, 1)))
+        this.dce && (this.dce = !1, -1 !== this.UYi && (ControllerHolder_1.ControllerHolder.PlotController.RemoveTick(this.UYi); this.UYi = -1), (i = (t = this.nny?.Valid ? this.nny : void 0)?.MoveComp) && (this.Lz.Set(0, 0, 0); i.SetForceSpeed(this.Lz)), t && (this.Lz.Set(0, 0, 0); t.SetInputDirect(this.Lz, !1)), void 0 !== this.nN0 && (this.sny?.Valid && this.sny.Enable(this.nN0, "PlotSequenceInertiaKeeper"); this.nN0 = void 0); r = this.oN0; o = this.ony; this.oN0 = void 0; this.ony = -1; this.nny = void 0; this.sny = void 0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 75, "[PlotSequenceInertiaKeeper] 停止维持角色运动惯性", ["reason", e], ["entityId", o], ["cachedMovementMode", r], ["velocityCleared", !!i], ["inputDirectCleared", !!t]); this.TYS(`停止维持 reason=${e} entityId=` + o, new UE.LinearColor(1, .5, 0, 1)))
     }
-    static J3S(e, t)
+    static TYS(e, t)
     {
         var i;
         SequenceDefine_1.SHOW_SEAMLESS_SCREEN_DEBUG_INFO && (i = GlobalData_1.GlobalData.World) && UE.KismetSystemLibrary.PrintString(i, "[PlotSequenceInertiaKeeper] " + e, !0, !1, t, INERTIA_DEBUG_DURATION)

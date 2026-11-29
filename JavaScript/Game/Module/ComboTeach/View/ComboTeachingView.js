@@ -98,7 +98,7 @@ class ComboTeachingView extends UiTickViewBase_1.UiTickViewBase
             {
                 e = EntitySystem_1.EntitySystem.Get(e);
                 if (e)
-                    if (e.GetComponent(0)?.GetEntityType() !== Protocol_1.Aki.Protocol.kks.zAS) return;
+                    if (e.GetComponent(0)?.GetEntityType() !== Protocol_1.Aki.Protocol.kks.X4S) return;
                 ModelManager_1.ModelManager.ComboTeachingModel.IsEmit = !1;
                 ModelManager_1.ModelManager.ComboTeachingModel.UseSkillId = t;
                 ModelManager_1.ModelManager.ComboTeachingModel.PreNextAttr = !1;
@@ -109,7 +109,7 @@ class ComboTeachingView extends UiTickViewBase_1.UiTickViewBase
         this.OnCharEndSkill = (e, t) =>
         {
             e = EntitySystem_1.EntitySystem.Get(e);
-            if (e && e.GetComponent(0)?.GetEntityType() !== Protocol_1.Aki.Protocol.kks.zAS) return;
+            if (e && e.GetComponent(0)?.GetEntityType() !== Protocol_1.Aki.Protocol.kks.X4S) return;
             ModelManager_1.ModelManager.ComboTeachingModel.UseSkillId = 0;
             ModelManager_1.ModelManager.ComboTeachingModel.UseSkillTime = 0
         };
@@ -119,7 +119,7 @@ class ComboTeachingView extends UiTickViewBase_1.UiTickViewBase
             {
                 e = EntitySystem_1.EntitySystem.Get(e);
                 if (e)
-                    if (e.GetComponent(0)?.GetEntityType() !== Protocol_1.Aki.Protocol.kks.zAS) return;
+                    if (e.GetComponent(0)?.GetEntityType() !== Protocol_1.Aki.Protocol.kks.X4S) return;
                 ModelManager_1.ModelManager.ComboTeachingModel.NextAttr = i;
                 ModelManager_1.ModelManager.ComboTeachingModel.NextAttrSkillId = t
             }

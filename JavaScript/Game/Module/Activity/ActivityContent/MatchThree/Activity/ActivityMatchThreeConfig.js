@@ -104,8 +104,8 @@ class ActivityMatchThreeConfig
                 let e = 0;
                 for (const s of this.GetAllRoleConfigs()) s.SpecialTile <= 0 || (o.add(s.SpecialTile); s.Id === r && (e = s.SpecialTile));
                 var n = new Set;
-                for (const T of t.SpecialTiles) o.has(T) && T !== e || this.fiM(h, T, n);
-                0 < e && this.fiM(h, e, n), h.TileList.sort((e, t) => e.SortId - t.SortId || e.Id - t.Id)
+                for (const T of t.SpecialTiles) o.has(T) && T !== e || this.vfM(h, T, n);
+                0 < e && this.vfM(h, e, n), h.TileList.sort((e, t) => e.SortId - t.SortId || e.Id - t.Id)
             }
             for (const f of t.Enviroments)
             {
@@ -117,7 +117,7 @@ class ActivityMatchThreeConfig
         }
         return h
     }
-    static fiM(e, t, r)
+    static vfM(e, t, r)
     {
         var i;
         t <= 0 || r.has(t) || (r.add(t), (r = this.GetTileDefineConfig(t)) ? ((i = new MatchThreeViewModel_1.MatchThreeInfoItemData).Id = r.Id; i.SortId = r.SortId; i.Name = r.Name ?? ""; i.Desc = r.Description ?? ""; i.IconPath = r.TileIconPath ?? "", e.TileList.push(i)) : Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 38, "三消特殊棋子定义缺失: MatchThreeTileDefine", ["tileId", t]))

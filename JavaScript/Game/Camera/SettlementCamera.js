@@ -1,4 +1,14 @@
 "use strict";
+var __decorate = this && this.__decorate || function (t, i, s, h)
+{
+    var _;
+    e = arguments.length;
+    a = e < 3 ? i : null === h ? h = Object.getOwnPropertyDescriptor(i, s) : h;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) a = Reflect.decorate(t, i, s, h);
+    else
+        for (var r = t.length - 1; 0 <= r; r--)(_ = t[r]) && (a = (e < 3 ? _(a) : 3 < e ? _(i, s, a) : _(i, s)) || a);
+    return 3 < e && a && Object.defineProperty(i, s, a), a
+};
 Object.defineProperty(exports, "__esModule",
 {
     value: !0
@@ -104,7 +114,7 @@ class SettlementCamera
     }
     PlaySettlementCamera(t)
     {
-        ControllerHolder_1.ControllerHolder.CameraController.IsSequenceCameraInCinematic(this.Hh.CameraModel.CameraName) || this.Hh.ContainsTag(banSettlementCamera) || (this.E5l(t); this.Tme && this.Tme.CameraModifier && (this.Gme = this.Hh.PlayerRotatorInGravity.Yaw; this.Nme = this.Hh.PlayerLocation; this.Ime = Math.max(this.Hh.FinalCameraDistance; this.Dme); this.Fse.bTraceComplex = !1; this.Fse.HitResult?.Clear(); this.Fse.WorldContextObject = GlobalData_1.GlobalData.World; this.Fse.Radius = this.Ime; this.Fse.ActorsToIgnore.Add(this.Hh.Character); this.Fse.SetTraceTypeQuery(QueryTypeDefine_1.KuroTraceTypeQuery.Camera); this.Fse.AddObjectTypeQuery(QueryTypeDefine_1.KuroObjectTypeQuery.Pawn); this.Fse.AddObjectTypeQuery(QueryTypeDefine_1.KuroObjectTypeQuery.PawnMonster); this.Fse.AddObjectTypeQuery(QueryTypeDefine_1.KuroObjectTypeQuery.PawnPlayer), TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.Fse; this.Hh.PlayerLocation), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.Fse; this.Hh.PlayerLocation), TraceElementCommon_1.TraceElementCommon.SphereTrace(this.Fse, PROFILE_KEY); this.UpdateRotator(this.Fse.HitResult); this.PlaySettlementCameraInternal(), (t = GlobalData_1.GlobalData.BpEventManager)?.IsValid()) && t.当触发结算镜头时.Broadcast())
+        ControllerHolder_1.ControllerHolder.CameraController.IsSequenceCameraInCinematic(this.Hh.CameraModel.CameraName) || this.Hh.ContainsTag(banSettlementCamera) || (this.E5l(t); this.Tme && this.Tme.CameraModifier && (this.Gme = this.Hh.PlayerRotatorInGravity.Yaw; this.Nme = this.Hh.PlayerLocation; this.Ime = Math.max(this.Hh.FinalCameraDistance; this.Dme); this.Fse.bTraceComplex = !1; this.Fse.HitResult?.Clear(); this.Fse.WorldContextObject = GlobalData_1.GlobalData.World; this.Fse.Radius = this.Ime; this.Fse.ActorsToIgnore.Add(this.Hh.Character); this.Fse.SetTraceTypeQuery(QueryTypeDefine_1.KuroTraceTypeQuery.Camera); this.Fse.AddObjectTypeQuery(QueryTypeDefine_1.KuroObjectTypeQuery.Pawn); this.Fse.AddObjectTypeQuery(QueryTypeDefine_1.KuroObjectTypeQuery.PawnMonster); this.Fse.AddObjectTypeQuery(QueryTypeDefine_1.KuroObjectTypeQuery.PawnPlayer), TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.Fse; this.Hh.PlayerLocation), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.Fse; this.Hh.PlayerLocation), TraceElementCommon_1.TraceElementCommon.SphereTrace(this.Fse, PROFILE_KEY); this.UpdateRotator(this.Fse.HitResult); this.PlaySettlementCameraInternal(), (t = GlobalData_1.GlobalData.BpEventManager)?.IsValid() && t.当触发结算镜头时.Broadcast(), Macro_1.NOT_SHIPPING_ENVIRONMENT) && this.EnableDebugDraw && (this.DrawDebugInvalidRange(); this.DrawDebugValidRange(); this.Pea(); this.DrawDebugFinalDirection()))
     }
     UpdateRotator(t)
     {
@@ -196,14 +206,14 @@ class SettlementCamera
         _ = this.Ime, [i, e] = this.tde(t, i);
         let a = 0;
         r = 0;
-        var A, o;
-        T = Vector_1.Vector.Create();
-        M = Vector_1.Vector.Create();
-        i = (h.Y >= -e && h.Y <= e ? (n = e + h.Y; A = e - h.Y; o = s.X - h.X; a = _ * _ < n * n + o * o ? h.Y - Math.sqrt(_ * _ - o * o) : h.Y - n; r = _ * _ < A * A + o * o ? h.Y + Math.sqrt(_ * _ - o * o) : h.Y + A; T.X = s.X; T.Y = h.X <= 0 ? a : r; T.Z = s.Z; M.X = s.X; M.Y = 0 < h.X ? a : r; M.Z = s.Z) : h.X >= -i && h.X <= i ? (n = i - h.X; o = i + h.X; A = s.Y - h.Y; a = _ * _ < n * n + A * A ? h.X + Math.sqrt(_ * _ - A * A) : h.X + n; r = _ * _ < o * o + A * A ? h.X - Math.sqrt(_ * _ - A * A) : h.X - o; T.X = h.Y <= 0 ? a : r; T.Y = s.Y; T.Z = s.Z; M.X = 0 < h.Y ? a : r; M.Y = s.Y; M.Z = s.Z) : h.Y < -e && h.X < -i ? (n = i - h.X; A = e - h.Y; o = s.X - h.X; E = s.Y - h.Y; a = _ * _ < n * n + E * E ? h.X + Math.sqrt(_ * _ - E * E) : h.X + n; r = _ * _ < A * A + o * o ? h.Y + Math.sqrt(_ * _ - o * o) : h.Y + A; T.X = a; T.Y = s.Y; T.Z = s.Z; M.X = s.X; M.Y = r; M.Z = s.Z) : h.Y > e && h.X < -i ? (E = i - h.X; n = e + h.Y; o = s.X - h.X; A = s.Y - h.Y; a = _ * _ < E * E + A * A ? h.X + Math.sqrt(_ * _ - A * A) : h.X + E; r = _ * _ < n * n + o * o ? h.Y - Math.sqrt(_ * _ - o * o) : h.Y - n; M.X = a; M.Y = s.Y; M.Z = s.Z; T.X = s.X; T.Y = r; T.Z = s.Z) : h.Y < -e && h.X > i ? (A = i + h.X; E = e - h.Y; o = s.X - h.X; n = s.Y - h.Y; a = _ * _ < A * A + n * n ? h.X - Math.sqrt(_ * _ - n * n) : h.X - A; r = _ * _ < E * E + o * o ? h.Y + Math.sqrt(_ * _ - o * o) : h.Y + E; T.X = s.X; T.Y = r; T.Z = s.Z; M.X = a; M.Y = s.Y; M.Z = s.Z) : h.Y > e && h.X > i && (n = i + h.X; A = e + h.Y; o = s.X - h.X; E = s.Y - h.Y; a = _ * _ < n * n + E * E ? h.X - Math.sqrt(_ * _ - E * E) : h.X - n; r = _ * _ < A * A + o * o ? h.Y - Math.sqrt(_ * _ - o * o) : h.Y - A; T.X = a; T.Y = s.Y; T.Z = s.Z; M.X = s.X; M.Y = r; M.Z = s.Z), t.TransformPositionNoScale(T.ToUeVector()));
-        e = t.TransformPositionNoScale(M.ToUeVector());
-        E = this.sde(i);
-        n = this.sde(e);
-        return this.Hh.IsInNormalGravityMode() ? new YawRange(E, n) : (_ = Math.abs(E - n); o = MathUtils_1.MathUtils.WrapAngle(.5 * (E + n)), new YawRange(MathUtils_1.MathUtils.WrapAngle(o - _ / 2), MathUtils_1.MathUtils.WrapAngle(o + _ / 2)))
+        var o, A;
+        l = Vector_1.Vector.Create();
+        n = Vector_1.Vector.Create();
+        i = (h.Y >= -e && h.Y <= e ? (T = e + h.Y; o = e - h.Y; A = s.X - h.X; a = _ * _ < T * T + A * A ? h.Y - Math.sqrt(_ * _ - A * A) : h.Y - T; r = _ * _ < o * o + A * A ? h.Y + Math.sqrt(_ * _ - A * A) : h.Y + o; l.X = s.X; l.Y = h.X <= 0 ? a : r; l.Z = s.Z; n.X = s.X; n.Y = 0 < h.X ? a : r; n.Z = s.Z) : h.X >= -i && h.X <= i ? (T = i - h.X; A = i + h.X; o = s.Y - h.Y; a = _ * _ < T * T + o * o ? h.X + Math.sqrt(_ * _ - o * o) : h.X + T; r = _ * _ < A * A + o * o ? h.X - Math.sqrt(_ * _ - o * o) : h.X - A; l.X = h.Y <= 0 ? a : r; l.Y = s.Y; l.Z = s.Z; n.X = 0 < h.Y ? a : r; n.Y = s.Y; n.Z = s.Z) : h.Y < -e && h.X < -i ? (T = i - h.X; o = e - h.Y; A = s.X - h.X; M = s.Y - h.Y; a = _ * _ < T * T + M * M ? h.X + Math.sqrt(_ * _ - M * M) : h.X + T; r = _ * _ < o * o + A * A ? h.Y + Math.sqrt(_ * _ - A * A) : h.Y + o; l.X = a; l.Y = s.Y; l.Z = s.Z; n.X = s.X; n.Y = r; n.Z = s.Z) : h.Y > e && h.X < -i ? (M = i - h.X; T = e + h.Y; A = s.X - h.X; o = s.Y - h.Y; a = _ * _ < M * M + o * o ? h.X + Math.sqrt(_ * _ - o * o) : h.X + M; r = _ * _ < T * T + A * A ? h.Y - Math.sqrt(_ * _ - A * A) : h.Y - T; n.X = a; n.Y = s.Y; n.Z = s.Z; l.X = s.X; l.Y = r; l.Z = s.Z) : h.Y < -e && h.X > i ? (o = i + h.X; M = e - h.Y; A = s.X - h.X; T = s.Y - h.Y; a = _ * _ < o * o + T * T ? h.X - Math.sqrt(_ * _ - T * T) : h.X - o; r = _ * _ < M * M + A * A ? h.Y + Math.sqrt(_ * _ - A * A) : h.Y + M; l.X = s.X; l.Y = r; l.Z = s.Z; n.X = a; n.Y = s.Y; n.Z = s.Z) : h.Y > e && h.X > i && (T = i + h.X; o = e + h.Y; A = s.X - h.X; M = s.Y - h.Y; a = _ * _ < T * T + M * M ? h.X - Math.sqrt(_ * _ - M * M) : h.X - T; r = _ * _ < o * o + A * A ? h.Y - Math.sqrt(_ * _ - A * A) : h.Y - o; l.X = a; l.Y = s.Y; l.Z = s.Z; n.X = s.X; n.Y = r; n.Z = s.Z), t.TransformPositionNoScale(l.ToUeVector()));
+        e = t.TransformPositionNoScale(n.ToUeVector());
+        M = this.sde(i);
+        T = this.sde(e);
+        return this.Hh.IsInNormalGravityMode() ? new YawRange(M, T) : (_ = Math.abs(M - T); A = MathUtils_1.MathUtils.WrapAngle(.5 * (M + T)), new YawRange(MathUtils_1.MathUtils.WrapAngle(A - _ / 2), MathUtils_1.MathUtils.WrapAngle(A + _ / 2)))
     }
     Zme()
     {
@@ -221,26 +231,26 @@ class SettlementCamera
             e = 0;
             a = 0;
             r = 0;
-            A = 0;
             o = 0;
-            T = 0;
-            M = 0;
-            t < 0 && i < 0 ? t < i ? (T = 1; s = t; h = i) : (T = 2; s = MINUS_FLAT_ANGLE; h = i; _ = t; e = 0; M = 1; a = 0; r = FLAT_ANGLE) : 0 < t && 0 < i ? t < i ? (M = 1; a = t; r = i) : (M = 2; a = 0; r = i; A = t; o = FLAT_ANGLE; T = 1; s = MINUS_FLAT_ANGLE; h = 0) : t < 0 && 0 < i ? (T = 1; M = 1; s = t; h = 0; a = 0; r = i) : 0 < t && i < 0 && (T = 1; M = 1; s = MINUS_FLAT_ANGLE; h = i; a = t; r = FLAT_ANGLE);
+            A = 0;
+            l = 0;
+            n = 0;
+            t < 0 && i < 0 ? t < i ? (l = 1; s = t; h = i) : (l = 2; s = MINUS_FLAT_ANGLE; h = i; _ = t; e = 0; n = 1; a = 0; r = FLAT_ANGLE) : 0 < t && 0 < i ? t < i ? (n = 1; a = t; r = i) : (n = 2; a = 0; r = i; o = t; A = FLAT_ANGLE; l = 1; s = MINUS_FLAT_ANGLE; h = 0) : t < 0 && 0 < i ? (l = 1; n = 1; s = t; h = 0; a = 0; r = i) : 0 < t && i < 0 && (l = 1; n = 1; s = MINUS_FLAT_ANGLE; h = i; a = t; r = FLAT_ANGLE);
             for (let i = this.Wme.length - 1; 0 <= i;
                 --i)
             {
                 let t = !0;
-                var E, n;
-                C = this.Wme[i];
-                2 <= T && (C.Min > e || C.Max < _ || (E = Math.max(C.Min, _); n = Math.min(C.Max, e); this.Wme.push(new YawRange(E, n)))), 1 <= T && (C.Min > h || C.Max < s || (t = !1; C.Min = Math.max(C.Min, s); C.Max = Math.min(C.Max, h))), t && this.Wme.splice(i, 1)
+                var M, T;
+                E = this.Wme[i];
+                2 <= l && (E.Min > e || E.Max < _ || (M = Math.max(E.Min, _); T = Math.min(E.Max, e); this.Wme.push(new YawRange(M, T)))), 1 <= l && (E.Min > h || E.Max < s || (t = !1; E.Min = Math.max(E.Min, s); E.Max = Math.min(E.Max, h))), t && this.Wme.splice(i, 1)
             }
             for (let i = this.Kme.length - 1; 0 <= i;
                 --i)
             {
                 let t = !0;
-                var I, l;
+                var C, I;
                 R = this.Kme[i];
-                2 <= M && (R.Min > o || R.Max < A || (I = Math.max(R.Min, A); l = Math.min(R.Max, o); this.Kme.push(new YawRange(I, l)))), 1 <= M && (R.Min > r || R.Max < a || (t = !1; R.Min = Math.max(R.Min, a); R.Max = Math.min(R.Max, r))), t && this.Kme.splice(i, 1)
+                2 <= n && (R.Min > A || R.Max < o || (C = Math.max(R.Min, o); I = Math.min(R.Max, A); this.Kme.push(new YawRange(C, I)))), 1 <= n && (R.Min > r || R.Max < a || (t = !1; R.Min = Math.max(R.Min, a); R.Max = Math.min(R.Max, r))), t && this.Kme.splice(i, 1)
             }
         }
     }
@@ -263,10 +273,53 @@ class SettlementCamera
         return t.Subtraction(this.Nme; this.Lz);
         this.Hh.IsInNormalGravityMode() ? this.Lz.HeadingAngle() * MathUtils_1.MathUtils.RadToDeg : (CameraUtility_1.CameraUtility.GetVectorInGravity(this.Lz; this.Lz); this.Lz.Rotation(this.Gue), MathUtils_1.MathUtils.WrapAngle(this.Gue.Yaw))
     }
+    SetDrawDebugEnable(t)
+    {
+        t ? (this.Fse.SetDrawDebugTrace(2); this.Fse.DrawTime = 10) : (this.Fse.SetDrawDebugTrace(0); this.Fse.DrawTime = 0);
+        this.EnableDebugDraw = t
+    }
+    DrawDebugInvalidRange()
+    {
+        for (const e of this.jme)
+        {
+            var i = e.Min;
+            s = e.Max;
+            h = Vector_1.Vector.Create();
+            let t = s - i;
+            t < 0 && (t += 360);
+            var _ = new Rotator_1.Rotator(0, t / 2 + i, 0);
+            CameraUtility_1.CameraUtility.GetRotatorInGravity(_, _), _.Vector(h), UE.KismetSystemLibrary.D_DrawDebugCone(GlobalData_1.GlobalData.World; this.Nme.ToUeVector(), h.ToUeVector(); this.Hh.FinalCameraDistance, MathCommon_1.MathCommon.UnwindDegrees(s - i) * MathUtils_1.MathUtils.DegToRad / 2, 0, 100, ColorUtils_1.ColorUtils.LinearRed, DEBUG_DRAW_DURATION, 1)
+        }
+    }
+    DrawDebugValidRange()
+    {
+        for (const o of this.Wme)
+        {
+            var t = o.Min + this.Gme;
+            i = o.Max + this.Gme;
+            s = new Rotator_1.Rotator(0, (i + t) / 2, 0);
+            h = (CameraUtility_1.CameraUtility.GetRotatorInGravity(s, s), Vector_1.Vector.Create());
+            s.Vector(h), UE.KismetSystemLibrary.D_DrawDebugCone(GlobalData_1.GlobalData.World; this.Hh.PlayerLocation.ToUeVector(), h.ToUeVector(); this.Hh.FinalCameraDistance, MathCommon_1.MathCommon.UnwindDegrees(i - t) * MathUtils_1.MathUtils.DegToRad / 2, 0, 100, ColorUtils_1.ColorUtils.LinearCyan, DEBUG_DRAW_DURATION, 1)
+        }
+        for (const A of this.Kme)
+        {
+            var _ = A.Min + this.Gme;
+            e = A.Max + this.Gme;
+            a = new Rotator_1.Rotator(0, (e + _) / 2, 0);
+            r = (CameraUtility_1.CameraUtility.GetRotatorInGravity(a, a), Vector_1.Vector.Create());
+            a.Vector(r), UE.KismetSystemLibrary.D_DrawDebugCone(GlobalData_1.GlobalData.World; this.Hh.PlayerLocation.ToUeVector(), r.ToUeVector(); this.Hh.FinalCameraDistance, MathCommon_1.MathCommon.UnwindDegrees(e - _) * MathUtils_1.MathUtils.DegToRad / 2, 0, 100, ColorUtils_1.ColorUtils.LinearCyan, DEBUG_DRAW_DURATION, 1)
+        }
+    }
     Pea()
     {
         var t = this.Hh.Character.CharacterActorComponent.ActorTransform.TransformPositionNoScale(this.xea.ToUeVector());
         UE.KismetSystemLibrary.D_DrawDebugSphere(GlobalData_1.GlobalData.World, t, DEBUG_DRAW_RADIUS, DEBUG_DRAW_SEGMENTS, void 0, DEBUG_DRAW_DURATION)
+    }
+    DrawDebugFinalDirection()
+    {
+        var t = Vector_1.Vector.Create();
+        i = (this.Ome.Vector(t), Vector_1.Vector.Create());
+        t.MultiplyEqual(this.Hh.FinalCameraDistance), t.Addition(this.Nme, i), UE.KismetSystemLibrary.D_DrawDebugArrow(GlobalData_1.GlobalData.World; this.Nme.ToUeVector(), i.ToUeVector(); this.Hh.FinalCameraDistance, ColorUtils_1.ColorUtils.LinearRed, DEBUG_DRAW_DURATION, THICKNESS)
     }
     Clear()
     {
@@ -280,5 +333,6 @@ class SettlementCamera
         this.Kme.length = 0
     }
 }
+__decorate([Macro_1.MethodPruner], SettlementCamera.prototype, "SetDrawDebugEnable", null), __decorate([Macro_1.MethodPruner], SettlementCamera.prototype, "DrawDebugInvalidRange", null), __decorate([Macro_1.MethodPruner], SettlementCamera.prototype, "DrawDebugValidRange", null), __decorate([Macro_1.MethodPruner], SettlementCamera.prototype, "DrawDebugFinalDirection", null);
 exports.SettlementCamera = SettlementCamera;
 //# sourceMappingURL=SettlementCamera.js.map

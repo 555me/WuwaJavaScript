@@ -11,7 +11,7 @@ class PlacedExploreInteractSkillPointContext extends ExploreSkillInteractPointCo
     constructor(t, e, n, i, r, o, c, a)
     {
         super(t, e);
-        this.TMS = c;
+        this.HwS = c;
         this.ActorBindingSlot = new SceneInteractPointBinding_1.ActorBinding(n);
         this.LocationBindingSlot = new SceneInteractPointBinding_1.LocationBinding(i);
         this.RangeGateBindingSlot = new SceneInteractPointBinding_1.RangeGateBinding(r, o), void 0 !== a && 0 !== a && (this.SplineLandingBindingSlot = new SceneInteractPointBinding_1.SplineLandingBinding(a, e.PbDataId))
@@ -38,7 +38,7 @@ class PlacedExploreInteractSkillPointContext extends ExploreSkillInteractPointCo
     }
     GetRaycastDestLocation()
     {
-        return this.TMS
+        return this.HwS
     }
 }
 exports.PlacedExploreInteractSkillPointContext = PlacedExploreInteractSkillPointContext;

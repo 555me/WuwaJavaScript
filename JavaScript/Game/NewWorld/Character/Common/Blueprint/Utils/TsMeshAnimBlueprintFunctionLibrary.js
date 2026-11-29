@@ -25,7 +25,7 @@ class TsMeshAnimBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     }
     static MainAnimInstanceForVehicle(t)
     {
-        return EntitySystem_1.EntitySystem.GetComponent(t, 258)?.MainAnimInstance
+        return EntitySystem_1.EntitySystem.GetComponent(t, 260)?.MainAnimInstance
     }
     static GetSightDirect(t)
     {
@@ -58,7 +58,7 @@ class TsMeshAnimBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     static SetTransformWithModelBuffer(t, e, i)
     {
         var n = EntitySystem_1.EntitySystem.GetComponent(t, 196);
-        (n = n || EntitySystem_1.EntitySystem.GetComponent(t, 258)) && n.SetTransformWithModelBuffer(e, i)
+        (n = n || EntitySystem_1.EntitySystem.GetComponent(t, 260)) && n.SetTransformWithModelBuffer(e, i)
     }
     static SetSightDirectEnable(t, e)
     {
@@ -105,7 +105,7 @@ class TsMeshAnimBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     {
         var t = EntitySystem_1.EntitySystem.GetComponent(t, 0);
         e = t.GetEntityType();
-        if (e === Protocol_1.Aki.Protocol.kks.zAS)
+        if (e === Protocol_1.Aki.Protocol.kks.X4S)
         {
             e = t.GetPlayerId();
             e = ModelManager_1.ModelManager.PlayerInfoModel.GetId() === e;
@@ -144,7 +144,7 @@ class TsMeshAnimBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     {
         var i;
         n = EntitySystem_1.EntitySystem.GetComponent(t, 196);
-        n?.Valid && (t = EntitySystem_1.EntitySystem.GetComponent(t, 339)) && (e = e; n = n.AnimLogicParamsSetter, (i = t.GetHandIkTarget(0)) && !n.LeftHandIkTarget.Equals(i) && (n.LeftHandIkTarget.DeepCopy(i); i = t.GetHandIkTargetUe(0)) && (e.LeftHandIKTargetCS = i), (i = t.GetHandIkTarget(1)) && !n.RightHandIkTarget.Equals(i) && (n.RightHandIkTarget.DeepCopy(i); i = t.GetHandIkTargetUe(1)) && (e.RightHandIKTargetCS = i), (i = t.GetIsHoldingHands()) !== n.IsHoldingHands && (n.IsHoldingHands = i; e.IsHoldingHands = i), (i = t.GetIsBeHoldingHands()) !== n.IsBeHoldingHands && (n.IsBeHoldingHands = i; e.IsBeHoldingHands = i), (i = t.GetHandReachable(0) || t.GetHandReachable(1)) !== n.IsHoldingHandsReachable && (n.IsHoldingHandsReachable = i; e.IsHoldingHandsReachable = i), (i = t.GetIsAcceptingInvitation()) !== n.IsAcceptingInvitation) && (n.IsAcceptingInvitation = i; e.IsAcceptingInvitation = i)
+        n?.Valid && (t = EntitySystem_1.EntitySystem.GetComponent(t, 341)) && (e = e; n = n.AnimLogicParamsSetter, (i = t.GetHandIkTarget(0)) && !n.LeftHandIkTarget.Equals(i) && (n.LeftHandIkTarget.DeepCopy(i); i = t.GetHandIkTargetUe(0)) && (e.LeftHandIKTargetCS = i), (i = t.GetHandIkTarget(1)) && !n.RightHandIkTarget.Equals(i) && (n.RightHandIkTarget.DeepCopy(i); i = t.GetHandIkTargetUe(1)) && (e.RightHandIKTargetCS = i), (i = t.GetIsHoldingHands()) !== n.IsHoldingHands && (n.IsHoldingHands = i; e.IsHoldingHands = i), (i = t.GetIsBeHoldingHands()) !== n.IsBeHoldingHands && (n.IsBeHoldingHands = i; e.IsBeHoldingHands = i), (i = t.GetHandReachable(0) || t.GetHandReachable(1)) !== n.IsHoldingHandsReachable && (n.IsHoldingHandsReachable = i; e.IsHoldingHandsReachable = i), (i = t.GetIsAcceptingInvitation()) !== n.IsAcceptingInvitation) && (n.IsAcceptingInvitation = i; e.IsAcceptingInvitation = i)
     }
     static UpdateFootstepAudioEvent(t, i, n)
     {
@@ -201,7 +201,7 @@ class TsMeshAnimBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     }
     static IsNpcTurning(t)
     {
-        return !!EntitySystem_1.EntitySystem.GetComponent(t, 201)?.IsTurning
+        return !!EntitySystem_1.EntitySystem.GetComponent(t, 203)?.IsTurning
     }
     static SetSightSpeedAndRatio(t, e, i)
     {

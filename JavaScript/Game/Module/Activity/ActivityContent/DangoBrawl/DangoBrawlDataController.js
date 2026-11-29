@@ -14,10 +14,10 @@ class DangoBrawlDataController
     constructor(e)
     {
         this.CNe = e;
-        this.V6S = !1;
-        this.H6S = !1;
-        this.j6S = -1;
-        this.$6S = 0;
+        this.WeM = !1;
+        this.KeM = !1;
+        this.QeM = -1;
+        this.XeM = 0;
         this.wVv = (e, t) =>
         {
             e !== DangoBrawlDefine_1.EBagOpKind.BagToBench && e !== DangoBrawlDefine_1.EBagOpKind.BenchToBag || this.UpdateViewCost()
@@ -30,15 +30,15 @@ class DangoBrawlDataController
         {
             this.UpdateViewCost()
         };
-        this.W6S = e =>
+        this.YeM = e =>
         {
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlCostChanged)
         };
-        this.K6S = () =>
+        this.zeM = () =>
         {
             this.UpdateViewCost()
         };
-        this.Q6S = (e, t, n, i) =>
+        this.JeM = (e, t, n, i) =>
         {
             this.UpdateViewCost()
         };
@@ -46,57 +46,57 @@ class DangoBrawlDataController
         {
             this.UpdateViewCost()
         };
-        this.X6S = (e, t, n, i, s, r) =>
+        this.ZeM = (e, t, n, i, s, r) =>
         {
             this.UpdateViewCost()
         }
     }
     Start()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlBagOperated; this.wVv), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlDragBegin; this.Pgt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlDragEnd; this.Kgo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlBagUpdated; this.K6S), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlShopBought; this.Q6S), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlShopSold; this.TVv), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlShopComposed; this.X6S), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlInteractionStateChanged; this.W6S);
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlBagOperated; this.wVv), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlDragBegin; this.Pgt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlDragEnd; this.Kgo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlBagUpdated; this.zeM), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlShopBought; this.JeM), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlShopSold; this.TVv), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlShopComposed; this.ZeM), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlInteractionStateChanged; this.YeM);
         this.UpdateViewCost()
     }
     Stop()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlBagOperated; this.wVv), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlDragBegin; this.Pgt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlDragEnd; this.Kgo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlBagUpdated; this.K6S), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlShopBought; this.Q6S), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlShopSold; this.TVv), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlShopComposed; this.X6S), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlInteractionStateChanged; this.W6S)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlBagOperated; this.wVv), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlDragBegin; this.Pgt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlDragEnd; this.Kgo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlBagUpdated; this.zeM), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlShopBought; this.JeM), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlShopSold; this.TVv), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlShopComposed; this.ZeM), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlInteractionStateChanged; this.YeM)
     }
     SetViewIsInThreeChoose(e)
     {
-        this.V6S = e
+        this.WeM = e
     }
     GetViewIsInThreeChoose()
     {
-        return this.V6S
+        return this.WeM
     }
     SetViewLayerMode(e)
     {
-        this.H6S = e
+        this.KeM = e
     }
     GetViewLayerMode()
     {
-        return this.H6S
+        return this.KeM
     }
     SetLastEventSelectIndex(e)
     {
-        this.j6S = e
+        this.QeM = e
     }
     GetLastEventSelectIndex()
     {
-        return this.j6S
+        return this.QeM
     }
     GetViewCost()
     {
-        return this.$6S
+        return this.XeM
     }
     UpdateViewCost()
     {
-        this.$6S = this.CNe?.GetBagWeight() ?? 0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlCostChanged)
+        this.XeM = this.CNe?.GetBagWeight() ?? 0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlCostChanged)
     }
     GetDisplayCost()
     {
-        return this.$6S + this.Y6S()
+        return this.XeM + this.etM()
     }
-    Y6S()
+    etM()
     {
         var e = ModelManager_1.ModelManager.DangoBrawlModel?.GetTouchController();
         return !e || !(e = e.DraggingVisual ?? e.GetInteractionFsm()?.GetPayLoad()?.Visual) || e.Source !== DangoBrawlDefine_1.EDragSourceKind.Shop && e.Source !== DangoBrawlDefine_1.EDragSourceKind.Bench ? 0 : ConfigManager_1.ConfigManager.DangoBrawlConfig.GetDangoBrawlItemById(e.ConfigId)?.Cost ?? 0

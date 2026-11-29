@@ -31,104 +31,104 @@ class DangoBrawlBackpackTalkController
     constructor()
     {
         this.Wim = void 0;
-        this.a$S = void 0;
-        this.h$S = void 0;
+        this._sM = void 0;
+        this.usM = void 0;
         this.$Qr = void 0;
         this.Cwm = void 0;
         this.$pt = void 0;
-        this.l$S = TickSystem_1.TickSystem.InvalidId;
-        this._$S = !1;
-        this.u$S = 0;
-        this.c$S = 0;
-        this.d$S = EBubblePriority.None;
-        this.m$S = void 0;
-        this.g$S = void 0;
-        this.f$S = i =>
+        this.csM = TickSystem_1.TickSystem.InvalidId;
+        this.dsM = !1;
+        this.msM = 0;
+        this.gsM = 0;
+        this.fsM = EBubblePriority.None;
+        this.CsM = void 0;
+        this.psM = void 0;
+        this.vsM = i =>
         {
-            var t = DangoBrawlBackpackTalkController.C$S;
-            0 < this.c$S && t >= this.c$S && (this.c$S = 0; this.p$S()), void 0 === this.Cwm || t - this.u$S < this.Cwm.ShopTipsTalkGapTime || (this.u$S = t; this.v$S(this.$Qr?.ShopTipsTalkIdList, EBubblePriority.Tips; this.$Qr?.ShopTipsTalkSpineAnim ?? ""; this.$Qr?.ShopIdleSpineAnim ?? ""))
+            var t = DangoBrawlBackpackTalkController.ysM;
+            0 < this.gsM && t >= this.gsM && (this.gsM = 0; this.SsM()), void 0 === this.Cwm || t - this.msM < this.Cwm.ShopTipsTalkGapTime || (this.msM = t; this.MsM(this.$Qr?.ShopTipsTalkIdList, EBubblePriority.Tips; this.$Qr?.ShopTipsTalkSpineAnim ?? ""; this.$Qr?.ShopIdleSpineAnim ?? ""))
         };
         this.VPC = (i, t, e) =>
         {
-            0 === t && (this.u$S = DangoBrawlBackpackTalkController.C$S)
+            0 === t && (this.msM = DangoBrawlBackpackTalkController.ysM)
         };
-        this.y$S = (i, t) =>
+        this.EsM = (i, t) =>
         {
-            i === DangoBrawlDefine_1.EDangoBrawlFightState.Matching && this.v$S(this.$Qr?.ShopTrashTalkIdList, EBubblePriority.Trash; this.$Qr?.ShopTrashTalkSpineAnim ?? ""; this.$Qr?.ShopIdleSpineAnim ?? "")
+            i === DangoBrawlDefine_1.EDangoBrawlFightState.Matching && this.MsM(this.$Qr?.ShopTrashTalkIdList, EBubblePriority.Trash; this.$Qr?.ShopTrashTalkSpineAnim ?? ""; this.$Qr?.ShopIdleSpineAnim ?? "")
         };
-        this.S$S = () =>
+        this.IsM = () =>
         {
-            0 < this.Wim.FightersServerData.GetCostDelta() && this.v$S(this.$Qr?.ShopCostUpTalkIdList, EBubblePriority.CostUp; this.$Qr?.ShopCostUpTalkSpineAnim ?? ""; this.$Qr?.ShopIdleSpineAnim ?? "")
+            0 < this.Wim.FightersServerData.GetCostDelta() && this.MsM(this.$Qr?.ShopCostUpTalkIdList, EBubblePriority.CostUp; this.$Qr?.ShopCostUpTalkSpineAnim ?? ""; this.$Qr?.ShopIdleSpineAnim ?? "")
         };
         this.Xwv = (i, t, e, s) =>
         {
-            this.JbM(e)
+            this.x6M(e)
         };
-        this._WS = (i, t, e, s, r, o) =>
+        this.daM = (i, t, e, s, r, o) =>
         {
-            this.JbM(e)
+            this.x6M(e)
         }
     }
-    static get C$S()
+    static get ysM()
     {
         return Date.now()
     }
     Init(i, t, e, s, r, o)
     {
-        s <= 0 || (this.Wim = i; this.a$S = t; this.h$S = e; this.$pt = r; this.m$S = o; this.$Qr = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetRoleConfigById(s); this.Cwm = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetActivityConfigById(this.Wim.Id); i = this.$Qr?.ShopIdleSpineAnim, void 0 !== this.m$S && this.m$S.IsValid() && i && this.m$S.SetAnimation(0, i, !0); this.u$S = DangoBrawlBackpackTalkController.C$S; this.l$S = TickSystem_1.TickSystem.Add(this.f$S, "DangoBrawlShopIdleTalk", 0, !0, 0, !0)?.Id ?? TickSystem_1.TickSystem.InvalidId, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlFightStateModify; this.y$S), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlRoundStartEffectsReady; this.S$S), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlShopBought; this.Xwv), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlShopComposed; this._WS), InputDistributeController_1.InputDistributeController.BindActionIgnoreLimit("UI左键点击"; this.VPC))
+        s <= 0 || (this.Wim = i; this._sM = t; this.usM = e; this.$pt = r; this.CsM = o; this.$Qr = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetRoleConfigById(s); this.Cwm = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetActivityConfigById(this.Wim.Id); i = this.$Qr?.ShopIdleSpineAnim, void 0 !== this.CsM && this.CsM.IsValid() && i && this.CsM.SetAnimation(0, i, !0); this.msM = DangoBrawlBackpackTalkController.ysM; this.csM = TickSystem_1.TickSystem.Add(this.vsM, "DangoBrawlShopIdleTalk", 0, !0, 0, !0)?.Id ?? TickSystem_1.TickSystem.InvalidId, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlFightStateModify; this.EsM), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlRoundStartEffectsReady; this.IsM), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlShopBought; this.Xwv), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlShopComposed; this.daM), InputDistributeController_1.InputDistributeController.BindActionIgnoreLimit("UI左键点击"; this.VPC))
     }
     Destroy()
     {
-        TickSystem_1.TickSystem.Remove(this.l$S), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlFightStateModify; this.y$S), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlRoundStartEffectsReady; this.S$S), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlShopBought; this.Xwv), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlShopComposed; this._WS), InputDistributeController_1.InputDistributeController.UnBindActionIgnoreLimit("UI左键点击"; this.VPC);
-        this.c$S = 0;
+        TickSystem_1.TickSystem.Remove(this.csM), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlFightStateModify; this.EsM), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlRoundStartEffectsReady; this.IsM), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlShopBought; this.Xwv), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlShopComposed; this.daM), InputDistributeController_1.InputDistributeController.UnBindActionIgnoreLimit("UI左键点击"; this.VPC);
+        this.gsM = 0;
         this.$pt = void 0;
-        this.d$S = EBubblePriority.None;
-        this._$S = !1;
-        this.m$S = void 0;
-        this.g$S = void 0
+        this.fsM = EBubblePriority.None;
+        this.dsM = !1;
+        this.CsM = void 0;
+        this.psM = void 0
     }
-    JbM(i)
+    x6M(i)
     {
         i = DangoBrawlItemById_1.configDangoBrawlItemById.GetConfig(i);
-        void 0 === i || void 0 === this.Cwm || i.Quality < this.Cwm.ShopWeaponTalkQuality || this.v$S(this.$Qr?.ShopWeaponTalkIdList, EBubblePriority.Weapon; this.$Qr?.ShopWeaponTalkSpineAnim ?? ""; this.$Qr?.ShopIdleSpineAnim ?? "")
+        void 0 === i || void 0 === this.Cwm || i.Quality < this.Cwm.ShopWeaponTalkQuality || this.MsM(this.$Qr?.ShopWeaponTalkIdList, EBubblePriority.Weapon; this.$Qr?.ShopWeaponTalkSpineAnim ?? ""; this.$Qr?.ShopIdleSpineAnim ?? "")
     }
-    v$S(i, t; e = ""; s = "")
+    MsM(i, t; e = ""; s = "")
     {
-        t >= this.d$S ? (t > EBubblePriority.Tips && (this._$S = !1); this.M$S(i, t, e, s)) : t === EBubblePriority.Tips && (this._$S = !0)
+        t >= this.fsM ? (t > EBubblePriority.Tips && (this.dsM = !1); this.TsM(i, t, e, s)) : t === EBubblePriority.Tips && (this.dsM = !0)
     }
-    E$S()
+    RsM()
     {
-        this.d$S = EBubblePriority.None;
-        this._$S && (this._$S = !1; this.M$S(this.$Qr?.ShopTipsTalkIdList, EBubblePriority.Tips; this.$Qr?.ShopTipsTalkSpineAnim ?? ""; this.$Qr?.ShopIdleSpineAnim ?? ""))
+        this.fsM = EBubblePriority.None;
+        this.dsM && (this.dsM = !1; this.TsM(this.$Qr?.ShopTipsTalkIdList, EBubblePriority.Tips; this.$Qr?.ShopTipsTalkSpineAnim ?? ""; this.$Qr?.ShopIdleSpineAnim ?? ""))
     }
-    M$S(i, t; e = ""; s = "")
+    TsM(i, t; e = ""; s = "")
     {
         var r;
-        void 0 === i || i.length <= 0 || void 0 !== (i = MathUtils_1.MathUtils.GetRandomItem(i)) && (void 0 === (r = DangoTrashTalkById_1.configDangoTrashTalkById.GetConfig(i)) ? Log_1.Log.CheckError() && Log_1.Log.Error("DangoBrawl", 109, "[ShopTalk] ConfigDangoTrashTalk 不存在", ["talkId", i], ["priority", t]) : (r.AudioEvent && AudioSystem_1.AudioSystem.PostEvent(r.AudioEvent); this.I$S(r.Textkey, t); this.T$S(e, s)))
+        void 0 === i || i.length <= 0 || void 0 !== (i = MathUtils_1.MathUtils.GetRandomItem(i)) && (void 0 === (r = DangoTrashTalkById_1.configDangoTrashTalkById.GetConfig(i)) ? Log_1.Log.CheckError() && Log_1.Log.Error("DangoBrawl", 109, "[ShopTalk] ConfigDangoTrashTalk 不存在", ["talkId", i], ["priority", t]) : (r.AudioEvent && AudioSystem_1.AudioSystem.PostEvent(r.AudioEvent); this.wsM(r.Textkey, t); this.LsM(e, s)))
     }
-    I$S(i, t)
+    wsM(i, t)
     {
-        this.d$S = t, LguiUtil_1.LguiUtil.SetLocalTextNew(this.h$S, i);
-        this.a$S.SetUIActive(!0);
-        this.c$S = 0;
+        this.fsM = t, LguiUtil_1.LguiUtil.SetLocalTextNew(this.usM, i);
+        this._sM.SetUIActive(!0);
+        this.gsM = 0;
         this.$pt?.PlaySequenceAsync(DangoBrawlDefine_1.DangoBrawlSeqKey.BackpackBubbleIn, new CustomPromise_1.CustomPromise).then(() =>
         {
-            this.c$S = DangoBrawlBackpackTalkController.C$S + DangoBrawlDefine_1.DangoBrawlConst.ShopTalkBubbleDurationMs
+            this.gsM = DangoBrawlBackpackTalkController.ysM + DangoBrawlDefine_1.DangoBrawlConst.ShopTalkBubbleDurationMs
         })
     }
-    T$S(i, t)
+    LsM(i, t)
     {
-        void 0 !== this.m$S && this.m$S.IsValid() && i && (this.g$S = this.m$S.SetAnimation(0, i, !1); this.g$S?.SetMixDuration(.3); this.g$S?.AnimationComplete.Add(i =>
+        void 0 !== this.CsM && this.CsM.IsValid() && i && (this.psM = this.CsM.SetAnimation(0, i, !1); this.psM?.SetMixDuration(.3); this.psM?.AnimationComplete.Add(i =>
         {
-            i === this.g$S && (t && (this.m$S?.SetAnimation(0, t, !0))?.SetMixDuration(.3); this.g$S = void 0)
+            i === this.psM && (t && (this.CsM?.SetAnimation(0, t, !0))?.SetMixDuration(.3); this.psM = void 0)
         }))
     }
-    p$S()
+    SsM()
     {
         this.$pt?.PlaySequenceAsync(DangoBrawlDefine_1.DangoBrawlSeqKey.BackpackBubbleOut, new CustomPromise_1.CustomPromise).then(() =>
         {
-            this.a$S.SetUIActive(!1);
-            this.E$S()
+            this._sM.SetUIActive(!1);
+            this.RsM()
         })
     }
 }

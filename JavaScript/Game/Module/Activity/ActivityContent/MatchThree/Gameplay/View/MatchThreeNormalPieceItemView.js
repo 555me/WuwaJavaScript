@@ -18,15 +18,15 @@ class MatchThreeNormalPieceItemView extends MatchThreePieceItemView_1.MatchThree
     {
         return new Promise(e =>
         {
-            this.PlM(e)
+            this.AMM(e)
         })
     }
     RefreshAppearance()
     {
-        this.PlM(() =>
+        this.AMM(() =>
         {})
     }
-    PlM(r)
+    AMM(r)
     {
         const a = this.GetSprite(0);
         var e;

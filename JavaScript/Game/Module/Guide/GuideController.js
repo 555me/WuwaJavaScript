@@ -21,11 +21,11 @@ class GuideController extends UiControllerBase_1.UiControllerBase
 {
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(18752; this.vJt), Net_1.Net.Register(29638; this.m8M)
+        Net_1.Net.Register(22455; this.vJt), Net_1.Net.Register(27588; this.XrE)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(18752), Net_1.Net.UnRegister(29638)
+        Net_1.Net.UnRegister(22455), Net_1.Net.UnRegister(27588)
     }
     static MJt()
     {
@@ -67,7 +67,7 @@ class GuideController extends UiControllerBase_1.UiControllerBase
     }
     static FinishGuide(t, e)
     {
-        e ? GuideController.RJt(t) : ((e = Protocol_1.Aki.Protocol.uos.create()).S9n = t, Net_1.Net.Call(22758, e; e =>
+        e ? GuideController.RJt(t) : ((e = Protocol_1.Aki.Protocol.uos.create()).S9n = t, Net_1.Net.Call(25632, e; e =>
         {
             var o;
             e?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && (o = e?.Q4n; e = void 0 === e, Log_1.Log.CheckError()) && Log_1.Log.Error("Guide", 16, "引导请求服务端完成失败", ["组Id", t], ["errorCode", o], ["responseNull", e]), GuideController.RJt(t)
@@ -154,12 +154,12 @@ class GuideController extends UiControllerBase_1.UiControllerBase
 {
     e ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 16, "初始化GuideTriggerNotify发来的数据, 服务端监听的打开条件通过，主动发一个引导组下来", ["groupId", e.S9n]); e = e.S9n, GuideController.TryStartGuide(e)) : Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 16, "服务端发来的GuideTriggerNotify为空")
 };
-GuideController.m8M = e =>
+GuideController.XrE = e =>
 {
     if (e)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 96, "服务端通知重置已完成引导", ["groupIds", e.y4M]);
-        for (const o of e.y4M) GuideController.ResetFinishedGuide(o)
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 96, "服务端通知重置已完成引导", ["groupIds", e.wiE]);
+        for (const o of e.wiE) GuideController.ResetFinishedGuide(o)
     }
     else Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 96, "服务端发来的GuideGroupResetNotify为空")
 };
@@ -176,9 +176,9 @@ GuideController.DJt = () => !ModelManager_1.ModelManager.BattleUiModel.IsInBattl
 GuideController.IJt = (o, t) =>
 {
     var e = Protocol_1.Aki.Protocol.los.create();
-    e.S9n = o, Net_1.Net.Call(27818, e; e =>
+    e.S9n = o, Net_1.Net.Call(16798, e; e =>
     {
-        e?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.GuideModel.SwitchGroupState(o, 0), ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25835, e.lvs)) : t || ModelManager_1.ModelManager.GuideModel.SwitchGroupState(o, 2)
+        e?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.GuideModel.SwitchGroupState(o, 0), ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21948, e.lvs)) : t || ModelManager_1.ModelManager.GuideModel.SwitchGroupState(o, 2)
     })
 };
 GuideController.LJt = () =>
@@ -203,7 +203,7 @@ GuideController.FWe = () =>
 GuideController.TJt = () =>
 {
     var e = Protocol_1.Aki.Protocol.aos.create();
-    Net_1.Net.Call(15732, e; e =>
+    Net_1.Net.Call(17573, e; e =>
     {
         if (e)
         {

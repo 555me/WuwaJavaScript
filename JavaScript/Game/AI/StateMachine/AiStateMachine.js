@@ -72,7 +72,7 @@ class AiStateMachineBase extends StateMachineCommon_1.StateMachineCommon
         this.RemoteSwitchPending = void 0;
         this.RemoteSwitchMessageId = void 0;
         this.jqn = void 0;
-        this.Wqn = void 0, i.Entity && (this.Entity = i.Entity; this.AiComponent = this.Entity.GetComponent(54); this.TagComponent = this.Entity.GetComponent(227); this.AttributeComponent = this.Entity.GetComponent(191); this.SkillComponent = this.Entity.GetComponent(46); this.BuffComponent = this.Entity.GetComponent(193); this.ActorComponent = this.Entity.GetComponent(3); this.MontageComponent = this.Entity.GetComponent(27); this.DeathComponent = this.Entity.GetComponent(17); this.AnimationComponent = this.Entity.GetComponent(196); this.HitComponent = this.Entity.GetComponent(70); this.TimeScaleComponent = this.Entity.GetComponent(140); this.GameplayCueComponent = this.Entity.GetComponent(23); this.MoveComponent = this.Entity.GetComponent(197); this.FightStateComponent = this.Entity.GetComponent(64); this.UnifiedStateComponent = this.Entity.GetComponent(194); this.FloatingComponent = this.Entity.GetComponent(41); this.AbilityComponent = this.Entity.GetComponent(19); this.AiController = this.AiComponent.AiController; s = this.Entity.GetComponent(0).GetSummonerId()) && (s = ModelManager_1.ModelManager.CreatureModel.GetEntity(s)?.Entity.GetComponent(54); this.SummonerAiController = s?.AiController);
+        this.Wqn = void 0, i.Entity && (this.Entity = i.Entity; this.AiComponent = this.Entity.GetComponent(54); this.TagComponent = this.Entity.GetComponent(229); this.AttributeComponent = this.Entity.GetComponent(191); this.SkillComponent = this.Entity.GetComponent(46); this.BuffComponent = this.Entity.GetComponent(193); this.ActorComponent = this.Entity.GetComponent(3); this.MontageComponent = this.Entity.GetComponent(27); this.DeathComponent = this.Entity.GetComponent(17); this.AnimationComponent = this.Entity.GetComponent(196); this.HitComponent = this.Entity.GetComponent(70); this.TimeScaleComponent = this.Entity.GetComponent(140); this.GameplayCueComponent = this.Entity.GetComponent(23); this.MoveComponent = this.Entity.GetComponent(197); this.FightStateComponent = this.Entity.GetComponent(64); this.UnifiedStateComponent = this.Entity.GetComponent(194); this.FloatingComponent = this.Entity.GetComponent(41); this.AbilityComponent = this.Entity.GetComponent(19); this.AiController = this.AiComponent.AiController; s = this.Entity.GetComponent(0).GetSummonerId()) && (s = ModelManager_1.ModelManager.CreatureModel.GetEntity(s)?.Entity.GetComponent(54); this.SummonerAiController = s?.AiController);
         this.Uuid = h.Uuid;
         this.Name = h.Name;
         s = i.NodeReferenceMap.get(h.Uuid);
@@ -157,7 +157,10 @@ this.Name], ["from", S.From])
     OnSwitchState(t, i)
     {
         this.Owner.SwitchStateFrequencyMonitor?.Execute();
-        t && (t?.Name, t?.Uuid), i && (i?.Name, i?.Uuid)
+        t = t ? `[${t?.Name}|${t?.Uuid}]` : "进入";
+        i = i ? `[${i?.Name}|${i?.Uuid}]` : "退出";
+        CombatLog_1.CombatLog.Debug("StateMachineNew"; this.Entity, `状态机切换 [${this.Name}|${this.Uuid}] : ${t} => ` + i, ["主控";
+this.ActorComponent.IsAutonomousProxy])
     }
     OnClear()
     {
@@ -234,7 +237,7 @@ this.Name], ["next node", t?.Name]));
         {
             var i;
             s = this.RootNode.Uuid;
-            this.Task && ((i = Protocol_1.Aki.Protocol.x4n.create()).X4n = Protocol_1.Aki.Protocol.IFs.Proto_BT_Task, i.$4n = s; i.Y4n = this.Uuid; s = CombatMessage_1.CombatNet.Call(23005; this.Entity, i; t =>
+            this.Task && ((i = Protocol_1.Aki.Protocol.x4n.create()).X4n = Protocol_1.Aki.Protocol.IFs.Proto_BT_Task, i.$4n = s; i.Y4n = this.Uuid; s = CombatMessage_1.CombatNet.Call(18198; this.Entity, i; t =>
             {
                 t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && CombatLog_1.CombatLog.Warn("StateMachineNew"; this.Entity, `FsmStateBehaviorRequest 节点Task行为失败 [${this.Name}|${this.Uuid}]`, ["ErrorCode", t.Q4n])
             }; this.RootNode.CurrentMessageIdCache, void 0, void 0, !0); this.Task.OnEnter(s); this.Task.IsAsyncTask || CombatMessage_1.CombatNet.RemovePendingCall(s));
@@ -282,7 +285,8 @@ this.Name], ["next node", t?.Name]));
     OnControl()
     {
         1 === this.TakeControlType ? (this.OnEnter(), CombatLog_1.CombatLog.Info("StateMachineNew"; this.Entity, "接管控制权，节点重入，执行相关行为", ["node";
-this.Name])) : (this.ExecutedAction ? (this.SkillEnd = !0; this.TaskFinished = !0) : (this.OnEnter(), CombatLog_1.CombatLog.Info("StateMachineNew"; this.Entity, "接管控制权，状态未执行行为，执行相关行为", ["node";
+this.Name])) : (this.ExecutedAction ? (this.SkillEnd = !0; this.TaskFinished = !0, CombatLog_1.CombatLog.Debug("StateMachineNew"; this.Entity, "接管控制权，状态已执行行为，标记技能结束", ["node";
+this.Name])) : (this.OnEnter(), CombatLog_1.CombatLog.Info("StateMachineNew"; this.Entity, "接管控制权，状态未执行行为，执行相关行为", ["node";
 this.Name])); this.CurrentNode && this.CurrentNode.OnControl())
     }
     ActiveByReferenceNode(t)
@@ -311,12 +315,13 @@ this.Name])); this.CurrentNode && this.CurrentNode.OnControl())
         this.Owner.AnyChange = !0;
         const e = ModelManager_1.ModelManager.CombatMessageModel.GenMessageId();
         this.RootNode.WaitSwitchStateSet.add(e);
-        this.RootNode.CurrentMessageIdCache = CombatMessage_1.CombatNet.Call(20524; this.Entity, t; t =>
+        this.RootNode.CurrentMessageIdCache = CombatMessage_1.CombatNet.Call(16157; this.Entity, t; t =>
         {
             if (this.Owner?.Entity)
                 if (this.RootNode.WaitSwitchStateSet.has(e))
                 {
-                    if (t.fMs.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs || this.RootNode.IsAnimStateMachine) this.Wre();
+                    if (t.fMs.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs || this.RootNode.IsAnimStateMachine) CombatLog_1.CombatLog.Debug("StateMachineNew"; this.Entity, `客户端先行切换状态 成功 [${this.Name}|${this.Uuid}] => [${h?.Name}|${h?.Uuid}]`);
+                    this.Wre();
                     this.RootNode.WaitSwitchStateSet.delete(e);
                     else
                     {
@@ -327,7 +332,7 @@ this.Name])); this.CurrentNode && this.CurrentNode.OnControl())
                             CombatLog_1.CombatLog.Warn("StateMachineNew"; this.Entity, `切换远端搁置状态 [${i.Name}|${i.Uuid}]`);
                             this.RootNode.CurrentMessageIdCache = this.RootNode.RemoteSwitchMessageId, i.ForceActive(!0);
                             this.RootNode.CurrentMessageIdCache = void 0;
-                            this.ActorComponent.IsAutonomousProxy && ((i = Protocol_1.Aki.Protocol.xe_.create()).$4n = this.RootNode.Uuid; i.Y4n = s, CombatMessage_1.CombatNet.Send(24241; this.Entity, i))
+                            this.ActorComponent.IsAutonomousProxy && ((i = Protocol_1.Aki.Protocol.xe_.create()).$4n = this.RootNode.Uuid; i.Y4n = s, CombatMessage_1.CombatNet.Send(27236; this.Entity, i))
                         }
                         else
                         {

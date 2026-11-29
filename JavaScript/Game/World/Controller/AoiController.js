@@ -23,11 +23,11 @@ class AoiController extends ControllerBase_1.ControllerBase
 {
     static OnInit()
     {
-        return Net_1.Net.Register(19141, AoiController.Jgr), Net_1.Net.Register(17978, AoiController.zgr), Net_1.Net.Register(17622, AoiController.Zgr), Net_1.Net.Register(20302, AoiController.e0r), Net_1.Net.Register(17927, AoiController.t0r), Net_1.Net.Register(23572, AoiController.i0r), Net_1.Net.Register(26170, AoiController.o0r), !0
+        return Net_1.Net.Register(29063, AoiController.Jgr), Net_1.Net.Register(29559, AoiController.zgr), Net_1.Net.Register(15587, AoiController.Zgr), Net_1.Net.Register(23299, AoiController.e0r), Net_1.Net.Register(26467, AoiController.t0r), Net_1.Net.Register(15858, AoiController.i0r), Net_1.Net.Register(29873, AoiController.o0r), !0
     }
     static OnClear()
     {
-        return Net_1.Net.UnRegister(19141), Net_1.Net.UnRegister(17978), Net_1.Net.UnRegister(17622), Net_1.Net.UnRegister(20302), Net_1.Net.UnRegister(17927), Net_1.Net.UnRegister(23572), Net_1.Net.UnRegister(26170), !0
+        return Net_1.Net.UnRegister(29063), Net_1.Net.UnRegister(29559), Net_1.Net.UnRegister(15587), Net_1.Net.UnRegister(23299), Net_1.Net.UnRegister(26467), Net_1.Net.UnRegister(15858), Net_1.Net.UnRegister(29873), !0
     }
     static r0r(e, o, r)
     {
@@ -77,7 +77,7 @@ class AoiController extends ControllerBase_1.ControllerBase
     static AddMonsterSizeTag(e)
     {
         var o = e.GetComponent(0)?.GetMonsterComponent()?.FightConfigId;
-        const r = e.GetComponent(227);
+        const r = e.GetComponent(229);
         o && r?.Valid && (e = MonsterBattleConfById_1.configMonsterBattleConfById?.GetConfig(o)) && (o = MonsterSizeIdById_1.configMonsterSizeIdById?.GetConfig(e.MonsterSizeId)) && o.MonsterSizeTag?.forEach(e =>
         {
             r.AddTag(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e))

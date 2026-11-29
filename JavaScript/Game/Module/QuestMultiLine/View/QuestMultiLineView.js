@@ -330,9 +330,13 @@ class QuestMultiLineView extends UiTickViewBase_1.UiTickViewBase
         await this.PlaySequenceAsync("UI_Out")
     }
     DebugDrawPath(i)
-    {}
+    {
+        Macro_1.NOT_SHIPPING_ENVIRONMENT && this.YVm && this.YVm.DrawDebugPath(i)
+    }
     DebugPlayBranchConfirmAnim(i)
-    {}
+    {
+        Macro_1.NOT_SHIPPING_ENVIRONMENT && this.Ksv(i)
+    }
     async Ksv(t)
     {
         if (this.YVm)

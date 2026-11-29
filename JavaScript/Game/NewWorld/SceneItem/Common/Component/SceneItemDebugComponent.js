@@ -20,7 +20,7 @@ let SceneItemDebugComponent = class SceneItemDebugComponent extends EntityCompon
 {
     GetTagDebugStrings()
     {
-        return this.Entity.GetComponent(218).GetTagDebugStrings()
+        return this.Entity.GetComponent(220).GetTagDebugStrings()
     }
 };
 SceneItemDebugComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(144)], SceneItemDebugComponent);

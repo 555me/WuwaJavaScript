@@ -41,16 +41,16 @@ let VehicleLockOnComponent = class VehicleLockOnComponent extends BaseLockOnComp
     }
     static get Dependencies()
     {
-        return [257]
+        return [259]
     }
     OnStart()
     {
         return super.OnStart();
         this.IsLookAt = !1;
-        this.Hte = this.Entity.GetComponent(257);
+        this.Hte = this.Entity.GetComponent(259);
         this.CreatureComp = this.Entity.GetComponent(0);
-        this.Nce = this.Entity.GetComponent(264);
-        this.Gce = this.Entity.GetComponent(259);
+        this.Nce = this.Entity.GetComponent(266);
+        this.Gce = this.Entity.GetComponent(261);
         this.SetLockOnConfig(VEHICLE_SKILLTARGET_LOCKON_ID, 0), !0
     }
     OnTick(t)
@@ -82,7 +82,7 @@ let VehicleLockOnComponent = class VehicleLockOnComponent extends BaseLockOnComp
     {
         if (this.Hte.Owner)
         {
-            var t = this.Entity.GetComponent(256);
+            var t = this.Entity.GetComponent(258);
             if (t?.Driver)
             {
                 t = t.Driver.GetComponent(1)?.Owner;
@@ -102,9 +102,9 @@ let VehicleLockOnComponent = class VehicleLockOnComponent extends BaseLockOnComp
     }
     SetShowTarget(t; e = "", i)
     {
-        return this.ShowTarget === t && this.ShowTargetSocket === e || (this.ShowTargetSetTime = Time_1.Time.WorldTime; this.ShowTargetInternal = t; this.ShowTargetSocketInternal = e), !0
+        return this.ShowTarget === t && this.ShowTargetSocket === e || (CombatLog_1.CombatLog.Debug("LockOn"; this.Entity, "VehicleLockOnComponent.SetShowTarget", ["Target", t?.Id], ["TargetSocket", e]); this.ShowTargetSetTime = Time_1.Time.WorldTime; this.ShowTargetInternal = t; this.ShowTargetSocketInternal = e), !0
     }
 };
-VehicleLockOnComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(269)], VehicleLockOnComponent);
+VehicleLockOnComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(271)], VehicleLockOnComponent);
 exports.VehicleLockOnComponent = VehicleLockOnComponent;
 //# sourceMappingURL=VehicleLockOnComponent.js.map

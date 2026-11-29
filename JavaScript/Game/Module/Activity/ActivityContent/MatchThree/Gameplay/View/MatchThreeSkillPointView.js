@@ -15,8 +15,8 @@ class MatchThreeSkillPointView extends UiPanelBase_1.UiPanelBase
         super();
         this.kRe = Vector2D_1.Vector2D.Create();
         this.$pt = void 0;
-        this.A1M = !1;
-        this.U1M = !1, e && this.CreateThenShowByActor(e.GetOwner())
+        this.xEM = !1;
+        this.kEM = !1, e && this.CreateThenShowByActor(e.GetOwner())
     }
     OnRegisterComponent()
     {
@@ -24,24 +24,24 @@ class MatchThreeSkillPointView extends UiPanelBase_1.UiPanelBase
     }
     Refresh(e)
     {
-        this.B1M(e);
+        this.GEM(e);
         this.GetText(3)?.SetText(e.EnergyNode.toString());
         this.GetSprite(0)?.SetUIActive(e.Charged);
         this.GetItem(1)?.SetUIActive(e.Released);
         var i = this.GetSprite(2);
-        i && (e.Icon && this.SetSpriteByPath(e.Icon, i, !1); i.SetColor(UE.Color.FromHex(e.Released ? MatchThreeSkillPointView.x1M : e.Charged ? MatchThreeSkillPointView.k1M : MatchThreeSkillPointView.G1M)))
+        i && (e.Icon && this.SetSpriteByPath(e.Icon, i, !1); i.SetColor(UE.Color.FromHex(e.Released ? MatchThreeSkillPointView.OEM : e.Charged ? MatchThreeSkillPointView.qEM : MatchThreeSkillPointView.FEM)))
     }
     SetOffsetX(e)
     {
         this.RootItem && (this.kRe.Set(e; this.RootItem.GetAnchorOffsetY()); this.RootItem.SetAnchorOffset(this.kRe.ToUeVector2D(!0)))
     }
-    B1M(e)
+    GEM(e)
     {
         var i = e.Charged;
         e = e.Released;
-        i && !this.A1M && this.Gti("Up"), e && !this.U1M && this.Gti("Get");
-        this.A1M = i;
-        this.U1M = e
+        i && !this.xEM && this.Gti("Up"), e && !this.kEM && this.Gti("Get");
+        this.xEM = i;
+        this.kEM = e
     }
     Gti(e)
     {
@@ -51,7 +51,7 @@ class MatchThreeSkillPointView extends UiPanelBase_1.UiPanelBase
     {
         this.$pt?.Clear()
     }
-}(exports.MatchThreeSkillPointView = MatchThreeSkillPointView).G1M = "857A7E";
-MatchThreeSkillPointView.k1M = "312126";
-MatchThreeSkillPointView.x1M = "DF9B28";
+}(exports.MatchThreeSkillPointView = MatchThreeSkillPointView).FEM = "857A7E";
+MatchThreeSkillPointView.qEM = "312126";
+MatchThreeSkillPointView.OEM = "DF9B28";
 //# sourceMappingURL=MatchThreeSkillPointView.js.map

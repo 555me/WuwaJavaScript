@@ -110,11 +110,11 @@ class DynamicFlowController extends ControllerBase_1.ControllerBase
 {
     static OnInit()
     {
-        return this.jYo(), Net_1.Net.Register(22334, DynamicFlowController.WYo), Net_1.Net.Register(21182, DynamicFlowController.KYo), !0
+        return this.jYo(), Net_1.Net.Register(29114, DynamicFlowController.WYo), Net_1.Net.Register(24398, DynamicFlowController.KYo), !0
     }
     static OnClear()
     {
-        return Net_1.Net.UnRegister(22334), Net_1.Net.UnRegister(21182), !0
+        return Net_1.Net.UnRegister(29114), Net_1.Net.UnRegister(24398), !0
     }
     static jYo()
     {

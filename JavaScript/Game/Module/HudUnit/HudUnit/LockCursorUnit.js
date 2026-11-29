@@ -80,14 +80,14 @@ class LockCursorUnit extends HudUnitBase_1.HudUnitBase
     Refresh(t, e, i)
     {
         var s = t?.Entity?.Id ?? 0;
-        s = (this.e6a = s, t?.Entity?.GetComponent(227));
+        s = (this.e6a = s, t?.Entity?.GetComponent(229));
         t = (this.Vti = !!s && (s.HasTag(-625862347) || s.HasTag(-2133521773)); this.SetVisible(!this.Vti, 2); this.wke(e, i));
         this.i6a(t);
         this.Euo(t)
     }
     wke(t, e)
     {
-        return this.Vti ? 0 : e ? t?.Valid ? (e = t.Entity.GetComponent(227)).HasTag(-1150819426) ? 1 : e.HasTag(1260125908) ? 2 : 3 : 0 : 3
+        return this.Vti ? 0 : e ? t?.Valid ? (e = t.Entity.GetComponent(229)).HasTag(-1150819426) ? 1 : e.HasTag(1260125908) ? 2 : 3 : 0 : 3
     }
     i6a(t)
     {

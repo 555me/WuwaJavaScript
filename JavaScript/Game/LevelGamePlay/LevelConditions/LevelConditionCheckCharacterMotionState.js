@@ -76,7 +76,7 @@ class LevelConditionCheckCharacterMotionState extends LevelGeneralBase_1.LevelCo
             }
             if (s)
             {
-                var o = a.Entity.GetComponent(227);
+                var o = a.Entity.GetComponent(229);
                 if (!o) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelCondition", 88, "[CheckPlayerMotionState]无法获取当前角色CharacterGameplayTag组件"), !1;
                 switch (_)
                 {

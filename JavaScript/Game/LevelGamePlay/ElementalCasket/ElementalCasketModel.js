@@ -19,7 +19,7 @@ class ElementalCasketModel extends ModelBase_1.ModelBase
         this.Collision = void 0;
         this.ReactionManager = void 0;
         this.xRy = void 0;
-        this.ytS = void 0;
+        this.HoS = void 0;
         this.PlayerFieldElementalType = void 0;
         this.CoreOperating = !1;
         this.PlayerElementalCoreData = void 0;
@@ -28,7 +28,7 @@ class ElementalCasketModel extends ModelBase_1.ModelBase
             IsBlockTarget: e => !!e?.IsValid() && e.GetCollisionObjectType() === QueryTypeDefine_1.KuroCollisionChannel.WorldStaticIgnoreBullet,
             TargetChannel: QueryTypeDefine_1.KuroCollisionChannel.WorldStaticIgnoreBullet
         };
-        this._mS = void 0;
+        this.P0S = void 0;
         this.SceneItemFieldRenderMaskTimer = void 0;
         this.SceneItemFieldRenderMaskList = [];
         this.SceneItemFieldRenderMaskSlots = [];
@@ -43,8 +43,8 @@ class ElementalCasketModel extends ModelBase_1.ModelBase
     }
     get MonsterDetectableMap()
     {
-        return this.ytS || (this.ytS = new Map);
-        this.ytS
+        return this.HoS || (this.HoS = new Map);
+        this.HoS
     }
     get ElementalFieldActivatedControllers()
     {
@@ -62,8 +62,8 @@ class ElementalCasketModel extends ModelBase_1.ModelBase
     }
     get PlayerElementalFieldBlockHolders()
     {
-        return this._mS || (this._mS = new Set);
-        this._mS
+        return this.P0S || (this.P0S = new Set);
+        this.P0S
     }
     AddPlayerElementalFieldBlockHolder(e)
     {
@@ -73,7 +73,7 @@ class ElementalCasketModel extends ModelBase_1.ModelBase
     }
     RemovePlayerElementalFieldBlockHolder(e)
     {
-        var t = this._mS;
+        var t = this.P0S;
         return t?.delete(e) ? 0 === t.size : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 73, "RemovePlayerElementalFieldBlockHolder: not found", ["entityId", e], ["all", t]), !1)
     }
     OnClear()
@@ -110,8 +110,8 @@ class ElementalCasketModel extends ModelBase_1.ModelBase
         this.InternalElementalFieldActivatedControllers = void 0;
         this.InternalElementalFieldAllControllers?.clear();
         this.InternalElementalFieldAllControllers = void 0;
-        this._mS?.clear();
-        this._mS = void 0;
+        this.P0S?.clear();
+        this.P0S = void 0;
         this.PlayerFieldSphere = void 0;
         this.PlayerFieldElementalType = void 0
     }

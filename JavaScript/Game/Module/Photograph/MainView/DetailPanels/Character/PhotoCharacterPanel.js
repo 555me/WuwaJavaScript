@@ -21,62 +21,62 @@ class PhotoCharacterPanel extends PhotoDetailPanelBase_1.PhotoDetailPanelBase
     constructor()
     {
         super(...arguments);
-        this.jmM = 1;
-        this.$mM = 0;
-        this.WmM = 0;
-        this.KmM = 0;
-        this.QmM = void 0;
-        this.XmM = void 0;
-        this.YmM = void 0;
+        this.YLM = 1;
+        this.zLM = 0;
+        this.JLM = 0;
+        this.ZLM = 0;
+        this.ePM = void 0;
+        this.tPM = void 0;
+        this.iPM = void 0;
         this.BIl = 0;
         this.m6_ = 0;
         this.oLp = 0;
-        this.zmM = [];
-        this.JmM = [];
-        this.ZmM = void 0;
-        this.egM = void 0;
-        this.tgM = void 0;
-        this.igM = () =>
+        this.rPM = [];
+        this.oPM = [];
+        this.nPM = void 0;
+        this.sPM = void 0;
+        this.aPM = void 0;
+        this.hPM = () =>
         {
             var t = new PhotoMontageItem_1.PhotoMontageItem;
-            return t.OnMontageClick = this.rgM, t
+            return t.OnMontageClick = this.lPM, t
         };
-        this.ogM = () =>
+        this._PM = () =>
         {
             var t = new PhotoSelfieItem_1.PhotoSelfieItem;
-            return t.OnSelfieClick = this.ngM, t
+            return t.OnSelfieClick = this.uPM, t
         };
-        this.rgM = t =>
+        this.lPM = t =>
         {
             var e;
-            t < 0 || t >= this.zmM.length || this.XmM?.GetSelectedGridIndex() !== t && (this.XmM?.SelectGridProxy(t), (t = this.zmM[t]).IsDefault ? PhotographController_1.PhotographController.ResetPhotoMontage() : (e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity)?.Valid && PhotographController_1.PhotographController.PlayPhotoMontage(e, t.Id))
+            t < 0 || t >= this.rPM.length || this.tPM?.GetSelectedGridIndex() !== t && (this.tPM?.SelectGridProxy(t), (t = this.rPM[t]).IsDefault ? PhotographController_1.PhotographController.ResetPhotoMontage() : (e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity)?.Valid && PhotographController_1.PhotographController.PlayPhotoMontage(e, t.Id))
         };
-        this.ngM = t =>
+        this.uPM = t =>
         {
-            t < 0 || t >= this.JmM.length || this.YmM?.GetSelectedGridIndex() !== t && (this.YmM?.SelectGridProxy(t); t = this.JmM[t]; this.sgM(1 === t.SubTabType, t.Id), PhotographController_1.PhotographController.PlaySelfieMontage(t.MontageConfigDtId, t.MontageType))
+            t < 0 || t >= this.oPM.length || this.iPM?.GetSelectedGridIndex() !== t && (this.iPM?.SelectGridProxy(t); t = this.oPM[t]; this.cPM(1 === t.SubTabType, t.Id), PhotographController_1.PhotographController.PlaySelfieMontage(t.MontageConfigDtId, t.MontageType))
         };
-        this.eCM = (t, e) =>
+        this.sDM = (t, e) =>
         {
-            0 === t && this.OQM()
+            0 === t && this.O0E()
         };
-        this.qQM = () =>
+        this.q0E = () =>
         {
-            this.OQM()
+            this.O0E()
         };
         this._7_ = (t, e, i) =>
         {
-            t.Id === ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Id && this.uNM(ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity) && this._gM(this.jmM)
+            t.Id === ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Id && this.ceE(ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity) && this.fPM(this.YLM)
         };
         this.xie = (t, e) =>
         {
-            this.$VM(t) && this._gM(this.jmM)
+            this.msE(t) && this.fPM(this.YLM)
         };
         this._dy = t =>
         {
-            this.$VM(ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity);
-            var e = this.lgM();
-            e !== this.$mM && (this.$mM = e; this.WmM = 0; this.KmM = 0; this.ViewModel.CurrentExpressionId = PhotoMainViewModel_1.DEFAULT_SELECT_ID; this.ViewModel.CurrentSelfieMotionId = PhotoMainViewModel_1.DEFAULT_SELECT_ID);
-            this._gM(this.jmM)
+            this.msE(ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity);
+            var e = this.gPM();
+            e !== this.zLM && (this.zLM = e; this.JLM = 0; this.ZLM = 0; this.ViewModel.CurrentExpressionId = PhotoMainViewModel_1.DEFAULT_SELECT_ID; this.ViewModel.CurrentSelfieMotionId = PhotoMainViewModel_1.DEFAULT_SELECT_ID);
+            this.fPM(this.YLM)
         }
     }
     OnRegisterComponent()
@@ -93,47 +93,47 @@ class PhotoCharacterPanel extends PhotoDetailPanelBase_1.PhotoDetailPanelBase
     }
     async OnBeforeStartAsync()
     {
-        this.ugM();
-        this.QmM = new PhotoSubTabPanel_1.PhotoSubTabPanel;
-        this.QmM.OnSubTabClick = t =>
+        this.CPM();
+        this.ePM = new PhotoSubTabPanel_1.PhotoSubTabPanel;
+        this.ePM.OnSubTabClick = t =>
         {
-            this.cgM(t)
-        }, await this.QmM.CreateThenShowByActorAsync(this.GetItem(0).GetOwner());
-        this.XmM = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(2); this.GetItem(3).GetOwner(); this.igM);
-        this.YmM = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(7); this.GetItem(8).GetOwner(); this.ogM), await this.dgM()
+            this.pPM(t)
+        }, await this.ePM.CreateThenShowByActorAsync(this.GetItem(0).GetOwner());
+        this.tPM = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(2); this.GetItem(3).GetOwner(); this.hPM);
+        this.iPM = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(7); this.GetItem(8).GetOwner(); this._PM), await this.vPM()
     }
     OnStart()
     {
-        this.$mM = this.lgM();
-        this.ViewModel.OnModeChanged.add(this._dy), PhotographController_1.PhotographController.OnPhotographOptionChanged.add(this.eCM), PhotographController_1.PhotographController.OnPhotoMontageReset.add(this.qQM), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCharacterMorphTypeChanged; this._7_), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole; this.xie)
+        this.zLM = this.gPM();
+        this.ViewModel.OnModeChanged.add(this._dy), PhotographController_1.PhotographController.OnPhotographOptionChanged.add(this.sDM), PhotographController_1.PhotographController.OnPhotoMontageReset.add(this.q0E), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCharacterMorphTypeChanged; this._7_), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole; this.xie)
     }
-    ugM()
+    CPM()
     {
         this.oLp = ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender();
-        this.$VM(ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity)
+        this.msE(ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity)
     }
-    $VM(t)
+    msE(t)
     {
-        var e = this.WVM(t);
-        t = this.uNM(t);
+        var e = this.gsE(t);
+        t = this.ceE(t);
         return e || t
     }
-    WVM(t)
+    gsE(t)
     {
         var t = t?.Entity?.CheckGetComponent(0);
-        return !(!t || (t = t.GetSkinId()) === this.BIl || (this.BIl = t; this.ZmM = void 0))
+        return !(!t || (t = t.GetSkinId()) === this.BIl || (this.BIl = t; this.nPM = void 0))
     }
-    uNM(t)
+    ceE(t)
     {
-        t = t?.Entity?.GetComponent(323)?.GetMorphType() ?? 0;
-        return t !== this.m6_ && (this.m6_ = t, !(this.ZmM = void 0))
+        t = t?.Entity?.GetComponent(325)?.GetMorphType() ?? 0;
+        return t !== this.m6_ && (this.m6_ = t, !(this.nPM = void 0))
     }
-    lgM()
+    gPM()
     {
         var t = ConfigManager_1.ConfigManager.PhotographConfig.GetPhotoModeConfigByType(this.ViewModel.CurrentMode);
         return t ? t.MotionSelectMode : 0
     }
-    async dgM()
+    async vPM()
     {
         var t = [];
         e = ConfigManager_1.ConfigManager.PhotographConfig.GetPhotoTabConfigByType(5);
@@ -143,34 +143,34 @@ class PhotoCharacterPanel extends PhotoDetailPanelBase_1.PhotoDetailPanelBase
                 var i = ConfigManager_1.ConfigManager.PhotographConfig.GetPhotoSubTabConfigById(h);
                 i && t.push(i)
             }
-        await this.QmM.RefreshByDataAsync(t, !0), 0 < t.length && this.cgM(t[0], !1)
+        await this.ePM.RefreshByDataAsync(t, !0), 0 < t.length && this.pPM(t[0], !1)
     }
-    _gM(t)
+    fPM(t)
     {
-        this.jmM = t;
+        this.YLM = t;
         this.RefreshContentVisible();
-        this.mgM();
-        var e = this.lgM();
+        this.yPM();
+        var e = this.gPM();
         i = 1 === e;
         h = 1 === t;
-        2 === e ? this.ggM(t) : i && h && this.fgM()
+        2 === e ? this.SPM(t) : i && h && this.MPM()
     }
     RefreshContentVisible()
     {
-        var t = this.lgM();
+        var t = this.gPM();
         e = 2 === t;
         t = 1 === t;
-        i = 1 === this.jmM;
+        i = 1 === this.YLM;
         this.GetVerticalLayout(1)?.RootUIComp.SetUIActive(t && i);
         this.GetLoopScrollViewComponent(7)?.RootUIComp.SetUIActive(e)
     }
-    async fgM()
+    async MPM()
     {
-        this.ZmM ??= this.CgM();
-        this.zmM = this.ZmM, await this.XmM.RefreshByDataAsync(this.zmM, !1, !0);
-        this.pgM()
+        this.nPM ??= this.EPM();
+        this.rPM = this.nPM, await this.tPM.RefreshByDataAsync(this.rPM, !1, !0);
+        this.IPM()
     }
-    CgM()
+    EPM()
     {
         var t = [PhotoMontageItem_1.PhotoMontageItemData.CreateDefault()];
         e = ConfigManager_1.ConfigManager.PhotographConfig.GetPhotoMontageConfigListBySkinIdAndMorph(this.BIl; this.m6_);
@@ -182,20 +182,20 @@ class PhotoCharacterPanel extends PhotoDetailPanelBase_1.PhotoDetailPanelBase
         }
         return t
     }
-    pgM()
+    IPM()
     {
         var e = ModelManager_1.ModelManager.PhotographModel.MontageId;
-        for (let t = 0; t < this.zmM.length; t++)
-            if (this.zmM[t].Id === e) return void this.XmM?.SelectGridProxy(t);
-        this.XmM?.SelectGridProxy(0)
+        for (let t = 0; t < this.rPM.length; t++)
+            if (this.rPM[t].Id === e) return void this.tPM?.SelectGridProxy(t);
+        this.tPM?.SelectGridProxy(0)
     }
-    async ggM(t)
+    async SPM(t)
     {
         var e = 1 === t;
-        e ? (this.egM ??= this.vgM(t); this.JmM = this.egM) : (this.tgM ??= this.vgM(t); this.JmM = this.tgM), await this.YmM.RefreshByDataAsync(this.JmM, !1, !0);
-        this.ygM(e)
+        e ? (this.sPM ??= this.TPM(t); this.oPM = this.sPM) : (this.aPM ??= this.TPM(t); this.oPM = this.aPM), await this.iPM.RefreshByDataAsync(this.oPM, !1, !0);
+        this.RPM(e)
     }
-    vgM(t)
+    TPM(t)
     {
         var e = [];
         if (1 === t)
@@ -204,41 +204,41 @@ class PhotoCharacterPanel extends PhotoDetailPanelBase_1.PhotoDetailPanelBase
             for (const h of ConfigManager_1.ConfigManager.PhotographConfig.GetPhotoExpressionListByGender(this.oLp)) e.push(PhotoSelfieItem_1.PhotoSelfieItemData.FromExpression(h));
         return e.sort((t, e) => t.CompareTo(e)), e
     }
-    ygM(t)
+    RPM(t)
     {
-        var e = t ? this.WmM : this.KmM;
+        var e = t ? this.JLM : this.ZLM;
         let i = -1;
-        for (let t = 0; t < this.JmM.length; t++)
+        for (let t = 0; t < this.oPM.length; t++)
         {
-            var h = this.JmM[t];
-            if (0 !== e && h.Id === e) return void this.YmM?.SelectGridProxy(t);
+            var h = this.oPM[t];
+            if (0 !== e && h.Id === e) return void this.iPM?.SelectGridProxy(t);
             h.IsDefault && i < 0 && (i = t)
         }
-        i < 0 || (this.YmM?.SelectGridProxy(i); this.sgM(t; this.JmM[i].Id))
+        i < 0 || (this.iPM?.SelectGridProxy(i); this.cPM(t; this.oPM[i].Id))
     }
-    sgM(t, e)
+    cPM(t, e)
     {
-        t ? (this.WmM = e; this.ViewModel.CurrentSelfieMotionId = e) : (this.KmM = e; this.ViewModel.CurrentExpressionId = e)
+        t ? (this.JLM = e; this.ViewModel.CurrentSelfieMotionId = e) : (this.ZLM = e; this.ViewModel.CurrentExpressionId = e)
     }
-    mgM()
+    yPM()
     {
         this.GetItem(4)?.SetUIActive(!1)
     }
     OnBeforeDestroy()
     {
         super.OnBeforeDestroy();
-        this.ViewModel.OnModeChanged.delete(this._dy), PhotographController_1.PhotographController.OnPhotographOptionChanged.delete(this.eCM), PhotographController_1.PhotographController.OnPhotoMontageReset.delete(this.qQM), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCharacterMorphTypeChanged; this._7_), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole; this.xie)
+        this.ViewModel.OnModeChanged.delete(this._dy), PhotographController_1.PhotographController.OnPhotographOptionChanged.delete(this.sDM), PhotographController_1.PhotographController.OnPhotoMontageReset.delete(this.q0E), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCharacterMorphTypeChanged; this._7_), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole; this.xie)
     }
-    cgM(t; e = !0)
+    pPM(t; e = !0)
     {
-        this.QmM?.SelectByKey(t.Id);
-        this.jmM = t.Type;
+        this.ePM?.SelectByKey(t.Id);
+        this.YLM = t.Type;
         this.SetSubTabId(t.Id, e);
-        this._gM(this.jmM)
+        this.fPM(this.YLM)
     }
-    OQM()
+    O0E()
     {
-        0 !== this.zmM.length && 2 !== this.lgM() && this.pgM()
+        0 !== this.rPM.length && 2 !== this.gPM() && this.IPM()
     }
 }
 exports.PhotoCharacterPanel = PhotoCharacterPanel;

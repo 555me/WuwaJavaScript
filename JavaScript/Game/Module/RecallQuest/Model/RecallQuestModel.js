@@ -18,32 +18,32 @@ class RecallQuestModel extends ModelBase_1.ModelBase
     {
         super(...arguments);
         this.hUy = new Map;
-        this.OqM = new Map;
+        this.WJM = new Map;
         this.clv = new RecallInventoryData_1.RecallInventoryData;
         this.HasQueriedItemBag = !1;
         this.dlv = 0;
         this.vLv = new Map;
-        this.oqM = new Set;
+        this.jXM = new Set;
         this.CurrentRecallTrackQuestId = 0;
         this.CacheRecallExploreSkillRouletteData = void 0
     }
     OnInit()
     {
         return this.hUy.clear();
-        this.OqM.clear();
+        this.WJM.clear();
         this.clv.Clear();
         this.HasQueriedItemBag = !1;
         this.dlv = 0;
-        this.oqM.clear(), !0
+        this.jXM.clear(), !0
     }
     OnClear()
     {
         return this.hUy.clear();
-        this.OqM.clear();
+        this.WJM.clear();
         this.clv.Clear();
         this.HasQueriedItemBag = !1;
         this.dlv = 0;
-        this.oqM.clear(), !0
+        this.jXM.clear(), !0
     }
     OnLeaveLevel()
     {
@@ -102,24 +102,24 @@ this.CurrentRecallTrackQuestId]); this.CurrentRecallTrackQuestId = 0)
     }
     SetInstanceIdsWithSaveData(e, t)
     {
-        this.OqM.set(e, new Set(t))
+        this.WJM.set(e, new Set(t))
     }
     GetIfInstanceHasSaveData(e)
     {
-        return this.OqM.get(this.dlv)?.has(e) ?? !1
+        return this.WJM.get(this.dlv)?.has(e) ?? !1
     }
     RecordCurrentRecallQuestId(e)
     {
-        this.oqM.add(e)
+        this.jXM.add(e)
     }
     RecordCurrentRecallQuestIds(e)
     {
-        for (const t of e) this.oqM.add(t)
+        for (const t of e) this.jXM.add(t)
     }
     TakeCurrentRecallQuestIds()
     {
-        var e = Array.from(this.oqM);
-        return this.oqM.clear(), e
+        var e = Array.from(this.jXM);
+        return this.jXM.clear(), e
     }
     TryGetRecallQuestIdByQuestId(e)
     {

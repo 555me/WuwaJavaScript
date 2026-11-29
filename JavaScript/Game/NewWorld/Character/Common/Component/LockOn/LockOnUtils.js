@@ -36,7 +36,7 @@ class LockOnUtils
         var o = e.Entity.GetComponent(0);
         if (o?.GetRemoveState()) return !1;
         if (!o?.GetVisible()) return !1;
-        var n = e.Entity.GetComponent(227);
+        var n = e.Entity.GetComponent(229);
         if (!n && i) return !1;
         if (n)
         {
@@ -72,7 +72,7 @@ class LockOnUtils
     {
         let r = void 0;
         var t, i;
-        return e?.IsValid() && (t = ActorUtils_1.ActorUtils.GetEntityByActor(e, !1); r = t ? (i = t.Entity?.GetComponent(224), (r = i && (i = i.GetInteractionMainActor()) && (i = i.GetActorByKey(SCENE_ITEM_ACTOR_KEY)) ? i.D_K2_GetActorLocation() : r) || t.Entity.GetComponent(1).ActorLocation) : e.D_K2_GetActorLocation()), r
+        return e?.IsValid() && (t = ActorUtils_1.ActorUtils.GetEntityByActor(e, !1); r = t ? (i = t.Entity?.GetComponent(226), (r = i && (i = i.GetInteractionMainActor()) && (i = i.GetActorByKey(SCENE_ITEM_ACTOR_KEY)) ? i.D_K2_GetActorLocation() : r) || t.Entity.GetComponent(1).ActorLocation) : e.D_K2_GetActorLocation()), r
     }
 }(exports.LockOnUtils = LockOnUtils).uoe = void 0;
 //# sourceMappingURL=LockOnUtils.js.map

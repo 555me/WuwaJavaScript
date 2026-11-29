@@ -16,18 +16,18 @@ class ActivityPoiData extends ActivityData_1.ActivityBaseData
         super(...arguments);
         this.RoleGuideConfig = void 0;
         this.RoleQuestId = 0;
-        this.A4S = (e, t) =>
+        this.DzS = (e, t) =>
         {
             this.OnQuestStateChange(e, t)
         }
     }
     OnAddEvents()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnQuestStateChange; this.A4S)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnQuestStateChange; this.DzS)
     }
     OnRemoveEvents()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnQuestStateChange; this.A4S)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnQuestStateChange; this.DzS)
     }
     PhraseEx(e)
     {

@@ -29,14 +29,14 @@ class PhoneMsgPanelViewSmall extends UiViewBase_1.UiViewBase
         this.Mlf = void 0;
         this.Zzf = void 0;
         this.Hea = void 0;
-        this.ZqM = void 0;
-        this.eFM = "";
-        this.tmM = void 0;
-        this.nmM = "";
-        this.BFM = void 0;
+        this.eZM = void 0;
+        this.tZM = "";
+        this.aLM = void 0;
+        this.uLM = "";
+        this.uZM = void 0;
         this.u1f = () =>
         {
-            this.lmM(ModelManager_1.ModelManager.PhoneMsgModel.CurrentUsingChatThemeId);
+            this.gLM(ModelManager_1.ModelManager.PhoneMsgModel.CurrentUsingChatThemeId);
             this.SetSpineByCharmId(ModelManager_1.ModelManager.PhoneMsgModel.CurrentUsingChatCharmId)
         };
         this.Jvt = () =>
@@ -78,27 +78,27 @@ this.Zzf.CreateThenShowByActorAsync(this.GetItem(3).GetOwner())]; this.Mlf.SetIs
     {
         var t;
         i = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatCharmConfig(e);
-        i && (t = this.GetItem(9)) && ((i = i.Spinepre) ? (t.SetUIActive(!0); this.eFM !== i ? (this.ZqM?.Destroy(); this.ZqM = new PhoneSystemCharm_1.PhoneSystemCharm; this.eFM = i; this.rFM(i, t, e)) : (this.ZqM?.SetActive(!0); this.ZqM?.Play(e))) : (t.SetUIActive(!1); this.ZqM?.SetActive(!1)))
+        i && (t = this.GetItem(9)) && ((i = i.Spinepre) ? (t.SetUIActive(!0); this.tZM !== i ? (this.eZM?.Destroy(); this.eZM = new PhoneSystemCharm_1.PhoneSystemCharm; this.tZM = i; this.oZM(i, t, e)) : (this.eZM?.SetActive(!0); this.eZM?.Play(e))) : (t.SetUIActive(!1); this.eZM?.SetActive(!1)))
     }
-    async rFM(e, t, i)
+    async oZM(e, t, i)
     {
-        await this.ZqM.CreateThenShowByPathAsync(e, t);
-        this.ZqM.Play(i), HotKeyComponentUtil_1.HotKeyComponentUtil.SetupComponents(this.RootItem, "PhonePetInteractCallback", () => this.ZqM.TriggerInteract())
+        await this.eZM.CreateThenShowByPathAsync(e, t);
+        this.eZM.Play(i), HotKeyComponentUtil_1.HotKeyComponentUtil.SetupComponents(this.RootItem, "PhonePetInteractCallback", () => this.eZM.TriggerInteract())
     }
-    lmM(e)
+    gLM(e)
     {
         var t = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatThemeConfig(e);
         i = this.GetTexture(4);
         s = this.GetItem(6);
-        s = (t.BgTitle1 && i ? (this.SetTextureByPath(t.BgTitle1, i); this.tmM?.SetActive(!1)) : t.PrefabTitle1 && s && (this.nmM !== t.PrefabTitle1 && (this.tmM?.Destroy(); this.tmM = new UiPanelBase_1.UiPanelBase; this.GFM(t.PrefabTitle1, s); this.nmM = t.PrefabTitle1); this.tmM?.SetActive(!0), i) && this.SetTextureByPath(ModelManager_1.ModelManager.PhoneMsgModel.GetEmptyTexturePath(), i), t.TxtTitle1 && this.GetText(5)?.SetColor(UE.Color.FromHex(t.TxtTitle1)), ModelManager_1.ModelManager.PhoneMsgModel.IsDefaultTheme(e));
+        s = (t.BgTitle1 && i ? (this.SetTextureByPath(t.BgTitle1, i); this.aLM?.SetActive(!1)) : t.PrefabTitle1 && s && (this.uLM !== t.PrefabTitle1 && (this.aLM?.Destroy(); this.aLM = new UiPanelBase_1.UiPanelBase; this.mZM(t.PrefabTitle1, s); this.uLM = t.PrefabTitle1); this.aLM?.SetActive(!0), i) && this.SetTextureByPath(ModelManager_1.ModelManager.PhoneMsgModel.GetEmptyTexturePath(), i), t.TxtTitle1 && this.GetText(5)?.SetColor(UE.Color.FromHex(t.TxtTitle1)), ModelManager_1.ModelManager.PhoneMsgModel.IsDefaultTheme(e));
         this.GetTexture(7)?.SetUIActive(s);
         this.GetTexture(8)?.SetUIActive(!s)
     }
-    async GFM(e, t)
+    async mZM(e, t)
     {
-        await this.tmM.CreateThenShowByPathAsync(e, t);
-        e = this.tmM.GetRootItem();
-        e?.IsValid() && (this.BFM?.Clear(); this.BFM = new LevelSequencePlayer_1.LevelSequencePlayer(e); this.BFM.PlayLevelSequenceByName("Idle"))
+        await this.aLM.CreateThenShowByPathAsync(e, t);
+        e = this.aLM.GetRootItem();
+        e?.IsValid() && (this.uZM?.Clear(); this.uZM = new LevelSequencePlayer_1.LevelSequencePlayer(e); this.uZM.PlayLevelSequenceByName("Idle"))
     }
     OnAfterHide()
     {
@@ -111,12 +111,12 @@ this.Zzf.CreateThenShowByActorAsync(this.GetItem(3).GetOwner())]; this.Mlf.SetIs
     }
     OnBeforeDestroy()
     {
-        this.ZqM?.Destroy();
-        this.ZqM = void 0;
+        this.eZM?.Destroy();
+        this.eZM = void 0;
         this.Hea?.Clear();
         this.Hea = void 0;
-        this.BFM?.Clear();
-        this.BFM = void 0
+        this.uZM?.Clear();
+        this.uZM = void 0
     }
 }
 exports.PhoneMsgPanelViewSmall = PhoneMsgPanelViewSmall;

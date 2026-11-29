@@ -16,7 +16,7 @@ class LevelConditionCheckFightEnergyBar extends LevelGeneralBase_1.LevelConditio
     }
     GetCurrentSpecialEnergyAttributeId(e)
     {
-        var r = e.GetComponent(227);
+        var r = e.GetComponent(229);
         if (r)
         {
             e = this.GetRoleConfig(e);

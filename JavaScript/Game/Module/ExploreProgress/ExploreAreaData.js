@@ -1,4 +1,14 @@
 "use strict";
+var __decorate = this && this.__decorate || function (e, t, a, r)
+{
+    var o;
+    i = arguments.length;
+    s = i < 3 ? t : null === r ? r = Object.getOwnPropertyDescriptor(t, a) : r;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) s = Reflect.decorate(e, t, a, r);
+    else
+        for (var n = e.length - 1; 0 <= n; n--)(o = e[n]) && (s = (i < 3 ? o(s) : 3 < i ? o(t, a, s) : o(t, a)) || s);
+    return 3 < i && s && Object.defineProperty(t, a, s), s
+};
 Object.defineProperty(exports, "__esModule",
 {
     value: !0
@@ -54,14 +64,14 @@ class ExploreAreaData
             this.VVt = t;
             this.mOl = this.MaxExploreProgress;
             let e = !1;
-            for (const r of this.dOl)
+            for (const a of this.dOl)
             {
-                if (r.Goal > t)
+                if (a.Goal > t)
                 {
-                    this.mOl = r.Goal;
+                    this.mOl = a.Goal;
                     break
                 }
-                r.Achieved || (r.State = 1; e = !0)
+                a.Achieved || (a.State = 1; e = !0)
             }
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAreaExploreProgressUpdate; this.AreaId), e && (ModelManager_1.ModelManager.ExploreProgressModel.SureHasAreaRewardBox(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotUpdateMapAreaBoxReward))
         }
@@ -83,10 +93,10 @@ class ExploreAreaData
         ConfigManager_1.ConfigManager.ExploreProgressConfig.GetAreaStageAwardConfigByAreaId(this.AreaId)?.forEach(e =>
         {
             var t = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackage(e.DropReward);
-            const r = [];
+            const a = [];
             t?.DropPreview.forEach((e, t) =>
             {
-                r.push([
+                a.push([
                 {
                     ItemId: t,
                     IncId: 0
@@ -96,7 +106,7 @@ class ExploreAreaData
             t = {
                 Id: e.Id,
                 Goal: e.NeedExploreProgress,
-                Rewards: r,
+                Rewards: a,
                 Achieved: t,
                 State: t ? 3 : 2
             };
@@ -115,8 +125,8 @@ class ExploreAreaData
     AddExploreAreaItemData(e)
     {
         var t;
-        r = e.ExploreType;
-        this.HVt.has(r) || ((t = new ExploreAreaItemData_1.ExploreAreaItemData).Initialize(e); this.HVt.set(r, t); this.jVt.push(t))
+        a = e.ExploreType;
+        this.HVt.has(a) || ((t = new ExploreAreaItemData_1.ExploreAreaItemData).Initialize(e); this.HVt.set(a, t); this.jVt.push(t))
     }
     AddExploreAreaItemDataFinish()
     {
@@ -145,10 +155,10 @@ class ExploreAreaData
     {
         this.fOl(e.BPs);
         var t = ConfigManager_1.ConfigManager.ExploreProgressConfig;
-        for (const a of e.HVn)
+        for (const r of e.HVn)
         {
-            var r = t.GetExploreProgressConfigById(a.qPs)?.ExploreType ?? 0;
-            this.HVt.get(r)?.Refresh(a)
+            var a = t.GetExploreProgressConfigById(r.qPs)?.ExploreType ?? 0;
+            this.HVt.get(a)?.Refresh(r)
         }
     }
     GetExploreAreaItemData(e)
@@ -206,57 +216,58 @@ class ExploreAreaData
     GetRecommendExploreItemDataList(e = !0)
     {
         var t = [];
-        for (const r of this.jVt)
-            if (r.IsShowRecommendPlayPoint && (t.push(r), e) && t.length >= ExploreProgressDefine_1.MAX_RECOMMEND_PLAY_POINT_SHOW_NUM) break;
+        for (const a of this.jVt)
+            if (a.IsShowRecommendPlayPoint && (t.push(a), e) && t.length >= ExploreProgressDefine_1.MAX_RECOMMEND_PLAY_POINT_SHOW_NUM) break;
         return t
     }
     GetShowRecommendExploreItemDataList()
     {
-        const r = [];
+        const a = [];
         var e = this.GetRecommendExploreItemDataList();
         const i = this.GetLocalAreaExplorePlayStateMap();
-        a = (e.forEach(a =>
+        r = (e.forEach(r =>
         {
-            const o = i.get(a.ExploreType);
-            o ? a.PlayProgressDataList.forEach((e, t) =>
+            const o = i.get(r.ExploreType);
+            o ? r.PlayProgressDataList.forEach((e, t) =>
             {
                 var t = o.PlayPointStateList[t];
-                r = 1 === e.PlayPointState;
-                0 === t && r && (e.LastPlayPointState = t), i.delete(a.ExploreType)
-            }) : a.IsNewRecommendPlay = !0, r.push(a)
+                a = 1 === e.PlayPointState;
+                0 === t && a && (e.LastPlayPointState = t), i.delete(r.ExploreType)
+            }) : r.IsNewRecommendPlay = !0, a.push(r)
         }), i.forEach((e, t) =>
         {
             t = this.HVt.get(t);
-            t && t.IsFinishedPlayPoint && r.push(t)
-        }); this.SortExploreAreaItemDataList(r), []);
+            t ? t.IsFinishedPlayPoint ? a.push(t) : this.LogUnFinishLocalExploreItemData(e) : this.LogNotLocalExploreItemData(e)
+        }); this.SortExploreAreaItemDataList(a), []);
         var t = [];
-        for (const o of r) o.IsFinishedPlayPoint ? a.push(o) : o.IsNewRecommendPlay ? t.push(o) : (t.forEach((e, t) =>
+        for (const o of a) o.IsFinishedPlayPoint ? r.push(o) : o.IsNewRecommendPlay ? t.push(o) : (t.forEach((e, t) =>
         {
-            a[t] && (a[t].SetSequenceData(e); e.SetFlagSequenceData(!0))
-        }); t.length = 0; a.length = 0);
-        return r.filter(e => !e.GetFlagSequenceDataAndClean())
+            r[t] && (r[t].SetSequenceData(e); e.SetFlagSequenceData(!0))
+        }); t.length = 0; r.length = 0);
+        return a.filter(e => !e.GetFlagSequenceDataAndClean())
     }
     UpdatePlayPointData(o)
     {
+        this.LogExploreAreaItemTypeInfo();
         this.P7l(o).forEach((e, t) =>
         {
-            const a = this.HVt.get(t);
-            a.ClearPlayPointData(), e.forEach(e =>
+            const r = this.HVt.get(t);
+            r.ClearPlayPointData(), e.forEach(e =>
             {
                 var t = o[e];
                 e = Number(e);
-                r = this.qx_(e, t, a);
-                a.AddPlayPointData(
+                a = this.qx_(e, t, r);
+                r.AddPlayPointData(
                 {
                     PlayId: e,
                     EntityId: t.Nb_,
-                    PlayState: r ?? 0,
+                    PlayState: a ?? 0,
                     IsClear: !!t.Y4_,
                     ClearInfo: t.Y4_,
                     LevelPlayMarkUnlock: t.Nzd,
                     IsUnlock: t.K6n
                 })
-            }), a.PlayPointDataAddFinish()
+            }), r.PlayPointDataAddFinish()
         });
         this.gOl = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.AreaPlayPointUpdate; this.AreaId)
     }
@@ -265,32 +276,40 @@ class ExploreAreaData
         e = this.x7l.get(e);
         e && this.HVt.get(e)?.SetEntityList(t)
     }
-    qx_(e, t, r)
+    qx_(e, t, a)
     {
-        var a = ExploreProgressDefine_1.serverPlayState2Client[t.xI_];
-        if (2 !== a)
+        var r = ExploreProgressDefine_1.serverPlayState2Client[t.xI_];
+        if (2 !== r)
         {
             if (0 < t.Bb_)
             {
-                var o = r.GetMapMarkByPlayId(e);
-                if (1 === o?.HistoryState) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("ExploreProgress", 70, "玩法状态转换成已完成", ["PlayId", e], ["MarkId", o?.MarkId], ["MarkName", ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(o?.MarkTitle ?? "")], ["ToState", a], ["ProtoData", t]), 2
+                var o = a.GetMapMarkByPlayId(e);
+                if (1 === o?.HistoryState) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("ExploreProgress", 70, "玩法状态转换成已完成", ["PlayId", e], ["MarkId", o?.MarkId], ["MarkName", ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(o?.MarkTitle ?? "")], ["ToState", r], ["ProtoData", t]), 2
             }
-            if (0 === a)
+            if (0 === r)
             {
-                o = r.GetMapMarkByPlayId(e);
+                o = a.GetMapMarkByPlayId(e);
                 if (o && ModelManager_1.ModelManager.MapModel.IsConfigMarkIdUnlock(o.MarkId)) return 1
             }
         }
-        return a
+        return r
     }
     P7l(e)
     {
-        const a = new Map;
+        const r = new Map;
         return Object.entries(e).forEach(([e, t]) =>
         {
-            var r = this.x7l.get(t.Vb_);
-            r ? (a.has(r) || a.set(r, []), a.get(r).push(e)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 70, "没有找到探索项子类型映射到的探索类型", ["playId", e], ["playData", t])
-        }), a
+            var a = this.x7l.get(t.Vb_);
+            a ? (r.has(a) || r.set(a, []), r.get(a).push(e)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 70, "没有找到探索项子类型映射到的探索类型", ["playId", e], ["playData", t])
+        }), r
+    }
+    LogExploreAreaItemTypeInfo()
+    {
+        this.jVt.forEach(e =>
+        {
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 70, "探索项包含的子类型", ["ExploreType", e.ExploreType], ["SubTypes", e.SubTypes])
+        }), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 70, "探索项子类型映射", ["";
+this.x7l])
     }
     async CheckUpdatePlayPointData()
     {
@@ -310,18 +329,18 @@ class ExploreAreaData
     }
     GetStoryList()
     {
-        const r = this.GetProgress();
-        a = this.GetLocalAreaStoryProgress();
+        const a = this.GetProgress();
+        r = this.GetLocalAreaStoryProgress();
         var e = ConfigManager_1.ConfigManager.AreaConfig.GetStoryList(this.AreaId);
         const o = [];
         return e?.forEach(e =>
         {
             var t = {
-                IsOpen: r >= e.Unlock
+                IsOpen: a >= e.Unlock
             };
             t.IsOpen && (t.StoryContent = e.Content; t.StoryTitle = e.StageTitle);
             t.LockedDesc = e.LockText;
-            t.IsNewOpen = t.IsOpen && e.Unlock > a, o.push(t)
+            t.IsNewOpen = t.IsOpen && e.Unlock > r, o.push(t)
         }), o
     }
     GetStoryProgress(e = !1)
@@ -330,15 +349,15 @@ class ExploreAreaData
         if (!t) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("ExploreProgress", 70, "区域故事进度获取失败", ["areaId";
 this.AreaId]), 0;
         var e = e ? 100 : 1;
-        r = this.GetProgress();
-        a = t[t?.length - 1]?.Unlock ?? this.MaxExploreProgress;
-        let o = a;
+        a = this.GetProgress();
+        r = t[t?.length - 1]?.Unlock ?? this.MaxExploreProgress;
+        let o = r;
         for (let e = 0; e < t.length; e++)
-            if (t[e].Unlock > r)
+            if (t[e].Unlock > a)
             {
                 o = t[e - 1]?.Unlock ?? 0;
                 break
-            } return o / a * e
+            } return o / r * e
     }
     HasNewStoryUnlocked()
     {
@@ -361,12 +380,12 @@ this.AreaId]), 0;
     GetIconPercentData(e)
     {
         var t = this.y8l();
-        r = Math.min(t; this.S8l(e));
-        a = r;
-        t = Math.max(0, t - r);
+        a = Math.min(t; this.S8l(e));
+        r = a;
+        t = Math.max(0, t - a);
         return 0 < t && (this.v8l[e] = !0),
         {
-            OpenCount: a,
+            OpenCount: r,
             NewOpenCount: t,
             IconPath: this.PreviewImage
         }
@@ -419,31 +438,47 @@ this.AreaId]), 0;
     }
     U7l()
     {
-        const r = new Map;
+        const a = new Map;
         return this.GetRecommendExploreItemDataList().forEach(e =>
         {
             var t = {
                 ExploreType: e.ExploreType,
                 PlayPointStateList: e.GetPlayPointStateList()
             };
-            r.set(e.ExploreType, t)
-        }), r
+            a.set(e.ExploreType, t)
+        }), a
     }
     GetLocalAreaExplorePlayStateMap()
     {
         return (LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.AreaExplorePlayState) ?? new Map).get(this.AreaId) ?? new Map
     }
+    LogInfo()
+    {
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 70, "ExploreAreaData", ["AreaId";
+this.AreaId], ["AreaName", ConfigManager_1.ConfigManager.TextConfig?.GetMultiTextByKey(this.GetNameId())])
+    }
     GetLocalFinishRecommendExploreItems()
     {
         if (this.IsShowRecommendPlayPoint()) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 70, "当前区域还存在未完成的推荐探索项显示"), [];
         var e = this.GetLocalAreaExplorePlayStateMap();
-        const t = [];
+        const a = [];
         return e.forEach(e =>
         {
-            e = this.GetExploreAreaItemData(e.ExploreType);
-            e && t.push(e)
-        }), t
+            var t = this.GetExploreAreaItemData(e.ExploreType);
+            t ? a.push(t) : this.LogNotLocalExploreItemData(e)
+        }), a
+    }
+    LogNotLocalExploreItemData(e)
+    {
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 70, "存储在本地的推荐探索项数据【没有找到】", ["AreaId";
+this.AreaId], ["AreaName", ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(this.WVt; this.WVt)], ["Data", e])
+    }
+    LogUnFinishLocalExploreItemData(e)
+    {
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 70, "存储在本地的推荐探索项数据对应的进度【并未完成】", ["AreaId";
+this.AreaId], ["AreaName", ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(this.WVt; this.WVt)], ["Data", e])
     }
 }
+__decorate([Macro_1.MethodPruner], ExploreAreaData.prototype, "LogExploreAreaItemTypeInfo", null), __decorate([Macro_1.MethodPruner], ExploreAreaData.prototype, "LogInfo", null), __decorate([Macro_1.MethodPruner], ExploreAreaData.prototype, "LogNotLocalExploreItemData", null), __decorate([Macro_1.MethodPruner], ExploreAreaData.prototype, "LogUnFinishLocalExploreItemData", null);
 exports.ExploreAreaData = ExploreAreaData;
 //# sourceMappingURL=ExploreAreaData.js.map

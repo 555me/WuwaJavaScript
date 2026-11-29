@@ -70,7 +70,7 @@ class WorldFunctionLibrary extends UE.BlueprintFunctionLibrary
     }
     static ActorHasSceneItemTag(t, e)
     {
-        return ActorUtils_1.ActorUtils.GetEntityByActor(t).Entity.GetComponent(218).HasTag(e)
+        return ActorUtils_1.ActorUtils.GetEntityByActor(t).Entity.GetComponent(220).HasTag(e)
     }
     static GetControlVisionEntityId(t)
     {
@@ -213,10 +213,10 @@ class WorldFunctionLibrary extends UE.BlueprintFunctionLibrary
             e = t?.GetComponent(0);
             if (e)
             {
-                if (e.GetEntityType() === Protocol_1.Aki.Protocol.kks.zAS && !t.GetComponent(3).IsAutonomousProxy) return !1;
+                if (e.GetEntityType() === Protocol_1.Aki.Protocol.kks.X4S && !t.GetComponent(3).IsAutonomousProxy) return !1;
                 e = ModelManager_1.ModelManager.CreatureModel.GetEntityId(e.GetSummonerId());
                 e = EntitySystem_1.EntitySystem.Get(e)?.GetComponent(0);
-                if (e && e.GetEntityType() === Protocol_1.Aki.Protocol.kks.zAS && !t.GetComponent(3).IsAutonomousProxy) return !1
+                if (e && e.GetEntityType() === Protocol_1.Aki.Protocol.kks.X4S && !t.GetComponent(3).IsAutonomousProxy) return !1
             }
         }
         return !0
@@ -615,7 +615,7 @@ class WorldFunctionLibrary extends UE.BlueprintFunctionLibrary
         l.v9n = e;
         l.l8n = WorldGlobal_1.WorldGlobal.ToTsVector(o.GetLocation());
         l._8n = WorldGlobal_1.WorldGlobal.ToTsRotator(o.GetRotation().Rotator());
-        l.mKn = a, Net_1.Net.Send(28168, l)
+        l.mKn = a, Net_1.Net.Send(15475, l)
     }
     static GetTestSpawnTemplateEntityString()
     {
@@ -805,7 +805,7 @@ class WorldFunctionLibrary extends UE.BlueprintFunctionLibrary
     {
         UE.GameplayStatics.SetGlobalTimeDilation(GlobalData_1.GlobalData.GameInstance, ModelManager_1.ModelManager.CharacterModel.SelfCenteredTimeDilation * t);
         var e = Protocol_1.Aki.Protocol.GCs.create();
-        e.dKn = t, Net_1.Net.Send(16707, e)
+        e.dKn = t, Net_1.Net.Send(23501, e)
     }
     static GetTimeDilation()
     {
@@ -855,16 +855,16 @@ class WorldFunctionLibrary extends UE.BlueprintFunctionLibrary
     static SetPlayerFollowerCustomEntityId(t, e)
     {
         var r = ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
-        (ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(r)?.GetComponent(247)?.GetOrCreateHandler(IFollow_1.EPlayerFollowerHandlerType.FollowShooter))?.AddFollowShooterCustomEntityId(t, e)
+        (ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(r)?.GetComponent(249)?.GetOrCreateHandler(IFollow_1.EPlayerFollowerHandlerType.FollowShooter))?.AddFollowShooterCustomEntityId(t, e)
     }
     static RemovePlayerFollowerCustomEntityId(t)
     {
         var e = ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
-        (ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(e)?.GetComponent(247)?.GetOrCreateHandler(IFollow_1.EPlayerFollowerHandlerType.FollowShooter))?.RemoveFollowShooterCustomEntityId(t)
+        (ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(e)?.GetComponent(249)?.GetOrCreateHandler(IFollow_1.EPlayerFollowerHandlerType.FollowShooter))?.RemoveFollowShooterCustomEntityId(t)
     }
     static GetFollowerShooterConfig(t)
     {
-        return EntitySystem_1.EntitySystem.Get(t)?.CheckGetComponent(245)?.FollowShooterConfig
+        return EntitySystem_1.EntitySystem.Get(t)?.CheckGetComponent(247)?.FollowShooterConfig
     }
     static GetPlayerFollowerMotor()
     {
@@ -934,7 +934,7 @@ class WorldFunctionLibrary extends UE.BlueprintFunctionLibrary
     {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 80, "IsBulletCreateByFollowShooter");
         t = ModelManager_1.ModelManager.BulletModel.GetBulletEntityById(t)?.GetBulletInfo()?.Attacker;
-        return !!t?.Valid && void 0 !== t.GetComponent(245)
+        return !!t?.Valid && void 0 !== t.GetComponent(247)
     }
     static CheckIsRoleTriggerActor(t)
     {
@@ -952,13 +952,13 @@ class WorldFunctionLibrary extends UE.BlueprintFunctionLibrary
     {
         var t = ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
         t = ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(t);
-        return !!t && t.GetComponent(383).FieldOpened
+        return !!t && t.GetComponent(385).FieldOpened
     }
     static UpdatePlayerElementalField(t)
     {
         var e = ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
         e = ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(e);
-        e && (e.GetComponent(383).FieldOpened = t)
+        e && (e.GetComponent(385).FieldOpened = t)
     }
     static StartPlayerInteractCoreFoundation(t, e)
     {
@@ -969,7 +969,7 @@ class WorldFunctionLibrary extends UE.BlueprintFunctionLibrary
     {
         var t = ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
         t = ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(t);
-        return !!t && t.GetComponent(383).IsCoreDrawing()
+        return !!t && t.GetComponent(385).IsCoreDrawing()
     }
     static PlayerElementalFieldBurst()
     {

@@ -70,7 +70,7 @@ class WorldMapExtraUiPanelComponent extends MapComponent_1.MapComponent
         this.iaf.Push(e);
         this.Bev();
         i = e.GetStartSequenceInfo();
-        i && (this.ORS(), await UiSequenceOncePlayPanel_1.UiSequenceOncePlayPanel.PlayAsync(i.ResourceId, t, i.SequenceType); this.RefreshExtraMark()), await e.CreateThenShowByResourceIdAsync(a[1], t);
+        i && (this.vxS(), await UiSequenceOncePlayPanel_1.UiSequenceOncePlayPanel.PlayAsync(i.ResourceId, t, i.SequenceType); this.RefreshExtraMark()), await e.CreateThenShowByResourceIdAsync(a[1], t);
         this.naf(e)
     }
     CloseUi(e)
@@ -262,7 +262,7 @@ class WorldMapExtraUiPanelComponent extends MapComponent_1.MapComponent
     {
         this.WorldMapUiComponent?.UpdateMarkItems(!0)
     }
-    ORS()
+    vxS()
     {
         var e = this.iaf.Peek();
         e?.GetExtraMarkTypes() && ModelManager_1.ModelManager.MapModel?.InitExtraUiMarkType(2), e?.GetExtraMarkIds() && ModelManager_1.ModelManager.MapModel?.InitExtraUiMarkId(2);

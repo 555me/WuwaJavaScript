@@ -62,7 +62,7 @@ exports.TrackController = TrackController, (_a = TrackController).gRo = r =>
         {
             var n = r.GetComponent(1).CreatureData.GetPbEntityInitData();
             a = (0, IComponent_1.getComponent)(n.ComponentsData, "InteractComponent");
-            e = r.GetComponent(218);
+            e = r.GetComponent(220);
             if (!e || !e.HasTag(1196894179))
             {
                 let e = 3;

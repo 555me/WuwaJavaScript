@@ -17,9 +17,9 @@ class DangoBrawlShopNumSelectComponent extends NumberSelectComponent_1.NumberSel
     SetComponentLimitState(e)
     {
         super.SetComponentLimitState(e);
-        this.iiM(e)
+        this.nfM(e)
     }
-    iiM(e)
+    nfM(e)
     {
         this.GetSprite(8)?.SetUIActive(!e);
         this.GetSprite(9)?.SetUIActive(e)

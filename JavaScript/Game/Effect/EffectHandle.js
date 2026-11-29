@@ -1,4 +1,14 @@
 "use strict";
+var __decorate = this && this.__decorate || function (t, i, e, s)
+{
+    var h;
+    f = arguments.length;
+    o = f < 3 ? i : null === s ? s = Object.getOwnPropertyDescriptor(i, e) : s;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) o = Reflect.decorate(t, i, e, s);
+    else
+        for (var n = t.length - 1; 0 <= n; n--)(h = t[n]) && (o = (f < 3 ? h(o) : 3 < f ? h(i, e, o) : h(i, e)) || o);
+    return 3 < f && o && Object.defineProperty(i, e, o), o
+};
 Object.defineProperty(exports, "__esModule",
 {
     value: !0
@@ -860,8 +870,10 @@ this.Wk_], ["Reason", i])
     {
         EffectEnvironment_1.EffectEnvironment.OpenTickOptimize && (this.tge?.UnregisterToKuroEffectSystem(); this.ege) && cpp_1.FKuroEffectSystemInterface.IgnoreEffectVisibilityOptimize(this.ege, !1)
     }
-}(exports.EffectHandle = EffectHandle).Ige = void 0;
+}
+EffectHandle.Ige = void 0;
 EffectHandle.Tge = void 0;
 EffectHandle.Mge = void 0;
-EffectHandle.Sge = void 0;
+EffectHandle.Sge = void 0, __decorate([(0, PerformanceDecorators_1.TickEffectPerformanceWithEntity)()], EffectHandle.prototype, "Tick", null), __decorate([(0, PerformanceDecorators_1.TickEffectPerformanceEx)(!0)], EffectHandle.prototype, "DebugTick", null), __decorate([(0, PerformanceDecorators_1.TickPerformanceEx)("NiagaraDebugTick", !0)], EffectHandle.prototype, "NiagaraDebugTick", null);
+exports.EffectHandle = EffectHandle;
 //# sourceMappingURL=EffectHandle.js.map

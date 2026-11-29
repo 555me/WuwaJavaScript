@@ -40,7 +40,7 @@ let PhotoCameraCharacterComponent = class PhotoCameraCharacterComponent extends 
     {
         super(...arguments);
         this.Nme = Vector_1.Vector.Create();
-        this.pVS = void 0;
+        this.MJS = void 0;
         this.Z_y = void 0;
         this.euy = 0;
         this.tuy = 0;
@@ -48,8 +48,8 @@ let PhotoCameraCharacterComponent = class PhotoCameraCharacterComponent extends 
         this.Lz = Vector_1.Vector.Create();
         this.Kae = new Set;
         this.Qae = new Map;
-        this.L3M = [];
-        this.hHM = void 0
+        this.ftE = [];
+        this.FuE = void 0
     }
     OnInit()
     {
@@ -64,8 +64,8 @@ let PhotoCameraCharacterComponent = class PhotoCameraCharacterComponent extends 
     }
     OnModeChangeStart(t, e)
     {
-        this.RTM();
-        this.lHM(this.Host.Character, e)
+        this.LqM();
+        this.NuE(this.Host.Character, e)
     }
     OnModeChangeFinish(t, e)
     {
@@ -73,7 +73,7 @@ let PhotoCameraCharacterComponent = class PhotoCameraCharacterComponent extends 
         this.ouy();
         var i = this.Host.Character;
         r = this.Host.CurrentConfig;
-        !(i && i.IsValid() && r) || 0 !== r.Type && 3 !== r.Type ? this.ruy() : this.c4M(i, r)
+        !(i && i.IsValid() && r) || 0 !== r.Type && 3 !== r.Type ? this.ruy() : this.kiE(i, r)
     }
     js1()
     {
@@ -84,23 +84,23 @@ let PhotoCameraCharacterComponent = class PhotoCameraCharacterComponent extends 
     {
         this.ruy();
         this.ouy();
-        this.lHM(t; this.Host.CurrentMode);
+        this.NuE(t; this.Host.CurrentMode);
         this.Z_y && (this.Z_y.ActorsToIgnore.Empty(), t) && this.Z_y.ActorsToIgnore.Add(t)
     }
     OnActivate()
     {
-        this.d4M(!1);
+        this.GiE(!1);
         this.Host.Character?.SetDitherEffect(1, 1)
     }
     OnDeactivate()
     {
-        this.wTM();
-        this._HM();
+        this.PqM();
+        this.VuE();
         this.ruy();
         this.ouy();
-        this.d4M(!0)
+        this.GiE(!0)
     }
-    d4M(t)
+    GiE(t)
     {
         this.Host.CameraModel?.FightCamera?.LogicComponent?.SetIsDitherEffectEnable(t)
     }
@@ -108,9 +108,9 @@ let PhotoCameraCharacterComponent = class PhotoCameraCharacterComponent extends 
     {
         var e;
         i = this.Host.Character;
-        i && i.IsValid() && (e = this.Host.CurrentConfig) && (0 === e.Type || 3 === e.Type ? (this.c4M(i, e); this.Zae(e)) : (this.suy(i, 1); this.ouy()))
+        i && i.IsValid() && (e = this.Host.CurrentConfig) && (0 === e.Type || 3 === e.Type ? (this.kiE(i, e); this.Zae(e)) : (this.suy(i, 1); this.ouy()))
     }
-    c4M(t, e)
+    kiE(t, e)
     {
         this.Nme.FromUeVector(t.D_K2_GetActorLocation());
         var i = this.Host.VirtualCamera;
@@ -139,13 +139,13 @@ let PhotoCameraCharacterComponent = class PhotoCameraCharacterComponent extends 
     }
     suy(t, e)
     {
-        (this.pVS = t).SetDitherEffect(e, 1)
+        (this.MJS = t).SetDitherEffect(e, 1)
     }
     ruy()
     {
-        var t = this.pVS;
+        var t = this.MJS;
         t && t.IsValid() && t.SetDitherEffect(1, 1);
-        this.pVS = void 0
+        this.MJS = void 0
     }
     Zae(t)
     {
@@ -196,7 +196,7 @@ let PhotoCameraCharacterComponent = class PhotoCameraCharacterComponent extends 
     }
     hhe(t)
     {
-        return !!t.GetEntityNoBlueprint()?.GetComponent(227)?.HasTag(-1151151013)
+        return !!t.GetEntityNoBlueprint()?.GetComponent(229)?.HasTag(-1151151013)
     }
     Wx_(t)
     {
@@ -208,9 +208,9 @@ let PhotoCameraCharacterComponent = class PhotoCameraCharacterComponent extends 
         this.Kae.clear();
         this.Qae.clear()
     }
-    RTM()
+    LqM()
     {
-        this.wTM();
+        this.PqM();
         var e = this.Host.CurrentConfig?.Tags;
         if (e)
         {
@@ -219,28 +219,28 @@ let PhotoCameraCharacterComponent = class PhotoCameraCharacterComponent extends 
             {
                 var r;
                 a = e.Get(t);
-                a && (r = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(a), GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(r) ? this.L3M.includes(r) || (ControllerHolder_1.ControllerHolder.FormationDataController.AddPlayerTag(i, r); this.L3M.push(r)) : Log_1.Log.CheckError() && Log_1.Log.Error("PhotoCamera", 72, "拍照相机模式Tag配置不存在", ["tag", a]))
+                a && (r = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(a), GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(r) ? this.ftE.includes(r) || (ControllerHolder_1.ControllerHolder.FormationDataController.AddPlayerTag(i, r); this.ftE.push(r)) : Log_1.Log.CheckError() && Log_1.Log.Error("PhotoCamera", 72, "拍照相机模式Tag配置不存在", ["tag", a]))
             }
         }
     }
-    wTM()
+    PqM()
     {
-        if (0 !== this.L3M.length)
+        if (0 !== this.ftE.length)
         {
             var t = ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
-            for (const e of this.L3M) ControllerHolder_1.ControllerHolder.FormationDataController.RemovePlayerTag(t, e);
-            this.L3M.length = 0
+            for (const e of this.ftE) ControllerHolder_1.ControllerHolder.FormationDataController.RemovePlayerTag(t, e);
+            this.ftE.length = 0
         }
     }
-    lHM(t, e)
+    NuE(t, e)
     {
         var i, r;
-        this._HM(), t && void 0 !== e && (i = t.CharacterActorComponent) && (r = i.DefaultRadius, (e = ConfigManager_1.ConfigManager.PhotographConfig.GetModeCollisionRadius(e, r)) !== r) && (this.hHM = t; i.SetRadiusAndHalfHeight(e, i.HalfHeight, !1))
+        this.VuE(), t && void 0 !== e && (i = t.CharacterActorComponent) && (r = i.DefaultRadius, (e = ConfigManager_1.ConfigManager.PhotographConfig.GetModeCollisionRadius(e, r)) !== r) && (this.FuE = t; i.SetRadiusAndHalfHeight(e, i.HalfHeight, !1))
     }
-    _HM()
+    VuE()
     {
         var t;
-        this.hHM && (t = this.hHM.IsValid() ? this.hHM.CharacterActorComponent : void 0; this.hHM = void 0, t) && t.SetRadiusAndHalfHeight(t.DefaultRadius, t.HalfHeight, !1)
+        this.FuE && (t = this.FuE.IsValid() ? this.FuE.CharacterActorComponent : void 0; this.FuE = void 0, t) && t.SetRadiusAndHalfHeight(t.DefaultRadius, t.HalfHeight, !1)
     }
 };
 PhotoCameraCharacterComponent = __decorate([(0, PhotoCameraDefine_1.RegisterPhotoCameraComponent)(3)], PhotoCameraCharacterComponent);

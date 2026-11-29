@@ -80,11 +80,11 @@ class ActivityNewPlayerSupportController extends ActivityControllerBase_1.Activi
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(19012; this.Fqf), Net_1.Net.Register(27128; this.sNf)
+        Net_1.Net.Register(25803; this.Fqf), Net_1.Net.Register(26823; this.sNf)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(19012), Net_1.Net.UnRegister(27128)
+        Net_1.Net.UnRegister(25803), Net_1.Net.UnRegister(26823)
     }
     OnOpenView(e)
     {}
@@ -137,9 +137,9 @@ class ActivityNewPlayerSupportController extends ActivityControllerBase_1.Activi
     RequestRewardTask(e; t = !1)
     {
         let v = [];
-        t ? v = this.ActivityData?.GetCanReceiveTaskIdList() ?? [] : v.push(e), !v || v.length <= 0 || ((t = Protocol_1.Aki.Protocol.rpf.create()).B6n = v, Net_1.Net.Call(15421, t; e =>
+        t ? v = this.ActivityData?.GetCanReceiveTaskIdList() ?? [] : v.push(e), !v || v.length <= 0 || ((t = Protocol_1.Aki.Protocol.rpf.create()).B6n = v, Net_1.Net.Call(24366, t; e =>
         {
-            if (e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 25832);
+            if (e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 20001);
             else
             {
                 var t = new Map;
@@ -165,18 +165,18 @@ class ActivityNewPlayerSupportController extends ActivityControllerBase_1.Activi
     RequestTrialRoleLvUp(e)
     {
         var t = Protocol_1.Aki.Protocol.npf.create();
-        t._pf = e, Net_1.Net.Call(24142, t; e =>
+        t._pf = e, Net_1.Net.Call(18334, t; e =>
         {
-            e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 22280) : (this.aNf(e.Q6n, e.l_g), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.ActivityData.Id))
+            e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 18247) : (this.aNf(e.Q6n, e.l_g), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.ActivityData.Id))
         })
     }
     RequestSetCurUseTrialRole(e, r)
     {
         var t;
-        2 === RoleUtils_1.RoleUtils.GetTrialRoleType(e) && ((t = Protocol_1.Aki.Protocol.Rwf.create())._pf = e, Net_1.Net.Call(22855, t; e =>
+        2 === RoleUtils_1.RoleUtils.GetTrialRoleType(e) && ((t = Protocol_1.Aki.Protocol.Rwf.create())._pf = e, Net_1.Net.Call(23414, t; e =>
         {
             var t;
-            e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 29875) : (t = e.Q6n; this.ActivityData?.UpdateCurUseTrialRole(t, e.l_g), r?.(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnActivityNewPlayerSupportCurTrialRoleChange, t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.X4c.Id))
+            e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 20183) : (t = e.Q6n; this.ActivityData?.UpdateCurUseTrialRole(t, e.l_g), r?.(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnActivityNewPlayerSupportCurTrialRoleChange, t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.X4c.Id))
         }))
     }
     OpenTrialRoleView(e = void 0)

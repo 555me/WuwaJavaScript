@@ -26,18 +26,18 @@ class InfluenceReputationController extends UiControllerBase_1.UiControllerBase
     }
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(26930, InfluenceReputationController.jni)
+        Net_1.Net.Register(25653, InfluenceReputationController.jni)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(26930)
+        Net_1.Net.UnRegister(25653)
     }
     static RequestInfluenceReward(e)
     {
         var t = Protocol_1.Aki.Protocol.wos.create();
-        t.y9n = e, Net_1.Net.Call(19523, t; e =>
+        t.y9n = e, Net_1.Net.Call(19479, t; e =>
         {
-            e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 21130) : ModelManager_1.ModelManager.InfluenceReputationModel.UpdateInfluenceRewardIndex(e.y9n, e.I9n) && (InfluenceReputationController.Wni(e.gws), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ReceiveReputationReward))
+            e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 29553) : ModelManager_1.ModelManager.InfluenceReputationModel.UpdateInfluenceRewardIndex(e.y9n, e.I9n) && (InfluenceReputationController.Wni(e.gws), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ReceiveReputationReward))
         })
     }
     static Wni(e)
@@ -68,7 +68,7 @@ class InfluenceReputationController extends UiControllerBase_1.UiControllerBase
 InfluenceReputationController.RequestInfluenceInfo = () =>
 {
     var e = Protocol_1.Aki.Protocol.Dos.create();
-    Net_1.Net.Call(29194, e; e =>
+    Net_1.Net.Call(16854, e; e =>
     {
         e = e.mws;
         ModelManager_1.ModelManager.InfluenceReputationModel.SetInfluenceInfoList(e)

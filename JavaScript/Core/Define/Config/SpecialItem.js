@@ -60,6 +60,10 @@ class SpecialItem
     {
         return this.previewmontage()
     }
+    get ExploreRouletteTypesToShow()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.exploreroulettetypestoshowLength(); this.exploreroulettetypestoshow, this)
+    }
     __init(t, s)
     {
         return this.z7 = t;
@@ -173,6 +177,25 @@ class SpecialItem
         var s = this.J7.__offset(this.z7, 26);
         s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+    }
+    GetExploreroulettetypestoshowAt(t)
+    {
+        return this.exploreroulettetypestoshow(t)
+    }
+    exploreroulettetypestoshow(t)
+    {
+        var s = this.J7.__offset(this.z7, 28);
+        return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
+    }
+    exploreroulettetypestoshowLength()
+    {
+        var t = this.J7.__offset(this.z7, 28);
+        return t ? this.J7.__vector_len(this.z7 + t) : 0
+    }
+    exploreroulettetypestoshowArray()
+    {
+        var t = this.J7.__offset(this.z7, 28);
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
 }
 exports.SpecialItem = SpecialItem;

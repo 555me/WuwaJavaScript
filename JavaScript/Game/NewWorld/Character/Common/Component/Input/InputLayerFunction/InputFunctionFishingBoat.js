@@ -45,7 +45,7 @@ function visionSkill1Function(n)
             {
                 i = getFishingSkillType(o);
                 if (void 0 === i) return (0, InputFunctionCommon_1.createSkillCommand)(e, n);
-                o = e.GetComponent(230);
+                o = e.GetComponent(232);
                 if (o && o.Valid && o.IsSkillInCd(n)) ControllerHolder_1.ControllerHolder.FishingController.ShowFishingSkillTips(i, 2);
                 else
                 {
@@ -56,7 +56,7 @@ function visionSkill1Function(n)
                         var r = (0, InputFunctionCommon_1.createSkillCommand)(e, n);
                         if (r)
                         {
-                            e = e.GetComponent(273);
+                            e = e.GetComponent(275);
                             if (3 === o) e?.ExecuteSkillWithConfirmBox(n, 258, ControllerHolder_1.ControllerHolder.FishingController.GetFishingSkillCostId());
                             else
                             {
@@ -86,7 +86,7 @@ function createFishingBoatSprintCommand(n)
 {
     var e;
     o = ModelManager_1.ModelManager.FishingModel.GetShipData().GetEntityHandle()?.Entity;
-    return o?.Valid ? (e = o.GetComponent(318)) && e.CheckCanSprint() ? (0, InputFunctionCommon_1.createSkillCommand)(o, n) : void 0 : new UE.SInputCommand(1, n, void 0)
+    return o?.Valid ? (e = o.GetComponent(320)) && e.CheckCanSprint() ? (0, InputFunctionCommon_1.createSkillCommand)(o, n) : void 0 : new UE.SInputCommand(1, n, void 0)
 }
 exports.fishingBoatVisionSkill1OnPress = fishingBoatVisionSkill1OnPress;
 exports.fishingBoatVisionSkill1OnRelease = fishingBoatVisionSkill1OnRelease;

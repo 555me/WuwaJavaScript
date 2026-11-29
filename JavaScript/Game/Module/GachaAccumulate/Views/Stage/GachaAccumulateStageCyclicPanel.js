@@ -18,8 +18,8 @@ class GachaAccumulateStageCyclicPanel extends UiPanelBase_1.UiPanelBase
         this.sft = void 0;
         this.Oqp = 0;
         this.Jkt = 0;
-        this.giS = !1;
-        this.fiS = !1;
+        this.inS = !1;
+        this.rnS = !1;
         this.XZ0 = () =>
         {
             var e;
@@ -36,8 +36,8 @@ class GachaAccumulateStageCyclicPanel extends UiPanelBase_1.UiPanelBase
         this.sft = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid;
         this.sft.Initialize(this.GetItem(1).GetOwner());
         this.sft.SetAllowClickBack(!1);
-        this.sft.ShowReceivableCallBack = () => this.giS;
-        this.sft.ShowReceivedCallBack = () => this.fiS;
+        this.sft.ShowReceivableCallBack = () => this.inS;
+        this.sft.ShowReceivedCallBack = () => this.rnS;
         this.GetExtendToggle(0).OnStateChange.Add(this.XZ0);
         this.GetExtendToggle(0).OnUndeterminedClicked.Add(this.XZ0)
     }
@@ -59,7 +59,7 @@ class GachaAccumulateStageCyclicPanel extends UiPanelBase_1.UiPanelBase
         a = r && i;
         l = r && !i && 0 < h;
         r = r && !i && 0 === h;
-        n = (this.giS = l; this.fiS = a; t.GetRewardItemList()[0]);
+        n = (this.inS = l; this.rnS = a; t.GetRewardItemList()[0]);
         n = (this.sft.Refresh([
         {
             ItemId: n.ConfigId,

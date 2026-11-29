@@ -31,7 +31,7 @@ e.GetName()]), !1;
             a = a.CharacterActorComponent;
             if (!a?.Valid || !a.IsAutonomousProxy) return !1;
             this.IsHiding = !0;
-            var r = a.Entity?.GetComponent(227);
+            var r = a.Entity?.GetComponent(229);
             s = [];
             if (this.需要额外显示的ui类型)
             {
@@ -55,7 +55,7 @@ e.GetName()])
             i = i.CharacterActorComponent;
             if (i?.Valid && i.IsAutonomousProxy)
             {
-                var a = i.Entity?.GetComponent(227);
+                var a = i.Entity?.GetComponent(229);
                 for (const r of disableInputTagIds) a?.RemoveTag(r)
             }
         }

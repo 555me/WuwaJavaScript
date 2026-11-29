@@ -92,7 +92,7 @@ let BaseAbilityComponent = BaseAbilityComponent_1 = class BaseAbilityComponent e
     {
         return this.n$t = this.Entity.GetComponent(1);
         this.Pbr = this.GetAbilitySystemComponent();
-        this.Pbr.IsValid() ? (this.Pbr.SetComponentTickEnabled(!1); this.RefreshMeshAnim(); this.InitClass(); this.Xte = this.Entity.CheckGetComponent(227); this.vVs = this.CreateGameplayEventTask(this.SVs), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnCharacterMorphTypeChanged; this._7_), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 20, "技能组件TsAbilityComponentInternal Add失败，AbilityComponent Start失败"), !1)
+        this.Pbr.IsValid() ? (this.Pbr.SetComponentTickEnabled(!1); this.RefreshMeshAnim(); this.InitClass(); this.Xte = this.Entity.CheckGetComponent(229); this.vVs = this.CreateGameplayEventTask(this.SVs), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnCharacterMorphTypeChanged; this._7_), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 20, "技能组件TsAbilityComponentInternal Add失败，AbilityComponent Start失败"), !1)
     }
     OnEnd()
     {

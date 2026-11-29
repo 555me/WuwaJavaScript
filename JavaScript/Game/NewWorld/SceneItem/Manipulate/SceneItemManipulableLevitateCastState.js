@@ -72,9 +72,9 @@ class SceneItemManipulableLevitateCastState extends SceneItemManipulableCastStat
     _Qs()
     {
         var t = Protocol_1.Aki.Protocol._$s.create();
-        t.F4n = MathUtils_1.MathUtils.NumberToLong(this.SceneItem.ActorComp.CreatureData.GetCreatureDataId()), Net_1.Net.Call(15955, t; t =>
+        t.F4n = MathUtils_1.MathUtils.NumberToLong(this.SceneItem.ActorComp.CreatureData.GetCreatureDataId()), Net_1.Net.Call(21125, t; t =>
         {
-            t?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 27351)
+            t?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 16694)
         })
     }
     SetVelocityDirection(t)

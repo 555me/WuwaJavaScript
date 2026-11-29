@@ -212,7 +212,8 @@ class BehaviorTreeParamsUtils
             LeaveRadius: t.MaxRadius,
             EnterHeight: t.MinHeight,
             LeaveHeight: t.MaxHeight,
-            PbDataIds: [...e.EntityIds]
+            PbDataIds: [...e.EntityIds],
+            WaitTime: e.WaitTime ?? 0
         }
     }
     static ParseTsTaskClearPlayBubbleParams(e, a)
@@ -374,6 +375,15 @@ class BehaviorTreeParamsUtils
     {
         if (e) return {
             Key: e.Key
+        }
+    }
+    static ParseTsTaskPlayFlowParams(e, a)
+    {
+        if (e) return {
+            FlowListName: e.FlowListName,
+            FlowId: e.FlowId,
+            StateId: e.StateId,
+            IsAsync: !1
         }
     }
     static ParseTsDecoratorCheckParams(e, a)
@@ -766,101 +776,107 @@ class BehaviorTreeParseRegistry
         });
         this.RegisterNode(22,
         {
+            classPath: "/Game/Aki/TypeScript/Game/AI/BehaviorTree/Task/NPC/LevelAiTask/TsTaskPlayFlow.TsTaskPlayFlow_C",
+            nodeType: 0,
+            parse: (e, a) => s.ParseTsTaskPlayFlowParams(e, a)
+        });
+        this.RegisterNode(23,
+        {
             classPath: "/Game/Aki/TypeScript/Game/AI/BehaviorTree/Decorator/Npc/LevelAiDecorator/TsDecoratorCheck.TsDecoratorCheck_C",
             nodeType: 1,
             parse: (e, a) => s.ParseTsDecoratorCheckParams(e, a)
         });
-        this.RegisterNode(23,
+        this.RegisterNode(24,
         {
             classPath: "/Game/Aki/TypeScript/Game/AI/BehaviorTree/Decorator/TsDecoratorActorsLocation.TsDecoratorActorsLocation_C",
             nodeType: 1,
             parse: (e, a) => s.ParseTsDecoratorActorsLocationParams(e, a)
         });
-        this.RegisterNode(24,
+        this.RegisterNode(25,
         {
             classPath: "/Game/Aki/TypeScript/Game/AI/BehaviorTree/Decorator/TsDecoratorBlackboardActorsLocation.TsDecoratorBlackboardActorsLocation_C",
             nodeType: 1,
             parse: (e, a) => s.ParseTsDecoratorBlackboardActorsLocationParams(e, a)
         });
-        this.RegisterNode(25,
+        this.RegisterNode(26,
         {
             classPath: "/Game/Aki/TypeScript/Game/AI/BehaviorTree/Decorator/TsDecoratorBlackboardStringCompare.TsDecoratorBlackboardStringCompare_C",
             nodeType: 1,
             parse: (e, a) => s.ParseTsDecoratorBlackboardStringCompareParams(e, a)
         });
-        this.RegisterNode(26,
+        this.RegisterNode(27,
         {
             classPath: "/Game/Aki/TypeScript/Game/AI/BehaviorTree/Decorator/TsDecoratorBlackboardIntCompare.TsDecoratorBlackboardIntCompare_C",
             nodeType: 1,
             parse: (e, a) => s.ParseTsDecoratorBlackboardIntCompareParams(e, a)
         });
-        this.RegisterNode(27,
+        this.RegisterNode(28,
         {
             classPath: "/Game/Aki/TypeScript/Game/AI/BehaviorTree/Decorator/Npc/LevelAiDecorator/TsDecoratorBlackboardValuesCompare.TsDecoratorBlackboardValuesCompare_C",
             nodeType: 1,
             parse: (e, a) => s.ParseTsDecoratorBlackboardValuesCompareParams(e, a)
         });
-        this.RegisterNode(28,
+        this.RegisterNode(29,
         {
             classPath: "/Game/Aki/TypeScript/Game/AI/BehaviorTree/Decorator/TsDecoratorWeatherStateCheck.TsDecoratorWeatherStateCheck_C",
             nodeType: 1,
             parse: (e, a) => s.ParseTsDecoratorWeatherStateCheckParams(e, a)
         });
-        this.RegisterNode(29,
+        this.RegisterNode(30,
         {
             classPath: "/Game/Aki/TypeScript/Game/AI/BehaviorTree/Decorator/Npc/LevelAiDecorator/TsDecoratorTimeSpanCheck.TsDecoratorTimeSpanCheck_C",
             nodeType: 1,
             parse: (e, a) => s.ParseTsDecoratorTimeSpanCheckParams(e, a)
         });
-        this.RegisterNode(30,
+        this.RegisterNode(31,
         {
             classPath: "/Game/Aki/TypeScript/Game/AI/BehaviorTree/Decorator/Npc/LevelAiDecorator/TsDecoratorTimePeriodCheck.TsDecoratorTimePeriodCheck_C",
             nodeType: 1,
             parse: (e, a) => s.ParseTsDecoratorTimePeriodCheckParams(e, a)
         });
-        this.RegisterNode(31,
+        this.RegisterNode(32,
         {
             classPath: "/Game/Aki/TypeScript/Game/AI/BehaviorTree/Decorator/Npc/LevelAiDecorator/TsDecoratorLevelPlayStateCheck.TsDecoratorLevelPlayStateCheck_C",
             nodeType: 1,
             parse: (e, a) => s.ParseTsDecoratorLevelPlayStateCheckParams(e, a)
         });
-        this.RegisterNode(32,
+        this.RegisterNode(33,
         {
             classPath: "/Game/Aki/TypeScript/Game/AI/BehaviorTree/Decorator/Npc/LevelAiDecorator/TsDecoratorEntityStateCheck.TsDecoratorEntityStateCheck_C",
             nodeType: 1,
             parse: (e, a) => s.ParseTsDecoratorEntityStateCheckParams(e, a)
         });
-        this.RegisterNode(33,
+        this.RegisterNode(34,
         {
             classPath: "/Game/Aki/TypeScript/Game/AI/BehaviorTree/Decorator/TsDecoratorQuestStateCheck.TsDecoratorQuestStateCheck_C",
             nodeType: 1,
             parse: (e, a) => s.ParseTsDecoratorQuestStateCheckParams(e, a)
         });
-        this.RegisterNode(34,
+        this.RegisterNode(35,
         {
             classPath: "/Game/Aki/TypeScript/Game/AI/BehaviorTree/Decorator/Npc/LevelAiDecorator/TsDecoratorQuestStepStateCheck.TsDecoratorQuestStepStateCheck_C",
             nodeType: 1,
             parse: (e, a) => s.ParseTsDecoratorQuestStepStateCheckParams(e, a)
         });
-        this.RegisterNode(35,
+        this.RegisterNode(36,
         {
             classPath: "/Game/Aki/TypeScript/Game/AI/BehaviorTree/Decorator/Npc/LevelAiDecorator/TsDecoratorVarCompare.TsDecoratorVarCompare_C",
             nodeType: 1,
             parse: (e, a) => s.ParseTsDecoratorVarCompareParams(e, a)
         });
-        this.RegisterNode(36,
+        this.RegisterNode(37,
         {
             classPath: "/Game/Aki/TypeScript/Game/AI/BehaviorTree/Decorator/Npc/LevelAiDecorator/TsDecoratorDistanceCheck.TsDecoratorDistanceCheck_C",
             nodeType: 1,
             parse: (e, a) => s.ParseTsDecoratorDistanceCheckParams(e, a)
         });
-        this.RegisterNode(37,
+        this.RegisterNode(38,
         {
             classPath: "/Game/Aki/TypeScript/Game/AI/BehaviorTree/Decorator/Npc/LevelAiDecorator/TsDecoratorDoOnce.TsDecoratorDoOnce_C",
             nodeType: 1,
             parse: (e, a) => s.ParseTsDecoratorDoOnceParams(e, a)
         });
-        this.RegisterNode(38,
+        this.RegisterNode(39,
         {
             classPath: "/Game/Aki/TypeScript/Game/AI/BehaviorTree/Service/TsServiceAnimalPerception.TsServiceAnimalPerception_C",
             nodeType: 2,
@@ -885,19 +901,20 @@ class BehaviorTreeParseRegistry
         this.RegisterActionMapping("Wait", 18);
         this.RegisterActionMapping("ChangeNpcAbpState", 19);
         this.RegisterActionMapping("EnableEntityLookAt", 20);
-        this.RegisterActionMapping("DisableEntityLookAt", 21)
+        this.RegisterActionMapping("DisableEntityLookAt", 21);
+        this.RegisterActionMapping("PlayFlow", 22)
     }
     izv()
     {
-        this.RegisterConditionMapping("CompareVar", 35);
-        this.RegisterConditionMapping("CompareQuestState", 33);
-        this.RegisterConditionMapping("CompareEntityState", 32);
-        this.RegisterConditionMapping("HourToHour", 29);
-        this.RegisterConditionMapping("CompareWeather", 28);
-        this.RegisterConditionMapping("CompareTimePeriod", 30);
-        this.RegisterConditionMapping("CheckLevelPlayState", 31);
-        this.RegisterConditionMapping("CheckChildQuestFinished", 34);
-        this.RegisterConditionMapping("CheckEntityDistance", 36)
+        this.RegisterConditionMapping("CompareVar", 36);
+        this.RegisterConditionMapping("CompareQuestState", 34);
+        this.RegisterConditionMapping("CompareEntityState", 33);
+        this.RegisterConditionMapping("HourToHour", 30);
+        this.RegisterConditionMapping("CompareWeather", 29);
+        this.RegisterConditionMapping("CompareTimePeriod", 31);
+        this.RegisterConditionMapping("CheckLevelPlayState", 32);
+        this.RegisterConditionMapping("CheckChildQuestFinished", 35);
+        this.RegisterConditionMapping("CheckEntityDistance", 37)
     }
 }(exports.BehaviorTreeParseRegistry = BehaviorTreeParseRegistry).cj = void 0;
 //# sourceMappingURL=BehaviorTreeParamsParser.js.map

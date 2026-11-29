@@ -44,7 +44,7 @@ class SceneItemHitUtils
     static CheckHitDataMatchPlayerAttack(t)
     {
         var e;
-        return !(!t.Attacker?.Valid || !(e = t.Attacker?.GetComponent(0))?.IsRole() && !e?.IsVision() && !(((ModelManager_1.ModelManager.CreatureModel.GetEntity(e.GetSummonerId())?.Entity)?.GetComponent(0))?.IsRole() || (t.Attacker?.GetComponent(261))?.Driver?.CheckGetComponent(0)?.IsRole() || t.Attacker?.GetComponent(280) || t.Attacker?.GetComponent(245)?.Valid))
+        return !(!t.Attacker?.Valid || !(e = t.Attacker?.GetComponent(0))?.IsRole() && !e?.IsVision() && !(((ModelManager_1.ModelManager.CreatureModel.GetEntity(e.GetSummonerId())?.Entity)?.GetComponent(0))?.IsRole() || (t.Attacker?.GetComponent(263))?.Driver?.CheckGetComponent(0)?.IsRole() || t.Attacker?.GetComponent(282) || t.Attacker?.GetComponent(247)?.Valid))
     }
     static CheckHitDataMatchFixedBulletId(t, e)
     {

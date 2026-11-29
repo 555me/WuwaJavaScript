@@ -42,9 +42,9 @@ this.j3v]]
         this.RoleData = t;
         var s, r, o, h;
         e = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetRoleConfigById(t.RoleId);
-        void 0 !== e && (s = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetOccupationConfigById(e.OccupationId); h = t.IsShowShadow ?? !1; r = t.IsUnlocked; o = t.IsRecommend ?? !1; h = h && !r; this.GetSprite(2)?.SetUIActive(o); this.GetItem(7)?.SetUIActive(!h); this.GetItem(5)?.SetUIActive(!r); this.GetSprite(8)?.SetUIActive(h); this.SetNewVisible(t.IsNew ?? !1); this.htM(e); this.SetSpriteByPath(e.RoleIcon; this.GetSprite(6), !0), void 0 !== s) && this.SetTextureByPath(s.Icon; this.GetTexture(4))
+        void 0 !== e && (s = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetOccupationConfigById(e.OccupationId); h = t.IsShowShadow ?? !1; r = t.IsUnlocked; o = t.IsRecommend ?? !1; h = h && !r; this.GetSprite(2)?.SetUIActive(o); this.GetItem(7)?.SetUIActive(!h); this.GetItem(5)?.SetUIActive(!r); this.GetSprite(8)?.SetUIActive(h); this.SetNewVisible(t.IsNew ?? !1); this.ugM(e); this.SetSpriteByPath(e.RoleIcon; this.GetSprite(6), !0), void 0 !== s) && this.SetTextureByPath(s.Icon; this.GetTexture(4))
     }
-    async htM(t)
+    async ugM(t)
     {
         var i = this.GetUiExtendToggleSpriteTransition(1);
         await Promise.all([this.SetExtendToggleSpriteTransitionByStateList(t.RoleIcon, i, [0]);
@@ -62,9 +62,9 @@ this.SetExtendToggleSpriteTransitionByStateList(t.RoleHoldIcon, i, [1, 2])])
     EUt(t, i)
     {
         var e = t ? 1 : 0;
-        this.GetExtendToggle(0)?.SetToggleStateForce(e, i), t && this.ltM()
+        this.GetExtendToggle(0)?.SetToggleStateForce(e, i), t && this.cgM()
     }
-    ltM()
+    cgM()
     {
         var t;
         void 0 !== this.RoleData && (t = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetRoleConfigById(this.RoleData.RoleId)?.AudioRoleSelect) && AudioSystem_1.AudioSystem.PostEvent(t)

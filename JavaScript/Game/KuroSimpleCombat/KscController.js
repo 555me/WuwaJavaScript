@@ -82,12 +82,12 @@ class KuroSimpleCombatController extends ControllerBase_1.ControllerBase
     {
         this.PauseTick();
         for (var [t, e] of this.DSd) e.Init(t);
-        return EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSetGameModeDataDone, KuroSimpleCombatController.dYc), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AfterLoadMap, KuroSimpleCombatController.k2a), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDoneAndCloseLoading, KuroSimpleCombatController.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ClearWorld, KuroSimpleCombatController.mYc), Net_1.Net.Register(18273, KuroSimpleCombatController.GKu), Net_1.Net.Register(29187, KuroSimpleCombatController.qSd), Net_1.Net.Register(25732, KuroSimpleCombatController.wId), Net_1.Net.Register(16636, KuroSimpleCombatController.Atp), Net_1.Net.Register(26690, KuroSimpleCombatController.SimpleCombatBeginNotify), Net_1.Net.Register(26778, KuroSimpleCombatController.SimpleCombatEndNotify), !0
+        return EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSetGameModeDataDone, KuroSimpleCombatController.dYc), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AfterLoadMap, KuroSimpleCombatController.k2a), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDoneAndCloseLoading, KuroSimpleCombatController.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ClearWorld, KuroSimpleCombatController.mYc), Net_1.Net.Register(29769, KuroSimpleCombatController.GKu), Net_1.Net.Register(20573, KuroSimpleCombatController.qSd), Net_1.Net.Register(25697, KuroSimpleCombatController.wId), Net_1.Net.Register(17508, KuroSimpleCombatController.Atp), Net_1.Net.Register(28102, KuroSimpleCombatController.SimpleCombatBeginNotify), Net_1.Net.Register(21822, KuroSimpleCombatController.SimpleCombatEndNotify), !0
     }
     static OnClear()
     {
         for (const t of this.DSd.values()) t.Clear();
-        return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSetGameModeDataDone, KuroSimpleCombatController.dYc), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AfterLoadMap, KuroSimpleCombatController.k2a), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDoneAndCloseLoading, KuroSimpleCombatController.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ClearWorld, KuroSimpleCombatController.mYc), Net_1.Net.UnRegister(18273), Net_1.Net.UnRegister(29187), Net_1.Net.UnRegister(16636), Net_1.Net.UnRegister(26690), Net_1.Net.UnRegister(26778);
+        return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSetGameModeDataDone, KuroSimpleCombatController.dYc), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AfterLoadMap, KuroSimpleCombatController.k2a), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDoneAndCloseLoading, KuroSimpleCombatController.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ClearWorld, KuroSimpleCombatController.mYc), Net_1.Net.UnRegister(29769), Net_1.Net.UnRegister(20573), Net_1.Net.UnRegister(17508), Net_1.Net.UnRegister(28102), Net_1.Net.UnRegister(21822);
         this.StopKscHeadStateManager();
         this.arv(), !0
     }
@@ -102,7 +102,8 @@ class KuroSimpleCombatController extends ControllerBase_1.ControllerBase
     }
     static hrv(t, e)
     {
-        this.lrv.push(t)
+        this.lrv.push(t), KscLog_1.KscLog.Debug("Common", 86, void 0, "KSC记录观测生命周期阶段", ["source", e], ["observedStage", t], ["observedStages";
+this.lrv])
     }
     static arv()
     {
@@ -130,15 +131,16 @@ class KuroSimpleCombatController extends ControllerBase_1.ControllerBase
     }
     static mrv(t)
     {
-        return !!this.CurSubController && (this.CurSubController.MapLoaded(); this.ICd = !0)
+        return this.CurSubController ? (this.CurSubController.MapLoaded(); this.ICd = !0) : (KscLog_1.KscLog.Debug("Common", 86, void 0, "KSC缺少子控制器,忽略MapLoaded", ["source", t]), !1)
     }
     static grv(t)
     {
-        return !!this.CurSubController && (this.CurSubController.WorldDone(); this.ResumeTick(), !0)
+        return this.CurSubController ? (this.CurSubController.WorldDone(); this.ResumeTick(), !0) : (KscLog_1.KscLog.Debug("Common", 86, void 0, "KSC缺少子控制器,忽略WorldDone", ["source", t]), !1)
     }
     static async frv(t, e)
     {
-        if (!e || this.CurSubController === e)
+        if (e && this.CurSubController !== e) KscLog_1.KscLog.Debug("Common", 86, void 0, "KSC补跑生命周期时子控制器已变化,忽略后续补跑", ["source", t]);
+        else
         {
             if (this._rv(1) && this.drv(t + ":CatchUpInitMap"); this._rv(2) && this.mrv(t + ":CatchUpMapLoaded"); this._rv(3))
             {
@@ -146,7 +148,7 @@ class KuroSimpleCombatController extends ControllerBase_1.ControllerBase
                 if (o)
                 {
                     var r = o[0];
-                    if (await o[1].Promise || KscLog_1.KscLog.Warn("Common", 86, KscEnv_1.KscEnv.KscWorld, "KSC打开玩法后补跑Preload失败", ["source", t], ["name", r]), e && this.CurSubController !== e) return
+                    if (await o[1].Promise || KscLog_1.KscLog.Warn("Common", 86, KscEnv_1.KscEnv.KscWorld, "KSC打开玩法后补跑Preload失败", ["source", t], ["name", r]), e && this.CurSubController !== e) return void KscLog_1.KscLog.Debug("Common", 86, void 0, "KSC补跑Preload后子控制器已变化,忽略WorldDone补跑", ["source", t])
                 }
             }
             this._rv(4) && this.grv(t + ":CatchUpWorldDone")
@@ -154,12 +156,12 @@ class KuroSimpleCombatController extends ControllerBase_1.ControllerBase
     }
     static Crv(t)
     {
-        0 !== this.lrv.length && this.frv(t; this.CurSubController)
+        0 === this.lrv.length ? KscLog_1.KscLog.Debug("Common", 86, void 0, "KSC打开玩法后等待后续生命周期事件", ["source", t]) : this.frv(t; this.CurSubController)
     }
     static _q0(t)
     {
         var e;
-        this.CurSubController || (e = this.DSd.get(t)) && (KscLog_1.KscLog.Info("Common", 86, void 0, "打开KSCWorld", ["gamePlayType", t]); this.CurSubController = e; this.Crv("OpenWorldByGameplayType"))
+        this.CurSubController ? KscLog_1.KscLog.Debug("Common", 86, void 0, "当前已经在KSC玩法中") : (e = this.DSd.get(t)) ? (KscLog_1.KscLog.Info("Common", 86, void 0, "打开KSCWorld", ["gamePlayType", t]); this.CurSubController = e; this.Crv("OpenWorldByGameplayType")) : KscLog_1.KscLog.Debug("Common", 86, void 0, "GamePlayType 不合法", ["gamePlayType", t])
     }
     static uq0(t)
     {
@@ -193,7 +195,7 @@ class KuroSimpleCombatController extends ControllerBase_1.ControllerBase
         {
             const r = Number.parseInt(i);
             var t = KSCBuffById_1.configKSCBuffById.GetConfig(r)?.AssetPath;
-            t ? KscUtil_1.KscUtil.AsyncLoadKscAsset(
+            t ? (KscLog_1.KscLog.Debug("Load", 85, KscEnv_1.KscEnv.KscWorld, "战斗实体安全加载Buff开始", ["buffId", r], ["path", t]), KscUtil_1.KscUtil.AsyncLoadKscAsset(
             {
                 Context: KscEnv_1.KscEnv.KscWorld,
                 Id: r,
@@ -208,7 +210,7 @@ class KuroSimpleCombatController extends ControllerBase_1.ControllerBase
                     o(new Error(t))
                 },
                 KscWorldHandle: KscEnv_1.KscEnv.KscWorldHandle
-            }) : (KscLog_1.KscLog.Error("Load", 17, KscEnv_1.KscEnv.KscWorld, "Buff加载路径非法", ["buffId", r], ["path", t]), o(new Error(`Buff${r}安全加载路径非法`)))
+            })) : (KscLog_1.KscLog.Error("Load", 17, KscEnv_1.KscEnv.KscWorld, "Buff加载路径非法", ["buffId", r], ["path", t]), o(new Error(`Buff${r}安全加载路径非法`)))
         }));
         return await Promise.all(t), s
     }
@@ -216,8 +218,8 @@ class KuroSimpleCombatController extends ControllerBase_1.ControllerBase
     {
         var o;
         r = KscEnv_1.KscEnv.KscWorld?.D_AddDaEntity(t, e.Transform, e.IsPreview, e.CreatureId ?? -1);
-        if (r) return void 0 !== e.Faction && r.SetFaction(e.Faction), t.IsA(UE.KSC_DA_Entity_Enemy.StaticClass()) && e.Spline && r.GetMoveComponent()?.SetSpline(e.Spline), t.IsA(UE.KSC_DA_Entity_Tower.StaticClass()) && e.RenderActor && r.SetRenderActor(e.RenderActor);
-        o = new KscEntityHandle_1.KscEntityHandle(r, e.CreatureId);
+        if (r) return void 0 !== e.Faction && (KscLog_1.KscLog.Debug("Common", 85, KscEnv_1.KscEnv.KscWorld, "Ksc设置战斗派系", ["ksc entity", r], ["faction", e.Faction]); r.SetFaction(e.Faction)), t.IsA(UE.KSC_DA_Entity_Enemy.StaticClass()) && e.Spline && (KscLog_1.KscLog.Debug("Common", 85, KscEnv_1.KscEnv.KscWorld, "Ksc设置样条", ["ksc entity", r], ["spline", e.Spline]); r.GetMoveComponent()?.SetSpline(e.Spline)), t.IsA(UE.KSC_DA_Entity_Tower.StaticClass()) && e.RenderActor && (KscLog_1.KscLog.Debug("Common", 85, KscEnv_1.KscEnv.KscWorld, "Ksc设置渲染对象", ["ksc entity", r], ["renderActor", e.RenderActor]); r.SetRenderActor(e.RenderActor));
+        o = new KscEntityHandle_1.KscEntityHandle(r, e.CreatureId), KscLog_1.KscLog.Debug("Common", 85, KscEnv_1.KscEnv.KscWorld, "Ksc加入战斗实体", ["creature", e.CreatureId], ["EntityId", r.EntityId_]);
         this.CurSubModel.KscEntities.set(r.EntityId_, o);
         this.CurSubController.SetAttrs(r, e.PropertyId, e.AttributeMap);
         this.CurSubModel.SetLogicProxy(e.CreatureId, r.EntityId_), r;
@@ -233,7 +235,7 @@ t.GetName()])
     {
         var o;
         r = this.CurSubModel.KscEntities.get(t);
-        r && r.Valid ? (this.CurSubModel.KscPlayerEntity === r.KscEntity && this.CurSubModel.SetKscPlayerEntity(void 0, 0); o = r.CreatureDataId, KscEnv_1.KscEnv.KscWorld?.RemoveEntityReason(r.KscEntity, e); this.CurSubModel.KscEntities.delete(t); this.CurSubModel.RemoveLogicProxy(o)) : KscLog_1.KscLog.Warn("Common", 85, KscEnv_1.KscEnv.KscWorld, "移除战斗实体失败", ["id", t])
+        r && r.Valid ? (KscLog_1.KscLog.Debug("Common", 85, KscEnv_1.KscEnv.KscWorld, "移除战斗实体", ["id", t], ["removeReason", e]); this.CurSubModel.KscPlayerEntity === r.KscEntity && this.CurSubModel.SetKscPlayerEntity(void 0, 0); o = r.CreatureDataId, KscEnv_1.KscEnv.KscWorld?.RemoveEntityReason(r.KscEntity, e); this.CurSubModel.KscEntities.delete(t); this.CurSubModel.RemoveLogicProxy(o)) : KscLog_1.KscLog.Warn("Common", 85, KscEnv_1.KscEnv.KscWorld, "移除战斗实体失败", ["id", t])
     }
     static RemoveEntity(t, e)
     {
@@ -243,7 +245,7 @@ t.GetName()])
     {
         var o, r;
         i = this.CurSubModel.KscEntities.get(t);
-        i && i.Valid ? (o = KscData_1.kscEntityRemoveReasonList[e]; this.CurSubModel.KscPlayerEntity === i.KscEntity && this.CurSubModel.SetKscPlayerEntity(void 0, 0); r = i.CreatureDataId; 0 === e ? i.KscEntity && i.KscEntity.Dead(0) : KscEnv_1.KscEnv.KscWorld?.RemoveEntityReason(i.KscEntity, o); this.CurSubModel.KscEntities.delete(t); this.CurSubModel.RemoveLogicProxy(r)) : KscLog_1.KscLog.Warn("Common", 85, KscEnv_1.KscEnv.KscWorld, "移除战斗实体失败", ["id", t])
+        i && i.Valid ? (o = KscData_1.kscEntityRemoveReasonList[e], KscLog_1.KscLog.Debug("Common", 85, KscEnv_1.KscEnv.KscWorld, "移除战斗实体", ["id", t], ["removeReason", o]); this.CurSubModel.KscPlayerEntity === i.KscEntity && this.CurSubModel.SetKscPlayerEntity(void 0, 0); r = i.CreatureDataId; 0 === e ? i.KscEntity && i.KscEntity.Dead(0) : KscEnv_1.KscEnv.KscWorld?.RemoveEntityReason(i.KscEntity, o); this.CurSubModel.KscEntities.delete(t); this.CurSubModel.RemoveLogicProxy(r)) : KscLog_1.KscLog.Warn("Common", 85, KscEnv_1.KscEnv.KscWorld, "移除战斗实体失败", ["id", t])
     }
     static RemoveEntityByReasonType(t, e)
     {
@@ -278,7 +280,7 @@ t.GetName()])
     static _Wu(e)
     {
         var t = Protocol_1.Aki.Protocol.Cwu.create();
-        t.pWc = e, Net_1.Net.Call(24565, t; t =>
+        t.pWc = e, KscLog_1.KscLog.Debug("Common", 85, KscEnv_1.KscEnv.KscWorld, "请求实体死亡", ["requestInfos", e]), Net_1.Net.Call(29721, t; t =>
         {
             t && t.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs || KscLog_1.KscLog.Warn("Common", 85, KscEnv_1.KscEnv.KscWorld, "请求实体死亡异常", ["requestInfos", e], ["error", t?.Q4n])
         })
@@ -309,7 +311,9 @@ t.GetName()])
     }
     static uWu(t, e; o = !1)
     {
-        this.IsDebugOn() && UE.KismetSystemLibrary.D_DrawDebugSphere(KscEnv_1.KscEnv.KscWorld, t.Location.ToUeVector(), 16, 16, new UE.LinearColor(1, 0, 0, 1), 16), 0 !== t.CreatureDataId && (this.CurSubController ? this.CurSubController.OnEntityRemoved(t, e) : KscLog_1.KscLog.Warn("Common", 61, KscEnv_1.KscEnv.KscWorld, "没有注册OnEntityRemoved回调, 无法批量移除实体"), o ? this.il0(t.CreatureDataId) ? this.rl0(t.CreatureDataId) : (this.rl0(t.CreatureDataId); e = new KscActionEntityForget_1.KscActionEntityForget(t.CreatureDataId); this.CurSubModel?.EntityProcessMgr.RunTask(e.Task)) : this.RemoveEntity(t.CreatureDataId, t.ReasonName))
+        KscLog_1.KscLog.Debug("Common", 85, KscEnv_1.KscEnv.KscWorld, "Ksc原生实体失效,准备上行移除", ["reason", t.ReasonName], ["creatureDataId", t.CreatureDataId]);
+        this.IsDebugOn() && UE.KismetSystemLibrary.D_DrawDebugSphere(KscEnv_1.KscEnv.KscWorld, t.Location.ToUeVector(), 16, 16, new UE.LinearColor(1, 0, 0, 1), 16);
+        0 === t.CreatureDataId ? KscLog_1.KscLog.Debug("Common", 85, KscEnv_1.KscEnv.KscWorld, "Ksc对应普通实体已经失效") : (this.CurSubController ? this.CurSubController.OnEntityRemoved(t, e) : KscLog_1.KscLog.Warn("Common", 61, KscEnv_1.KscEnv.KscWorld, "没有注册OnEntityRemoved回调, 无法批量移除实体"), o ? this.il0(t.CreatureDataId) ? this.rl0(t.CreatureDataId) : (this.rl0(t.CreatureDataId); e = new KscActionEntityForget_1.KscActionEntityForget(t.CreatureDataId); this.CurSubModel?.EntityProcessMgr.RunTask(e.Task)) : this.RemoveEntity(t.CreatureDataId, t.ReasonName))
     }
     static ModifyBuffAsync(t, e, o)
     {
@@ -338,7 +342,7 @@ t.GetName()])
         n = {};
         n[3] = e, n[2] = o;
         s.vGd = n, i[t] = s;
-        r.yGd = i, Net_1.Net.Send(24434, r)
+        r.yGd = i, Net_1.Net.Send(16555, r)
     }
     static SetDebugOn(t)
     {
@@ -400,7 +404,7 @@ t.GetName()])
     }
     static GmPrintInfo()
     {
-        this.CurSubController && this.CurSubController.GmPrintInfo()
+        this.CurSubController ? this.CurSubController.GmPrintInfo() : KscLog_1.KscLog.Debug("Common", 17, void 0, "当前不在KSC玩法中")
     }
     static GmCreateKSCWorld(t)
     {
@@ -428,7 +432,7 @@ KuroSimpleCombatController.nye = () =>
 };
 KuroSimpleCombatController.mYc = () =>
 {
-    _a.ICd && (_a.ICd = !1, _a.CurSubModel?.EntityProcessMgr.CancelAllTask(), _a.tl0.clear(), _a.CurSubController?.WorldReset()), _a.ECd && (_a.ECd = !1, _a.CurSubController?.ClearMap()), _a.arv(), (0, puerts_1.$unref)(_a.vbd).Empty();
+    _a.ICd && (_a.ICd = !1, _a.CurSubModel?.EntityProcessMgr.LogInfo("CancelAllTask Before"), _a.CurSubModel?.EntityProcessMgr.CancelAllTask(), _a.tl0.clear(), _a.CurSubController?.WorldReset()), _a.ECd && (_a.ECd = !1, _a.CurSubController?.ClearMap()), _a.arv(), (0, puerts_1.$unref)(_a.vbd).Empty();
     _a.CurSubController = void 0, _a.PauseTick()
 };
 KuroSimpleCombatController.Qod = new KscData_1.KscRemoveContext;
@@ -443,7 +447,7 @@ KuroSimpleCombatController.qSd = t =>
 KuroSimpleCombatController.wId = t =>
 {
     var e;
-    t.F4n ? !(e = t.Uzc?.JHu) || Object.keys(e).length <= 0 || (e = new KscActionBuffsAdd_1.KscActionBuffsAdd(t), _a.CurSubModel?.EntityProcessMgr.RunTask(e.Task)) : KscLog_1.KscLog.Warn("Skill", 61, KscEnv_1.KscEnv.KscWorld, "实体子类型变更时 Id 为空")
+    t.F4n ? !(e = t.Uzc?.JHu) || Object.keys(e).length <= 0 ? KscLog_1.KscLog.Debug("Skill", 70, KscEnv_1.KscEnv.KscWorld, "实体子类型变更时 BuffLayers 为空") : (e = new KscActionBuffsAdd_1.KscActionBuffsAdd(t), _a.CurSubModel?.EntityProcessMgr.RunTask(e.Task)) : KscLog_1.KscLog.Warn("Skill", 61, KscEnv_1.KscEnv.KscWorld, "实体子类型变更时 Id 为空")
 };
 KuroSimpleCombatController.Atp = t =>
 {

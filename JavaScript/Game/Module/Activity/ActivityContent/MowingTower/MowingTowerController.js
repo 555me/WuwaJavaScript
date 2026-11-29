@@ -104,11 +104,11 @@ class MowingTowerController extends ActivityControllerBase_1.ActivityControllerB
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(17664; this.vSn), Net_1.Net.Register(16031; this.yLl), Net_1.Net.Register(28712; this.OnMowTowerFirstScoreNotify)
+        Net_1.Net.Register(22015; this.vSn), Net_1.Net.Register(17708; this.yLl), Net_1.Net.Register(24258; this.OnMowTowerFirstScoreNotify)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(17664), Net_1.Net.UnRegister(16031), Net_1.Net.UnRegister(28712)
+        Net_1.Net.UnRegister(22015), Net_1.Net.UnRegister(17708), Net_1.Net.UnRegister(24258)
     }
     OnAddEvents()
     {
@@ -187,17 +187,17 @@ class MowingTowerController extends ActivityControllerBase_1.ActivityControllerB
     }
     static RequestSettlement()
     {
-        Net_1.Net.Call(26061, new Protocol_1.Aki.Protocol.Wg_; e =>
+        Net_1.Net.Call(19060, new Protocol_1.Aki.Protocol.Wg_; e =>
         {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27490)
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 26850)
         })
     }
     static RequestGetMowingTowerLevelReward(o, e, r, t)
     {
         var n = new Protocol_1.Aki.Protocol.Yg_;
-        n.N6n = e, Net_1.Net.Call(16582, n; e =>
+        n.N6n = e, Net_1.Net.Call(23644, n; e =>
         {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 17233), ModelManager_1.ModelManager.ActivityModel.GetActivityById(o).SetRewardStateClaimed(r, t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshMowingTowerReward), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshMowingTowerRewardRedDot, o), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, o)
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18299), ModelManager_1.ModelManager.ActivityModel.GetActivityById(o).SetRewardStateClaimed(r, t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshMowingTowerReward), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshMowingTowerRewardRedDot, o), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, o)
         })
     }
     static async OpenDefaultMowingTowerView()

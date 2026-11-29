@@ -57,7 +57,7 @@ class TsSceneInteractBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrar
     }
     static InteractSceneItem(t, e)
     {
-        EntitySystem_1.EntitySystem.GetComponent(e, 219)?.ExecuteInteractFromVision(t)
+        EntitySystem_1.EntitySystem.GetComponent(e, 221)?.ExecuteInteractFromVision(t)
     }
 }
 exports.default = TsSceneInteractBlueprintFunctionLibrary;

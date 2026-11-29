@@ -138,9 +138,9 @@ class UnopenedAreaCustomEffect
     T4v()
     {
         var e, t;
-        ModelManager_1.ModelManager.SceneTeamModel.IsAllDid() || (e = Protocol_1.Aki.Protocol.ECs.create(), (t = UiModel_1.UiModel.GetTopView(UiLayerType_1.ELayerType.Normal)) && t.Info?.Name !== UiModel_1.UiModel.MainViewName ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 80, "未开放区域传送: Normal层有非主界面UI显示, 使用默认过渡效果", ["TopViewName", t.Info?.Name]) : this.d4v && (e.M90 = this.d4v.TeleportTransitionConfigId), Net_1.Net.Call(17532, e; e =>
+        ModelManager_1.ModelManager.SceneTeamModel.IsAllDid() || (e = Protocol_1.Aki.Protocol.ECs.create(), (t = UiModel_1.UiModel.GetTopView(UiLayerType_1.ELayerType.Normal)) && t.Info?.Name !== UiModel_1.UiModel.MainViewName ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 80, "未开放区域传送: Normal层有非主界面UI显示, 使用默认过渡效果", ["TopViewName", t.Info?.Name]) : this.d4v && (e.M90 = this.d4v.TeleportTransitionConfigId), Net_1.Net.Call(29247, e; e =>
         {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrPlayerIsTeleportCanNotDoTeleport && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23277)
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrPlayerIsTeleportCanNotDoTeleport && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24386)
         }))
     }
     ove()

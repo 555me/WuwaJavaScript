@@ -1,4 +1,14 @@
 "use strict";
+var __decorate = this && this.__decorate || function (e, t, i, s)
+{
+    var r;
+    o = arguments.length;
+    a = o < 3 ? t : null === s ? s = Object.getOwnPropertyDescriptor(t, i) : s;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) a = Reflect.decorate(e, t, i, s);
+    else
+        for (var h = e.length - 1; 0 <= h; h--)(r = e[h]) && (a = (o < 3 ? r(a) : 3 < o ? r(t, i, a) : r(t, i)) || a);
+    return 3 < o && a && Object.defineProperty(t, i, a), a
+};
 Object.defineProperty(exports, "__esModule",
 {
     value: !0
@@ -31,9 +41,9 @@ class SurvivorsRogueCardBase extends UiPanelBase_1.UiPanelBase
         this.mPt = new Map;
         this.n_m = [];
         this.gPt = [];
-        this.RYu = (e, i) =>
+        this.RYu = (e, t) =>
         {
-            i ? this.CPt.add(e) : this.CPt.delete(e)
+            t ? this.CPt.add(e) : this.CPt.delete(e)
         };
         this.LockFunction = void 0;
         this.ahh = e =>
@@ -95,26 +105,28 @@ this.ahh]]
     async ApplyCardTypeItem(e)
     {
         this.ApplyBase(e);
-        var i;
-        t = ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetSurvivorsItem(e.Id);
-        t && (i = []; this.SetTextureByPath(t.Icon; this.GetTexture(2)); this.GetTexture(2).SetUIActive(!0), i.push(this.RefreshCost(e.Cost, void 0 !== e.Cost, e.CostEnoughCheck ?? !0)), await Promise.all(i))
+        var t;
+        i = ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetSurvivorsItem(e.Id);
+        i && (t = []; this.SetTextureByPath(i.Icon; this.GetTexture(2)); this.GetTexture(2).SetUIActive(!0), t.push(this.RefreshCost(e.Cost, void 0 !== e.Cost, e.CostEnoughCheck ?? !0)), await Promise.all(t); this.SetDebugText("Item: " + e.Id))
     }
     async ApplyCardTypeCharacter(e)
     {
         this.ApplyBase(e);
-        var i = [];
-        i.push(this.nEd(e)), i.push(this.sEd(e.LvUpCount, e.Type)), i.push(this.RefreshCost(e.Cost, void 0 !== e.Cost, e.CostEnoughCheck ?? !0)), await Promise.all(i)
+        var t = [];
+        t.push(this.nEd(e)), t.push(this.sEd(e.LvUpCount, e.Type)), t.push(this.RefreshCost(e.Cost, void 0 !== e.Cost, e.CostEnoughCheck ?? !0)), await Promise.all(t);
+        this.SetDebugText(`Role: ${e.Id} LvUp: ` + e.LvUpCount)
     }
     async ApplyCardTypeWeapon(e)
     {
         this.ApplyBase(e);
-        var i = [];
-        i.push(this.aEd(e)), i.push(this.hEd(e.Id, e.WeaponBondInfo ?? !1)), i.push(this.sEd(e.LvUpCount, e.Type)), i.push(this.RefreshCost(e.Cost, void 0 !== e.Cost, e.CostEnoughCheck ?? !0)), await Promise.all(i)
+        var t = [];
+        t.push(this.aEd(e)), t.push(this.hEd(e.Id, e.WeaponBondInfo ?? !1)), t.push(this.sEd(e.LvUpCount, e.Type)), t.push(this.RefreshCost(e.Cost, void 0 !== e.Cost, e.CostEnoughCheck ?? !0)), await Promise.all(t);
+        this.SetDebugText(`Weapon: ${e.Id} LvUp: ` + e.LvUpCount)
     }
-    async RefreshComponent(e, i, ...t)
+    async RefreshComponent(e, t, ...i)
     {
         let s = this.lEd(e);
-        return void 0 === t ? s?.SetActive(!1) : (!s && i ? s = await this._Ed(e) : s && this.GPt(s), s && s.Refresh(...t)), s
+        return void 0 === i ? s?.SetActive(!1) : (!s && t ? s = await this._Ed(e) : s && this.GPt(s), s && s.Refresh(...i)), s
     }
     lEd(e)
     {
@@ -123,22 +135,22 @@ this.ahh]]
     }
     async _Ed(e)
     {
-        var i = this.mPt.get(e);
-        if (i) this.GPt(i);
+        var t = this.mPt.get(e);
+        if (t) this.GPt(t);
         else
         {
-            switch (i = new e; this.GPt(i); i.GetLayoutLevel())
+            switch (t = new e; this.GPt(t); t.GetLayoutLevel())
             {
                 case 0:
-                    await i.CreateByResourceIdAsync(i.GetResourceId(); this.GetItem(3));
+                    await t.CreateByResourceIdAsync(t.GetResourceId(); this.GetItem(3));
                     break;
                 case 1:
-                    await i.CreateByResourceIdAsync(i.GetResourceId(); this.GetItem(9))
+                    await t.CreateByResourceIdAsync(t.GetResourceId(); this.GetItem(9))
             }
-            i.OnComponentVisibleChanged = this.RYu;
-            this.mPt.set(e, i)
+            t.OnComponentVisibleChanged = this.RYu;
+            this.mPt.set(e, t)
         }
-        return i
+        return t
     }
     s_m()
     {
@@ -179,10 +191,10 @@ this.ahh]]
     }
     uEd(e)
     {
-        var i = this.GetText(7);
-        i = (e.TitleId ? LguiUtil_1.LguiUtil.SetLocalTextNew(i, e.TitleId) : e.TitleText && i.SetText(e.TitleText); this.GetText(8));
-        t = e.DescParams ?? [];
-        i = (LguiUtil_1.LguiUtil.SetLocalTextNew(i, e.DescId, ...t); this.GetText(5));
+        var t = this.GetText(7);
+        t = (e.TitleId ? LguiUtil_1.LguiUtil.SetLocalTextNew(t, e.TitleId) : e.TitleText && t.SetText(e.TitleText); this.GetText(8));
+        i = e.DescParams ?? [];
+        t = (LguiUtil_1.LguiUtil.SetLocalTextNew(t, e.DescId, ...i); this.GetText(5));
         let s = e.TagId;
         if (!s) switch (e.Type)
         {
@@ -195,15 +207,15 @@ this.ahh]]
             case 2:
                 s = SurvivorsRogueUiDefine_1.SURVIVORS_ROLE_TAG_ID
         }
-        t = e.TagParams ?? [];
-        LguiUtil_1.LguiUtil.SetLocalTextNew(i, s, ...t);
+        i = e.TagParams ?? [];
+        LguiUtil_1.LguiUtil.SetLocalTextNew(t, s, ...i);
         this.GetItem(4).SetUIActive(e.TagVisible ?? !0)
     }
     e01(e)
     {
-        var i = this.GetTexture(1);
-        t = ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetQualityConfig(e.QualityId);
-        this.SetTextureByPath(t?.CardBasePath, i), e.IsLevelUp && (this.SetSpriteByPath(t.LvUpTagPath; this.GetSprite(13), !1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(14), "SurvivorsCardLvUp"));
+        var t = this.GetTexture(1);
+        i = ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetQualityConfig(e.QualityId);
+        this.SetTextureByPath(i?.CardBasePath, t), e.IsLevelUp && (this.SetSpriteByPath(i.LvUpTagPath; this.GetSprite(13), !1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(14), "SurvivorsCardLvUp"));
         this.GetItem(12).SetUIActive(e.IsLevelUp ?? !1)
     }
     cEd(e)
@@ -218,11 +230,16 @@ this.ahh]]
     }
     Rxt(e)
     {
-        var i = this.GetExtendToggle(6);
-        t = e.NeedLock ?? !1;
+        var t = this.GetExtendToggle(6);
+        i = e.NeedLock ?? !1;
         e = e.LockState ?? !1;
-        i.RootUIComp.SetUIActive(t);
-        i.SetToggleStateForce(e ? 0 : 1, !1)
+        t.RootUIComp.SetUIActive(i);
+        t.SetToggleStateForce(e ? 0 : 1, !1)
+    }
+    SetDebugText(e)
+    {
+        var t = this.GetText(10);
+        t.SetUIActive(!1), Macro_1.NOT_SHIPPING_ENVIRONMENT && ModelManager_1.ModelManager.SurvivorsRogueModel.GetDebugMode() && (t.SetText(e); t.SetUIActive(!0))
     }
     SetLock(e)
     {
@@ -240,17 +257,17 @@ this.ahh]]
     {
         await this.RefreshComponent(SurvivorsRogueCardComponentWeaponItem_1.SurvivorsRogueCardComponentWeaponItem, 0 < e.Id, e.Id, e.QualityId, e.PropertyId)
     }
-    async sEd(e, i)
+    async sEd(e, t)
     {
-        await this.RefreshComponent(SurvivorsRogueCardComponentLvDesc_1.SurvivorsRogueCardComponentLvDesc, void 0 !== e && 0 < e, e, i)
+        await this.RefreshComponent(SurvivorsRogueCardComponentLvDesc_1.SurvivorsRogueCardComponentLvDesc, void 0 !== e && 0 < e, e, t)
     }
-    async hEd(e, i)
+    async hEd(e, t)
     {
-        await this.RefreshComponent(SurvivorsRogueCardComponentEvolveBond_1.SurvivorsRogueCardComponentEvolveBond, i, i ? e : void 0)
+        await this.RefreshComponent(SurvivorsRogueCardComponentEvolveBond_1.SurvivorsRogueCardComponentEvolveBond, t, t ? e : void 0)
     }
-    async RefreshCost(e, i, t)
+    async RefreshCost(e, t, i)
     {
-        await this.RefreshComponent(SurvivorsRogueCardComponentCost_1.SurvivorsRogueCardCostItem, i, e, t)
+        await this.RefreshComponent(SurvivorsRogueCardComponentCost_1.SurvivorsRogueCardCostItem, t, e, i)
     }
     GetTextureIconItem()
     {
@@ -296,11 +313,11 @@ this.ahh]]
     {
         this.iui = e
     }
-    SetSelected(e; i = !1; t = !1)
+    SetSelected(e; t = !1; i = !1)
     {
         var s = this.GetCardToggle();
         e = e ? 1 : 0;
-        t ? s.SetToggleStateForce(e, i) : s.SetToggleState(e, i)
+        i ? s.SetToggleStateForce(e, t) : s.SetToggleState(e, t)
     }
     SetToggleInteractive(e)
     {
@@ -315,5 +332,6 @@ this.ahh]]
         return this.Data?.WeaponBondInfo ?? !1
     }
 }
+__decorate([Macro_1.MethodPruner], SurvivorsRogueCardBase.prototype, "SetDebugText", null);
 exports.SurvivorsRogueCardBase = SurvivorsRogueCardBase;
 //# sourceMappingURL=SurvivorsRogueCardBase.js.map

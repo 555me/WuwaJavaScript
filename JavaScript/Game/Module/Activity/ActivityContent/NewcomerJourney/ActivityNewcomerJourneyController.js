@@ -48,7 +48,7 @@ class ActivityNewcomerJourneyController extends ActivityControllerBase_1.Activit
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(27178; this.kF0)
+        Net_1.Net.Register(23781; this.kF0)
     }
     TryGetSignInActivityData()
     {
@@ -88,7 +88,7 @@ class ActivityNewcomerJourneyController extends ActivityControllerBase_1.Activit
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(27178)
+        Net_1.Net.UnRegister(23781)
     }
     OnOpenView(e)
     {}
@@ -116,18 +116,18 @@ class ActivityNewcomerJourneyController extends ActivityControllerBase_1.Activit
     {
         var r = Protocol_1.Aki.Protocol.FP0.create();
         r.w6n = e;
-        r.B6n = t, Net_1.Net.Call(29376, r; e =>
+        r.B6n = t, Net_1.Net.Call(24686, r; e =>
         {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 15720)
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19690)
         })
     }
     static GetChapterReward(e, t)
     {
         var r = Protocol_1.Aki.Protocol.VP0.create();
         r.w6n = e;
-        r.g4c = t, Net_1.Net.Call(16662, r; e =>
+        r.g4c = t, Net_1.Net.Call(23786, r; e =>
         {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19337)
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28215)
         })
     }
     static GetSelectRole(e, t, r)
@@ -135,9 +135,9 @@ class ActivityNewcomerJourneyController extends ActivityControllerBase_1.Activit
         var o = Protocol_1.Aki.Protocol.jP0.create();
         o.w6n = e;
         o.g4c = t;
-        o.Q6n = r, Net_1.Net.Call(16825, o; e =>
+        o.Q6n = r, Net_1.Net.Call(20766, o; e =>
         {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 17073)
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 15922)
         })
     }
 }(exports.ActivityNewcomerJourneyController = ActivityNewcomerJourneyController).LOe = 0;

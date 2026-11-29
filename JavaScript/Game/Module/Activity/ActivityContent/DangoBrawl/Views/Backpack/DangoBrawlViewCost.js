@@ -16,15 +16,15 @@ class DangoBrawlViewCost extends UiPanelBase_1.UiPanelBase
         this.Mne = DangoBrawlDefine_1.DangoBrawlConst.UnvalidId;
         this.l4i = DangoBrawlDefine_1.EDangoBrawlItemType.Bag
     }
-    get bYS()
+    get U_M()
     {
         return this.GetText(1)
     }
-    get DYS()
+    get B_M()
     {
         return this.GetSprite(0)
     }
-    get AYS()
+    get x_M()
     {
         return this.GetSprite(2)
     }
@@ -44,14 +44,14 @@ class DangoBrawlViewCost extends UiPanelBase_1.UiPanelBase
     }
     RefreshOverLimitView(e)
     {
-        this.bYS?.SetFontOutlineColor(UE.Color.FromHex(e ? "#822631" : "#155F8E"));
-        this.DYS?.SetUIActive(!e);
-        this.AYS?.SetUIActive(e)
+        this.U_M?.SetFontOutlineColor(UE.Color.FromHex(e ? "#822631" : "#155F8E"));
+        this.B_M?.SetUIActive(!e);
+        this.x_M?.SetUIActive(e)
     }
     ykv()
     {
         var e = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetDangoBrawlItemById(this.Mne);
-        void 0 !== e && this.bYS?.SetText(e.Cost.toString())
+        void 0 !== e && this.U_M?.SetText(e.Cost.toString())
     }
 }
 exports.DangoBrawlViewCost = DangoBrawlViewCost;

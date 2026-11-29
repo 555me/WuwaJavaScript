@@ -31,13 +31,13 @@ let SceneItemElementalCoreFoundationComponent = class SceneItemElementalCoreFoun
         this.KWy = void 0;
         this.nIy = void 0;
         this.tjy = 0;
-        this.hqS = 0
+        this.F$S = 0
     }
     OnInitData(e)
     {
         var t = this.Entity?.GetComponent(0);
         n = t?.GetPbEntityInitData();
-        return !!n && ((n = (0, IComponent_1.getComponent)(n.ComponentsData, "ElementalBoxFoundationComponent")) && (this.nIy = n.ElementalType; this.tjy = n.MaxCarryRange; this.hqS = n.LoopTeleportMappingFoundationId ?? 0; n = t.ComponentDataMap.get("zjy")?.zjy?.g5y; this.KWy = ElementalCasketHelper_1.ElementalCasketHelper.CreateElementalCoreData(t.GetPbDataId(), n)), !0)
+        return !!n && ((n = (0, IComponent_1.getComponent)(n.ComponentsData, "ElementalBoxFoundationComponent")) && (this.nIy = n.ElementalType; this.tjy = n.MaxCarryRange; this.F$S = n.LoopTeleportMappingFoundationId ?? 0; n = t.ComponentDataMap.get("zjy")?.zjy?.g5y; this.KWy = ElementalCasketHelper_1.ElementalCasketHelper.CreateElementalCoreData(t.GetPbDataId(), n)), !0)
     }
     OnActivate()
     {
@@ -45,7 +45,7 @@ let SceneItemElementalCoreFoundationComponent = class SceneItemElementalCoreFoun
     }
     GetCoreTransform()
     {
-        var e = (this.Entity.GetComponent(224)?.GetInteractionMainActor())?.GetActorByKey(CORE_BOX_NODE_KEY);
+        var e = (this.Entity.GetComponent(226)?.GetInteractionMainActor())?.GetActorByKey(CORE_BOX_NODE_KEY);
         return e?.IsValid() || (e = this.Entity.GetComponent(1)?.Owner)?.IsValid() ? e.D_GetTransform() : void 0
     }
     OnServerCoreChanged(e)
@@ -80,7 +80,7 @@ let SceneItemElementalCoreFoundationComponent = class SceneItemElementalCoreFoun
     }
     GetMappingFoundationPbDataId()
     {
-        return this.hqS
+        return this.F$S
     }
     IsOperating()
     {
@@ -96,15 +96,15 @@ let SceneItemElementalCoreFoundationComponent = class SceneItemElementalCoreFoun
     }
     XWy()
     {
-        var e = this.Entity.GetComponent(227);
+        var e = this.Entity.GetComponent(229);
         e && !e.HasTag(hiddenCoreTagId) && e.AddTag(hiddenCoreTagId)
     }
     QWy()
     {
-        var e = this.Entity.GetComponent(227);
+        var e = this.Entity.GetComponent(229);
         e && e.RemoveTag(hiddenCoreTagId)
     }
 };
-SceneItemElementalCoreFoundationComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(391)], SceneItemElementalCoreFoundationComponent);
+SceneItemElementalCoreFoundationComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(394)], SceneItemElementalCoreFoundationComponent);
 exports.SceneItemElementalCoreFoundationComponent = SceneItemElementalCoreFoundationComponent;
 //# sourceMappingURL=SceneItemElementalCoreFoundationComponent.js.map

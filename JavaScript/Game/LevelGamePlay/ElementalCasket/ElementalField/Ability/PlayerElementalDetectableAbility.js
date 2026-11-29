@@ -17,7 +17,7 @@ class PlayerElementalDetectableAbility extends LevelEntityAbilityBase_1.LevelEnt
     }
     OnAddAbility(e)
     {
-        return void 0 !== e.GetComponent(383)
+        return void 0 !== e.GetComponent(385)
     }
     ShouldActivate(e)
     {
@@ -25,7 +25,7 @@ class PlayerElementalDetectableAbility extends LevelEntityAbilityBase_1.LevelEnt
     }
     OnActivated(e)
     {
-        var t = e.GetComponent(383).DetectableShapeComp;
+        var t = e.GetComponent(385).DetectableShapeComp;
         t?.IsValid() && ControllerHolder_1.ControllerHolder.ElementalCasketController.RegisterDetectable(e.Id, [t])
     }
     OnDeactivated(e)
@@ -40,7 +40,7 @@ class PlayerElementalDetectableAbility extends LevelEntityAbilityBase_1.LevelEnt
             var r = l.Entity.GetComponent(3)?.Actor?.CapsuleComponent;
             if (r?.IsValid())
             {
-                var i = t.GetComponent(383);
+                var i = t.GetComponent(385);
                 let e = i.DetectableShapeComp;
                 if (!e?.IsValid())
                 {

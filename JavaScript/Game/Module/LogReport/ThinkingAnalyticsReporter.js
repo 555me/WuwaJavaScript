@@ -20,7 +20,7 @@ class RealThinkingAnalyticsReporter
 {
     static Init()
     {
-        ThinkDataLaunchReporter_1.ENABLE_THINKING_ANALYTICS && (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnGetPlayerBasicInfo, RealThinkingAnalyticsReporter.Wvi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.LogOut, RealThinkingAnalyticsReporter.Kvi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSetLoginServerId, RealThinkingAnalyticsReporter.IhS))
+        ThinkDataLaunchReporter_1.ENABLE_THINKING_ANALYTICS && (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnGetPlayerBasicInfo, RealThinkingAnalyticsReporter.Wvi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.LogOut, RealThinkingAnalyticsReporter.Kvi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSetLoginServerId, RealThinkingAnalyticsReporter.q_S))
     }
     static Report(e, r)
     {
@@ -36,7 +36,7 @@ RealThinkingAnalyticsReporter.Kvi = () =>
 {
     UE.ThinkingAnalytics.Logout()
 };
-RealThinkingAnalyticsReporter.IhS = () =>
+RealThinkingAnalyticsReporter.q_S = () =>
 {
     if (ControllerHolder_1.ControllerHolder.KuroSdkController.GetIfGlobalSdk() && !BaseConfigController_1.BaseConfigController.GetIosAuditFirstDownloadTipWithSkip())
     {
@@ -65,7 +65,7 @@ class RealKRAnalyticsReporter
 {
     static Init()
     {
-        ThinkDataLaunchReporter_1.ENABLE_KD_ANALYTICS && (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnGetPlayerBasicInfo, RealKRAnalyticsReporter.Wvi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.LogOut, RealKRAnalyticsReporter.Kvi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSetLoginServerId, RealKRAnalyticsReporter.IhS))
+        ThinkDataLaunchReporter_1.ENABLE_KD_ANALYTICS && (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnGetPlayerBasicInfo, RealKRAnalyticsReporter.Wvi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.LogOut, RealKRAnalyticsReporter.Kvi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSetLoginServerId, RealKRAnalyticsReporter.q_S))
     }
     static Report(e, r)
     {
@@ -81,7 +81,7 @@ RealKRAnalyticsReporter.Kvi = () =>
 {
     UE.KuroAnalytics.Logout()
 };
-RealKRAnalyticsReporter.IhS = () =>
+RealKRAnalyticsReporter.q_S = () =>
 {
     if (ControllerHolder_1.ControllerHolder.KuroSdkController.GetIfGlobalSdk() && !BaseConfigController_1.BaseConfigController.GetIosAuditFirstDownloadTipWithSkip())
     {

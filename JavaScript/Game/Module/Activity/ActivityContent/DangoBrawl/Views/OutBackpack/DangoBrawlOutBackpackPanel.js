@@ -26,31 +26,31 @@ class DangoBrawlOutBackpackPanel extends UiPanelBase_1.UiPanelBase
         super(...arguments);
         this.mTv = [];
         this.gTv = [];
-        this.lJS = new Stack_1.Stack;
-        this._JS = new Stack_1.Stack;
-        this.uJS = new Map;
-        this.BIM = new DangoBrawlOutBackpackFocusMap_1.DangoBrawlOutBackpackFocusMap;
+        this.ccM = new Stack_1.Stack;
+        this.dcM = new Stack_1.Stack;
+        this.mcM = new Map;
+        this.qOM = new DangoBrawlOutBackpackFocusMap_1.DangoBrawlOutBackpackFocusMap;
         this.zry = new Vector2D_1.Vector2D;
         this.Jry = new Vector2D_1.Vector2D;
         this.dB = 0;
-        this.dJS = 0;
-        this.cJS = 0;
-        this.UeM = 0;
-        this.BeM = DangoBrawlDefine_1.EDangoBrawlOutIconScale.None;
-        this._OM = !1;
+        this.fcM = 0;
+        this.gcM = 0;
+        this.kmM = 0;
+        this.GmM = DangoBrawlDefine_1.EDangoBrawlOutIconScale.None;
+        this.yXM = !1;
         this.Xpt = void 0;
         this.qGe = [];
-        this.KKM = new DangoBrawlOutBackpackTouchInput_1.DangoBrawlOutBackpackTouchInput;
+        this.aCE = new DangoBrawlOutBackpackTouchInput_1.DangoBrawlOutBackpackTouchInput;
         this.OnItemClick = void 0;
         this.OnItemDeselect = void 0;
-        this.xeM = t =>
+        this.OmM = t =>
         {
-            void 0 !== t.MyItemData && (this.Xpt === t ? (this.ClearItemSelected(); this.OnItemDeselect?.()) : this.GIM(t))
+            void 0 !== t.MyItemData && (this.Xpt === t ? (this.ClearItemSelected(); this.OnItemDeselect?.()) : this.VOM(t))
         };
-        this.xIM = () =>
+        this.FOM = () =>
         {
             var t;
-            this.IsUiActiveInHierarchy() && void 0 !== (t = this.BIM.TryFindFocusItem())?.MyItemData && this.GIM(t)
+            this.IsUiActiveInHierarchy() && void 0 !== (t = this.qOM.TryFindFocusItem())?.MyItemData && this.VOM(t)
         }
     }
     OnRegisterComponent()
@@ -59,7 +59,7 @@ class DangoBrawlOutBackpackPanel extends UiPanelBase_1.UiPanelBase
     }
     OnStart()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangobrawlOpenItemTipsHotkeyNotify; this.xIM);
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangobrawlOpenItemTipsHotkeyNotify; this.FOM);
         this.GetItem(1)?.SetUIActive(!1);
         this.GetItem(2)?.SetUIActive(!1);
         var t = this.GetItem(3);
@@ -68,12 +68,12 @@ class DangoBrawlOutBackpackPanel extends UiPanelBase_1.UiPanelBase
     }
     OnBeforeDestroy()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangobrawlOpenItemTipsHotkeyNotify; this.xIM);
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangobrawlOpenItemTipsHotkeyNotify; this.FOM);
         this.ClearItemSelected();
-        this.CJS();
-        this.pJS(this.lJS);
-        this.pJS(this._JS);
-        this.uJS.clear()
+        this.ycM();
+        this.ScM(this.ccM);
+        this.ScM(this.dcM);
+        this.mcM.clear()
     }
     SetGridSize(t)
     {
@@ -85,27 +85,27 @@ class DangoBrawlOutBackpackPanel extends UiPanelBase_1.UiPanelBase
     }
     SetIconScale(t)
     {
-        this.BeM = t
+        this.GmM = t
     }
     SetEnableWeaponQualityFx(t)
     {
-        this._OM = t
+        this.yXM = t
     }
     GetTotalPrice()
     {
-        return this.dJS
+        return this.fcM
     }
     GetTotalCost()
     {
-        return this.cJS
+        return this.gcM
     }
     SetMaxWeight(t)
     {
-        this.UeM = t
+        this.kmM = t
     }
     GetMaxWeight()
     {
-        return this.UeM
+        return this.kmM
     }
     ClearSelection()
     {
@@ -118,15 +118,15 @@ class DangoBrawlOutBackpackPanel extends UiPanelBase_1.UiPanelBase
     }
     async RefreshByWobblePlateId(t)
     {
-        await this.Refresh(this.vJS(t))
+        await this.Refresh(this.McM(t))
     }
     async RefreshByBagpackData(t)
     {
-        await this.Refresh(this.keM(t))
+        await this.Refresh(this.qmM(t))
     }
     async Refresh(t)
     {
-        if (this.ClearItemSelected(); this.CJS(); this.GetItem(2)?.SetUIActive(!1); this.GetItem(1)?.SetUIActive(!1); this.GeM(t); this.OeM(t); this.qGe.length = 0; this.qGe.push(...t), 0 !== t.length)
+        if (this.ClearItemSelected(); this.ycM(); this.GetItem(2)?.SetUIActive(!1); this.GetItem(1)?.SetUIActive(!1); this.FmM(t); this.NmM(t); this.qGe.length = 0; this.qGe.push(...t), 0 !== t.length)
         {
             var a = [];
             i = [];
@@ -134,10 +134,10 @@ class DangoBrawlOutBackpackPanel extends UiPanelBase_1.UiPanelBase
             var e = [];
             for (const s of a) e.push(this.ETv(s));
             for (const n of i) e.push(this.ITv(n));
-            0 < e.length && await Promise.all(e), DangoBrawlOutBackpackPanel.OIM(this.mTv), DangoBrawlOutBackpackPanel.OIM(this.gTv)
+            0 < e.length && await Promise.all(e), DangoBrawlOutBackpackPanel.HOM(this.mTv), DangoBrawlOutBackpackPanel.HOM(this.gTv)
         }
     }
-    static OIM(t)
+    static HOM(t)
     {
         let a = void 0;
         i = Number.MAX_SAFE_INTEGER;
@@ -150,35 +150,35 @@ class DangoBrawlOutBackpackPanel extends UiPanelBase_1.UiPanelBase
         }
         a?.GetRootItem()?.SetHierarchyIndex(0)
     }
-    GeM(t)
+    FmM(t)
     {
-        this.dJS = 0;
-        this.cJS = 0;
+        this.fcM = 0;
+        this.gcM = 0;
         for (const i of t)
         {
             var a;
-            i.MyConfigId <= 0 || void 0 !== (a = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetDangoBrawlItemById(i.MyConfigId)) && (this.dJS += a.Price; this.cJS += a.Cost)
+            i.MyConfigId <= 0 || void 0 !== (a = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetDangoBrawlItemById(i.MyConfigId)) && (this.fcM += a.Price; this.gcM += a.Cost)
         }
     }
-    OeM(t)
+    NmM(t)
     {
-        if (this.uJS.clear(); this.BeM !== DangoBrawlDefine_1.EDangoBrawlOutIconScale.None)
+        if (this.mcM.clear(); this.GmM !== DangoBrawlDefine_1.EDangoBrawlOutIconScale.None)
             for (const i of t)
             {
                 var a;
-                i.MyConfigId <= 0 || this.uJS.has(i.MyConfigId) || void 0 !== (a = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetDangoBrawlItemById(i.MyConfigId)) && this.uJS.set(i.MyConfigId; this.qeM(a; this.BeM))
+                i.MyConfigId <= 0 || this.mcM.has(i.MyConfigId) || void 0 !== (a = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetDangoBrawlItemById(i.MyConfigId)) && this.mcM.set(i.MyConfigId; this.VmM(a; this.GmM))
             }
     }
-    qeM(t, a)
+    VmM(t, a)
     {
         return (a = a) === DangoBrawlDefine_1.EDangoBrawlOutIconScale.Backpack ? t.IconBackpackScale : a === DangoBrawlDefine_1.EDangoBrawlOutIconScale.Shop ? t.IconShopScale : a === DangoBrawlDefine_1.EDangoBrawlOutIconScale.Occupation ? t.IconOccupationScale : a === DangoBrawlDefine_1.EDangoBrawlOutIconScale.Role ? t.IconRoleScale : a === DangoBrawlDefine_1.EDangoBrawlOutIconScale.Battle ? t.IconBattleScale : a === DangoBrawlDefine_1.EDangoBrawlOutIconScale.RoleDetail ? t.IconRoleDetailScale : 1
     }
-    EJS(t, a)
+    RcM(t, a)
     {
-        a = this.uJS.get(a) ?? 1;
+        a = this.mcM.get(a) ?? 1;
         t.ApplyIconScale(a)
     }
-    vJS(t)
+    McM(t)
     {
         t = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetLevelConfig(t);
         if (void 0 === t?.ItemList) return [];
@@ -204,7 +204,7 @@ class DangoBrawlOutBackpackPanel extends UiPanelBase_1.UiPanelBase
         }
         return a
     }
-    keM(t)
+    qmM(t)
     {
         if (void 0 === t) return [];
         var a = [];
@@ -217,17 +217,17 @@ class DangoBrawlOutBackpackPanel extends UiPanelBase_1.UiPanelBase
     }
     async ETv(t)
     {
-        var a = await this.MJS();
-        void 0 !== a && (a.BindExData(t; this.dB; this.zry), a.BindTouchInput(this.KKM); a.OnClickItem = this.xeM; this.EJS(a, t.MyConfigId); this.mTv.push(a); this.BIM.Bind(a); a.SetItemActive(!0), a.RefreshView())
+        var a = await this.TcM();
+        void 0 !== a && (a.BindExData(t; this.dB; this.zry), a.BindTouchInput(this.aCE); a.OnClickItem = this.OmM; this.RcM(a, t.MyConfigId); this.mTv.push(a); this.qOM.Bind(a); a.SetItemActive(!0), a.RefreshView())
     }
     async ITv(t)
     {
-        var a = await this.IJS();
-        void 0 !== a && (a.BindExData(t; this.dB; this.Jry), a.BindTouchInput(this.KKM); a.OnClickItem = this.xeM; this.EJS(a, t.MyConfigId); this.gTv.push(a); this.BIM.Bind(a); a.SetItemActive(!0), a.RefreshView(); this._OM) && a.RefreshWeaponQualityFx()
+        var a = await this.wcM();
+        void 0 !== a && (a.BindExData(t; this.dB; this.Jry), a.BindTouchInput(this.aCE); a.OnClickItem = this.OmM; this.RcM(a, t.MyConfigId); this.gTv.push(a); this.qOM.Bind(a); a.SetItemActive(!0), a.RefreshView(); this.yXM) && a.RefreshWeaponQualityFx()
     }
-    async MJS()
+    async TcM()
     {
-        if (!this.lJS.Empty) return this.lJS.Pop();
+        if (!this.ccM.Empty) return this.ccM.Pop();
         var t = this.GetItem(2);
         a = this.GetItem(3);
         if (void 0 !== t && void 0 !== a)
@@ -236,9 +236,9 @@ class DangoBrawlOutBackpackPanel extends UiPanelBase_1.UiPanelBase
             if (void 0 !== t) return t.SetUIActive(!0), await (a = new DangoBrawlOutBackpackBag_1.DangoBrawlOutBackpackBag).CreateThenShowByActorAsync(t.GetOwner()), a
         }
     }
-    async IJS()
+    async wcM()
     {
-        if (!this._JS.Empty) return this._JS.Pop();
+        if (!this.dcM.Empty) return this.dcM.Pop();
         var t = this.GetItem(1);
         a = this.GetItem(4);
         if (void 0 !== t && void 0 !== a)
@@ -247,25 +247,25 @@ class DangoBrawlOutBackpackPanel extends UiPanelBase_1.UiPanelBase
             if (void 0 !== t) return t.SetUIActive(!0), await (a = new DangoBrawlOutBackpackBagItem_1.DangoBrawlOutBackpackBagItem).CreateThenShowByActorAsync(t.GetOwner()), a
         }
     }
-    GIM(t)
+    VOM(t)
     {
         this.Xpt !== t && (this.ClearItemSelected(), (this.Xpt = t) instanceof DangoBrawlOutBackpackBagItem_1.DangoBrawlOutBackpackBagItem ? t.SetSelected(!0; this.qGe) : t.SetSelected(!0));
         this.OnItemClick?.(t)
     }
-    CJS()
+    ycM()
     {
         this.Xpt = void 0;
-        this.BIM.Clear();
-        this.KKM.Reset();
+        this.qOM.Clear();
+        this.aCE.Reset();
         for (const t of this.mTv) t.OnClickItem = void 0, t.ResetOnInit();
-        this.lJS.Push(t);
+        this.ccM.Push(t);
         for (const a of this.gTv) a.OnClickItem = void 0, a.ResetOnInit();
-        this._JS.Push(a);
+        this.dcM.Push(a);
         this.mTv.splice(0);
         this.gTv.splice(0);
         this.qGe.length = 0
     }
-    pJS(t)
+    ScM(t)
     {
         for (; !t.Empty;) t.Pop().Destroy()
     }

@@ -68,11 +68,11 @@ class MotorFightController extends ActivityControllerBase_1.ActivityControllerBa
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(26610; this.fcg), Net_1.Net.Register(22316; this.gcg), Net_1.Net.Register(19840; this.Ccg), Net_1.Net.Register(28108; this.pcg), Net_1.Net.Register(21599; this.vcg), Net_1.Net.Register(15356; this.bCg)
+        Net_1.Net.Register(21060; this.fcg), Net_1.Net.Register(24300; this.gcg), Net_1.Net.Register(16412; this.Ccg), Net_1.Net.Register(27688; this.pcg), Net_1.Net.Register(20555; this.vcg), Net_1.Net.Register(17223; this.bCg)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(26610), Net_1.Net.UnRegister(22316), Net_1.Net.UnRegister(19840), Net_1.Net.UnRegister(28108), Net_1.Net.UnRegister(21599), Net_1.Net.UnRegister(15356)
+        Net_1.Net.UnRegister(21060), Net_1.Net.UnRegister(24300), Net_1.Net.UnRegister(16412), Net_1.Net.UnRegister(27688), Net_1.Net.UnRegister(20555), Net_1.Net.UnRegister(17223)
     }
     OnAddEvents()
     {
@@ -118,46 +118,46 @@ class MotorFightController extends ActivityControllerBase_1.ActivityControllerBa
     RequestUnlockTalentNode(t, o)
     {
         var e = new Protocol_1.Aki.Protocol.jUf;
-        e.P4d = t, Net_1.Net.Call(28481, e; e =>
+        e.P4d = t, Net_1.Net.Call(16802, e; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24183) : (this.GetMotorFightActivityData()?.UpdateMotorFightTalentData(t), o()))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27960) : (this.GetMotorFightActivityData()?.UpdateMotorFightTalentData(t), o()))
         })
     }
     RequestTaskReward(t)
     {
         var e = new Protocol_1.Aki.Protocol.WUf;
-        e.B6n = t, Net_1.Net.Call(27302, e; e =>
+        e.B6n = t, Net_1.Net.Call(25020, e; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18713) : this.GetMotorFightActivityData()?.GetTaskReward(t))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21780) : this.GetMotorFightActivityData()?.GetTaskReward(t))
         })
     }
     async RequestRankDataList()
     {
         var e = new Protocol_1.Aki.Protocol.KUf;
-        e = (e.w6n = this.GetMotorFightActivityData().Id, await Net_1.Net.CallAsync(22743, e));
-        e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_MotorFightRankListCd && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22100) : this.GetMotorFightActivityData().UpdateFriendsRankList(e.mxf))
+        e = (e.w6n = this.GetMotorFightActivityData().Id, await Net_1.Net.CallAsync(18632, e));
+        e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_MotorFightRankListCd && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20633) : this.GetMotorFightActivityData().UpdateFriendsRankList(e.mxf))
     }
     async RequestMyRankData()
     {
         var e = new Protocol_1.Aki.Protocol.KFg;
-        e = (e.w6n = this.GetMotorFightActivityData().Id, await Net_1.Net.CallAsync(28172, e));
-        e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18113) : this.GetMotorFightActivityData().UpdateMyRank(e.f91))
+        e = (e.w6n = this.GetMotorFightActivityData().Id, await Net_1.Net.CallAsync(29052, e));
+        e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22672) : this.GetMotorFightActivityData().UpdateMyRank(e.f91))
     }
     RequestSettlement(r, i)
     {
         var e = new Protocol_1.Aki.Protocol.ixf;
-        Net_1.Net.Call(15544, e; e =>
+        Net_1.Net.Call(28428, e; e =>
         {
             var t, o;
-            e && (e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 19184) : (i?.(); this.GetMotorFightActivityData().SetLastSavedLevelData(void 0), r && (t = e.j7n.bgg.gG_; o = e.j7n.bgg.Yma; 2 === this.GetMotorFightActivityData().GetLevelDataById(t)?.Type && 0 === o ? this.LeaveInstanceDungeon() : (e.ulu ? UiManager_1.UiManager.OpenView("MotorFightSuccessView", e.j7n) : UiManager_1.UiManager.OpenView("MotorFightFailView"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MotorArrowGameOver)))))
+            e && (e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 29062) : (i?.(); this.GetMotorFightActivityData().SetLastSavedLevelData(void 0), r && (t = e.j7n.bgg.gG_; o = e.j7n.bgg.Yma; 2 === this.GetMotorFightActivityData().GetLevelDataById(t)?.Type && 0 === o ? this.LeaveInstanceDungeon() : (e.ulu ? UiManager_1.UiManager.OpenView("MotorFightSuccessView", e.j7n) : UiManager_1.UiManager.OpenView("MotorFightFailView"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MotorArrowGameOver)))))
         })
     }
     async RequestLastSavedLevelData()
     {
         var e;
         t = new Protocol_1.Aki.Protocol.oxf;
-        t = await Net_1.Net.CallAsync(16858, t);
-        t && (t.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.G9n, 19578) : (e = this.GetMotorFightActivityData(), t.Tgg ? e?.SetLastSavedLevelData(t.fxf) : e?.SetLastSavedLevelData(void 0)))
+        t = await Net_1.Net.CallAsync(26639, t);
+        t && (t.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.G9n, 23293) : (e = this.GetMotorFightActivityData(), t.Tgg ? e?.SetLastSavedLevelData(t.fxf) : e?.SetLastSavedLevelData(void 0)))
     }
     EnterMotorFightDungeonDirectly(e, t; o = !1)
     {

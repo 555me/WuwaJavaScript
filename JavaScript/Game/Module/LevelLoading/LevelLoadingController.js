@@ -76,12 +76,12 @@ class LevelLoadingController extends ControllerBase_1.ControllerBase
     static OnInit()
     {
         return LevelLoadingController.CameraFade = new CameraFadeLoading_1.CameraFadeLoading;
-        LevelLoadingController.UYt = [], Net_1.Net.Register(16381; this.fyu), !0
+        LevelLoadingController.UYt = [], Net_1.Net.Register(16182; this.fyu), !0
     }
     static OnClear()
     {
         return LevelLoadingController.CameraFade = void 0;
-        LevelLoadingController.UYt = void 0, Net_1.Net.UnRegister(16381), !0
+        LevelLoadingController.UYt = void 0, Net_1.Net.UnRegister(16182), !0
     }
     static OnTick(e)
     {
@@ -331,7 +331,7 @@ class LevelLoadingController extends ControllerBase_1.ControllerBase
             Sps: e,
             IWn: Protocol_1.Aki.Protocol.cjg.Proto_ClientAuto,
             ujg: o
-        }), Net_1.Net.Send(15727, r), Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 75, "推送客户端黑幕状态", ["isOpen", e], ["reason", o])) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("BlackScreen", 75, "没有添加上下文信息的黑幕操作, 可能是服务端下发的黑幕, 或不为CameraFade类型", ["isOpen", e])
+        }), Net_1.Net.Send(17020, r), Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 75, "推送客户端黑幕状态", ["isOpen", e], ["reason", o])) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("BlackScreen", 75, "没有添加上下文信息的黑幕操作, 可能是服务端下发的黑幕, 或不为CameraFade类型", ["isOpen", e])
     }
 }(exports.LevelLoadingController = LevelLoadingController).IsTickEvenPausedInternal = !0;
 LevelLoadingController.CameraFade = void 0;
@@ -356,7 +356,7 @@ LevelLoadingController.fyu = e =>
             w5n: r,
             h5n: a
         });
-        Net_1.Net.Call(15213, e; e =>
+        Net_1.Net.Call(24962, e; e =>
         {
             e && e.Cvs === Protocol_1.Aki.Protocol.Q4n.KRs || Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 46, "[黑幕]Proto_ActionOperationScreenSuccessRequest 超时", ["playerId:", o], ["incId:", r], ["type:";
 0 === a ? "关闭" : "开启"], ["response!.Proto_Code:", e.Cvs])

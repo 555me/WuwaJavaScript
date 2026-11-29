@@ -87,18 +87,18 @@ class FilterSettingController extends UiControllerBase_1.UiControllerBase
         };
         n.OnResetClick = () =>
         {
-            var e = this.NdM(n);
-            t = this.VdM(n);
-            i = this.HdM(n);
+            var e = this.KwM(n);
+            t = this.QwM(n);
+            i = this.XwM(n);
             (e || t || i) && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("GlobalFilterFeatureResetTips")
         };
         n.OnResetAllSeniorParamClick = () =>
         {
-            this.HdM(n)
+            this.XwM(n)
         };
         n.OnResetPointClick = () =>
         {
-            this.NdM(n)
+            this.KwM(n)
         };
         n.OnResetSingleParamClick = e =>
         {
@@ -200,19 +200,19 @@ this.Wgu]) || void 0 === n.HorizontalReal || n.IsHideByClick || n.IsOtherViewOpe
             n.IsFilterChanged = !0
         }, n
     }
-    static NdM(e)
+    static KwM(e)
     {
         var t = ModelManager_1.ModelManager.MenuModel.FilterSettingIdCache;
         i = ModelManager_1.ModelManager.MenuModel.FilterSettingValuesCache.get(t);
         return !!i && (i[0] = this.GetFilterDefaultValue(t, 0), i[1] = this.GetFilterDefaultValue(t, 1); e.HorizontalNormalized = i[0]; e.VerticalNormalized = i[1]; this.pmu(e, t, i[0], i[1], i[2]); e.IsFilterChanged = !0)
     }
-    static VdM(e)
+    static QwM(e)
     {
         var t = ModelManager_1.ModelManager.MenuModel.FilterSettingIdCache;
         i = ModelManager_1.ModelManager.MenuModel.FilterSettingValuesCache.get(t);
         return !!i && (i[2] = this.GetFilterDefaultValue(t, 2); e.IntensityNormalized = i[2]; this.pmu(e, t, i[0], i[1], i[2]); e.IsFilterChanged = !0)
     }
-    static HdM(e)
+    static XwM(e)
     {
         var t = ModelManager_1.ModelManager.MenuModel.FilterSettingIdCache;
         i = ModelManager_1.ModelManager.MenuModel.FilterSettingValuesCache.get(t);

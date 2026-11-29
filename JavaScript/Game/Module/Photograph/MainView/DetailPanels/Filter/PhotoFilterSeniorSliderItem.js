@@ -23,7 +23,7 @@ class PhotoFilterSeniorSliderItem extends GridProxyAbstract_1.GridProxyAbstract
         this.$tu = t =>
         {
             var i;
-            this.ParentViewModel?.IsPropertyDirty(FilterSettingViewModel_1.FilterSettingViewModel.Flags.IsSeniorParamRefresh) || (i = (t = MathUtils_1.MathUtils.RangeClamp(t, 0, 1; this.DNd.RangeMin; this.DNd.RangeMax)) / this.DNd.Ratio; this.ParentViewModel?.OnSeniorSliderChanged?.(this.DNd.ParamIndex, i); this.GetText(0).SetText("" + Math.round(t) + this.DNd.Unit); this.PfM(); this.OnParamValueChanged?.())
+            this.ParentViewModel?.IsPropertyDirty(FilterSettingViewModel_1.FilterSettingViewModel.Flags.IsSeniorParamRefresh) || (i = (t = MathUtils_1.MathUtils.RangeClamp(t, 0, 1; this.DNd.RangeMin; this.DNd.RangeMax)) / this.DNd.Ratio; this.ParentViewModel?.OnSeniorSliderChanged?.(this.DNd.ParamIndex, i); this.GetText(0).SetText("" + Math.round(t) + this.DNd.Unit); this.xbM(); this.OnParamValueChanged?.())
         };
         this.jtu = () =>
         {
@@ -60,9 +60,9 @@ this.jtu]]
         t = ModelManager_1.ModelManager.MenuModel.FilterSettingValuesCache.get(t);
         t ? (t = t[this.DNd.ParamIndex]; t = Math.round(t * this.DNd.Ratio); this.GetText(0).SetText("" + t + this.DNd.Unit); t = MathUtils_1.MathUtils.RangeClamp(t; this.DNd.RangeMin; this.DNd.RangeMax, 0, 1); this.GetSlider(1)?.SetValue(t, !1)) : Log_1.Log.CheckError() && Log_1.Log.Error("GameSettings", 72, "全局滤镜高级参数未找到默认值", ["param";
 this.DNd.ParamIndex]);
-        this.PfM()
+        this.xbM()
     }
-    PfM()
+    xbM()
     {
         this.GetButton(8)?.SetSelfInteractive(FilterSettingController_1.FilterSettingController.IsFilterParamChanged(this.DNd.ParamIndex))
     }

@@ -36,7 +36,7 @@ class SunSpiritController extends ControllerBase_1.ControllerBase
     }
     static OnInit()
     {
-        return Net_1.Net.Register(15581; this.Xnm), Net_1.Net.Register(27484; this.Ynm), Net_1.Net.Register(28796; this.znm), Net_1.Net.Register(15928; this.Jnm), Info_1.Info.IsBuildDevelopmentOrDebug && ModelManager_1.ModelManager.SundryModel?.ChangeModuleDebugLevel(DEBUG_KEY, 1), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.WorldDone; this.nye) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone; this.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBattleStateChanged; this.Zpe), !0
+        return Net_1.Net.Register(29895; this.Xnm), Net_1.Net.Register(25288; this.Ynm), Net_1.Net.Register(24465; this.znm), Net_1.Net.Register(17365; this.Jnm), Info_1.Info.IsBuildDevelopmentOrDebug && ModelManager_1.ModelManager.SundryModel?.ChangeModuleDebugLevel(DEBUG_KEY, 1), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.WorldDone; this.nye) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone; this.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBattleStateChanged; this.Zpe), !0
     }
     static SQm()
     {
@@ -93,7 +93,7 @@ class SunSpiritController extends ControllerBase_1.ControllerBase
     }
     static OnClear()
     {
-        Net_1.Net.UnRegister(15581), Net_1.Net.UnRegister(27484), Net_1.Net.UnRegister(28796), Net_1.Net.UnRegister(15928);
+        Net_1.Net.UnRegister(29895), Net_1.Net.UnRegister(25288), Net_1.Net.UnRegister(24465), Net_1.Net.UnRegister(17365);
         this.j0f();
         this.IQm.length = 0, EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.WorldDone; this.nye) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone; this.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBattleStateChanged; this.Zpe);
         for (const e of this.Cer) e.EndTask();
@@ -144,7 +144,7 @@ class SunSpiritController extends ControllerBase_1.ControllerBase
                     var t = ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(c[0]);
                     i = Vector_1.Vector.Create();
                     let r = !1;
-                    t?.Valid && (r = !!t.Entity?.GetComponent(357)?.GetSunSpiritSocketLocAndRot(0, i, void 0));
+                    t?.Valid && (r = !!t.Entity?.GetComponent(359)?.GetSunSpiritSocketLocAndRot(0, i, void 0));
                     const o = e = r && (t = Global_1.Global.BaseCharacter?.CharacterActorComponent?.ActorLocationProxy) && (i = Vector_1.Vector.Dist(i, t), 0 < (t = M.FlyFromPlayerToGearSpeedForCalc)) ? i / t : e;
                     var n = new Map;
                     a = [];
@@ -191,7 +191,7 @@ class SunSpiritController extends ControllerBase_1.ControllerBase
                     var t = ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(c[0]);
                     i = Vector_1.Vector.Create();
                     let r = !1;
-                    t?.Valid && (r = !!t.Entity?.GetComponent(357)?.GetSunSpiritSocketLocAndRot(0, i, void 0));
+                    t?.Valid && (r = !!t.Entity?.GetComponent(359)?.GetSunSpiritSocketLocAndRot(0, i, void 0));
                     const o = e = r && (t = Global_1.Global.BaseCharacter?.CharacterActorComponent?.ActorLocationProxy) && (i = Vector_1.Vector.Dist(i, t), 0 < (t = M.FlyFromGearToPlayerSpeedForCalc)) ? i / t : e;
                     var n = new Map;
                     a = [];
@@ -243,7 +243,7 @@ class SunSpiritController extends ControllerBase_1.ControllerBase
         var t = Protocol_1.Aki.Protocol.eom.create();
         t.w5n = e.w5n;
         t.c5n = e.c5n;
-        t.W5n = e.W5n, Net_1.Net.Send(22214, t)
+        t.W5n = e.W5n, Net_1.Net.Send(21716, t)
     }
     static TQm(e, t)
     {
@@ -267,7 +267,7 @@ exports.SunSpiritController = SunSpiritController, (_a = SunSpiritController).ny
     var e = ModelManager_1.ModelManager.CreatureModel?.GetPlayerId();
     if (e)
     {
-        var t = ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(e)?.GetComponent(227);
+        var t = ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(e)?.GetComponent(229);
         if (t)
         {
             for (const r of ENABLE_TAGS)

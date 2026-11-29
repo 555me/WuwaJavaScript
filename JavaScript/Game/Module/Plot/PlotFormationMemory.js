@@ -102,7 +102,7 @@ o.GetCreatureDataId()]), o)
     Restore()
     {
         var o;
-        this.Kmy ? (this.Kmy.Cancel(); this.Kmy = void 0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 7, "[编队内存优化] 剧情结束时仍在等待保留角色实体，取消等待并收幕"); this.Ymy("PlotFormationMemory.Restore.EnterWaitCancel"); ModelManager_1.ModelManager.PlotModel.FormationMemoryNeedMask = !1) : ModelManager_1.ModelManager.PlotModel.IsFormationMemoryOptimized && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 7, "[编队内存优化] Restore 开始：请求服务端编队快照"); ModelManager_1.ModelManager.PlotModel.IsFormationMemoryOptimized = !1; this.Qmy(ModelManager_1.ModelManager.PlotModel.FormationMemoryNeedMask, "PlotFormationMemory.Restore"); o = new Protocol_1.Aki.Protocol.u6v, Net_1.Net.Call(26969, o; o =>
+        this.Kmy ? (this.Kmy.Cancel(); this.Kmy = void 0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 7, "[编队内存优化] 剧情结束时仍在等待保留角色实体，取消等待并收幕"); this.Ymy("PlotFormationMemory.Restore.EnterWaitCancel"); ModelManager_1.ModelManager.PlotModel.FormationMemoryNeedMask = !1) : ModelManager_1.ModelManager.PlotModel.IsFormationMemoryOptimized && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 7, "[编队内存优化] Restore 开始：请求服务端编队快照"); ModelManager_1.ModelManager.PlotModel.IsFormationMemoryOptimized = !1; this.Qmy(ModelManager_1.ModelManager.PlotModel.FormationMemoryNeedMask, "PlotFormationMemory.Restore"); o = new Protocol_1.Aki.Protocol.u6v, Net_1.Net.Call(16481, o; o =>
         {
             this.zmy(o)
         }))

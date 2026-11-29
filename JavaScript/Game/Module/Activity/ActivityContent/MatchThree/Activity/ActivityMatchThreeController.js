@@ -24,18 +24,18 @@ class ActivityMatchThreeController extends ActivityControllerBase_1.ActivityCont
     {
         super(...arguments);
         this.ActivityId = 0;
-        this.DbM = !1;
-        this.uqM = 0;
+        this.Z5M = !1;
+        this.DYM = 0;
         this.Gto = () =>
         {
-            this.cqM(), void 0 === ControllerHolder_1.ControllerHolder.MatchThreeController.CurrentPresenter && void 0 === ControllerHolder_1.ControllerHolder.MatchThreeController.Context || ControllerHolder_1.ControllerHolder.MatchThreeController.End(!1)
+            this.AYM(), void 0 === ControllerHolder_1.ControllerHolder.MatchThreeController.CurrentPresenter && void 0 === ControllerHolder_1.ControllerHolder.MatchThreeController.Context || ControllerHolder_1.ControllerHolder.MatchThreeController.End(!1)
         };
         this.g3e = e =>
         {
             for (const r of e)
             {
                 var t = ModelManager_1.ModelManager.ActivityModel.GetActivityById(r);
-                if (t?.Type === Protocol_1.Aki.Protocol.uks.Proto_MatchThreeActivity) return void this.cqM()
+                if (t?.Type === Protocol_1.Aki.Protocol.uks.Proto_MatchThreeActivity) return void this.AYM()
             }
         }
     }
@@ -118,9 +118,9 @@ class ActivityMatchThreeController extends ActivityControllerBase_1.ActivityCont
     {
         var t = this.GetMatchThreeData();
         r = t?.GetPendingUnlockTipRoleIds() ?? [];
-        t && 0 !== r.length ? this.CiM(t, r, 0, e) : e?.()
+        t && 0 !== r.length ? this.yfM(t, r, 0, e) : e?.()
     }
-    CiM(e, t, r, i)
+    yfM(e, t, r, i)
     {
         if (r < 0 || r >= t.length) i?.();
         else
@@ -129,42 +129,42 @@ class ActivityMatchThreeController extends ActivityControllerBase_1.ActivityCont
             this.OpenRoleUnlock(o, () =>
             {
                 e.MarkRoleUnlockTipShown(o);
-                this.CiM(e, t, r + 1, i)
+                this.yfM(e, t, r + 1, i)
             })
         }
     }
     TryEnterLevel(t, r, i)
     {
-        if (t <= 0 || this.DbM || void 0 !== ControllerHolder_1.ControllerHolder.MatchThreeController.CurrentPresenter) i?.(!1);
+        if (t <= 0 || this.Z5M || void 0 !== ControllerHolder_1.ControllerHolder.MatchThreeController.CurrentPresenter) i?.(!1);
         else
         {
-            const o = this.uqM;
-            this.DbM = !0;
+            const o = this.DYM;
+            this.Z5M = !0;
             this.SendStartRequest(t, r; e =>
             {
-                o === this.uqM && (this.DbM = !1, e ? (ControllerHolder_1.ControllerHolder.MatchThreeController.Start(new MatchThreeGameplayDefine_1.MatchThreeGameplayContext(t, e, r)), i?.(!0)) : i?.(!1))
+                o === this.DYM && (this.Z5M = !1, e ? (ControllerHolder_1.ControllerHolder.MatchThreeController.Start(new MatchThreeGameplayDefine_1.MatchThreeGameplayContext(t, e, r)), i?.(!0)) : i?.(!1))
             })
         }
     }
     SendStartRequest(t, r, i)
     {
-        const o = this.uqM;
+        const o = this.DYM;
         var e = Protocol_1.Aki.Protocol.Fky.create(
         {
             gG_: t,
             Wky: r
         });
-        Net_1.Net.Call(19959, e; e =>
+        Net_1.Net.Call(27060, e; e =>
         {
-            o === this.uqM && e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28482), i(void 0)) : (i(e.g7n); this.yDM(t, r, e.g7n)) : i(void 0)
+            o === this.DYM && e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21272), i(void 0)) : (i(e.g7n); this.zVM(t, r, e.g7n)) : i(void 0)
         })
     }
-    cqM()
+    AYM()
     {
-        this.uqM++;
-        this.DbM = !1
+        this.DYM++;
+        this.Z5M = !1
     }
-    yDM(e, t, r)
+    zVM(e, t, r)
     {
         var i;
         r && ((i = new LogReportDefine_1.MatchThreeLevelEnterLogData).i_activity_id = this.ActivityId; i.i_activity_type = Protocol_1.Aki.Protocol.uks.Proto_MatchThreeActivity; i.i_level_id = e; i.i_inst_diff = ActivityMatchThreeConfig_1.ActivityMatchThreeConfig.GetReportDifficulty(e); i.s_trace_id = r; i.i_role_id = t; i.i_i_first_pass = !0 === this.GetMatchThreeData()?.CheckChallengeComplete(e) ? 1 : 0, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(i))
@@ -180,12 +180,12 @@ class ActivityMatchThreeController extends ActivityControllerBase_1.ActivityCont
             {}
         });
         for ([o, n] of r) a.OlC[o] = n;
-        Net_1.Net.Call(29259, a; e =>
+        Net_1.Net.Call(25406, a; e =>
         {
-            e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20119), i?.(!1)) : (e.KRs && this.piM(t, r), i?.(e.KRs)) : i?.(!1)
+            e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16634), i?.(!1)) : (e.KRs && this.SfM(t, r), i?.(e.KRs)) : i?.(!1)
         })
     }
-    piM(e, t)
+    SfM(e, t)
     {
         var r, i;
         o = this.GetMatchThreeData();

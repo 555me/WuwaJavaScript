@@ -13,7 +13,7 @@ class MatchThreeChargerPieceItemView extends MatchThreePieceItemView_1.MatchThre
     constructor()
     {
         super(...arguments);
-        this.CaM = void 0
+        this.yyM = void 0
     }
     OnRegisterComponent()
     {
@@ -21,14 +21,14 @@ class MatchThreeChargerPieceItemView extends MatchThreePieceItemView_1.MatchThre
     }
     RefreshAppearance()
     {
-        this.Piece && this.RefreshLives(MatchThreeChargerPieceItemView.paM(this.Piece))
+        this.Piece && this.RefreshLives(MatchThreeChargerPieceItemView.SyM(this.Piece))
     }
     RefreshLives(e)
     {
         var t = this.GetLayoutBase(0);
-        t && (this.CaM ??= new SimpleGenericLayout_1.SimpleGenericLayout(t); this.CaM.RebuildLayout(e))
+        t && (this.yyM ??= new SimpleGenericLayout_1.SimpleGenericLayout(t); this.yyM.RebuildLayout(e))
     }
-    static paM(e)
+    static SyM(e)
     {
         for (const t of e.Components)
             if (t instanceof HealthComponent_1.HealthComponent) return e.StateOf(t).Val1;

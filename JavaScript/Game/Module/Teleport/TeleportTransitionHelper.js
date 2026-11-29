@@ -288,7 +288,7 @@ this.TeleportContext.TransitionConfigId], ["Type", o.Type])
         ModelManager_1.ModelManager.GameModeModel.PlayTravelMp4 = !0, await LevelLoadingController_1.LevelLoadingController.WaitOpenLoading(19, 5, void 0, e.Mp4Path, () =>
         {
             var o = Protocol_1.Aki.Protocol.D$_.create();
-            o.x$_ = e.Mp4Path, Net_1.Net.Call(16124, o; o =>
+            o.x$_ = e.Mp4Path, Net_1.Net.Call(25361, o; o =>
             {
                 o && o.Cvs === Protocol_1.Aki.Protocol.Q4n.KRs || Log_1.Log.CheckInfo() && Log_1.Log.Info("TeleportMisc", 46, "传送过渡: 播放CG完成请求失败", ["ErrorCode", o.Cvs]);
                 this.TeleportContext.CgTeleportCompleted?.SetResult(!0)
@@ -353,7 +353,7 @@ this.TeleportContext.TransitionConfigId], ["Type", o.Type])
         ModelManager_1.ModelManager.GameModeModel.PlayTravelMp4 = !0, await LevelLoadingController_1.LevelLoadingController.WaitOpenLoading(19, 5, void 0, e.y5n, () =>
         {
             var o = Protocol_1.Aki.Protocol.D$_.create();
-            o.x$_ = e.y5n, Net_1.Net.Call(16124, o; o =>
+            o.x$_ = e.y5n, Net_1.Net.Call(25361, o; o =>
             {
                 o && o.Cvs === Protocol_1.Aki.Protocol.Q4n.KRs || Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 46, "播放CG完成请求失败", ["ErrorCode", o.Cvs]);
                 this.TeleportContext.CgTeleportCompleted?.SetResult(!0)

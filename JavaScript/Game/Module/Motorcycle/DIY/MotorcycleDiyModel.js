@@ -644,7 +644,7 @@ class MotorcycleDiyModel extends ModelBase_1.ModelBase
     }
     IsEquipFrameLockedByPlayer()
     {
-        var t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity.GetComponent(227);
+        var t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity.GetComponent(229);
         e = t.HasTag(346080557);
         t = t.HasTag(229891237) || t.HasTag(959024484);
         return e || t

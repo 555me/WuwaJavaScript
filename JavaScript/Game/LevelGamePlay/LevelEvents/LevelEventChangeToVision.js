@@ -11,7 +11,7 @@ class LevelEventChangeToVision extends LevelGeneralBase_1.LevelEventBase
     ExecuteNew(e, l)
     {
         var s;
-        e && ((s = Global_1.Global.BaseCharacter.CharacterActorComponent.Entity).GetComponent(3).ClearInput(); s.GetComponent(227)?.AddTag(-1697149502); s = s.GetComponent(46)) && (s.EndOwnerAndFollowSkills(), s.BeginSkillAsync(e.Id,
+        e && ((s = Global_1.Global.BaseCharacter.CharacterActorComponent.Entity).GetComponent(3).ClearInput(); s.GetComponent(229)?.AddTag(-1697149502); s = s.GetComponent(46)) && (s.EndOwnerAndFollowSkills(), s.BeginSkillAsync(e.Id,
         {
             Reason: "LevelEventChangeToVision.ExecuteNew"
         }))

@@ -18,16 +18,16 @@ class HotFixChangeTierPopupView extends HotFixPopupUiView_1.HotFixPopupUiView
     {
         super(...arguments);
         this.SetDownLoadActiveCallBack = void 0;
-        this.WUS = !1
+        this.L3S = !1
     }
     ShowChangeTier(e, i, t)
     {
-        if (!this.WUS)
+        if (!this.L3S)
         {
-            this.WUS = !0;
+            this.L3S = !0;
             try
             {
-                this.KUS(e, i, t)
+                this.w3S(e, i, t)
             }
             catch (e)
             {
@@ -36,11 +36,11 @@ class HotFixChangeTierPopupView extends HotFixPopupUiView_1.HotFixPopupUiView
             }
             finally
             {
-                this.WUS = !1
+                this.L3S = !1
             }
         }
     }
-    KUS(e, i, t)
+    w3S(e, i, t)
     {
         var a = HotFixManager_1.HotFixManager.GetResourceQualityTierName(i);
         r = HotFixManager_1.HotFixManager.GetResourceQualityTierName(t);

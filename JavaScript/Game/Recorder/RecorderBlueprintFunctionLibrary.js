@@ -120,7 +120,7 @@ this.E0], ["Time", t]);
     }
     static get NotUseCloneType()
     {
-        return this.gAr || (this.gAr = new Set([Protocol_1.Aki.Protocol.kks.zAS, Protocol_1.Aki.Protocol.kks.HI_]));
+        return this.gAr || (this.gAr = new Set([Protocol_1.Aki.Protocol.kks.X4S, Protocol_1.Aki.Protocol.kks.HI_]));
         this.gAr
     }
     TickRecorder(r)
@@ -266,7 +266,7 @@ class RecorderBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     {}
     static get CharacterTypes()
     {
-        return RecorderBlueprintFunctionLibrary.CharacterTypesInternal || (RecorderBlueprintFunctionLibrary.CharacterTypesInternal = new Set([Protocol_1.Aki.Protocol.kks.Proto_Animal, Protocol_1.Aki.Protocol.kks.Proto_Monster, Protocol_1.Aki.Protocol.kks.sDS, Protocol_1.Aki.Protocol.kks.zAS, Protocol_1.Aki.Protocol.kks.Proto_Vision, Protocol_1.Aki.Protocol.kks.HI_])), RecorderBlueprintFunctionLibrary.CharacterTypesInternal
+        return RecorderBlueprintFunctionLibrary.CharacterTypesInternal || (RecorderBlueprintFunctionLibrary.CharacterTypesInternal = new Set([Protocol_1.Aki.Protocol.kks.Proto_Animal, Protocol_1.Aki.Protocol.kks.Proto_Monster, Protocol_1.Aki.Protocol.kks.oVS, Protocol_1.Aki.Protocol.kks.X4S, Protocol_1.Aki.Protocol.kks.Proto_Vision, Protocol_1.Aki.Protocol.kks.HI_])), RecorderBlueprintFunctionLibrary.CharacterTypesInternal
     }
     static get SceneItemTypes()
     {
@@ -473,7 +473,7 @@ class RecorderBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
                         }
                     }
                 } if (RecorderBlueprintFunctionLibrary.EnableSceneItemRecord)
-            for (const a of ModelManager_1.ModelManager.CreatureModel.GetAllEntities()) a.Valid && a.Entity && (t = a.Entity).Active && !RecorderBlueprintFunctionLibrary.SceneItemRecorders.has(a.Entity.Id) && (i = t.GetComponent(0)) && RecorderBlueprintFunctionLibrary.SceneItemTypes.has(i.GetEntityType()) && (!(i = t.GetComponent(224)).GetIsSceneInteractionLoadCompleted() || Vector_1.Vector.DistSquared(i.ActorLocationProxy, r) > RecorderBlueprintFunctionLibrary.RecordDistSquared || (i = new SceneItemRecorderObject(i, RecorderBlueprintFunctionLibrary.OutputSequence, RecorderBlueprintFunctionLibrary.RecordingTimeInternal, RecorderBlueprintFunctionLibrary.RecordInterval), RecorderBlueprintFunctionLibrary.SceneItemRecorders.set(t.Id, i); e = !0));
+            for (const a of ModelManager_1.ModelManager.CreatureModel.GetAllEntities()) a.Valid && a.Entity && (t = a.Entity).Active && !RecorderBlueprintFunctionLibrary.SceneItemRecorders.has(a.Entity.Id) && (i = t.GetComponent(0)) && RecorderBlueprintFunctionLibrary.SceneItemTypes.has(i.GetEntityType()) && (!(i = t.GetComponent(226)).GetIsSceneInteractionLoadCompleted() || Vector_1.Vector.DistSquared(i.ActorLocationProxy, r) > RecorderBlueprintFunctionLibrary.RecordDistSquared || (i = new SceneItemRecorderObject(i, RecorderBlueprintFunctionLibrary.OutputSequence, RecorderBlueprintFunctionLibrary.RecordingTimeInternal, RecorderBlueprintFunctionLibrary.RecordInterval), RecorderBlueprintFunctionLibrary.SceneItemRecorders.set(t.Id, i); e = !0));
         return e
     }
     static StartEffectRecorders(r)

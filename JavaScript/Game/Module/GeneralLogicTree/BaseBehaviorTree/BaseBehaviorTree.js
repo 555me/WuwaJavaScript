@@ -637,7 +637,7 @@ class DynamicFlowInfo
         for (const t of this.hQt)
         {
             var e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t);
-            e && (e = e.Entity.GetComponent(206)) && e.PlayDynamicFlowEnd()
+            e && (e = e.Entity.GetComponent(208)) && e.PlayDynamicFlowEnd()
         }
         this.hQt.splice(0; this.hQt.length)
     }

@@ -559,6 +559,7 @@ this.FJC(e)]);
                 var i = t.DamageData;
                 if (i && i.IsValid())
                 {
+                    KscLog_1.KscLog.Debug("Load", 68, KscEnv_1.KscEnv.KscWorld, "InitDamageIdConfig");
                     t.SetDamageHandler(UE.KSC_DamageHandler_WF.StaticClass());
                     var a = this.Model.DamageIds;
                     for (const s of e)
@@ -726,7 +727,7 @@ this.FJC(e)]);
     }
     OnInit()
     {
-        super.OnInit(), Net_1.Net.Register(29654; this.$5p), Net_1.Net.Register(20926; this.LUC), Net_1.Net.Register(24613; this.bUC), Net_1.Net.Register(22124; this.btp), Net_1.Net.Register(23526; this.HLp), Net_1.Net.Register(26869; this.hXp);
+        super.OnInit(), Net_1.Net.Register(28143; this.$5p), Net_1.Net.Register(20823; this.LUC), Net_1.Net.Register(24220; this.bUC), Net_1.Net.Register(20810; this.btp), Net_1.Net.Register(18137; this.HLp), Net_1.Net.Register(28847; this.hXp);
         this.GetModel().FirstWaveMonsterTracker.OnAllSpawned = () =>
         {
             this.FirstStartLaunch()
@@ -738,7 +739,7 @@ this.FJC(e)]);
     }
     OnClear()
     {
-        super.OnClear(), Net_1.Net.UnRegister(29654), Net_1.Net.UnRegister(20926), Net_1.Net.UnRegister(24613), Net_1.Net.UnRegister(22124), Net_1.Net.UnRegister(23526), Net_1.Net.UnRegister(26869);
+        super.OnClear(), Net_1.Net.UnRegister(28143), Net_1.Net.UnRegister(20823), Net_1.Net.UnRegister(24220), Net_1.Net.UnRegister(20810), Net_1.Net.UnRegister(18137), Net_1.Net.UnRegister(28847);
         this.GetModel().FirstWaveMonsterTracker.OnAllSpawned = void 0;
         this.GetModel().CurWaveMachineTracker.OnAllSpawned = void 0
     }
@@ -841,9 +842,9 @@ this.FJC(e)]);
     RequestGameDataSync()
     {
         var t;
-        Time_1.Time.Now - this.IB0 < GAME_SYNC_REJECT_TIME || (this.IB0 = Time_1.Time.Now, (t = new Protocol_1.Aki.Protocol.PAC).YBs = this.GetModel().GetPayloadData(), Net_1.Net.Call(18030, t; t =>
+        Time_1.Time.Now - this.IB0 < GAME_SYNC_REJECT_TIME || (this.IB0 = Time_1.Time.Now, (t = new Protocol_1.Aki.Protocol.PAC).YBs = this.GetModel().GetPayloadData(), Net_1.Net.Call(22477, t; t =>
         {
-            t && t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && Log_1.Log.CheckWarn() && Log_1.Log.Warn("PinballBattle", 91, "战斗数据定时同步返回错误", ["errorCode", t.Q4n], ["messageId", 24557])
+            t && t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && Log_1.Log.CheckWarn() && Log_1.Log.Warn("PinballBattle", 91, "战斗数据定时同步返回错误", ["errorCode", t.Q4n], ["messageId", 22966])
         }))
     }
     b5C()
@@ -865,17 +866,17 @@ this.FJC(e)]);
     RequestTeamAllDie()
     {
         var t = new Protocol_1.Aki.Protocol.EAC;
-        Net_1.Net.Call(15247, t; t =>
+        Net_1.Net.Call(26185, t; t =>
         {
-            t && t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 15684)
+            t && t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 19311)
         })
     }
     RequestTeamRevive()
     {
         var t = new Protocol_1.Aki.Protocol.CAC;
-        Net_1.Net.Call(26619, t; t =>
+        Net_1.Net.Call(24066, t; t =>
         {
-            t && t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 15477)
+            t && t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 23035)
         })
     }
     RequestQuit()
@@ -883,9 +884,9 @@ this.FJC(e)]);
         this.jLp();
         var t = new Protocol_1.Aki.Protocol.TAC;
         t.YBs = this.GetModel().GetPayloadData();
-        t.rYC = !0, Net_1.Net.Call(23709, t; t =>
+        t.rYC = !0, Net_1.Net.Call(19357, t; t =>
         {
-            t && t.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.G9n, 21377)
+            t && t.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.G9n, 22483)
         })
     }
     async Restart(t)
@@ -893,33 +894,33 @@ this.FJC(e)]);
         this.sQp();
         var e, i;
         a = new Protocol_1.Aki.Protocol.TAC;
-        a = (a.YBs = this.GetModel().GetPayloadData(); a.rYC = !1, await Net_1.Net.CallAsync(23709, a));
-        a && (a.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(a.G9n, 21377); e = (a = this.GetModel()).LevelId, (i = ConfigManager_1.ConfigManager.PinballConfig.GetPinballLevelConfigById(e)) ? (i = 0 < i.TrailRole.length, PinballBattleSubController.RequestEnterInst(e, i ? [] : t || a.FormationData.map(t => t.Q6n))) : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 88, "Restart,关卡配置为空", ["levelId", e]))
+        a = (a.YBs = this.GetModel().GetPayloadData(); a.rYC = !1, await Net_1.Net.CallAsync(19357, a));
+        a && (a.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(a.G9n, 22483); e = (a = this.GetModel()).LevelId, (i = ConfigManager_1.ConfigManager.PinballConfig.GetPinballLevelConfigById(e)) ? (i = 0 < i.TrailRole.length, PinballBattleSubController.RequestEnterInst(e, i ? [] : t || a.FormationData.map(t => t.Q6n))) : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 88, "Restart,关卡配置为空", ["levelId", e]))
     }
     RequestBonusFullWin()
     {
         this.jLp();
         var t = new Protocol_1.Aki.Protocol.LAC;
-        t.YBs = this.GetModel().GetPayloadData(), Net_1.Net.Call(19347, t; t =>
+        t.YBs = this.GetModel().GetPayloadData(), Net_1.Net.Call(18973, t; t =>
         {
-            t && t.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.G9n, 16828)
+            t && t.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.G9n, 23674)
         })
     }
     RequestSettle()
     {
         this.jLp();
         var t = new Protocol_1.Aki.Protocol.vAC;
-        t.YBs = this.GetModel().GetPayloadData(), Net_1.Net.Call(23171, t; t =>
+        t.YBs = this.GetModel().GetPayloadData(), Net_1.Net.Call(19434, t; t =>
         {
-            t && t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 26267)
+            t && t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 27649)
         })
     }
     lup()
     {
         var t = new Protocol_1.Aki.Protocol.zop;
-        Net_1.Net.Call(22423, t; t =>
+        Net_1.Net.Call(24538, t; t =>
         {
-            t && t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 23854)
+            t && t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 22193)
         })
     }
     static RequestEnterInst(e, i)

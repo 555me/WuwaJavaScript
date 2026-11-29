@@ -16,7 +16,7 @@ class DangobrawlStartFightComponent extends DangobrawlHotKeyComponentBase_1.Dang
         {
             this.RequestRefresh()
         };
-        this.bIM = (e, t) =>
+        this.xOM = (e, t) =>
         {
             this.RequestRefresh()
         }
@@ -31,11 +31,11 @@ class DangobrawlStartFightComponent extends DangobrawlHotKeyComponentBase_1.Dang
     }
     OnAddEventListener()
     {
-        super.OnAddEventListener(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlCostChanged; this.mXv), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlFightStateModify; this.bIM)
+        super.OnAddEventListener(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlCostChanged; this.mXv), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlFightStateModify; this.xOM)
     }
     OnRemoveEventListener()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlCostChanged; this.mXv), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlFightStateModify; this.bIM), super.OnRemoveEventListener()
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlCostChanged; this.mXv), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlFightStateModify; this.xOM), super.OnRemoveEventListener()
     }
 }
 exports.DangobrawlStartFightComponent = DangobrawlStartFightComponent;

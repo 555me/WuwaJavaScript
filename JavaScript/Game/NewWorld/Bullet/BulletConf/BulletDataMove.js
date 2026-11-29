@@ -35,6 +35,7 @@ class BulletDataMove
         this.i9o = void 0;
         this.o9o = void 0;
         this.r9o = void 0;
+        this.QBM = void 0;
         this.Pe = t
     }
     get InitVelocityDirStandard()
@@ -181,6 +182,11 @@ class BulletDataMove
     {
         return void 0 === this.r9o && (this.r9o = this.Pe.运动轨迹目标骨骼);
         this.r9o
+    }
+    get DestroyOnReachDest()
+    {
+        return void 0 === this.QBM && (this.QBM = this.Pe.DestroyOnReachDest);
+        this.QBM
     }
     Preload()
     {

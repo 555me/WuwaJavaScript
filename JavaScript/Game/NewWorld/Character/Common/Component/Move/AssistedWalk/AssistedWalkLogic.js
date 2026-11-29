@@ -45,13 +45,13 @@ class AssistedWalkLeaderLogic extends AttachMoveLogic_1.AttachMoveLogic
         this.ohy = Vector_1.Vector.Create();
         this.tNy = !1;
         this.nhy = Vector_1.Vector.Create();
-        this.JSS = 0;
-        this.ZSS = void 0;
-        this.eMS = Vector_1.Vector.Create();
-        this.tMS = Transform_1.Transform.Create();
-        this.iMS = Transform_1.Transform.Create();
-        this.rMS = Transform_1.Transform.Create();
-        this.oMS = Transform_1.Transform.Create();
+        this.mwS = 0;
+        this.gwS = void 0;
+        this.fwS = Vector_1.Vector.Create();
+        this.CwS = Transform_1.Transform.Create();
+        this.pwS = Transform_1.Transform.Create();
+        this.vwS = Transform_1.Transform.Create();
+        this.ywS = Transform_1.Transform.Create();
         this.ahy = void 0;
         this.hhy = 0;
         this.lhy = Vector_1.Vector.Create();
@@ -127,7 +127,7 @@ this.Hte?.CreatureData.GetPbDataId()]))
     }
     lNy()
     {
-        this.cNy("StartAssistedWalk") && (this.ihy = !0; this.rhy = 0; this.tNy = !1; this.ohy.DeepCopy(this.Hte.ActorLocationProxy); this.JSS = this.ZFy.ActorLocationProxy.Tuple[2]; this.ZSS = new UE.FName(this.uNy.AttachSocket), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Movement", 43, "[AttachMove][AssistedWalk][Leader] StartAssistedWalk: 开始 Leader 位置修正", ["LeaderLoc";
+        this.cNy("StartAssistedWalk") && (this.ihy = !0; this.rhy = 0; this.tNy = !1; this.ohy.DeepCopy(this.Hte.ActorLocationProxy); this.mwS = this.ZFy.ActorLocationProxy.Tuple[2]; this.gwS = new UE.FName(this.uNy.AttachSocket), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Movement", 43, "[AttachMove][AssistedWalk][Leader] StartAssistedWalk: 开始 Leader 位置修正", ["LeaderLoc";
 this.Hte.ActorLocationProxy], ["FollowerLoc";
 this.ZFy?.ActorLocationProxy])
     }
@@ -140,15 +140,15 @@ this.ZFy?.ActorLocationProxy])
     _hy(t)
     {
         var s, i, e;
-        this.ihy && (this.Hte && this.ZFy ? (s = AttachMoveUtils_1.AttachMoveUtils.PreviewLeaderTransform(this.Hte; this.ZFy; this.uNy.AttachSocket; this.uNy.AttachTransform)) && (s = s.Transform.GetLocation(); this.rhy += t; i = LEADER_CORRECTION_DURATION_MS * MILLISECOND_TO_SECOND; i = Math.min(this.rhy / i, 1); e = this.Hte.ActorLocationProxy; this.nhy.DeepCopy(s); this.nhy.SubtractionEqual(this.ohy); this.nhy.MultiplyEqual(i); this.nhy.AdditionEqual(this.ohy); this.nhy.Tuple[2] = e.Tuple[2]; this.nhy.SubtractionEqual(e); this.nhy.IsNearlyZero() || (this.cz.DeepCopy(this.nhy); this.Gce.MoveCharacter(this.cz, t, "[AttachMove][AssistedWalk][Leader] PosCorrection")); this.nMS(i), 1 <= i) && !this.tNy && (this.tNy = !0, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Movement", 43, "[AttachMove][AssistedWalk][Leader] Leader 位置修正完成", ["StartLoc";
+        this.ihy && (this.Hte && this.ZFy ? (s = AttachMoveUtils_1.AttachMoveUtils.PreviewLeaderTransform(this.Hte; this.ZFy; this.uNy.AttachSocket; this.uNy.AttachTransform)) && (s = s.Transform.GetLocation(); this.rhy += t; i = LEADER_CORRECTION_DURATION_MS * MILLISECOND_TO_SECOND; i = Math.min(this.rhy / i, 1); e = this.Hte.ActorLocationProxy; this.nhy.DeepCopy(s); this.nhy.SubtractionEqual(this.ohy); this.nhy.MultiplyEqual(i); this.nhy.AdditionEqual(this.ohy); this.nhy.Tuple[2] = e.Tuple[2]; this.nhy.SubtractionEqual(e); this.nhy.IsNearlyZero() || (this.cz.DeepCopy(this.nhy); this.Gce.MoveCharacter(this.cz, t, "[AttachMove][AssistedWalk][Leader] PosCorrection")); this.SwS(i), 1 <= i) && !this.tNy && (this.tNy = !0, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Movement", 43, "[AttachMove][AssistedWalk][Leader] Leader 位置修正完成", ["StartLoc";
 this.ohy], ["TargetLoc", s], ["LeaderLoc";
 this.Hte.ActorLocationProxy], ["FollowerLoc";
 this.ZFy.ActorLocationProxy]) : this.ihy = !1)
     }
-    nMS(t)
+    SwS(t)
     {
         var s, i;
-        this.Hte?.Actor?.Mesh?.IsValid() && this.ZFy && (i = this.ZSS) && (this.tMS.FromUeTransform(this.Hte.Actor.Mesh.D_GetSocketTransform(i, 1)); this.iMS.FromUeTransform(this.Hte.ActorTransform); this.tMS.ComposeTransforms(this.iMS; this.rMS); this.uNy.AttachTransform.ComposeTransforms(this.rMS; this.oMS); i = this.oMS.GetLocation().Z; s = this.ZFy.ActorLocationProxy; i = MathUtils_1.MathUtils.Lerp(this.JSS, i, t), Math.abs(s.Tuple[2] - i) <= MathUtils_1.MathUtils.SmallNumber || (this.eMS.DeepCopy(s); this.eMS.Tuple[2] = i; this.ZFy.SetActorLocation(this.eMS.ToUeVector(), "[AttachMove][AssistedWalk][Follower] PreAttachZCorrection", !1)))
+        this.Hte?.Actor?.Mesh?.IsValid() && this.ZFy && (i = this.gwS) && (this.CwS.FromUeTransform(this.Hte.Actor.Mesh.D_GetSocketTransform(i, 1)); this.pwS.FromUeTransform(this.Hte.ActorTransform); this.CwS.ComposeTransforms(this.pwS; this.vwS); this.uNy.AttachTransform.ComposeTransforms(this.vwS; this.ywS); i = this.ywS.GetLocation().Z; s = this.ZFy.ActorLocationProxy; i = MathUtils_1.MathUtils.Lerp(this.mwS, i, t), Math.abs(s.Tuple[2] - i) <= MathUtils_1.MathUtils.SmallNumber || (this.fwS.DeepCopy(s); this.fwS.Tuple[2] = i; this.ZFy.SetActorLocation(this.fwS.ToUeVector(), "[AttachMove][AssistedWalk][Follower] PreAttachZCorrection", !1)))
     }
     cNy(t)
     {
@@ -203,8 +203,8 @@ this.TagComp?.Entity.Id ?? 0]), !1)
         this.ihy = !1;
         this.rhy = 0;
         this.tNy = !1;
-        this.JSS = 0;
-        this.ZSS = void 0;
+        this.mwS = 0;
+        this.gwS = void 0;
         this.ahy = void 0;
         this.hhy = 0;
         this.lhy.Reset()
@@ -254,7 +254,7 @@ this.hhy])) : this.ahy = void 0
         this.Hte = t.GetComponent(3);
         this.Gce = t.GetComponent(51);
         this.oRe = t.GetComponent(196);
-        this.TagComp = t.GetComponent(227);
+        this.TagComp = t.GetComponent(229);
         this.fhy = t.GetComponent(131)
     }
     oNy()
@@ -343,7 +343,7 @@ this.Hte?.CreatureData.GetPbDataId()])
         this.Hte = t.GetComponent(3);
         this.Gce = t.GetComponent(51);
         this.oRe = t.GetComponent(196);
-        this.TagComp = t.GetComponent(227);
+        this.TagComp = t.GetComponent(229);
         this.fhy = t.GetComponent(131)
     }
     SNy()

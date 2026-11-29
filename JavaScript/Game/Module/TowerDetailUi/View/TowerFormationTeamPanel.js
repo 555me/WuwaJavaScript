@@ -17,24 +17,24 @@ class TowerFormationTeamPanel extends UiPanelBase_1.UiPanelBase
     {
         super(...arguments);
         this.B7t = void 0;
-        this.GiS = void 0;
-        this.qiS = void 0;
-        this.OiS = [ShipTowerDefine_1.shipTowerTextKey.RoleList, ShipTowerDefine_1.shipTowerTextKey.UseTeam];
-        this.auS = !1;
+        this.BoS = void 0;
+        this.koS = void 0;
+        this.GoS = [ShipTowerDefine_1.shipTowerTextKey.RoleList, ShipTowerDefine_1.shipTowerTextKey.UseTeam];
+        this.VmS = !1;
         this.RoleSelectCallBack = void 0;
         this.TeamSelectCallBack = void 0;
         this.TabSwitchCallBack = void 0;
-        this.FiS = () =>
+        this.qoS = () =>
         {
             var e = new TowerFormationTeamTabItem_1.TowerFormationTeamTabItem;
-            return e.OnSelectCallback = this.NiS, e
+            return e.OnSelectCallback = this.OoS, e
         };
-        this.NiS = e =>
+        this.OoS = e =>
         {
             e = 0 === e;
             this.GetItem(2)?.SetUIActive(e);
-            this.GetItem(3)?.SetUIActive(!e), e ? this.GiS?.UpdateRoleListFilter() : this.qiS?.Refresh();
-            this.auS && this.TabSwitchCallBack?.()
+            this.GetItem(3)?.SetUIActive(!e), e ? this.BoS?.UpdateRoleListFilter() : this.koS?.Refresh();
+            this.VmS && this.TabSwitchCallBack?.()
         }
     }
     async Init(e)
@@ -47,49 +47,49 @@ class TowerFormationTeamPanel extends UiPanelBase_1.UiPanelBase
     }
     async OnBeforeStartAsync()
     {
-        this.GiS = new TowerFormationRoleScrollItem_1.TowerFormationRoleScrollItem, await this.GiS.Init(this.GetItem(2));
-        this.GiS.RoleSelectCallBack = e =>
+        this.BoS = new TowerFormationRoleScrollItem_1.TowerFormationRoleScrollItem, await this.BoS.Init(this.GetItem(2));
+        this.BoS.RoleSelectCallBack = e =>
         {
             this.RoleSelectCallBack?.(e)
         };
-        this.qiS = new TowerFormationPresetsTeamItem_1.TowerFormationPresetsTeamItem, await this.qiS.Init(this.GetItem(3));
-        this.qiS.TeamSelectCallBack = e =>
+        this.koS = new TowerFormationPresetsTeamItem_1.TowerFormationPresetsTeamItem, await this.koS.Init(this.GetItem(3));
+        this.koS.TeamSelectCallBack = e =>
         {
             this.TeamSelectCallBack?.(e)
         };
-        this.B7t = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(0); this.FiS), await this.B7t.RefreshByDataAsync(this.OiS);
+        this.B7t = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(0); this.qoS), await this.B7t.RefreshByDataAsync(this.GoS);
         this.B7t.SelectGridProxy(0, !0);
-        this.auS = !0
+        this.VmS = !0
     }
     RefreshRole(e)
     {
-        this.GiS?.RefreshRole(e)
+        this.BoS?.RefreshRole(e)
     }
     RefreshRoleList()
     {
-        this.GiS?.UpdateRoleListFilter()
+        this.BoS?.UpdateRoleListFilter()
     }
     RebuildRoleList()
     {
-        this.GiS?.RebuildRoleList()
+        this.BoS?.RebuildRoleList()
     }
     IsRoleListStale()
     {
-        return this.GiS?.IsRoleListStale() ?? !1
+        return this.BoS?.IsRoleListStale() ?? !1
     }
     RefreshPresetRoleState()
     {
-        this.qiS?.RefreshRoleSelectState()
+        this.koS?.RefreshRoleSelectState()
     }
     GetRoleIdList()
     {
-        return this.GiS?.GetRoleIdList() ?? []
+        return this.BoS?.GetRoleIdList() ?? []
     }
     OnBeforeDestroy()
     {
         this.B7t = void 0;
-        this.GiS = void 0;
-        this.qiS = void 0
+        this.BoS = void 0;
+        this.koS = void 0
     }
 }
 exports.TowerFormationTeamPanel = TowerFormationTeamPanel;

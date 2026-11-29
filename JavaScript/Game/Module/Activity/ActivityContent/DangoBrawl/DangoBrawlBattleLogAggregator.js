@@ -9,42 +9,42 @@ class DangoBrawlBattleLogAggregator
 {
     constructor()
     {
-        this.h6S = new Map;
-        this.l6S = new Map;
-        this._6S = 0;
-        this.u6S = 0;
-        this.c6S = new Map;
-        this.d6S = new Map;
-        this.m6S = 0;
-        this.g6S = 0
+        this.ceM = new Map;
+        this.deM = new Map;
+        this.meM = 0;
+        this.geM = 0;
+        this.feM = new Map;
+        this.CeM = new Map;
+        this.peM = 0;
+        this.veM = 0
     }
     GetDamage(t)
     {
-        return t ? this.h6S : this.l6S
+        return t ? this.ceM : this.deM
     }
     GetHeal(t)
     {
-        return t ? this.c6S : this.d6S
+        return t ? this.feM : this.CeM
     }
     AddDamage(t, i)
     {
-        i ? this._6S = this.f6S(t; this.h6S; this._6S) : this.u6S = this.f6S(t; this.l6S; this.u6S)
+        i ? this.meM = this.yeM(t; this.ceM; this.meM) : this.geM = this.yeM(t; this.deM; this.geM)
     }
     AddHeal(t, i)
     {
-        i ? this.m6S = this.f6S(t; this.c6S; this.m6S) : this.g6S = this.f6S(t; this.d6S; this.g6S)
+        i ? this.peM = this.yeM(t; this.feM; this.peM) : this.veM = this.yeM(t; this.CeM; this.veM)
     }
     Reset()
     {
-        this.h6S.clear();
-        this.l6S.clear();
-        this.c6S.clear();
-        this.d6S.clear();
-        this._6S = this.u6S = this.m6S = this.g6S = 0
+        this.ceM.clear();
+        this.deM.clear();
+        this.feM.clear();
+        this.CeM.clear();
+        this.meM = this.geM = this.peM = this.veM = 0
     }
-    f6S(i, s, e)
+    yeM(i, s, e)
     {
-        if (DangoBrawlBattleLogAggregator.C6S(i))
+        if (DangoBrawlBattleLogAggregator.SeM(i))
         {
             e += i.Value;
             var a = 0 === i.Source && i.SourceItemUid ? i.SourceItemUid : i.SourceConfigId;
@@ -55,7 +55,7 @@ class DangoBrawlBattleLogAggregator
         }
         return e
     }
-    static C6S(t)
+    static SeM(t)
     {
         return 0 < t.SourceConfigId || t.SourceConfigId === DangoBrawlDefine_1.DangoBrawlConst.ReflectLogConfigId || t.SourceConfigId === DangoBrawlDefine_1.DangoBrawlConst.LifestealLogConfigId
     }

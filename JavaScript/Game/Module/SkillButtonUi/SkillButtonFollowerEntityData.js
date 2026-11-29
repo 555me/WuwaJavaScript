@@ -147,7 +147,7 @@ class SkillButtonFollowerEntityData extends SkillButtonEntityDataBase_1.SkillBut
         i = t.GetComponent(0);
         this.PbDataId = i.GetPbDataId();
         this.AttributeComponent = t.GetComponent(191);
-        this.GameplayTagComponent = t.GetComponent(227);
+        this.GameplayTagComponent = t.GetComponent(229);
         this.SkillComponent = t.GetComponent(46);
         i = ConfigManager_1.ConfigManager.SkillButtonConfig;
         this.SkillButtonConfigList = i.GetAllSkillFollowerButtonConfig(this.PbDataId);

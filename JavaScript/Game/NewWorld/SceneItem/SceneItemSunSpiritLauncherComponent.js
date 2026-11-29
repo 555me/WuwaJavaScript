@@ -36,7 +36,7 @@ let SceneItemSunSpiritLauncherComponent = SceneItemSunSpiritLauncherComponent_1 
     }
     OnInit()
     {
-        return this.Hte = this.Entity.GetComponent(224), !0
+        return this.Hte = this.Entity.GetComponent(226), !0
     }
     GetHintViewLocation(e)
     {
@@ -56,7 +56,7 @@ let SceneItemSunSpiritLauncherComponent = SceneItemSunSpiritLauncherComponent_1 
         if (this.gCf?.SunSpiritGearId)
         {
             var e = ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(this.gCf.SunSpiritGearId);
-            if (e?.Valid) return e.Entity?.GetComponent(357)
+            if (e?.Valid) return e.Entity?.GetComponent(359)
         }
     }
     CheckIsSunSpiritOccupiedByTargetGear(e)
@@ -83,6 +83,6 @@ let SceneItemSunSpiritLauncherComponent = SceneItemSunSpiritLauncherComponent_1 
         return ModelManager_1.ModelManager.SunSpiritModel?.GetSunSpiritNumByPlayerIdAndAreaId(ModelManager_1.ModelManager.CreatureModel?.GetPlayerId(); this.gCf?.AreaId, !0; e => t && this.CheckIsSunSpiritOccupiedByTargetGear(e) || i && this.CheckIsSunSpiritOccupiedByPlayer(e) || n && this.CheckIsSunSpiritFlyingFromPlayerToTargetGear(e) || r && this.CheckIsSunSpiritFlyingFromTargetGearToPlayer(e)) ?? 0
     }
 };
-SceneItemSunSpiritLauncherComponent = SceneItemSunSpiritLauncherComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(358)], SceneItemSunSpiritLauncherComponent);
+SceneItemSunSpiritLauncherComponent = SceneItemSunSpiritLauncherComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(360)], SceneItemSunSpiritLauncherComponent);
 exports.SceneItemSunSpiritLauncherComponent = SceneItemSunSpiritLauncherComponent;
 //# sourceMappingURL=SceneItemSunSpiritLauncherComponent.js.map

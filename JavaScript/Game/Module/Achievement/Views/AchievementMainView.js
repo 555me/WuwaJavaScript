@@ -28,7 +28,7 @@ class AchievementMainView extends UiViewBase_1.UiViewBase
         this.xqe = void 0;
         this.Qqe = void 0;
         this.Ahy = void 0;
-        this.brS = -1;
+        this.UsS = -1;
         this.Xqe = () =>
         {
             return new AchievementCategoryItem_1.AchievementCategoryItem
@@ -47,7 +47,7 @@ class AchievementMainView extends UiViewBase_1.UiViewBase
         };
         this.ssp = e =>
         {
-            this.brS = e
+            this.UsS = e
         };
         this.Awe = () =>
         {
@@ -153,7 +153,7 @@ this.P8u]]
         this.Qqe.SetTargetRootComponentActive(i);
         this.GetItem(6).SetUIActive(!i);
         e = e.slice();
-        i && (this.Uhy(e) ? (this.brS = 0; this.Qqe.ScrollToGridIndex(0, !1), (i = this.Qqe.GetGridByDisplayIndex(0)) && UiNavigationNewController_1.UiNavigationNewController.SetNavigationFocusForView(i, !0)) : 0 < this.brS && (this.Qqe.ScrollToGridIndex(this.brS, !1); i = this.Qqe.GetGrid(this.brS)) && UiNavigationNewController_1.UiNavigationNewController.SetNavigationFocusForView(i, !0));
+        i && (this.Uhy(e) ? (this.UsS = 0; this.Qqe.ScrollToGridIndex(0, !1), (i = this.Qqe.GetGridByDisplayIndex(0)) && UiNavigationNewController_1.UiNavigationNewController.SetNavigationFocusForView(i, !0)) : 0 < this.UsS && (this.Qqe.ScrollToGridIndex(this.UsS, !1); i = this.Qqe.GetGrid(this.UsS)) && UiNavigationNewController_1.UiNavigationNewController.SetNavigationFocusForView(i, !0));
         this.Ahy = e
     }
     Uhy(t)

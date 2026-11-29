@@ -38,29 +38,29 @@ class PianoGameplayView extends UiTickViewBase_1.UiTickViewBase
         this.ESm = new Set;
         this.Kda = void 0;
         this.yGe = void 0;
-        this.aOS = void 0;
-        this.hOS = void 0;
+        this.e$S = void 0;
+        this.t$S = void 0;
         this.KC0 = void 0;
-        this.O3S = 0;
-        this.q3S = void 0;
-        this.F3S = void 0;
+        this.uYS = 0;
+        this.cYS = void 0;
+        this.dYS = void 0;
         this.pZ1 = void 0;
         this.kRC = void 0;
         this.xC0 = void 0;
         this.y5r = void 0;
-        this.N3S = 0;
-        this.V3S = !1;
-        this.U6M = !1;
-        this.H3S = !1;
-        this.j3S = void 0;
+        this.mYS = 0;
+        this.gYS = !1;
+        this.h1E = !1;
+        this.fYS = !1;
+        this.CYS = void 0;
         this.NRe = !1;
         this.swv = void 0;
         this.yK0 = 0;
-        this.xDM = !1;
-        this.B6M = new PianoSubtitleAnimPlayer_1.PianoSubtitleAnimPlayer;
-        this.x6M = 0;
-        this.k6M = 0;
-        this.G6M = !1;
+        this.k$M = !1;
+        this.l1E = new PianoSubtitleAnimPlayer_1.PianoSubtitleAnimPlayer;
+        this._1E = 0;
+        this.u1E = 0;
+        this.c1E = !1;
         this.$Rf = (t, i) =>
         {
             this.NRe || (t === InputMappingsDefine_1.axisMappings.NavigationTopDown ? InputController_1.InputController.InputAxis(InputEnums_1.EInputAxis.MoveForward, i) : t === InputMappingsDefine_1.axisMappings.NavigationLeftRight && InputController_1.InputController.InputAxis(InputEnums_1.EInputAxis.MoveRight, i))
@@ -69,12 +69,12 @@ class PianoGameplayView extends UiTickViewBase_1.UiTickViewBase
         {
             this.NRe || (0 === i ? this.ESm.add(t) : this.ESm.delete(t))
         };
-        this.RcS = (t, i) =>
+        this.EfS = (t, i) =>
         {
             ControllerHolder_1.ControllerHolder.PianoGameplayController.ExecutePianoSequenceEvent(t);
             0 === i && ControllerHolder_1.ControllerHolder.PianoGameplayController.OnPianoQteInput(t)
         };
-        this.OMS = () =>
+        this.ebS = () =>
         {
             var t = !ControllerHolder_1.ControllerHolder.PianoGameplayController.IsPianoAutoPlayEnabled();
             ControllerHolder_1.ControllerHolder.PianoGameplayController.SetPianoAutoPlay(t)
@@ -98,75 +98,75 @@ class PianoGameplayView extends UiTickViewBase_1.UiTickViewBase
                     this.HHc()
             }
         };
-        this.$3S = t =>
+        this.pYS = t =>
         {
             var i = AnimatedScreenTextController_1.AnimatedScreenTextController.ParseFlow(t.Flow);
-            i && (this.O6M(); this.F3S = i.PlotMode; this.hOS?.SetUIActive(!0); this.W3S(); this.q3S = i.ShowTalk; this.O3S = -1; this.K3S(); this.ULM(!t.DisableMove))
+            i && (this.d1E(); this.dYS = i.PlotMode; this.t$S?.SetUIActive(!0); this.vYS(); this.cYS = i.ShowTalk; this.uYS = -1; this.yYS(); this.o8M(!t.DisableMove))
         };
-        this.K3S = () =>
+        this.yYS = () =>
         {
-            this.O6M();
-            this.O3S++;
-            this.O3S >= this.q3S.TalkItems.length ? (this.hOS?.SetUIActive(!1); this.ULM(!0); this.xDM = !1) : (this.KC0 = this.q3S.TalkItems[this.O3S]; this.aOS.SetText(""); this.y5r || (this.y5r = new PlotTextAudioComponent_1.PlotTextAudioComponent; this.y5r.Init(
+            this.d1E();
+            this.uYS++;
+            this.uYS >= this.cYS.TalkItems.length ? (this.t$S?.SetUIActive(!1); this.o8M(!0); this.k$M = !1) : (this.KC0 = this.cYS.TalkItems[this.uYS]; this.e$S.SetText(""); this.y5r || (this.y5r = new PlotTextAudioComponent_1.PlotTextAudioComponent; this.y5r.Init(
             {
                 OnAudioStartDelegate: this.Rlg,
                 OnAudioEndDelegate: this.wvo,
                 OnAudioLoadTimeoutDelegate: this.wvo
-            })); this.U6M = !0; this.V3S = !0; this.y5r.TryPlayTalkAudioByTalkItem(this.KC0) || this.wvo())
+            })); this.h1E = !0; this.gYS = !0; this.y5r.TryPlayTalkAudioByTalkItem(this.KC0) || this.wvo())
         };
-        this.q6M = () =>
+        this.m1E = () =>
         {
-            this.H3S && (this.H3S = !1; this.F6M())
+            this.fYS && (this.fYS = !1; this.g1E())
         };
-        this.N6M = () =>
+        this.f1E = () =>
         {
-            this.V6M();
-            this.G6M || (this.G6M = !0; this.B6M.PlayOut(this.k6M; this.H6M))
+            this.C1E();
+            this.c1E || (this.c1E = !0; this.l1E.PlayOut(this.u1E; this.p1E))
         };
-        this.H6M = () =>
+        this.p1E = () =>
         {
-            this.G6M && (this.G6M = !1; this.K3S())
+            this.c1E && (this.c1E = !1; this.yYS())
         };
         this.Rlg = () =>
         {
-            this.U6M && this.j6M()
+            this.h1E && this.v1E()
         };
         this.wvo = () =>
         {
-            this.V3S && (this.V3S = !1; this.U6M ? this.j6M() : this.F6M())
+            this.gYS && (this.gYS = !1; this.h1E ? this.v1E() : this.g1E())
         };
-        this.Q3S = () =>
+        this.SYS = () =>
         {
-            this.B6M.HasFadeIn(this.x6M) || this.q6M()
+            this.l1E.HasFadeIn(this._1E) || this.m1E()
         };
-        this.X3S = () =>
+        this.MYS = () =>
         {
             var t, i, e;
-            this.aOS && this.F3S?.UiStyle?.UiStyle && this.hOS?.bIsUIActive && (t = this.F3S.UiStyle.UiStyle; i = this.RootItem.GetWidth(); e = this.RootItem.GetHeight(), void 0 !== t.Position.X && this.aOS.SetAnchorOffsetX(i * t.Position.X), void 0 !== t.Position.Y && this.aOS.SetAnchorOffsetY(e * t.Position.Y), t.TextBoxSize.X && 0 < t.TextBoxSize.X && this.aOS.SetWidth(i * t.TextBoxSize.X), t.TextBoxSize.Y) && 0 < t.TextBoxSize.Y && this.aOS.SetHeight(e * t.TextBoxSize.Y)
+            this.e$S && this.dYS?.UiStyle?.UiStyle && this.t$S?.bIsUIActive && (t = this.dYS.UiStyle.UiStyle; i = this.RootItem.GetWidth(); e = this.RootItem.GetHeight(), void 0 !== t.Position.X && this.e$S.SetAnchorOffsetX(i * t.Position.X), void 0 !== t.Position.Y && this.e$S.SetAnchorOffsetY(e * t.Position.Y), t.TextBoxSize.X && 0 < t.TextBoxSize.X && this.e$S.SetWidth(i * t.TextBoxSize.X), t.TextBoxSize.Y) && 0 < t.TextBoxSize.Y && this.e$S.SetHeight(e * t.TextBoxSize.Y)
         };
-        this.lOS = t =>
+        this.i$S = t =>
         {
-            this.ULM(1 === t)
+            this.o8M(1 === t)
         };
-        this.kDM = (t, i) =>
+        this.G$M = (t, i) =>
         {
-            var e = !0 === this.j3S?.Valid();
-            this.V6M(), t ? this.N3S = i : this.F3S?.UiStyle?.UiStyle && (t = this.F3S.UiStyle.UiStyle; this.N3S = 1e3 * t.Duration), (e || this.xDM) && this.F6M()
+            var e = !0 === this.CYS?.Valid();
+            this.C1E(), t ? this.mYS = i : this.dYS?.UiStyle?.UiStyle && (t = this.dYS.UiStyle.UiStyle; this.mYS = 1e3 * t.Duration), (e || this.k$M) && this.g1E()
         }
     }
     OnRegisterComponent()
     {
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIButtonComponent], [2, UE.UIButtonComponent], [3, UE.UIItem], [4, UE.UIButtonComponent], [5, UE.UIItem], [6, UE.UIText], [7, UE.UIItem], [8, UE.UIItem], [9, UE.UIItem], [10, UE.UIItem], [11, UE.UIItem]];
         this.BtnBindInfo = [[4;
-this.OMS], [0, () =>
+this.ebS], [0, () =>
         {
-            this.RcS(InputMappingsDefine_1.actionMappings.钢琴琴键J, 0)
+            this.EfS(InputMappingsDefine_1.actionMappings.钢琴琴键J, 0)
         }], [1, () =>
         {
-            this.RcS(InputMappingsDefine_1.actionMappings.钢琴琴键K, 0)
+            this.EfS(InputMappingsDefine_1.actionMappings.钢琴琴键K, 0)
         }], [2, () =>
         {
-            this.RcS(InputMappingsDefine_1.actionMappings.钢琴琴键L, 0)
+            this.EfS(InputMappingsDefine_1.actionMappings.钢琴琴键L, 0)
         }]]
     }
     Fk1()
@@ -186,35 +186,35 @@ this.OMS], [0, () =>
         this.yGe.SetStretchRight(0);
         this.yGe.SetStretchTop(0);
         this.yGe.SetStretchBottom(0);
-        this.aOS = this.GetText(6);
-        this.aOS.SetAnchorHAlign(1);
-        this.aOS.SetAnchorVAlign(3);
-        this.aOS.SetOverflowType(3);
-        this.aOS.bBestFit = !0;
-        this.hOS = this.aOS.GetOwner().GetComponentByClass(UE.UIItem.StaticClass());
-        this.hOS.SetUIActive(!1);
-        this.B6M.Init(this.aOS; this.GetItem(8); this.GetItem(9); this.GetItem(10); this.GetItem(11));
-        var t = this.aOS?.GetOwner();
+        this.e$S = this.GetText(6);
+        this.e$S.SetAnchorHAlign(1);
+        this.e$S.SetAnchorVAlign(3);
+        this.e$S.SetOverflowType(3);
+        this.e$S.bBestFit = !0;
+        this.t$S = this.e$S.GetOwner().GetComponentByClass(UE.UIItem.StaticClass());
+        this.t$S.SetUIActive(!1);
+        this.l1E.Init(this.e$S; this.GetItem(8); this.GetItem(9); this.GetItem(10); this.GetItem(11));
+        var t = this.e$S?.GetOwner();
         i = t?.GetComponentByClass(UE.UIEffectTextAnimation.StaticClass());
         t = t?.GetComponentByClass(UE.LGUIPlayTweenComponent.StaticClass());
         i = (i && t?.GetPlayTween() ? (this.pZ1 = i; this.kRC = t; this.xC0 = new PlotTextWriterComponent_1.PlotTextWriterComponent; this.xC0.Init(
         {
-            TextComponent: this.aOS,
+            TextComponent: this.e$S,
             TextAnimComp: this.pZ1,
             TweenComp: this.kRC,
-            OnAnimCompleteDelegate: this.Q3S
+            OnAnimCompleteDelegate: this.SYS
         })) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("PianoGameplay", 94, "[PianoGameplayView] 文本打字机组件或Tween缺失", ["TalkId";
-this.KC0?.Id]); this.H3S = !1), []);
+this.KC0?.Id]); this.fYS = !1), []);
         i.push(...ModelManager_1.ModelManager.PianoGameplayModel.EnterGameplay());
-        this.BLM(), ControllerHolder_1.ControllerHolder.PianoGameplayController.StartPianoQte(), i.push(this.Kda.CreateByActorAsync(this.GetItem(3).GetOwner()));
+        this.n8M(), ControllerHolder_1.ControllerHolder.PianoGameplayController.StartPianoQte(), i.push(this.Kda.CreateByActorAsync(this.GetItem(3).GetOwner()));
         this.Fk1();
         this.GetItem(7)?.SetUIActive(!1);
         this.yK0 = 0;
         this.lqt();
-        this.lOS(ModelManager_1.ModelManager.PianoGameplayModel.GameplayStage);
+        this.i$S(ModelManager_1.ModelManager.PianoGameplayModel.GameplayStage);
         this.NRe = !0, await Promise.all(i)
     }
-    BLM()
+    n8M()
     {
         var t = this.GetButton(0)?.GetOwner()?.GetComponentByClass(UE.UIItem.StaticClass());
         t = (t && ModelManager_1.ModelManager.PianoGameplayModel.AddPianoQteBtnItem(new PianoGameplayDefine_1.PianoQteBtnItem(InputMappingsDefine_1.actionMappings.钢琴琴键J, t, !1)); this.GetButton(1)?.GetOwner()?.GetComponentByClass(UE.UIItem.StaticClass()));
@@ -224,25 +224,25 @@ this.KC0?.Id]); this.H3S = !1), []);
     OnTick(t)
     {
         for (const i of this.ESm) i === InputMappingsDefine_1.actionMappings.Ui方向上 ? InputController_1.InputController.InputAxis(InputEnums_1.EInputAxis.MoveForward, 1) : i === InputMappingsDefine_1.actionMappings.Ui方向下 ? InputController_1.InputController.InputAxis(InputEnums_1.EInputAxis.MoveForward, -1) : i === InputMappingsDefine_1.actionMappings.Ui方向左 ? InputController_1.InputController.InputAxis(InputEnums_1.EInputAxis.MoveRight, -1) : i === InputMappingsDefine_1.actionMappings.Ui方向右 && InputController_1.InputController.InputAxis(InputEnums_1.EInputAxis.MoveRight, 1);
-        this.swv?.Tick(t), Info_1.Info.IsBuildShipping || this.GDM()
+        this.swv?.Tick(t), Info_1.Info.IsBuildShipping || this.O$M()
     }
     OnBeforeHide()
     {
-        this.O6M()
+        this.d1E()
     }
     OnBeforeDestroy()
     {
-        this.U6M = !1, ControllerHolder_1.ControllerHolder.PianoGameplayController.ExitPianoGameplay(), ModelManager_1.ModelManager.PianoGameplayModel.ExitGameplay();
+        this.h1E = !1, ControllerHolder_1.ControllerHolder.PianoGameplayController.ExitPianoGameplay(), ModelManager_1.ModelManager.PianoGameplayModel.ExitGameplay();
         this.ESm.clear(), ControllerHolder_1.ControllerHolder.PianoGameplayController.StopPianoQte(), ModelManager_1.ModelManager.PianoGameplayModel.ClearPianoQteBtnItemList();
-        this.B6M.Clear();
-        this.G6M = !1;
-        this.V6M();
+        this.l1E.Clear();
+        this.c1E = !1;
+        this.C1E();
         this.xC0 && this.xC0?.Clear();
         this.xC0 = void 0;
         this.y5r && this.y5r?.StopAudio();
         this.y5r = void 0;
         this.Vk1();
-        this.xDM = !1
+        this.k$M = !1
     }
     CheckCondition()
     {
@@ -254,21 +254,21 @@ this.KC0?.Id]); this.H3S = !1), []);
     }
     OnAddEventListener()
     {
-        this.AddInputEvent(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPianoGameplayUpdateSubtitle; this.$3S), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UIViewPortSizeChanged; this.X3S), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ShowTypeChange; this.awv), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerChange; this.lqt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPianoGameplayStageChanged; this.lOS), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUiTextEnableUseDebugFixedDuration; this.kDM)
+        this.AddInputEvent(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPianoGameplayUpdateSubtitle; this.pYS), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UIViewPortSizeChanged; this.MYS), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ShowTypeChange; this.awv), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerChange; this.lqt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPianoGameplayStageChanged; this.i$S), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUiTextEnableUseDebugFixedDuration; this.G$M)
     }
     OnRemoveEventListener()
     {
-        this.RemoveInputEvent(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPianoGameplayUpdateSubtitle; this.$3S), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UIViewPortSizeChanged; this.X3S), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ShowTypeChange; this.awv), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerChange; this.lqt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPianoGameplayStageChanged; this.lOS), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUiTextEnableUseDebugFixedDuration; this.kDM)
+        this.RemoveInputEvent(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPianoGameplayUpdateSubtitle; this.pYS), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UIViewPortSizeChanged; this.MYS), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ShowTypeChange; this.awv), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerChange; this.lqt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPianoGameplayStageChanged; this.i$S), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUiTextEnableUseDebugFixedDuration; this.G$M)
     }
     AddInputEvent()
     {
-        InputDistributeController_1.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.NavigationTopDown; this.$Rf), InputDistributeController_1.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.NavigationLeftRight; this.$Rf), InputDistributeController_1.InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.Ui方向上; this.bOi), InputDistributeController_1.InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.Ui方向下; this.bOi), InputDistributeController_1.InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.Ui方向左; this.bOi), InputDistributeController_1.InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.Ui方向右; this.bOi), InputDistributeController_1.InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.钢琴琴键J; this.RcS), InputDistributeController_1.InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.钢琴琴键K; this.RcS), InputDistributeController_1.InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.钢琴琴键L; this.RcS)
+        InputDistributeController_1.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.NavigationTopDown; this.$Rf), InputDistributeController_1.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.NavigationLeftRight; this.$Rf), InputDistributeController_1.InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.Ui方向上; this.bOi), InputDistributeController_1.InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.Ui方向下; this.bOi), InputDistributeController_1.InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.Ui方向左; this.bOi), InputDistributeController_1.InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.Ui方向右; this.bOi), InputDistributeController_1.InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.钢琴琴键J; this.EfS), InputDistributeController_1.InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.钢琴琴键K; this.EfS), InputDistributeController_1.InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.钢琴琴键L; this.EfS)
     }
     RemoveInputEvent()
     {
-        InputDistributeController_1.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.NavigationTopDown; this.$Rf), InputDistributeController_1.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.NavigationLeftRight; this.$Rf), InputDistributeController_1.InputDistributeController.UnBindAction(InputMappingsDefine_1.actionMappings.Ui方向上; this.bOi), InputDistributeController_1.InputDistributeController.UnBindAction(InputMappingsDefine_1.actionMappings.Ui方向下; this.bOi), InputDistributeController_1.InputDistributeController.UnBindAction(InputMappingsDefine_1.actionMappings.Ui方向左; this.bOi), InputDistributeController_1.InputDistributeController.UnBindAction(InputMappingsDefine_1.actionMappings.Ui方向右; this.bOi), InputDistributeController_1.InputDistributeController.UnBindAction(InputMappingsDefine_1.actionMappings.钢琴琴键J; this.RcS), InputDistributeController_1.InputDistributeController.UnBindAction(InputMappingsDefine_1.actionMappings.钢琴琴键K; this.RcS), InputDistributeController_1.InputDistributeController.UnBindAction(InputMappingsDefine_1.actionMappings.钢琴琴键L; this.RcS)
+        InputDistributeController_1.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.NavigationTopDown; this.$Rf), InputDistributeController_1.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.NavigationLeftRight; this.$Rf), InputDistributeController_1.InputDistributeController.UnBindAction(InputMappingsDefine_1.actionMappings.Ui方向上; this.bOi), InputDistributeController_1.InputDistributeController.UnBindAction(InputMappingsDefine_1.actionMappings.Ui方向下; this.bOi), InputDistributeController_1.InputDistributeController.UnBindAction(InputMappingsDefine_1.actionMappings.Ui方向左; this.bOi), InputDistributeController_1.InputDistributeController.UnBindAction(InputMappingsDefine_1.actionMappings.Ui方向右; this.bOi), InputDistributeController_1.InputDistributeController.UnBindAction(InputMappingsDefine_1.actionMappings.钢琴琴键J; this.EfS), InputDistributeController_1.InputDistributeController.UnBindAction(InputMappingsDefine_1.actionMappings.钢琴琴键K; this.EfS), InputDistributeController_1.InputDistributeController.UnBindAction(InputMappingsDefine_1.actionMappings.钢琴琴键L; this.EfS)
     }
-    ULM(t)
+    o8M(t)
     {
         this.NRe !== !t && (this.NRe = !t; this.NRe && this.ESm.clear(); this.swv && (this.swv.SetEnable(t), t ? this.swv.ShowBattleVisibleChildView() : this.swv.HideBattleVisibleChildView()), InputDistributeController_1.InputDistributeController.RefreshInputTag())
     }
@@ -324,42 +324,42 @@ this.KC0?.Id]); this.H3S = !1), []);
         var t = this.GetItem(5)?.GetOwner();
         if (t && t.IsA(UE.UIContainerActor.StaticClass())) return t
     }
-    W3S()
+    vYS()
     {
         var t;
-        this.F3S && this.F3S.UiStyle && this.F3S.UiStyle.UiStyle && this.aOS && (t = this.F3S.UiStyle.UiStyle; this.x6M = t.FadeInEffect ?? 0; this.k6M = t.FadeOutEffect ?? 0; this.aOS.SetFontSize(t.FontSize); this.X3S(), ModelManager_1.ModelManager.PianoGameplayModel?.UiTextDebugEnable ? this.N3S = ModelManager_1.ModelManager.PianoGameplayModel?.UiTextDebugFixedDuration ?? 0 : this.N3S = 1e3 * t.Duration)
+        this.dYS && this.dYS.UiStyle && this.dYS.UiStyle.UiStyle && this.e$S && (t = this.dYS.UiStyle.UiStyle; this._1E = t.FadeInEffect ?? 0; this.u1E = t.FadeOutEffect ?? 0; this.e$S.SetFontSize(t.FontSize); this.MYS(), ModelManager_1.ModelManager.PianoGameplayModel?.UiTextDebugEnable ? this.mYS = ModelManager_1.ModelManager.PianoGameplayModel?.UiTextDebugFixedDuration ?? 0 : this.mYS = 1e3 * t.Duration)
     }
-    j6M()
+    v1E()
     {
-        this.U6M = !1, LguiUtil_1.LguiUtil.SetLocalTextNew(this.aOS; this.KC0.TidTalk ?? "");
-        this.H3S = !0;
-        this.B6M.HasFadeIn(this.x6M) ? this.B6M.PlayIn(this.x6M; this.q6M) : this.xC0 ? this.xC0.Play() : (this.B6M.ShowImmediately(); this.q6M())
+        this.h1E = !1, LguiUtil_1.LguiUtil.SetLocalTextNew(this.e$S; this.KC0.TidTalk ?? "");
+        this.fYS = !0;
+        this.l1E.HasFadeIn(this._1E) ? this.l1E.PlayIn(this._1E; this.m1E) : this.xC0 ? this.xC0.Play() : (this.l1E.ShowImmediately(); this.m1E())
     }
-    V6M()
+    C1E()
     {
-        this.j3S && this.j3S.Valid() && TimerSystem_1.TimerSystem.Remove(this.j3S);
-        this.j3S = void 0
+        this.CYS && this.CYS.Valid() && TimerSystem_1.TimerSystem.Remove(this.CYS);
+        this.CYS = void 0
     }
-    O6M()
+    d1E()
     {
-        this.U6M = !1;
-        this.xDM = !1;
-        this.V3S = !1;
-        this.H3S = !1;
-        this.G6M = !1;
-        this.V6M();
+        this.h1E = !1;
+        this.k$M = !1;
+        this.gYS = !1;
+        this.fYS = !1;
+        this.c1E = !1;
+        this.C1E();
         this.xC0?.Stop();
         this.y5r?.StopAudio();
-        this.B6M.Stop()
+        this.l1E.Stop()
     }
-    F6M()
+    g1E()
     {
-        this.H3S || this.V3S || this.G6M || this.j3S || (this.N3S < 0 ? this.xDM = !0 : (this.xDM = !1; this.j3S = this.N3S < TimerSystem_1.MIN_TIME ? TimerSystem_1.TimerSystem.Next(this.N6M) : TimerSystem_1.TimerSystem.Delay(this.N6M; this.N3S)))
+        this.fYS || this.gYS || this.c1E || this.CYS || (this.mYS < 0 ? this.k$M = !0 : (this.k$M = !1; this.CYS = this.mYS < TimerSystem_1.MIN_TIME ? TimerSystem_1.TimerSystem.Next(this.f1E) : TimerSystem_1.TimerSystem.Delay(this.f1E; this.mYS)))
     }
-    GDM()
+    O$M()
     {
         var t, i, e, s, n;
-        ModelManager_1.ModelManager.PianoGameplayModel?.UiTextDebugShowWidthHeightRatio && this.hOS?.bIsUIActive && (t = GlobalData_1.GlobalData.World.GetWorld()) && (s = this.RootItem.GetWidth(); n = this.RootItem.GetHeight(); i = this.hOS.GetWidth() / s; e = this.hOS.GetHeight() / n; s = this.hOS.GetAnchorOffsetX() / s; n = this.hOS.GetAnchorOffsetY() / n, UE.KismetSystemLibrary.PrintString(t, `当前UI字幕宽高比: [${i}:${e}]
+        ModelManager_1.ModelManager.PianoGameplayModel?.UiTextDebugShowWidthHeightRatio && this.t$S?.bIsUIActive && (t = GlobalData_1.GlobalData.World.GetWorld()) && (s = this.RootItem.GetWidth(); n = this.RootItem.GetHeight(); i = this.t$S.GetWidth() / s; e = this.t$S.GetHeight() / n; s = this.t$S.GetAnchorOffsetX() / s; n = this.t$S.GetAnchorOffsetY() / n, UE.KismetSystemLibrary.PrintString(t, `当前UI字幕宽高比: [${i}:${e}]
  当前UI字幕位置比例: [${s}:${n}]`, !0, !0, new UE.LinearColor(0, 1, 0, 1), 5))
     }
 }

@@ -1,4 +1,14 @@
 "use strict";
+var __decorate = this && this.__decorate || function (t, e, i, r)
+{
+    var n;
+    o = arguments.length;
+    s = o < 3 ? e : null === r ? r = Object.getOwnPropertyDescriptor(e, i) : r;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) s = Reflect.decorate(t, e, i, r);
+    else
+        for (var a = t.length - 1; 0 <= a; a--)(n = t[a]) && (s = (o < 3 ? n(s) : 3 < o ? n(e, i, s) : n(e, i)) || s);
+    return 3 < o && s && Object.defineProperty(e, i, s), s
+};
 Object.defineProperty(exports, "__esModule",
 {
     value: !0
@@ -202,12 +212,12 @@ class ActivityModel extends ModelBase_1.ModelBase
     {
         return ModelManager_1.ModelManager.FunctionModel.IsOpen(10053)
     }
-    YtS()
+    ZtS()
     {
-        var t = this.ztS();
+        var t = this.eiS();
         return !!t && !t.IsAllSignRewardReceived()
     }
-    ztS()
+    eiS()
     {
         var t = this.GetActivitiesByType(Protocol_1.Aki.Protocol.uks.Proto_Sign);
         if (t?.length)
@@ -223,7 +233,7 @@ class ActivityModel extends ModelBase_1.ModelBase
     {
         if (t?.length)
         {
-            var e = this.YtS() ? ActivityCommonDefine_1.ACTIVITY_NEWBIE_FILTER_TAB_TYPE : ActivityCommonDefine_1.ACTIVITY_RECOMMEND_FILTER_TAB_TYPE;
+            var e = this.ZtS() ? ActivityCommonDefine_1.ACTIVITY_NEWBIE_FILTER_TAB_TYPE : ActivityCommonDefine_1.ACTIVITY_RECOMMEND_FILTER_TAB_TYPE;
             e = this.usv(t, e);
             if (void 0 !== e) return e;
             for (const i of t)
@@ -265,6 +275,14 @@ class ActivityModel extends ModelBase_1.ModelBase
     }
     GetCurrentShowingActivities()
     {
+        if (Macro_1.NOT_SHIPPING_ENVIRONMENT)
+        {
+            const t = this.hMc();
+            return t.forEach(t =>
+            {
+                t.UpdateImportantBubble()
+            }), ActivityModel.SortActivityList(t), t
+        }
         let t = Array.from(this.W4e.values());
         return (t = t.filter(t => !t.IsHiddenByConfig())).forEach(t =>
         {
@@ -345,7 +363,7 @@ class ActivityModel extends ModelBase_1.ModelBase
     }
     GetActivityRedDotState(t)
     {
-        return this.GetActivityById(t)?.RedPointShowState ?? !1
+        return !(Macro_1.NOT_SHIPPING_ENVIRONMENT && this.iec && !this.rec.includes(t)) && (this.GetActivityById(t)?.RedPointShowState ?? !1)
     }
     GetActivityPermanentFilterId()
     {
@@ -459,11 +477,11 @@ class ActivityModel extends ModelBase_1.ModelBase
         o = t.EndShowTime;
         s = t.EndLimitTime;
         let a = "";
-        v = !0;
-        _ = 0;
-        var c = t.LocalConfig;
-        h = c ? c.TimeIsDisplay : 0;
-        return c?.OpenType === Protocol_1.Aki.Protocol.OS_.Proto_LimitToPermanent ? (t = t.CheckIfInLimitTime(), (v = i && t) && (1 === h ? (_ = 0; a = this.q5e) : 0 === h && (_ = s; a = this.WJp))) : (c?.OpenType === Protocol_1.Aki.Protocol.OS_.Proto_Permanent || c?.OpenType === Protocol_1.Aki.Protocol.OS_.Proto_TimeLimited && (0 !== n && 0 !== o && (v = !0; _ = r ? n : o; a = r ? this.O5e : this.N5e); 0 === n && 0 !== o && (v = !0; _ = o; a = this.N5e); 0 === n) && 0 === o) && (v = 1 === h; a = this.q5e), v && 0 < _ && (a = this.GetRemainTimeText(_, e ?? a) ?? ""), [v, a, _]
+        c = !0;
+        v = 0;
+        var _ = t.LocalConfig;
+        h = _ ? _.TimeIsDisplay : 0;
+        return _?.OpenType === Protocol_1.Aki.Protocol.OS_.Proto_LimitToPermanent ? (t = t.CheckIfInLimitTime(), (c = i && t) && (1 === h ? (v = 0; a = this.q5e) : 0 === h && (v = s; a = this.WJp))) : (_?.OpenType === Protocol_1.Aki.Protocol.OS_.Proto_Permanent || _?.OpenType === Protocol_1.Aki.Protocol.OS_.Proto_TimeLimited && (0 !== n && 0 !== o && (c = !0; v = r ? n : o; a = r ? this.O5e : this.N5e); 0 === n && 0 !== o && (c = !0; v = o; a = this.N5e); 0 === n) && 0 === o) && (c = 1 === h; a = this.q5e), c && 0 < v && (a = this.GetRemainTimeText(v, e ?? a) ?? ""), [c, a, v]
     }
     GetRemainTimeText(t, e)
     {
@@ -518,6 +536,10 @@ class ActivityModel extends ModelBase_1.ModelBase
     {
         this.Apl = t
     }
+    GetForceHideActivityTimeTextFlag()
+    {
+        return !!Info_1.Info.IsBuildDevelopmentOrDebug && this.Apl
+    }
     SetDebugFilterMode(t, e)
     {
         this.iec = t, e && (this.rec = e);
@@ -537,7 +559,8 @@ class ActivityModel extends ModelBase_1.ModelBase
     {
         return this.vdm
     }
-}(exports.ActivityModel = ActivityModel).SortFunc = (t, e) =>
+}
+ActivityModel.SortFunc = (t, e) =>
 {
     if (t.SortSinkStateCached !== e.SortSinkStateCached) return t.SortSinkStateCached ? 1 : -1;
     if (t.IsShowImportantBubble !== e.IsShowImportantBubble) return t.IsShowImportantBubble ? -1 : 1;
@@ -548,5 +571,6 @@ class ActivityModel extends ModelBase_1.ModelBase
         if (0 < i && 0 < r && i !== r) return i - r
     }
     return t.Sort !== e.Sort ? t.Sort - e.Sort : t.BeginOpenTime !== e.BeginOpenTime ? t.BeginOpenTime - e.BeginOpenTime : t.Id - e.Id
-};
+}, __decorate([Macro_1.MethodPruner], ActivityModel.prototype, "GetForceHideActivityTimeTextFlag", null);
+exports.ActivityModel = ActivityModel;
 //# sourceMappingURL=ActivityModel.js.map

@@ -19,7 +19,7 @@ class PhotoLightItem extends GridProxyAbstract_1.GridProxyAbstract
         this.OnLightClick = t =>
         {};
         this.gQl = !0;
-        this.MgM = new PhotoUnlockAnimPlayer_1.PhotoUnlockAnimPlayer;
+        this.LPM = new PhotoUnlockAnimPlayer_1.PhotoUnlockAnimPlayer;
         this.N8e = t =>
         {
             1 === t && (this.gQl ? this.OnLightClick(this.GridIndex) : (this.EUt(!1, !1), 0 !== this.Pe.RelativeItem && ItemController_1.ItemController.OpenItemTipsByItemId(this.Pe.RelativeItem)))
@@ -44,7 +44,7 @@ this.N8e]]
         this.GetItem(6)?.SetUIActive(!this.gQl);
         this.GetSprite(5)?.SetUIActive(!1);
         this.EUt(e, !1);
-        this.MgM.TryPlay(this.RootItem, t.RelativeItem)
+        this.LPM.TryPlay(this.RootItem, t.RelativeItem)
     }
     EUt(t, e)
     {
@@ -64,7 +64,7 @@ this.N8e]]
     }
     OnBeforeDestroy()
     {
-        this.MgM.Clear()
+        this.LPM.Clear()
     }
 }
 exports.PhotoLightItem = PhotoLightItem;

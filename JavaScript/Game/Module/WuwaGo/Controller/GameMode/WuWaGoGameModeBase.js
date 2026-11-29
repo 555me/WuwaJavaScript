@@ -55,7 +55,7 @@ class WuWaGoGameModeBase
         this.Qsv = void 0;
         this.Xsv = !1;
         this.$fy = !1;
-        this.UUS = void 0;
+        this.g3S = void 0;
         this.OQe = 0;
         this.Giv = void 0;
         this.Kyv = !1;
@@ -109,7 +109,7 @@ class WuWaGoGameModeBase
         });
         this.LZs();
         this.is0(t);
-        this.tv0(t), t.UnlockAllEntities(), await this.xUS(), await UiManager_1.UiManager.OpenViewAsync("WuWaGoView"), await this.L2v();
+        this.tv0(t), t.UnlockAllEntities(), await this.f3S(), await UiManager_1.UiManager.OpenViewAsync("WuWaGoView"), await this.L2v();
         this.Ysv();
         this.zW0();
         this.OnStart()
@@ -120,7 +120,7 @@ class WuWaGoGameModeBase
         try
         {
             UiManager_1.UiManager.CloseView("WuWaGoView");
-            this.BUS();
+            this.C3S();
             this.DZs();
             this.Oiv();
             this.Kyv = !1;
@@ -151,16 +151,16 @@ class WuWaGoGameModeBase
         this.RollbackManager?.TickYield();
         this.RollbackManager?.IsRestoring || (this.OnTick(t); this.TL0(t))
     }
-    async xUS()
+    async f3S()
     {
         var t = ModelManager_1.ModelManager.SceneTeamModel;
         e = (t.IsTeamReady || (e = t.LoadTeamPromise?.Promise) && await Promise.race([e.catch(() =>
         {}), TimerSystem_1.TimerSystem.Wait(DISABLE_ENTITY_WAIT_TIMEOUT_MS)]); t.GetCurrentEntity?.Entity);
-        e && (this.UUS = e; this.OQe = e.Disable(WUWAGO))
+        e && (this.g3S = e; this.OQe = e.Disable(WUWAGO))
     }
-    BUS()
+    C3S()
     {
-        this.UUS && (this.UUS.Enable(this.OQe, WUWAGO); this.UUS = void 0; this.OQe = 0)
+        this.g3S && (this.g3S.Enable(this.OQe, WUWAGO); this.g3S = void 0; this.OQe = 0)
     }
     OnTick(t)
     {}

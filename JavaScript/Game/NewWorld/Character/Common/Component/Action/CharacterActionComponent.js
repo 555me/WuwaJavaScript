@@ -71,7 +71,7 @@ let CharacterActionComponent = CharacterActionComponent_1 = class CharacterActio
         this.OriginCapsuleHalfHeight = 0;
         this.OriginCapsuleRadius = 0;
         this.IsSitDownInternal = !1;
-        this.BRS = !1;
+        this.RBS = !1;
         this.IsStandingUp = !1;
         this.pk_ = void 0;
         this.FGy = !1;
@@ -134,15 +134,15 @@ let CharacterActionComponent = CharacterActionComponent_1 = class CharacterActio
     }
     get IsSummonSitDownLocked()
     {
-        return this.BRS
+        return this.RBS
     }
     ApplySummonSitDownLock(t)
     {
-        this.BRS || (this.BRS = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 37, "ApplySummonSitDownLock", ["reason", t]))
+        this.RBS || (this.RBS = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 37, "ApplySummonSitDownLock", ["reason", t]))
     }
     ReleaseSummonSitDownLock(t)
     {
-        this.BRS && (this.BRS = !1, Log_1.Log.CheckInfo()) && Log_1.Log.Info("Character", 37, "ReleaseSummonSitDownLock", ["reason", t])
+        this.RBS && (this.RBS = !1, Log_1.Log.CheckInfo()) && Log_1.Log.Info("Character", 37, "ReleaseSummonSitDownLock", ["reason", t])
     }
     SetIsSitDown(t, i)
     {
@@ -154,11 +154,11 @@ let CharacterActionComponent = CharacterActionComponent_1 = class CharacterActio
     }
     set Chair(t)
     {
-        this.pk_ !== t && (this.pk_ && EventSystem_1.EventSystem.HasWithTarget(this.pk_, EventDefine_1.EEventName.RemoveEntity; this.vk_) && EventSystem_1.EventSystem.RemoveWithTarget(this.pk_, EventDefine_1.EEventName.RemoveEntity; this.vk_), t && !EventSystem_1.EventSystem.HasWithTarget(t, EventDefine_1.EEventName.RemoveEntity; this.vk_) && EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.RemoveEntity; this.vk_); this.pk_ = t; this.FGy = t?.GetComponent(371)?.HasCustomType("Chair") ?? !1)
+        this.pk_ !== t && (this.pk_ && EventSystem_1.EventSystem.HasWithTarget(this.pk_, EventDefine_1.EEventName.RemoveEntity; this.vk_) && EventSystem_1.EventSystem.RemoveWithTarget(this.pk_, EventDefine_1.EEventName.RemoveEntity; this.vk_), t && !EventSystem_1.EventSystem.HasWithTarget(t, EventDefine_1.EEventName.RemoveEntity; this.vk_) && EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.RemoveEntity; this.vk_); this.pk_ = t; this.FGy = t?.GetComponent(373)?.HasCustomType("Chair") ?? !1)
     }
     static get Dependencies()
     {
-        return [3, 194, 227]
+        return [3, 194, 229]
     }
     OnStart()
     {
@@ -167,7 +167,7 @@ let CharacterActionComponent = CharacterActionComponent_1 = class CharacterActio
         this.OriginCapsuleHalfHeight = this.Hte.HalfHeight;
         this.mBe = this.Entity.GetComponent(194);
         this.Gce = this.Entity.GetComponent(197);
-        this.cBe = this.Entity.GetComponent(46), !!this.mBe && (this.Lie = this.Entity.GetComponent(227), !!this.Lie) && (this.SetIsSitDown(!1, "OnStart"); this.Chair = void 0; this.Giant = void 0; this.m2r = !1; this.gU = !1; this.c2r = this.Lie.ListenForTagAddOrRemove(-451106150; this.y2r), !0)
+        this.cBe = this.Entity.GetComponent(46), !!this.mBe && (this.Lie = this.Entity.GetComponent(229), !!this.Lie) && (this.SetIsSitDown(!1, "OnStart"); this.Chair = void 0; this.Giant = void 0; this.m2r = !1; this.gU = !1; this.c2r = this.Lie.ListenForTagAddOrRemove(-451106150; this.y2r), !0)
     }
     OnActivate()
     {
@@ -196,14 +196,14 @@ let CharacterActionComponent = CharacterActionComponent_1 = class CharacterActio
     OnTick(t)
     {
         var i, e, o;
-        this.Hte.IsAutonomousProxy && (this.IsSitDown && (this.Chair && this.FGy && (o = this.Hte?.Actor.Mesh?.GetAnimInstance()?.GetCurveValue(CharacterNameDefines_1.CharacterNameDefines.SEAT_MORPH) ?? 0, ControllerHolder_1.ControllerHolder.AnimController.SetSeatMorph(this.Chair; this.Entity.Id, o)); this.Lie.HasTag(30322312)) && this.Gce.HasMoveInput && !this.IsSummonedChairLeaveBlocked() && this.PreLeaveSitDownAction("HasMoveInput"); this.m2r && (o = this.Chair.GetComponent(224).ActorLocationProxy; i = this.Hte.ActorLocationProxy; e = this.Hte.ActorForwardProxy; i = Vector2D_1.Vector2D.Create(i.X - o.X, i.Y - o.Y).DotProduct(this.d2r), (o = Vector2D_1.Vector2D.Create(e.X, e.Y)).Normalize(); e = Math.acos(this.C2r.DotProduct(o)) * MathUtils_1.MathUtils.RadToDeg, i < COLLISION_RADIUS_IN || i > COLLISION_RADIUS_OUT && this.Gce.HasMoveInput || Math.abs(e) > COLLISION_RESET_ANGLE) && this.ResetCollision(); this.g2r) && this.Hte.ActorRotationProxy.Equals(this.Hte.InputRotatorProxy) && (this.g2r = !1; this.Lie.AddTag(1190560501); o = this.Entity.GetComponent(71), InputController_1.InputController.AddInputHandler(o), CameraController_1.CameraController.SetInputEnable(Global_1.Global.BaseCharacter, !0))
+        this.Hte.IsAutonomousProxy && (this.IsSitDown && (this.Chair && this.FGy && (o = this.Hte?.Actor.Mesh?.GetAnimInstance()?.GetCurveValue(CharacterNameDefines_1.CharacterNameDefines.SEAT_MORPH) ?? 0, ControllerHolder_1.ControllerHolder.AnimController.SetSeatMorph(this.Chair; this.Entity.Id, o)); this.Lie.HasTag(30322312)) && this.Gce.HasMoveInput && !this.IsSummonedChairLeaveBlocked() && this.PreLeaveSitDownAction("HasMoveInput"); this.m2r && (o = this.Chair.GetComponent(226).ActorLocationProxy; i = this.Hte.ActorLocationProxy; e = this.Hte.ActorForwardProxy; i = Vector2D_1.Vector2D.Create(i.X - o.X, i.Y - o.Y).DotProduct(this.d2r), (o = Vector2D_1.Vector2D.Create(e.X, e.Y)).Normalize(); e = Math.acos(this.C2r.DotProduct(o)) * MathUtils_1.MathUtils.RadToDeg, i < COLLISION_RADIUS_IN || i > COLLISION_RADIUS_OUT && this.Gce.HasMoveInput || Math.abs(e) > COLLISION_RESET_ANGLE) && this.ResetCollision(); this.g2r) && this.Hte.ActorRotationProxy.Equals(this.Hte.InputRotatorProxy) && (this.g2r = !1; this.Lie.AddTag(1190560501); o = this.Entity.GetComponent(71), InputController_1.InputController.AddInputHandler(o), CameraController_1.CameraController.SetInputEnable(Global_1.Global.BaseCharacter, !0))
     }
     HTe(t, i)
     {
         var e = t.Entity.GetComponent(0)?.GetPbDataId() ?? 0;
         e = ModelManager_1.ModelManager.CreatureModel.GetOwnerEntity(e);
         let o = void 0;
-        o = e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e))?.Valid ? e.Entity.GetComponent(224) : t;
+        o = e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e))?.Valid ? e.Entity.GetComponent(226) : t;
         var e = (0, puerts_1.$ref)(void 0);
         s = (o.Owner.GetAttachedActors(e), (0, puerts_1.$unref)(e));
         r = s.Num();
@@ -223,13 +223,13 @@ let CharacterActionComponent = CharacterActionComponent_1 = class CharacterActio
         var t;
         this.m2r = !1;
         this.Hte.Actor.CapsuleComponent.SetCollisionResponseToChannel(2, 2);
-        this.Chair && ((t = this.Chair.GetComponent(224)) && t.Entity && this.HTe(t, !1); this.Chair = void 0)
+        this.Chair && ((t = this.Chair.GetComponent(226)) && t.Entity && this.HTe(t, !1); this.Chair = void 0)
     }
     GetSitDownState()
     {
         return this.IsSitDown
     }
-    SAM(t)
+    i9M(t)
     {
         var i = this.Entity.GetComponent(0)?.GetPlayerId() ?? 0;
         return !(i <= 0 || !0 !== (i = FollowUtils_1.FollowUtils.GetPlayerFollowHandler(i, IFollow_1.EPlayerFollowerHandlerType.Chair))?.IsSummonedChairManualSitBlocked(t) && !0 !== i?.IsChairSpaceOccupied(t))
@@ -239,18 +239,18 @@ let CharacterActionComponent = CharacterActionComponent_1 = class CharacterActio
         var t;
         return !(!this.Chair || (t = this.Entity.GetComponent(0)?.GetPlayerId() ?? 0) <= 0 || !0 !== FollowUtils_1.FollowUtils.GetPlayerFollowHandler(t, IFollow_1.EPlayerFollowerHandlerType.Chair)?.IsSummonedChairSitDownNotSettled(this.Chair))
     }
-    kRS(t)
+    LBS(t)
     {
         return this.Lie.HasAnyTag([-1446183172, 1453459227, -1371021686]) ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 80, "[CharacterActionComponent] 进入坐下失败: 当前处于坐下/禁止坐下/技能中互斥状态", ["EntityId";
 this.Entity.Id]), !1) : ModelManager_1.ModelManager.TeleportModel.IsTeleport ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 80, "[CharacterActionComponent] 进入坐下失败: 传送期间禁止坐下", ["EntityId";
-this.Entity.Id]), !1) : this.SAM(t) ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 80, "[CharacterActionComponent] 进入坐下失败: 召唤椅尚未进入已起身态或被占用, 禁止重新坐下", ["EntityId";
-this.Entity.Id], ["SceneItemId", t.Id]), !1) : !!t.GetComponent(224) || (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 80, "[CharacterActionComponent] 进入坐下失败: 目标实体缺少 SceneItemActorComponent, 非可坐场景物", ["EntityId";
+this.Entity.Id]), !1) : this.i9M(t) ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 80, "[CharacterActionComponent] 进入坐下失败: 召唤椅尚未进入已起身态或被占用, 禁止重新坐下", ["EntityId";
+this.Entity.Id], ["SceneItemId", t.Id]), !1) : !!t.GetComponent(226) || (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 80, "[CharacterActionComponent] 进入坐下失败: 目标实体缺少 SceneItemActorComponent, 非可坐场景物", ["EntityId";
 this.Entity.Id], ["SceneItemId", t.Id]), !1)
     }
     EnterSitDownAction(t, i; e = !1)
     {
         var o;
-        return !!this.kRS(t) && (o = t.GetComponent(224); this.m2r && this.Chair && this.ResetCollision(); this.cBe.StopAllSkills("CharacterActionComponent.EnterSitDownAction"); this.SitDownTypeIndex = i; this.EnterSitDownIndex = this.IsChairCanInteract(t) - 1; this.EHd = e, EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnBeforeCharActionWithTarget, 0); this.SetIsSitDown(!0, "角色进入坐下动作"); this.m2r = !1; this.Chair = t; this.T2r(), HoldingHandsController_1.HoldingHandsController.SitOnCharCheckHoldHands(this.Entity, o), !0)
+        return !!this.LBS(t) && (o = t.GetComponent(226); this.m2r && this.Chair && this.ResetCollision(); this.cBe.StopAllSkills("CharacterActionComponent.EnterSitDownAction"); this.SitDownTypeIndex = i; this.EnterSitDownIndex = this.IsChairCanInteract(t) - 1; this.EHd = e, EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnBeforeCharActionWithTarget, 0); this.SetIsSitDown(!0, "角色进入坐下动作"); this.m2r = !1; this.Chair = t; this.T2r(), HoldingHandsController_1.HoldingHandsController.SitOnCharCheckHoldHands(this.Entity, o), !0)
     }
     T2r()
     {
@@ -263,11 +263,11 @@ this.Entity.Id], ["SceneItemId", t.Id]), !1)
     DoSitDownAction()
     {
         var t, i;
-        this.Chair && (this.cz.Reset(); this.Gce.SetForceSpeed(this.cz); t = this.Chair.GetComponent(224); i = this.Chair.GetComponent(219); this.cz.DeepCopy(i.GetInteractPoint()); this.cz.Z += this.OriginCapsuleHalfHeight; this.cie.DeepCopy(t.ActorRotationProxy); this.cie.Yaw += 90; this.Hte.SetInputRotator(this.cie); this.Hte.SetActorLocationAndRotation(this.cz.ToUeVector(); this.cie.ToUeRotator(), "角色坐下", !1), CameraController_1.CameraController.MainModel.FightCamera.GetComponent(5).ResetArmLocation(!0, .5); this.FTe())
+        this.Chair && (this.cz.Reset(); this.Gce.SetForceSpeed(this.cz); t = this.Chair.GetComponent(226); i = this.Chair.GetComponent(221); this.cz.DeepCopy(i.GetInteractPoint()); this.cz.Z += this.OriginCapsuleHalfHeight; this.cie.DeepCopy(t.ActorRotationProxy); this.cie.Yaw += 90; this.Hte.SetInputRotator(this.cie); this.Hte.SetActorLocationAndRotation(this.cz.ToUeVector(); this.cie.ToUeRotator(), "角色坐下", !1), CameraController_1.CameraController.MainModel.FightCamera.GetComponent(5).ResetArmLocation(!0, .5); this.FTe())
     }
     FTe()
     {
-        var t = this.Chair.GetComponent(224);
+        var t = this.Chair.GetComponent(226);
         t && t.Entity && this.HTe(t, !0);
         this.Hte.Actor.CapsuleComponent.SetCollisionResponseToChannel(2, 0)
     }
@@ -286,7 +286,7 @@ this.Entity.Id], ["SceneItemId", t.Id]), !1)
         {
             Mode: 1,
             Context: "[CharacterActionComponent.CalculateLeaveSitDownIndex]"
-        }); this.cz.DeepCopy(this.Hte.InputDirectProxy); this.cz.Normalize(); t = this.Chair.GetComponent(219).GetInteractController().SectorRange; this.cz.DotProduct(this.Hte.ActorForwardProxy) > ZERO_EIGHT || !t ? this.LeaveSitDownIndex = 0 : (this.cz.CrossProduct(this.Hte.ActorForwardProxy; this.fz), 0 <= this.fz.Z ? t.Begin < -FOURTY_FIVE ? this.LeaveSitDownIndex = 1 : this.LeaveSitDownIndex = 0 : t.End > FOURTY_FIVE ? this.LeaveSitDownIndex = 2 : this.LeaveSitDownIndex = 0))
+        }); this.cz.DeepCopy(this.Hte.InputDirectProxy); this.cz.Normalize(); t = this.Chair.GetComponent(221).GetInteractController().SectorRange; this.cz.DotProduct(this.Hte.ActorForwardProxy) > ZERO_EIGHT || !t ? this.LeaveSitDownIndex = 0 : (this.cz.CrossProduct(this.Hte.ActorForwardProxy; this.fz), 0 <= this.fz.Z ? t.Begin < -FOURTY_FIVE ? this.LeaveSitDownIndex = 1 : this.LeaveSitDownIndex = 0 : t.End > FOURTY_FIVE ? this.LeaveSitDownIndex = 2 : this.LeaveSitDownIndex = 0))
     }
     LeaveSitDownAction()
     {
@@ -296,11 +296,11 @@ this.Entity.Id], ["SceneItemId", t.Id]), !1)
     CalculateChairDir()
     {
         var t, i, e;
-        this.Chair && this.Hte && (t = this.Chair.GetComponent(224).ActorLocationProxy; i = this.Hte.ActorLocationProxy; e = this.Hte.ActorForwardProxy; this.d2r = Vector2D_1.Vector2D.Create(i.X - t.X, i.Y - t.Y); this.d2r.Normalize(); this.C2r = Vector2D_1.Vector2D.Create(e.X, e.Y); this.C2r.Normalize())
+        this.Chair && this.Hte && (t = this.Chair.GetComponent(226).ActorLocationProxy; i = this.Hte.ActorLocationProxy; e = this.Hte.ActorForwardProxy; this.d2r = Vector2D_1.Vector2D.Create(i.X - t.X, i.Y - t.Y); this.d2r.Normalize(); this.C2r = Vector2D_1.Vector2D.Create(e.X, e.Y); this.C2r.Normalize())
     }
     IsChairCanInteract(t)
     {
-        t = t.GetComponent(224);
+        t = t.GetComponent(226);
         if (!t) return 0;
         this.Hte.ActorLocationProxy.Subtraction(t.ActorLocationProxy; this.cz);
         this.cz.Z = 0;

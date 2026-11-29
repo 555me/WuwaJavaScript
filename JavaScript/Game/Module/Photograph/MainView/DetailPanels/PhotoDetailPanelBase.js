@@ -57,8 +57,8 @@ class PhotoDetailPanelBase extends UiPanelBase_1.UiPanelBase
         var e = this.ViewModel.CurrentMode;
         t = ConfigManager_1.ConfigManager.PhotographConfig.IsTabBanned(e; this.bD);
         e = !t && ConfigManager_1.ConfigManager.PhotographConfig.IsSubTabBanned(e; this.Afy);
-        this.qfM(this.TabLockPanelIndex, t);
-        this.qfM(this.SubTabLockPanelIndex, e);
+        this.$bM(this.TabLockPanelIndex, t);
+        this.$bM(this.SubTabLockPanelIndex, e);
         this.RefreshContentVisible()
     }
     RefreshContentVisible()
@@ -68,7 +68,7 @@ class PhotoDetailPanelBase extends UiPanelBase_1.UiPanelBase
         this.Afy = e, t && this.PlaySequence(this.SubTabSwitchSequenceName);
         this.RefreshLockState()
     }
-    qfM(e, t)
+    $bM(e, t)
     {
         e < 0 || this.GetItem(e)?.SetUIActive(t)
     }

@@ -244,6 +244,6 @@ let RenderMaskComponent = RenderMaskComponent_1 = class RenderMaskComponent exte
         if (t?.IsValid()) return t
     }
 };
-RenderMaskComponent = RenderMaskComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(293)], RenderMaskComponent);
+RenderMaskComponent = RenderMaskComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(295)], RenderMaskComponent);
 exports.RenderMaskComponent = RenderMaskComponent;
 //# sourceMappingURL=RenderMaskComponent.js.map

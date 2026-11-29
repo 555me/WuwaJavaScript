@@ -1,13 +1,13 @@
 "use strict";
-var __decorate = this && this.__decorate || function (e, t, n, o)
+var __decorate = this && this.__decorate || function (e, t, n, i)
 {
-    var s;
-    i = arguments.length;
-    r = i < 3 ? t : null === o ? o = Object.getOwnPropertyDescriptor(t, n) : o;
-    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) r = Reflect.decorate(e, t, n, o);
+    var o;
+    s = arguments.length;
+    r = s < 3 ? t : null === i ? i = Object.getOwnPropertyDescriptor(t, n) : i;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) r = Reflect.decorate(e, t, n, i);
     else
-        for (var h = e.length - 1; 0 <= h; h--)(s = e[h]) && (r = (i < 3 ? s(r) : 3 < i ? s(t, n, r) : s(t, n)) || r);
-    return 3 < i && r && Object.defineProperty(t, n, r), r
+        for (var h = e.length - 1; 0 <= h; h--)(o = e[h]) && (r = (s < 3 ? o(r) : 3 < s ? o(t, n, r) : o(t, n)) || r);
+    return 3 < s && r && Object.defineProperty(t, n, r), r
 };
 Object.defineProperty(exports, "__esModule",
 {
@@ -39,7 +39,7 @@ let VehicleFrozenComponent = class VehicleFrozenComponent extends MonsterFrozenC
     {
         return super.OnStart();
         this.mSe();
-        this.VehiclePerformComponent = this.Entity.GetComponent(256), !0
+        this.VehiclePerformComponent = this.Entity.GetComponent(258), !0
     }
     OnEnd()
     {
@@ -56,9 +56,10 @@ let VehicleFrozenComponent = class VehicleFrozenComponent extends MonsterFrozenC
     }
     RefreshFrozen()
     {
-        0 < this.FrozenLockSet.size || (this.VehiclePerformComponent?.Driver)?.GetComponent(18)?.IsFrozen() ? this.SetFrozen(!0) : this.SetFrozen(!1)
+        var e;
+        0 < this.FrozenLockSet.size ? this.SetFrozen(!0) : (e = this.VehiclePerformComponent?.Driver)?.GetComponent(18)?.IsFrozen() ? (CombatLog_1.CombatLog.Debug("Vehicle"; this.Entity, "[Vehicle]进入冰冻", ["driver", e.Id]); this.SetFrozen(!0)) : this.SetFrozen(!1)
     }
 };
-VehicleFrozenComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(362)], VehicleFrozenComponent);
+VehicleFrozenComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(364)], VehicleFrozenComponent);
 exports.VehicleFrozenComponent = VehicleFrozenComponent;
 //# sourceMappingURL=VehicleFrozenComponent.js.map

@@ -50,6 +50,6 @@ let SceneItemFishingPointComponent = class SceneItemFishingPointComponent extend
         e ? (this.Entity.EnableByKey(3); e = ModelManager_1.ModelManager.FishingModel.GetShipData().IsShipDriving(); this._H_(e), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.DriveFishingShipStateChanged; this._H_) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.DriveFishingShipStateChanged; this._H_)) : (EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.DriveFishingShipStateChanged; this._H_) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.DriveFishingShipStateChanged; this._H_); this.Entity.DisableByKey(3); this._H_(!1))
     }
 };
-SceneItemFishingPointComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(317)], SceneItemFishingPointComponent);
+SceneItemFishingPointComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(319)], SceneItemFishingPointComponent);
 exports.SceneItemFishingPointComponent = SceneItemFishingPointComponent;
 //# sourceMappingURL=SceneItemFishingPointComponent.js.map

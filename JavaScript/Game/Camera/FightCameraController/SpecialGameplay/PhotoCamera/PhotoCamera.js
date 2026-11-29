@@ -35,15 +35,15 @@ class PhotoCamera
         this.Huy = void 0;
         this.F6r = void 0;
         this.juy = void 0;
-        this.n5S = void 0;
-        this.s5S = void 0;
-        this.a5S = void 0;
-        this.h5S = Vector_1.Vector.Create();
-        this.l5S = !1;
-        this._5S = Vector_1.Vector.Create();
-        this.u5S = Quat_1.Quat.Create();
+        this.lZS = void 0;
+        this._ZS = void 0;
+        this.uZS = void 0;
+        this.cZS = Vector_1.Vector.Create();
+        this.dZS = !1;
+        this.mZS = Vector_1.Vector.Create();
+        this.gZS = Quat_1.Quat.Create();
         this.$uy = void 0;
-        this.oOM = 0;
+        this.gXM = 0;
         this.xQh = void 0;
         this.Wuy = void 0;
         this.Kuy = !1;
@@ -57,8 +57,8 @@ class PhotoCamera
         this.Xuy = [1, 0, 7, 2, 3, 4, 6];
         this.Yuy = [5, 2, 4, 6];
         this.zuy = !1;
-        this.FVM = 0;
-        this.UoS = 0
+        this.dsE = 0;
+        this.$aS = 0
     }
     get CameraActor()
     {
@@ -86,11 +86,11 @@ class PhotoCamera
     }
     get PendingLens()
     {
-        return this.n5S
+        return this.lZS
     }
     get InheritedEntryPose()
     {
-        return this.s5S
+        return this._ZS
     }
     get IsInheritMode()
     {
@@ -98,16 +98,16 @@ class PhotoCamera
     }
     get InheritedFromMode()
     {
-        return this.a5S
+        return this.uZS
     }
     get PendingInheritWorldLocation()
     {
-        return this.l5S ? this.h5S : void 0
+        return this.dZS ? this.cZS : void 0
     }
     SetInheritedEntryPose(t)
     {
-        this.s5S = t;
-        this.l5S = !1
+        this._ZS = t;
+        this.dZS = !1
     }
     SetCharacter(t)
     {
@@ -115,9 +115,9 @@ class PhotoCamera
     }
     ChangeCharacter(t)
     {
-        this.wBi || this.F6r === t || (this.Zuy(!1); this.hcy(!1); this._cy(!1); this.F6r = t; this.Zuy(!0), void 0 !== this.$uy && this.xcy(this.$uy); this.c5S(t); this.nOM())
+        this.wBi || this.F6r === t || (this.Zuy(!1); this.hcy(!1); this._cy(!1); this.F6r = t; this.Zuy(!0), void 0 !== this.$uy && this.xcy(this.$uy); this.fZS(t); this.fXM())
     }
-    c5S(t)
+    fZS(t)
     {
         for (const i of this.Xuy) this.Nbp.get(i)?.CharacterChanged(t)
     }
@@ -127,7 +127,7 @@ class PhotoCamera
     }
     SetPendingLens(t)
     {
-        this.n5S = t
+        this.lZS = t
     }
     GetComponent(t)
     {
@@ -156,7 +156,7 @@ class PhotoCamera
             t.Activate()
         });
         this.Zuy(!0);
-        this.S4M(), void 0 !== this.juy && this.SwitchMode(this.juy)
+        this.KiE(), void 0 !== this.juy && this.SwitchMode(this.juy)
     }
     Update(t)
     {
@@ -167,7 +167,7 @@ class PhotoCamera
     {
         this.wBi = !0;
         this.zuy = !1;
-        this.M4M();
+        this.QiE();
         this.Zuy(!1);
         this.hcy(!1);
         this._cy(!1);
@@ -179,16 +179,16 @@ class PhotoCamera
         this.Huy = void 0;
         this.F6r = void 0;
         this.juy = void 0;
-        this.n5S = void 0;
-        this.s5S = void 0;
-        this.l5S = !1;
+        this.lZS = void 0;
+        this._ZS = void 0;
+        this.dZS = !1;
         this.$uy = void 0;
-        this.oOM = 0;
+        this.gXM = 0;
         this.xQh = void 0;
         this.Wuy = void 0;
         this.Kuy = !1;
         this.Quy = void 0;
-        this.FVM = 0;
+        this.dsE = 0;
         this.OnTiltRollChanged.clear();
         this.OnTemplateDepthOfFieldChanged.clear();
         this.IsDebugEnable = !1
@@ -198,14 +198,14 @@ class PhotoCamera
         var i = t.constructor.Id;
         this.Nbp.set(i, t), t.Init(this)
     }
-    S4M()
+    KiE()
     {
-        this.M4M();
-        this.UoS = CameraNearClipController_1.CameraNearClipController.EnableAbsoluteNearClip(250, CommonParamById_1.configCommonParamById.GetFloatConfig("PhotoCameraNearClipPlane") ?? 2)
+        this.QiE();
+        this.$aS = CameraNearClipController_1.CameraNearClipController.EnableAbsoluteNearClip(250, CommonParamById_1.configCommonParamById.GetFloatConfig("PhotoCameraNearClipPlane") ?? 2)
     }
-    M4M()
+    QiE()
     {
-        this.UoS <= 0 || (CameraNearClipController_1.CameraNearClipController.DisableCameraNearClip(this.UoS); this.UoS = 0)
+        this.$aS <= 0 || (CameraNearClipController_1.CameraNearClipController.DisableCameraNearClip(this.$aS); this.$aS = 0)
     }
     Zuy(t)
     {
@@ -222,10 +222,10 @@ class PhotoCamera
     async lUr(t)
     {
         var i = PhotoCameraDefine_1.photoModeConfigPathMap.get(t);
-        if (i) return this.d5S(i);
+        if (i) return this.CZS(i);
         Log_1.Log.CheckError() && Log_1.Log.Error("PhotoCamera", 59, "Invalid PhotoCamera mode", ["mode", t.toString()])
     }
-    async d5S(i)
+    async CZS(i)
     {
         const e = new CustomPromise_1.CustomPromise;
         return ResourceSystem_1.ResourceSystem.LoadTypeAsync("BP_PhotoCameraConfig_C", () =>
@@ -237,7 +237,7 @@ class PhotoCamera
             })
         }), e.Promise
     }
-    static m5S(t)
+    static pZS(t)
     {
         var i = UE.NewObject(UE.BP_PhotoCameraConfig_C.StaticClass(), GlobalData_1.GlobalData.World);
         return i.Type = t.Type;
@@ -251,72 +251,72 @@ class PhotoCamera
         i.Tags = t.Tags;
         i.NeedLeaveSitDownBeforeEnter = t.NeedLeaveSitDownBeforeEnter, i
     }
-    TAM()
+    s9M()
     {
-        return this.F6r?.GetEntityNoBlueprint()?.GetComponent(323)?.GetMorphType() ?? 0
+        return this.F6r?.GetEntityNoBlueprint()?.GetComponent(325)?.GetMorphType() ?? 0
     }
-    sOM()
+    CXM()
     {
         var t = (this.F6r?.GetEntityNoBlueprint())?.GetComponent(0);
-        return t ? PhotoCameraUtil_1.PhotoCameraUtil.GetBodyType(t.GetRoleId(); this.TAM()) : 0
+        return t ? PhotoCameraUtil_1.PhotoCameraUtil.GetBodyType(t.GetRoleId(); this.s9M()) : 0
     }
-    aOM(t, i)
+    pXM(t, i)
     {
         var e;
-        t && i && (e = this.sOM(), 0 !== (this.oOM = e)) && (i = i.BodyTypeDeltaConfig.Get(e)) && (PhotoCamera.wAM(t.CommonConfig, i, e), PhotoCamera.LAM(t.MoveConfig, i))
+        t && i && (e = this.CXM(), 0 !== (this.gXM = e)) && (i = i.BodyTypeDeltaConfig.Get(e)) && (PhotoCamera.h9M(t.CommonConfig, i, e), PhotoCamera.l9M(t.MoveConfig, i))
     }
-    E4M(t)
+    XiE(t)
     {
         return !(0 === t || !this.xQh || !this.xQh.BodyTypeDeltaConfig.Get(t))
     }
-    nOM()
+    fXM()
     {
-        var t = this.sOM();
-        this.xQh && t !== this.oOM && (this.E4M(this.oOM) || this.E4M(t) ? (this.Wuy = PhotoCamera.m5S(this.xQh); this.aOM(this.Wuy; this.xQh); this.GetComponent(0)?.RefreshFromCurrentConfig(); this.Quy?.()) : this.oOM = t)
+        var t = this.CXM();
+        this.xQh && t !== this.gXM && (this.XiE(this.gXM) || this.XiE(t) ? (this.Wuy = PhotoCamera.pZS(this.xQh); this.pXM(this.Wuy; this.xQh); this.GetComponent(0)?.RefreshFromCurrentConfig(); this.Quy?.()) : this.gXM = t)
     }
-    static wAM(t, i, e)
+    static h9M(t, i, e)
     {
         i.CenterLocationSocketNameOverride && (t.CenterLocationSocketName = i.CenterLocationSocketNameOverride);
         t.InitCenterOffset = t.InitCenterOffset.op_Addition(i.InitCenterOffsetDelta);
         t.InitPosition = t.InitPosition.op_Addition(i.InitPositionDelta), t.InitFocusDistance += i.InitFocusDistanceDelta, t.InitAperture += i.InitApertureDelta;
         i = t.InitRotation.op_Addition(i.InitRotationDelta);
-        t.InitRotation = new UE.Vector(PhotoCamera.PAM(i.X, t.PitchRange, "Pitch", e), PhotoCamera.bAM(i.Y, t.YawRange, e), PhotoCamera.PAM(i.Z, t.RollRange, "Roll", e))
+        t.InitRotation = new UE.Vector(PhotoCamera._9M(i.X, t.PitchRange, "Pitch", e), PhotoCamera.u9M(i.Y, t.YawRange, e), PhotoCamera._9M(i.Z, t.RollRange, "Roll", e))
     }
-    static LAM(t, i)
+    static l9M(t, i)
     {
         t.ForwardAndBackDistanceRange = t.ForwardAndBackDistanceRange.op_Addition(i.ForwardAndBackDistanceRangeDelta);
         t.LeftAndRightDistanceRange = t.LeftAndRightDistanceRange.op_Addition(i.LeftAndRightDistanceRangeDelta);
         t.UpAndDownDistanceRange = t.UpAndDownDistanceRange.op_Addition(i.UpAndDownDistanceRangeDelta)
     }
-    static PAM(t, i, e, o)
+    static _9M(t, i, e, o)
     {
         var h = MathUtils_1.MathUtils.Clamp(t, i.X, i.Y);
         return MathUtils_1.MathUtils.IsNearlyEqual(h, t) || Log_1.Log.CheckError() && Log_1.Log.Error("PhotoCamera", 72, "拍照体型增量:初始角度超出可旋转范围,已钳制", ["BodyType", o], ["Axis", e], ["Value", t], ["Min", i.X], ["Max", i.Y]), h
     }
-    static bAM(t, i, e)
+    static u9M(t, i, e)
     {
-        return MathUtils_1.MathUtils.IsNearlyEqual(i.Y - i.X, 360) ? t : PhotoCamera.PAM(t, i, "Yaw", e)
+        return MathUtils_1.MathUtils.IsNearlyEqual(i.Y - i.X, 360) ? t : PhotoCamera._9M(t, i, "Yaw", e)
     }
     ResetToModeDefault()
     {
-        !this.wBi && this.xQh && (this.FVM++; this.Wuy = PhotoCamera.m5S(this.xQh); this.aOM(this.Wuy; this.xQh); this.GetComponent(0)?.RefreshFromCurrentConfig(); this.Quy?.())
+        !this.wBi && this.xQh && (this.dsE++; this.Wuy = PhotoCamera.pZS(this.xQh); this.pXM(this.Wuy; this.xQh); this.GetComponent(0)?.RefreshFromCurrentConfig(); this.Quy?.())
     }
     async ApplyTemplate(t)
     {
         if (this.wBi || this.Kuy || this.zuy || !t || !this.Wuy) return !1;
-        var i = ++this.FVM;
-        t = await this.k2M(t, i);
+        var i = ++this.dsE;
+        t = await this.WWM(t, i);
         if (!t) return !1;
         this.GetComponent(0)?.RefreshFromTemplate();
         var e = t.CommonConfig;
         for (const o of this.OnTemplateDepthOfFieldChanged) o(e.InitFocusDistance, e.InitAperture);
         return this.Quy?.(), !0
     }
-    async k2M(t, i)
+    async WWM(t, i)
     {
         var e;
-        t = await this.d5S(t);
-        if ((void 0 === i || i === this.FVM) && (!this.wBi && t && this.Wuy)) return i = this.Wuy.CommonConfig;
+        t = await this.CZS(t);
+        if ((void 0 === i || i === this.dsE) && (!this.wBi && t && this.Wuy)) return i = this.Wuy.CommonConfig;
         e = t.CommonConfig;
         i.CenterLocationSocketName = e.CenterLocationSocketName;
         i.InitCenterOffset = e.InitCenterOffset;
@@ -325,11 +325,11 @@ class PhotoCamera
         i.InitFov = e.InitFov;
         i.InitFocusDistance = e.InitFocusDistance;
         i.InitAperture = e.InitAperture;
-        this.aOM(this.Wuy, t), t
+        this.pXM(this.Wuy, t), t
     }
     ApplyDefaultTemplate(t)
     {
-        !this.wBi && this.xQh && (this.FVM++; this.Wuy = PhotoCamera.m5S(this.xQh); this.aOM(this.Wuy; this.xQh); this.n5S = t; this.GetComponent(0)?.RefreshFromCurrentConfig(); this.n5S = void 0; this.Quy?.())
+        !this.wBi && this.xQh && (this.dsE++; this.Wuy = PhotoCamera.pZS(this.xQh); this.pXM(this.Wuy; this.xQh); this.lZS = t; this.GetComponent(0)?.RefreshFromCurrentConfig(); this.lZS = void 0; this.Quy?.())
     }
     ApplyDepthOfField(t, i)
     {
@@ -349,28 +349,28 @@ class PhotoCamera
     {
         this.GetComponent(0)?.ResetTiltRoll()
     }
-    g5S(t, i)
+    vZS(t, i)
     {
-        this.s5S = void 0;
-        this.a5S = void 0;
-        this.l5S = !1;
+        this._ZS = void 0;
+        this.uZS = void 0;
+        this.dZS = !1;
         t = t.CommonConfig;
-        t.IsInheritPrevModeCamera && (this.a5S = i; this._5S.FromUeVector(t.InheritCameraLocalOffset); this.VirtualCamera.WorldRotation.Quaternion(this.u5S); this.u5S.RotateVector(this._5S; this.h5S); this.h5S.AdditionEqual(this.VirtualCamera.WorldLocation); this.l5S = !0)
+        t.IsInheritPrevModeCamera && (this.uZS = i; this.mZS.FromUeVector(t.InheritCameraLocalOffset); this.VirtualCamera.WorldRotation.Quaternion(this.gZS); this.gZS.RotateVector(this.mZS; this.cZS); this.cZS.AdditionEqual(this.VirtualCamera.WorldLocation); this.dZS = !0)
     }
     async SwitchMode(t, i)
     {
-        if (this.wBi || this.Kuy || this.zuy) return this.n5S = void 0, !1;
-        if (this.$uy === t && this.Wuy) return !(this.n5S = void 0);
+        if (this.wBi || this.Kuy || this.zuy) return this.lZS = void 0, !1;
+        if (this.$uy === t && this.Wuy) return !(this.lZS = void 0);
         this.Kuy = !0;
-        this.FVM++;
+        this.dsE++;
         var e = await this.lUr(t);
         if (this.wBi || !e) return this.Kuy = !1;
-        this.n5S = void 0, !1;
+        this.lZS = void 0, !1;
         var o = this.$uy;
-        if (this.$uy = t; this.xQh = e; this.Wuy = PhotoCamera.m5S(e); this.aOM(this.Wuy, e), i && (await this.k2M(i); this.wBi || !this.Wuy)) return this.Kuy = !1;
-        this.n5S = void 0, !1;
-        if (this.Wuy.NeedLeaveSitDownBeforeEnter && (await this.YbM(); this.wBi)) return this.n5S = void 0, !1;
-        if (this.Kuy = !1; this.g5S(this.Wuy, o); this.ccy(o, t); this.n5S = void 0; this.Ccy(o, t))
+        if (this.$uy = t; this.xQh = e; this.Wuy = PhotoCamera.pZS(e); this.pXM(this.Wuy, e), i && (await this.WWM(i); this.wBi || !this.Wuy)) return this.Kuy = !1;
+        this.lZS = void 0, !1;
+        if (this.Wuy.NeedLeaveSitDownBeforeEnter && (await this.M6M(); this.wBi)) return this.lZS = void 0, !1;
+        if (this.Kuy = !1; this.vZS(this.Wuy, o); this.ccy(o, t); this.lZS = void 0; this.Ccy(o, t))
         {
             e = this.Nbp.get(5);
             if (this.zuy = !0, await e.Blend(); this.zuy = !1; this.wBi) return !0
@@ -379,14 +379,14 @@ class PhotoCamera
         this.xcy(t);
         this.Quy?.(), !0
     }
-    async YbM()
+    async M6M()
     {
         var t = this.F6r?.GetEntityNoBlueprint();
         i = t?.GetComponent(31);
         if (i && i.IsSitDown)
         {
             i.PreLeaveSitDownAction("PhotoCamera.WaitLeaveSitDown");
-            i = t?.GetComponent(227);
+            i = t?.GetComponent(229);
             if (i)
             {
                 const o = new CustomPromise_1.CustomPromise;

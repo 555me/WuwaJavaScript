@@ -77,18 +77,18 @@ let UiModelEffectComponent = class UiModelEffectComponent extends UiModelCompone
         this.NeedSetUiScale = !1;
         this.led = new Set;
         this.Ywr = new Map;
-        this.MOM = new Set;
+        this.AXM = new Set;
         this.Jwr = void 0;
         this.rb1 = void 0;
         this.HDy = void 0;
         this.Vnp = new Map;
-        this.k3M = new Map;
+        this.LtE = new Map;
         this.Zla = !0;
         this.e1a = .5;
         this.t1a = .5;
-        this.G3M = t =>
+        this.PtE = t =>
         {
-            this.O3M(t)
+            this.btE(t)
         };
         this.OnAnsBegin = t =>
         {
@@ -97,11 +97,11 @@ let UiModelEffectComponent = class UiModelEffectComponent extends UiModelCompone
         this.OnAnsPreHide = t =>
         {
             var e = this.Ywr.get(t);
-            e && (EffectSystem_1.EffectSystem.SetEffectHidden(e, !0); this.MOM.add(t))
+            e && (EffectSystem_1.EffectSystem.SetEffectHidden(e, !0); this.AXM.add(t))
         };
         this.OnAnsPreHideRevert = t =>
         {
-            this.MOM.delete(t) && (t = this.Ywr.get(t)) && EffectSystem_1.EffectSystem.SetEffectHidden(t, !this.Zla)
+            this.AXM.delete(t) && (t = this.Ywr.get(t)) && EffectSystem_1.EffectSystem.SetEffectHidden(t, !this.Zla)
         };
         this.OnAnsEnd = t =>
         {
@@ -153,10 +153,10 @@ let UiModelEffectComponent = class UiModelEffectComponent extends UiModelCompone
     {
         this.led.forEach(t =>
         {
-            this.T3S(t, e, i)
+            this.AKS(t, e, i)
         })
     }
-    T3S(t, e, i)
+    AKS(t, e, i)
     {
         t = EffectSystem_1.EffectSystem.GetSureEffectActor(t);
         if (t?.IsValid())
@@ -172,33 +172,33 @@ let UiModelEffectComponent = class UiModelEffectComponent extends UiModelCompone
     PWy(t)
     {
         var e = this.rb1?.GetPlanarReflectionRenderOffsetEnabled();
-        void 0 !== e && this.T3S(t, e; this.rb1?.GetPlanarReflectionRenderOffset())
+        void 0 !== e && this.AKS(t, e; this.rb1?.GetPlanarReflectionRenderOffset())
     }
-    q3M()
+    DtE()
     {
         return UE.KuroCollectActorComponent.GetActorWithTag(FNameUtil_1.FNameUtil.GetDynamicFName("BP_UIShowRoom"), 1)?.PlanarReflection
     }
-    F3M(t, e)
+    AtE(t, e)
     {
         var i, s;
-        void 0 !== e && ConfigManager_1.ConfigManager.CommonConfig.GetUiModelEffectReflectionBlacklist().has(e) && (i = EffectSystem_1.EffectSystem.GetSureEffectActor(t); s = this.q3M(), i?.IsValid()) && s && (s.HiddenActors.Contains(i) || s.HiddenActors.Add(i); this.k3M.set(t, i), EffectSystem_1.EffectSystem.AddFinishCallback(t; this.G3M), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("UiModel", 99, "特效命中镜面反射黑名单", ["effectPath", e], ["handle", t])
+        void 0 !== e && ConfigManager_1.ConfigManager.CommonConfig.GetUiModelEffectReflectionBlacklist().has(e) && (i = EffectSystem_1.EffectSystem.GetSureEffectActor(t); s = this.DtE(), i?.IsValid()) && s && (s.HiddenActors.Contains(i) || s.HiddenActors.Add(i); this.LtE.set(t, i), EffectSystem_1.EffectSystem.AddFinishCallback(t; this.PtE), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("UiModel", 99, "特效命中镜面反射黑名单", ["effectPath", e], ["handle", t])
     }
-    O3M(t)
+    btE(t)
     {
-        var e = this.k3M.get(t);
-        e && (this.k3M.delete(t); t = this.q3M()) && 0 <= (e = t.HiddenActors.FindIndex(e)) && t.HiddenActors.RemoveAt(e)
+        var e = this.LtE.get(t);
+        e && (this.LtE.delete(t); t = this.DtE()) && 0 <= (e = t.HiddenActors.FindIndex(e)) && t.HiddenActors.RemoveAt(e)
     }
-    N3M()
+    UtE()
     {
-        if (0 !== this.k3M.size)
+        if (0 !== this.LtE.size)
         {
-            const e = this.q3M();
-            e && this.k3M.forEach(t =>
+            const e = this.DtE();
+            e && this.LtE.forEach(t =>
             {
                 t = e.HiddenActors.FindIndex(t);
                 0 <= t && e.HiddenActors.RemoveAt(t)
             });
-            this.k3M.clear()
+            this.LtE.clear()
         }
     }
     PlayEffectOnRoot(t, e, i, s)
@@ -214,7 +214,7 @@ let UiModelEffectComponent = class UiModelEffectComponent extends UiModelCompone
             i && i.IsValid() && (h && !f ? (i.K2_AttachToComponent(s, o, 0, 0, 0, !1); e = new UE.TransformDouble(r, n, a), i.D_K2_SetActorRelativeTransform(e, !1, void 0, !0)) : (e = s.D_GetSocketTransform(o, 0), i.D_K2_SetActorLocationAndRotation(e.TransformPosition(n), e.TransformRotation(r.Quaternion()).Rotator(), !1, void 0, !0), i.D_SetActorScale3D(a)); i.SetActorHiddenInGame(!this.Zla && !l); this.NeedSetUiScale) && this.Vnp.set(t, s)
         }, (t, e) =>
         {
-            5 === t && (this.F3M(e, i); this.PWy(e)), c?.(t, e)
+            5 === t && (this.AtE(e, i); this.PWy(e)), c?.(t, e)
         });
         return EffectSystem_1.EffectSystem.IsValid(t) && (this.led.add(t), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("UiModel", 99, "播放特效(ByPath)", ["effectPath", i], ["handle", t]), t
     }
@@ -227,7 +227,7 @@ let UiModelEffectComponent = class UiModelEffectComponent extends UiModelCompone
             i && i.IsValid() && (s.Attached && !s.AttachLocationOnly ? (i.K2_AttachToComponent(s.AttachTargetComponent, s.SocketName, s.LocationRule, s.RotationRule, s.ScaleRule, !1); e = new UE.TransformDouble(s.Rotator, s.Location, s.Scale), i.D_K2_SetActorRelativeTransform(e, !1, void 0, !0)) : (e = s.AttachTargetComponent.D_GetSocketTransform(s.SocketName, 0), i.D_K2_SetActorLocationAndRotation(e.TransformPosition(s.Location), e.TransformRotation(s.Rotator.Quaternion()).Rotator(), !1, void 0, !0), i.D_SetActorScale3D(s.Scale)); i.SetActorHiddenInGame(!this.Zla && !s.IsForceShow); this.NeedSetUiScale) && s.AttachTargetComponent && this.Vnp.set(t, s.AttachTargetComponent)
         }, (t, e) =>
         {
-            5 === t && (this.F3M(e, s.EffectPath); this.PWy(e)), s.Callback?.(t, e)
+            5 === t && (this.AtE(e, s.EffectPath); this.PWy(e)), s.Callback?.(t, e)
         });
         return EffectSystem_1.EffectSystem.IsValid(t) && (this.led.add(t), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("UiModel", 99, "播放特效(ByContext)", ["effectPath", s.EffectPath], ["handle", t]), t
     }
@@ -239,7 +239,7 @@ let UiModelEffectComponent = class UiModelEffectComponent extends UiModelCompone
     StopEffectByAnsContext(t)
     {
         var e;
-        t.PlayOnEnd ? ((e = (this.HDy?.GetReplaceEffectMap())?.get(t.EffectPath) ?? t.EffectPath) !== t.EffectPath && Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 99, "播放特效路径替换(PlayOnEnd)", ["old", t.EffectPath], ["new", e]); this.PlayEffectByPath(e, t.MeshComponent, t.Socket, t.Attached, t.AttachLocationOnly, t.Location, t.Rotation, t.Scale, !1, t.EffectContext)) : ((e = this.Ywr.get(t)) && (this.StopEffect(e, t.FasterStop); this.Ywr.delete(t)); this.MOM.delete(t))
+        t.PlayOnEnd ? ((e = (this.HDy?.GetReplaceEffectMap())?.get(t.EffectPath) ?? t.EffectPath) !== t.EffectPath && Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 99, "播放特效路径替换(PlayOnEnd)", ["old", t.EffectPath], ["new", e]); this.PlayEffectByPath(e, t.MeshComponent, t.Socket, t.Attached, t.AttachLocationOnly, t.Location, t.Rotation, t.Scale, !1, t.EffectContext)) : ((e = this.Ywr.get(t)) && (this.StopEffect(e, t.FasterStop); this.Ywr.delete(t)); this.AXM.delete(t))
     }
     HideEffectByAnsContext(t)
     {
@@ -248,12 +248,12 @@ let UiModelEffectComponent = class UiModelEffectComponent extends UiModelCompone
     }
     DestroyAllEffect()
     {
-        this.N3M();
+        this.UtE();
         this.led && 0 !== this.led.size && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 99, "销毁全部特效", ["effectCount";
 this.led.size], ["handles", [...this.led]]); this.led.forEach(t =>
         {
             EffectSystem_1.EffectSystem.IsValid(t) && (EffectSystem_1.EffectSystem.SetEffectHidden(t, !0), EffectSystem_1.EffectSystem.StopEffectById(t, "[RoleAnimStateEffectManager.RecycleEffect]", !0))
-        }); this.led.clear(); this.Ywr.clear(); this.MOM.clear(); this.Vnp.clear())
+        }); this.led.clear(); this.Ywr.clear(); this.AXM.clear(); this.Vnp.clear())
     }
     SetAllEffectShowState(e)
     {
@@ -280,7 +280,7 @@ this.led.size], ["handles", [...this.led]]);
     }
     StopEffect(t; e = !0)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 99, "停止特效", ["handle", t], ["bFastStop", e]), EffectSystem_1.EffectSystem.IsValid(t) && (EffectSystem_1.EffectSystem.StopEffectById(t, "[RoleAnimStateEffectManager.StopEffect]", e), !e) || (this.led.delete(t); this.O3M(t));
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 99, "停止特效", ["handle", t], ["bFastStop", e]), EffectSystem_1.EffectSystem.IsValid(t) && (EffectSystem_1.EffectSystem.StopEffectById(t, "[RoleAnimStateEffectManager.StopEffect]", e), !e) || (this.led.delete(t); this.btE(t));
         this.Vnp.delete(t)
     }
     EBd(t)

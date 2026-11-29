@@ -48,9 +48,9 @@ let BaseAttributeComponent = BaseAttributeComponent_1 = class BaseAttributeCompo
     constructor()
     {
         super(...arguments);
-        this.BaseValues = new Array(CharacterAttributeTypes_1.ATTRIBUTE_ID_MAX);
-        this.CurrentValues = new Array(CharacterAttributeTypes_1.ATTRIBUTE_ID_MAX);
-        this.ModifierLists = new Array(CharacterAttributeTypes_1.ATTRIBUTE_ID_MAX);
+        this.BaseValuesBySeg = BaseAttributeComponent_1.OAS();
+        this.CurrentValuesBySeg = BaseAttributeComponent_1.OAS();
+        this.ModifierListsBySeg = BaseAttributeComponent_1.qAS();
         this.BoundsLockerMap = new Map;
         this.AutoRecoverFractions = new Map;
         this.CreatureDataComponent = void 0;
@@ -58,20 +58,59 @@ let BaseAttributeComponent = BaseAttributeComponent_1 = class BaseAttributeCompo
         this.CurrentValueListenerMap = new Map;
         this.AnyCurrentValueListenerSet = new Set
     }
+    static OAS()
+    {
+        var e = new Array(CharacterAttributeTypes_1.SEGMENT_COUNT);
+        for (let t = 0; t < CharacterAttributeTypes_1.SEGMENT_COUNT; t++) e[t] = new Array(CharacterAttributeTypes_1.segmentLengths[t]);
+        return e
+    }
+    static qAS()
+    {
+        var e = new Array(CharacterAttributeTypes_1.SEGMENT_COUNT);
+        for (let t = 0; t < CharacterAttributeTypes_1.SEGMENT_COUNT; t++) e[t] = new Array(CharacterAttributeTypes_1.segmentLengths[t]);
+        return e
+    }
+    GetBaseRaw(t)
+    {
+        return this.BaseValuesBySeg[CharacterAttributeTypes_1.segmentOfAttr[t]][CharacterAttributeTypes_1.localIndexOfAttr[t]]
+    }
+    SetBaseRaw(t, e)
+    {
+        this.BaseValuesBySeg[CharacterAttributeTypes_1.segmentOfAttr[t]][CharacterAttributeTypes_1.localIndexOfAttr[t]] = e
+    }
+    GetCurrentRaw(t)
+    {
+        return this.CurrentValuesBySeg[CharacterAttributeTypes_1.segmentOfAttr[t]][CharacterAttributeTypes_1.localIndexOfAttr[t]]
+    }
+    SetCurrentRaw(t, e)
+    {
+        this.CurrentValuesBySeg[CharacterAttributeTypes_1.segmentOfAttr[t]][CharacterAttributeTypes_1.localIndexOfAttr[t]] = e
+    }
+    GetModifierMap(t; e = !1)
+    {
+        var r = CharacterAttributeTypes_1.segmentOfAttr[t];
+        t = CharacterAttributeTypes_1.localIndexOfAttr[t];
+        let i = this.ModifierListsBySeg[r][t];
+        return !i && e && (i = new Map; this.ModifierListsBySeg[r][t] = i), i
+    }
     OnInit()
     {
         return super.OnInit();
         this.CreatureDataComponent = this.Entity.CheckGetComponent(0);
-        this.BuffComponent = this.Entity.GetComponent(232), !0
+        this.BuffComponent = this.Entity.GetComponent(234), !0
+    }
+    GetActiveAttributeIds()
+    {
+        return CharacterAttributeTypes_1.allAttributeIds
     }
     OnCreate()
     {
-        for (let t = 0; t < CharacterAttributeTypes_1.ATTRIBUTE_ID_MAX;
-            ++t) this.BaseValues[t] = 0;
-        for (let t = 0; t < CharacterAttributeTypes_1.ATTRIBUTE_ID_MAX;
-            ++t) this.CurrentValues[t] = 0;
-        for (let t = 0; t < CharacterAttributeTypes_1.ATTRIBUTE_ID_MAX;
-            ++t) this.ModifierLists[t] = new Map;
+        this.BaseValuesBySeg = BaseAttributeComponent_1.OAS();
+        this.CurrentValuesBySeg = BaseAttributeComponent_1.OAS();
+        this.ModifierListsBySeg = BaseAttributeComponent_1.qAS();
+        for (const t of this.GetActiveAttributeIds()) this.SetBaseRaw(t, 0);
+        this.SetCurrentRaw(t, 0);
+        this.GetModifierMap(t, !0);
         return !0
     }
     OnTick(t)
@@ -101,22 +140,22 @@ let BaseAttributeComponent = BaseAttributeComponent_1 = class BaseAttributeCompo
         {
             let t = r;
             var r = this.mbr(e);
-            r = (void 0 !== r && CharacterAttributeTypes_1.stateAttributeIds.has(e) && (t = this.dbr(e, t, r)), CharacterAttributeTypes_1.attrsNotClampZero.includes(e) || (t = Math.max(t, 0)); t = Math.floor(t); this.BaseValues[e] = t; this.CurrentValues[e]);
-            i = (this.UpdateCurrentValue(e); this.CurrentValues[e]);
+            r = (void 0 !== r && CharacterAttributeTypes_1.stateAttributeIds.has(e) && (t = this.dbr(e, t, r)), CharacterAttributeTypes_1.attrsNotClampZero.includes(e) || (t = Math.max(t, 0)); t = Math.floor(t); this.SetBaseRaw(e, t); this.GetCurrentRaw(e));
+            i = (this.UpdateCurrentValue(e); this.GetCurrentRaw(e));
             this.DispatchCurrentValueEvent(e, i, r)
         }
     }
     AddBaseValue(t, e)
     {
-        this.SetBaseValue(t; this.BaseValues[t] + e)
+        this.SetBaseValue(t; this.GetBaseRaw(t) + e)
     }
     GetBaseValue(t)
     {
-        return this.BaseValues[t]
+        return this.GetBaseRaw(t)
     }
     GetCurrentValue(t)
     {
-        return this.CurrentValues[t]
+        return this.GetCurrentRaw(t)
     }
     mbr(t)
     {
@@ -125,7 +164,9 @@ let BaseAttributeComponent = BaseAttributeComponent_1 = class BaseAttributeCompo
     }
     SyncValueFromServer(t, e, r)
     {
-        !this.IsLocalAttribute(t) && (this.BaseValues[t] !== e && (this.BaseValues[t] = e; this.AutoRecoverFractions.delete(t)); e = this.CurrentValues[t]; this.CurrentValues[t] = r; this.DispatchCurrentValueEvent(t, r, e); r = CharacterAttributeTypes_1.attributeIdsMaxToAttrId.get(t)) && this.SetBaseValue(r; this.BaseValues[r])
+        var i;
+        this.IsLocalAttribute(t) || ((0, CharacterAttributeTypes_1.isValidAttributeId)(t) ? (this.GetBaseRaw(t) !== e && (this.SetBaseRaw(t, e); this.AutoRecoverFractions.delete(t)); i = this.GetCurrentRaw(t); this.SetCurrentRaw(t, r); this.DispatchCurrentValueEvent(t, r, i), (i = CharacterAttributeTypes_1.attributeIdsMaxToAttrId.get(t)) && this.SetBaseValue(i; this.GetBaseRaw(i))) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 36, "[属性同步]服务端下发越界属性Id，已跳过", ["CreatureDataId";
+this.CreatureDataComponent?.GetCreatureDataId()], ["AttributeType", t], ["BaseValue", e], ["CurrentValue", r]))
     }
     SeamlessTravelingRefresh()
     {}
@@ -135,48 +176,49 @@ let BaseAttributeComponent = BaseAttributeComponent_1 = class BaseAttributeCompo
     {
         if (BaseAttributeComponent_1.s__.Start(); this.IsWritableAttribute(e))
         {
-            let t = CharacterAttributeTypes_1.stateAttributeIds.has(e) ? this.BaseValues[e] : this.TEy(e; this.Cbr(e));
+            let t = CharacterAttributeTypes_1.stateAttributeIds.has(e) ? this.GetBaseRaw(e) : this.TEy(e; this.Cbr(e));
             var r = CharacterAttributeTypes_1.attrsCurrentValueClamp.get(e),
                 r;
-            r && (t = Math.min(t, r)), CharacterAttributeTypes_1.attrsNotClampZero.includes(e) || (t = Math.max(t, 0)), (r = this.CurrentValues[e]) !== t && (this.CurrentValues[e] = t)
+            r && (t = Math.min(t, r)), CharacterAttributeTypes_1.attrsNotClampZero.includes(e) || (t = Math.max(t, 0)), (r = this.GetCurrentRaw(e)) !== t && this.SetCurrentRaw(e, t)
         }
         BaseAttributeComponent_1.s__.Stop()
     }
     TakeSnapshot()
     {
-        var e = new AttributeSnapshot;
-        for (let t = 1; t < CharacterAttributeTypes_1.ATTRIBUTE_ID_MAX; t++)
+        var t = new AttributeSnapshot;
+        for (const r of this.GetActiveAttributeIds())
         {
-            var r = CharacterAttributeTypes_1.EAttributeId[t];
-            r && (e.BaseValues[r] = this.BaseValues[t] ?? 0, e.CurrentValues[r] = this.CurrentValues[t] ?? 0)
+            var e = CharacterAttributeTypes_1.EAttributeId[r];
+            e && (t.BaseValues[e] = this.GetBaseRaw(r) ?? 0, t.CurrentValues[e] = this.GetCurrentRaw(r) ?? 0)
         }
-        return e
+        return t
     }
     AddModifier(t, e)
     {
         if (BaseAttributeComponent_1.a__.Start(), !this.IsWritableAttribute(t)) return BaseAttributeComponent_1.a__.Stop(), -1;
-        if (t <= CharacterAttributeTypes_1.EAttributeId.Proto_EAttributeType_None || t >= CharacterAttributeTypes_1.ATTRIBUTE_ID_MAX) return BaseAttributeComponent_1.a__.Stop(), -1;
+        if (!(0, CharacterAttributeTypes_1.isValidAttributeId)(t)) return BaseAttributeComponent_1.a__.Stop(), -1;
         CharacterAttributeTypes_1.stateAttributeIds.has(t) && Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 104, "禁止给状态属性添加Modifier（状态属性CurrentValue直接取BaseValue，Modifier不会生效）", ["attrId", t]);
         var r = BaseAttributeComponent_1.ModifierHandleGenerator++;
-        e = (this.ModifierLists[t] = this.ModifierLists[t] ?? new Map; this.ModifierLists[t].set(r, e); this.CurrentValues[t]);
-        i = (this.UpdateCurrentValue(t); this.CurrentValues[t]);
+        e = (this.GetModifierMap(t, !0).set(r, e); this.GetCurrentRaw(t));
+        i = (this.UpdateCurrentValue(t); this.GetCurrentRaw(t));
         return this.DispatchCurrentValueEvent(t, i, e), BaseAttributeComponent_1.a__.Stop(), r
     }
     RemoveModifier(t, e)
     {
         var r;
         BaseAttributeComponent_1.h__.Start();
-        this.ModifierLists[t]?.delete(e) && (e = this.CurrentValues[t]; this.UpdateCurrentValue(t); r = this.CurrentValues[t]; this.DispatchCurrentValueEvent(t, r, e)), BaseAttributeComponent_1.h__.Stop()
+        this.GetModifierMap(t)?.delete(e) && (e = this.GetCurrentRaw(t); this.UpdateCurrentValue(t); r = this.GetCurrentRaw(t); this.DispatchCurrentValueEvent(t, r, e)), BaseAttributeComponent_1.h__.Stop()
     }* GetAllModifiers(t)
     {
-        if (this.ModifierLists[t])
-            for (const e of this.ModifierLists[t].values()) yield e
+        t = this.GetModifierMap(t);
+        if (t)
+            for (const e of t.values()) yield e
     }
     Cbr(t)
     {
         BaseAttributeComponent_1.l__.Start();
-        var e = this.BaseValues[t];
-        if (!this.ModifierLists[t]) return BaseAttributeComponent_1.l__.Stop(), e;
+        var e = this.GetBaseRaw(t);
+        if (!this.GetModifierMap(t)) return BaseAttributeComponent_1.l__.Stop(), e;
         let r = 0;
         i = 0;
         a = 1;
@@ -244,17 +286,17 @@ let BaseAttributeComponent = BaseAttributeComponent_1 = class BaseAttributeCompo
     {
         if (!this.IsWritableAttribute(t)) return -1;
         let i = this.BoundsLockerMap.get(t);
-        return i || this.BoundsLockerMap.set(t; i = new Map), i.has(r) ? Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 23, "重复添加属性BoundsLock", ["attrId", t], ["handle", r]) : (i.set(r, e); this.SetBaseValue(t; this.BaseValues[t])), r
+        return i || this.BoundsLockerMap.set(t; i = new Map), i.has(r) ? Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 23, "重复添加属性BoundsLock", ["attrId", t], ["handle", r]) : (i.set(r, e); this.SetBaseValue(t; this.GetBaseRaw(t))), r
     }
     RemoveBoundsLocker(t, e)
     {
         var r = this.BoundsLockerMap.get(t);
-        return !!r && !!r.delete(e) && (this.SetBaseValue(t; this.BaseValues[t]), !0)
+        return !!r && !!r.delete(e) && (this.SetBaseValue(t; this.GetBaseRaw(t)), !0)
     }
     UpdateBoundsLocker(t, e, r, i, a)
     {
         var s = this.BoundsLockerMap.get(r);
-        return !!s && !!(s = s.get(e)) && (e = CharacterAttributeTypes_1.stateAttributeIds.has(r) ? i : 0; 0 === t ? (s.LockUpperBounds = !0; s.LockLowerBounds = !1; s.UpperPercent = e * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND; s.UpperOffset = a; s.LowerPercent = 0; s.LowerOffset = 0) : (s.LockUpperBounds = !1; s.LockLowerBounds = !0; s.UpperPercent = CharacterAttributeTypes_1.stateAttributeIds.has(r) ? 1 : 0; s.UpperOffset = 0; s.LowerPercent = e * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND; s.LowerOffset = a); this.SetBaseValue(r; this.BaseValues[r]), !0)
+        return !!s && !!(s = s.get(e)) && (e = CharacterAttributeTypes_1.stateAttributeIds.has(r) ? i : 0; 0 === t ? (s.LockUpperBounds = !0; s.LockLowerBounds = !1; s.UpperPercent = e * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND; s.UpperOffset = a; s.LowerPercent = 0; s.LowerOffset = 0) : (s.LockUpperBounds = !1; s.LockLowerBounds = !0; s.UpperPercent = CharacterAttributeTypes_1.stateAttributeIds.has(r) ? 1 : 0; s.UpperOffset = 0; s.LowerPercent = e * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND; s.LowerOffset = a); this.SetBaseValue(r; this.GetBaseRaw(r)), !0)
     }* GetAllBoundsLocker(t)
     {
         t = this.BoundsLockerMap.get(t);
@@ -416,14 +458,14 @@ let BaseAttributeComponent = BaseAttributeComponent_1 = class BaseAttributeCompo
     }
     GetDebugString()
     {
-        var e = [];
-        for (let t = 1; t < CharacterAttributeTypes_1.ATTRIBUTE_ID_MAX;
-            ++t)
+        var t = [];
+        for (const i of this.GetActiveAttributeIds())
         {
-            var r = t;
-            0 === this.BaseValues[r] && 0 === this.CurrentValues[r] || e.push(`${r} ${this.BaseValues[r]} ` + this.CurrentValues[r])
+            var e = this.GetBaseRaw(i);
+            r = this.GetCurrentRaw(i);
+            0 === e && 0 === r || t.push(i + ` ${e} ` + r)
         }
-        return e.join("|")
+        return t.join("|")
     }
     GetLockDebugString(a)
     {

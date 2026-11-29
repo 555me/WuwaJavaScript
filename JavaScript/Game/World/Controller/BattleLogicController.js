@@ -1,13 +1,13 @@
 "use strict";
 var __decorate = this && this.__decorate || function (t, e, o, a)
 {
-    var r;
-    i = arguments.length;
-    l = i < 3 ? e : null === a ? a = Object.getOwnPropertyDescriptor(e, o) : a;
+    var i;
+    r = arguments.length;
+    l = r < 3 ? e : null === a ? a = Object.getOwnPropertyDescriptor(e, o) : a;
     if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) l = Reflect.decorate(t, e, o, a);
     else
-        for (var n = t.length - 1; 0 <= n; n--)(r = t[n]) && (l = (i < 3 ? r(l) : 3 < i ? r(e, o, l) : r(e, o)) || l);
-    return 3 < i && l && Object.defineProperty(e, o, l), l
+        for (var n = t.length - 1; 0 <= n; n--)(i = t[n]) && (l = (r < 3 ? i(l) : 3 < r ? i(e, o, l) : i(e, o)) || l);
+    return 3 < r && l && Object.defineProperty(e, o, l), l
 };
 Object.defineProperty(exports, "__esModule",
 {
@@ -33,9 +33,9 @@ class BattleLogicController extends ControllerBase_1.ControllerBase
         var a = ModelManager_1.ModelManager.CreatureModel.GetEntityById(o.Id);
         if (a)
         {
-            var r = MathUtils_1.MathUtils.LongToBigInt(e?.$8n ?? 0);
-            MathUtils_1.MathUtils.LongToBigInt(e?.X8n ?? 0);
-            switch (t.JEs)
+            var i = MathUtils_1.MathUtils.LongToBigInt(e?.$8n ?? 0);
+            e = MathUtils_1.MathUtils.LongToBigInt(e?.X8n ?? 0);
+            switch (CombatLog_1.CombatLog.Debug("Death", o, "实体生存状态变化", ["LivingStatus", t.JEs], ["DropVisionItem", t.aRs], ["messageId", i], ["preMessageId", e]), t.JEs)
             {
                 case Protocol_1.Aki.Protocol.JEs.Proto_Dead:
                 {
@@ -45,19 +45,14 @@ class BattleLogicController extends ControllerBase_1.ControllerBase
                     let e = !1;
                     t.aRs.forEach(t =>
                     {
-                        t.hRs && t.W5n === ModelManager_1.ModelManager.PlayerInfoModel.GetId() && (this.u0r.Start(); o.GetComponent(199)?.DetachFromHost(!0, !1, !1), o.Disable("[BattleLogicController.BattleLogicController] 被收服的Entity先隐藏"); this.u0r.Stop(); e = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CharOnRoleDead, o.Id), EventSystem_1.EventSystem.EmitWithTarget(o, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf))
-                    }), e || (this.c0r.Start(); o.GetComponent(17)?.ExecuteDeath(r); this.c0r.Stop());
+                        t.hRs && t.W5n === ModelManager_1.ModelManager.PlayerInfoModel.GetId() && (this.u0r.Start(); o.GetComponent(202)?.DetachFromHost(!0, !1, !1), o.Disable("[BattleLogicController.BattleLogicController] 被收服的Entity先隐藏"); this.u0r.Stop(); e = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CharOnRoleDead, o.Id), EventSystem_1.EventSystem.EmitWithTarget(o, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf))
+                    }), e || (this.c0r.Start(); o.GetComponent(17)?.ExecuteDeath(i); this.c0r.Stop());
                     break
                 }
                 case Protocol_1.Aki.Protocol.JEs.Proto_Alive:
                     this.m0r.Start();
                     this.d0r(a);
                     this.m0r.Stop();
-                    break;
-                case Protocol_1.Aki.Protocol.JEs.Proto_Dying:
-                    this.fyy.Start();
-                    o.GetComponent(17)?.ExecuteDying(r);
-                    this.fyy.Stop();
                     break;
                 case Protocol_1.Aki.Protocol.JEs.Proto_Init:
             }
@@ -71,7 +66,7 @@ class BattleLogicController extends ControllerBase_1.ControllerBase
     }
     static d0r(t)
     {
-        t?.Valid && (t.IsInit ? t?.Entity?.GetComponent(213)?.ExecuteRevive() : (t.Entity?.GetComponent(0))?.SetLivingStatus(Protocol_1.Aki.Protocol.JEs.Proto_Alive))
+        t?.Valid && (t.IsInit ? t?.Entity?.GetComponent(215)?.ExecuteRevive() : (t.Entity?.GetComponent(0))?.SetLivingStatus(Protocol_1.Aki.Protocol.JEs.Proto_Alive))
     }
     static _0r(t)
     {
@@ -82,7 +77,6 @@ class BattleLogicController extends ControllerBase_1.ControllerBase
 BattleLogicController.l0r = Stats_1.Stat.Create("BattleLogicController.BroadcastDeadStat", "", StatDefine_1.BATTLESTAT_GROUP);
 BattleLogicController.u0r = Stats_1.Stat.Create("BattleLogicController.DisableEntityStat", "", StatDefine_1.BATTLESTAT_GROUP);
 BattleLogicController.c0r = Stats_1.Stat.Create("BattleLogicController.ExecuteDeadLogicStat", "", StatDefine_1.BATTLESTAT_GROUP);
-BattleLogicController.m0r = Stats_1.Stat.Create("BattleLogicController.ExecuteReviveLogicStat", "", StatDefine_1.BATTLESTAT_GROUP);
-BattleLogicController.fyy = Stats_1.Stat.Create("BattleLogicController.ExecuteDyingStat", "", StatDefine_1.BATTLESTAT_GROUP), __decorate([CombatMessage_1.CombatNet.Listen("qus", !0)], BattleLogicController, "ExecuteEntityLivingStatus", null);
+BattleLogicController.m0r = Stats_1.Stat.Create("BattleLogicController.ExecuteReviveLogicStat", "", StatDefine_1.BATTLESTAT_GROUP), __decorate([CombatMessage_1.CombatNet.Listen("qus", !0)], BattleLogicController, "ExecuteEntityLivingStatus", null);
 exports.BattleLogicController = BattleLogicController;
 //# sourceMappingURL=BattleLogicController.js.map

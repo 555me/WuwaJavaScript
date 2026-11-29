@@ -19,11 +19,11 @@ class RoleDevController extends UiControllerBase_1.UiControllerBase
 {
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(29070, RoleDevController.RoleUpdateDevelopTargetNotify), Net_1.Net.Register(25103, RoleDevController.RoleDevelopConfigUpdateNotify)
+        Net_1.Net.Register(18040, RoleDevController.RoleUpdateDevelopTargetNotify), Net_1.Net.Register(26497, RoleDevController.RoleDevelopConfigUpdateNotify)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(29070), Net_1.Net.UnRegister(25103)
+        Net_1.Net.UnRegister(18040), Net_1.Net.UnRegister(26497)
     }
     static OnAddEvents()
     {
@@ -47,7 +47,7 @@ class RoleDevController extends UiControllerBase_1.UiControllerBase
     static RequestRoleDevelopConfig(r)
     {
         var e = Protocol_1.Aki.Protocol.imd.create();
-        e.K7n = ModelManager_1.ModelManager.RoleDevModel.Version, Net_1.Net.Call(29877, e; e =>
+        e.K7n = ModelManager_1.ModelManager.RoleDevModel.Version, Net_1.Net.Call(22622, e; e =>
         {
             var o;
             e ? (o = e.Pb_) ? (ModelManager_1.ModelManager.RoleDevModel.UpdateRoleDevConfig(o), r?.()) : Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 99, "RoleDevelopConfig Proto_Configs为空", ["response", e]) : Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 89, "RoleDevelopConfig请求无响应", ["response", e])
@@ -57,9 +57,9 @@ class RoleDevController extends UiControllerBase_1.UiControllerBase
     {
         var o = Protocol_1.Aki.Protocol.IFd.create();
         o.Q6n = e;
-        o.IWn = 2, Net_1.Net.Call(29614, o; e =>
+        o.IWn = 2, Net_1.Net.Call(22269, o; e =>
         {
-            e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29614) : Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 89, "RoleUpdateDevelopTarget请求无响应", ["response", e])
+            e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22269) : Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 89, "RoleUpdateDevelopTarget请求无响应", ["response", e])
         })
     }
     static UKd(o, r, t)

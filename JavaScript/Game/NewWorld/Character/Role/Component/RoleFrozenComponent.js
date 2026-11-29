@@ -50,13 +50,14 @@ let RoleFrozenComponent = RoleFrozenComponent_1 = class RoleFrozenComponent exte
     {
         if (this.IsFrozenInternal !== e)
         {
+            CombatLog_1.CombatLog.Debug("Buff"; this.Entity, "SetFrozen", ["bFrozen", e]);
             this.IsFrozenInternal = e;
             var o = this.Entity.GetComponent(197);
             t = this.Entity.GetComponent(132);
             n = this.Entity.GetComponent(20);
             i = this.Entity.GetComponent(46);
             const s = this.Entity.GetComponent(23);
-            var r = this.Entity.GetComponent(227)?.TagContainer;
+            var r = this.Entity.GetComponent(229)?.TagContainer;
             (this.Entity.GetComponent(131).Frozen = e) ? (this.MoveForbidHandle = this.MoveForbidHandle ?? o?.Disable("RoleFrozen"); this.AnimForbidHandle = this.AnimForbidHandle ?? t?.Disable("RoleFrozen"); this.AbilityForbidHandle = this.AbilityForbidHandle ?? n?.Disable("RoleFrozen"); this.SkillForbidHandle = this.SkillForbidHandle ?? i?.Disable("RoleFrozen"); this.FrozenCueHandle === GameplayCueController_1.INVALID_CUE_HANDLE && (this.FrozenCueHandle = s.AddCue(FROZEN_CUE_ID)), r && (r.AddExactTag(6, -752177221), r.AddExactTag(6, 1098729489), r.AddExactTag(6, -8769906), r.AddExactTag(6, -1927813876), r.AddExactTag(6, 477750727), r.AddExactTag(6, 1448371427), r.AddExactTag(6, 930178923), r.AddExactTag(6, -291592299)); this.ChangeMovementModeInFrozen(o); this.CharacterActorComponent && (RoleFrozenComponent_1.TmpVector.DeepCopy(this.CharacterActorComponent.ActorVelocityProxy), 0 < RoleFrozenComponent_1.TmpVector.Z) && (RoleFrozenComponent_1.TmpVector.Z = 0; o.SetForceSpeed(RoleFrozenComponent_1.TmpVector))) : (void 0 !== this.MoveForbidHandle && (o?.Enable(this.MoveForbidHandle, "[RoleFrozenComponent.SetFrozen] this.MoveForbidHandle !== undefined"); this.MoveForbidHandle = void 0), void 0 !== this.AnimForbidHandle && (t?.Enable(this.AnimForbidHandle, "[RoleFrozenComponent.SetFrozen] this.AnimForbidHandle !== undefined"); this.AnimForbidHandle = void 0), void 0 !== this.AbilityForbidHandle && (n?.Enable(this.AbilityForbidHandle, "[RoleFrozenComponent.SetFrozen] this.AbilityForbidHandle !== undefined"); this.AbilityForbidHandle = void 0), void 0 !== this.SkillForbidHandle && (i?.Enable(this.SkillForbidHandle, "[RoleFrozenComponent.SetFrozen] this.SkillForbidHandle !== undefined"); this.SkillForbidHandle = void 0), s.RemoveCueByHandle(this.FrozenCueHandle); this.FrozenCueHandle = s.AddCue(CANCEL_FROZEN_CUE_ID,
             {
                 EndCallback: () =>
@@ -78,6 +79,6 @@ let RoleFrozenComponent = RoleFrozenComponent_1 = class RoleFrozenComponent exte
     }
 };
 RoleFrozenComponent.TmpVector = Vector_1.Vector.Create();
-RoleFrozenComponent = RoleFrozenComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(214)], RoleFrozenComponent);
+RoleFrozenComponent = RoleFrozenComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(216)], RoleFrozenComponent);
 exports.RoleFrozenComponent = RoleFrozenComponent;
 //# sourceMappingURL=RoleFrozenComponent.js.map

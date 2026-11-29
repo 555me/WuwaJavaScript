@@ -14,7 +14,7 @@ class LevelEventUnlockEntity extends LevelGeneralBase_1.LevelEventBase
         if (1 === o.Type && o.ClientExecuteActions)
             for (const l of e.EntityIds)
             {
-                var n = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(l)?.Entity?.GetComponent(218);
+                var n = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(l)?.Entity?.GetComponent(220);
                 n ? n.RemoveServerTagByIdLocal(-662723379, "LevelEventUnlockEntity") : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 32, "找不对对应的实体", ["pbDataId", l])
             }
         else this.FinishExecute(!0)

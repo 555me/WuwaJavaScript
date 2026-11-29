@@ -66,7 +66,7 @@ class FormationItem extends BattleChildView_1.BattleChildView
         this.xat = void 0;
         this.wat = !1;
         this.Bat = !1;
-        this.kSS = 0;
+        this.NLS = 0;
         this.bat = !1;
         this.yoh = !1;
         this.rxl = !1;
@@ -121,10 +121,6 @@ class FormationItem extends BattleChildView_1.BattleChildView
         {
             t === this.EntityId && this.Oat()
         };
-        this.TBM = t =>
-        {
-            t === this.EntityId && this.Jat()
-        };
         this.r$e = (t, i, e) =>
         {
             t === this.EntityId && this.RefreshElementVisible()
@@ -167,11 +163,10 @@ class FormationItem extends BattleChildView_1.BattleChildView
         this.ClearData();
         this.PlayerId = t;
         this.IsMyRole = t === ModelManager_1.ModelManager.PlayerInfoModel.GetId();
-        this.RoleData = s;
         this.RoleConfigId === i && this.RoleSkinId === e || (this.RoleConfigId = i; this.RoleSkinId = e; this.RoleConfig = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(this.RoleConfigId); 1 === this.RoleConfig.RoleType ? this.RoleSkinConfig = ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(this.RoleSkinId) : this.RoleSkinConfig = void 0; this.Jat(); this.RefreshRoleName());
         this.RefreshOnlineItem();
         t = s?.EntityHandle?.Entity;
-        t?.IsInit ? (this.EntityId = t.Id; this.wat = this.RoleData?.GameplayTagComponent.HasTag(-2107968822) ?? !1; this.c$e(t); this.RefreshRoleHealthPercent(); this.zat(); this.Oat(); this.Zat(); this.eht(); this.tht(); this.RefreshQteActive(); this.RefreshLinkEffect(); this.iht()) : (this.RefreshRoleHealthPercent(); this.GetItem(14).SetUIActive(!1); this.GetSprite(17).SetUIActive(!1));
+        t?.IsInit ? (this.EntityId = t.Id; this.RoleData = s; this.wat = this.RoleData?.GameplayTagComponent.HasTag(-2107968822) ?? !1; this.c$e(t); this.RefreshRoleHealthPercent(); this.zat(); this.Oat(); this.Zat(); this.eht(); this.tht(); this.RefreshQteActive(); this.RefreshLinkEffect(); this.iht()) : (this.RefreshRoleHealthPercent(); this.GetItem(14).SetUIActive(!1); this.GetSprite(17).SetUIActive(!1));
         this.SetActive(!0)
     }
     ClearData()
@@ -188,17 +183,17 @@ class FormationItem extends BattleChildView_1.BattleChildView
     }
     Ore()
     {
-        this.GetExtendToggle(0).OnPointDownCallBack.Bind(this.Kat), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiElementEnergyChanged; this.o$e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiEnergyChanged; this.Trc), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiRoleHeadChanged; this.TBM), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiElementHideTagChanged; this.r$e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiHealthChanged; this.hXe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiShieldChanged; this.u$e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiQteEnableTagChanged; this.s$e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiDeadTagChanged; this.RefreshQteActive), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiQteCdTagChanged; this.RefreshQteActive), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharInQteChanged; this.RefreshQteActive), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBattleStateChanged; this.RefreshQteActive), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBattleLinkStatusChanged; this.Eoh)
+        this.GetExtendToggle(0).OnPointDownCallBack.Bind(this.Kat), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiElementEnergyChanged; this.o$e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiEnergyChanged; this.Trc), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiElementHideTagChanged; this.r$e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiHealthChanged; this.hXe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiShieldChanged; this.u$e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiQteEnableTagChanged; this.s$e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiDeadTagChanged; this.RefreshQteActive), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiQteCdTagChanged; this.RefreshQteActive), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharInQteChanged; this.RefreshQteActive), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBattleStateChanged; this.RefreshQteActive), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBattleLinkStatusChanged; this.Eoh)
     }
     kre()
     {
-        this.GetExtendToggle(0).OnPointDownCallBack.Unbind(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiElementEnergyChanged; this.o$e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiEnergyChanged; this.Trc), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiRoleHeadChanged; this.TBM), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiElementHideTagChanged; this.r$e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiHealthChanged; this.hXe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiShieldChanged; this.u$e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiQteEnableTagChanged; this.s$e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiDeadTagChanged; this.RefreshQteActive), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiQteCdTagChanged; this.RefreshQteActive), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharInQteChanged; this.RefreshQteActive), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBattleStateChanged; this.RefreshQteActive), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBattleLinkStatusChanged; this.Eoh)
+        this.GetExtendToggle(0).OnPointDownCallBack.Unbind(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiElementEnergyChanged; this.o$e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiEnergyChanged; this.Trc), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiElementHideTagChanged; this.r$e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiHealthChanged; this.hXe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiShieldChanged; this.u$e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiQteEnableTagChanged; this.s$e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiDeadTagChanged; this.RefreshQteActive), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiQteCdTagChanged; this.RefreshQteActive), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharInQteChanged; this.RefreshQteActive), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBattleStateChanged; this.RefreshQteActive), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBattleLinkStatusChanged; this.Eoh)
     }
     c$e(t)
     {
         var i;
         EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.OnChangeRoleCoolDownChanged; this.qat);
-        this.IsMyRole ? (i = t.GetComponent(227); this.d$e(i, 1414093614; this.jat); this.d$e(i, -2107968822; this.f51)) : (i = t.GetComponent(227); this.d$e(i, 166024319; this.Vat))
+        this.IsMyRole ? (i = t.GetComponent(229); this.d$e(i, 1414093614; this.jat); this.d$e(i, -2107968822; this.f51)) : (i = t.GetComponent(229); this.d$e(i, 166024319; this.Vat))
     }
     d$e(t, i, e)
     {
@@ -236,8 +231,7 @@ class FormationItem extends BattleChildView_1.BattleChildView
     {
         let t = void 0;
         var i = ModelManager_1.ModelManager.SceneTeamModel.GetTeamPlayerData(this.PlayerId);
-        e = ModelManager_1.ModelManager.BattleUiModel.FormationPanelData?.DataSource ?? 1;
-        return (t = i ? i.GetGroup(e)?.GetCurrentRole()?.RoleId : ModelManager_1.ModelManager.OnlineModel.GetWorldTeamPlayerFightInfo(this.PlayerId)?.CurRoleId) === this.RoleConfigId
+        return (t = i ? i.GetGroup(1)?.GetCurrentRole()?.RoleId : ModelManager_1.ModelManager.OnlineModel.GetWorldTeamPlayerFightInfo(this.PlayerId)?.CurRoleId) === this.RoleConfigId
     }
     JPl()
     {
@@ -270,10 +264,10 @@ class FormationItem extends BattleChildView_1.BattleChildView
     }
     hht(t, i; e = 0)
     {
-        if (this.Bat !== t || this.kSS !== e)
+        if (this.Bat !== t || this.NLS !== e)
         {
             this.Bat = t;
-            this.kSS = e;
+            this.NLS = e;
             for (var [s, h] of QteTypeNiagaraMap)
             {
                 h = this.GetUiNiagara(h);
@@ -318,21 +312,6 @@ class FormationItem extends BattleChildView_1.BattleChildView
         {
             this.GetItem(4).SetUIActive(!1)
         }, CURE_DELAY))
-    }
-    RBM(t)
-    {
-        const i = this.GetTexture(9);
-        if (i)
-        {
-            const e = this.GetTexture(2);
-            e && (this.SetTextureByPath(t, i, void 0, () =>
-            {
-                i.SetUIActive(!0)
-            }); e.SetUIActive(!1); this.SetTextureByPath(t, e, void 0, () =>
-            {
-                e.SetUIActive(!0)
-            }))
-        }
     }
     dht(t, i)
     {
@@ -427,25 +406,16 @@ class FormationItem extends BattleChildView_1.BattleChildView
     }
     Jat()
     {
-        if (this.RoleData?.OverrideRoleHeadIcon) this.RBM(this.RoleData.OverrideRoleHeadIcon);
-        else
+        if (this.RoleSkinConfig)
         {
-            if (this.RoleSkinConfig)
-            {
-                const t = this.RoleSkinConfig.RoleHeadIconBig;
-                if (t && 0 < t.length) return void this.pkl(t; this.RoleSkinConfig.Id)
-            }
-            if (this.RoleConfig)
-            {
-                const t = this.RoleConfig.RoleHeadIconBig;
-                t && 0 !== t.length && this.wBM(this.RoleConfig)
-            }
+            const t = this.RoleSkinConfig.RoleHeadIconBig;
+            if (t && 0 < t.length) return void this.pkl(t; this.RoleSkinConfig.Id)
         }
-    }
-    wBM(t)
-    {
-        var i = t.RoleHeadIconBig;
-        i && 0 !== i.length && this.dht(i, t.Id)
+        if (this.RoleConfig)
+        {
+            const t = this.RoleConfig.RoleHeadIconBig;
+            t && 0 !== t.length && this.dht(t; this.RoleConfig.Id)
+        }
     }
     RefreshSelectedRole()
     {

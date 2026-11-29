@@ -27,19 +27,19 @@ class MotionController extends ControllerBase_1.ControllerBase
     {}
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(29340, MotionController.hqi), Net_1.Net.Register(23591, MotionController.lqi), Net_1.Net.Register(16046, MotionController._qi), Net_1.Net.Register(25957, MotionController.uqi)
+        Net_1.Net.Register(17901, MotionController.hqi), Net_1.Net.Register(19386, MotionController.lqi), Net_1.Net.Register(22629, MotionController._qi), Net_1.Net.Register(29655, MotionController.uqi)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(29340), Net_1.Net.UnRegister(23591), Net_1.Net.UnRegister(16046), Net_1.Net.UnRegister(25957)
+        Net_1.Net.UnRegister(17901), Net_1.Net.UnRegister(19386), Net_1.Net.UnRegister(22629), Net_1.Net.UnRegister(29655)
     }
 }(exports.MotionController = MotionController).RequestUnlockMotion = (e, o) =>
 {
     var t = new Protocol_1.Aki.Protocol.Wts;
     t.Q6n = e;
-    t.F7n = o, Net_1.Net.Call(29130, t; e =>
+    t.F7n = o, Net_1.Net.Call(16440, t; e =>
     {
-        e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 24424) : ModelManager_1.ModelManager.MotionModel.OnMotionUnlock(e.Q6n, e.F7n)
+        e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 17270) : ModelManager_1.ModelManager.MotionModel.OnMotionUnlock(e.Q6n, e.F7n)
     })
 };
 MotionController.hqi = e =>

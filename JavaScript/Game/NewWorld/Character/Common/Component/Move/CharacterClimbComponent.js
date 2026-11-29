@@ -224,8 +224,8 @@ this.y5a]); this.Hte.SetActorLocation(this.y5a.ToUeVector(), "ExitClimb Capsule 
         this.az = Quat_1.Quat.Create();
         this.Gue = Rotator_1.Rotator.Create();
         this.Z_e = Transform_1.Transform.Create();
-        this.z5M = !1;
-        this.J5M = Quat_1.Quat.Create();
+        this.HaE = !1;
+        this.jaE = Quat_1.Quat.Create();
         this.Q$r = void 0;
         this.DebugNoTop = !1;
         this.pYr = 0;
@@ -305,7 +305,7 @@ this.y5a]); this.Hte.SetActorLocation(this.y5a.ToUeVector(), "ExitClimb Capsule 
     }
     OnInit()
     {
-        return this.Xte = this.Entity.GetComponent(227), !0
+        return this.Xte = this.Entity.GetComponent(229), !0
     }
     OnStart()
     {
@@ -341,7 +341,7 @@ this.y5a]); this.Hte.SetActorLocation(this.y5a.ToUeVector(), "ExitClimb Capsule 
     {
         if (this.HBr?.PositionState !== CharacterUnifiedStateTypes_1.ECharPositionState.Ride)
         {
-            this.z5M && (this.z5M = !1; this.HBr.PositionState !== CharacterUnifiedStateTypes_1.ECharPositionState.Climb) && ((s = this.Hte.ActorTransform).SetRotation(this.J5M.ToUeQuat()); this.SetCharacterTransformAndBuffer(s, EXIT_CLIMB_CACHE_TIME)), ModelManager_1.ModelManager.SundryModel.SceneCheckOn && (s = Vector_1.Vector.Dist(this.Hte.ActorLocationProxy; this.DYr), Log_1.Log.CheckWarn() && Log_1.Log.Warn("Test", 6, "TickMove", ["Entity";
+            this.HaE && (this.HaE = !1; this.HBr.PositionState !== CharacterUnifiedStateTypes_1.ECharPositionState.Climb) && ((s = this.Hte.ActorTransform).SetRotation(this.jaE.ToUeQuat()); this.SetCharacterTransformAndBuffer(s, EXIT_CLIMB_CACHE_TIME)), ModelManager_1.ModelManager.SundryModel.SceneCheckOn && (s = Vector_1.Vector.Dist(this.Hte.ActorLocationProxy; this.DYr), Log_1.Log.CheckWarn() && Log_1.Log.Warn("Test", 6, "TickMove", ["Entity";
 this.Entity.Id], ["PrevLocation";
 this.DYr], ["CurrentLocation";
 this.Hte.ActorLocationProxy], ["MovementMode";
@@ -429,7 +429,7 @@ this.Hte.ActorVelocityProxy]), (s = ModelManager_1.ModelManager.TraceElementMode
         var t, i;
         0 < GravityUtils_1.GravityUtils.GetZnInGravityForActor(this.Hte; this.Hte.ActorVelocityProxy) && (this.Lz.DeepCopy(this.Hte.ActorVelocityProxy), GravityUtils_1.GravityUtils.ConvertToPlanarVectorForActor(this.Hte; this.Lz); this.Gce.SetForceSpeed(this.Lz));
         2 === this.H$r && this.oJr();
-        this.HBr.MoveState === CharacterUnifiedStateTypes_1.ECharMoveState.FastClimb && (this.Lz.DeepCopy(this.Hte.InputDirectProxy); this.Lz.IsNearlyZero() || Math.abs(this.Lz.Y) > MathUtils_1.MathUtils.SmallNumber && (i = this.Hte.ActorForwardProxy; t = this.Hte.ActorRightProxy, i.Multiply(Math.abs(this.Lz.X); this.Tz), t.Multiply(this.Lz.Y; this.fHo); this.Tz.AdditionEqual(this.fHo), MathUtils_1.MathUtils.LookRotationUpFirst(this.Tz; this.Gce.GravityUp; this.az), UeTickManageDefine_1.UeTickManageDefine.MovementPredictMode ? (this.J5M.DeepCopy(this.az); this.z5M = !0) : ((i = this.Hte.ActorTransform).SetRotation(this.az.ToUeQuat()); this.SetCharacterTransformAndBuffer(i, EXIT_CLIMB_CACHE_TIME))));
+        this.HBr.MoveState === CharacterUnifiedStateTypes_1.ECharMoveState.FastClimb && (this.Lz.DeepCopy(this.Hte.InputDirectProxy); this.Lz.IsNearlyZero() || Math.abs(this.Lz.Y) > MathUtils_1.MathUtils.SmallNumber && (i = this.Hte.ActorForwardProxy; t = this.Hte.ActorRightProxy, i.Multiply(Math.abs(this.Lz.X); this.Tz), t.Multiply(this.Lz.Y; this.fHo); this.Tz.AdditionEqual(this.fHo), MathUtils_1.MathUtils.LookRotationUpFirst(this.Tz; this.Gce.GravityUp; this.az), UeTickManageDefine_1.UeTickManageDefine.MovementPredictMode ? (this.jaE.DeepCopy(this.az); this.HaE = !0) : ((i = this.Hte.ActorTransform).SetRotation(this.az.ToUeQuat()); this.SetCharacterTransformAndBuffer(i, EXIT_CLIMB_CACHE_TIME))));
         this.Hte.Actor.KuroSetMovementMode(
         {
             Mode: 3,

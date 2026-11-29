@@ -50,7 +50,7 @@ let CharacterRoleTransitionComponent = class CharacterRoleTransitionComponent ex
             if (o?.IsInit)
             {
                 var e = o.Entity.GetComponent(0);
-                if (e.GetEntityType() === Protocol_1.Aki.Protocol.kks.zAS)
+                if (e.GetEntityType() === Protocol_1.Aki.Protocol.kks.X4S)
                 {
                     e = ControllerHolder_1.ControllerHolder.CharacterController.GetCharacterActorComponentById(o.Id);
                     if (e && e.Actor !== Global_1.Global.BaseCharacter && e !== this.Hte)

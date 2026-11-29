@@ -166,7 +166,7 @@ class GameBudgetAllocatorConfigCreator
     }
     static get TsScreenDecalActorConfig()
     {
-        return this._$M
+        return this.XdE
     }
     static get TsSparseGridPhysicsInteractionActorConfig()
     {
@@ -210,7 +210,7 @@ class GameBudgetAllocatorConfigCreator
         this.xhm(t);
         this.Eaf(t);
         this.Xmg(t);
-        this.u$M(t);
+        this.YdE(t);
         this.qpg(t)
     }
     static UpdateGroupConfigTickStrategy(t, e, i)
@@ -515,7 +515,7 @@ class GameBudgetAllocatorConfigCreator
         this.Bpg = new GameBudgetAllocatorConfig_1.TsGameBudgetGroupConfigCache(e);
         this.wvr(e, t)
     }
-    static u$M(t)
+    static YdE(t)
     {
         var t = t.CreateScreenDecalActorConfig();
         e = new UE.GameBudgetAllocatorGroupConfig;
@@ -523,7 +523,7 @@ class GameBudgetAllocatorConfigCreator
         e.SignificanceGroup = 3;
         e.TickPriority = SCREEN_DECAL_PRIORITY;
         e.DisableActorTickStrategy = 0;
-        this._$M = new GameBudgetAllocatorConfig_1.TsGameBudgetGroupConfigCache(e);
+        this.XdE = new GameBudgetAllocatorConfig_1.TsGameBudgetGroupConfigCache(e);
         this.wvr(e, t)
     }
     static qpg(t)

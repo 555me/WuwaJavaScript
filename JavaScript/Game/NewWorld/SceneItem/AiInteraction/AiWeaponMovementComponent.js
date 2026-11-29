@@ -55,7 +55,7 @@ let AiWeaponMovementComponent = class AiWeaponMovementComponent extends EntityCo
     }
     OnStart()
     {
-        return this.Hte = this.Entity.GetComponent(224), !0
+        return this.Hte = this.Entity.GetComponent(226), !0
     }
     OnTick(t)
     {

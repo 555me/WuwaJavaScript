@@ -9,10 +9,10 @@ class BtMoveNodeTool
 {
     constructor(e, t, s, o)
     {
-        this.KgS = e;
-        this.rfS = t;
-        this.ofS = s;
-        this.QgS = o;
+        this.UvS = e;
+        this.HvS = t;
+        this.jvS = s;
+        this.xvS = o;
         this.Definition = {
             Name: "bt_move_node",
             Description: "移动行为树节点",
@@ -51,15 +51,15 @@ class BtMoveNodeTool
     {
         var s;
         o = String(e.Uid ?? "");
-        i = this.KgS.GetObjectData(o);
-        return i?.Tree?.Root ? (s = this.rfS.CreateSnapshot(o, "bt_move_node"), t.SnapshotStack.push(s); t = this.ofS.MoveNode(i.Tree.Root, Number(e.NodeId), Number(e.NewParentId), e.Index); e = {
+        i = this.UvS.GetObjectData(o);
+        return i?.Tree?.Root ? (s = this.HvS.CreateSnapshot(o, "bt_move_node"), t.SnapshotStack.push(s); t = this.jvS.MoveNode(i.Tree.Root, Number(e.NodeId), Number(e.NewParentId), e.Index); e = {
             ...i,
             Tree:
             {
                 ...i.Tree,
                 Root: t
             }
-        }; this.rfS.SaveObject(e, o), "error" === (i = (0, AiToolUtils_1.validateObjectAfterChange)(o; this.KgS; this.QgS)).Result ? (this.rfS.RestoreSnapshot(s),
+        }; this.HvS.SaveObject(e, o), "error" === (i = (0, AiToolUtils_1.validateObjectAfterChange)(o; this.UvS; this.xvS)).Result ? (this.HvS.RestoreSnapshot(s),
         {
             Success: !1,
             Error:

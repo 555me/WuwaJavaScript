@@ -28,7 +28,7 @@ class CodeSkill_Feixue_Burst02 extends CodeSkillBase_1.CodeSkillBase
         this.PJv = () =>
         {
             this.IJv = !0;
-            this.N7p ? this.ASy() : this.Entity.GetComponent(227)?.HasTag(2100525778) || this.USy()
+            this.N7p ? this.ASy() : this.Entity.GetComponent(229)?.HasTag(2100525778) || this.USy()
         }
     }
     OnBegin(i)

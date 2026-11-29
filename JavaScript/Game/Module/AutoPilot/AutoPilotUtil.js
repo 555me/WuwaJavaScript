@@ -129,7 +129,7 @@ class AutoPilotUtil
     static async TeleportToTarget(t, e, o)
     {
         var i = Rotator_1.Rotator.Create();
-        r = ModelManager_1.ModelManager.AutoPilotModel.VehicleEntity.GetComponent(257).ActorRotationProxy;
+        r = ModelManager_1.ModelManager.AutoPilotModel.VehicleEntity.GetComponent(259).ActorRotationProxy;
         i.DeepCopy(o ?? r), await ControllerHolder_1.ControllerHolder.BlackScreenController.AddBlackScreenAsync("Start", t), await ControllerHolder_1.ControllerHolder.TeleportController.TeleportPlayerInVehicle(
         {
             ClientReason: t,

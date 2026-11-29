@@ -14,7 +14,7 @@ class PhantomItemData extends AttributeItemData_1.AttributeItemData
     {
         super(...arguments);
         this.HHa = 0;
-        this._dM = 1;
+        this.fwM = 1;
         this.eVC = 0
     }
     SetFetterGroupId(t)
@@ -23,15 +23,15 @@ class PhantomItemData extends AttributeItemData_1.AttributeItemData
     }
     SetStackCount(t)
     {
-        this._dM = t
+        this.fwM = t
     }
     GetStackCount()
     {
-        return this._dM
+        return this.fwM
     }
     IsStack()
     {
-        return 1 < this._dM
+        return 1 < this.fwM
     }
     SetAddTime(t)
     {

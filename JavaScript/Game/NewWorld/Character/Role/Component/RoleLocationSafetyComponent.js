@@ -158,7 +158,7 @@ this.Pya.SafetyLocation])
         this.Hte = this.Entity.GetComponent(3);
         this.rJo = this.Entity.GetComponent(194), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.RoleOnStateInherit; this.I3r), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportStart; this.bpr), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportComplete; this.Ilt), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.ElevatorMove; this.Vma), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharGravityDirectChanged; this.mon);
         this.uJr.clear();
-        var t = this.Entity.GetComponent(227);
+        var t = this.Entity.GetComponent(229);
         if (t)
         {
             for (const e of disableTags) t.HasTag(e) && this.uJr.add(e);

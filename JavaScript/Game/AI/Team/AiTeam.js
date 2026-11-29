@@ -67,7 +67,7 @@ class AiTeam
             {
                 var r = i?.Entity?.GetComponent(1);
                 if (r)
-                    if (r.CreatureData.GetEntityType() !== Protocol_1.Aki.Protocol.kks.zAS) ControllerHolder_1.ControllerHolder.BlackboardController.SetBooleanValueByEntity(t.CharAiDesignComp.Entity.Id, "TeamAttacker", !0);
+                    if (r.CreatureData.GetEntityType() !== Protocol_1.Aki.Protocol.kks.X4S) ControllerHolder_1.ControllerHolder.BlackboardController.SetBooleanValueByEntity(t.CharAiDesignComp.Entity.Id, "TeamAttacker", !0);
                 this.TeamMemberToGroup.set(t, void 0);
                 else
                 {

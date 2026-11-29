@@ -366,7 +366,7 @@ this.GetStateName(t.State)], ["TargetEntity", t.TargetEntity?.Id], ["HasTargetAc
         else
         {
             var s = e.GetComponent(1);
-            r = e.GetComponent(227);
+            r = e.GetComponent(229);
             if (!s || !r) return Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 117, "[GrabMove] 设置目标失败：组件缺失", ["TargetEntity", e.Id], ["HasActorComp", !!s], ["HasTagComp", !!r], ["IsSkillTarget", i]), !1;
             t.TargetEntity = e;
             t.TargetActorComp = s;
@@ -518,7 +518,7 @@ this.GetStateName(t.State)], ["TargetEntity", t.TargetEntity?.Id], ["HasTargetAc
     CheckTargetGrabbable(t, e)
     {
         var i;
-        return t?.Valid ? (i = t.GetComponent(227)) ? (this.可抓取Tag.GameplayTags?.Num() ?? 0) <= 0 ? (void 0 !== e && Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 117, "[GrabMove] 可抓取Tag为空，无法判定目标可抓取", ["Stage", e], ["TargetEntity", t.Id], ["启用自身靠近";
+        return t?.Valid ? (i = t.GetComponent(229)) ? (this.可抓取Tag.GameplayTags?.Num() ?? 0) <= 0 ? (void 0 !== e && Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 117, "[GrabMove] 可抓取Tag为空，无法判定目标可抓取", ["Stage", e], ["TargetEntity", t.Id], ["启用自身靠近";
 this.启用自身靠近]), !1) : i.HasAnyTagContainer(this.可抓取Tag) : (void 0 !== e && Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 117, "[GrabMove] 可抓取判定失败：目标没有Tag组件", ["Stage", e], ["TargetEntity", t.Id]), !1) : (void 0 !== e && Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 117, "[GrabMove] 可抓取判定失败：目标无效", ["Stage", e]), !1)
     }
     IsMatchedHit(t, e, i)

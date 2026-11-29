@@ -28,7 +28,7 @@ class SkillButtonIndexData
     {
         this.IsNormalButtonTypeList = !1;
         var i, s;
-        h = t.Entity.GetComponent(227);
+        h = t.Entity.GetComponent(229);
         let o = 0;
         for (const e of this.ButtonIndexTagIdList)
         {
@@ -56,19 +56,19 @@ class SkillButtonIndexData
         this.ButtonIndexConfigList.length = 0;
         this.ButtonIndexConfigList.push(...t);
         this.ButtonIndexConfigList.sort((t, i) => t.Id - i.Id);
-        this.hmS()
+        this.XCS()
     }
     UpdateSkillButtonIndexConfig(t, i)
     {
         this.ButtonIndexIsDesktop = i;
         this.ButtonIndexConfigList.length = 0, t && this.ButtonIndexConfigList.push(t);
-        this.hmS()
+        this.XCS()
     }
     UpdateIsDesktop(t)
     {
-        this.ButtonIndexIsDesktop !== t && (this.ButtonIndexIsDesktop = t; this.hmS())
+        this.ButtonIndexIsDesktop !== t && (this.ButtonIndexIsDesktop = t; this.XCS())
     }
-    hmS()
+    XCS()
     {
         if (this.ButtonIndexTagIdList.length = 0; this.ButtonIndexTagIdSet.clear(); this.ButtonIndexTypeList.length = 0; this.ButtonTypeTagMap.clear(); this.DefaultButtonTypeList.length = 0, !(this.ButtonIndexConfigList.length <= 0))
             for (const o of this.ButtonIndexConfigList)
@@ -102,7 +102,7 @@ this.ButtonIndexTypeList.length]);
     {
         this.IsRoundJoystick = i;
         var s, h;
-        o = t.Entity.GetComponent(227);
+        o = t.Entity.GetComponent(229);
         for ([s, h] of this.IsRoundJoystick ? this.MotorJoystickPadButtonTypeTagMap : this.MotorPadButtonTypeTagMap)
             if (o.HasTag(s)) return void(this.MotorPadButtonTypeList = h)
     }

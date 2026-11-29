@@ -19,20 +19,20 @@ class DangoBrawlPnlBagView extends DangoBrawlViewItemBase_1.DangoBrawlViewItemBa
     constructor()
     {
         super(...arguments);
-        this.W6S = e =>
+        this.YeM = e =>
         {
-            this.RXS()
+            this.P1M()
         };
-        this.Y$S = (e, t) =>
+        this.ZsM = (e, t) =>
         {
-            this.RXS()
+            this.P1M()
         }
     }
-    get wXS()
+    get b1M()
     {
         return this.ItemData instanceof DangoBrawlBackpackItemData_1.DangoBrawlBackpackItemData ? this.ItemData : void 0
     }
-    get LXS()
+    get D1M()
     {
         return this.ItemData instanceof DangoBrawlBenchItemData_1.DangoBrawlBenchItemData ? this.ItemData : void 0
     }
@@ -47,22 +47,22 @@ class DangoBrawlPnlBagView extends DangoBrawlViewItemBase_1.DangoBrawlViewItemBa
     async OnBeforeStartAsync()
     {
         await super.OnBeforeStartAsync();
-        this.UXS(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlInteractionStateChanged; this.W6S), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlItemHoveredChange; this.Y$S)
+        this.k1M(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlInteractionStateChanged; this.YeM), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlItemHoveredChange; this.ZsM)
     }
     OnBeforeDestroy()
     {
-        super.OnBeforeDestroy(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlItemHoveredChange; this.Y$S), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlInteractionStateChanged; this.W6S)
+        super.OnBeforeDestroy(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlItemHoveredChange; this.ZsM), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlInteractionStateChanged; this.YeM)
     }
     GetBoundRotate()
     {
-        return this.wXS?.MyRotation ?? this.LXS?.MyRotation ?? DangoBrawlDefine_1.EDangoBrawlRotate.Direction0
+        return this.b1M?.MyRotation ?? this.D1M?.MyRotation ?? DangoBrawlDefine_1.EDangoBrawlRotate.Direction0
     }
     RefreshView()
     {
         super.RefreshView();
         this.RefreshRotation(this.GetBoundRotate());
-        this.ShouldLayoutInGrid() && this.GXS();
-        this.RXS()
+        this.ShouldLayoutInGrid() && this.F1M();
+        this.P1M()
     }
     CollectIconTextures(e)
     {
@@ -75,7 +75,7 @@ class DangoBrawlPnlBagView extends DangoBrawlViewItemBase_1.DangoBrawlViewItemBa
     {
         this.RefreshPosFromRotate(e)
     }
-    UXS()
+    k1M()
     {
         var e = DangoBrawlUtil_1.DangoBrawlUtil.RotatePanelPosList(this.ItemData.MyConfigId; this.GetBoundRotate()),
             {
@@ -84,12 +84,12 @@ class DangoBrawlPnlBagView extends DangoBrawlViewItemBase_1.DangoBrawlViewItemBa
             } = DangoBrawlUtil_1.DangoBrawlUtil.GetBoundSize(e);
         this.GetItem(12)?.SetRelativeScale3D(new UE.Vector(t * DangoBrawlDefine_1.DangoBrawlConst.FxScalePerCell, e * DangoBrawlDefine_1.DangoBrawlConst.FxScalePerCell, 1))
     }
-    GXS()
+    F1M()
     {
         var e;
-        this.wXS && this.RootItem?.IsValid() && (e = this.wXS.MyLeftTopPos; this.RootItem.SetUIRelativeLocation(new UE.Vector(e.ColIndex * this.GridSize, -e.RowIndex * this.GridSize, 0)))
+        this.b1M && this.RootItem?.IsValid() && (e = this.b1M.MyLeftTopPos; this.RootItem.SetUIRelativeLocation(new UE.Vector(e.ColIndex * this.GridSize, -e.RowIndex * this.GridSize, 0)))
     }
-    RXS()
+    P1M()
     {
         this.GetItem(9)?.SetUIActive(this.Touch?.GetInputPlatform() === DangoBrawlDefine_1.EInputPlatform.Mobile && (this.Fsm?.CheckIsInState(this.Uid, InteractionStateDefine_1.EInteractionState.Holding) ?? !1) && (this.Operations?.CanExecute(DangoBrawlDefine_1.EDangoBrawlOptionType.Confim) ?? !1))
     }
@@ -106,12 +106,12 @@ class DangoBrawlPnlBagView extends DangoBrawlViewItemBase_1.DangoBrawlViewItemBa
     OnDragSourceBegin()
     {
         super.OnDragSourceBegin();
-        this.RXS()
+        this.P1M()
     }
     OnDragSourceEnd()
     {
         super.OnDragSourceEnd();
-        this.RXS()
+        this.P1M()
     }
 }
 exports.DangoBrawlPnlBagView = DangoBrawlPnlBagView;

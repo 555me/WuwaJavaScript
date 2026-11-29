@@ -66,7 +66,7 @@ class InteractionStateMachine
                 SourceView: a
             })
         });
-        this.e7S()
+        this.oiM()
     }
     EnterSticky(t, e, n, i; a = void 0)
     {
@@ -83,7 +83,7 @@ class InteractionStateMachine
                 SourceView: a
             })
         });
-        this.e7S()
+        this.oiM()
     }
     ExitBlocking()
     {
@@ -93,7 +93,7 @@ class InteractionStateMachine
         {
             State: InteractionStateDefine_1.EInteractionState.Idle
         });
-        this.e7S(), t
+        this.oiM(), t
     }
     StickyToHolding(t = void 0)
     {
@@ -101,7 +101,7 @@ class InteractionStateMachine
         {
             State: InteractionStateDefine_1.EInteractionState.Holding,
             PayLoad: this.le.PayLoad
-        }); this.e7S())
+        }); this.oiM())
     }
     CancelCurrent()
     {
@@ -109,9 +109,9 @@ class InteractionStateMachine
         this.le.State !== InteractionStateDefine_1.EInteractionState.Idle && void 0 !== this.le.PayLoad && (t = this.le.PayLoad; this.le = Object.assign(new InteractionStateDefine_1.InteractionSnapshot,
         {
             State: InteractionStateDefine_1.EInteractionState.Idle
-        }), t.Adapter.Cancel(t.Visual, t.LastSucAnchor), t.SourceView?.OnDragSourceEnd(); this.e7S())
+        }), t.Adapter.Cancel(t.Visual, t.LastSucAnchor), t.SourceView?.OnDragSourceEnd(); this.oiM())
     }
-    e7S()
+    oiM()
     {
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlInteractionStateChanged; this.le.State)
     }

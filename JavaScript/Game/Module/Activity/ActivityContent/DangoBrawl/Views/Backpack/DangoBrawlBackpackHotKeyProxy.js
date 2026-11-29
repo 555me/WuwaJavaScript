@@ -13,11 +13,11 @@ class DangoBrawlBackpackHotKeyProxy
 {
     constructor(e)
     {
-        this.YjS = e;
+        this.ZnM = e;
         this.J_ = e =>
         {
             var t, r;
-            this.YjS?.IsValid() && (t = DangoBrawlUtil_1.DangoBrawlUtil.PointerToLgui(DangoBrawlBackpackHotKeyProxy.D7S()); r = this.YjS.GetParentAsUIItem()) && (r = r.GetLGUISpaceAbsolutePosition(); this.YjS.SetUIRelativeLocation(new UE.Vector(t.X - r.X, t.Y - r.Y, 0)))
+            this.ZnM?.IsValid() && (t = DangoBrawlUtil_1.DangoBrawlUtil.PointerToLgui(DangoBrawlBackpackHotKeyProxy.xiM()); r = this.ZnM.GetParentAsUIItem()) && (r = r.GetLGUISpaceAbsolutePosition(); this.ZnM.SetUIRelativeLocation(new UE.Vector(t.X - r.X, t.Y - r.Y, 0)))
         }
     }
     Start()
@@ -28,18 +28,18 @@ class DangoBrawlBackpackHotKeyProxy
     Destroy()
     {
         this.SWe();
-        this.zjS()
+        this.esM()
     }
     yWe()
     {}
     SWe()
     {}
-    zjS()
+    esM()
     {
         this.LDe && TimerSystem_1.GameplayTimerSystem.Remove(this.LDe);
         this.LDe = void 0
     }
-    static D7S()
+    static xiM()
     {
         var e = LguiEventSystemManager_1.LguiEventSystemManager.GetPointerEventData(0)?.pointerPosition;
         return (e = e || Global_1.Global.CharacterController?.GetCursorPosition()) ? new UE.Vector(e.X, e.Y, 0) : new UE.Vector

@@ -151,7 +151,7 @@ class CodeSkill_Rebecca_BurstAttack extends CodeSkillBase_1.CodeSkillBase
     }
     gZv()
     {
-        var t = this.Entity.GetComponent(227);
+        var t = this.Entity.GetComponent(229);
         this.zJv = t?.ListenForTagAddOrRemove(19585353, (t, i) =>
         {
             i && (this.zJv?.EndTask(); this.zJv = void 0; this.rZv())
@@ -224,15 +224,15 @@ class CodeSkill_Rebecca_BurstAttack extends CodeSkillBase_1.CodeSkillBase
     }
     dDr(t)
     {
-        return this.Entity.GetComponent(227)?.HasTag(t) ?? !1
+        return this.Entity.GetComponent(229)?.HasTag(t) ?? !1
     }
     URe(t)
     {
-        this.Entity.GetComponent(227)?.AddTag(t)
+        this.Entity.GetComponent(229)?.AddTag(t)
     }
     ARe(t)
     {
-        this.Entity.GetComponent(227)?.RemoveTag(t)
+        this.Entity.GetComponent(229)?.RemoveTag(t)
     }
     NEn(t, i)
     {
@@ -248,7 +248,7 @@ class CodeSkill_Rebecca_BurstAttack extends CodeSkillBase_1.CodeSkillBase
     }
     qpu(t, i)
     {
-        this.Entity.GetComponent(232)?.RemoveBuff(t, -1, "CodeSkill_Rebecca_BurstAttack.RemoveBuff", i.MNc)
+        this.Entity.GetComponent(234)?.RemoveBuff(t, -1, "CodeSkill_Rebecca_BurstAttack.RemoveBuff", i.MNc)
     }
     kot(t)
     {

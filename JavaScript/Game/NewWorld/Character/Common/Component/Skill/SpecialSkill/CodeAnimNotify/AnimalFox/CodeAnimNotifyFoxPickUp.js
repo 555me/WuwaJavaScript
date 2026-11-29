@@ -15,46 +15,46 @@ class CodeAnimNotifyFoxPickUp extends CodeAnimNotifyBase_1.CodeAnimNotifyBase
     constructor()
     {
         super(...arguments);
-        this.seS = !1;
-        this.eES = 0;
-        this.bvS = 0;
-        this.PvS = 0;
-        this.AvS = new Queue_1.Queue;
-        this.q9M = void 0
+        this.KeS = !1;
+        this.wPS = 0;
+        this.wIS = 0;
+        this.bIS = 0;
+        this.PIS = new Queue_1.Queue;
+        this.MuE = void 0
     }
     OnNotify(e)
     {
-        this.F9M(!1)
+        this.EuE(!1)
     }
-    F9M(e)
+    EuE(e)
     {
         var i;
-        this.AvS.Empty || (i = this.AvS.Pop()) && (this.N9M(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 43, "[FoxPickUp] ConsumeOperation", ["handle", i.Handle], ["isPickUp", i.IsPickUp], ["pickUpHandle", i.PickUpHandle], ["itemId", i.ItemId], ["keepMouthClosed", i.KeepMouthClosed], ["isFallback", e], ["pendingCount";
-this.AvS.Size]), i.IsPickUp ? this.tES(i.ItemId, i.KeepMouthClosed, i.PickUpHandle) : this.iES(i.Handle, i.PickUpHandle); this.V9M())
+        this.PIS.Empty || (i = this.PIS.Pop()) && (this.IuE(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 43, "[FoxPickUp] ConsumeOperation", ["handle", i.Handle], ["isPickUp", i.IsPickUp], ["pickUpHandle", i.PickUpHandle], ["itemId", i.ItemId], ["keepMouthClosed", i.KeepMouthClosed], ["isFallback", e], ["pendingCount";
+this.PIS.Size]), i.IsPickUp ? this.bPS(i.ItemId, i.KeepMouthClosed, i.PickUpHandle) : this.PPS(i.Handle, i.PickUpHandle); this.TuE())
     }
     RequestPickUp(e, i)
     {
         if (e)
         {
             var t = this.SpecialSkill.GetOwnerEntity();
-            o = t.GetComponent(227);
+            o = t.GetComponent(229);
             if (o)
             {
                 var s = -1630829177;
                 if (o.HasTag(s))
                 {
-                    var a = this.DvS();
+                    var a = this.DIS();
                     if (a?.IsPickUp) return a.ItemId = e;
                     a.KeepMouthClosed = i, void(Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 43, "[FoxPickUp] UpdatePendingPickUp", ["handle", a.Handle], ["pickUpHandle", a.PickUpHandle], ["itemId", e], ["keepMouthClosed", i]));
-                    if ((t.GetComponent(356) ?? t.GetComponent(354))?.GetSpecialDecorationConfigId() === e && this.seS === i) return;
-                    const r = ++this.bvS;
-                    this.PvS = r, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 43, "[FoxPickUp] RefreshPickUpDecoration", ["pickUpHandle", r], ["itemId", e], ["keepMouthClosed", i]), void this.tES(e, i, r)
+                    if ((t.GetComponent(358) ?? t.GetComponent(356))?.GetSpecialDecorationConfigId() === e && this.KeS === i) return;
+                    const r = ++this.wIS;
+                    this.bIS = r, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 43, "[FoxPickUp] RefreshPickUpDecoration", ["pickUpHandle", r], ["itemId", e], ["keepMouthClosed", i]), void this.bPS(e, i, r)
                 }
                 else
                 {
-                    const r = ++this.bvS;
-                    this.PvS = r;
-                    this.UvS(
+                    const r = ++this.wIS;
+                    this.bIS = r;
+                    this.AIS(
                     {
                         Handle: r,
                         IsPickUp: !0,
@@ -71,66 +71,66 @@ this.AvS.Size]), i.IsPickUp ? this.tES(i.ItemId, i.KeepMouthClosed, i.PickUpHand
     RequestPutDown()
     {
         var e, i;
-        t = this.SpecialSkill.GetOwnerEntity().GetComponent(227);
-        t ? t.HasTag(e = -1630829177) && (i = ++this.bvS; this.UvS(
+        t = this.SpecialSkill.GetOwnerEntity().GetComponent(229);
+        t ? t.HasTag(e = -1630829177) && (i = ++this.wIS; this.AIS(
         {
             Handle: i,
             IsPickUp: !1,
-            PickUpHandle: this.PvS,
+            PickUpHandle: this.bIS,
             ItemId: 0,
-            KeepMouthClosed: this.seS
-        }); this.PvS = 0, t.RemoveTag(e)) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 43, "[FoxPickUp] RequestPutDown: BaseTagComponent缺失")
+            KeepMouthClosed: this.KeS
+        }); this.bIS = 0, t.RemoveTag(e)) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 43, "[FoxPickUp] RequestPutDown: BaseTagComponent缺失")
     }
-    UvS(e)
+    AIS(e)
     {
-        this.AvS.Push(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 43, "[FoxPickUp] EnqueueOperation", ["handle", e.Handle], ["isPickUp", e.IsPickUp], ["pickUpHandle", e.PickUpHandle], ["itemId", e.ItemId], ["keepMouthClosed", e.KeepMouthClosed], ["pendingCount";
-this.AvS.Size]);
-        this.V9M()
+        this.PIS.Push(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 43, "[FoxPickUp] EnqueueOperation", ["handle", e.Handle], ["isPickUp", e.IsPickUp], ["pickUpHandle", e.PickUpHandle], ["itemId", e.ItemId], ["keepMouthClosed", e.KeepMouthClosed], ["pendingCount";
+this.PIS.Size]);
+        this.TuE()
     }
-    V9M()
+    TuE()
     {
-        this.q9M || this.AvS.Empty || (this.q9M = TimerSystem_1.FlowTimeTimerSystem.Delay(() =>
+        this.MuE || this.PIS.Empty || (this.MuE = TimerSystem_1.FlowTimeTimerSystem.Delay(() =>
         {
-            this.q9M = void 0;
-            this.F9M(!0)
+            this.MuE = void 0;
+            this.EuE(!0)
         }, OPERATION_FALLBACK_DELAY))
     }
-    N9M()
+    IuE()
     {
-        this.q9M && (TimerSystem_1.FlowTimeTimerSystem.Remove(this.q9M); this.q9M = void 0)
+        this.MuE && (TimerSystem_1.FlowTimeTimerSystem.Remove(this.MuE); this.MuE = void 0)
     }
     Clear()
     {
-        this.N9M();
-        this.AvS.Clear();
-        this.PvS = 0;
-        this.eES++
+        this.IuE();
+        this.PIS.Clear();
+        this.bIS = 0;
+        this.wPS++
     }
-    DvS()
+    DIS()
     {
-        if (!this.AvS.Empty) return this.AvS.Get(this.AvS.Size - 1)
+        if (!this.PIS.Empty) return this.PIS.Get(this.PIS.Size - 1)
     }
-    tES(e, i, t)
+    bPS(e, i, t)
     {
         var o;
-        e ? (o = (o = this.SpecialSkill.GetOwnerEntity()).GetComponent(356) ?? o.GetComponent(354)) && (o.SetSpecialDecoration(e) ? (this.seS = i; this._eS(!1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 43, "[FoxPickUp] EquipPickUpDecoration", ["pickUpHandle", t], ["decorationConfigId", e], ["keepMouthClosed", i])) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 43, "[FoxPickUp] EquipPickUpDecoration: SetSpecialDecoration失败", ["pickUpHandle", t], ["decorationConfigId", e])) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 43, "[FoxPickUp] EquipPickUpDecoration: DecorationConfigId未设置")
+        e ? (o = (o = this.SpecialSkill.GetOwnerEntity()).GetComponent(358) ?? o.GetComponent(356)) && (o.SetSpecialDecoration(e) ? (this.KeS = i; this.zeS(!1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 43, "[FoxPickUp] EquipPickUpDecoration", ["pickUpHandle", t], ["decorationConfigId", e], ["keepMouthClosed", i])) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 43, "[FoxPickUp] EquipPickUpDecoration: SetSpecialDecoration失败", ["pickUpHandle", t], ["decorationConfigId", e])) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 43, "[FoxPickUp] EquipPickUpDecoration: DecorationConfigId未设置")
     }
-    _eS(e)
+    zeS(e)
     {
-        const i = ++this.eES;
-        const t = this.SpecialSkill.GetOwnerEntity().GetComponent(227);
+        const i = ++this.wPS;
+        const t = this.SpecialSkill.GetOwnerEntity().GetComponent(229);
         o = 513336419;
-        e ? t?.HasTag(o) && t.RemoveTag(o) : (t?.HasTag(o) || t?.AddTag(o); this.seS && TimerSystem_1.FlowTimeTimerSystem.Delay(() =>
+        e ? t?.HasTag(o) && t.RemoveTag(o) : (t?.HasTag(o) || t?.AddTag(o); this.KeS && TimerSystem_1.FlowTimeTimerSystem.Delay(() =>
         {
-            i === this.eES && t?.HasTag(o) && t.RemoveTag(o)
+            i === this.wPS && t?.HasTag(o) && t.RemoveTag(o)
         }, DELAY_CLOSED_MOUTH))
     }
-    iES(e, i)
+    PPS(e, i)
     {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 43, "[FoxPickUp] ClearPickUpDecoration", ["handle", e], ["pickUpHandle", i]);
         e = this.SpecialSkill.GetOwnerEntity();
-        (e.GetComponent(356) ?? e.GetComponent(354))?.SetSpecialDecoration(0);
-        this._eS(!this.seS)
+        (e.GetComponent(358) ?? e.GetComponent(356))?.SetSpecialDecoration(0);
+        this.zeS(!this.KeS)
     }
 }(exports.CodeAnimNotifyFoxPickUp = CodeAnimNotifyFoxPickUp).EventName = "Fox.PickUp";
 //# sourceMappingURL=CodeAnimNotifyFoxPickUp.js.map

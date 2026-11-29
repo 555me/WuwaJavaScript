@@ -39,14 +39,14 @@ class FormationFlavorViewBase extends FormationViewBase_1.FormationViewBase
         this.yxy = void 0;
         this.fBy = !1;
         this.CBy = !1;
-        this.TmS = !1;
-        this.K0S = void 0;
-        this.Q0S = void 0;
-        this.X0S = !0;
-        this.lVM = Date.now();
-        this._VM = void 0;
-        this.uVM = Promise.resolve(0);
-        this.cVM = void 0;
+        this.J0S = !1;
+        this.XMS = void 0;
+        this.YMS = void 0;
+        this.zMS = !0;
+        this.KoE = Date.now();
+        this.QoE = void 0;
+        this.XoE = Promise.resolve(0);
+        this.YoE = void 0;
         this.OnRefreshRoleView = i =>
         {
             this.IsDestroyOrDestroying || (this.RefreshConfirmButton(); this.RefreshAllRoleView(this.EditFormationId, i))
@@ -71,7 +71,7 @@ class FormationFlavorViewBase extends FormationViewBase_1.FormationViewBase
                 i.CanConfirm = this.OnQuickSelectCanConfirm;
                 i.OnConfirm = this.OnQuickSelectConfirm;
                 i.OnBack = this.OnSelectBack;
-                i.OnHideFinish = this.WSS;
+                i.OnHideFinish = this.hwS;
                 i.CanSelectRole = this.OnQuickSelectCanSelect;
                 i.CanUseSpecialTrialRole = this.CanUseSpecialTrailRole, UiManager_1.UiManager.OpenView("QuickRoleSelectView", i, (i, t) =>
                 {
@@ -80,7 +80,7 @@ class FormationFlavorViewBase extends FormationViewBase_1.FormationViewBase
                 this.SetCloseButtonVisible(!1)
             }
         };
-        this.WSS = () =>
+        this.hwS = () =>
         {
             var i = UiManager_1.UiManager.GetViewByName("RoleRootView");
             !i || i.WaitToDestroy || i.IsDestroyOrDestroying ? (this.OnQuickSelectHideFinishCallBack(); this.UiViewSequence && this.PlayOrReplaySequence(this.UiViewSequence.StartSequenceName)) : this.SetCloseButtonVisible(!0)
@@ -88,27 +88,27 @@ class FormationFlavorViewBase extends FormationViewBase_1.FormationViewBase
         this.OnClickPresetForm = () =>
         {
             var i;
-            this.WaitingClose || UiManager_1.UiManager.IsViewOpen("FormationEditView") || (this.RmS(!0); i = {
+            this.WaitingClose || UiManager_1.UiManager.IsViewOpen("FormationEditView") || (this.Z0S(!0); i = {
                 InitialFormationId: this.EditFormationId,
-                SwitchFormationCallback: this.diS,
-                RenameFormationCallback: this.LmS,
-                CloseCallback: this.wmS,
-                ConfirmCallback: this.cBM,
-                QuickSelectConfirmCallback: this.dVM
+                SwitchFormationCallback: this.znS,
+                RenameFormationCallback: this.epS,
+                CloseCallback: this.tpS,
+                ConfirmCallback: this.ljM,
+                QuickSelectConfirmCallback: this.zoE
             }, UiManager_1.UiManager.OpenView("FormationEditView", i, (i, t) =>
             {
-                this.IsDestroyOrDestroying || (i ? this.AddChildViewById(t) : this.RmS(!1))
+                this.IsDestroyOrDestroying || (i ? this.AddChildViewById(t) : this.Z0S(!1))
             }))
         };
-        this.wmS = () =>
+        this.tpS = () =>
         {
-            this.IsDestroyOrDestroying || this.RmS(!1)
+            this.IsDestroyOrDestroying || this.Z0S(!1)
         };
-        this.cBM = () =>
+        this.ljM = () =>
         {
             this.IsDestroyOrDestroying || this.OnClickConfirm()
         };
-        this.LmS = i =>
+        this.epS = i =>
         {
             this.EditFormationId === i && this.TabComponent?.RefreshTitleByIndex(i - 1)
         };
@@ -123,24 +123,24 @@ class FormationFlavorViewBase extends FormationViewBase_1.FormationViewBase
                 })
             }
         };
-        this.diS = i =>
+        this.znS = i =>
         {
-            if (this.WaitingClose) return this.cVM = void 0, !1;
-            this.SoS();
+            if (this.WaitingClose) return this.YoE = void 0, !1;
+            this.baS();
             var t = i - 1;
             if (this.TabComponent.GetSelectedIndex() === t) this.RefreshAllRoleView(i);
             this.RefreshConfirmButton();
             else
             {
-                if (this.TabComponent.SelectToggleByIndex(t); this.TabComponent.GetSelectedIndex() !== t) return this.cVM = void 0, !1;
+                if (this.TabComponent.SelectToggleByIndex(t); this.TabComponent.GetSelectedIndex() !== t) return this.YoE = void 0, !1;
                 this.TabComponent.ScrollToToggleByIndex(t)
             }
-            return this.bmS(), !0
+            return this.ipS(), !0
         };
         this.RoleSelectViewName = "TeamRoleSelectView";
         this.OnAddRoleButtonClicked = i =>
         {
-            this.WaitingClose || (ModelManager_1.ModelManager.FormationModel.IsMyPosition(i) ? (i = this.ECS(i); this.EditPosition = i, UiManager_1.UiManager.IsViewShow(this.RoleSelectViewName) || (UiManager_1.UiManager.OpenView(this.RoleSelectViewName; this.GetRoleSelectViewData()); this.OnEnterRoleSelectScene(i)); this.SetCloseButtonVisible(!1)) : ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("IsNotMyRole"))
+            this.WaitingClose || (ModelManager_1.ModelManager.FormationModel.IsMyPosition(i) ? (i = this.MSS(i); this.EditPosition = i, UiManager_1.UiManager.IsViewShow(this.RoleSelectViewName) || (UiManager_1.UiManager.OpenView(this.RoleSelectViewName; this.GetRoleSelectViewData()); this.OnEnterRoleSelectScene(i)); this.SetCloseButtonVisible(!1)) : ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("IsNotMyRole"))
         };
         this.OnEnsureFormation = i =>
         {
@@ -163,15 +163,15 @@ class FormationFlavorViewBase extends FormationViewBase_1.FormationViewBase
                 o = i + 1;
                 e.SetEditingRoleId(this.EditFormationId, o, s, !1)
             }
-            this.dVM(this.EditFormationId)
+            this.zoE(this.EditFormationId)
         };
         this.Sxy = i =>
         {
             this.WaitingClose || ModelManager_1.ModelManager.FormationModel.IsViewSwitching() || 2 === i ? this.Mxy() : (i = 0 === i) !== this.Exy() && this.Ixy(i)
         };
-        this.dVM = i =>
+        this.zoE = i =>
         {
-            this.cVM = this.mVM(3, i)
+            this.YoE = this.JoE(3, i)
         }
     }
     async OnBeforeStartAsync()
@@ -182,12 +182,12 @@ class FormationFlavorViewBase extends FormationViewBase_1.FormationViewBase
         t = ModelManager_1.ModelManager.FormationModel;
         e = t.TakeViewSwitchCache();
         s = e?.EditFormationId ?? t.CurrentFormationId;
-        void 0 === s ? Log_1.Log.CheckError() && Log_1.Log.Error("Formation", 110, `[${this.constructor.name}] 打开界面时当前编队为空`) : (this.EditFormationId = s; this.GoBattleFormationId = e?.GoBattleFormationId ?? s; i = ControllerHolder_1.ControllerHolder.FormationController.TakeFormationViewOpenStartTimeMs(); this.lVM = e?.SwitchStartTimeMs ?? i ?? this.lVM, e ? t.RestoreEditingFormationSnapshot(e.EditingSnapshot) : t.InitEditingFormationMap(); this._VM = this.mVM(e ? this.Exy() ? 1 : 0 : 2, s), await this.CreateAllFormationButtons(), await this.CreateAllSlotsAsync(); this.s8y(); this.RefreshConfirmButton(); this.FinalizeStartViewVisibility())
+        void 0 === s ? Log_1.Log.CheckError() && Log_1.Log.Error("Formation", 110, `[${this.constructor.name}] 打开界面时当前编队为空`) : (this.EditFormationId = s; this.GoBattleFormationId = e?.GoBattleFormationId ?? s; i = ControllerHolder_1.ControllerHolder.FormationController.TakeFormationViewOpenStartTimeMs(); this.KoE = e?.SwitchStartTimeMs ?? i ?? this.KoE, e ? t.RestoreEditingFormationSnapshot(e.EditingSnapshot) : t.InitEditingFormationMap(); this.QoE = this.JoE(e ? this.Exy() ? 1 : 0 : 2, s), await this.CreateAllFormationButtons(), await this.CreateAllSlotsAsync(); this.s8y(); this.RefreshConfirmButton(); this.FinalizeStartViewVisibility())
     }
     async OnHandlePostLoadSceneAsync(i)
     {
         await super.OnHandlePostLoadSceneAsync(i);
-        this.Exy() && !this.fBy && (this.fBy = !0; this.CBy = !0; this.uVM = this.RefreshAllRoleViewAsync(this.EditFormationId).catch(() =>
+        this.Exy() && !this.fBy && (this.fBy = !0; this.CBy = !0; this.XoE = this.RefreshAllRoleViewAsync(this.EditFormationId).catch(() =>
         {}))
     }
     OnBeforeShow()
@@ -195,7 +195,7 @@ class FormationFlavorViewBase extends FormationViewBase_1.FormationViewBase
         this.Presenter.ActivateDragData();
         var i;
         t = !ModelManager_1.ModelManager.GameModeModel.IsMulti;
-        t && (i = this.EditFormationId - 1; this.TabComponent.SelectToggleByIndex(i); this.TabComponent.ScrollToToggleByIndex(i); this.TabComponent.RefreshTitleByIndex(i); this.SoS()), (this.GetButton(this.FormationActionKeys.PresetForm)?.RootUIComp.GetAttachParent())?.SetUIActive(t);
+        t && (i = this.EditFormationId - 1; this.TabComponent.SelectToggleByIndex(i); this.TabComponent.ScrollToToggleByIndex(i); this.TabComponent.RefreshTitleByIndex(i); this.baS()), (this.GetButton(this.FormationActionKeys.PresetForm)?.RootUIComp.GetAttachParent())?.SetUIActive(t);
         this.GetButton(this.FormationActionKeys.EditFormName)?.RootUIComp.SetUIActive(t);
         this.CBy ? this.CBy = !1 : this.RefreshAllRoleView(this.EditFormationId);
         this.Mxy()
@@ -204,13 +204,13 @@ class FormationFlavorViewBase extends FormationViewBase_1.FormationViewBase
     {
         ModelManager_1.ModelManager.RoleModel.StartGamePlayRoleEdit("Normal");
         var i = this.GetItem(this.Keys.Tab);
-        this.K0S = new LevelSequencePlayer_1.LevelSequencePlayer(i);
-        this.Q0S = new LevelSequencePlayer_1.LevelSequencePlayer(i)
+        this.XMS = new LevelSequencePlayer_1.LevelSequencePlayer(i);
+        this.YMS = new LevelSequencePlayer_1.LevelSequencePlayer(i)
     }
     OnAfterShow()
     {
         ModelManager_1.ModelManager.FormationModel.SetViewSwitching(!1);
-        this.skS()
+        this.r6S()
     }
     OnBeforeDestroy()
     {
@@ -218,15 +218,15 @@ class FormationFlavorViewBase extends FormationViewBase_1.FormationViewBase
         this.yxy = void 0, super.OnBeforeDestroy();
         this.DelayLoadingTimer && (TimerSystem_1.GameplayTimerSystem.Has(this.DelayLoadingTimer) && TimerSystem_1.GameplayTimerSystem.Remove(this.DelayLoadingTimer); this.DelayLoadingTimer = void 0);
         this.AutoCloseTimer && (TimerSystem_1.GameplayTimerSystem.Has(this.AutoCloseTimer) && TimerSystem_1.GameplayTimerSystem.Remove(this.AutoCloseTimer); this.AutoCloseTimer = void 0);
-        this.K0S?.Clear();
-        this.K0S = void 0;
-        this.Q0S?.Clear();
-        this.Q0S = void 0
+        this.XMS?.Clear();
+        this.XMS = void 0;
+        this.YMS?.Clear();
+        this.YMS = void 0
     }
     RefreshAllRoleView(t, e)
     {
-        var i = this.cVM;
-        if (this.cVM = void 0, i?.i_formation_id === t) this.gVM(i; this.RefreshAllRoleViewAsync(t, e));
+        var i = this.YoE;
+        if (this.YoE = void 0, i?.i_formation_id === t) this.ZoE(i; this.RefreshAllRoleViewAsync(t, e));
         else if (ModelManager_1.ModelManager.FormationModel.GetEditingRoleIdList(t).length <= 0) this.Presenter.ResetAll();
         else
             for (let i = 1; i <= FormationDefine_1.FORMATION_MAX_SLOT_COUNT; i++) e && !e.includes(i) || this.RefreshRoleView(t, i)
@@ -253,28 +253,28 @@ class FormationFlavorViewBase extends FormationViewBase_1.FormationViewBase
             LguiUtil_1.LguiUtil.SetLocalText(this.GetText(this.Keys.ConfirmText), t)
         }
     }
-    RmS(i)
+    Z0S(i)
     {
-        this.TmS = i;
-        this.bmS()
+        this.J0S = i;
+        this.ipS()
     }
-    bmS()
+    ipS()
     {
-        var i = !this.TmS;
+        var i = !this.J0S;
         i = (this.SetTabVisible(i), i && !ModelManager_1.ModelManager.GameModeModel.IsMulti);
         this.GetButton(this.Keys.Confirm)?.RootUIComp.SetUIActive(i);
         this.GetButton(this.Keys.QuickSelect)?.RootUIComp.SetUIActive(i);
-        this.OnFormationEditViewOpenChanged(this.TmS)
+        this.OnFormationEditViewOpenChanged(this.J0S)
     }
     SetTabVisible(i)
     {
-        this.X0S !== i && ((this.X0S = i) ? this.PlayTabStartSequence() : (this.K0S?.StopSequenceByKey("Start", !1, !0); this.Q0S?.PlayLevelSequenceByName("Close")))
+        this.zMS !== i && ((this.zMS = i) ? this.PlayTabStartSequence() : (this.XMS?.StopSequenceByKey("Start", !1, !0); this.YMS?.PlayLevelSequenceByName("Close")))
     }
     PlayTabStartSequence()
     {
         this.GetItem(this.Keys.Tab)?.SetUIActive(!0);
-        this.Q0S?.StopSequenceByKey("Close", !1, !1);
-        this.K0S?.IsPlayingSequence("Start") ? this.K0S.ReplaySequenceByKey("Start") : this.K0S?.PlayLevelSequenceByName("Start")
+        this.YMS?.StopSequenceByKey("Close", !1, !1);
+        this.XMS?.IsPlayingSequence("Start") ? this.XMS.ReplaySequenceByKey("Start") : this.XMS?.PlayLevelSequenceByName("Start")
     }
     OnFormationEditViewOpenChanged(i)
     {}
@@ -332,7 +332,7 @@ class FormationFlavorViewBase extends FormationViewBase_1.FormationViewBase
                 break
             } return e ? (ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("EditFormationAllDead"), !1) : !(!this.CanUseSpecialTrailRole && t.some(i => RoleUtils_1.RoleUtils.IsSpecialTrialRole(i)))
     }
-    ECS(t)
+    MSS(t)
     {
         var e = ModelManager_1.ModelManager.FormationModel;
         if (!(ModelManager_1.ModelManager.GameModeModel.IsMulti || 0 < e.GetEditingRoleId(this.EditFormationId, t)))
@@ -359,7 +359,7 @@ class FormationFlavorViewBase extends FormationViewBase_1.FormationViewBase
     {
         return i === ModelManager_1.ModelManager.FormationModel.CurrentFormationId
     }
-    SoS()
+    baS()
     {
         var t = ConfigManager_1.ConfigManager.FormationConfig.GetMaxFormationId();
         for (let i = 1; i <= t; i++) this.TabComponent?.GetTabItemByIndex(i - 1)?.ShowTeamBattleTips(this.IsCurrentTab(i))
@@ -380,9 +380,9 @@ class FormationFlavorViewBase extends FormationViewBase_1.FormationViewBase
     }
     Ixy(i)
     {
-        this.iTM(i)
+        this.aqM(i)
     }
-    async iTM(i)
+    async aqM(i)
     {
         var t = this.OpenParam;
         e = this.Exy();
@@ -405,12 +405,12 @@ class FormationFlavorViewBase extends FormationViewBase_1.FormationViewBase
         }
         n || (a.SetViewSwitching(!1), r && this.UiViewSequence && void 0 !== h && (this.UiViewSequence.CloseSequenceName = h), a.ClearViewSwitchCache(), ControllerHolder_1.ControllerHolder.FormationController.SetUseFormation3DView(e); this.IsDestroyOrDestroying) || (this.WaitingClose = !1; this.Mxy())
     }
-    skS()
+    r6S()
     {
-        var i = this._VM;
-        i && (this._VM = void 0; i.i_cost_time = Date.now() - this.lVM; this.gVM(i; this.uVM))
+        var i = this.QoE;
+        i && (this.QoE = void 0; i.i_cost_time = Date.now() - this.KoE; this.ZoE(i; this.XoE))
     }
-    mVM(i, t)
+    JoE(i, t)
     {
         var e = new LogReportDefine_1.Team3DSwitchLogData;
         s = (e.i_type = i; e.i_formation_id = t, []);
@@ -421,7 +421,7 @@ class FormationFlavorViewBase extends FormationViewBase_1.FormationViewBase
         }
         return e.s_roles = s.join(","), e
     }
-    async gVM(i, t)
+    async ZoE(i, t)
     {
         t = await t.catch(() =>
         {});

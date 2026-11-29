@@ -71,7 +71,7 @@ class TsTaskPlayMontage extends TsTaskAbortImmediatelyBase_1.default
 this.TreeAsset?.GetName()], ["TsMontage";
 this.TsMontage]), "" === this.TsMontage ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("BehaviorTree", 30, "播放蒙太奇未配置", ["ConfigID";
 this.Entity?.GetComponent(0)?.GetPbDataId()], ["BehaviorTree";
-this.TreeAsset.GetName()]); this.FinishExecute(!0)) : (this.InteractComponent = this.Entity.GetComponent(219); this.TsMaskInteract && this.InteractComponent && this.InteractComponent.SetInteractionState(!1, "TsTaskPlayMontage ReceiveExecuteAI"); this.Entity.GetComponent(53) ? this.PlayMontageByPerformComp() : this.PlayMontageByAnimComp())) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 30, "错误的Controller类型", ["Type";
+this.TreeAsset.GetName()]); this.FinishExecute(!0)) : (this.InteractComponent = this.Entity.GetComponent(221); this.TsMaskInteract && this.InteractComponent && this.InteractComponent.SetInteractionState(!1, "TsTaskPlayMontage ReceiveExecuteAI"); this.Entity.GetComponent(53) ? this.PlayMontageByPerformComp() : this.PlayMontageByAnimComp())) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 30, "错误的Controller类型", ["Type";
 t.GetClass().GetName()]); this.FinishExecute(!0))
     }
     OnAbort()
@@ -136,7 +136,7 @@ this.PlayingMontageId]);
         this.PlayMontageEmotionBubble();
         this.PlayingMontageId = s.VolatileMontagePlayByLoad(3; this.TsMontage, i; t =>
         {
-            (this.Entity?.GetComponent(209))?.ExpressionController?.ChangeFaceForExpression(t; this.TsExpressionId)
+            (this.Entity?.GetComponent(211))?.ExpressionController?.ChangeFaceForExpression(t; this.TsExpressionId)
         }, () =>
         {
             ServerGmController_1.ServerGmController.AnimalDebug && Log_1.Log.CheckInfo() && Log_1.Log.Info("AI", 6, "AnimalDebug PlayMontage3");
@@ -148,11 +148,11 @@ this.PlayingMontageId]);
     }
     PlayMontageEmotionBubble()
     {
-        (this.Entity?.GetComponent(355))?.PlayAnimalMontageEmotion(this.TsMontage)
+        (this.Entity?.GetComponent(357))?.PlayAnimalMontageEmotion(this.TsMontage)
     }
     StopMontageEmotionBubble()
     {
-        (this.Entity?.GetComponent(355))?.StopAnimalMontageEmotion(this.TsMontage)
+        (this.Entity?.GetComponent(357))?.StopAnimalMontageEmotion(this.TsMontage)
     }
 }
 exports.default = TsTaskPlayMontage;

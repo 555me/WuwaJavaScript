@@ -62,7 +62,8 @@ class KuroEffectSystem
         this.emc = new CustomMap_1.CustomMap;
         this.PNc = new CustomMap_1.CustomMap;
         this.xNc = new CustomMap_1.CustomMap;
-        this.C$M = new UltraSkillEffectStateWatcher_1.UltraSkillEffectStateWatcher;
+        this.wyE = new Map;
+        this.rmE = new UltraSkillEffectStateWatcher_1.UltraSkillEffectStateWatcher;
         this.tmc = e =>
         {
             cpp_1.FEffectSystem.OnUiSceneStateChange(e)
@@ -75,9 +76,9 @@ class KuroEffectSystem
         this.kpe = () =>
         {
             if (0 === this.ZAc.length)
-                for (let e = 0; e < SceneTeamDefine_1.SCENE_TEAM_MAX_NUM; e++) this.ZAc.push(new cpp_1.FSceneTeamItem);
-            var t = ModelManager_1.ModelManager.SceneTeamModel.GetTeamItems();
-            for (let e = 0; e < SceneTeamDefine_1.SCENE_TEAM_MAX_NUM; e++)
+                for (let e = 0; e < SceneTeamDefine_1.SCENE_TEAM_MAX_ENTITY_NUM; e++) this.ZAc.push(new cpp_1.FSceneTeamItem);
+            var t = ModelManager_1.ModelManager.SceneTeamModel.GetTeamItems(!1, !0);
+            for (let e = 0; e < SceneTeamDefine_1.SCENE_TEAM_MAX_ENTITY_NUM; e++)
             {
                 var r = t[e];
                 i = r?.EntityHandle;
@@ -101,7 +102,8 @@ class KuroEffectSystem
     Initialize()
     {
         return Info_1.Info.IsGameRunning() && cpp_1.FKuroTimerSystem.Initialize(GlobalData_1.GlobalData.GameInstance);
-        this.emc.Clear(), !!this.nmc() && (this.Zdc = !0, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TriggerUiTimeDilation; this.Tfe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SetNiagaraQuality; this.mna), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AfterGameSettingsAppliedOnOpenLoading; this.mna), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnGlobalUiSceneStateChanged; this.tmc), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSetGamePaused; this.imc), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUpdateSceneTeam; this.kpe); this.C$M.Init(), !0)
+        this.emc.Clear();
+        this.wyE.clear(), !!this.nmc() && (this.Zdc = !0, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TriggerUiTimeDilation; this.Tfe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SetNiagaraQuality; this.mna), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AfterGameSettingsAppliedOnOpenLoading; this.mna), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnGlobalUiSceneStateChanged; this.tmc), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSetGamePaused; this.imc), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUpdateSceneTeam; this.kpe); this.rmE.Init(), !0)
     }
     nmc(e = !1; t = !1)
     {
@@ -117,11 +119,12 @@ class KuroEffectSystem
     Clear()
     {
         this.Zdc = !1, EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUpdateSceneTeam; this.kpe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSetGamePaused; this.imc), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnGlobalUiSceneStateChanged; this.tmc), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AfterGameSettingsAppliedOnOpenLoading; this.mna), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SetNiagaraQuality; this.mna), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TriggerUiTimeDilation; this.Tfe);
-        this.C$M.Clear();
+        this.rmE.Clear();
         this.PreviewInitState = !1;
         EffectEnvironment_1.EffectEnvironment.GameTimeInSeconds = 0;
         for (const e of this.emc.GetItems()) e.Clear();
-        return this.emc.Clear(), cpp_1.FEffectSystem.Clear(), Info_1.Info.IsGameRunning() && (cpp_1.FKuroTimerSystem.Clear(), cpp_1.FKuroResourceSystem.Clear()), !0
+        return this.emc.Clear();
+        this.wyE.clear(), cpp_1.FEffectSystem.Clear(), Info_1.Info.IsGameRunning() && (cpp_1.FKuroTimerSystem.Clear(), cpp_1.FKuroResourceSystem.Clear()), !0
     }
     ClearPool()
     {
@@ -203,6 +206,12 @@ this.constructor.name], ["error", e])
             this._pe = CHECK_EFFECT_OWNER_INTERVAL;
             for (const t of this.emc.GetItems()) t.IsLoop && !t.CheckOwner() && this.StopEffectById(t.Id, "CheckOwner Failed", !0)
         }
+        if (Macro_1.NOT_SHIPPING_ENVIRONMENT)
+        {
+            e = (this.SceneActivityEffectValidityCheckInterval ?? 0) - e;
+            if ((this.SceneActivityEffectValidityCheckInterval = e) <= 0 && (this.SceneActivityEffectValidityCheckInterval = .25, 0 !== UE.KismetSystemLibrary.GetConsoleVariableIntValue("Kuro.SceneActivity.Enable")))
+                for (const r of this.emc.GetItems()) r.IsSceneActivityDebugActive() && !cpp_1.FEffectSystem.IsValid(r.Id) && r.ReportSceneActivityNativeHandleInvalid()
+        }
     }
     dna()
     {
@@ -216,11 +225,31 @@ this.constructor.name], ["error", e])
     {
         var c = o ? this.Bmc(o) : void 0;
         e = cpp_1.FEffectSystem.SpawnEffectWithActor(e, t, r, i, f, c, n, a);
-        return this.IsValid(e) ? this.emc.Contains(e) ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderEffect", 37, "[特效框架]SpawnEffectWithActor 生成了一个已经存在的effectId", ["id", e]), 0) : ((t = new KuroEffectHandle_1.KuroEffectHandle).Init(o); this.emc.Set(e, t), t.OnAfterSpawn(e), e) : 0
+        return this.IsValid(e) ? this.emc.Contains(e) ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderEffect", 37, "[特效框架]SpawnEffectWithActor 生成了一个已经存在的effectId", ["id", e]), 0) : ((t = new KuroEffectHandle_1.KuroEffectHandle).Init(o), Macro_1.NOT_SHIPPING_ENVIRONMENT && t.SetSceneActivityDebugInfo(r, i, f, o); this.emc.Set(e, t); this.LyE(e, t), t.OnAfterSpawn(e), e) : 0
     }
     RemoveKuroEffectHandle(e)
     {
-        this.emc.Contains(e) && (this.emc.Get(e)?.Clear(); this.emc.Remove(e); this.PNc.Contains(e) && this.PNc.Remove(e); this.xNc.Contains(e)) && this.xNc.Remove(e)
+        var t;
+        this.emc.Contains(e) && ((t = this.emc.Get(e)) && this.PyE(e, t), t?.Clear(); this.emc.Remove(e); this.PNc.Contains(e) && this.PNc.Remove(e); this.xNc.Contains(e)) && this.xNc.Remove(e)
+    }
+    LyE(t, r)
+    {
+        r = r.ContextSkeletalMeshComp;
+        if (r)
+        {
+            let e = this.wyE.get(r);
+            e || (e = new Set; this.wyE.set(r, e)), e.add(t)
+        }
+    }
+    PyE(e, t)
+    {
+        var t = t.ContextSkeletalMeshComp;
+        r = t ? this.wyE.get(t) : void 0;
+        t && r && (r.delete(e); 0 === r.size) && this.wyE.delete(t)
+    }
+    GetEffectHandlesFromSkeletalMesh(e)
+    {
+        return this.wyE.get(e)
     }
     GetEffectLruCount(e)
     {
@@ -241,12 +270,12 @@ this.constructor.name], ["error", e])
     SpawnUnloopedEffect(e, t, r, i, f; o = 3, n, a, c; s = !1; _ = !1)
     {
         var p;
-        return (this.Zdc || Info_1.Info.IsPlayInEditor) && ((p = new KuroEffectHandle_1.KuroEffectHandle).Init(f, n, a, c); c = f ? this.Bmc(f) : void 0; f = cpp_1.FEffectSystem.SpawnUnloopedEffect(e, t, r, i, c, o, s, _, n ? p.OnBeforeInitCallback : void 0, a ? p.OnEffectInitCallback : void 0, p.OnBeforePlayCallback, p.OnInitCallbackClear, p); this.IsValid(f)) ? this.emc.Contains(f) ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderEffect", 37, "[特效框架]SpawnUnloopedEffect 生成了一个已经存在的effectId", ["id", f]), 0) : (this.emc.Set(f, p), p.OnAfterSpawn(f), f) : 0
+        return (this.Zdc || Info_1.Info.IsPlayInEditor) && ((p = new KuroEffectHandle_1.KuroEffectHandle).Init(f, n, a, c), Macro_1.NOT_SHIPPING_ENVIRONMENT && p.SetSceneActivityDebugInfo(r, i, !1, f); c = f ? this.Bmc(f) : void 0; f = cpp_1.FEffectSystem.SpawnUnloopedEffect(e, t, r, i, c, o, s, _, n ? p.OnBeforeInitCallback : void 0, a ? p.OnEffectInitCallback : void 0, p.OnBeforePlayCallback, p.OnInitCallbackClear, p); this.IsValid(f)) ? this.emc.Contains(f) ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderEffect", 37, "[特效框架]SpawnUnloopedEffect 生成了一个已经存在的effectId", ["id", f]), 0) : (this.emc.Set(f, p); this.LyE(f, p), p.OnAfterSpawn(f), f) : 0
     }
     SpawnEffect(e, t, r, i, f; o = 3, n, a, c; s = !1; _ = !1)
     {
         var p;
-        return (this.Zdc || Info_1.Info.IsPlayInEditor) && ((p = new KuroEffectHandle_1.KuroEffectHandle).Init(f, n, a, c); c = f ? this.Bmc(f) : void 0; f = cpp_1.FEffectSystem.SpawnEffect(e, t, r, i, c, o, s, _, n ? p.OnBeforeInitCallback : void 0, a ? p.OnEffectInitCallback : void 0, p.OnBeforePlayCallback, p.OnInitCallbackClear, p); this.IsValid(f)) ? this.emc.Contains(f) ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderEffect", 37, "[特效框架]SpawnEffect 生成了一个已经存在的effectId", ["id", f]), 0) : (this.emc.Set(f, p), p.OnAfterSpawn(f), f) : 0
+        return (this.Zdc || Info_1.Info.IsPlayInEditor) && ((p = new KuroEffectHandle_1.KuroEffectHandle).Init(f, n, a, c), Macro_1.NOT_SHIPPING_ENVIRONMENT && p.SetSceneActivityDebugInfo(r, i, !1, f); c = f ? this.Bmc(f) : void 0; f = cpp_1.FEffectSystem.SpawnEffect(e, t, r, i, c, o, s, _, n ? p.OnBeforeInitCallback : void 0, a ? p.OnEffectInitCallback : void 0, p.OnBeforePlayCallback, p.OnInitCallbackClear, p); this.IsValid(f)) ? this.emc.Contains(f) ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderEffect", 37, "[特效框架]SpawnEffect 生成了一个已经存在的effectId", ["id", f]), 0) : (this.emc.Set(f, p); this.LyE(f, p), p.OnAfterSpawn(f), f) : 0
     }
     DynamicRegisterSpawnCallback(e, t)
     {
@@ -270,7 +299,7 @@ this.constructor.name], ["error", e])
     }
     StopEffectById(e, t, r, i)
     {
-        return cpp_1.FEffectSystem.StopEffectById(e, t, r, i)
+        return Macro_1.NOT_SHIPPING_ENVIRONMENT && require("../../Debug/SceneActivityDebug").SceneActivityDebug.EffectStopRequested(e, t), cpp_1.FEffectSystem.StopEffectById(e, t, r, i)
     }
     IsValid(e)
     {
@@ -598,15 +627,15 @@ this.constructor.name], ["error", e])
     static pmc(e)
     {
         var t;
-        return !!Info_1.Info.IsGameRunning() && !(!(e = ModelManager_1.ModelManager.CharacterModel?.GetHandle(e))?.Valid || ((t = (e = e.Entity).GetComponent(0)).GetEntityType() !== Protocol_1.Aki.Protocol.kks.zAS || e.GetComponent(3).IsAutonomousProxy) && (t.GetEntityType() !== Protocol_1.Aki.Protocol.kks.HI_ || e.GetComponent(257).IsAutonomousProxy) && (t = ModelManager_1.ModelManager.CreatureModel.GetEntityId(t.GetSummonerId()), !(t = EntitySystem_1.EntitySystem.Get(t)?.GetComponent(0)) || t.GetEntityType() !== Protocol_1.Aki.Protocol.kks.zAS || e.GetComponent(3).IsAutonomousProxy))
+        return !!Info_1.Info.IsGameRunning() && !(!(e = ModelManager_1.ModelManager.CharacterModel?.GetHandle(e))?.Valid || ((t = (e = e.Entity).GetComponent(0)).GetEntityType() !== Protocol_1.Aki.Protocol.kks.X4S || e.GetComponent(3).IsAutonomousProxy) && (t.GetEntityType() !== Protocol_1.Aki.Protocol.kks.HI_ || e.GetComponent(259).IsAutonomousProxy) && (t = ModelManager_1.ModelManager.CreatureModel.GetEntityId(t.GetSummonerId()), !(t = EntitySystem_1.EntitySystem.Get(t)?.GetComponent(0)) || t.GetEntityType() !== Protocol_1.Aki.Protocol.kks.X4S || e.GetComponent(3).IsAutonomousProxy))
     }
     static vmc(e, t)
     {
-        return !(Info_1.Info.IsGameRunning() && !t && (t = ModelManager_1.ModelManager.CharacterModel?.GetHandle(e))?.Valid && ((t = (e = t.Entity).GetComponent(0)).GetEntityType() === Protocol_1.Aki.Protocol.kks.zAS && !e.GetComponent(3).IsAutonomousProxy || (t = ModelManager_1.ModelManager.CreatureModel.GetEntityId(t.GetSummonerId()), (t = EntitySystem_1.EntitySystem.Get(t)?.GetComponent(0)) && t.GetEntityType() === Protocol_1.Aki.Protocol.kks.zAS && !e.GetComponent(3).IsAutonomousProxy)))
+        return !(Info_1.Info.IsGameRunning() && !t && (t = ModelManager_1.ModelManager.CharacterModel?.GetHandle(e))?.Valid && ((t = (e = t.Entity).GetComponent(0)).GetEntityType() === Protocol_1.Aki.Protocol.kks.X4S && !e.GetComponent(3).IsAutonomousProxy || (t = ModelManager_1.ModelManager.CreatureModel.GetEntityId(t.GetSummonerId()), (t = EntitySystem_1.EntitySystem.Get(t)?.GetComponent(0)) && t.GetEntityType() === Protocol_1.Aki.Protocol.kks.X4S && !e.GetComponent(3).IsAutonomousProxy)))
     }
     static ymc(e)
     {
-        return !Info_1.Info.IsGameRunning() || !(e = ModelManager_1.ModelManager.CharacterModel?.GetHandle(e))?.Valid || (e = e.Entity).GetComponent(0).GetEntityType() !== Protocol_1.Aki.Protocol.kks.zAS || !e.GetComponent(3).IsAutonomousProxy
+        return !Info_1.Info.IsGameRunning() || !(e = ModelManager_1.ModelManager.CharacterModel?.GetHandle(e))?.Valid || (e = e.Entity).GetComponent(0).GetEntityType() !== Protocol_1.Aki.Protocol.kks.X4S || !e.GetComponent(3).IsAutonomousProxy
     }
     static Smc(e, t)
     {
@@ -622,7 +651,7 @@ this.constructor.name], ["error", e])
     }
     static Imc(e)
     {
-        return !!Info_1.Info.IsGameRunning() && !!(e = ModelManager_1.ModelManager.CreatureModel?.GetEntityById(e))?.Valid && (e = e.Entity.GetComponent(0)).GetEntityType() === Protocol_1.Aki.Protocol.kks.zAS && e.GetPlayerId() !== ModelManager_1.ModelManager.CreatureModel.GetPlayerId()
+        return !!Info_1.Info.IsGameRunning() && !!(e = ModelManager_1.ModelManager.CreatureModel?.GetEntityById(e))?.Valid && (e = e.Entity.GetComponent(0)).GetEntityType() === Protocol_1.Aki.Protocol.kks.X4S && e.GetPlayerId() !== ModelManager_1.ModelManager.CreatureModel.GetPlayerId()
     }
     static Tmc(e)
     {

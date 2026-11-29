@@ -28,11 +28,11 @@ class DropCatchActivityController extends ActivityControllerBase_1.ActivityContr
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(22284; this.EiC)
+        Net_1.Net.Register(17472; this.EiC)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(22284)
+        Net_1.Net.UnRegister(17472)
     }
     OnOpenView(e)
     {}
@@ -63,9 +63,9 @@ class DropCatchActivityController extends ActivityControllerBase_1.ActivityContr
             {
                 var i = [];
                 for (let e = 0; e < o.RewardStates.length; e++) 1 === o.RewardStates[e] && i.push(e);
-                r.KIf = i, Net_1.Net.Call(26230, r; e =>
+                r.KIf = i, Net_1.Net.Call(16558, r; e =>
                 {
-                    e && e.fMs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.fMs, 27201)
+                    e && e.fMs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.fMs, 24285)
                 })
             }
         }

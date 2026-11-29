@@ -1,4 +1,14 @@
 "use strict";
+var __decorate = this && this.__decorate || function (t, e, o, l)
+{
+    var r;
+    a = arguments.length;
+    i = a < 3 ? e : null === l ? l = Object.getOwnPropertyDescriptor(e, o) : l;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) i = Reflect.decorate(t, e, o, l);
+    else
+        for (var n = t.length - 1; 0 <= n; n--)(r = t[n]) && (i = (a < 3 ? r(i) : 3 < a ? r(e, o, i) : r(e, o)) || i);
+    return 3 < a && i && Object.defineProperty(e, o, i), i
+};
 Object.defineProperty(exports, "__esModule",
 {
     value: !0
@@ -39,7 +49,7 @@ class BulletUtil
 {
     static GetTargetLocation(t, e, o)
     {
-        return 10 === o.BulletDataMain.Move.TrackTarget ? o.BulletInitParams.InitTargetLocation : t?.Valid ? t.GetSocketLocation(e) : 12 === o.BulletDataMain.Move.TrackTarget && o.HasParentBulletLastLocation ? o.ParentBulletLastLocation.ToUeVector() : void 0
+        return 10 === o.BulletDataMain.Move.TrackTarget ? o.BulletInitParams.InitTargetLocation : t?.Valid ? t.GetSocketLocation(o.BulletInitParams.TrackTargetSocketName ?? e) : 12 === o.BulletDataMain.Move.TrackTarget && o.HasParentBulletLastLocation ? o.ParentBulletLastLocation.ToUeVector() : void 0
     }
     static VictimInValid(t)
     {
@@ -47,7 +57,7 @@ class BulletUtil
     }
     static AttackedCondition(t, e)
     {
-        return !this.VictimInValid(e?.Entity) && this.AttackedCampCondition(t, e)
+        return this.VictimInValid(e?.Entity) ? (CombatLog_1.CombatLog.Debug("Bullet", t.Entity, "命中条件不通过：目标无效（濒死或隐身不被子弹命中）", ["BulletRowName", t.BulletRowName], ["VictimEntityId", e?.Entity?.Id]), !1) : this.AttackedCampCondition(t, e)
     }
     static AttackedCampCondition(t, e)
     {
@@ -59,13 +69,13 @@ class BulletUtil
         }).EntityHandle.Id : Global_1.Global.BaseCharacter.GetEntityIdNoBlueprint(), ModelManager_1.ModelManager.CharacterModel.IsValid(l) ? l === e.Entity.Id : (Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 21, "子弹对小队攻击，找不到当前控制玩家", ["Id", t.BulletRowName], ["Attacker", t.AttackerActorComp?.Owner?.GetName()], ["CurrentEntityId", l]), !1));
         var l = t.AttackerCamp;
         let r = 0;
-        o.GetEntityType() !== Protocol_1.Aki.Protocol.kks.zAS && (r = o.GetEntityCamp());
+        o.GetEntityType() !== Protocol_1.Aki.Protocol.kks.X4S && (r = o.GetEntityCamp());
         o = 2 * CampUtils_1.CampUtils.GetCampRelationship(l, r);
-        return e === t.AttackerActorComp ? !!(1 & t.BulletCamp) : !(!(t.BulletCamp & o) || 4 == o && this.DoesEntityContainsTag(e.Entity, -149285150))
+        return e === t.AttackerActorComp ? !!(1 & t.BulletCamp) || (CombatLog_1.CombatLog.Debug("Bullet", t.Entity, "命中条件不通过：目标是攻击者自身，但子弹阵营未包含[自己]", ["BulletRowName", t.BulletRowName], ["VictimEntityId", e.Entity.Id], ["BulletCamp", t.BulletCamp]), !1) : t.BulletCamp & o ? 4 != o || !this.DoesEntityContainsTag(e.Entity, -149285150) || (CombatLog_1.CombatLog.Debug("Bullet", t.Entity, "命中条件不通过：目标带有[不被敌方子弹命中]标签", ["BulletRowName", t.BulletRowName], ["VictimEntityId", e.Entity.Id]), !1) : (CombatLog_1.CombatLog.Debug("Bullet", t.Entity, "命中条件不通过：阵营关系与子弹可命中阵营不匹配", ["BulletRowName", t.BulletRowName], ["VictimEntityId", e.Entity.Id], ["AttackerCamp", l], ["VictimCamp", r], ["Relation", o], ["BulletCamp", t.BulletCamp]), !1)
     }
     static DoesEntityContainsTag(t, e)
     {
-        return !!t && (!!t.GetComponent(218)?.HasTag(e) || !!(t = t.GetComponent(227)) && t.HasTag(e))
+        return !!t && (!!t.GetComponent(220)?.HasTag(e) || !!(t = t.GetComponent(229)) && t.HasTag(e))
     }
     static GetCurrentRole(t)
     {
@@ -78,6 +88,7 @@ class BulletUtil
     static ShakeTest(t, e)
     {
         if (!CharacterUtils_1.CharacterUtils.CanCharacterMonsterOrSummonedDisplayEffect(t.AttackerHandle)) return !1;
+        if (e.Entity?.GetComponent(229)?.HasTag(-1728163740)) return !1;
         let o = !1;
         var l = t.BulletDataMain.Render;
         return (0, RegisterComponent_1.isComponentInstance)(e, 3) && e.IsRoleAndCtrlByMe && 0 < l.VictimCameraShakeOnHit.length && l.CameraShakeCountMax > t.ShakeNumbers && (o = !0), (o = t.Attacker && t.IsAutonomousProxy && (0 < l.AttackerCameraShakeOnHit.length || 0 < l.AttackerCameraShakeOnHitWeakPoint.length) && l.CameraShakeCountMax > t.ShakeNumbers && BulletUtil.IsPlayerOrSummons(t) ? !0 : o) && t.ShakeNumbers++, o
@@ -163,7 +174,7 @@ class BulletUtil
                 i = n.Id;
                 r.add(i), a.IsFrozen || o.has(i) || a.TimeScaleList && a.TimeScaleMap && 0 < (a = BulletUtil.SetTimeScale(a, 1 / 0, e, void 0, 1 / 0, l)) && o.set(i, a)
             }
-            for (const _ of [...o.keys()]) r.has(_) || o.delete(_)
+            for (const u of [...o.keys()]) r.has(u) || o.delete(u)
         }
     }
     static RemoveCharacterBulletTimeScale(t, e)
@@ -184,27 +195,27 @@ class BulletUtil
         if (r <= 0 || t.BulletDataMain.TimeScale.TimeScaleWithAttacker) return 0;
         if (0 < i && r <= i) return 0;
         var i = Time_1.Time.WorldTimeSeconds - i;
-        _ = i + r;
-        let u = n;
-        0 <= n && (t.TimeScaleId += 1; u = t.TimeScaleId);
-        n = new PawnTimeScaleComponent_1.TimeScale(i, _, e, o, l, r, u, a, (0, PawnTimeScaleComponent_1.getSourceGroup)(a));
-        return t.TimeScaleList.Push(n), t.TimeScaleMap.set(u, n), u
+        u = i + r;
+        let _ = n;
+        0 <= n && (t.TimeScaleId += 1; _ = t.TimeScaleId);
+        n = new PawnTimeScaleComponent_1.TimeScale(i, u, e, o, l, r, _, a, (0, PawnTimeScaleComponent_1.getSourceGroup)(a));
+        return t.TimeScaleList.Push(n), t.TimeScaleMap.set(_, n), _
     }
     static RemoveTimeScale(t, e)
     {
         t = t.TimeScaleMap.get(e);
         t && (t.MarkDelete = !0)
     }
-    static SetVictimTimeScale(t, e, o, l, r, a, i, n, _; u = !1)
+    static SetVictimTimeScale(t, e, o, l, r, a, i, n, u; _ = !1)
     {
-        i <= 0 || (o = o.SetTimeScale(l, r, a, i, n, u, !0), _ && 0 < o && (l = EntitySystem_1.EntitySystem.Get(t)?.GetBulletInfo().CollisionInfo) && l.HitTimeScaleEntityMap.set(e, o))
+        i <= 0 || (o = o.SetTimeScale(l, r, a, i, n, _, !0), u && 0 < o && (l = EntitySystem_1.EntitySystem.Get(t)?.GetBulletInfo().CollisionInfo) && l.HitTimeScaleEntityMap.set(e, o))
     }
     static GetHitRotator(t, e, o)
     {
         o.FromUeRotator(e.ActorRotationProxy);
         var l = t.BulletDataMain.Base.RelativeDirection;
         if (3 === l) return !1;
-        if ((0, RegisterComponent_1.isComponentInstance)(e, 3) && e.Entity.GetComponent(227)?.HasTag(855966206)) return !1;
+        if ((0, RegisterComponent_1.isComponentInstance)(e, 3) && e.Entity.GetComponent(229)?.HasTag(855966206)) return !1;
         var r = t.AttackerActorComp;
         a = Vector_1.Vector.Create();
         switch (l)
@@ -226,13 +237,13 @@ class BulletUtil
     }
     static SetHitRotator(t, e, o)
     {
-        return BulletUtil.GetHitRotator(t, e; this.TmpRotator) && !e.Entity.GetComponent(227)?.HasTag(1447214865) && (this.TmpRotator2.Set(0, o, 0); this.TmpRotator.Quaternion(this.TmpQuat); this.TmpRotator2.Quaternion(this.TmpQuat2); this.TmpQuat.Multiply(this.TmpQuat2; this.TmpQuat); this.TmpQuat.Rotator(this.TmpRotator); e.SetActorRotation(this.TmpRotator.ToUeRotator(); this.constructor.name, !1), (0, RegisterComponent_1.isComponentInstance)(e, 3)) && e.SetInputRotator(this.TmpRotator);
+        return BulletUtil.GetHitRotator(t, e; this.TmpRotator) && !e.Entity.GetComponent(229)?.HasTag(1447214865) && (this.TmpRotator2.Set(0, o, 0); this.TmpRotator.Quaternion(this.TmpQuat); this.TmpRotator2.Quaternion(this.TmpQuat2); this.TmpQuat.Multiply(this.TmpQuat2; this.TmpQuat); this.TmpQuat.Rotator(this.TmpRotator); e.SetActorRotation(this.TmpRotator.ToUeRotator(); this.constructor.name, !1), (0, RegisterComponent_1.isComponentInstance)(e, 3)) && e.SetInputRotator(this.TmpRotator);
         this.TmpRotator.ToUeRotator()
     }
     static GetOverrideHitAnimByAngle(t, e, o)
     {
         let l = e;
-        var e = (0, RegisterComponent_1.isComponentInstance)(t, 224);
+        var e = (0, RegisterComponent_1.isComponentInstance)(t, 226);
         r = ModelManager_1.ModelManager.BulletModel;
         a = r.SelfAdaptBeHitAnim.has(l);
         return (a || e) && (o = ((o - 180 - t.ActorRotationProxy.Yaw + QUARTER_PI_DEGREE) % 360 + 360) % 360; t = Math.floor(o / 90), a ? l = (r.HeavyHitAnim.has(l) ? r.Index2HeavyHitAnimMap : r.Index2LightHitAnimMap)[t] : e && (l = r.Index2HeavyHitAnimMap[t])), l
@@ -310,10 +321,10 @@ class BulletUtil
             return t
         }
     }
-    static CreateBulletFromAN(t, e, o, l, r, a, i, n, _)
+    static CreateBulletFromAN(t, e, o, l, r, a, i, n, u)
     {
-        var u = t instanceof Entity_1.Entity ? t : t.GetEntityNoBlueprint();
-        s = this.GetSkillContextId(u, l);
+        var _ = t instanceof Entity_1.Entity ? t : t.GetEntityNoBlueprint();
+        s = this.GetSkillContextId(_, l);
         return ControllerHolder_1.ControllerHolder.BulletController.CreateBulletCustomTarget(t, e, o,
         {
             SkillId: l,
@@ -321,8 +332,8 @@ class BulletUtil
             SyncType: r ? 1 : 0,
             InitTargetLocation: i,
             LocationOffset: n,
-            BeginRotatorOffset: _,
-            BattleContext: u?.GetComponent(45)?.GetSkill(l)?.BattleContext
+            BeginRotatorOffset: u,
+            BattleContext: _?.GetComponent(45)?.GetSkill(l)?.BattleContext
         }, a, 1)?.Id ?? 0
     }
     static SpawnPatternFromAN(e, t, o, l, r)
@@ -334,9 +345,9 @@ class BulletUtil
             let t = this.E4C.get(r);
             void 0 === t && (t = UE.GASBPLibrary.FnvHash(r); this.E4C.set(r, t));
             var r = ModelManager_1.ModelManager.CombatMessageModel.GenMessageId();
-            n = Protocol_1.Aki.Protocol.kqC.create();
+            n = (CombatLog_1.CombatLog.Debug("Bullet", e, "弹幕子弹AN请求", ["技能Id", o], ["handleId", i], ["patternId", t], ["preContextId", l], ["contextId", r]), Protocol_1.Aki.Protocol.kqC.create());
             n.qqC = i;
-            n.OqC = t, CombatMessage_1.CombatNet.Send(15914, e, n, l, r);
+            n.OqC = t, CombatMessage_1.CombatNet.Send(29391, e, n, l, r);
             a.MessageId = r
         }
         else Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 17, "SpawnPatternFromAN 缺少上下文");
@@ -383,12 +394,19 @@ class BulletUtil
                 return Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 21, "子弹数组Tag条件 格式错误! 不支持的操作符!"), !1
         }
     }
-}(exports.BulletUtil = BulletUtil).TmpRotator = Rotator_1.Rotator.Create();
+    static CollectParentsId(t)
+    {
+        var e = new Set(t.ParentIds);
+        return e.add(t.BulletRowName), e
+    }
+}
+BulletUtil.TmpRotator = Rotator_1.Rotator.Create();
 BulletUtil.TmpRotator2 = Rotator_1.Rotator.Create();
 BulletUtil.TmpQuat = Quat_1.Quat.Create();
 BulletUtil.TmpQuat2 = Quat_1.Quat.Create();
 BulletUtil.TmpVector = Vector_1.Vector.Create();
 BulletUtil.Fh1 = Vector_1.Vector.Create();
 BulletUtil.Nh1 = Rotator_1.Rotator.Create();
-BulletUtil.E4C = new Map;
+BulletUtil.E4C = new Map, __decorate([Macro_1.MethodPruner], BulletUtil, "CollectParentsId", null);
+exports.BulletUtil = BulletUtil;
 //# sourceMappingURL=BulletUtil.js.map

@@ -14,10 +14,10 @@ class DangoBrawlGeneralStar extends UiPanelBase_1.UiPanelBase
     {
         super(...arguments);
         this.$pt = void 0;
-        this.hzS = void 0;
+        this.uuM = void 0;
         this._cr = e =>
         {
-            e === DangoBrawlDefine_1.DangoBrawlSeqKey.BackpackStarActive && (this.hzS?.(); this.hzS = void 0)
+            e === DangoBrawlDefine_1.DangoBrawlSeqKey.BackpackStarActive && (this.uuM?.(); this.uuM = void 0)
         }
     }
     OnRegisterComponent()
@@ -42,11 +42,11 @@ class DangoBrawlGeneralStar extends UiPanelBase_1.UiPanelBase
     {
         this.$pt?.Clear();
         this.$pt = void 0;
-        this.hzS = void 0
+        this.uuM = void 0
     }
     PlayActiveSeq(e = void 0)
     {
-        void 0 === this.$pt ? e?.() : (this.hzS = e; this.$pt.PlaySequence(DangoBrawlDefine_1.DangoBrawlSeqKey.BackpackStarActive))
+        void 0 === this.$pt ? e?.() : (this.uuM = e; this.$pt.PlaySequence(DangoBrawlDefine_1.DangoBrawlSeqKey.BackpackStarActive))
     }
     SetUiRelativeLocation(e)
     {

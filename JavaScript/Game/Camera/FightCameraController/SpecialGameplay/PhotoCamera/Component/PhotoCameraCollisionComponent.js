@@ -32,10 +32,10 @@ let PhotoCameraCollisionComponent = class PhotoCameraCollisionComponent extends 
         super(...arguments);
         this.bsr = void 0;
         this.auy = Vector_1.Vector.Create();
-        this.vVS = Vector_1.Vector.Create();
+        this.EJS = Vector_1.Vector.Create();
         this.Uae = Vector_1.Vector.Create();
         this.qae = 0;
-        this.yVS = !1
+        this.IJS = !1
     }
     OnInit()
     {
@@ -52,13 +52,13 @@ let PhotoCameraCollisionComponent = class PhotoCameraCollisionComponent extends 
         var i = this.Host.VirtualCamera;
         i.WorldLocation.DeepCopy(i.DesiredWorldLocation), i.WorldRotation.DeepCopy(i.DesiredWorldRotation);
         this.qae = MathUtils_1.MathUtils.VectorDistance(i.Pivot, i.DesiredWorldLocation);
-        this.yVS = !1
+        this.IJS = !1
     }
     OnTick(e)
     {
         var t, i;
         o = this.Host.CurrentConfig;
-        o && ((t = this.Host.VirtualCamera).WorldRotation.DeepCopy(t.DesiredWorldRotation), t.DesiredWorldLocation.Subtraction(t.Pivot; this.vVS), (i = this.vVS.Size()) <= ARM_RECOVER_TOLERANCE ? (t.WorldLocation.DeepCopy(t.DesiredWorldLocation); this.qae = i; this.yVS = !1) : (this.vVS.GetSafeNormal(this.Uae); this.huy(t.Pivot, t.DesiredWorldLocation; this.auy) ? (this.qae = MathUtils_1.MathUtils.VectorDistance(t.Pivot; this.auy); this.yVS = !0) : (!this.yVS || i <= this.qae || ((o = o.CommonConfig).OpenCameraAdaptive && 0 < o.AdaptiveMoveSpeed ? (o = MathUtils_1.MathUtils.Clamp(o.AdaptiveMoveSpeed * e, 0, 1); this.qae = MathUtils_1.MathUtils.Lerp(this.qae, i, o)) : this.qae = i, i - this.qae <= ARM_RECOVER_TOLERANCE)) && (this.qae = i; this.yVS = !1); this.Uae.Multiply(this.qae; this.vVS), t.WorldLocation.DeepCopy(t.Pivot), t.WorldLocation.AdditionEqual(this.vVS)))
+        o && ((t = this.Host.VirtualCamera).WorldRotation.DeepCopy(t.DesiredWorldRotation), t.DesiredWorldLocation.Subtraction(t.Pivot; this.EJS), (i = this.EJS.Size()) <= ARM_RECOVER_TOLERANCE ? (t.WorldLocation.DeepCopy(t.DesiredWorldLocation); this.qae = i; this.IJS = !1) : (this.EJS.GetSafeNormal(this.Uae); this.huy(t.Pivot, t.DesiredWorldLocation; this.auy) ? (this.qae = MathUtils_1.MathUtils.VectorDistance(t.Pivot; this.auy); this.IJS = !0) : (!this.IJS || i <= this.qae || ((o = o.CommonConfig).OpenCameraAdaptive && 0 < o.AdaptiveMoveSpeed ? (o = MathUtils_1.MathUtils.Clamp(o.AdaptiveMoveSpeed * e, 0, 1); this.qae = MathUtils_1.MathUtils.Lerp(this.qae, i, o)) : this.qae = i, i - this.qae <= ARM_RECOVER_TOLERANCE)) && (this.qae = i; this.IJS = !1); this.Uae.Multiply(this.qae; this.EJS), t.WorldLocation.DeepCopy(t.Pivot), t.WorldLocation.AdditionEqual(this.EJS)))
     }
     OnDestroy()
     {

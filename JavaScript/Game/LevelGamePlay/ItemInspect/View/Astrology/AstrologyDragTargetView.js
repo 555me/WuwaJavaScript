@@ -17,15 +17,15 @@ class AstrologyDragTargetView extends UiPanelBase_1.UiPanelBase
         this.$pt = void 0;
         this.QOy = !1;
         this.XOy = !1;
-        this.ThS = !1;
+        this.O_S = !1;
         this.YOy = void 0;
         this.Byu = void 0;
         this.zOy = void 0;
         this.JOy = void 0;
-        this.RhS = void 0;
+        this.F_S = void 0;
         this._cr = i =>
         {
-            "Finish" === i ? this.ZOy() : "Close" === i && (this.XOy ? this.eFy() : this.ThS && this.Twp())
+            "Finish" === i ? this.ZOy() : "Close" === i && (this.XOy ? this.eFy() : this.O_S && this.Twp())
         };
         this.ZOy = () =>
         {
@@ -42,8 +42,8 @@ class AstrologyDragTargetView extends UiPanelBase_1.UiPanelBase
         };
         this.Twp = () =>
         {
-            this.LhS();
-            this.ThS = !1;
+            this.N_S();
+            this.O_S = !1;
             this.SetUiActive(!1)
         }
     }
@@ -61,7 +61,7 @@ class AstrologyDragTargetView extends UiPanelBase_1.UiPanelBase
     {
         this.tFy();
         this.iFy();
-        this.LhS();
+        this.N_S();
         this.YOy = void 0;
         this.Byu = void 0;
         this.$pt?.Clear();
@@ -73,15 +73,15 @@ class AstrologyDragTargetView extends UiPanelBase_1.UiPanelBase
     }
     PlayShow()
     {
-        this.XOy || this.IsDestroy || (this.whS(); this.SetUiActive(!0); this.$pt?.PlaySequencePurely("Start"))
+        this.XOy || this.IsDestroy || (this.V_S(); this.SetUiActive(!0); this.$pt?.PlaySequencePurely("Start"))
     }
     PlayCloseThenHide()
     {
-        this.ThS || this.XOy || this.IsDestroy || (this.ThS = !0; this.$pt?.PlaySequencePurely("Close"); this.RhS = TimerSystem_1.TimerSystem.Delay(this.Twp, CLOSE_ANIM_FALLBACK_MS))
+        this.O_S || this.XOy || this.IsDestroy || (this.O_S = !0; this.$pt?.PlaySequencePurely("Close"); this.F_S = TimerSystem_1.TimerSystem.Delay(this.Twp, CLOSE_ANIM_FALLBACK_MS))
     }
     HideImmediately()
     {
-        this.whS();
+        this.V_S();
         this.SetUiActive(!1)
     }
     PlayFinish(i)
@@ -90,12 +90,12 @@ class AstrologyDragTargetView extends UiPanelBase_1.UiPanelBase
     }
     PlayCloseThenDestroy(i)
     {
-        this.XOy || this.IsDestroy || (this.XOy = !0; this.Byu = i; this.tFy(); this.YOy = void 0; this.whS(); this.$pt?.PlaySequencePurely("Close"); this.JOy = TimerSystem_1.TimerSystem.Delay(this.eFy, CLOSE_ANIM_FALLBACK_MS))
+        this.XOy || this.IsDestroy || (this.XOy = !0; this.Byu = i; this.tFy(); this.YOy = void 0; this.V_S(); this.$pt?.PlaySequencePurely("Close"); this.JOy = TimerSystem_1.TimerSystem.Delay(this.eFy, CLOSE_ANIM_FALLBACK_MS))
     }
-    whS()
+    V_S()
     {
-        this.LhS();
-        this.ThS = !1
+        this.N_S();
+        this.O_S = !1
     }
     tFy()
     {
@@ -107,10 +107,10 @@ class AstrologyDragTargetView extends UiPanelBase_1.UiPanelBase
         this.JOy?.Remove();
         this.JOy = void 0
     }
-    LhS()
+    N_S()
     {
-        this.RhS?.Remove();
-        this.RhS = void 0
+        this.F_S?.Remove();
+        this.F_S = void 0
     }
 }
 exports.AstrologyDragTargetView = AstrologyDragTargetView;

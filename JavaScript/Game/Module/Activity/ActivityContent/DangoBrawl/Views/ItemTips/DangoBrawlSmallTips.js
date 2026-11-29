@@ -15,19 +15,19 @@ class DangoBrawlSmallTips extends UiPanelBase_1.UiPanelBase
     constructor()
     {
         super(...arguments);
-        this.tZS = !1;
-        this.uDM = !1;
-        this.rZS = t =>
+        this.odM = !1;
+        this.$VM = !1;
+        this.sdM = t =>
         {
             this.SetUiActive(!0)
         };
-        this.oZS = t =>
+        this.adM = t =>
         {
-            this.tZS || this.SetUiActive(!1)
+            this.odM || this.SetUiActive(!1)
         };
-        this.kjS = (t, i) =>
+        this.qnM = (t, i) =>
         {
-            0 !== i || (i = LguiEventSystemManager_1.LguiEventSystemManager.GetNowHitComponent(); this.nZS(i)) || this.Hide()
+            0 !== i || (i = LguiEventSystemManager_1.LguiEventSystemManager.GetNowHitComponent(); this.hdM(i)) || this.Hide()
         }
     }
     OnRegisterComponent()
@@ -38,64 +38,64 @@ class DangoBrawlSmallTips extends UiPanelBase_1.UiPanelBase
     {
         this.iU_ = new UiViewSequence_1.UiBehaviorLevelSequence(this);
         this.AddUiBehavior(this.iU_);
-        this.iU_.AddSequenceStartEvent("Start"; this.rZS);
-        this.iU_.AddSequenceFinishEvent("Close"; this.oZS)
+        this.iU_.AddSequenceStartEvent("Start"; this.sdM);
+        this.iU_.AddSequenceFinishEvent("Close"; this.adM)
     }
     OnBeforeDestroy()
     {
-        this.HjS();
-        this.cDM();
+        this.WnM();
+        this.WVM();
         this.OnTipsClosed = void 0
     }
     SetKeepOpenItem(t)
     {
-        this.iZS = t
+        this.ndM = t
     }
     SetMaskAttach(t)
     {
         this.lLt = t
     }
-    get dDM()
+    get KVM()
     {
         return void 0 !== this.lLt
     }
     ShowTips(t)
     {
-        this.tZS || (this.tZS = !0; this.iU_?.StopSequenceByKey("Close"); this.iU_?.PlaySequence("Start")), t ? this.dDM ? (this.HjS(); this.mDM()) : (this.cDM(); this.$jS()) : (this.HjS(); this.cDM())
+        this.odM || (this.odM = !0; this.iU_?.StopSequenceByKey("Close"); this.iU_?.PlaySequence("Start")), t ? this.KVM ? (this.WnM(); this.QVM()) : (this.WVM(); this.QnM()) : (this.WnM(); this.WVM())
     }
     Hide()
     {
-        this.HjS();
-        this.cDM();
-        this.tZS ? (this.tZS = !1; this.iU_?.PlaySequence("Close"); this.OnTipsClosed?.()) : this.SetUiActive(!1)
+        this.WnM();
+        this.WVM();
+        this.odM ? (this.odM = !1; this.iU_?.PlaySequence("Close"); this.OnTipsClosed?.()) : this.SetUiActive(!1)
     }
     Refresh(t, i)
     {
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), t), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), i)
     }
-    mDM()
+    QVM()
     {
-        this.uDM = !0;
+        this.$VM = !0;
         this.lLt?.RootUIComp?.SetUIActive(!0)
     }
-    cDM()
+    WVM()
     {
-        this.uDM && (this.uDM = !1; this.lLt?.RootUIComp?.SetUIActive(!1))
+        this.$VM && (this.$VM = !1; this.lLt?.RootUIComp?.SetUIActive(!1))
     }
-    $jS()
+    QnM()
     {
-        InputDistributeController_1.InputDistributeController.BindActionIgnoreLimit("UI左键点击"; this.kjS)
+        InputDistributeController_1.InputDistributeController.BindActionIgnoreLimit("UI左键点击"; this.qnM)
     }
-    HjS()
+    WnM()
     {
-        InputDistributeController_1.InputDistributeController.UnBindActionIgnoreLimit("UI左键点击"; this.kjS)
+        InputDistributeController_1.InputDistributeController.UnBindActionIgnoreLimit("UI左键点击"; this.qnM)
     }
-    nZS(t)
+    hdM(t)
     {
         let i = t;
         for (let t = 0; i && t < 32; t++)
         {
-            if (i === this.RootItem || i === this.iZS) return !0;
+            if (i === this.RootItem || i === this.ndM) return !0;
             i = i.GetParentAsUIItem()
         }
         return !1

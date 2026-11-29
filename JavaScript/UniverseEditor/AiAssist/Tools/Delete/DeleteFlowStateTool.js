@@ -11,7 +11,7 @@ class DeleteFlowStateTool
 {
     constructor(e, t)
     {
-        this.tfS = e;
+        this.NvS = e;
         this.Definition = {
             Name: "delete_flow_state",
             Description: "删除一个 FlowState；不会清理其他 State 中残留的引用。优先使用 Uid。",
@@ -49,7 +49,7 @@ class DeleteFlowStateTool
                 Description: "删除结果 { Uid, FlowListId, FlowId, StateId }"
             }
         };
-        this.dgS = t ?? FlowListManager_1.FlowListManager.Instance
+        this.ZpS = t ?? FlowListManager_1.FlowListManager.Instance
     }
     Execute(e, t)
     {
@@ -84,7 +84,7 @@ class DeleteFlowStateTool
                 Message: "需要提供 Uid，或同时提供 FlowListId、FlowId 与 StateId"
             }
         };
-        e = this.dgS.GetById(i);
+        e = this.ZpS.GetById(i);
         if (!e) return {
             Success: !1,
             Error:
@@ -112,7 +112,7 @@ class DeleteFlowStateTool
         };
         try
         {
-            this.tfS.DeleteFlowState(i, r, s)
+            this.NvS.DeleteFlowState(i, r, s)
         }
         catch (e)
         {

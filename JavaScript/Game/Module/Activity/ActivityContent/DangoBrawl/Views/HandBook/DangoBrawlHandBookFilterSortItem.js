@@ -15,19 +15,19 @@ class DangoBrawlHandBookFilterSortItem extends UiPanelBase_1.UiPanelBase
     constructor()
     {
         super(...arguments);
-        this.fzS = [];
-        this.CzS = () =>
+        this.vuM = [];
+        this.yuM = () =>
         {
             var t = new DangoBrawlHandBookFilterSortSelectItem;
-            return t.OnClickSortSelect = this.pzS;
-            t.IsSelectedCheck = this.vzS, t
+            return t.OnClickSortSelect = this.SuM;
+            t.IsSelectedCheck = this.MuM, t
         };
-        this.vzS = t => this.fzS.includes(t);
-        this.pzS = t =>
+        this.MuM = t => this.vuM.includes(t);
+        this.SuM = t =>
         {
-            var e = this.fzS.indexOf(t);
-            0 <= e ? this.fzS.splice(e, 1) : this.fzS.push(t);
-            this.OnClickSortList?.(this.fzS)
+            var e = this.vuM.indexOf(t);
+            0 <= e ? this.vuM.splice(e, 1) : this.vuM.push(t);
+            this.OnClickSortList?.(this.vuM)
         }
     }
     OnRegisterComponent()
@@ -36,27 +36,27 @@ class DangoBrawlHandBookFilterSortItem extends UiPanelBase_1.UiPanelBase
     }
     OnStart()
     {
-        this.yzS = new GenericLayout_1.GenericLayout(this.GetGridLayout(0); this.CzS);
-        this.SzS()
+        this.EuM = new GenericLayout_1.GenericLayout(this.GetGridLayout(0); this.yuM);
+        this.IuM()
     }
     SetSelectedIds(t)
     {
-        this.fzS.length = 0;
-        this.fzS.push(...t);
-        this.SzS()
+        this.vuM.length = 0;
+        this.vuM.push(...t);
+        this.IuM()
     }
     ResetSelection()
     {
-        this.fzS.length = 0;
-        this.SzS()
+        this.vuM.length = 0;
+        this.IuM()
     }
     GetSelectedIds()
     {
-        return this.fzS
+        return this.vuM
     }
-    SzS()
+    IuM()
     {
-        this.yzS?.RefreshByData(ConfigManager_1.ConfigManager.DangoBrawlConfig.GetOccupationConfigList().map(t => t.Id))
+        this.EuM?.RefreshByData(ConfigManager_1.ConfigManager.DangoBrawlConfig.GetOccupationConfigList().map(t => t.Id))
     }
 }
 exports.DangoBrawlHandBookFilterSortItem = DangoBrawlHandBookFilterSortItem;

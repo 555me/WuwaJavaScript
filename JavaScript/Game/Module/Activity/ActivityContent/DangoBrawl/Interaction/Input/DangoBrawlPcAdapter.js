@@ -12,12 +12,12 @@ class DangoBrawlPcAdapter
 {
     constructor(e, t, r)
     {
-        this.Q8S = e;
+        this.JtM = e;
         this.g1y = t;
         this.bly = r;
         this.Platform = DangoBrawlDefine_1.EInputPlatform.Pc;
-        this.J8S = !1;
-        this.Z8S = !1
+        this.iiM = !1;
+        this.riM = !1
     }
     Start()
     {}
@@ -27,7 +27,7 @@ class DangoBrawlPcAdapter
     {
         var t, r;
         i = Global_1.Global.CharacterController;
-        i && (r = i.IsInputKeyDown(new UE.Key(new UE.FName("LeftMouseButton"))); t = this.J8S && !r; this.J8S = r; r = i.GetCursorPosition()) && (i = new UE.Vector(r.X, r.Y, 0); this.Q8S.IsDragging ? (this.Z8S = !1; this.Q8S.UpdateDrag(i), t && this.Q8S.EndDrag(i)) : ((r = this.bly.IsSticky()) && (this.g1y.UpdateMove(i); this.Z8S) && t && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoBrawl", 109, "[Replace] TickSticky leftReleased=true → Place"); this.g1y.Place(i)); this.Z8S = r))
+        i && (r = i.IsInputKeyDown(new UE.Key(new UE.FName("LeftMouseButton"))); t = this.iiM && !r; this.iiM = r; r = i.GetCursorPosition()) && (i = new UE.Vector(r.X, r.Y, 0); this.JtM.IsDragging ? (this.riM = !1; this.JtM.UpdateDrag(i), t && this.JtM.EndDrag(i)) : ((r = this.bly.IsSticky()) && (this.g1y.UpdateMove(i); this.riM) && t && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoBrawl", 109, "[Replace] TickSticky leftReleased=true → Place"); this.g1y.Place(i)); this.riM = r))
     }
     async OnPointerClick(e, t, r)
     {
@@ -35,15 +35,15 @@ class DangoBrawlPcAdapter
     }
     async OnPointerBeginDrag(e, t, r)
     {
-        return this.Q8S.BeginDrag(e, t, r)
+        return this.JtM.BeginDrag(e, t, r)
     }
     OnPointerDrag(e)
     {
-        this.Q8S.UpdateDrag(e)
+        this.JtM.UpdateDrag(e)
     }
     async OnPointerEndDrag(e)
     {
-        return this.Q8S.EndDrag(e)
+        return this.JtM.EndDrag(e)
     }
 }
 exports.DangoBrawlPcAdapter = DangoBrawlPcAdapter;

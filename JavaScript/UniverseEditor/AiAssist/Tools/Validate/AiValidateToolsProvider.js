@@ -35,13 +35,13 @@ let AiValidateToolsProvider = class AiValidateToolsProvider
 {
     constructor(e, t, i)
     {
-        this.KgS = e;
-        this.rfS = t;
-        this.QgS = i
+        this.UvS = e;
+        this.HvS = t;
+        this.xvS = i
     }
     GetTools()
     {
-        return [new ValidateTool_1.ValidateTool(this.KgS; this.QgS), new FixTool_1.FixTool(this.KgS; this.rfS; this.QgS), new FixCheckResultItemTool_1.FixCheckResultItemTool(this.KgS; this.rfS; this.QgS; e => DataCheckManager_1.DataCheckManager.Instance.GetObjectCheckResultByUid(e)), new GetAllObjectCheckResultsTool_1.GetAllObjectCheckResultsTool, new GetObjectCheckResultByUidTool_1.GetObjectCheckResultByUidTool, new GetSchemeCheckRepairSkillTool_1.GetSchemeCheckRepairSkillTool]
+        return [new ValidateTool_1.ValidateTool(this.UvS; this.xvS), new FixTool_1.FixTool(this.UvS; this.HvS; this.xvS), new FixCheckResultItemTool_1.FixCheckResultItemTool(this.UvS; this.HvS; this.xvS; e => DataCheckManager_1.DataCheckManager.Instance.GetObjectCheckResultByUid(e)), new GetAllObjectCheckResultsTool_1.GetAllObjectCheckResultsTool, new GetObjectCheckResultByUidTool_1.GetObjectCheckResultByUidTool, new GetSchemeCheckRepairSkillTool_1.GetSchemeCheckRepairSkillTool]
     }
 };
 AiValidateToolsProvider = __decorate([__param(0, IAiObjectReaderService_1.IAiObjectReaderService), __param(1, IAiObjectWriterService_1.IAiObjectWriterService), __param(2, IAiSchemeService_1.IAiSchemeService)], AiValidateToolsProvider);

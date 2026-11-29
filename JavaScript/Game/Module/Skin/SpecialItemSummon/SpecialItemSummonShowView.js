@@ -44,14 +44,14 @@ class SpecialItemSummonShowView extends UiTickViewBase_1.UiTickViewBase
         this.lqe = void 0;
         this.ETt = 0;
         this.CameraInputComponent = new UiCameraInputComponent_1.UiCameraInputComponent;
-        this.ypM = !1;
-        this.SpM = 0;
-        this.MpM = "";
-        this.EpM = void 0;
-        this.IpM = void 0;
-        this.TpM = () =>
+        this.TUM = !1;
+        this.RUM = 0;
+        this.wUM = "";
+        this.LUM = void 0;
+        this.PUM = void 0;
+        this.bUM = () =>
         {
-            "" !== this.MpM && (SpecialItemSummonUiModelUtil_1.SpecialItemSummonUiModelUtil.PlayDisplayMontage(this.MpM, LOOP_SECTION); this.RpM(!0))
+            "" !== this.wUM && (SpecialItemSummonUiModelUtil_1.SpecialItemSummonUiModelUtil.PlayDisplayMontage(this.wUM, LOOP_SECTION); this.DUM(!0))
         };
         this.$Ge = () =>
         {
@@ -61,7 +61,7 @@ class SpecialItemSummonShowView extends UiTickViewBase_1.UiTickViewBase
         {
             HelpController_1.HelpController.OpenHelpById(HELP_GROUP_ID)
         };
-        this.wpM = () =>
+        this.AUM = () =>
         {
             RouletteController_1.RouletteController.OpenAssemblyView(0, void 0, void 0; this.ETt, !0)
         };
@@ -74,12 +74,12 @@ class SpecialItemSummonShowView extends UiTickViewBase_1.UiTickViewBase
             }, !0) : (this.GetItem(28).SetUIActive(!e); this.PlaySequence("UiIn", () =>
             {}, !0)), (this.CameraInputComponent.CanCameraInput = e) || (this.x11(); this.JZC())
         };
-        this.LpM = () =>
+        this.UUM = () =>
         {
-            SpecialItemSummonUiModelUtil_1.SpecialItemSummonUiModelUtil.JumpToDisplaySection(this.MpM, DEFAULT_SECTION);
-            this.RpM(!1);
-            this.ypM = !0;
-            this.SpM = 0
+            SpecialItemSummonUiModelUtil_1.SpecialItemSummonUiModelUtil.JumpToDisplaySection(this.wUM, DEFAULT_SECTION);
+            this.DUM(!1);
+            this.TUM = !0;
+            this.RUM = 0
         }
     }
     OnRegisterComponent()
@@ -90,33 +90,33 @@ this.Lyl]]
     }
     async OnBeforeStartAsync()
     {
-        this.EpM = new ButtonItem_1.ButtonItem, await this.EpM.CreateByActorAsync(this.GetItem(17).GetOwner());
-        this.EpM.SetLocalTextNew(ASSEMBLE_BUTTON_TEXT_KEY);
-        this.EpM.SetFunction(this.wpM);
-        this.IpM = new ButtonItem_1.ButtonItem, await this.IpM.CreateByActorAsync(this.GetItem(59).GetOwner());
-        this.IpM.SetFunction(this.LpM)
+        this.LUM = new ButtonItem_1.ButtonItem, await this.LUM.CreateByActorAsync(this.GetItem(17).GetOwner());
+        this.LUM.SetLocalTextNew(ASSEMBLE_BUTTON_TEXT_KEY);
+        this.LUM.SetFunction(this.AUM);
+        this.PUM = new ButtonItem_1.ButtonItem, await this.PUM.CreateByActorAsync(this.GetItem(59).GetOwner());
+        this.PUM.SetFunction(this.UUM)
     }
     OnStart()
     {
         this.ETt = this.OpenParam;
-        this.MpM = this.PpM();
+        this.wUM = this.BUM();
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0));
         this.lqe.SetCloseCallBack(this.$Ge);
         this.lqe.SetTitleLocalText(CAPTION_TITLE_KEY);
         this.lqe.SetTitleIconByResourceId(CAPTION_ICON_RESOURCE_ID);
         this.lqe.SetHelpBtnActive(!0);
         this.lqe.SetHelpCallBack(this.dtt);
-        this.bpM();
-        this.DpM();
+        this.xUM();
+        this.kUM();
         this.Og()
     }
-    DpM()
+    kUM()
     {
-        this.IpM?.SetUiActive(!0);
-        this.IpM?.SetEnableClick(!1);
-        this.IpM?.SetLocalTextNew(EFFECT_PREVIEW_DISABLE_TEXT_KEY)
+        this.PUM?.SetUiActive(!0);
+        this.PUM?.SetEnableClick(!1);
+        this.PUM?.SetLocalTextNew(EFFECT_PREVIEW_DISABLE_TEXT_KEY)
     }
-    bpM()
+    xUM()
     {
         for (const e of disableNodeList) this.GetItem(e)?.SetUIActive(!1)
     }
@@ -128,8 +128,8 @@ this.Lyl]]
     OnBeforeShow()
     {
         this.x11(!1), SpecialItemSummonUiModelUtil_1.SpecialItemSummonUiModelUtil.ShowSummon(!0);
-        var e = this.ApM();
-        0 < e ? SpecialItemSummonUiModelUtil_1.SpecialItemSummonUiModelUtil.LoadSummon(e; this.MpM; this.TpM) : Log_1.Log.CheckError() && Log_1.Log.Error("UiCommon", 96, "[SpecialItemSummon] modelId<=0 跳过加载模型");
+        var e = this.GUM();
+        0 < e ? SpecialItemSummonUiModelUtil_1.SpecialItemSummonUiModelUtil.LoadSummon(e; this.wUM; this.bUM) : Log_1.Log.CheckError() && Log_1.Log.Error("UiCommon", 96, "[SpecialItemSummon] modelId<=0 跳过加载模型");
         this.CameraInputComponent.Start();
         this.CameraInputComponent.TryActivate()
     }
@@ -171,31 +171,31 @@ this.Lyl]]
     }
     Og()
     {
-        this.UpM();
+        this.OUM();
         var e = ConfigManager_1.ConfigManager.InventoryConfig?.GetItemConfigData(this.ETt);
         e ? (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), e.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(12), e.BgDescription ?? "")) : (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), ""), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(12), ""))
     }
-    UpM()
+    OUM()
     {
         var e = 0 < (ModelManager_1.ModelManager.InventoryModel?.GetItemCountByConfigId(this.ETt) ?? 0);
-        this.EpM?.SetUiActive(e)
+        this.LUM?.SetUiActive(e)
     }
-    ApM()
+    GUM()
     {
         return ConfigManager_1.ConfigManager.SpecialItemConfig?.GetConfig(this.ETt)?.PreviewModelId ?? 0
     }
-    PpM()
+    BUM()
     {
         return ConfigManager_1.ConfigManager.SpecialItemConfig?.GetConfig(this.ETt)?.PreviewMontage ?? ""
     }
     OnTick(e)
     {
-        this.ypM && (this.SpM += e; this.SpM < SECTION_CHECK_INTERVAL || (this.SpM = 0, null != (e = SpecialItemSummonUiModelUtil_1.SpecialItemSummonUiModelUtil.GetCurrentDisplaySection()?.toString()) && e.startsWith(LOOP_SECTION) && (this.ypM = !1; this.RpM(!0))))
+        this.TUM && (this.RUM += e; this.RUM < SECTION_CHECK_INTERVAL || (this.RUM = 0, null != (e = SpecialItemSummonUiModelUtil_1.SpecialItemSummonUiModelUtil.GetCurrentDisplaySection()?.toString()) && e.startsWith(LOOP_SECTION) && (this.TUM = !1; this.DUM(!0))))
     }
-    RpM(e)
+    DUM(e)
     {
-        this.IpM?.SetEnableClick(e);
-        this.IpM?.SetLocalTextNew(e ? EFFECT_PREVIEW_ENABLE_TEXT_KEY : EFFECT_PREVIEW_DISABLE_TEXT_KEY)
+        this.PUM?.SetEnableClick(e);
+        this.PUM?.SetLocalTextNew(e ? EFFECT_PREVIEW_ENABLE_TEXT_KEY : EFFECT_PREVIEW_DISABLE_TEXT_KEY)
     }
 }
 exports.SpecialItemSummonShowView = SpecialItemSummonShowView;

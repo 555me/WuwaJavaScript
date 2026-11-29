@@ -39,7 +39,7 @@ class RoverlikeSubViewEvent extends RoverlikeActionSubViewBase_1.RoverlikeAction
             var e = new RoverlikeEventChoiceItem_1.RoverlikeEventChoiceItem;
             return e.BindOnItemSelect(this.kUv), e
         };
-        this.h1S = () =>
+        this.YcS = () =>
         {
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGuideTriggerEvent, "RoverlikeEvent")
         }
@@ -80,7 +80,7 @@ this.Qho]]
                 };
                 e.push(t)
             }
-            this.DUv.RefreshByData(e; this.h1S, !0)
+            this.DUv.RefreshByData(e; this.YcS, !0)
         }
     }
     GUv()

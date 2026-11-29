@@ -527,6 +527,18 @@ class BaseProperty
     {
         return this.weaknessmastery()
     }
+    get RealDamageReduce()
+    {
+        return this.realdamagereduce()
+    }
+    get ServerSpecialEnergy1Max()
+    {
+        return this.serverspecialenergy1max()
+    }
+    get ServerSpecialEnergy1()
+    {
+        return this.serverspecialenergy1()
+    }
     __init(t, e)
     {
         return this.z7 = t;
@@ -1179,6 +1191,21 @@ class BaseProperty
     weaknessmastery()
     {
         var t = this.J7.__offset(this.z7, 260);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    realdamagereduce()
+    {
+        var t = this.J7.__offset(this.z7, 262);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    serverspecialenergy1max()
+    {
+        var t = this.J7.__offset(this.z7, 264);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    serverspecialenergy1()
+    {
+        var t = this.J7.__offset(this.z7, 266);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
 }

@@ -29,11 +29,11 @@ class ActivityRoadBookController extends ActivityControllerBase_1.ActivityContro
     {}
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(20058; this.AHm)
+        Net_1.Net.Register(17851; this.AHm)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(20058)
+        Net_1.Net.UnRegister(17851)
     }
     OnAddEvents()
     {
@@ -68,18 +68,18 @@ class ActivityRoadBookController extends ActivityControllerBase_1.ActivityContro
     static RequestRoadBookLevelUp(t)
     {
         var e = Protocol_1.Aki.Protocol.Ejm.create();
-        Net_1.Net.Call(21349, e; e =>
+        Net_1.Net.Call(21243, e; e =>
         {
-            e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19714), t?.(!1)) : (e = ActivityRoadBookController.GetRoadBookData()) ? (e.TravelLevel++, t?.(!0), e.RefreshActivityRedDotState(), ActivityRoadBookController.eVl(e)) : t?.(!1) : t?.(!1)
+            e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20325), t?.(!1)) : (e = ActivityRoadBookController.GetRoadBookData()) ? (e.TravelLevel++, t?.(!0), e.RefreshActivityRedDotState(), ActivityRoadBookController.eVl(e)) : t?.(!1) : t?.(!1)
         })
     }
     static RequestMultiRoadBookTaskReward(o)
     {
         var e;
-        o && 0 !== o.length && ((e = Protocol_1.Aki.Protocol.Tjm.create()).B6n = o, Net_1.Net.Call(28058, e; e =>
+        o && 0 !== o.length && ((e = Protocol_1.Aki.Protocol.Tjm.create()).B6n = o, Net_1.Net.Call(24844, e; e =>
         {
             if (e)
-                if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24523);
+                if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21430);
                 else
                 {
                     const t = ActivityRoadBookController.GetRoadBookData();
@@ -93,18 +93,18 @@ class ActivityRoadBookController extends ActivityControllerBase_1.ActivityContro
     static RequestTakeTaskFinalReward()
     {
         var e = Protocol_1.Aki.Protocol.Sjm.create();
-        Net_1.Net.Call(25619, e; e =>
+        Net_1.Net.Call(22600, e; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 26687) : (e = ActivityRoadBookController.GetRoadBookData()) && (e.TaskFinalRewardData.IsReceived = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, e.Id), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RoadBookTaskRefresh)))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23701) : (e = ActivityRoadBookController.GetRoadBookData()) && (e.TaskFinalRewardData.IsReceived = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, e.Id), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RoadBookTaskRefresh)))
         })
     }
     static RequestMultiTakeMotorChallengeReward(o)
     {
         var e;
-        o && 0 !== o.length && ((e = Protocol_1.Aki.Protocol.Rjm.create()).B6n = o, Net_1.Net.Call(19974, e; e =>
+        o && 0 !== o.length && ((e = Protocol_1.Aki.Protocol.Rjm.create()).B6n = o, Net_1.Net.Call(29595, e; e =>
         {
             if (e)
-                if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23361);
+                if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19669);
                 else
                 {
                     const t = ActivityRoadBookController.GetRoadBookData();

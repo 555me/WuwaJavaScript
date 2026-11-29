@@ -19,6 +19,7 @@ AutoPilotTrackedMarksView_1 = require("../AutoPilotTrackedMarksView");
 BattleSkillSlideControlItem_1 = require("../BattleSkillSlideControlItem");
 BreakWeaknessPanel_1 = require("../Execution/BreakWeaknessPanel");
 ExecutionPanel_1 = require("../Execution/ExecutionPanel");
+LawlessZoneExecutionPanel_1 = require("../Execution/LawlessZoneExecutionPanel");
 GrapplingHookPoint_1 = require("../GrapplingHookPoint/GrapplingHookPoint");
 Joystick_1 = require("../Joystick");
 JoystickStatic_1 = require("../JoystickStatic");
@@ -72,7 +73,31 @@ class CenterPanel extends BattleChildViewPanel_1.BattleChildViewPanel
         };
         this.VJe = (t, e, i) =>
         {
-            t ? 1 === i ? (this.UJe || (this.UJe = new ExecutionPanel_1.ExecutionPanel; this.UJe.Init(this.RootItem)); this.UJe.ShowByEntity(e, i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "进入处决范围")) : 3 === i && (this.$vf || (this.$vf = new BreakWeaknessPanel_1.BreakWeaknessPanel, Info_1.Info.IsInTouch() ? this.$vf.Init(this.RootItem; this.GetItem(4)) : this.$vf.Init(UiLayer_1.UiLayer.GetBattleViewUnit(1), void 0)); this.$vf.ShowByEntity(e, i), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Battle", 17, "进入破弱范围") : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "离开处决or破弱范围"); this.UJe?.HideByEntity(e); this.$vf?.HideByEntity(e))
+            if (t)
+                if (1 === i)
+                {
+                    t = this.pWS(e);
+                    if (!t) return;
+                    t = t.UIType;
+                    if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "进入处决范围", ["EntityId", e], ["uiType", t]); this.UJe)
+                    {
+                        if (this.UJe.ExecutionUiType === t) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "ExecutionPanel ShowByEntity", ["uiType";
+this.UJe.ExecutionUiType]), void this.UJe.ShowByEntity(e, i);
+                        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "Destroy ExecutionPanel", ["uiType";
+this.UJe.ExecutionUiType]);
+                        this.UJe.Destroy();
+                        this.UJe = void 0
+                    }
+                    this.UJe = new(2 === t ? LawlessZoneExecutionPanel_1.LawlessZoneExecutionPanel : ExecutionPanel_1.ExecutionPanel);
+                    this.UJe.ExecutionUiType = t, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "New ExecutionPanel", ["uiType";
+this.UJe.ExecutionUiType]);
+                    this.UJe.Init(this.RootItem);
+                    this.UJe.ShowByEntity(e, i)
+                }
+            else 3 === i && (this.$vf || (this.$vf = new BreakWeaknessPanel_1.BreakWeaknessPanel, Info_1.Info.IsInTouch() ? this.$vf.Init(this.RootItem; this.GetItem(4)) : this.$vf.Init(UiLayer_1.UiLayer.GetBattleViewUnit(1), void 0)); this.$vf.ShowByEntity(e, i), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Battle", 17, "进入破弱范围");
+            else Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "离开处决or破弱范围");
+            this.UJe?.HideByEntity(e);
+            this.$vf?.HideByEntity(e)
         };
         this.HJe = t =>
         {
@@ -203,6 +228,15 @@ this.XJe()]);
         this.H7m?.Update(t), CenterPanel.W7m.Stop(), CenterPanel.N9p.Start();
         this.O9p?.Update(), CenterPanel.N9p.Stop()
     }
+    pWS(t)
+    {
+        t = ModelManager_1.ModelManager.CharacterModel.GetHandle(t);
+        if (t?.Valid)
+        {
+            t = t.Entity.GetComponent(97);
+            if (t) return t.GetExecutionConf()
+        }
+    }
     Olg(t)
     {
         var e;
@@ -245,7 +279,8 @@ this.XJe()]);
     async QJe()
     {
         var t = this.GetItem(1);
-        this.SJe = await this.NewStaticChildViewAsync(t.GetOwner(), AlterMarksView_1.AlterMarksView)
+        t = (this.SJe = await this.NewStaticChildViewAsync(t.GetOwner(), AlterMarksView_1.AlterMarksView); this.ChildViewData.GetChildVisible(17));
+        this.SJe?.OnBattleHudVisibleChanged(t)
     }
     async $7m()
     {

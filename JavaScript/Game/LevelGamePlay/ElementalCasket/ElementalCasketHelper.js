@@ -21,7 +21,7 @@ class ElementalCasketHelper
     {
         if (a && 0 !== a._XC)
         {
-            var o = a.ZeS;
+            var o = a.xsS;
             s = ElementalBoxDefineById_1.configElementalBoxDefineById.GetConfig(o);
             if (s)
             {

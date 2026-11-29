@@ -39,8 +39,8 @@ let VehicleSplineMoveComponent = class VehicleSplineMoveComponent extends BaseSp
     }
     OnStart()
     {
-        return super.OnStart(), (0, RegisterComponent_1.isComponentInstance)(this.ActorComp, 257) && (this.VehicleActorComp = this.ActorComp);
-        this.PerformComp = this.Entity.GetComponent(261), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenEntered; this.OnEnterVehicle), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenLeaved; this.OnLeaveVehicle);
+        return super.OnStart(), (0, RegisterComponent_1.isComponentInstance)(this.ActorComp, 259) && (this.VehicleActorComp = this.ActorComp);
+        this.PerformComp = this.Entity.GetComponent(263), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenEntered; this.OnEnterVehicle), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenLeaved; this.OnLeaveVehicle);
         this.PerformComp?.Driver || (this.DisableKeyOfVehicle = this.Disable("没有驾驶员")), !0
     }
     OnEnd()
@@ -94,7 +94,7 @@ let VehicleSplineMoveComponent = class VehicleSplineMoveComponent extends BaseSp
     }
     UpdateSplineGravity(e)
     {
-        var t = this.Entity.GetComponent(260);
+        var t = this.Entity.GetComponent(262);
         switch (e)
         {
             case 0:

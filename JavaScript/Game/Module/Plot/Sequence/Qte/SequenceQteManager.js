@@ -30,10 +30,10 @@ class SequenceQteManager
         this.jcd = 0;
         this.Wcd = new Queue_1.Queue;
         this.L2y = new Queue_1.Queue;
-        this.TiS = new Set;
+        this.RoS = new Set;
         this.J_ = e =>
         {
-            if (this.RiS(); this.b2y(), 0 < this.utd.size)
+            if (this.LoS(); this.b2y(), 0 < this.utd.size)
                 for (var [, t] of this.utd) t.OnTick(e);
             for (; !this.Wcd.Empty;)
             {
@@ -53,8 +53,8 @@ class SequenceQteManager
         if (ControllerHolder_1.ControllerHolder.PlotController.RemoveAfterTick(this.jcd), 0 < this.utd.size)
             for (var [e, t] of this.utd) Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "[FlowSequence][PlotQte] Sequence Qte 强制清理", ["QteId", e]), t.ForceStopSequenceQte();
         this.utd.clear();
-        this.LiS();
-        this.RiS();
+        this.woS();
+        this.LoS();
         this.PendingOptionResult.clear();
         this.L2y.Clear();
         this.Wcd.Clear();
@@ -78,7 +78,7 @@ class SequenceQteManager
     }
     EnqueueQteRelease(e)
     {
-        this.TiS.add(e)
+        this.RoS.add(e)
     }
     P2y(e)
     {
@@ -120,9 +120,9 @@ class SequenceQteManager
             this.utd.clear()
         }
         const t = this.CreateQte(e.QteId, e.SubtitleId, e.IsProgress, e.IsGroupQte, e.StartFrame, e.EndFrame, e.AttachActor, e.SpineInfo, e.SubQteParams, e.IsUpdateWithProgress);
-        t ? (t.SetEventSpineComponents(this.rVS()); this.utd.set(e.QteId, t), t.OnBegin(), ModelManager_1.ModelManager.SequenceModel.IsPlaying && (t.IsProgressQte ? ModelManager_1.ModelManager.SequenceModel.CurLevelSeqActor?.SequencePlayer?.PauseOnNextFrame() : ControllerHolder_1.ControllerHolder.SequenceController.PauseSequence(QTE_REASON)); this.ctd = 2, ControllerHolder_1.ControllerHolder.FlowController.EnableSkip(!1), ControllerHolder_1.ControllerHolder.PlotController.PlotViewManager.EnableInteractPlot(!1, !0, SequenceQteManager.$a0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "[FlowSequence][PlotQte] Sequence Qte 开始", ["QteId", e.QteId])) : (this.QteManager?.FinishQte(e.QteId), Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 27, "[FlowSequence][PlotQte] Sequence Qte 失败", ["QteId", e.QteId]))
+        t ? (t.SetEventSpineComponents(this.iJS()); this.utd.set(e.QteId, t), t.OnBegin(), ModelManager_1.ModelManager.SequenceModel.IsPlaying && (t.IsProgressQte ? ModelManager_1.ModelManager.SequenceModel.CurLevelSeqActor?.SequencePlayer?.PauseOnNextFrame() : ControllerHolder_1.ControllerHolder.SequenceController.PauseSequence(QTE_REASON)); this.ctd = 2, ControllerHolder_1.ControllerHolder.FlowController.EnableSkip(!1), ControllerHolder_1.ControllerHolder.PlotController.PlotViewManager.EnableInteractPlot(!1, !0, SequenceQteManager.$a0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "[FlowSequence][PlotQte] Sequence Qte 开始", ["QteId", e.QteId])) : (this.QteManager?.FinishQte(e.QteId), Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 27, "[FlowSequence][PlotQte] Sequence Qte 失败", ["QteId", e.QteId]))
     }
-    rVS()
+    iJS()
     {
         var t = [];
         o = new Set;
@@ -169,20 +169,20 @@ class SequenceQteManager
         o = this.utd.get(e);
         o && (ModelManager_1.ModelManager.SequenceModel.IsPlaying && (o.IsProgressQte ? ((t = ModelManager_1.ModelManager.SequenceModel.CurLevelSeqActor?.SequencePlayer)?.CleanPauseOnFrame(), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "Animation.ForbiddenEvaluateTwice 0"), t?.Play(), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "Animation.ForbiddenEvaluateTwice 1")) : (this.FinishSequenceAnim(e), ControllerHolder_1.ControllerHolder.SequenceController.ResumeSequence(QTE_REASON))), o.OnFinish(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "[FlowSequence][PlotQte] Sequence Qte 完成", ["QteId", e]), ControllerHolder_1.ControllerHolder.FlowController.EnableSkip(!0), ControllerHolder_1.ControllerHolder.PlotController.PlotViewManager.EnableInteractPlot(!0, !0, SequenceQteManager.$a0); this.utd.delete(e))
     }
-    LiS()
+    woS()
     {
         for (; 0 < this.L2y.Size;)
         {
             var e = this.L2y.Pop();
-            0 === e?.Type && this.TiS.add(e.Data.QteId)
+            0 === e?.Type && this.RoS.add(e.Data.QteId)
         }
     }
-    RiS()
+    LoS()
     {
         var e = this.QteManager;
         if (ObjectUtils_1.ObjectUtils.IsValid(e))
-            for (const t of this.TiS) Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "[FlowSequence][PlotQte] 尝试释放未接管的原生Qte", ["QteId", t]), e.FinishQte(t);
-        this.TiS.clear()
+            for (const t of this.RoS) Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "[FlowSequence][PlotQte] 尝试释放未接管的原生Qte", ["QteId", t]), e.FinishQte(t);
+        this.RoS.clear()
     }
     b2y()
     {

@@ -50,12 +50,7 @@ class BaseConfigController
                 i = LauncherSerialize_1.LauncherJson.Parse((0, puerts_1.$unref)(s))
             }
             r = UE.KuroLauncherLibrary.GetAppParallel();
-            return (0, BaseConfigModel_1.parseClientEntryJson)(r, i), BaseConfigController.wJM(), BaseConfigController.Kka(), UE.KuroNetworkDetection.SetCDNConfig((0, puerts_1.$unref)(s)), !0
-        }
-        static wJM()
-        {
-            var e, r, t, o;
-            !Platform_1.Platform.IsAndroidPlatform() || Platform_1.Platform.IsCloudGame() || (e = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetDeviceProfileProfileName(), !(r = BaseConfigController.GetCdnReturnConfigInfo()?.VulkanSettings?.[e])) || 0 !== r.DefaultValue && 1 !== r.DefaultValue || "number" != typeof r.Revision || !Number.isInteger(r.Revision) || r.Revision <= 0 || (t = UE.KismetSystemLibrary.GetConsoleVariableIntValue("r.Kuro.VulkanSettingRefreshRevision"); o = LauncherStorageLib_1.LauncherStorageLib.GetGlobal(LauncherStorageLib_1.ELauncherStorageGlobalKey.VulkanRefreshRevision) ?? 0, r.Revision <= t) || r.Revision <= o || (UE.KuroRenderingRuntimeBPPluginBPLibrary.SetVulkanPromotion(0 < r.DefaultValue), LauncherLog_1.LauncherLog.Info("CDN Vulkan配置已请求写入，下次启动生效", ["profileName", e], ["revision", r.Revision], ["defaultValue", r.DefaultValue]))
+            return (0, BaseConfigModel_1.parseClientEntryJson)(r, i), BaseConfigController.Kka(), UE.KuroNetworkDetection.SetCDNConfig((0, puerts_1.$unref)(s)), !0
         }
         static Kka()
         {

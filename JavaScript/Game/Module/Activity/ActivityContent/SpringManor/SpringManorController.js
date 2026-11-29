@@ -114,18 +114,18 @@ class SpringManorController extends ActivityControllerBase_1.ActivityControllerB
     RequestExhibitionSave(e)
     {
         var r = new Protocol_1.Aki.Protocol.s_g;
-        r.t_g = e, Net_1.Net.Call(24520, r; e =>
+        r.t_g = e, Net_1.Net.Call(22718, r; e =>
         {
-            e && e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 18661)
+            e && e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 28946)
         })
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(16164; this.w0g), Net_1.Net.Register(26608; this.iwg), Net_1.Net.Register(27626; this.Iyg)
+        Net_1.Net.Register(25774; this.w0g), Net_1.Net.Register(28217; this.iwg), Net_1.Net.Register(22064; this.Iyg)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(16164), Net_1.Net.UnRegister(26608), Net_1.Net.UnRegister(27626)
+        Net_1.Net.UnRegister(25774), Net_1.Net.UnRegister(28217), Net_1.Net.UnRegister(22064)
     }
     ekg(e)
     {
@@ -149,9 +149,9 @@ class SpringManorController extends ActivityControllerBase_1.ActivityControllerB
         var t = new Protocol_1.Aki.Protocol.lfg;
         t.w6n = ModelManager_1.ModelManager.SpringManorModel.ActivityData.Id;
         const o = ModelManager_1.ModelManager.SpringManorModel.ActivityData.GetTabCanClaimableTaskId(e);
-        t.B6n = o, Net_1.Net.Call(27247, t; e =>
+        t.B6n = o, Net_1.Net.Call(23999, t; e =>
         {
-            e && (e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 19632) : (ModelManager_1.ModelManager.SpringManorModel?.ActivityData.OnRewardTaskClaimed(o), r?.()))
+            e && (e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 18988) : (ModelManager_1.ModelManager.SpringManorModel?.ActivityData.OnRewardTaskClaimed(o), r?.()))
         })
     }
     RequestScoreRewardReceive(r)
@@ -159,9 +159,9 @@ class SpringManorController extends ActivityControllerBase_1.ActivityControllerB
         var e = new Protocol_1.Aki.Protocol.ufg;
         e.w6n = ModelManager_1.ModelManager.SpringManorModel.ActivityData.Id;
         const t = ModelManager_1.ModelManager.SpringManorModel.ActivityData.GetCanClaimedScoreRewardList();
-        e.yfg = t, Net_1.Net.Call(17619, e; e =>
+        e.yfg = t, Net_1.Net.Call(15809, e; e =>
         {
-            e && (e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 20918) : (ModelManager_1.ModelManager.SpringManorModel?.ActivityData.OnScoreRewardClaimed(t), r?.()))
+            e && (e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 18104) : (ModelManager_1.ModelManager.SpringManorModel?.ActivityData.OnScoreRewardClaimed(t), r?.()))
         })
     }
     RequestAtmosphereRewardReceive(r)
@@ -169,9 +169,9 @@ class SpringManorController extends ActivityControllerBase_1.ActivityControllerB
         var e = new Protocol_1.Aki.Protocol.mfg;
         e.w6n = ModelManager_1.ModelManager.SpringManorModel.ActivityData.Id;
         const t = ModelManager_1.ModelManager.SpringManorModel.GetCanClaimedLevelIdList();
-        e.Sfg = t, Net_1.Net.Call(24192, e; e =>
+        e.Sfg = t, Net_1.Net.Call(20961, e; e =>
         {
-            e && (e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 17452) : (ModelManager_1.ModelManager.SpringManorModel?.ActivityData.OnAtmosphereLevelRewardUpdateNotify(t), r?.()))
+            e && (e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 24522) : (ModelManager_1.ModelManager.SpringManorModel?.ActivityData.OnAtmosphereLevelRewardUpdateNotify(t), r?.()))
         })
     }
     RequestTrackQuest(e, r)
@@ -221,9 +221,9 @@ class SpringManorController extends ActivityControllerBase_1.ActivityControllerB
         r = new Protocol_1.Aki.Protocol.Xpg;
         r.Ypg = new Protocol_1.Aki.Protocol.Ypg;
         r.Ypg.w6n = ModelManager_1.ModelManager.SpringManorModel.ActivityData.Id;
-        e.Xpg = r, Net_1.Net.Call(17063, e; e =>
+        e.Xpg = r, Net_1.Net.Call(22261, e; e =>
         {
-            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 15876)
+            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23288)
         })
     }
     Tyg(e, r, t)
@@ -277,7 +277,7 @@ class SpringManorController extends ActivityControllerBase_1.ActivityControllerB
                         n && n.aug === Protocol_1.Aki.Protocol.aug.Proto_BookItemUnlock && _.push(t)
                     }
                 else _.push(t);
-                a.lug = _, Net_1.Net.Call(20771, a; e =>
+                a.lug = _, Net_1.Net.Call(23093, a; e =>
                 {
                     if (e)
                         if (e.G9n === Protocol_1.Aki.Protocol.Q4n.KRs)
@@ -286,7 +286,7 @@ class SpringManorController extends ActivityControllerBase_1.ActivityControllerB
                             ActivityControllerHolder_1.ActivityControllerHolder.SpringManorController.LatestUnlockBookItemId === r && (ActivityControllerHolder_1.ActivityControllerHolder.SpringManorController.LatestUnlockBookItemId = 0; ActivityControllerHolder_1.ActivityControllerHolder.SpringManorController.LatestUnlockBrochureId = 0);
                             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnBrochureBookItemStateUpdate)
                         }
-                    else ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 18649)
+                    else ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 17463)
                 })
             }
         }

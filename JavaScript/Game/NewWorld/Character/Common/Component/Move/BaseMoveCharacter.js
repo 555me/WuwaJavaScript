@@ -75,7 +75,7 @@ class BaseMoveCharacter
             i.F4n = MathUtils_1.MathUtils.NumberToLong(this.Hte.CreatureData.GetCreatureDataId());
             i.P5n = this.Hte.ActorLocationProxy;
             i.g8n = void 0;
-            t.iVn = [i], Net_1.Net.Send(23337, t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "向服务器同步NPC位置", ["EntityId";
+            t.iVn = [i], Net_1.Net.Send(27962, t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "向服务器同步NPC位置", ["EntityId";
 this.Jh.Id], ["PbDataId";
 this.wDe], ["X", i.P5n.X], ["Y", i.P5n.Y], ["Z", i.P5n.Z])
         };
@@ -117,7 +117,7 @@ this.wDe], ["X", i.P5n.X], ["Y", i.P5n.Y], ["Z", i.P5n.Z])
     }
     Dlh(h)
     {
-        if (!this.akS())
+        if (!this.o6S())
         {
             let t = !1;
             i = !1;
@@ -136,7 +136,7 @@ this.wDe]), void this.MoveEnd(2);
             this.cJo && h > MathCommon_1.MathCommon.KindaSmallNumber && this.UJo(h, t)
         }
     }
-    akS()
+    o6S()
     {
         var t, i;
         return !0 === this.JLe?.EndDistanceAllPoints && !(!(t = this.MJo.MovePoint) || 0 === t.length) && !!(t = t[t.length - 1]) && (i = this.Hte, (this.sJo ? Vector_1.Vector.DistSquared(i.ActorLocationProxy, t.Position) : GravityUtils_1.GravityUtils.GetDistSquared2dForActor(i, i.ActorLocationProxy, t.Position)) <= this.nJo * this.nJo) && (this.MJo.OnArriveMovePoint(t); this._Py(); this.MoveEnd(1), !0)
@@ -250,8 +250,8 @@ this.wDe]))
         this._Jo = !1;
         this.StopMove();
         this.MJo.Reset();
-        this.SJo(t);
-        this.Eac && (this.Iac(CharacterUnifiedStateTypes_1.ECharMoveState.Run); this.Eac = !1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "结束巡逻", ["EntityId";
+        this.Eac && (this.Iac(CharacterUnifiedStateTypes_1.ECharMoveState.Run); this.Eac = !1);
+        this.SJo(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "结束巡逻", ["EntityId";
 this.Jh.Id], ["PbDataId";
 this.wDe], ["EndState", t])
     }

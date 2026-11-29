@@ -249,7 +249,7 @@ this.uD0]]
     {
         MathUtils_1.MathUtils.CommonTempVector.FromUeVector(ModelManager_1.ModelManager.DollGrabModel.DollGrabMachineGlobalConfig.相机位置), MathUtils_1.MathUtils.CommonTempRotator.FromUeRotator(ModelManager_1.ModelManager.DollGrabModel.DollGrabMachineGlobalConfig.相机旋转);
         var e = new DollGrabDefine_1.DollGrabCameraConfig(MathUtils_1.MathUtils.CommonTempVector, MathUtils_1.MathUtils.CommonTempRotator, ModelManager_1.ModelManager.DollGrabModel.DollGrabMachineGlobalConfig.淡入时间, ModelManager_1.ModelManager.DollGrabModel.DollGrabMachineGlobalConfig.淡出时间, ModelManager_1.ModelManager.DollGrabModel.DollGrabMachineGlobalConfig.关闭镜头碰撞, ModelManager_1.ModelManager.DollGrabModel.DollGrabMachineGlobalConfig.关闭镜头虚化, ModelManager_1.ModelManager.DollGrabModel.DollGrabMachineGlobalConfig.Fov);
-        i = ControllerHolder_1.ControllerHolder.DollGrabMachineController.CurrentDollGrabMachineComponent.Entity.GetComponent(224);
+        i = ControllerHolder_1.ControllerHolder.DollGrabMachineController.CurrentDollGrabMachineComponent.Entity.GetComponent(226);
         ModelManager_1.ModelManager.DollGrabModel.ExecuteAdjustPlayerCamera(i, e, DollGrabDefine_1.DOLL_GRAB_MACHINE_CAMERA_REASON; e =>
         {
             1 === e && t()

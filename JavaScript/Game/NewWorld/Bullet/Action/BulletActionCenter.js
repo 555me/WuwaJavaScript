@@ -13,6 +13,7 @@ BulletActionBase_1 = require("./BulletActionBase");
 BulletActionChild_1 = require("./BulletActionChild");
 BulletActionDelayDestroyBullet_1 = require("./BulletActionDelayDestroyBullet");
 BulletActionDestroyBullet_1 = require("./BulletActionDestroyBullet");
+BulletActionDestroyOnReachDest_1 = require("./BulletActionDestroyOnReachDest");
 BulletActionInfo_1 = require("./BulletActionInfo");
 BulletActionInitBullet_1 = require("./BulletActionInitBullet");
 BulletActionInitCollision_1 = require("./BulletActionInitCollision");
@@ -64,7 +65,7 @@ class BulletActionCenter
     }
     LTe()
     {
-        this.f5o = new Array(20);
+        this.f5o = new Array(21);
         this.SXi(0, BulletActionInfo_1.BulletActionInfoSimple, BulletActionBase_1.BulletActionTest);
         this.SXi(1, BulletActionInfo_1.BulletActionInfoSimple, BulletActionInitBullet_1.BulletActionInitBullet);
         this.SXi(2, BulletActionInfo_1.BulletActionInfoSimple, BulletActionInitHit_1.BulletActionInitHit);
@@ -84,7 +85,8 @@ class BulletActionCenter
         this.SXi(16, BulletActionInfo_1.BulletActionInfoSimple, BulletActionAttachParentEffect_1.BulletActionAttachParentEffect, !0);
         this.SXi(17, BulletActionInfo_1.BulletActionInfoDelayDestroyBullet, BulletActionDelayDestroyBullet_1.BulletActionDelayDestroyBullet, !0);
         this.SXi(18, BulletActionInfo_1.BulletActionInfoSimple, BulletActionSceneInteract_1.BulletActionSceneInteract, !0);
-        this.SXi(19, BulletActionInfo_1.BulletActionInfoSimple, BulletActionUpdateKfc_1.BulletActionUpdateKfc, !0)
+        this.SXi(19, BulletActionInfo_1.BulletActionInfoSimple, BulletActionUpdateKfc_1.BulletActionUpdateKfc, !0);
+        this.SXi(20, BulletActionInfo_1.BulletActionInfoSimple, BulletActionDestroyOnReachDest_1.BulletActionDestroyOnReachDest, !0)
     }
     SXi(t, e, i; l = !1)
     {

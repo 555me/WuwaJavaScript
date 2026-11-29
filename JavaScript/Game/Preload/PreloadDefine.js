@@ -263,7 +263,15 @@ class AssetElement
     }
     AddEffect(t)
     {
-        return !!this.CheckPath(t) && (t = this.tFr.get(t) ?? t, !!this.AddPath(t)) && (this.NeedLoadAssets.push(t); this.NeedLoadAssetTypes.push(2), !0)
+        if (!(Macro_1.NOT_SHIPPING_ENVIRONMENT && GlobalData_1.GlobalData.IsPlayInEditor && (ModelManager_1.ModelManager.GameModeModel.MapId < 3e3 || 4e3 < ModelManager_1.ModelManager.GameModeModel.MapId || 1 === ModelManager_1.ModelManager.GameModeModel.MapId)))
+        {
+            if (!this.CheckPath(t)) return !1;
+            t = this.tFr.get(t) ?? t;
+            if (!this.AddPath(t)) return !1;
+            this.NeedLoadAssets.push(t);
+            this.NeedLoadAssetTypes.push(2)
+        }
+        return !0
     }
     AddAudio(t)
     {
@@ -740,22 +748,22 @@ class PlotUiAsset
         this.tRl = e;
         this.lkp = !1;
         this._kp = !1;
-        this.GuS = !1;
-        this.OuS = !1;
-        this.quS = !1;
+        this.pgS = !1;
+        this.vgS = !1;
+        this.ygS = !1;
         this.TBt = void 0;
         this.lxp = new Set;
         this.TBt = new CustomPromise_1.CustomPromise
     }
     Cancel(t)
     {
-        this.GuS || (this.GuS = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Preload", 75, "[预加载][Plot] 剧情ui预加载任务中断", ["Plot", `${this.FlowListName},${this.B2o},` + this.tRl], ["Reason", t], ["IsLoading";
-this.IsLoading()]); t = this.IsLoading(); this.FuS(), t && (this.lkp = !1; this.TBt?.SetResult()))
+        this.pgS || (this.pgS = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Preload", 75, "[预加载][Plot] 剧情ui预加载任务中断", ["Plot", `${this.FlowListName},${this.B2o},` + this.tRl], ["Reason", t], ["IsLoading";
+this.IsLoading()]); t = this.IsLoading(); this.SgS(), t && (this.lkp = !1; this.TBt?.SetResult()))
     }
-    FuS()
+    SgS()
     {
-        this.OuS && !(this.OuS = !1) !== ModelManager_1.ModelManager.PlotModel?.IsInPlot && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Preload", 75, "[预加载][Plot] 预加载中断，关闭提前打开的剧情界面", ["Plot", `${this.FlowListName},${this.B2o},` + this.tRl]), ControllerHolder_1.ControllerHolder.PlotController?.PlotViewManager.ClosePlotView());
-        this.quS && (this.quS = !1, ControllerHolder_1.ControllerHolder.CommonQteController?.ClearPreloadQteRes())
+        this.vgS && !(this.vgS = !1) !== ModelManager_1.ModelManager.PlotModel?.IsInPlot && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Preload", 75, "[预加载][Plot] 预加载中断，关闭提前打开的剧情界面", ["Plot", `${this.FlowListName},${this.B2o},` + this.tRl]), ControllerHolder_1.ControllerHolder.PlotController?.PlotViewManager.ClosePlotView());
+        this.ygS && (this.ygS = !1, ControllerHolder_1.ControllerHolder.CommonQteController?.ClearPreloadQteRes())
     }
     IsLoading()
     {
@@ -779,8 +787,8 @@ this.IsLoading()]); t = this.IsLoading(); this.FuS(), t && (this.lkp = !1; this.
     {
         this.lkp = !1;
         this._kp = !1;
-        this.OuS = !1;
-        this.quS = !1;
+        this.vgS = !1;
+        this.ygS = !1;
         this.lxp.clear()
     }
     async LoadAsync()
@@ -815,7 +823,7 @@ this.IsLoading()]); t = this.IsLoading(); this.FuS(), t && (this.lkp = !1; this.
                         if (ControllerHolder_1.ControllerHolder.PlotController.PlotViewManager.OpenPlotView(s; t =>
                             {
                                 if (t)
-                                    if (this.OuS = !0; this.GuS) u.SetResult();
+                                    if (this.vgS = !0; this.pgS) u.SetResult();
                                     else
                                     {
                                         let e = n.length;
@@ -832,11 +840,11 @@ this.IsLoading()]); t = this.IsLoading(); this.FuS(), t && (this.lkp = !1; this.
                             },
                             {
                                 DisableAnim: !0
-                            }), await u.Promise; this.GuS) this.FuS();
-                        else if (0 < d.QteIds.length && (this.quS = !0, r.push(ControllerHolder_1.ControllerHolder.CommonQteController.PreloadQteRes(d.QteIds))), r.push(ControllerHolder_1.ControllerHolder.PlotController.PlotViewManager.RunWithPlotSubtitleView("PreloadPlotUiAsset", async t =>
+                            }), await u.Promise; this.pgS) this.SgS();
+                        else if (0 < d.QteIds.length && (this.ygS = !0, r.push(ControllerHolder_1.ControllerHolder.CommonQteController.PreloadQteRes(d.QteIds))), r.push(ControllerHolder_1.ControllerHolder.PlotController.PlotViewManager.RunWithPlotSubtitleView("PreloadPlotUiAsset", async t =>
                             {
                                 await t.PrePreloadOpenBackgroundUi(g)
-                            })), await Promise.all(r); this.GuS) this.FuS();
+                            })), await Promise.all(r); this.pgS) this.SgS();
                         else
                         {
                             for (const A of d.QteIds) this.lxp.add(A);
@@ -1102,7 +1110,26 @@ class PlotAssetManager
         return !0
     }
     DebugLog()
-    {}
+    {
+        if (Macro_1.NOT_SHIPPING_ENVIRONMENT)
+        {
+            let r = "\n[预加载][Plot] 剧情预加载资源如下：\n";
+            var t = this.Mfe.EntityAssetMap;
+            MapUtils_1.MapUtils.ForEach(t, (t, s) =>
+            {
+                var e = s.Assets.Num();
+                r += `  ${t}:
+`;
+                for (let t = 0; t < e; t++)
+                {
+                    var i = s.Assets.Get(t);
+                    r += `      Name:${i.GetName()};
+ IsValid:${i.IsValid()}
+`
+                }
+            }), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Preload", 27, r)
+        }
+    }
 }
 exports.PlotAssetManager = PlotAssetManager;
 class PbPreloadAssetElement extends AssetElement

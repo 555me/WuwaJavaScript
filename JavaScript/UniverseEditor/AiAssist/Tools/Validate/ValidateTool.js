@@ -9,8 +9,8 @@ class ValidateTool
 {
     constructor(e, t)
     {
-        this.KgS = e;
-        this.QgS = t;
+        this.UvS = e;
+        this.xvS = t;
         this.Definition = {
             Name: "validate",
             Description: "执行对象 Scheme 校验",
@@ -38,12 +38,12 @@ class ValidateTool
     Execute(e)
     {
         var e = String(e.Uid ?? "");
-        t = this.KgS.GetObjectData(e);
-        s = this.KgS.GetSchemeType(e);
+        t = this.UvS.GetObjectData(e);
+        s = this.UvS.GetSchemeType(e);
         return t && s ?
         {
             Success: !0,
-            Data: (0, AiToolUtils_1.checkObjectByUid)(e, s, t; this.QgS)
+            Data: (0, AiToolUtils_1.checkObjectByUid)(e, s, t; this.xvS)
         } :
         {
             Success: !1,

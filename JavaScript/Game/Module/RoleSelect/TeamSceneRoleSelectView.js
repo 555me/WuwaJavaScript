@@ -103,13 +103,13 @@ class TeamSceneRoleSelectView extends UiViewBase_1.UiViewBase
             t = this.Pe?.CanConfirmFunc;
             t && !t(i) || (this.Pe?.ConfirmCallBack?.(i), UiManager_1.UiManager.CloseView(this.Info.Name))
         };
-        this.wiS = i =>
+        this.JnS = i =>
         {
             this.GetItem(9)?.SetUIActive(1 === i)
         };
         this.$Qy = () =>
         {
-            this.biS()
+            this.ZnS()
         };
         this.Ylo = () =>
         {
@@ -144,7 +144,7 @@ class TeamSceneRoleSelectView extends UiViewBase_1.UiViewBase
         this.BtnBindInfo = [[4;
 this.UOe], [5;
 this.p5t], [6;
-this.wiS], [20;
+this.JnS], [20;
 this.$Qy]]
     }
     async OnBeforeStartAsync()
@@ -155,7 +155,7 @@ this.zDn()];
         this.UOf = new RoleTrialLabelItem_1.RoleTrialLabelItem, i.push(this.UOf.CreateThenShowByActorAsync(this.GetItem(12).GetOwner()));
         this.yLy = new TeamRoleSelectSkillBranchItem_1.TeamRoleSelectSkillBranchItem;
         this.yLy.SwitchBranchHandler = this.tBC, i.push(this.yLy.CreateThenShowByActorAsync(this.GetItem(16).GetOwner())), await Promise.all(i);
-        this.biS();
+        this.ZnS();
         this.UOf?.SetUiActive(!1);
         this.yLy?.SetUiActive(!1);
         this.yLy?.SetToggleInteractive(!1)
@@ -190,7 +190,7 @@ this.zDn()];
         this.Pe?.OnModelLoadingAnchorChanged?.(void 0);
         this.RWy && (this.RWy = !1; this.Pe?.OnDetailOpen?.())
     }
-    biS()
+    ZnS()
     {
         this.GetItem(9)?.SetUIActive(!1);
         this.GetExtendToggle(6)?.SetToggleState(0, !1)
@@ -241,7 +241,7 @@ this.zDn()];
         var t = this.Vlo.indexOf(this.CurSelectRole);
         t = (this.Flo.SelectGridProxy(t); this.CurSelectRole.GetDataId());
         ModelManager_1.ModelManager.RoleSelectModel.SelectedRoleSet.add(t);
-        this.biS();
+        this.ZnS();
         this.e1o(t);
         this.U5t(), i && this.kLy(t)
     }
@@ -275,7 +275,7 @@ this.zDn()];
         this.GetItem(13)?.SetUIActive(i);
         this.TLy?.SetActive(i);
         this.GetArtText(14)?.SetUIActive(i);
-        this.GetText(15)?.SetUIActive(i), i || (this.Pe?.OnRoleSelect?.(0); this.biS(); this.TLy?.RebuildLayout(0); this.UOf?.SetUiActive(!1); this.yLy?.SetUiActive(!1))
+        this.GetText(15)?.SetUIActive(i), i || (this.Pe?.OnRoleSelect?.(0); this.ZnS(); this.TLy?.RebuildLayout(0); this.UOf?.SetUiActive(!1); this.yLy?.SetUiActive(!1))
     }
     e1o(i)
     {

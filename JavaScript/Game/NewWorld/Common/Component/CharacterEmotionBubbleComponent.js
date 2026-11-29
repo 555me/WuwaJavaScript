@@ -48,7 +48,7 @@ let CharacterEmotionBubbleComponent = class CharacterEmotionBubbleComponent exte
     OnStart()
     {
         this.Hte = this.Entity.GetComponent(3);
-        this.Lie = this.Entity.GetComponent(227);
+        this.Lie = this.Entity.GetComponent(229);
         this.AQm.SetRotation(Quat_1.Quat.IdentityProxy);
         this.AQm.SetScale3D(Vector_1.Vector.OneVectorProxy);
         var t = this.Hte?.CreatureData.GetModelConfig().蓝图.ToAssetPathName();
@@ -217,6 +217,6 @@ this.Gtv]))
         }
     }
 };
-CharacterEmotionBubbleComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(355)], CharacterEmotionBubbleComponent);
+CharacterEmotionBubbleComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(357)], CharacterEmotionBubbleComponent);
 exports.CharacterEmotionBubbleComponent = CharacterEmotionBubbleComponent;
 //# sourceMappingURL=CharacterEmotionBubbleComponent.js.map

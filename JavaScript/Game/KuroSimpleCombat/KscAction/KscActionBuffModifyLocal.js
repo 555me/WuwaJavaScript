@@ -10,15 +10,15 @@ KscUtil_1 = require("../KscUtil");
 KscActionBase_1 = require("./KscActionBase");
 class KscActionBuffModifyLocal extends KscActionBase_1.KscActionBase
 {
-    constructor(s, i, t, c)
+    constructor(s, t, i, f)
     {
         super(s);
         this.KscEntityId = 0;
         this.IsAdd = !1;
         this.BuffId = 0;
-        this.KscEntityId = i;
-        this.IsAdd = t;
-        this.BuffId = c
+        this.KscEntityId = t;
+        this.IsAdd = i;
+        this.BuffId = f
     }
     async RunContent()
     {
@@ -26,29 +26,34 @@ class KscActionBuffModifyLocal extends KscActionBase_1.KscActionBase
     }
     FKu(s)
     {
-        const i = this.IsAdd;
-        t = this.BuffId;
-        c = this.KscCtrl.CurSubModel.KscEntities.get(s);
-        var e;
-        c && c.Valid ? (e = KSCBuffById_1.configKSCBuffById.GetConfig(t)?.AssetPath) ? KscUtil_1.KscUtil.AsyncLoadKscAsset(
+        const t = this.IsAdd;
+        i = this.BuffId;
+        f = this.KscCtrl.CurSubModel.KscEntities.get(s);
+        if (f && f.Valid)
         {
-            Context: KscEnv_1.KscEnv.KscWorld,
-            Id: t,
-            Path: e,
-            NativeContainer: KscEnv_1.KscEnv.KscWorld?.LoadedBuffDa,
-            Callback: s =>
+            const c = KSCBuffById_1.configKSCBuffById.GetConfig(i)?.AssetPath;
+            c ? (this.Debug("Load", "战斗实体安全加载Buff开始", ["buffId", i], ["path", c]), KscUtil_1.KscUtil.AsyncLoadKscAsset(
             {
-                this.KscCtrl.WorldInit ? (KscEnv_1.KscEnv.KscWorld?.BuffData?.AddBuffDA(BigInt(t), s), i ? c.KscEntity.ApplyBuffSelf(s) : c.KscEntity.RemoveBuffSelf(s)) : this.Warn("Load", "战斗实体加载失败，KSC世界已清理");
-                this.SetResult()
-            },
-            FailCallback: s =>
-            {
-                this.Warn("Skill", "添加buff失败,未查到资产,BuffId:" + t);
-                this.SetResult()
-            },
-            KscWorldHandle: KscEnv_1.KscEnv.KscWorldHandle
-        }) : (this.Error("Skill", "Buff路径非法", ["buffId", t]); this.SetResult()) : (this.Warn("Skill", "刷新buff时失败", ["id", s], ["buffId";
-this.BuffId]); this.SetResult())
+                Context: KscEnv_1.KscEnv.KscWorld,
+                Id: i,
+                Path: c,
+                NativeContainer: KscEnv_1.KscEnv.KscWorld?.LoadedBuffDa,
+                Callback: s =>
+                {
+                    this.KscCtrl.WorldInit ? (this.Debug("Skill", "更新Buff", ["kscEntityHandle", f], ["buffId", i], ["IsAdd", t], ["path", c]), KscEnv_1.KscEnv.KscWorld?.BuffData?.AddBuffDA(BigInt(i), s), t ? f.KscEntity.ApplyBuffSelf(s) : f.KscEntity.RemoveBuffSelf(s)) : this.Warn("Load", "战斗实体加载失败，KSC世界已清理");
+                    this.SetResult()
+                },
+                FailCallback: s =>
+                {
+                    this.Warn("Skill", "添加buff失败,未查到资产,BuffId:" + i);
+                    this.SetResult()
+                },
+                KscWorldHandle: KscEnv_1.KscEnv.KscWorldHandle
+            })) : (this.Error("Skill", "Buff路径非法", ["buffId", i]); this.SetResult())
+        }
+        else this.Warn("Skill", "刷新buff时失败", ["id", s], ["buffId";
+this.BuffId]);
+        this.SetResult()
     }
 }
 exports.KscActionBuffModifyLocal = KscActionBuffModifyLocal;

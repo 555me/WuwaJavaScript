@@ -56,11 +56,11 @@ class SlidingBlocksController extends ControllerBase_1.ControllerBase
     }
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(21465; this.NJC), Net_1.Net.Register(23761; this.VJC)
+        Net_1.Net.Register(17221; this.NJC), Net_1.Net.Register(21078; this.VJC)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(21465), Net_1.Net.UnRegister(23761)
+        Net_1.Net.UnRegister(17221), Net_1.Net.UnRegister(21078)
     }
     static zCp(o)
     {
@@ -71,7 +71,7 @@ class SlidingBlocksController extends ControllerBase_1.ControllerBase
             d9n: e ?? 0,
             C9n: MathUtils_1.MathUtils.BigIntToLong(i.TreeIncId),
             b5n: i.NodeId
-        }), Net_1.Net.Call(15216, e; e =>
+        }), Net_1.Net.Call(24518, e; e =>
         {
             o?.()
         })) : Log_1.Log.CheckError() && Log_1.Log.Error("SlidingBlocks", 19, "RequestToPlayMainLineSequence:Context为空")
@@ -126,7 +126,7 @@ class SlidingBlocksController extends ControllerBase_1.ControllerBase
                 case 4:
                     SlidingBlocksController.vxp(a), SlidingBlocksController.yxp(a)
             }
-            "Endless" === a.PlayMode && (e = !a.Targets?.length || (l = a.Targets[0].Score, a.Score >= l)), o ? (l = a.Context) ? (r = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTreeOwnerId(l.TreeIncId), (n = Protocol_1.Aki.Protocol.kIC.create()).d9n = r ?? 0; n.C9n = MathUtils_1.MathUtils.BigIntToLong(l.TreeIncId); n.b5n = l.NodeId; n.ulu = e; n.SMs = t.GameData.Score, Net_1.Net.Call(28527, n; e =>
+            "Endless" === a.PlayMode && (e = !a.Targets?.length || (l = a.Targets[0].Score, a.Score >= l)), o ? (l = a.Context) ? (r = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTreeOwnerId(l.TreeIncId), (n = Protocol_1.Aki.Protocol.kIC.create()).d9n = r ?? 0; n.C9n = MathUtils_1.MathUtils.BigIntToLong(l.TreeIncId); n.b5n = l.NodeId; n.ulu = e; n.SMs = t.GameData.Score, Net_1.Net.Call(24674, n; e =>
             {
                 e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && (e = ConfigManager_1.ConfigManager.ErrorCodeConfig.GetTextByErrorId(e.BEs), Log_1.Log.CheckError()) && Log_1.Log.Error("GeneralLogicTree", 19, e)
             })) : Log_1.Log.CheckError() && Log_1.Log.Error("SlidingBlocks", 19, "SendGameEnd:Context为空", ["reason", i]) : (a.ServerData.IsWin = !1, t.SwitchStage(4))
@@ -484,7 +484,7 @@ class SlidingBlocksController extends ControllerBase_1.ControllerBase
             i.AllActorReady && t.SetResult()
         }, 1e3);
         await t.Promise, TimerSystem_1.TimerSystem.Remove(l);
-        const r = o.Entity?.GetComponent(227);
+        const r = o.Entity?.GetComponent(229);
         if (!r) return Log_1.Log.CheckError() && Log_1.Log.Error("SlidingBlocks", 19, "PlaySequenceOnMainLineMode:找不到sceneItemTagComponent", ["pbDataId", e.SequenceEntityPbDataId]), !1;
         SlidingBlocksController.zCp();
         const n = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e.SequenceEntityInitState);

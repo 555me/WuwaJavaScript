@@ -73,7 +73,7 @@ class FloroRanchUiCardItem extends FloroRanchUiItemBase_1.FloroRanchUiItemBase
         this.MAu = new FloroRanchEvolveItem_1.FloroRanchEvolveItem, await this.MAu.CreateByActorAsync(this.GetItem(2).GetOwner());
         this.MAu.SetUiActive(!1);
         this.QHu = new FloroRanchBuffRemindDayItem_1.FloroRanchBuffRemindDayItem, await this.QHu.CreateByActorAsync(this.GetItem(3).GetOwner());
-        this.QHu.SetUiActive(!1)
+        this.QHu.SetUiActive(!1), Macro_1.NOT_SHIPPING_ENVIRONMENT && ModelManager_1.ModelManager.FloroRanchGamePlayModel.ShowEntityDebugInfo && (this.qKu = new FloroRanchEntityDebugInfoItem_1.FloroRanchEntityDebugInfoItem, await this.qKu.CreateThenShowByPathAsync(FloroRanchDefine_1.FLORO_RANCH_DEBUG_INFO_ITEM_PATH; this.RootItem); this.qKu.Refresh(this.Entity))
     }
     FollowPosition(i)
     {
@@ -108,7 +108,9 @@ class FloroRanchUiCardItem extends FloroRanchUiItemBase_1.FloroRanchUiItemBase
         this.GetUiNiagara(5).SetUIActive(2 === i)
     }
     RefreshDebugInfo()
-    {}
+    {
+        Macro_1.NOT_SHIPPING_ENVIRONMENT && ModelManager_1.ModelManager.FloroRanchGamePlayModel.ShowEntityDebugInfo && this.qKu?.Refresh(this.Entity)
+    }
     async PlayShowAnim()
     {
         await this.RefreshItem();

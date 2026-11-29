@@ -30,7 +30,7 @@ let UiRoleSpecialCaseComponent = class UiRoleSpecialCaseComponent extends UiMode
         this.mBr = void 0;
         this.Xte = void 0;
         this.Eav = void 0;
-        this.pPS = [];
+        this.qOS = [];
         this.CBr = () =>
         {
             this.bl()
@@ -50,32 +50,32 @@ let UiRoleSpecialCaseComponent = class UiRoleSpecialCaseComponent extends UiMode
     {
         EventSystem_1.EventSystem.RemoveWithTarget(this.Owner, EventDefine_1.EEventName.OnUiModelRoleConfigIdChange; this.CBr);
         this.Eav = void 0;
-        this.pPS = []
+        this.qOS = []
     }
     bl()
     {
         var e = this.mBr?.RoleConfigId ?? 0;
         e = UiModelDefine_1.roleSpecialCaseMap.get(e);
         e !== this.Eav && (this.Iav(this.Eav); this.rNi(e); this.Eav = e);
-        this.vPS()
+        this.FOS()
     }
-    vPS()
+    FOS()
     {
         if (this.Xte)
         {
-            var e = this.yPS();
-            if (!this.SPS(e; this.pPS))
+            var e = this.NOS();
+            if (!this.VOS(e; this.qOS))
             {
-                for (const i of this.pPS) this.Xte.ReduceTagById(i);
+                for (const i of this.qOS) this.Xte.ReduceTagById(i);
                 for (const t of e) this.Xte.AddTagById(t);
                 Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiComponent", 99, "UiRoleSpecialCaseComponent: 刷新皮肤Tag", ["skinId";
 this.mBr?.RoleSkinId], ["oldTagNames";
-this.pPS.map(e => GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(e))], ["newTagNames", e.map(e => GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(e))]);
-                this.pPS = e
+this.qOS.map(e => GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(e))], ["newTagNames", e.map(e => GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(e))]);
+                this.qOS = e
             }
         }
     }
-    yPS()
+    NOS()
     {
         var e = this.mBr?.RoleSkinId ?? 0;
         if (e <= 0) return [];
@@ -89,7 +89,7 @@ this.pPS.map(e => GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(e))], ["new
         }
         return i
     }
-    SPS(i, t)
+    VOS(i, t)
     {
         if (i.length !== t.length) return !1;
         for (let e = 0; e < i.length; e++)

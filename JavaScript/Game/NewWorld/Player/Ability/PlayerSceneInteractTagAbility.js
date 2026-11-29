@@ -15,40 +15,40 @@ class PlayerSceneInteractTagAbility extends LevelEntityAbilityBase_1.LevelEntity
     constructor()
     {
         super(...arguments);
-        this.N1S = void 0
+        this.hdS = void 0
     }
     ShouldActivate(t)
     {
-        return void 0 !== this.V1S(t)
+        return void 0 !== this.ldS(t)
     }
     ShouldDeactivate(t)
     {
-        return void 0 === this.V1S(t)
+        return void 0 === this.ldS(t)
     }
     OnActivated(t)
     {
-        this.H1S(t; this.V1S(t))
+        this._dS(t; this.ldS(t))
     }
     OnTick(t, e)
     {
-        this.H1S(t; this.V1S(t))
+        this._dS(t; this.ldS(t))
     }
     OnDeactivated(t)
     {
-        this.H1S(t, void 0)
+        this._dS(t, void 0)
     }
     OnDestroy(t)
     {
-        this.H1S(t, void 0)
+        this._dS(t, void 0)
     }
-    V1S(t)
+    ldS(t)
     {
         t = t.GetComponent(114)?.GetBestInteractPoint();
         if (t && implementsSceneInteractTag(t)) return t.GetInteractTagId()
     }
-    H1S(t, e)
+    _dS(t, e)
     {
-        this.N1S !== e && (t = t.GetComponent(227)) && (void 0 !== this.N1S && t.RemoveTag(this.N1S), void 0 !== e && t.AddTag(e); this.N1S = e)
+        this.hdS !== e && (t = t.GetComponent(229)) && (void 0 !== this.hdS && t.RemoveTag(this.hdS), void 0 !== e && t.AddTag(e); this.hdS = e)
     }
 }
 exports.PlayerSceneInteractTagAbility = PlayerSceneInteractTagAbility;

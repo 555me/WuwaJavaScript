@@ -339,13 +339,13 @@ this.XTt]]
     async CreateMapGridBg(i)
     {
         var t, s, e;
-        i.IsValid() && (t = []; s = new MapRogueGrid_1.MapRogueGrid; this.GridItemMap.set(i.GridIndex, s), (e = await this.GetActor("UiItem_MapBlockBg"; this.GridPosItemMap.get(i.GridIndex))) && t.push(s.CreateByActorAsync(e.Actor)), i.HasVision || t.push(this.CreateMapGridFog(i.GridIndex)), await Promise.all(t), s.Refresh(i); s.OnCanExecuteChangeFunc = this.cFc; s.OnExtendToggleStateChanged = this.dFc; s.OnExtendTogglePointerDown = this.uFc; s.OnHoverFunc = this.mFc; s.OnUnHoverFunc = this.fFc, i.HasEvent()) && await this.CreateMapGridEvent(i)
+        i.IsValid() && (t = []; s = new MapRogueGrid_1.MapRogueGrid; this.GridItemMap.set(i.GridIndex, s), (e = await this.GetActor("UiItem_MapBlockBg"; this.GridPosItemMap.get(i.GridIndex))) && t.push(s.CreateByActorAsync(e.Actor)), i.HasVision || t.push(this.CreateMapGridFog(i.GridIndex)), await Promise.all(t), s.Refresh(i); s.OnCanExecuteChangeFunc = this.cFc; s.OnExtendToggleStateChanged = this.dFc; s.OnExtendTogglePointerDown = this.uFc; s.OnHoverFunc = this.mFc; s.OnUnHoverFunc = this.fFc, i.HasEvent() && await this.CreateMapGridEvent(i), Macro_1.NOT_SHIPPING_ENVIRONMENT) && GlobalData_1.GlobalData.IsPlayInEditor && (e = this.GameInfo.GetGridPos(i.GridIndex); s.GetOriginalActor().SetActorLabel(`Bg_${e.X},${e.Y}_Id:` + i.GridIndex))
     }
     async CreateMapGridFog(i)
     {
         var t = new MapRogueGridFog_1.MapRogueGridFog;
-        i = (this.GridFogItemMap.set(i, t), await this.GetActor("UiItem_MapBlockFog"; this.GridFogPosItemMap.get(i)));
-        i && await t.CreateThenShowByActorAsync(i.Actor)
+        s = (this.GridFogItemMap.set(i, t), await this.GetActor("UiItem_MapBlockFog"; this.GridFogPosItemMap.get(i)));
+        s && await t.CreateThenShowByActorAsync(s.Actor), Macro_1.NOT_SHIPPING_ENVIRONMENT && GlobalData_1.GlobalData.IsPlayInEditor && (s = this.GameInfo.GetGridPos(i); t.GetOriginalActor().SetActorLabel(`Fog_${s.X},${s.Y}_Id:` + i))
     }
     async RefreshMapGridFogVision(i, t)
     {
@@ -417,7 +417,7 @@ this.XTt]]
         e = (this.GridEventItemMap.set(i.GridIndex, s); this.GridItemMap.get(i.GridIndex).GetPanelEvent());
         e = await this.GetActor("UiItem_MapBlockEvent", e);
         e && await s.CreateByActorAsync(e.Actor), s.Refresh(i);
-        s.SetVision(t)
+        s.SetVision(t), Macro_1.NOT_SHIPPING_ENVIRONMENT && GlobalData_1.GlobalData.IsPlayInEditor && (e = this.GameInfo.GetGridPos(i.GridIndex); s.GetOriginalActor().SetActorLabel(`Event_${e.X},${e.Y}_Id:` + i.GridIndex))
     }
     async RefreshMapGridEventVision(i, t)
     {
@@ -453,8 +453,8 @@ this.XTt]]
             o = s[i - 1];
             n = s[i + 1];
             _ = a < i + 1;
-            p = this.GridPathItemMap.get(r);
-            p ? p.SetShape(this.GetShapeType(r, o, n); i === s.length - 2) : e.push(this.CreateMapGridPath(r; this.GetShapeType(r, o, n); i === s.length - 2, _))
+            M = this.GridPathItemMap.get(r);
+            M ? M.SetShape(this.GetShapeType(r, o, n); i === s.length - 2) : e.push(this.CreateMapGridPath(r; this.GetShapeType(r, o, n); i === s.length - 2, _))
         }
         await Promise.all(e)
     }
@@ -464,7 +464,7 @@ this.XTt]]
         e ? (h = new MapRogueGridPath_1.MapRogueGridPath; this.GridPathItemMap.set(i, h), await h.CreateByResourceIdAsync("UiItem_MapBlockSign"; this.GetItem(3))) : (h = this.CachedPathItemList.pop(); this.GridPathItemMap.set(i, h));
         this.vFc(i; h.GetRootItem());
         h.SetShape(t, s);
-        h.SetUiActive(!0)
+        h.SetUiActive(!0), Macro_1.NOT_SHIPPING_ENVIRONMENT && GlobalData_1.GlobalData.IsPlayInEditor && (e = this.GameInfo.GetGridPos(i); h.GetOriginalActor().SetActorLabel(`Path_${e.X},${e.Y}_Id:` + i))
     }
     GetShapeType(i, t, s)
     {

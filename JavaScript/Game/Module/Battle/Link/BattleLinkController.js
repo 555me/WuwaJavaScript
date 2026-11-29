@@ -48,11 +48,11 @@ class BattleLinkController extends ControllerBase_1.ControllerBase
 {
     static OnInit()
     {
-        return Net_1.Net.Register(27470; this.JAl), Net_1.Net.Register(16547; this.ZAl), !0
+        return Net_1.Net.Register(17795; this.JAl), Net_1.Net.Register(23233; this.ZAl), !0
     }
     static OnClear()
     {
-        return Net_1.Net.UnRegister(27470), Net_1.Net.UnRegister(16547);
+        return Net_1.Net.UnRegister(17795), Net_1.Net.UnRegister(23233);
         this.Nmt(), !0
     }
     static OnPreload()
@@ -235,7 +235,7 @@ this.Zqi]))
     }
     static SetPlayerUltraSkillEnable(e)
     {
-        var t = Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity?.GetComponent(227);
+        var t = Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity?.GetComponent(229);
         t && (e ? t.RemoveTag(-732810197) : t.AddTag(-732810197))
     }
     static ShowLinkButton(e, t)
@@ -282,7 +282,7 @@ this.Zqi]))
     static RequestNewLinkBurst()
     {
         var e, t;
-        void 0 !== this.Zqi && (e = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Entity) && (t = MathUtils_1.MathUtils.LongToBigInt(this.Zqi), CombatMessage_1.CombatNet.Send(28450, e, Protocol_1.Aki.Protocol.kn1.create(), t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 68, "[BattleLink]Link爆发请求", ["msgId", t]); this.SLd ? (ModelManager_1.ModelManager.BattleLinkModel.SetRoleIdList(this.SLd), ModelManager_1.ModelManager.BattleLinkModel.ResetMainBp()) : this.RefreshAliveRoleIdList(); this.TryPlaySplitScreen())
+        void 0 !== this.Zqi && (e = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Entity) && (t = MathUtils_1.MathUtils.LongToBigInt(this.Zqi), CombatMessage_1.CombatNet.Send(28706, e, Protocol_1.Aki.Protocol.kn1.create(), t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 68, "[BattleLink]Link爆发请求", ["msgId", t]); this.SLd ? (ModelManager_1.ModelManager.BattleLinkModel.SetRoleIdList(this.SLd), ModelManager_1.ModelManager.BattleLinkModel.ResetMainBp()) : this.RefreshAliveRoleIdList(); this.TryPlaySplitScreen())
     }
     static async NewLinkBurstTest()
     {

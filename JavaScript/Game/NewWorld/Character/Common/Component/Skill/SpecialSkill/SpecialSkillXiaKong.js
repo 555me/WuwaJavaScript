@@ -167,10 +167,10 @@ class SpecialSkillXiaKong extends SpecialSkillBase_1.SpecialSkillBase
         var t = this.Jh.GetComponent(0);
         this.Wpo = t.GetCreatureDataId();
         this.TSo = this.Jh.GetComponent(46);
-        this.a1c = this.Jh.GetComponent(198);
-        this.Xte = this.Jh.GetComponent(215);
+        this.a1c = this.Jh.GetComponent(201);
+        this.Xte = this.Jh.GetComponent(217);
         this.Wwc = this.Jh.GetComponent(191);
-        this.m1t = this.Jh.GetComponent(212);
+        this.m1t = this.Jh.GetComponent(214);
         this.bx1 = [void 0, void 0, void 0, void 0];
         this.aO1 = ModelManager_1.ModelManager.CreatureModel.GetPlayerId() === t.GetPlayerId();
         this.aO1 && (EventSystem_1.EventSystem.AddWithTarget(this.Jh, EventDefine_1.EEventName.CharUseSkill; this.BJe), EventSystem_1.EventSystem.AddWithTarget(this.Jh, EventDefine_1.EEventName.OnSkillEnd; this.bJe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBeforeChangeRole; this.lF1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBeforeUpdateSceneTeam; this.uF1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole; this.xie));
@@ -209,7 +209,7 @@ class SpecialSkillXiaKong extends SpecialSkillBase_1.SpecialSkillBase
             {
                 var i = this.Jh.GetComponent(0).CustomServerEntityIds[t];
                 e = ModelManager_1.ModelManager.CreatureModel.GetEntity(i);
-                e?.Valid ? (this.ok1.push(e), EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, e.Entity, EventDefine_1.EEventName.OnSkillSimulateMontage; this.hO1)) : (this.dH1.set(i, t); this.ok1.push(void 0))
+                e?.Valid ? (this.ok1.push(e), EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, e.Entity, EventDefine_1.EEventName.OnSkillSimulateMontage; this.hO1)) : (this.dH1.set(i, t); this.ok1.push(void 0), CombatLog_1.CombatLog.Debug("Skill"; this.Jh, "模拟端夏空获取幻影实体失败, 加入等待队列", ["pos", t]))
             }
             0 < this.dH1.size && EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CreateEntity; this.Jpe)
         }
@@ -232,7 +232,7 @@ class SpecialSkillXiaKong extends SpecialSkillBase_1.SpecialSkillBase
                 {
                     var e = PhantomUtil_1.PhantomUtil.GetSummonedEntity(this.Jh, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantCustom, i);
                     if (!e?.Valid) return;
-                    (t = e.Entity?.GetComponent(198)) && (this.bx1[i] = t)
+                    (t = e.Entity?.GetComponent(201)) && (this.bx1[i] = t)
                 }
                 return t ? (t.AddForceTimeScale(this.a1c.CurrentTimeScale, FORCE_TIME_SCALE_LOCK_KEY), t) : void 0
             }

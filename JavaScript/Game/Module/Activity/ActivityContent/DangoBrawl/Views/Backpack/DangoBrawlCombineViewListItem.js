@@ -33,16 +33,16 @@ class DangoBrawlCombineViewListItem extends GridProxyAbstract_1.GridProxyAbstrac
         this.OnCombineClick = void 0;
         this.OnGridClick = void 0;
         this.IsGridSelected = void 0;
-        this.gQS = void 0;
-        this.fQS = void 0;
-        this.CQS = void 0;
-        this.pQS = [];
+        this.plM = void 0;
+        this.vlM = void 0;
+        this.ylM = void 0;
+        this.SlM = [];
         this.$8i = void 0;
         this.$pt = void 0;
-        this.vQS = () =>
+        this.MlM = () =>
         {
             var e = new DangoBrawlCombineViewGrid_1.DangoBrawlCombineViewGrid;
-            return this.yQS(e), e
+            return this.ElM(e), e
         };
         this.afv = () =>
         {
@@ -61,12 +61,12 @@ class DangoBrawlCombineViewListItem extends GridProxyAbstract_1.GridProxyAbstrac
         t = this.GetHorizontalLayout(EItemComponents.ItemLayout);
         i = LguiUtil_1.LguiUtil.CopyItem(e, t.RootUIComp);
         i.SetUIActive(!1);
-        this.fQS = new GenericLayout_1.GenericLayout(t; this.vQS; i.GetOwner());
-        this.CQS = new DangoBrawlCombineViewBtnItem;
-        this.CQS.OnClickOperationCombine = this.afv;
-        this.gQS = new DangoBrawlCombineViewGrid_1.DangoBrawlCombineViewGrid;
-        this.yQS(this.gQS), await Promise.all([this.gQS.CreateThenShowByActorAsync(e.GetOwner());
-this.CQS.CreateThenShowByActorAsync(this.GetItem(EItemComponents.BtnCombine).GetOwner())])
+        this.vlM = new GenericLayout_1.GenericLayout(t; this.MlM; i.GetOwner());
+        this.ylM = new DangoBrawlCombineViewBtnItem;
+        this.ylM.OnClickOperationCombine = this.afv;
+        this.plM = new DangoBrawlCombineViewGrid_1.DangoBrawlCombineViewGrid;
+        this.ElM(this.plM), await Promise.all([this.plM.CreateThenShowByActorAsync(e.GetOwner());
+this.ylM.CreateThenShowByActorAsync(this.GetItem(EItemComponents.BtnCombine).GetOwner())])
     }
     OnStart()
     {
@@ -87,7 +87,7 @@ this.CQS.CreateThenShowByActorAsync(this.GetItem(EItemComponents.BtnCombine).Get
         this.$pt?.Clear();
         this.$pt = void 0
     }
-    yQS(e)
+    ElM(e)
     {
         e.OnGridClick = (e, t) => this.OnGridClick?.(e, t);
         e.IsSelected = e => this.IsGridSelected?.(e) ?? !1
@@ -95,39 +95,39 @@ this.CQS.CreateThenShowByActorAsync(this.GetItem(EItemComponents.BtnCombine).Get
     Refresh(e, t, i)
     {
         var n = (this.$8i = e).RowData;
-        r = this.SQS(n);
-        r.sort((e, t) => DangoBrawlCombineViewListItem.MQS(e) - DangoBrawlCombineViewListItem.MQS(t) || e.ItemId - t.ItemId);
-        this.gQS.RefreshByGridData(this.EQS(n.ResultItemId));
-        this.fQS.RefreshByData(r);
-        this.IQS(Math.max(0, r.length - 1));
-        this.TQS(e.AllowCombine && n.CanCombine, n.IsLock);
+        r = this.IlM(n);
+        r.sort((e, t) => DangoBrawlCombineViewListItem.TlM(e) - DangoBrawlCombineViewListItem.TlM(t) || e.ItemId - t.ItemId);
+        this.plM.RefreshByGridData(this.RlM(n.ResultItemId));
+        this.vlM.RefreshByData(r);
+        this.wlM(Math.max(0, r.length - 1));
+        this.LlM(e.AllowCombine && n.CanCombine, n.IsLock);
         this.$pt?.PlaySequencePurely(DangoBrawlDefine_1.DangoBrawlSeqKey.BackpackCombinBtnStart)
     }
-    TQS(e, t)
+    LlM(e, t)
     {
-        void 0 !== this.CQS && (this.CQS.SetUiActive(e), e) && this.CQS.SetLock(t)
+        void 0 !== this.ylM && (this.ylM.SetUiActive(e), e) && this.ylM.SetLock(t)
     }
     RefreshGridSelection()
     {
-        if (this.gQS?.SetSelected(this.IsGridSelected?.(this.gQS.ItemId) ?? !1), void 0 !== this.fQS)
-            for (const e of this.fQS.GetLayoutItemList()) e.SetSelected(this.IsGridSelected?.(e.ItemId) ?? !1)
+        if (this.plM?.SetSelected(this.IsGridSelected?.(this.plM.ItemId) ?? !1), void 0 !== this.vlM)
+            for (const e of this.vlM.GetLayoutItemList()) e.SetSelected(this.IsGridSelected?.(e.ItemId) ?? !1)
     }
-    IQS(t)
+    wlM(t)
     {
         var e = this.GetItem(EItemComponents.PlusItem);
         i = this.GetHorizontalLayout(EItemComponents.PlusLayout)?.RootUIComp;
         if (void 0 !== e && void 0 !== i)
         {
-            for (; this.pQS.length < t;)
+            for (; this.SlM.length < t;)
             {
                 var n = LguiUtil_1.LguiUtil.CopyItem(e, i);
                 n.SetUIActive(!1);
-                this.pQS.push(n)
+                this.SlM.push(n)
             }
-            for (let e = 0; e < this.pQS.length; e++) this.pQS[e].SetUIActive(e < t)
+            for (let e = 0; e < this.SlM.length; e++) this.SlM[e].SetUIActive(e < t)
         }
     }
-    SQS(t)
+    IlM(t)
     {
         var i = [];
         n = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetDangoBrawlItemComposeById(t.ComposeId)?.NeedItems ?? [];
@@ -137,11 +137,11 @@ this.CQS.CreateThenShowByActorAsync(this.GetItem(EItemComponents.BtnCombine).Get
                 var r = n[e];
                 o = e < t.SourceItems.length ? t.SourceItems[e].Uid : 0;
                 s = e < t.SourceItems.length ? t.SourceItems[e].Source : DangoBrawlDefine_1.EDragSourceKind.Bag;
-                i.push(this.RQS(o, r, s))
+                i.push(this.PlM(o, r, s))
             }
         return i
     }
-    RQS(e, t, i)
+    PlM(e, t, i)
     {
         var n = 0 < e;
         r = n && (i === DangoBrawlDefine_1.EDragSourceKind.Bag || i === DangoBrawlDefine_1.EDragSourceKind.Bench);
@@ -154,7 +154,7 @@ this.CQS.CreateThenShowByActorAsync(this.GetItem(EItemComponents.BtnCombine).Get
             IsShop: n || void 0
         })
     }
-    EQS(e)
+    RlM(e)
     {
         return Object.assign(new DangoBrawlInterface_1.DangoBrawlCombineViewGridData,
         {
@@ -164,7 +164,7 @@ this.CQS.CreateThenShowByActorAsync(this.GetItem(EItemComponents.BtnCombine).Get
             IsShop: void 0
         })
     }
-    static MQS(e)
+    static TlM(e)
     {
         return e.IsExist ? 0 : !0 === e.IsShop ? 1 : 2
     }

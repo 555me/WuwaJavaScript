@@ -41,7 +41,7 @@ class LockCursorHandle extends HudUnitHandleBase_1.HudUnitHandleBase
         this.boi = (t, i) =>
         {
             Info_1.Info.IsInGamepad() && (0 === i ? this.woi = void 0 !== this.Poi : this.xoi = !0);
-            this.Poi && !(ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(227))?.HasTag(-2140742267) && (0 === i ? this.qoi() : this.Goi())
+            this.Poi && !(ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(229))?.HasTag(-2140742267) && (0 === i ? this.qoi() : this.Goi())
         };
         this.Noi = (t, i) =>
         {
@@ -110,13 +110,13 @@ class LockCursorHandle extends HudUnitHandleBase_1.HudUnitHandleBase
             this.MG_ = !0;
             else
             {
-                var i = t.Entity.GetComponent(253)?.VehicleEntity?.GetComponent(35);
+                var i = t.Entity.GetComponent(255)?.VehicleEntity?.GetComponent(35);
                 if (i)
                 {
                     const e = i.GetTargetInfo();
                     if (e.ShowTarget?.Valid) return this.vG_ = e.ShowTarget, void(this.yG_ = e.SocketName)
                 }
-                t.Entity.GetComponent(227)?.HasTag(-2100129479) && (i = PhantomUtil_1.PhantomUtil.GetSummonedEntity(t.Entity, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantVision))?.Valid && (t = i.Entity.CheckGetComponent(36)) && (t = t.GetTargetInfo()).ShowTarget?.Valid && (this.vG_ = t.ShowTarget; this.yG_ = t.SocketName; this.SG_ = i)
+                t.Entity.GetComponent(229)?.HasTag(-2100129479) && (i = PhantomUtil_1.PhantomUtil.GetSummonedEntity(t.Entity, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantVision))?.Valid && (t = i.Entity.CheckGetComponent(36)) && (t = t.GetTargetInfo()).ShowTarget?.Valid && (this.vG_ = t.ShowTarget; this.yG_ = t.SocketName; this.SG_ = i)
             }
         }
     }

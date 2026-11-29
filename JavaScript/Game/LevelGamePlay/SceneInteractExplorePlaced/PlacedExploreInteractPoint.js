@@ -12,9 +12,9 @@ class PlacedExploreInteractPoint extends EntitySceneInteractPointBase_1.EntitySc
     {
         super();
         this.nx = t;
-        this.S1S = 0;
-        this.dAS = new SplineLandingResolver_1.SplineLandingResolver;
-        this.S1S = this.nx.GetInteractTagId() ?? 0
+        this.wcS = 0;
+        this.EKS = new SplineLandingResolver_1.SplineLandingResolver;
+        this.wcS = this.nx.GetInteractTagId() ?? 0
     }
     GetPointStrategyType()
     {
@@ -38,15 +38,19 @@ class PlacedExploreInteractPoint extends EntitySceneInteractPointBase_1.EntitySc
     }
     GetLocation()
     {
-        return this.dAS.GetResolvedLocation() ?? this.nx.GetLocation()
+        return this.EKS.GetResolvedLocation() ?? this.nx.GetLocation()
     }
     BuildLockWeightDebugText(t)
     {
         return this.nx.BuildLockWeightDebugText(this.GetLocation(), t)
     }
-    CheckEntityCondition()
+    CheckPointExploreSkillInteractEntityCondition()
     {
-        return this.nx.CheckEntityCondition(this.GetOwnerActor())
+        return this.nx.CheckExploreSkillInteractEntityCondition()
+    }
+    CheckPointActorValid()
+    {
+        return this.nx.CheckActorValid()
     }
     GetLockWeight(t)
     {
@@ -58,7 +62,7 @@ class PlacedExploreInteractPoint extends EntitySceneInteractPointBase_1.EntitySc
     }
     GetInteractTagId()
     {
-        return this.S1S
+        return this.wcS
     }
     GetEnableRangeId()
     {
@@ -68,21 +72,17 @@ class PlacedExploreInteractPoint extends EntitySceneInteractPointBase_1.EntitySc
     {
         return this.nx.GetDisableRangeId()
     }
-    CheckPointCondition()
-    {
-        return !!this.GetOwnerActor()?.IsValid()
-    }
     GetRaycastDestLocation()
     {
         return this.nx.GetRaycastDestLocation() ?? this.GetLocation()
     }
     ClearResolvedSplineLanding()
     {
-        this.dAS.Clear()
+        this.EKS.Clear()
     }
     TryResolveSplineLanding(t)
     {
-        this.dAS.TryResolve(this.nx.TryGetLandingSpline(); this.nx.GetLocation(), t; this.nx.GetOwnerActor())
+        this.EKS.TryResolve(this.nx.TryGetLandingSpline(); this.nx.GetLocation(), t; this.nx.GetOwnerActor())
     }
 }
 exports.PlacedExploreInteractPoint = PlacedExploreInteractPoint;

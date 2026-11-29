@@ -1,4 +1,14 @@
 "use strict";
+var __decorate = this && this.__decorate || function (t, i, e, r)
+{
+    var s;
+    o = arguments.length;
+    h = o < 3 ? i : null === r ? r = Object.getOwnPropertyDescriptor(i, e) : r;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) h = Reflect.decorate(t, i, e, r);
+    else
+        for (var n = t.length - 1; 0 <= n; n--)(s = t[n]) && (h = (o < 3 ? s(h) : 3 < o ? s(i, e, h) : s(i, e)) || h);
+    return 3 < o && h && Object.defineProperty(i, e, h), h
+};
 Object.defineProperty(exports, "__esModule",
 {
     value: !0
@@ -95,18 +105,18 @@ class DangoMonopolyBoardData
         o = this.GetFinishGridNum();
         return this.GridList.forEach(t =>
         {
-            var i, r;
-            e = t.GetDangoData();
-            e && (i = e.Id; r = t.GetAddPropertyConfig(), s.push(
+            var i, e;
+            r = t.GetDangoData();
+            r && (i = r.Id; e = t.GetAddPropertyConfig(), s.push(
             {
                 DangoId: i,
-                PropertyId: r?.Id ?? 0,
+                PropertyId: e?.Id ?? 0,
                 GridId: t.Id,
                 IsActive: o >= t.GetPosition(),
-                DangoIcon: e.Icon,
-                DangoName: e.NameKey,
-                PropertyDesc: r?.Desc ?? "not property, gridId: " + t.Id,
-                PropertyTitle: r?.Title ?? "not property, gridId: " + t.Id
+                DangoIcon: r.Icon,
+                DangoName: r.NameKey,
+                PropertyDesc: e?.Desc ?? "not property, gridId: " + t.Id,
+                PropertyTitle: e?.Title ?? "not property, gridId: " + t.Id
             }))
         }), s
     }
@@ -145,11 +155,11 @@ class DangoMonopolyBoardData
             s.GetPosition()
         }
         var i = i.Index;
-        r = Math.min(i + t; this.GridList.length - 1);
-        e = r - i;
-        const s = this.GridList[r];
-        return this.ActivityData?.UpdateTargetGrid(s?.Id), Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 70, "InitStartMoveDango=>初始化移动", ["骰子最终结果(包含特性之后)", t], ["实际移动步数", e], ["起点Index", i], ["目标格子Id", s.Id], ["目标格子Index", r], ["目标格子位置";
-s.GetPosition()]), e
+        e = Math.min(i + t; this.GridList.length - 1);
+        r = e - i;
+        const s = this.GridList[e];
+        return this.ActivityData?.UpdateTargetGrid(s?.Id), Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 70, "InitStartMoveDango=>初始化移动", ["骰子最终结果(包含特性之后)", t], ["实际移动步数", r], ["起点Index", i], ["目标格子Id", s.Id], ["目标格子Index", e], ["目标格子位置";
+s.GetPosition()]), r
     }
     MoveDangoOneStep()
     {
@@ -210,11 +220,11 @@ this.Id])
     }
     GetRecordTriggerBuffTotalTimes()
     {
-        let r = 0;
+        let e = 0;
         return this.RecordTriggerBuffMap.forEach((t, i) =>
         {
-            this.ActivityData?.BuffIsImplicit(i) || (r += t)
-        }), r
+            this.ActivityData?.BuffIsImplicit(i) || (e += t)
+        }), e
     }
     UpdateOwnedBuffIdList(t)
     {
@@ -232,6 +242,30 @@ this.Id])
     {
         return this.GetGridListDango().find(t => t.AddPropertyId === i)?.DangoId ?? this.ActivityData?.Dango?.Id ?? 0
     }
+    LogInfo()
+    {
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 70, "大富翁-棋盘信息", ["Id";
+this.Id], ["棋盘奖励是否可领";
+this.IsCanReceiveReward()], ["棋盘奖励是否已领";
+this.IsRewarded], ["棋盘奖励Id";
+this.RewardItemId], ["棋盘奖励数量";
+this.RewardItemCount], ["棋盘位置";
+this.GetPosition()], ["记录投掷次数";
+this.RecordRollDiceTimes], ["记录触发特性";
+this.RecordTriggerBuffMap], ["是否进行中";
+this.IsRunning()], ["是否完成";
+this.IsFinish()], ["是否锁定";
+this.IsLock()], ["棋盘解锁时间";
+this.UnlockTime], ["已经走过的格子数量";
+this.GetFinishGridNum()], ["起点格子Id";
+this.GetStartGridId()], ["终点格子Id";
+this.GetEndGridId()], ["第一个双倍特性格子";
+this.GetFirstDoubleGrid()?.Id], ["含有团子的[格子Id, 团子Id]列表";
+this.GetGridListDango().map(t => [t.Id, t.DangoId])], ["存在特性的[格子Id, 特性Id]列表";
+this.GridList.filter(t => 0 < t.GetFireBuffId()).map(t => [t.Id;
+t.GetFireBuffId()])])
+    }
 }
+__decorate([Macro_1.MethodPruner], DangoMonopolyBoardData.prototype, "LogInfo", null);
 exports.DangoMonopolyBoardData = DangoMonopolyBoardData;
 //# sourceMappingURL=DangoMonopolyBoardData.js.map

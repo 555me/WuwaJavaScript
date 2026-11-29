@@ -12,7 +12,7 @@ class EditFormationTabItem extends CommonTabItemBase_1.CommonTabItemBase
     constructor(t = !0)
     {
         super();
-        this.Q3M = t;
+        this.tiE = t;
         this.l4e = void 0;
         this.Bke = t =>
         {
@@ -20,15 +20,15 @@ class EditFormationTabItem extends CommonTabItemBase_1.CommonTabItemBase
         };
         this.RefreshTransition = () =>
         {
-            var t = this.GetUiExtendToggleSpriteTransition(this.X3M(3));
+            var t = this.GetUiExtendToggleSpriteTransition(this.iiE(3));
             t && t.SetAllStateSprite(this.GetSprite(0).GetSprite())
         }
     }
     OnRegisterComponent()
     {
         this.ComponentRegisterInfos = [[0, UE.UISprite], [1, UE.UIExtendToggle]];
-        this.Q3M && this.ComponentRegisterInfos.push([2, UE.UIItem]);
-        this.ComponentRegisterInfos.push([this.X3M(3), UE.UIExtendToggleSpriteTransition], [this.X3M(4), UE.UIItem]);
+        this.tiE && this.ComponentRegisterInfos.push([2, UE.UIItem]);
+        this.ComponentRegisterInfos.push([this.iiE(3), UE.UIExtendToggleSpriteTransition], [this.iiE(4), UE.UIItem]);
         this.BtnBindInfo = [[1;
 this.Bke]]
     }
@@ -36,7 +36,7 @@ this.Bke]]
     {
         super.OnStart();
         this.GetExtendToggle(1).SetToggleState(0);
-        this.Q3M && this.GetItem(2).SetUIActive(!1)
+        this.tiE && this.GetItem(2).SetUIActive(!1)
     }
     OnBeforeDestroy()
     {
@@ -44,7 +44,7 @@ this.Bke]]
     }
     ShowTeamBattleTips(t = !0)
     {
-        this.GetItem(this.X3M(4)).SetUIActive(t)
+        this.GetItem(this.iiE(4)).SetUIActive(t)
     }
     OnRefresh(t, e, s)
     {
@@ -64,11 +64,11 @@ this.Bke]]
     }
     BindRedDot(t; e = 0)
     {
-        this.Q3M && (this.l4e = t; this.l4e) && RedDotController_1.RedDotController.BindRedDot(t; this.GetItem(2), void 0, e)
+        this.tiE && (this.l4e = t; this.l4e) && RedDotController_1.RedDotController.BindRedDot(t; this.GetItem(2), void 0, e)
     }
-    X3M(t)
+    iiE(t)
     {
-        return !this.Q3M && 2 < t ? t - 1 : t
+        return !this.tiE && 2 < t ? t - 1 : t
     }
     UnBindRedDot()
     {

@@ -1,4 +1,14 @@
 "use strict";
+var __decorate = this && this.__decorate || function (e, t, r, a)
+{
+    var o;
+    i = arguments.length;
+    s = i < 3 ? t : null === a ? a = Object.getOwnPropertyDescriptor(t, r) : a;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) s = Reflect.decorate(e, t, r, a);
+    else
+        for (var n = e.length - 1; 0 <= n; n--)(o = e[n]) && (s = (i < 3 ? o(s) : 3 < i ? o(t, r, s) : o(t, r)) || s);
+    return 3 < i && s && Object.defineProperty(t, r, s), s
+};
 Object.defineProperty(exports, "__esModule",
 {
     value: !0
@@ -91,9 +101,9 @@ class MoraleModel extends ModelBase_1.ModelBase
     }
     q$1()
     {
-        const i = ConfigManager_1.ConfigManager.MoraleConfig.GetAllScoreConfigList();
-        o = this.GetCurrentProgressScore();
-        i.forEach((e, t) =>
+        const o = ConfigManager_1.ConfigManager.MoraleConfig.GetAllScoreConfigList();
+        i = this.GetCurrentProgressScore();
+        o.forEach((e, t) =>
         {
             var r = e.ScoreReward;
             r = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(r)[0] ?? [
@@ -102,23 +112,23 @@ class MoraleModel extends ModelBase_1.ModelBase
                 IncId: 0
             }, 0];
             a = e.NeedScore;
-            t = 0 < t ? i[t - 1].NeedScore : 0;
+            t = 0 < t ? o[t - 1].NeedScore : 0;
             e = {
                 Id: e.Id,
                 IsReceived: !1,
-                IsCanReceived: o >= a,
+                IsCanReceived: i >= a,
                 ItemId: r[0].ItemId,
                 ItemNum: r[1],
                 TargetScore: a,
                 LastTargetScore: t,
-                IsInCurrentStage: o >= t && o < a,
-                StartScore: o
+                IsInCurrentStage: i >= t && i < a,
+                StartScore: i
             };
             this.ProgressRewardList.push(e);
             this.ProgressRewardMap.set(e.Id, e)
         });
         this.ProgressRewardList.sort((e, t) => e.Id - t.Id);
-        this.s_u(o)
+        this.s_u(i)
     }
     TJ1()
     {
@@ -339,18 +349,18 @@ class MoraleModel extends ModelBase_1.ModelBase
         r = e + t;
         a = ConfigManager_1.ConfigManager.MoraleConfig?.GetRoleAttrAddConfigByLv(r);
         if (!a) return Log_1.Log.CheckError() && Log_1.Log.Error("Morale", 70, "通过士气等级得到属性成长配置-未找到", ["士气等级", e], ["临时士气等级", t], ["总士气等级", r]), [];
-        const i = ConfigManager_1.ConfigManager.MoraleConfig.GetAllAttrAddIdList();
+        const o = ConfigManager_1.ConfigManager.MoraleConfig.GetAllAttrAddIdList();
         e = [a.LifeMaxRatio, a.AtkRatio, a.DefRatio];
-        const o = [];
+        const i = [];
         return e.forEach((e, t) =>
         {
-            e <= 1e4 || (t = i[t]; t = ConfigManager_1.ConfigManager.PropertyIndexConfig.GetPropertyIndexInfo(t), o.push(
+            e <= 1e4 || (t = o[t]; t = ConfigManager_1.ConfigManager.PropertyIndexConfig.GetPropertyIndexInfo(t), i.push(
             {
                 IconPath: t?.Icon ?? "",
                 NameKey: t?.Name ?? "",
                 Value: `+${(e-1e4)/100}%`
             }))
-        }), o
+        }), i
     }
     GetStageBuffDataByLv(t)
     {
@@ -378,7 +388,7 @@ class MoraleModel extends ModelBase_1.ModelBase
     }
     GetBattleIsShowBuff()
     {
-        return !!(FormationDataController_1.FormationDataController.GetPlayerEntity(ModelManager_1.ModelManager.CreatureModel.GetPlayerId())?.GetComponent(221))?.HasBuff(this.GamePlayFinishTeamBuffId)
+        return !!(FormationDataController_1.FormationDataController.GetPlayerEntity(ModelManager_1.ModelManager.CreatureModel.GetPlayerId())?.GetComponent(223))?.HasBuff(this.GamePlayFinishTeamBuffId)
     }
     CheckSumLevelChanged(e, t)
     {
@@ -511,16 +521,16 @@ this.CacheAreaBuffIdList]); this.CacheAreaBuffIdList.forEach(e =>
     {
         if (this.ExploreBoxEntityIds && !(this.ExploreBoxEntityIds.length < 2))
         {
-            const i = MapDefine_1.BIG_WORLD_MAP_ID;
-            o = ModelManager_1.ModelManager.WorldMapModel.GetPlayerPosition();
+            const o = MapDefine_1.BIG_WORLD_MAP_ID;
+            i = ModelManager_1.ModelManager.WorldMapModel.GetPlayerPosition();
             let r = Number.MAX_VALUE;
             a = 0;
             var e;
-            o.DivisionEqual(1e3);
+            i.DivisionEqual(1e3);
             this.ExploreBoxEntityIds.forEach((e, t) =>
             {
-                e = ModelManager_1.ModelManager.WorldMapModel.GetEntityPosition(e, i), e.DivisionEqual(1e3 * MapDefine_1.UNIT);
-                e = Vector_1.Vector.DistSquared(o, e);
+                e = ModelManager_1.ModelManager.WorldMapModel.GetEntityPosition(e, o), e.DivisionEqual(1e3 * MapDefine_1.UNIT);
+                e = Vector_1.Vector.DistSquared(i, e);
                 e < r && (r = e; a = t)
             }), 0 < a && (e = this.ExploreBoxEntityIds[a]; this.ExploreBoxEntityIds.splice(a, 1); this.ExploreBoxEntityIds.unshift(e)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 70, "距离最近的宝箱", ["EntityId";
 this.ExploreBoxEntityIds[0]])
@@ -553,6 +563,20 @@ this.ExploreBoxEntityIds[0]])
     {
         return this.AreaDataList.find(e => e.HighDifficultyFlagSomeUnActive())
     }
+    LogInfo()
+    {
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Morale", 70, "插旗模块信息", ["初始化";
+this.IsInitData], ["当前城区进度";
+this.GetCurrentProgressScore()], ["城区总进度";
+this.GetProgressTotalScore()], ["可领取进度宝箱";
+this.ProgressRewardList.filter(e => e.IsCanReceived).map(e => e.Id)], ["士气等级", ModelManager_1.ModelManager.MoraleBattleModel?.GetMoraleLevel()], ["临时士气等级", ModelManager_1.ModelManager.MoraleBattleModel?.GetTempMoraleLevel()], ["不屈士气等级", ModelManager_1.ModelManager.MoraleBattleModel?.GetMoraleIndomitableLevel()], ["士气经验-道具48";
+this.GetMoraleLvExp()], ["不屈士气经验-道具47";
+this.GetUnbreakableLvExp()], ["缓存区域BuffId列表";
+this.CacheAreaBuffIdList], ["区域Buff激活列表";
+this.ActiveAreaBuffSet], ["提示过的区域BuffId列表";
+this.TipsAreaBuffSet])
+    }
 }
+__decorate([Macro_1.MethodPruner], MoraleModel.prototype, "LogInfo", null);
 exports.MoraleModel = MoraleModel;
 //# sourceMappingURL=MoraleModel.js.map

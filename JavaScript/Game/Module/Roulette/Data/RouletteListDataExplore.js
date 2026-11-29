@@ -42,7 +42,7 @@ class RouletteListDataExplore extends RouletteListDataBase_1.RouletteListDataBas
         this._B_ = (e, t) =>
         {
             var i, r;
-            this.xGm?.Entity?.GetComponent(215) && (i = this.BGm, (r = this.kGm)[i.indexOf(e)] = t; this.L5_(i, r))
+            this.xGm?.Entity?.GetComponent(217) && (i = this.BGm, (r = this.kGm)[i.indexOf(e)] = t; this.L5_(i, r))
         }
     }
     SetExtraItemIdProxy(e)
@@ -157,7 +157,7 @@ class RouletteListDataExplore extends RouletteListDataBase_1.RouletteListDataBas
     }
     FGm(e)
     {
-        var t = e?.Entity?.GetComponent(215);
+        var t = e?.Entity?.GetComponent(217);
         i = (this.StopListenRelatedTags(); this.BGm);
         r = this.kGm;
         for (let e = 0; e < i.length; e++)
@@ -173,7 +173,7 @@ class RouletteListDataExplore extends RouletteListDataBase_1.RouletteListDataBas
         var e = this.xGm;
         if (e)
         {
-            var t = e.Entity?.GetComponent(215);
+            var t = e.Entity?.GetComponent(217);
             if (t)
                 for (const i of this.BGm) t.RemoveTagAddOrRemoveListener(i; this._B_);
             this.xGm = void 0

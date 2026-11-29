@@ -74,11 +74,11 @@ class InstanceDungeonEntranceController extends UiControllerBase_1.UiControllerB
     }
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(18211, InstanceDungeonEntranceController.mhi), Net_1.Net.Register(24015, InstanceDungeonEntranceController.dhi), Net_1.Net.Register(23326, InstanceDungeonEntranceController.Chi), Net_1.Net.Register(25195, InstanceDungeonEntranceController.MatchTeamNotify), Net_1.Net.Register(20424, InstanceDungeonEntranceController.ghi), Net_1.Net.Register(19812, InstanceDungeonEntranceController.MatchTeamStateNotify), Net_1.Net.Register(29850, InstanceDungeonEntranceController.fhi), Net_1.Net.Register(24116, InstanceDungeonEntranceController.phi), Net_1.Net.Register(17363, InstanceDungeonEntranceController.vhi), Net_1.Net.Register(21476, InstanceDungeonEntranceController.Mhi), Net_1.Net.Register(23456, InstanceDungeonEntranceController.Ehi), Net_1.Net.Register(15636, InstanceDungeonEntranceController.Shi), Net_1.Net.Register(25612, InstanceDungeonEntranceController.yhi), Net_1.Net.Register(21939, InstanceDungeonEntranceController.Ihi), Net_1.Net.Register(24663, InstanceDungeonEntranceController.Thi), Net_1.Net.Register(23110, InstanceDungeonEntranceController.Lhi), Net_1.Net.Register(18579, InstanceDungeonEntranceController.Dhi), Net_1.Net.Register(24254, InstanceDungeonEntranceController.Rhi), Net_1.Net.Register(15606, InstanceDungeonEntranceController.NMl)
+        Net_1.Net.Register(28232, InstanceDungeonEntranceController.mhi), Net_1.Net.Register(23797, InstanceDungeonEntranceController.dhi), Net_1.Net.Register(25954, InstanceDungeonEntranceController.Chi), Net_1.Net.Register(28891, InstanceDungeonEntranceController.MatchTeamNotify), Net_1.Net.Register(15710, InstanceDungeonEntranceController.ghi), Net_1.Net.Register(20981, InstanceDungeonEntranceController.MatchTeamStateNotify), Net_1.Net.Register(24709, InstanceDungeonEntranceController.fhi), Net_1.Net.Register(25188, InstanceDungeonEntranceController.phi), Net_1.Net.Register(22176, InstanceDungeonEntranceController.vhi), Net_1.Net.Register(15526, InstanceDungeonEntranceController.Mhi), Net_1.Net.Register(19023, InstanceDungeonEntranceController.Ehi), Net_1.Net.Register(25370, InstanceDungeonEntranceController.Shi), Net_1.Net.Register(22336, InstanceDungeonEntranceController.yhi), Net_1.Net.Register(26493, InstanceDungeonEntranceController.Ihi), Net_1.Net.Register(20374, InstanceDungeonEntranceController.Thi), Net_1.Net.Register(16871, InstanceDungeonEntranceController.Lhi), Net_1.Net.Register(22745, InstanceDungeonEntranceController.Dhi), Net_1.Net.Register(17012, InstanceDungeonEntranceController.Rhi), Net_1.Net.Register(28606, InstanceDungeonEntranceController.NMl)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(18211), Net_1.Net.UnRegister(24015), Net_1.Net.UnRegister(23326), Net_1.Net.UnRegister(25195), Net_1.Net.UnRegister(20424), Net_1.Net.UnRegister(19812), Net_1.Net.UnRegister(29850), Net_1.Net.UnRegister(24116), Net_1.Net.UnRegister(17363), Net_1.Net.UnRegister(21476), Net_1.Net.UnRegister(23456), Net_1.Net.UnRegister(15636), Net_1.Net.UnRegister(25612), Net_1.Net.UnRegister(21939), Net_1.Net.UnRegister(24663), Net_1.Net.UnRegister(23110), Net_1.Net.UnRegister(18579), Net_1.Net.UnRegister(15606)
+        Net_1.Net.UnRegister(28232), Net_1.Net.UnRegister(23797), Net_1.Net.UnRegister(25954), Net_1.Net.UnRegister(28891), Net_1.Net.UnRegister(15710), Net_1.Net.UnRegister(20981), Net_1.Net.UnRegister(24709), Net_1.Net.UnRegister(25188), Net_1.Net.UnRegister(22176), Net_1.Net.UnRegister(15526), Net_1.Net.UnRegister(19023), Net_1.Net.UnRegister(25370), Net_1.Net.UnRegister(22336), Net_1.Net.UnRegister(26493), Net_1.Net.UnRegister(20374), Net_1.Net.UnRegister(16871), Net_1.Net.UnRegister(22745), Net_1.Net.UnRegister(28606)
     }
     static K9a()
     {
@@ -154,8 +154,8 @@ class InstanceDungeonEntranceController extends UiControllerBase_1.UiControllerB
     static async LeaveInstanceDungeonRequest(e = 0)
     {
         var n = Protocol_1.Aki.Protocol.Hos.create();
-        e = (n.XVn = e, await Net_1.Net.CallAsync(21028, n));
-        return !(!e || (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20271), 1) : ModelManager_1.ModelManager.InstanceDungeonModel.LastEnterRoleList = void 0))
+        e = (n.XVn = e, await Net_1.Net.CallAsync(28048, n));
+        return !(!e || (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22285), 1) : ModelManager_1.ModelManager.InstanceDungeonModel.LastEnterRoleList = void 0))
     }
     static async RestartInstanceDungeon()
     {
@@ -164,9 +164,9 @@ class InstanceDungeonEntranceController extends UiControllerBase_1.UiControllerB
     static async InstEntranceDetailRequest(e)
     {
         var n = new Protocol_1.Aki.Protocol.Vos;
-        e = (n.L9n = e, await Net_1.Net.CallAsync(19282, n));
+        e = (n.L9n = e, await Net_1.Net.CallAsync(21268, n));
         if (!e) return !1;
-        if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("InstanceDungeon", 5, "协议接收", ["协议id", "10209" + Protocol_1.Aki.Protocol.$os.name]), e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) return ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 26537), !1;
+        if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("InstanceDungeon", 5, "协议接收", ["协议id", "10209" + Protocol_1.Aki.Protocol.$os.name]), e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) return ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25046), !1;
         ModelManager_1.ModelManager.InstanceDungeonEntranceModel.EntranceInstanceIdList.length = 0, ModelManager_1.ModelManager.InstanceDungeonEntranceModel.ClearDungeonArchiveInfo();
         for (const o of e.pws) ModelManager_1.ModelManager.InstanceDungeonEntranceModel.EntranceInstanceIdList.push(o.r6n), ModelManager_1.ModelManager.InstanceDungeonEntranceModel.SetInstanceResetTime(o.r6n, o.ZLs), ModelManager_1.ModelManager.InstanceDungeonEntranceModel.SetDungeonArchiveInfo(o.r6n, o.tUc);
         return ModelManager_1.ModelManager.InstanceDungeonEntranceModel.EntranceEndTime = e.gPs, !0
@@ -174,38 +174,38 @@ class InstanceDungeonEntranceController extends UiControllerBase_1.UiControllerB
     static async MatchChangeRoleRequest(e)
     {
         var n = new Protocol_1.Aki.Protocol.Bas;
-        e = (n.Q6n = e; n.Tzs = TowerDefenceController_1.TowerDefenseController.BuildPhantomIdListByOwnRoleCfgIdList(e); n.ajC = e.map(e => ModelManager_1.ModelManager.RoleModel.GetRoleCurrentBranchId(e)); n.vPc = new Protocol_1.Aki.Protocol.lqc; n.vPc.SPc = ModelManager_1.ModelManager.DangoAbyssModel.GetMatchDangoRoleOwnData(ModelManager_1.ModelManager.PlayerInfoModel.GetId(), e), await Net_1.Net.CallAsync(21491, n));
-        return !!e && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("InstanceDungeon", 5, "协议接收", ["协议id", "10061" + Protocol_1.Aki.Protocol.qas.name]); e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs || (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21111), !1))
+        e = (n.Q6n = e; n.Tzs = TowerDefenceController_1.TowerDefenseController.BuildPhantomIdListByOwnRoleCfgIdList(e); n.ajC = e.map(e => ModelManager_1.ModelManager.RoleModel.GetRoleCurrentBranchId(e)); n.vPc = new Protocol_1.Aki.Protocol.lqc; n.vPc.SPc = ModelManager_1.ModelManager.DangoAbyssModel.GetMatchDangoRoleOwnData(ModelManager_1.ModelManager.PlayerInfoModel.GetId(), e), await Net_1.Net.CallAsync(27819, n));
+        return !!e && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("InstanceDungeon", 5, "协议接收", ["协议id", "10061" + Protocol_1.Aki.Protocol.qas.name]); e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs || (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24141), !1))
     }
     static async MatchChangeReadyRequest(e)
     {
         var n = new Protocol_1.Aki.Protocol.Oas;
-        n = (n.D9n = e, await Net_1.Net.CallAsync(26852, n));
-        return !!n && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("InstanceDungeon", 5, "协议接收", ["协议id", "10064" + Protocol_1.Aki.Protocol.kas.name]), n.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(n.Q4n, 20725), !1) : (n = ModelManager_1.ModelManager.PlayerInfoModel.GetId(), ModelManager_1.ModelManager.InstanceDungeonModel.SetPrewarPlayerReadyState(n, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PrewarReadyChanged, n, e), !0))
+        n = (n.D9n = e, await Net_1.Net.CallAsync(15187, n));
+        return !!n && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("InstanceDungeon", 5, "协议接收", ["协议id", "10064" + Protocol_1.Aki.Protocol.kas.name]), n.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(n.Q4n, 15341), !1) : (n = ModelManager_1.ModelManager.PlayerInfoModel.GetId(), ModelManager_1.ModelManager.InstanceDungeonModel.SetPrewarPlayerReadyState(n, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PrewarReadyChanged, n, e), !0))
     }
     static async LeaveMatchTeamRequest()
     {
         var e = new Protocol_1.Aki.Protocol.Fas;
-        e = await Net_1.Net.CallAsync(27683, e);
-        return !!e && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("InstanceDungeon", 5, "协议接收", ["协议id", "10066" + Protocol_1.Aki.Protocol.Vas.name]), e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18375), !1) : (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnLeaveTeam), !0))
+        e = await Net_1.Net.CallAsync(23480, e);
+        return !!e && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("InstanceDungeon", 5, "协议接收", ["协议id", "10066" + Protocol_1.Aki.Protocol.Vas.name]), e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18300), !1) : (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnLeaveTeam), !0))
     }
     static async KickMatchTeamPlayerRequest(e)
     {
         var n = new Protocol_1.Aki.Protocol.Was;
-        e = (n.W5n = e, await Net_1.Net.CallAsync(24963, n));
-        return !!e && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("InstanceDungeon", 5, "协议接收", ["协议id", "10071" + Protocol_1.Aki.Protocol.Kas.name]); e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs || (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21595), !1))
+        e = (n.W5n = e, await Net_1.Net.CallAsync(22595, n));
+        return !!e && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("InstanceDungeon", 5, "协议接收", ["协议id", "10071" + Protocol_1.Aki.Protocol.Kas.name]); e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs || (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25493), !1))
     }
     static async SetMatchTeamMatchFlagRequest(e)
     {
         var n = new Protocol_1.Aki.Protocol.Qas;
-        e = (n.u6n = e, await Net_1.Net.CallAsync(22339, n));
-        return !!e && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("InstanceDungeon", 5, "协议接收", ["协议id", "10075" + Protocol_1.Aki.Protocol.Xas.name]); e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs || (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19772), !1))
+        e = (n.u6n = e, await Net_1.Net.CallAsync(15851, n));
+        return !!e && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("InstanceDungeon", 5, "协议接收", ["协议id", "10075" + Protocol_1.Aki.Protocol.Xas.name]); e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs || (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22359), !1))
     }
     static async EnterMatchInstRequest()
     {
         var e = new Protocol_1.Aki.Protocol.Jas;
-        e = await Net_1.Net.CallAsync(23840, e);
-        return !!e && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("InstanceDungeon", 5, "协议接收", ["协议id", "10073" + Protocol_1.Aki.Protocol.zas.name]), e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 15610, void 0, !0, ModelManager_1.ModelManager.InstanceDungeonEntranceModel.IsNeedErrorCodeForEnterInstance), !1) : (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnLeaveTeam), !0))
+        e = await Net_1.Net.CallAsync(23906, e);
+        return !!e && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("InstanceDungeon", 5, "协议接收", ["协议id", "10073" + Protocol_1.Aki.Protocol.zas.name]), e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24150, void 0, !0, ModelManager_1.ModelManager.InstanceDungeonEntranceModel.IsNeedErrorCodeForEnterInstance), !1) : (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnLeaveTeam), !0))
     }
     static CheckInstanceShieldView(e)
     {
@@ -224,9 +224,9 @@ class InstanceDungeonEntranceController extends UiControllerBase_1.UiControllerB
     }
     static async oYa(e; n = !1; o = !0)
     {
-        return ControllerHolder_1.ControllerHolder.KuroSdkController.CheckPrivilege(1) ? ControllerHolder_1.ControllerHolder.KuroSdkController.CheckPrivilege(3) ? 1 === await ControllerHolder_1.ControllerHolder.KuroSdkController.GetCommunicationRestrictedAsync(ModelManager_1.ModelManager.PlayerInfoModel.GetThirdPartyAccountId()) ? (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("CommunicationRectricted")); this.O3a(2), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Chat", 28, "PrivateChatRequest 通信受限"), !1) : ModelManager_1.ModelManager.GameModeModel.IsMulti || OnlineController_1.OnlineController.CheckPlatformCanopen() ? o && !ModelManager_1.ModelManager.SubPackageDownLoadModel.CheckOnlineHaveSubPackage() ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("MultiPlayerTeam", 5, "StartMatchRequest资源未下载"), !1) : ((o = new Protocol_1.Aki.Protocol.Eas).r6n = e; o.A9n = ModelManager_1.ModelManager.InstanceDungeonEntranceModel.EntranceId; o.U9n = n, ModelManager_1.ModelManager.InstanceDungeonEntranceModel.SetMatchingId(e), Net_1.Net.Call(23965, o; e =>
+        return ControllerHolder_1.ControllerHolder.KuroSdkController.CheckPrivilege(1) ? ControllerHolder_1.ControllerHolder.KuroSdkController.CheckPrivilege(3) ? 1 === await ControllerHolder_1.ControllerHolder.KuroSdkController.GetCommunicationRestrictedAsync(ModelManager_1.ModelManager.PlayerInfoModel.GetThirdPartyAccountId()) ? (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("CommunicationRectricted")); this.O3a(2), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Chat", 28, "PrivateChatRequest 通信受限"), !1) : ModelManager_1.ModelManager.GameModeModel.IsMulti || OnlineController_1.OnlineController.CheckPlatformCanopen() ? o && !ModelManager_1.ModelManager.SubPackageDownLoadModel.CheckOnlineHaveSubPackage() ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("MultiPlayerTeam", 5, "StartMatchRequest资源未下载"), !1) : ((o = new Protocol_1.Aki.Protocol.Eas).r6n = e; o.A9n = ModelManager_1.ModelManager.InstanceDungeonEntranceModel.EntranceId; o.U9n = n, ModelManager_1.ModelManager.InstanceDungeonEntranceModel.SetMatchingId(e), Net_1.Net.Call(23309, o; e =>
         {
-            e && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("InstanceDungeon", 5, "协议接收", ["协议id", "10051" + Protocol_1.Aki.Protocol.yas.name]), e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24408) : (ModelManager_1.ModelManager.InstanceDungeonEntranceModel.SetMatchingState(1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMatchingBegin)))
+            e && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("InstanceDungeon", 5, "协议接收", ["协议id", "10051" + Protocol_1.Aki.Protocol.yas.name]), e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18729) : (ModelManager_1.ModelManager.InstanceDungeonEntranceModel.SetMatchingState(1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMatchingBegin)))
         }), !0) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("MultiPlayerTeam", 5, "AgreeJoinResultRequest未通过PS5平台会员检测"), !1) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("MultiPlayerTeam", 28, "通信受限，拒绝申请"); this.O3a(3), !1) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("MultiPlayerTeam", 28, "多人在线权限不足，拒绝申请"); this.O3a(1), !1)
     }
     static StartMatchRequest(e; n = !1; o = !0)
@@ -236,17 +236,17 @@ class InstanceDungeonEntranceController extends UiControllerBase_1.UiControllerB
     static CancelMatchRequest()
     {
         var e = new Protocol_1.Aki.Protocol.Tas;
-        Net_1.Net.Call(15153, e; e =>
+        Net_1.Net.Call(22171, e; e =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("InstanceDungeon", 5, "协议接收", ["协议id", "10053" + Protocol_1.Aki.Protocol.Las.name]), e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 17155) : (ModelManager_1.ModelManager.InstanceDungeonEntranceModel.SetMatchingState(0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMatchingChange))
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("InstanceDungeon", 5, "协议接收", ["协议id", "10053" + Protocol_1.Aki.Protocol.Las.name]), e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25678) : (ModelManager_1.ModelManager.InstanceDungeonEntranceModel.SetMatchingState(0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMatchingChange))
         }), ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("CancelMatch", MultiTextLang_1.configMultiTextLang.GetLocalTextNew(ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(ModelManager_1.ModelManager.InstanceDungeonEntranceModel.GetMatchingId()).MapName)), ModelManager_1.ModelManager.InstanceDungeonEntranceModel.SetMatchingId(0)
     }
     static MatchConfirmRequest(n)
     {
         var e = new Protocol_1.Aki.Protocol.Pas;
-        e.R9n = n, Net_1.Net.Call(17484, e; e =>
+        e.R9n = n, Net_1.Net.Call(16354, e; e =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("InstanceDungeon", 5, "协议接收", ["协议id", "10059" + Protocol_1.Aki.Protocol.Uas.name]), e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 15699), ModelManager_1.ModelManager.InstanceDungeonEntranceModel.SetMatchingState(0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMatchingChange)) : (ModelManager_1.ModelManager.InstanceDungeonModel.SetMatchingPlayerConfirmState(ModelManager_1.ModelManager.CreatureModel.GetPlayerId(), !0), n ? ModelManager_1.ModelManager.InstanceDungeonEntranceModel.SetMatchingState(3) : (ModelManager_1.ModelManager.InstanceDungeonEntranceModel.SetMatchingState(0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMatchingChange)))
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("InstanceDungeon", 5, "协议接收", ["协议id", "10059" + Protocol_1.Aki.Protocol.Uas.name]), e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16800), ModelManager_1.ModelManager.InstanceDungeonEntranceModel.SetMatchingState(0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMatchingChange)) : (ModelManager_1.ModelManager.InstanceDungeonModel.SetMatchingPlayerConfirmState(ModelManager_1.ModelManager.CreatureModel.GetPlayerId(), !0), n ? ModelManager_1.ModelManager.InstanceDungeonEntranceModel.SetMatchingState(3) : (ModelManager_1.ModelManager.InstanceDungeonEntranceModel.SetMatchingState(0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMatchingChange)))
         })
     }
     static TeamChallengeRequest(e, n)
@@ -254,9 +254,9 @@ class InstanceDungeonEntranceController extends UiControllerBase_1.UiControllerB
         var o = new Protocol_1.Aki.Protocol.Zas;
         o.r6n = e;
         o.A9n = ModelManager_1.ModelManager.InstanceDungeonEntranceModel.EntranceId;
-        o.U9n = n, Net_1.Net.Call(16714, o; e =>
+        o.U9n = n, Net_1.Net.Call(27920, o; e =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("InstanceDungeon", 5, "协议接收", ["协议id", "10080" + Protocol_1.Aki.Protocol.ehs.name]), e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21288)
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("InstanceDungeon", 5, "协议接收", ["协议id", "10080" + Protocol_1.Aki.Protocol.ehs.name]), e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24817)
         })
     }
     static TeamMatchAcceptInviteRequest(e, n)
@@ -264,17 +264,17 @@ class InstanceDungeonEntranceController extends UiControllerBase_1.UiControllerB
         var o = new Protocol_1.Aki.Protocol.ohs;
         o.r6n = ModelManager_1.ModelManager.InstanceDungeonModel.GetInstanceId();
         o.CIa = e ? Protocol_1.Aki.Protocol.GR_.jc_ : n ? Protocol_1.Aki.Protocol.GR_.Proto_ActiveRefuse : Protocol_1.Aki.Protocol.GR_.Proto_TimeOutRefuse;
-        o.qVn = ModelManager_1.ModelManager.OnlineModel.OwnerId, Net_1.Net.Call(22419, o; e =>
+        o.qVn = ModelManager_1.ModelManager.OnlineModel.OwnerId, Net_1.Net.Call(21369, o; e =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("InstanceDungeon", 5, "协议接收", ["协议id", "10085" + Protocol_1.Aki.Protocol.nhs.name]), e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 26064)
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("InstanceDungeon", 5, "协议接收", ["协议id", "10085" + Protocol_1.Aki.Protocol.nhs.name]), e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23466)
         })
     }
     static TeamMatchInviteRequest()
     {
         var e = new Protocol_1.Aki.Protocol.ths;
-        e.r6n = ModelManager_1.ModelManager.InstanceDungeonModel.GetInstanceId(), Net_1.Net.Call(18437, e; e =>
+        e.r6n = ModelManager_1.ModelManager.InstanceDungeonModel.GetInstanceId(), Net_1.Net.Call(24763, e; e =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("InstanceDungeon", 5, "协议接收", ["协议id", "10085" + Protocol_1.Aki.Protocol.ihs.name]), e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 17491)
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("InstanceDungeon", 5, "协议接收", ["协议id", "10085" + Protocol_1.Aki.Protocol.ihs.name]), e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18233)
         })
     }
     static async OpenInstanceDungeonFailView()
@@ -681,7 +681,7 @@ InstanceDungeonEntranceController.OpenEditBattleView = () =>
 {
     const e = ModelManager_1.ModelManager.InstanceDungeonEntranceModel.GetMatchingId();
     var n, o, t;
-    ModelManager_1.ModelManager.LoadingModel.IsLoading ? _a.HandleExitMatch = !0 : (n = ModelManager_1.ModelManager.InstanceDungeonModel.GetMatchTeamInfo()?.P5n; o = ModelManager_1.ModelManager.InstanceDungeonModel.GetMatchTeamInfo()?.g8n, n && o ? (n = Vector_1.Vector.Create(n); o = Rotator_1.Rotator.Create(o), (t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(252)) && t.VehicleEntity?.Valid && t.VehicleEntity.GetComponent(256)?.TryLeaveAtOnce(t.Entity, 1, "InstanceDungeonEntranceController.OpenEditBattleView"), ControllerHolder_1.ControllerHolder.TeleportController.TeleportPlayer(
+    ModelManager_1.ModelManager.LoadingModel.IsLoading ? _a.HandleExitMatch = !0 : (n = ModelManager_1.ModelManager.InstanceDungeonModel.GetMatchTeamInfo()?.P5n; o = ModelManager_1.ModelManager.InstanceDungeonModel.GetMatchTeamInfo()?.g8n, n && o ? (n = Vector_1.Vector.Create(n); o = Rotator_1.Rotator.Create(o), (t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(254)) && t.VehicleEntity?.Valid && t.VehicleEntity.GetComponent(258)?.TryLeaveAtOnce(t.Entity, 1, "InstanceDungeonEntranceController.OpenEditBattleView"), ControllerHolder_1.ControllerHolder.TeleportController.TeleportPlayer(
     {
         ClientReason: "InstanceDungeonEntranceController.OpenEditBattleView",
         TargetPosition: n.ToUeVector(),

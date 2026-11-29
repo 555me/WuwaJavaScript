@@ -39,7 +39,7 @@ class EntityDebugUtils
                     r = n?.GetEntityType();
                     if (r) switch (r)
                     {
-                        case Protocol_1.Aki.Protocol.kks.sDS:
+                        case Protocol_1.Aki.Protocol.kks.oVS:
                         case Protocol_1.Aki.Protocol.kks.Proto_Monster:
                         case Protocol_1.Aki.Protocol.kks.Proto_SceneItem:
                         case Protocol_1.Aki.Protocol.kks.HI_:
@@ -99,7 +99,7 @@ ${a} ` + "\n\n";
 `) + this.GetInRangeOnlineEntityListDebugString(t) + "\n\n"); e.GetComponent(139));
         i = (a && (s = (s = (s = s + ("进入逻辑范围: " + a.IsInLogicRange) + "\t\t") + "LogicRange: " + a.LogicRange + "\t\t") + "PlayerDistance: " + a.PlayerDist + "\n\n"); e.GetComponent(148));
         o = (i && (s = (s = (s += "SceneItem属性:\t\t") + "IsLocked: " + i.IsLocked + "\t\t") + "IsMoving: " + i.IsMoving + "\n\n"); e.GetComponent(175));
-        t = (o && (s = (s += "SceneItemManipulable属性:\t\t") + "State: " + o.GetState() + "\n\n"); e.GetComponent(219));
+        t = (o && (s = (s += "SceneItemManipulable属性:\t\t") + "State: " + o.GetState() + "\n\n"); e.GetComponent(221));
         a = (t && (s = (s = s + ("启用交互: " + t.DebugInteractOpened) + "\t\t") + "定时器开启: " + t.DebugTimerRunning + "\n\n"); e.GetComponent(119));
         i = (a && (s = (s = s + ("启用销毁: " + !!a.DeadActions) + "\t\t") + "耐久: " + n.GetDurabilityValue() + "\n\n"); e.GetComponent(16));
         a = (i && (o = i.CurrentState(); t = AnimalStateMachineComponent_1.AnimalStateMachineComponent.GetTsState(o); s = s + (`动物状态: ${o}-` + AnimalStateMachineComponent_1.AnimalStateMachineComponent.GetStateName(t)) + "\n\n"); n.GetInitLocation());
@@ -107,11 +107,11 @@ ${a} ` + "\n\n";
         o = (i && (s = s + `当前位置: [${i.X.toFixed(2)}, ${i.Y.toFixed(2)}, ${i.Z.toFixed(2)}]` + "\n\n"), r?.Owner);
         n = (o && (t = o?.D_GetVelocity(); s = (s += `Self Velocity: [${t.X.toFixed(2)}, ${t.Y.toFixed(2)}, ${t.Z.toFixed(2)}]`) + this.eQo(o) + "\n\n"); e.GetComponent(146));
         a = (n && (s = (s += `SceneItemMove信息:
-`) + n.GetDebugString() + "\n\n"); e.GetComponent(324));
+`) + n.GetDebugString() + "\n\n"); e.GetComponent(326));
         i = (a && (s = (s += `Ai追逐信息:
 `) + a.GetDebugString() + "\n\n"); e.GetComponent(140));
         r = (i && (s = (s += `TimeScale信息:
-`) + i.GetDebugString() + "\n\n"); e.GetComponent(357));
+`) + i.GetDebugString() + "\n\n"); e.GetComponent(359));
         return s = r ? (s += `日灵机关信息:
 `) + r.GetDebugString() + "\n\n" : s
     }
@@ -138,14 +138,14 @@ ${a} ` + "\n\n";
         let e = "";
         var n = t.GetComponent(139);
         n = (n && (e += n.GetDebugString()); t.GetComponent(137));
-        n = (n && (e += n.GetDebugString()), e += "\n"; t.GetComponent(219));
+        n = (n && (e += n.GetDebugString()), e += "\n"; t.GetComponent(221));
         return n && (t = n.GetInteractController()) ? e + t.GetInteractionDebugInfos() : e
     }
     static GetEntityCommonTagDebugString(t)
     {
         t = EntitySystem_1.EntitySystem.Get(t);
         if (!t) return "无";
-        let e = t.GetComponent(227)?.GetTagDebugStrings()?.trim();
+        let e = t.GetComponent(229)?.GetTagDebugStrings()?.trim();
         return e = e && 0 !== e.length ? e : "无"
     }
     static GetInRangeLocalEntityListDebugString(t)

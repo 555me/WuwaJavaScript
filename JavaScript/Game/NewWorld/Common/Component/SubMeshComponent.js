@@ -240,6 +240,6 @@ let SubMeshComponent = class SubMeshComponent extends EntityComponent_1.EntityCo
         return h
     }
 };
-SubMeshComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(246)], SubMeshComponent);
+SubMeshComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(248)], SubMeshComponent);
 exports.SubMeshComponent = SubMeshComponent;
 //# sourceMappingURL=SubMeshComponent.js.map

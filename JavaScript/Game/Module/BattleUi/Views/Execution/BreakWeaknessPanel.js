@@ -151,7 +151,7 @@ class BreakWeaknessPanel extends UiPanelBase_1.UiPanelBase
     }
     async Initialize(i, t)
     {
-        t ? await this.CreateByActorAsync(t.GetOwner()) : await this.CreateByResourceIdAsync("UiItem_FightSkillDeathBoss", i, !0);
+        t ? await this.CreateByActorAsync(t.GetOwner()) : await this.CreateByResourceIdAsync("UiItem_FightSkillDeathBoss", i);
         this.Lri()
     }
     OnRegisterComponent()
@@ -256,7 +256,7 @@ this.Zav])) : this.Lri()) : this.fat()
     rhv()
     {
         var i = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
-        i?.Valid ? (this.Xte = i.Entity.GetComponent(227); this.tRr = i.Entity.GetComponent(45); this.c$e(); this.Sri(0, !1); this.Jrt(0, !1); this.ehv(0, !1)) : (this.Xte = void 0; this.tRr = void 0; this.Lri())
+        i?.Valid ? (this.Xte = i.Entity.GetComponent(229); this.tRr = i.Entity.GetComponent(45); this.c$e(); this.Sri(0, !1); this.Jrt(0, !1); this.ehv(0, !1)) : (this.Xte = void 0; this.tRr = void 0; this.Lri())
     }
     _o()
     {

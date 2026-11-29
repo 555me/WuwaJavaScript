@@ -17,11 +17,11 @@ class FormationNetHandler
 {
     static RegisterNetEvent()
     {
-        Net_1.Net.Register(20593, FormationNetHandler.aqv)
+        Net_1.Net.Register(21190, FormationNetHandler.aqv)
     }
     static UnregisterNetEvent()
     {
-        Net_1.Net.UnRegister(20593)
+        Net_1.Net.UnRegister(21190)
     }
     static FlushCachedNotify(e)
     {
@@ -54,7 +54,7 @@ class FormationNetHandler
     {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 110, "请求所有编队数据");
         var e = new Protocol_1.Aki.Protocol.Wis;
-        Net_1.Net.Call(20343, e; e =>
+        Net_1.Net.Call(24960, e; e =>
         {})
     }
     static async EditFormationRequest(e)
@@ -62,14 +62,14 @@ class FormationNetHandler
         var o = ModelManager_1.ModelManager.FormationModel;
         e = FormationNetHandler.hqv(e);
         r = FormationNetHandler.BuildUpdateFormationMessage(e);
-        e = (ModelManager_1.ModelManager.SceneTeamModel.RefreshLastTransform(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 110, "更新单机编队", ["formations", e]), await Net_1.Net.CallAsync(23144, r));
+        e = (ModelManager_1.ModelManager.SceneTeamModel.RefreshLastTransform(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 110, "更新单机编队", ["formations", e]), await Net_1.Net.CallAsync(18936, r));
         return FormationNetHandler.lCg(), e?.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrFormationRoleNotActive && (o.IsFormationHasSpecialTrialRole() || o.IsEditingFormationHasSpecialTrialRole()) && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Error_Trial_Role_Expired"), e?.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs
     }
     static async UpdateFormationRequest(e, o, r, t)
     {
         var a = new Protocol_1.Aki.Protocol.M6s;
         e = (a.GVn = e; a.OVn = o; a.C5n = r; a.NVn = t, FormationNetHandler.BuildUpdateFormationMessage([a]));
-        o = (ModelManager_1.ModelManager.SceneTeamModel.RefreshLastTransform(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 110, "更新单机编队", ["formation", a]), await Net_1.Net.CallAsync(23144, e));
+        o = (ModelManager_1.ModelManager.SceneTeamModel.RefreshLastTransform(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 110, "更新单机编队", ["formation", a]), await Net_1.Net.CallAsync(18936, e));
         return o?.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs
     }
     static async UpdateFightRoleRequest()
@@ -91,19 +91,19 @@ class FormationNetHandler
         r = new Protocol_1.Aki.Protocol.$is;
         r.FVn = t;
         r.C5n = a, Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 110, "更新联机编队", ["message", r]), ModelManager_1.ModelManager.SceneTeamModel.RefreshLastTransform();
-        o = await Net_1.Net.CallAsync(24496, r);
+        o = await Net_1.Net.CallAsync(27278, r);
         return o?.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs
     }
     static async RenameFormationRequest(e, o)
     {
         var r = new Protocol_1.Aki.Protocol._Xy;
-        r = (r.GVn = e; r.H8n = o, Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 110, "请求编队改名", ["formationId", e], ["name", o]), await Net_1.Net.CallAsync(26314, r));
+        r = (r.GVn = e; r.H8n = o, Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 110, "请求编队改名", ["formationId", e], ["name", o]), await Net_1.Net.CallAsync(24337, r));
         return r?.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs && ModelManager_1.ModelManager.FormationModel.SetFormationName(e, o), r.Q4n
     }
     static async ReorderFormationRequest(e, o)
     {
-        var r = new Protocol_1.Aki.Protocol.NeS;
-        r = (r.GVn = e; r.CVn = o, Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 110, "请求编队排序", ["formationId", e], ["targetId", o]), await Net_1.Net.CallAsync(27566, r));
+        var r = new Protocol_1.Aki.Protocol.snS;
+        r = (r.GVn = e; r.CVn = o, Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 110, "请求编队排序", ["formationId", e], ["targetId", o]), await Net_1.Net.CallAsync(25931, r));
         r = r?.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs;
         return r && ModelManager_1.ModelManager.FormationModel.ReorderFormation(e, o), r
     }

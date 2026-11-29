@@ -35,7 +35,7 @@ class LevelEventSetActorVisible extends LevelGeneralBase_1.LevelEventBase
                 var a = EntitySystem_1.EntitySystem.Get(e.EntityId);
                 if (a?.Valid)
                     if (t.Targets && 0 !== t.Targets.length)
-                        if (a.GetComponent(224)?.Owner)
+                        if (a.GetComponent(226)?.Owner)
                         {
                             var r = a.GetComponent(182);
                             if (r)

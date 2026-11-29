@@ -21,7 +21,15 @@ class ExploreSkillInteractPointContextBase extends BindingSceneInteractPointCont
     }
     GetInteractType()
     {
-        return this.Config.Option.Type !== IComponent_1.EExploreSkillInteractType.FoxJumpInteractPoint ? 0 : 1
+        switch (this.Config.Option.Type)
+        {
+            case IComponent_1.EExploreSkillInteractType.FoxJumpInteractPoint:
+                return 1;
+            case IComponent_1.EExploreSkillInteractType.FollowShooterInteractPoint:
+                return 2;
+            default:
+                return 0
+        }
     }
     GetCondition()
     {
@@ -35,10 +43,18 @@ class ExploreSkillInteractPointContextBase extends BindingSceneInteractPointCont
     {
         return this.Config.SearchTargetCfg
     }
-    CheckEntityCondition(e)
+    CheckExploreSkillInteractEntityCondition()
     {
-        var t;
-        return !!this.IsValid() && !!this.CheckRoleMatch() && (!(t = this.GetCondition()) || ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckConditionNew(t, e, LevelGeneralContextDefine_1.EntityContext.Create(this.GetEntityHandle()?.Id)))
+        var e, t;
+        return !!this.EntityBindingSlot?.IsValid() && !!(e = this.GetEntityHandle()?.Entity?.CheckGetComponent(1)?.Owner)?.IsValid() && !!this.CheckRoleMatch() && (!(t = this.GetCondition()) || ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckConditionNew(t, e, LevelGeneralContextDefine_1.EntityContext.Create(this.GetEntityHandle()?.Id)))
+    }
+    CheckActorValid()
+    {
+        return this.ActorBindingSlot?.IsValid() ?? !1
+    }
+    CheckContextAndCheckExploreSkillInteractEntityCondition()
+    {
+        return !!this.IsValid() && this.CheckExploreSkillInteractEntityCondition()
     }
     CheckRoleMatch()
     {

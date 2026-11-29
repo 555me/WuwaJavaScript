@@ -3,9 +3,10 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-exports.AdjacentBuffStackToEffect = exports.BuffMapper = exports.ModifyTeamMemberBuff = exports.RemoveBuffByFilter = exports.ModifySlotSpecialEnergy = exports.ModifyFuLuoLuoSpecialEnergy = exports.ChangeBuffStackCount = exports.StartBattleQte = exports.InvokePeriod = exports.ConvertBuffToAnother = exports.PeriodAddBuffToAdjacentEntity = exports.QteExecution = exports.ExecuteAddBulletByTagStackCount = exports.ExecuteAddBulletByStackCount = exports.ExecuteAddBuffByStackCount = exports.ExecuteBulletOrBuff = exports.PhantomAssistExecution = exports.AddBuffToAdjacentRoleExecution = exports.ExtendBuffDurationExecution = exports.CdReduceExecution = exports.DamageExecution = exports.AddEnergyExecution = exports.ModifyFormationAttributeExecution = exports.ReviveExecution = exports.InitExecution = exports.PeriodExecution = exports.BuffExecution = void 0;
+exports.AdjacentBuffStackToEffect = exports.BuffMapper = exports.ModifyTeamMemberBuff = exports.RemoveBuffByFilter = exports.ModifySlotSpecialEnergy = exports.ModifyFuLuoLuoSpecialEnergy = exports.ChangeBuffStackCount = exports.StartBattleQte = exports.InvokePeriod = exports.ConvertBuffToAnother = exports.PeriodAddBuffToAdjacentEntity = exports.QteExecution = exports.ExecuteAddBulletByTagStackCount = exports.ExecuteAddBulletByStackCount = exports.ExecuteAddBuffByStackCount = exports.ExecuteBulletOrBuff = exports.PhantomAssistExecution = exports.AddBuffToAdjacentRoleExecution = exports.ConvertBuffByGroupExecution = exports.ExtendBuffDurationExecution = exports.CdReduceExecution = exports.DamageExecution = exports.AddEnergyExecution = exports.ModifyFormationAttributeExecution = exports.ReviveExecution = exports.InitExecution = exports.PeriodExecution = exports.BuffExecution = void 0;
 const Log_1 = require("../../../../../../../Core/Common/Log");
 Time_1 = require("../../../../../../../Core/Common/Time");
+TransBuffGroupByGroupId_1 = require("../../../../../../../Core/Define/ConfigQuery/TransBuffGroupByGroupId");
 Protocol_1 = require("../../../../../../../Core/Define/Net/Protocol");
 RegisterComponent_1 = require("../../../../../../../Core/Entity/RegisterComponent");
 GameplayTagUtils_1 = require("../../../../../../../Core/Utils/GameplayTagUtils");
@@ -93,7 +94,10 @@ class BuffExecution extends ExtraEffectBase_1.BuffEffectBase
     {
         var t;
         e = this.ExactOwnerEntity;
-        e ? ((t = Protocol_1.Aki.Protocol.Vzd.create()).cVn = this.Buff.Handle; t.c5n = this.Index, CombatMessage_1.CombatNet.Send(18599, e, t)) : CombatLog_1.CombatLog.Warn("Buff", void 0, "[Buff]EffectExecutePush失败", ["buffId";
+        e ? (CombatLog_1.CombatLog.Debug("Buff", void 0, "[Buff]EffectExecutePush", ["buffId";
+this.BuffId], ["handle";
+this.Buff.Handle], ["index";
+this.Index]), (t = Protocol_1.Aki.Protocol.Vzd.create()).cVn = this.Buff.Handle; t.c5n = this.Index, CombatMessage_1.CombatNet.Send(22857, e, t)) : CombatLog_1.CombatLog.Warn("Buff", void 0, "[Buff]EffectExecutePush失败", ["buffId";
 this.BuffId])
     }
     PostExecuted()
@@ -135,7 +139,7 @@ class ReviveExecution extends PeriodExecution
     {
         var t = this.OwnerBuffComponent?.GetEntity();
         e = t?.GetComponent(0).GetPlayerId() ?? 0;
-        2 !== ModelManager_1.ModelManager.SceneTeamModel.GetCurrentGroupLivingState(e) && (t?.CheckGetComponent(213))?.ExecuteRevive()
+        2 !== ModelManager_1.ModelManager.SceneTeamModel.GetCurrentGroupLivingState(e) && (t?.CheckGetComponent(215))?.ExecuteRevive()
     }
 }
 exports.ReviveExecution = ReviveExecution;
@@ -180,7 +184,7 @@ class AddEnergyExecution extends PeriodExecution
         if (t)
         {
             const h = t.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_EnergyEfficiency) / CharacterAttributeTypes_1.PER_TEN_THOUSAND;
-            var e = CharacterAttributeTypes_1.EAttributeId.EFS;
+            var e = CharacterAttributeTypes_1.EAttributeId.qQS;
             i = this.AddValue;
             const u = i * h;
             if (t.AddBaseValue(e, u), t.Entity?.CheckGetComponent(194)?.IsInGame)
@@ -268,7 +272,7 @@ class CdReduceExecution extends PeriodExecution
     }
     OnExecute()
     {
-        var t = this.ExactOwnerEntity.GetComponent(232)?.GetTargetComponents(230) ?? [];
+        var t = this.ExactOwnerEntity.GetComponent(234)?.GetTargetComponents(232) ?? [];
         e = AbilityUtils_1.AbilityUtils.GetLevelValue(this.XXo; this.Level, 0) * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND;
         i = AbilityUtils_1.AbilityUtils.GetLevelValue(this.$Xo; this.Level, 0);
         for (const s of t)
@@ -328,6 +332,60 @@ class ExtendBuffDurationExecution extends PeriodExecution
     }
 }
 exports.ExtendBuffDurationExecution = ExtendBuffDurationExecution;
+class ConvertBuffByGroupExecution extends PeriodExecution
+{
+    constructor()
+    {
+        super(...arguments);
+        this._Dt = 0;
+        this.Q5M = [];
+        this.X5M = !1
+    }
+    InitParameters(t)
+    {
+        t = t.ExtraEffectParameters ?? [];
+        this._Dt = Number(t[0] ?? 0);
+        this.TargetType = 1 === Number(t[1] ?? 0) ? 1 : 0
+    }
+    OnExecute()
+    {
+        if (this.Y5M(), 0 !== this.Q5M.length)
+        {
+            var t = this.GetEffectTarget();
+            if (t)
+                for (var
+                    {
+                        Src: e,
+                        Dst: i
+                    }
+                    of this.Q5M)
+                {
+                    var s = t.GetBuffTotalStackById(e);
+                    s <= 0 || (t.RemoveBuff(e, -1, "按Buff组转换Buff效果"), t.AddIterativeBuff(i; this.Buff, s, !0, "按Buff组转换Buff效果"))
+                }
+        }
+    }
+    Y5M()
+    {
+        if (!this.X5M)
+        {
+            this.X5M = !0;
+            var t = TransBuffGroupByGroupId_1.configTransBuffGroupByGroupId.GetConfigList(this._Dt);
+            if (t)
+                for (const s of t)
+                {
+                    var e = Number(s.SrcBuff);
+                    i = Number(s.DstBuff);
+                    e <= 0 || i <= 0 || this.Q5M.push(
+                    {
+                        Src: e,
+                        Dst: i
+                    })
+                }
+        }
+    }
+}
+exports.ConvertBuffByGroupExecution = ConvertBuffByGroupExecution;
 class AddBuffToAdjacentRoleExecution extends InitExecution
 {
     constructor()
@@ -501,7 +559,7 @@ this.OwnerBuffComponent?.GetDebugName()])
     GetBuffHolderSkillTarget()
     {
         var t = this.OwnerBuffComponent?.GetEntity()?.CheckGetComponent(46)?.SkillTarget;
-        return t ? t.Entity.CheckGetComponent(232) : this.OwnerBuffComponent
+        return t ? t.Entity.CheckGetComponent(234) : this.OwnerBuffComponent
     }
     ExecutePerId(i)
     {
@@ -509,7 +567,7 @@ this.OwnerBuffComponent?.GetDebugName()])
         {
             let t = this.GetEffectTarget();
             var s;
-            (t = (0, RegisterComponent_1.isComponentInstance)(t, 221) ? t.GetCurrentBuffComponent() : t) && (s = this.n$o(e); this.UseCustomTimes && 0 === s || i(this.Ids[e], s, t))
+            (t = (0, RegisterComponent_1.isComponentInstance)(t, 223) ? t.GetCurrentBuffComponent() : t) && (s = this.n$o(e); this.UseCustomTimes && 0 === s || i(this.Ids[e], s, t))
         }
     }
     n$o(t)
@@ -639,7 +697,7 @@ this.Buff.InstigatorId])
     GetBuffHolderSkillTarget()
     {
         var t = this.OwnerBuffComponent?.GetEntity()?.CheckGetComponent(46)?.SkillTarget;
-        return t ? t.Entity.CheckGetComponent(232) : this.OwnerBuffComponent
+        return t ? t.Entity.CheckGetComponent(234) : this.OwnerBuffComponent
     }
 }
 exports.ExecuteAddBulletByStackCount = ExecuteAddBulletByStackCount;
@@ -668,7 +726,7 @@ this.BuffId], ["参数", e]) : this.BulletCreateInfos[t - 2] = i
     }
     OnExecute()
     {
-        var t = (this.OwnerEntity?.GetComponent(227))?.GetTagCount(this.TagIdGetStackCount);
+        var t = (this.OwnerEntity?.GetComponent(229))?.GetTagCount(this.TagIdGetStackCount);
         if (!t || t < 0) Log_1.Log.CheckDebug() && Log_1.Log.Debug("BuffItem", 21, "ExecuteAddBulletByTagStackCount指定的Tag在持有者身上不存在", ["BuffId";
 this.BuffId], ["持有者";
 this.Buff.GetOwnerDebugName()], ["Tag", GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(this.TagIdGetStackCount)], ["StackCount", t]);
@@ -740,7 +798,7 @@ this.BuffId], ["operator", t]), !1
     GetBuffHolderSkillTarget()
     {
         var t = this.OwnerBuffComponent?.GetEntity()?.CheckGetComponent(46)?.SkillTarget;
-        return t ? t.Entity.CheckGetComponent(232) : this.OwnerBuffComponent
+        return t ? t.Entity.CheckGetComponent(234) : this.OwnerBuffComponent
     }
 }
 exports.ExecuteAddBulletByTagStackCount = ExecuteAddBulletByTagStackCount;
@@ -779,7 +837,7 @@ class QteExecution extends InitExecution
                             if (this.xtc || !i.ChangeRole && !i.ChangeRoleOnQte)
                             {
                                 e = 0 < this.$fa;
-                                i = r.GetComponent(227);
+                                i = r.GetComponent(229);
                                 e || i.TagContainer.UpdateExactTag(2, 2014048239, 1);
                                 try
                                 {
@@ -853,18 +911,18 @@ this.BuffId]); this.otc = !0);
                 h = (ModelManager_1.ModelManager.CreatureModel.GetEntitiesInRangeWithLocation(e; this.nJo, 496; this.eue); i.GetEntityCamp());
                 u = this.Buff?.InstigatorId;
                 a = [];
-                for (const v of this.eue)
+                for (const E of this.eue)
                 {
-                    var f = v.Entity;
+                    var f = E.Entity;
                     if (f && f.Valid && f.IsInit)
                     {
                         var n = f?.GetComponent(0);
                         c = f?.GetComponent(193);
                         if (f && n && c)
                         {
-                            var l = n.GetEntityType() === Protocol_1.Aki.Protocol.kks.zAS ? 0 : n.GetEntityCamp();
-                            for (const p of this.axl)
-                                if (this.CheckCamp(p, f.Id, l, s?.Id, o, t.Id, h))
+                            var l = n.GetEntityType() === Protocol_1.Aki.Protocol.kks.X4S ? 0 : n.GetEntityCamp();
+                            for (const v of this.axl)
+                                if (this.CheckCamp(v, f.Id, l, s?.Id, o, t.Id, h))
                                 {
                                     a.push(c);
                                     break
@@ -878,15 +936,15 @@ this.BuffId]); this.otc = !0);
                     b = new Set;
                     for (const B of a)
                     {
-                        var m = B.GetEntity()?.Id;
-                        void 0 !== m && b.add(m)
+                        var x = B.GetEntity()?.Id;
+                        void 0 !== x && b.add(x)
                     }
                     for (const C of d)
                         if (!b.has(C))
                         {
-                            var x = ModelManager_1.ModelManager.CharacterModel?.GetHandle(C)?.Entity?.GetComponent(193);
-                            if (x)
-                                for (const g of this.jQo) x.GetBuffApplyTarget(g, u)?.Valid && x.RemoveBuff(g, -1, `Buff${this.BuffId}光环效果：实体离开范围，移除buff`)
+                            var m = ModelManager_1.ModelManager.CharacterModel?.GetHandle(C)?.Entity?.GetComponent(193);
+                            if (m)
+                                for (const g of this.jQo) m.GetBuffApplyTarget(g, u)?.Valid && m.RemoveBuff(g, -1, `Buff${this.BuffId}光环效果：实体离开范围，移除buff`)
                         } d.clear();
                     for (const A of b) d.add(A)
                 }
@@ -894,8 +952,8 @@ this.BuffId]); this.otc = !0);
                 for (const y of a)
                     for (const T of this.jQo)
                     {
-                        var E = y.GetBuffApplyTarget(T, u);
-                        !E || this.YMp && E.HasBuff(T) || y.AddIterativeBuff(T; this.Buff, _, !1; this.lxl)
+                        var p = y.GetBuffApplyTarget(T, u);
+                        !p || this.YMp && p.HasBuff(T) || y.AddIterativeBuff(T; this.Buff, _, !1; this.lxl)
                     }
             }
         }
@@ -1018,7 +1076,7 @@ class InvokePeriod extends PeriodExecution
     }
     OnExecute()
     {
-        for (const e of this.ExactOwnerEntity.CheckGetComponent(232)?.GetTargetComponents(232) ?? [])
+        for (const e of this.ExactOwnerEntity.CheckGetComponent(234)?.GetTargetComponents(234) ?? [])
             if (e)
                 for (const i of this.sK_)
                 {
@@ -1120,7 +1178,7 @@ class ModifySlotSpecialEnergy extends PeriodExecution
     OnExecute()
     {
         var t;
-        !this.OwnerEntity || void 0 === (t = this.mwu[0]) || t <= -1 || 1 <= t || (t = this.OwnerEntity.GetComponent(294)?.SpecialSkill) && t.ModifySlotSpecialEnergy?.(this.mwu)
+        this.OwnerEntity && (void 0 === (t = this.mwu[0]) || t <= -1 || 1 <= t ? CombatLog_1.CombatLog.Debug("Buff"; this.OwnerEntity, "槽位型特殊能量类型不合法", ["slotSpecialEnergyType", t]) : (t = this.OwnerEntity.GetComponent(296)?.SpecialSkill) && t.ModifySlotSpecialEnergy?.(this.mwu))
     }
     GetDebugEffectString()
     {
@@ -1188,9 +1246,9 @@ class ModifyTeamMemberBuff extends PeriodExecution
     {
         if (t)
             if (this.NEn)
-                for (const e of this.jQo) t.GetComponent(232)?.AddIterativeBuff(e; this.Buff, void 0, !0, `Buff${this.BuffId}的额外效果ModifyTeamMemberBuff导致的添加`);
+                for (const e of this.jQo) t.GetComponent(234)?.AddIterativeBuff(e; this.Buff, void 0, !0, `Buff${this.BuffId}的额外效果ModifyTeamMemberBuff导致的添加`);
             else
-                for (const i of this.jQo) t.GetComponent(232)?.RemoveBuff(i, -1, `Buff${this.BuffId}的额外效果ModifyTeamMemberBuff`)
+                for (const i of this.jQo) t.GetComponent(234)?.RemoveBuff(i, -1, `Buff${this.BuffId}的额外效果ModifyTeamMemberBuff`)
     }
     GetDebugEffectString()
     {
@@ -1284,26 +1342,26 @@ this.BuffId]); this.otc = !0);
                 var u = h?.GetEntityCamp();
                 a = (ModelManager_1.ModelManager.CreatureModel.GetEntitiesInRangeWithLocation(t; this.nJo, 496; this.eue); s.GetEntityCamp());
                 let e = 0;
-                for (const x of this.eue)
+                for (const m of this.eue)
                 {
                     let t = !1;
-                    var f = x.Entity;
+                    var f = m.Entity;
                     if (f && f.Valid && f.IsInit)
                     {
                         var n = f?.GetComponent(0);
                         c = f?.GetComponent(193);
                         if (f && n && c)
                         {
-                            var l = n.GetEntityType() === Protocol_1.Aki.Protocol.kks.zAS ? 0 : n.GetEntityCamp();
+                            var l = n.GetEntityType() === Protocol_1.Aki.Protocol.kks.X4S ? 0 : n.GetEntityCamp();
                             for (const _ of this.axl)
                                 if (this.CheckCamp(_, f.Id, l, o?.Id, u, i.Id, a))
                                 {
                                     t = !0;
                                     break
                                 } if (t)
-                                for (const E of this.jQo)
+                                for (const p of this.jQo)
                                 {
-                                    var d = c.GetBuffById(E);
+                                    var d = c.GetBuffById(p);
                                     d && (e = this.Ujv(e, d.StackCount))
                                 }
                         }
@@ -1311,10 +1369,10 @@ this.BuffId]); this.otc = !0);
                 }
                 if (!(e <= 0))
                     if (0 !== this.ine && r && (h = this.rlg * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND * e, r.AddBaseValue(this.ine, h)), 0 !== this.Pjv.length && this.OwnerBuffComponent)
-                        for (var [b, m] of this.Pjv.entries())
+                        for (var [b, x] of this.Pjv.entries())
                         {
                             var b = this.Djv[b];
-                            !b || b <= 0 || (b = Math.floor(e * b * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND)) <= 0 || this.OwnerBuffComponent.AddIterativeBuff(m; this.Buff, b, !0, `Buff${this.BuffId}范围Buff层数转换添加Buff`)
+                            !b || b <= 0 || (b = Math.floor(e * b * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND)) <= 0 || this.OwnerBuffComponent.AddIterativeBuff(x; this.Buff, b, !0, `Buff${this.BuffId}范围Buff层数转换添加Buff`)
                         }
             }
         }

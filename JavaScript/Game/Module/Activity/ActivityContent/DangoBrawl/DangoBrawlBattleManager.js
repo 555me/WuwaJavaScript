@@ -53,23 +53,23 @@ class DangoBrawlBattleManager
         this.LastRoundSwitch = void 0;
         this.SelfEntity = void 0;
         this.OpponentEntity = void 0;
-        this.p6S = void 0;
+        this.MeM = void 0;
         this.FightingClock = void 0;
         this.BattleReportPlayer = void 0;
         this.Damage = void 0;
         this.DangoReady = !1;
         this.BattleFsm = void 0;
-        this.v6S = new Map;
-        this.y6S = new Map;
-        this.S6S = new Map;
+        this.EeM = new Map;
+        this.IeM = new Map;
+        this.TeM = new Map;
         this.DangoBrawlTimerSystem = new TimerSystem_1.TimerSystemInstance;
         this.TDe = void 0;
-        this.KqM = [];
+        this.QJM = [];
         this.IsPause = !1;
-        this.M6S = 0;
+        this.ReM = 0;
         this.J_ = t =>
         {
-            this.IsPause || 0 < this.M6S || (this.cNv(t); this.dNv(t); this.DangoBrawlTimerSystem.Tick(t))
+            this.IsPause || 0 < this.ReM || (this.cNv(t); this.dNv(t); this.DangoBrawlTimerSystem.Tick(t))
         }
     }
     SetIsLeavingBattle(t)
@@ -122,7 +122,7 @@ class DangoBrawlBattleManager
         e = this.OpponentId;
         a = t.Q6n;
         o = t.oz0;
-        i = (this.SelfId = a; this.OpponentId = o; this.ChallengeId = t.e8n; this.Round = t.Zg1; this.Coin = t.az0; this.WinCount = t.sz0; this.LoseCount = t.nz0; this.IsRestoreFight = t.SZ0 === Protocol_1.Aki.Protocol.Tnv.Proto_FightRestore; this.BAM(t.sz0), i !== a);
+        i = (this.SelfId = a; this.OpponentId = o; this.ChallengeId = t.e8n; this.Round = t.Zg1; this.Coin = t.az0; this.WinCount = t.sz0; this.LoseCount = t.nz0; this.IsRestoreFight = t.SZ0 === Protocol_1.Aki.Protocol.Tnv.Proto_FightRestore; this.q9M(t.sz0), i !== a);
         a = (i && this.CreateEntity(a, !0), e !== o);
         a && this.CreateEntity(o, !1);
         this.IsRestoreFight || (this.NeedTrashTalk = !0), (i || a) && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlEntityCreate, i, a);
@@ -136,7 +136,7 @@ class DangoBrawlBattleManager
             Identity: i ? DangoBrawlEntityDefine_1.EDangoBrawlSide.Self : DangoBrawlEntityDefine_1.EDangoBrawlSide.Opponent
         };
         this.DestroyEntity(i);
-        this.p6S = void 0, i ? this.SelfEntity = ActivityGameplayEntitySystem_1.ActivityGameplayEntitySystem.CreateEntity(0, t) : this.OpponentEntity = ActivityGameplayEntitySystem_1.ActivityGameplayEntitySystem.CreateEntity(0, t)
+        this.MeM = void 0, i ? this.SelfEntity = ActivityGameplayEntitySystem_1.ActivityGameplayEntitySystem.CreateEntity(0, t) : this.OpponentEntity = ActivityGameplayEntitySystem_1.ActivityGameplayEntitySystem.CreateEntity(0, t)
     }
     GetEntity(t)
     {
@@ -160,10 +160,10 @@ class DangoBrawlBattleManager
     ShowDamageDA(t, i, e, a)
     {
         t = this.GetIsSelfByFighterUid(t);
-        this.E6S(i, t, a);
-        this.E6S(e, !t, a)
+        this.weM(i, t, a);
+        this.weM(e, !t, a)
     }
-    E6S(t, i, e)
+    weM(t, i, e)
     {
         if (t)
         {
@@ -171,12 +171,12 @@ class DangoBrawlBattleManager
             {
                 var a = t + "|" + (i ? 1 : 0);
                 o = this.FightingClock.Elapsed;
-                n = this.v6S.get(a);
+                n = this.EeM.get(a);
                 if (void 0 !== n && o - n < e) return;
-                this.v6S.set(a, o)
+                this.EeM.set(a, o)
             }
             n = (this.GetEntity(i)?.GetComponent(DangoBrawlActorComponent_1.DangoBrawlActorComponent))?.GetRootBoneTransform();
-            void 0 !== n && EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, n, t, DangoBrawlBattleManager.I6S, new EffectContext_1.EffectContext)
+            void 0 !== n && EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, n, t, DangoBrawlBattleManager.LeM, new EffectContext_1.EffectContext)
         }
     }
     PlayHitFlash(t)
@@ -190,9 +190,9 @@ class DangoBrawlBattleManager
             {
                 var e = this.FightingClock.Elapsed;
                 o = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetHitDAInterval();
-                n = this.y6S.get(t);
+                n = this.IeM.get(t);
                 if (void 0 !== n && e - n < o) return;
-                this.y6S.set(t, e)
+                this.IeM.set(t, e)
             }
             n = this.GetEntity(i)?.GetComponent(DangoBrawlActorComponent_1.DangoBrawlActorComponent);
             const r = n?.SpawnedActor;
@@ -206,17 +206,17 @@ class DangoBrawlBattleManager
     }
     GetIsSelfByFighterUid(t)
     {
-        return this.S6S.get(t) ?? !1
+        return this.TeM.get(t) ?? !1
     }
     GetOppositeFighterUid(t)
     {
-        for (const i of this.S6S.keys())
+        for (const i of this.TeM.keys())
             if (i !== t) return i;
         return t
     }
     GetFighterUidToIsSelfMap()
     {
-        return this.S6S
+        return this.TeM
     }
     DestroyEntity(t)
     {
@@ -244,7 +244,7 @@ class DangoBrawlBattleManager
         if (void 0 !== t)
             for (const n of t)
             {
-                var i = n.nys === Protocol_1.Aki.Protocol.Rnv.zAS ? this.SelfEntity : this.OpponentEntity;
+                var i = n.nys === Protocol_1.Aki.Protocol.Rnv.X4S ? this.SelfEntity : this.OpponentEntity;
                 if (void 0 !== i)
                 {
                     var e = i.GetComponent(DangoAttributeComponent_1.DangoAttributeComponent);
@@ -256,7 +256,7 @@ class DangoBrawlBattleManager
                 }
             }
     }
-    BAM(t)
+    q9M(t)
     {
         var i = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetChallengeConfigById(this.ChallengeId);
         e = i?.AdditionRound ?? 0;
@@ -270,10 +270,10 @@ class DangoBrawlBattleManager
     }
     async LoadEntityResource()
     {
-        return void 0 === this.p6S && (this.p6S = this.T6S());
-        this.p6S
+        return void 0 === this.MeM && (this.MeM = this.PeM());
+        this.MeM
     }
-    async T6S()
+    async PeM()
     {
         try
         {
@@ -286,7 +286,7 @@ class DangoBrawlBattleManager
         }
         finally
         {
-            this.p6S = void 0
+            this.MeM = void 0
         }
     }
     mNv(t, i)
@@ -306,11 +306,11 @@ class DangoBrawlBattleManager
     }
     InitDango(t)
     {
-        this.S6S.clear();
+        this.TeM.clear();
         for (const r of t)
         {
-            var i = r.nys === Protocol_1.Aki.Protocol.Rnv.zAS;
-            i = (this.S6S.set(r.uE1, i), i ? this.SelfEntity : this.OpponentEntity);
+            var i = r.nys === Protocol_1.Aki.Protocol.Rnv.X4S;
+            i = (this.TeM.set(r.uE1, i), i ? this.SelfEntity : this.OpponentEntity);
             if (void 0 !== i)
             {
                 var e = i.GetComponent(DangoBrawlDataComponent_1.DangoBrawlDataComponent);
@@ -352,7 +352,7 @@ class DangoBrawlBattleManager
                 ShieldAdd: r.Zmy,
                 Lifesteal: r.iVv,
                 EffectShow: r.wQy,
-                InitWeaponCd: r.A2S
+                InitWeaponCd: r.e9S
             }));
             let i = !0;
             for (let t = 1; t < a.length; t++)
@@ -377,10 +377,10 @@ class DangoBrawlBattleManager
                 this.BattleReport = n
             }
         }
-        t.uWn && (this.R6S(); this.DestroyBattleReportPlayer(); this.BattleReportPlayer = new DangoBrawlBattleReportPlayer_1.DangoBrawlBattleReportPlayer; this.BattleReportPlayer.Init());
+        t.uWn && (this.beM(); this.DestroyBattleReportPlayer(); this.BattleReportPlayer = new DangoBrawlBattleReportPlayer_1.DangoBrawlBattleReportPlayer; this.BattleReportPlayer.Init());
         this.BattleFsm?.GetCurrentStateType() === DangoBrawlDefine_1.EDangoBrawlFsmState.FightingState && t.uWn && this.BattleFsm.GetCurrentState()?.SetReportReady()
     }
-    R6S()
+    beM()
     {
         var i = this.BattleReport;
         const e = this.GetFighterUidToIsSelfMap();
@@ -393,45 +393,45 @@ this.OpponentId]);
         for (let t = 0; t < i.length; t++)
         {
             var a = i[t];
-            o = DangoBrawlBattleManager.w6S(a);
-            const r = DangoBrawlBattleManager.L6S(a);
+            o = DangoBrawlBattleManager.DeM(a);
+            const r = DangoBrawlBattleManager.AeM(a);
             var n = (n = void 0) !== (n = e.get(r)) ? n : void 0;
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoBrawl", 78, "[DangoBrawlBattleLog] 战报条目", ["idx", t], ["timeMs", a.TimeMs], ["groupUid", a.ActionGroupUid], ["type", o], ["targetFighterUid", r], ["targetIsSelf", n], ["hasDeath", void 0 !== a.Death], ["hpFinal", DangoBrawlBattleManager.P6S(a)])
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoBrawl", 78, "[DangoBrawlBattleLog] 战报条目", ["idx", t], ["timeMs", a.TimeMs], ["groupUid", a.ActionGroupUid], ["type", o], ["targetFighterUid", r], ["targetIsSelf", n], ["hasDeath", void 0 !== a.Death], ["hpFinal", DangoBrawlBattleManager.UeM(a)])
         }
     }
-    static w6S(t)
+    static DeM(t)
     {
         var i = [];
         return void 0 !== t.SkillCast && i.push("SkillCast"), void 0 !== t.AttrChange && i.push("AttrChange"), void 0 !== t.Death && i.push("Death"), void 0 !== t.BuffChange && i.push("BuffChange"), void 0 !== t.BuffRemove && i.push("BuffRemove"), void 0 !== t.BuffTick && i.push("BuffTick"), void 0 !== t.FatigueDamage && i.push("Fatigue"), void 0 !== t.Heal && i.push("Heal"), void 0 !== t.ShieldAdd && i.push("Shield"), void 0 !== t.ReflectDamage && i.push("Reflect"), void 0 !== t.Lifesteal && i.push("Lifesteal"), void 0 !== t.WeaponStop && i.push("WeaponStop"), void 0 !== t.EffectShow && i.push("EffectShow"), 0 < i.length ? i.join("+") : "Empty"
     }
-    static L6S(t)
+    static AeM(t)
     {
         return void 0 !== t.AttrChange ? t.AttrChange.Rz0 : void 0 !== t.Death ? t.Death.Rz0 : void 0 !== t.Heal ? t.Heal.Rz0 : void 0 !== t.ShieldAdd ? t.ShieldAdd.Rz0 : void 0 !== t.ReflectDamage ? t.ReflectDamage.Rz0 : void 0 !== t.Lifesteal ? t.Lifesteal.Rz0 : void 0 !== t.SkillCast ? t.SkillCast.Rz0 : -1
     }
-    static P6S(t)
+    static UeM(t)
     {
         if (void 0 !== t.AttrChange)
             for (var [i, e] of Object.entries(t.AttrChange.Az0))
-                if (Number(i) === Protocol_1.Aki.Protocol.wnv.Proto_Hp) return String(e);
+                if (Number(i) === Protocol_1.Aki.Protocol.wnv.IFS) return String(e);
         return ""
     }
     SetIsPause(t)
     {
         this.IsPause = t;
-        this.b6S()
+        this.BeM()
     }
     SetIsPauseByView(t, i)
     {
-        var e = this.M6S;
-        t ? this.M6S += 1 : (--this.M6S; this.M6S < 0 && (this.M6S = 0)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoBrawl", 78, "[DangoBrawl] SetIsPauseByView", ["needPause", t], ["reason", i], ["oldCount", e], ["newCount";
-this.M6S]);
-        this.b6S()
+        var e = this.ReM;
+        t ? this.ReM += 1 : (--this.ReM; this.ReM < 0 && (this.ReM = 0)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoBrawl", 78, "[DangoBrawl] SetIsPauseByView", ["needPause", t], ["reason", i], ["oldCount", e], ["newCount";
+this.ReM]);
+        this.BeM()
     }
-    b6S()
+    BeM()
     {
         var t = this.SelfEntity?.GetComponent(DangoBrawlMontageComponent_1.DangoBrawlMontageComponent);
         i = this.OpponentEntity?.GetComponent(DangoBrawlMontageComponent_1.DangoBrawlMontageComponent);
-        this.IsPause || 0 < this.M6S ? (t?.PauseMontage(), i?.PauseMontage()) : (t?.ResumeMontage(), i?.ResumeMontage())
+        this.IsPause || 0 < this.ReM ? (t?.PauseMontage(), i?.PauseMontage()) : (t?.ResumeMontage(), i?.ResumeMontage())
     }
     InitTimerSystem()
     {
@@ -442,11 +442,11 @@ this.M6S]);
     RegisterFightingTickCallback(t, i)
     {
         t = this.DangoBrawlTimerSystem.Forever(t, i);
-        return void 0 !== t && this.KqM.push(t), t
+        return void 0 !== t && this.QJM.push(t), t
     }
     UnregisterFightingTickCallback(t)
     {
-        void 0 !== t && this.DangoBrawlTimerSystem.Has(t) && (this.DangoBrawlTimerSystem.Remove(t), 0 <= (t = this.KqM.indexOf(t))) && this.KqM.splice(t, 1)
+        void 0 !== t && this.DangoBrawlTimerSystem.Has(t) && (this.DangoBrawlTimerSystem.Remove(t), 0 <= (t = this.QJM.indexOf(t))) && this.QJM.splice(t, 1)
     }
     cNv(t)
     {
@@ -464,11 +464,11 @@ this.M6S]);
     ClearTimerSystem()
     {
         this._1o();
-        for (const t of this.KqM) this.DangoBrawlTimerSystem.Remove(t);
-        this.KqM.length = 0;
+        for (const t of this.QJM) this.DangoBrawlTimerSystem.Remove(t);
+        this.QJM.length = 0;
         this.FightingClock = void 0;
-        this.v6S.clear();
-        this.y6S.clear()
+        this.EeM.clear();
+        this.IeM.clear()
     }
-}(exports.DangoBrawlBattleManager = DangoBrawlBattleManager).I6S = "DangoBrawlDamageDA";
+}(exports.DangoBrawlBattleManager = DangoBrawlBattleManager).LeM = "DangoBrawlDamageDA";
 //# sourceMappingURL=DangoBrawlBattleManager.js.map

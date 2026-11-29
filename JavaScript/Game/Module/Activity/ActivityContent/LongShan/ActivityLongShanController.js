@@ -112,11 +112,11 @@ class ActivityLongShanController extends ActivityControllerBase_1.ActivityContro
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(22723; this.TOe)
+        Net_1.Net.Register(29364; this.TOe)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(22723)
+        Net_1.Net.UnRegister(29364)
     }
     OnAddEvents()
     {
@@ -155,18 +155,18 @@ class ActivityLongShanController extends ActivityControllerBase_1.ActivityContro
             }
         }
         e = Protocol_1.Aki.Protocol.Igs.create();
-        e.B6n = t, Net_1.Net.Call(26202, e; e =>
+        e.B6n = t, Net_1.Net.Call(17943, e; e =>
         {
-            e && e.fMs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.fMs, 25642)
+            e && e.fMs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.fMs, 25960)
         })
     }
     static RequestScoreReward(i, e)
     {
         var t = Protocol_1.Aki.Protocol.rK1.create();
         t.w6n = i;
-        t.BVn = e, Net_1.Net.Call(15312, t; e =>
+        t.BVn = e, Net_1.Net.Call(22310, t; e =>
         {
-            e && (e.fMs !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.fMs, 29191) : ModelManager_1.ModelManager.ActivityModel.GetActivityById(i).UpdateScoreRewardStatus(e.nK1))
+            e && (e.fMs !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.fMs, 19758) : ModelManager_1.ModelManager.ActivityModel.GetActivityById(i).UpdateScoreRewardStatus(e.nK1))
         })
     }
 }(exports.ActivityLongShanController = ActivityLongShanController).qdi = (e, i) =>

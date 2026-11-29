@@ -114,7 +114,7 @@ this.VRv.size]);
                 else if (r?.IsInState(4)) t && Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 107, "活字陨石候选过滤：实体处于Completed状态", ["entityId", e]);
                 else
                 {
-                    if (i.GetComponent(218)?.HasTag(this.KRv)) return i;
+                    if (i.GetComponent(220)?.HasTag(this.KRv)) return i;
                     t && Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 107, "活字陨石候选过滤：缺少可成为GA目标Tag", ["entityId", e])
                 }
             }
@@ -141,13 +141,13 @@ this.VRv.size]);
     }
     static Qkv(e)
     {
-        var t = e.GetComponent(218);
+        var t = e.GetComponent(220);
         t?.HasTag(this.Xkv) || t?.AddTag(this.Xkv);
         this.t2.add(e.Id)
     }
     static Kay(e)
     {
-        var t = EntitySystem_1.EntitySystem.Get(e)?.GetComponent(218);
+        var t = EntitySystem_1.EntitySystem.Get(e)?.GetComponent(220);
         t?.HasTag(this.Xkv) && t.RemoveTag(this.Xkv);
         this.t2.delete(e)
     }
@@ -165,7 +165,7 @@ this.VRv.size]);
         var i = e.GetComponent(1)?.Owner;
         if (i?.IsValid())
         {
-            var r = e.GetComponent(224);
+            var r = e.GetComponent(226);
             o = (r?.TryRefreshShowActor(), r?.CurLevelPrefabShowActor ?? i);
             if (o?.IsValid() && o.WasRecentlyRenderedOnScreen()) return {
                 Actor: i,

@@ -19,79 +19,79 @@ class AddBattleFlag extends ExtraEffectBase_1.BuffEffect
         this.God = !0;
         this.RNc = ""
     }
-    InitParameters(e)
+    InitParameters(t)
     {
-        switch (this.LNc = Number(e.ExtraEffectParameters[0]); this.RNc = e.ExtraEffectParameters[2]; this.LNc)
+        switch (this.LNc = Number(t.ExtraEffectParameters[0]); this.RNc = t.ExtraEffectParameters[2]; this.LNc)
         {
             case 2:
-                this.KXo = e.ExtraEffectParameters[1].split("#").map(e => Number(e));
+                this.KXo = t.ExtraEffectParameters[1].split("#").map(t => Number(t));
                 break;
             case 3:
-                this.wNc = e.ExtraEffectParameters[1].split("#").map(e => Number(e))
+                this.wNc = t.ExtraEffectParameters[1].split("#").map(t => Number(t))
         }
-        var t = e.ExtraEffectParameters[3];
-        t && (this.OZc = new Set(t.split("#").map(e => Number(e))));
-        this.God = 1 === Number(e.ExtraEffectParameters[4] ?? 1)
+        var e = t.ExtraEffectParameters[3];
+        e && (this.OZc = new Set(e.split("#").map(t => Number(t))));
+        this.God = 1 === Number(t.ExtraEffectParameters[4] ?? 1)
     }
-    OnExecute(e)
+    OnExecute(t)
     {
-        if (!e || this.God) return this.RNc
+        if (!t || this.God) return this.RNc
     }
     GetDebugEffectString()
     {
-        let e = "";
+        let t = "";
         switch (this.LNc)
         {
             case 1:
-                e = "所有技能";
+                t = "所有技能";
                 break;
             case 2:
-                e = "技能Id " + this.KXo;
+                t = "技能Id " + this.KXo;
                 break;
             case 3:
-                e = "技能类型 " + this.wNc
+                t = "技能类型 " + this.wNc
         }
-        return `添加战斗标记 ${this.RNc} 到 ` + e
+        return `添加战斗标记 ${this.RNc} 到 ` + t
     }
     CheckExecutable()
     {
         return this.OwnerBuffComponent?.HasBuffAuthority() ?? !1
     }
-    static Fod(e, t, s, a)
+    static Fod(t, e, s, a)
     {
-        var r = e.GetComponent(193);
-        e = r?.BuffEffectManager;
-        if (e)
-            for (const i of e.FilterById(76))
+        var r = t.GetComponent(193);
+        t = r?.BuffEffectManager;
+        if (t)
+            for (const i of t.FilterById(76))
                 if (i.Check(
-                    {}, r) && !i.OZc?.has(t.SkillId))
+                    {}, r) && !i.OZc?.has(e.SkillId))
                 {
-                    let e = void 0;
+                    let t = void 0;
                     switch (i.LNc)
                     {
                         case 1:
-                            e = i.Execute(s);
+                            t = i.Execute(s);
                             break;
                         case 2:
-                            i.KXo.includes(t.SkillId) && (e = i.Execute(s));
+                            i.KXo.includes(e.SkillId) && (t = i.Execute(s));
                             break;
                         case 3:
-                            t.SkillGenres.some(e => i.wNc.includes(e)) && (e = i.Execute(s))
+                            e.SkillGenres.some(t => i.wNc.includes(t)) && (t = i.Execute(s))
                     }
-                    e && a.push(e)
+                    t && a.push(t)
                 }
     }
-    static ApplyEffects(e, t)
+    static ApplyEffects(t, e)
     {
-        t.BattleContext = {
+        e.BattleContext = {
             BattleFlags: [],
             VisionId: 0
         };
-        var s = t.BattleContext.BattleFlags;
-        e = (this.Fod(e, t, !1, s); e.GetComponent(0));
-        a = e?.IsVision();
-        e = e?.GetSummonerId();
-        a && e && (a = ModelManager_1.ModelManager.CreatureModel.GetEntity(e)?.Entity) && this.Fod(a, t, !0, s), s.length
+        var s = e.BattleContext.BattleFlags;
+        a = (this.Fod(t, e, !1, s); t.GetComponent(0));
+        r = a?.IsVision();
+        a = a?.GetSummonerId();
+        r && a && (r = ModelManager_1.ModelManager.CreatureModel.GetEntity(a)?.Entity) && this.Fod(r, e, !0, s), 0 < s.length && CombatLog_1.CombatLog.Debug("Buff", t, "添加传递战斗标识", ["skillID", e.SkillId], ["BattleFlags", e.BattleContext])
     }
 }
 exports.AddBattleFlag = AddBattleFlag;

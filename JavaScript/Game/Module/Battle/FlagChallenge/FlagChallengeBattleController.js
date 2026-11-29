@@ -17,11 +17,11 @@ class FlagChallengeBattleController extends ControllerBase_1.ControllerBase
 {
     static OnInit()
     {
-        return Net_1.Net.Register(20785; this.lsC), Net_1.Net.Register(28262; this._sC), Net_1.Net.Register(26883; this.usC), Net_1.Net.Register(22380; this.pmC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFlagChallengeStrongholdOccupied; this.dsC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFlagChallengeFixedRoleLevelUpdate; this.msC), !0
+        return Net_1.Net.Register(17474; this.lsC), Net_1.Net.Register(15905; this._sC), Net_1.Net.Register(20361; this.usC), Net_1.Net.Register(21382; this.pmC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFlagChallengeStrongholdOccupied; this.dsC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFlagChallengeFixedRoleLevelUpdate; this.msC), !0
     }
     static OnClear()
     {
-        return Net_1.Net.UnRegister(20785), Net_1.Net.UnRegister(28262), Net_1.Net.UnRegister(26883), Net_1.Net.UnRegister(22380), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFlagChallengeStrongholdOccupied; this.dsC), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFlagChallengeFixedRoleLevelUpdate; this.msC), !0
+        return Net_1.Net.UnRegister(17474), Net_1.Net.UnRegister(15905), Net_1.Net.UnRegister(20361), Net_1.Net.UnRegister(21382), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFlagChallengeStrongholdOccupied; this.dsC), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFlagChallengeFixedRoleLevelUpdate; this.msC), !0
     }
     static OnLeaveLevel()
     {

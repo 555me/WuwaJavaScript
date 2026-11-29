@@ -35,17 +35,17 @@ class AreaAssistant extends ControllerAssistantBase_1.ControllerAssistantBase
     {}
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(22762; this.GLi), Net_1.Net.Register(20261; this.qLi), Net_1.Net.Register(15704; this.bLi), Net_1.Net.Register(29531; this.BLi)
+        Net_1.Net.Register(29647; this.GLi), Net_1.Net.Register(23558; this.qLi), Net_1.Net.Register(24994; this.bLi), Net_1.Net.Register(15364; this.BLi)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(22762), Net_1.Net.UnRegister(20261), Net_1.Net.UnRegister(15704), Net_1.Net.UnRegister(29531)
+        Net_1.Net.UnRegister(29647), Net_1.Net.UnRegister(23558), Net_1.Net.UnRegister(24994), Net_1.Net.UnRegister(15364)
     }
     async RequestUnlockedAreaInfo()
     {
         var e = Protocol_1.Aki.Protocol.Qss.create();
-        e = await Net_1.Net.CallAsync(15442, e);
-        e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19902) : ModelManager_1.ModelManager.MapModel.FullUpdateUnlockedFogs(e.mbs))
+        e = await Net_1.Net.CallAsync(25666, e);
+        e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18946) : ModelManager_1.ModelManager.MapModel.FullUpdateUnlockedFogs(e.mbs))
     }
 }
 exports.AreaAssistant = AreaAssistant;

@@ -115,12 +115,12 @@ let SceneItemLevitateMagnetComponent = SceneItemLevitateMagnetComponent_1 = clas
     }
     OnStart()
     {
-        return this.Hte = this.Entity.GetComponent(224);
+        return this.Hte = this.Entity.GetComponent(226);
         this.Gce = this.Entity.GetComponent(146);
         this.Xln = this.Entity.GetComponent(173);
         this.Xln.RegisterComponent(this);
         this.Ffn = this.Entity.GetComponent(156);
-        this.Lie = this.Entity.GetComponent(218);
+        this.Lie = this.Entity.GetComponent(220);
         this.Lie.AddTag(-1063846162);
         this.Lie.AddTagAddOrRemoveListener(-709838471; this.wJa);
         this.Lie.ContainsTag(GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(-709838471)) || (EventSystem_1.EventSystem.AddWithTarget(this, EventDefine_1.EEventName.OnSceneItemHitByHitData; this.Zln), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemEntityHitAlways; this.GTn)), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted; this.Qfn);

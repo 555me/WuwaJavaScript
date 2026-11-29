@@ -26,7 +26,7 @@ class PhoneMsgConfig extends ConfigBase_1.ConfigBase
     constructor()
     {
         super(...arguments);
-        this.PfS = void 0
+        this.PyS = void 0
     }
     GetPhoneMsgConfig(e)
     {
@@ -36,12 +36,12 @@ class PhoneMsgConfig extends ConfigBase_1.ConfigBase
     {
         if (!(e <= 0))
         {
-            if (!this.PfS)
+            if (!this.PyS)
             {
-                this.PfS = new Map;
-                for (const r of ShortMessageByAll_1.configShortMessageByAll.GetConfigList() ?? []) 0 < r.QuestId && !this.PfS.has(r.QuestId) && this.PfS.set(r.QuestId, r)
+                this.PyS = new Map;
+                for (const r of ShortMessageByAll_1.configShortMessageByAll.GetConfigList() ?? []) 0 < r.QuestId && !this.PyS.has(r.QuestId) && this.PyS.set(r.QuestId, r)
             }
-            return this.PfS.get(e)
+            return this.PyS.get(e)
         }
     }
     GetChatPartnerConfig(e)

@@ -69,12 +69,12 @@ let MotorcycleRoadWayComponent = class MotorcycleRoadWayComponent extends Entity
     }
     static get Dependencies()
     {
-        return [257, 227]
+        return [259, 229]
     }
     OnStart()
     {
-        return this.Hte = this.Entity.GetComponent(257);
-        this.Lie = this.Entity.GetComponent(227);
+        return this.Hte = this.Entity.GetComponent(259);
+        this.Lie = this.Entity.GetComponent(229);
         this.Lie?.ListenForTagAddOrRemove(motorBanRoadUnlimitedNitroTag; this.jqg), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenEntered; this.ntg), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenLeaved; this.IVf), !0
     }
     OnEnd()
@@ -124,7 +124,7 @@ let MotorcycleRoadWayComponent = class MotorcycleRoadWayComponent extends Entity
         return this.nLg
     }
 };
-MotorcycleRoadWayComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(370)], MotorcycleRoadWayComponent);
+MotorcycleRoadWayComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(372)], MotorcycleRoadWayComponent);
 exports.MotorcycleRoadWayComponent = MotorcycleRoadWayComponent;
 class NearestRoadway
 {

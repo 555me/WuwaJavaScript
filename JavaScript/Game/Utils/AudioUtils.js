@@ -52,7 +52,7 @@ class AudioUtils
                     var u = _.StaticMesh.Tags.Get(e).toString();
                     u.startsWith(AUDIO_TAG_PREFIX) && (i.AudioShrubTag = new UE.FName(u.substring(AUDIO_TAG_PREFIX.length)))
                 }
-            o?.GetComponent(211)?.UpdateIsInAudioShrubEvent(i.IsAudioShrub, i.AudioShrubTag)
+            o?.GetComponent(213)?.UpdateIsInAudioShrubEvent(i.IsAudioShrub, i.AudioShrubTag)
         }
         return i
     }

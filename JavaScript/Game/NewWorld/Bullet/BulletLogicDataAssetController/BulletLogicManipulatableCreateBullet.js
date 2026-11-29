@@ -31,6 +31,7 @@ class BulletLogicManipulatableCreateBullet extends BulletLogicController_1.Bulle
                 for (let t = 0; t < o; t++)
                 {
                     var u = this.h7o.CreateBulletRowName.Get(t);
+                    n = BulletUtil_1.BulletUtil.CollectParentsId(l);
                     BulletController_1.BulletController.CreateBulletCustomTarget(r, u, i,
                     {
                         SkillId: l.BulletInitParams.SkillId,
@@ -39,7 +40,7 @@ class BulletLogicManipulatableCreateBullet extends BulletLogicController_1.Bulle
                         ParentTargetId: l.Target?.Id,
                         ParentId: this.Bullet.Id,
                         BattleContext: l.BulletInitParams.BattleContext,
-                        ParentIds: void 0
+                        ParentIds: n
                     }, a)
                 }
             }
@@ -48,7 +49,7 @@ class BulletLogicManipulatableCreateBullet extends BulletLogicController_1.Bulle
     CheckCondition(t)
     {
         var e = this.h7o;
-        l = t?.GetComponent(218);
+        l = t?.GetComponent(220);
         if (!l) return !1;
         var r = e.ExistTagsCondition.GameplayTags;
         i = r.Num();

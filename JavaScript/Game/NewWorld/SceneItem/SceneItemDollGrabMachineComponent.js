@@ -185,7 +185,7 @@ i.GetName()]), (this.pLp.CheckActorInClawPart(i) || i.IsA(UE.BP_DollActor_C.Stat
             var s;
             t && i && i.IsA(UE.BP_DollActor_C.StaticClass()) && (s = i, Log_1.Log.CheckDebug() && Log_1.Log.Debug("DollGrabMachine", 94, "[DollGrabMachineComp] 包围盒触发器Actor开始重叠", ["OverlappedActor", t.ActorLabel], ["OtherActor", i.ActorLabel]); t = this.$hp.get(s.Id)) && ((i = this.Hte.ActorTransform.TransformPosition(t.OriginLocation.ToUeVector())).Z += 200, t.ItemActor.ResetPhysics(), t.ItemActor.D_K2_SetActorLocation(i, !1, void 0, !0))
         };
-        this.jmS = t =>
+        this.IpS = t =>
         {
             Log_1.Log.CheckInfo() && Log_1.Log.Info("DollGrabMachine", 94, "[DollGrabMachineComp] OnDollActorBeginPlay"), t && !this.mQo && (this.Whp.includes(t.Id) ? this.vLp(t, !1, !1, !1) : this.vLp(t, !0, !1, !1))
         }
@@ -273,8 +273,8 @@ this.Lo.InfiniteModeData?.RefreshIntervalCurve ?? "NoPath"])
     }
     OnStart()
     {
-        return this.Hte = this.Entity.GetComponent(224);
-        this.Hte ? (this.mBe = this.Entity.GetComponent(151); this.mBe ? (this.Lie = this.Entity.GetComponent(227), ControllerHolder_1.ControllerHolder.DollGrabMachineController.RegisterDollGrabMachine(this), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange; this.oFe) || EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange; this.oFe), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("DollGrabMachine", 94, "[DollGrabMachineComp] State组件缺失", ["PbDataId";
+        return this.Hte = this.Entity.GetComponent(226);
+        this.Hte ? (this.mBe = this.Entity.GetComponent(151); this.mBe ? (this.Lie = this.Entity.GetComponent(229), ControllerHolder_1.ControllerHolder.DollGrabMachineController.RegisterDollGrabMachine(this), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange; this.oFe) || EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange; this.oFe), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("DollGrabMachine", 94, "[DollGrabMachineComp] State组件缺失", ["PbDataId";
 this.EIe?.GetPbDataId()]), !1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("DollGrabMachine", 94, "[DollGrabMachineComp] Actor组件缺失", ["PbDataId";
 this.EIe?.GetPbDataId()]), !1)
     }
@@ -519,7 +519,7 @@ this.EIe?.GetPbDataId()]), !1)
                         {
                             t = o.ItemId;
                             break
-                        } t ? (MathUtils_1.MathUtils.CommonTempVector.FromUeVector(this.Hte.ActorTransform.InverseTransformPosition(h.D_K2_GetActorLocation())), MathUtils_1.MathUtils.CommonTempRotator.FromUeRotator(h.K2_GetActorRotation()); e = new DollGrabDefine_1.DollGrabMachineItem(h.Id, t, h, MathUtils_1.MathUtils.CommonTempVector, MathUtils_1.MathUtils.CommonTempRotator); this.$hp.set(h.Id, e), !this.EIe.DollGrabMachineInfo || this.EIe.DollGrabMachineInfo.wpp.includes(h.Id) || this.ID0 ? void 0 === e.AddTime && (this.MD0 += 1; this.vLp(h, !0, !1, !1)) : (this.vLp(h, !1, !1, !1); this.Whp.push(h.Id)); h.SetPhysicsParameters(this.vrv; this.yrv); this.ID0 ? (e.IsEndlessStartItem = !0; this.Wkv(e)) : void 0 === e.AddTime && h.OnBeginPlay.Add(this.jmS)) : Log_1.Log.CheckError() && Log_1.Log.Error("DollGrabMachine", 94, "[DollGrabMachineComp] 娃娃实体物品配置缺失", ["PbDataId";
+                        } t ? (MathUtils_1.MathUtils.CommonTempVector.FromUeVector(this.Hte.ActorTransform.InverseTransformPosition(h.D_K2_GetActorLocation())), MathUtils_1.MathUtils.CommonTempRotator.FromUeRotator(h.K2_GetActorRotation()); e = new DollGrabDefine_1.DollGrabMachineItem(h.Id, t, h, MathUtils_1.MathUtils.CommonTempVector, MathUtils_1.MathUtils.CommonTempRotator); this.$hp.set(h.Id, e), !this.EIe.DollGrabMachineInfo || this.EIe.DollGrabMachineInfo.wpp.includes(h.Id) || this.ID0 ? void 0 === e.AddTime && (this.MD0 += 1; this.vLp(h, !0, !1, !1)) : (this.vLp(h, !1, !1, !1); this.Whp.push(h.Id)); h.SetPhysicsParameters(this.vrv; this.yrv); this.ID0 ? (e.IsEndlessStartItem = !0; this.Wkv(e)) : void 0 === e.AddTime && h.OnBeginPlay.Add(this.IpS)) : Log_1.Log.CheckError() && Log_1.Log.Error("DollGrabMachine", 94, "[DollGrabMachineComp] 娃娃实体物品配置缺失", ["PbDataId";
 this.EIe?.GetPbDataId()], ["ItemId", h.Id], ["CategoryId", t])
                 }
             }
@@ -528,7 +528,7 @@ this.EIe?.GetPbDataId()], ["ItemId", h.Id], ["CategoryId", t])
     yLp(e; h = !1)
     {
         var t;
-        h ? ((t = new Protocol_1.Aki.Protocol.Ofp).Ox0 = this.EIe.GetCreatureDataId(); t.jfp = e.ItemId, void 0 === e.AddTime || e.AddTime <= 0 || Net_1.Net.Call(15812, t; t =>
+        h ? ((t = new Protocol_1.Aki.Protocol.Ofp).Ox0 = this.EIe.GetCreatureDataId(); t.jfp = e.ItemId, void 0 === e.AddTime || e.AddTime <= 0 || Net_1.Net.Call(22706, t; t =>
         {
             if (void 0 !== t) switch (this.Lgp.includes(e.ItemActor) && this.Lgp.splice(this.Lgp.indexOf(e.ItemActor), 1), t.Q4n)
             {
@@ -547,7 +547,7 @@ this.EIe?.GetPbDataId()], ["ItemId", h.Id], ["CategoryId", t])
                 default:
                     Log_1.Log.CheckError() && Log_1.Log.Error("DollGrabMachine", 94, "[DollGrabMachineComp] 抓取时间球请求失败", ["errorCode", t.Q4n])
             }
-        })) : ((t = new Protocol_1.Aki.Protocol.qfp).Ox0 = this.EIe.GetCreatureDataId(); t.jfp = e.ItemId, Net_1.Net.Call(17827, t; t =>
+        })) : ((t = new Protocol_1.Aki.Protocol.qfp).Ox0 = this.EIe.GetCreatureDataId(); t.jfp = e.ItemId, Net_1.Net.Call(26643, t; t =>
         {
             if (void 0 !== t) switch (t.Q4n)
             {
@@ -804,6 +804,6 @@ i.GetName()])
         this.$kv && (t ? (this.vLp(this.$kv.ItemActor, !0, !1, !1); this.$kv.ItemActor.TogglePlayShow(!0, ModelManager_1.ModelManager.DollGrabModel.DollGrabMachineGlobalConfig?.展示动画播放速率 ?? 1)) : (this.$kv.ItemActor.D_K2_SetActorLocation(this.Hte.ActorTransform.TransformPosition(this.$kv.OriginLocation.ToUeVector()), !1, void 0, !0); this.$kv.ItemActor.TogglePlayShow(!1, 1); this.vLp(this.$kv.ItemActor, !1, !1, !1)), i) && (this.$kv = void 0)
     }
 };
-SceneItemDollGrabMachineComponent = SceneItemDollGrabMachineComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(380)], SceneItemDollGrabMachineComponent);
+SceneItemDollGrabMachineComponent = SceneItemDollGrabMachineComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(382)], SceneItemDollGrabMachineComponent);
 exports.SceneItemDollGrabMachineComponent = SceneItemDollGrabMachineComponent;
 //# sourceMappingURL=SceneItemDollGrabMachineComponent.js.map

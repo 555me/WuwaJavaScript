@@ -19,68 +19,68 @@ class AiObjectDeleterProvider
 {
     constructor(e)
     {
-        this.ugS = e?.QuestMgr ?? QuestManager_1.QuestManager.Instance;
-        this.cgS = e?.LevelPlayMgr ?? LevelPlayManager_1.LevelPlayManager.Instance;
-        this.dgS = e?.FlowListMgr ?? FlowListManager_1.FlowListManager.Instance;
-        this.mgS = e?.LdmHub ?? LevelDataManager_1.LevelDataManagerHub.Instance;
-        this.ggS = e?.TemplateMgr ?? EntityTemplateManager_1.EntityTemplateManager.Instance;
-        this.fgS = e?.BundleMgr ?? EntityBundleManager_1.EntityBundleManager.Instance;
-        this.CgS = e?.BtFragmentMgr ?? BehaviorTreeFragmentManager_1.BehaviorTreeFragmentManager.Instance;
-        this.vgS = e?.UeObjectDeleterService ?? new AiUeObjectDeleterProvider_1.AiUeObjectDeleterProvider
+        this.zpS = e?.QuestMgr ?? QuestManager_1.QuestManager.Instance;
+        this.JpS = e?.LevelPlayMgr ?? LevelPlayManager_1.LevelPlayManager.Instance;
+        this.ZpS = e?.FlowListMgr ?? FlowListManager_1.FlowListManager.Instance;
+        this.evS = e?.LdmHub ?? LevelDataManager_1.LevelDataManagerHub.Instance;
+        this.tvS = e?.TemplateMgr ?? EntityTemplateManager_1.EntityTemplateManager.Instance;
+        this.ivS = e?.BundleMgr ?? EntityBundleManager_1.EntityBundleManager.Instance;
+        this.rvS = e?.BtFragmentMgr ?? BehaviorTreeFragmentManager_1.BehaviorTreeFragmentManager.Instance;
+        this.nvS = e?.UeObjectDeleterService ?? new AiUeObjectDeleterProvider_1.AiUeObjectDeleterProvider
     }
     DeleteEntity(e, t)
     {
-        var r = this.mgS.GetLevelDataManagerById(e);
+        var r = this.evS.GetLevelDataManagerById(e);
         if (!r) throw new Error(`DeleteEntity: 地图 ${e} 不存在`);
         e = r.GetEntityData(t);
-        r.RemoveEntityData(t), e && this.vgS.DestroyEntityActor(e)
+        r.RemoveEntityData(t), e && this.nvS.DestroyEntityActor(e)
     }
     DeleteEntityTemplate(e)
     {
         if (!e) throw new Error("DeleteEntityTemplate: blueprintType 非法：" + e);
-        this.ggS.DeleteTemplate(e)
+        this.tvS.DeleteTemplate(e)
     }
     DeleteQuest(e)
     {
-        this.ugS.RemoveQuestNotIncludeRefs(e, !0)
+        this.zpS.RemoveQuestNotIncludeRefs(e, !0)
     }
     DeleteLevelPlay(e)
     {
-        this.cgS.RemoveLevelPlayNotIncludeRefs(e, !0)
+        this.JpS.RemoveLevelPlayNotIncludeRefs(e, !0)
     }
     DeleteFlowList(e)
     {
-        if (!this.dgS.GetById(e)) throw new Error(`DeleteFlowList: 流程列表 ${e} 不存在`);
-        this.dgS.RemoveFlowList(e)
+        if (!this.ZpS.GetById(e)) throw new Error(`DeleteFlowList: 流程列表 ${e} 不存在`);
+        this.ZpS.RemoveFlowList(e)
     }
     DeleteFlow(e, t)
     {
-        var r = this.dgS.GetById(e);
+        var r = this.ZpS.GetById(e);
         if (!r) throw new Error(`DeleteFlow: 流程列表 ${e} 不存在`);
         if (!r.Flows.find(e => e.Id === t)) throw new Error(`DeleteFlow: 流程 ${t} 不存在于流程列表 ` + e);
-        this.dgS.RemoveFlowInfoNotIncludeRefs((0, EditorObjectUid_1.genFlowUid)(e, t))
+        this.ZpS.RemoveFlowInfoNotIncludeRefs((0, EditorObjectUid_1.genFlowUid)(e, t))
     }
     DeleteFlowState(e, t, r)
     {
-        var i = this.dgS.GetById(e);
+        var i = this.ZpS.GetById(e);
         if (!i) throw new Error(`DeleteFlowState: 流程列表 ${e} 不存在`);
         var o = i.Flows.find(e => e.Id === t);
         if (!o) throw new Error(`DeleteFlowState: 流程 ${t} 不存在于流程列表 ` + e);
-        var a = this.dgS.GetPathById(e);
+        var a = this.ZpS.GetPathById(e);
         if (!a) throw new Error(`DeleteFlowState: 流程列表 ${e} 路径不存在`);
         if (!Flow_1.editorFlowOp.RemoveState(o, r)) throw new Error(`DeleteFlowState: 状态 ${r} 不存在于流程 ` + t);
         FlowList_1.flowListOp.UpdateReferenceAndChildren(i);
-        this.dgS.Save(i, a)
+        this.ZpS.Save(i, a)
     }
     DeleteEntityBundle(e)
     {
-        this.fgS.RemoveBundle(e)
+        this.ivS.RemoveBundle(e)
     }
     DeleteBehaviorTreeFragment(e)
     {
-        var t = this.CgS.GetPathById(e);
+        var t = this.rvS.GetPathById(e);
         if (!t) throw new Error(`DeleteBehaviorTreeFragment: 行为树片段 ${e} 不存在`);
-        this.CgS.Remove(t)
+        this.rvS.Remove(t)
     }
 }
 exports.AiObjectDeleterProvider = AiObjectDeleterProvider;

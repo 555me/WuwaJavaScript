@@ -47,11 +47,11 @@ class ActivityRunController extends ActivityControllerBase_1.ActivityControllerB
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(21077, ActivityRunController.PFe), Net_1.Net.Register(21009, ActivityRunController.xFe)
+        Net_1.Net.Register(28600, ActivityRunController.PFe), Net_1.Net.Register(25237, ActivityRunController.xFe)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(21077), Net_1.Net.UnRegister(21009)
+        Net_1.Net.UnRegister(28600), Net_1.Net.UnRegister(25237)
     }
     static SelectDefaultChallengeId(e)
     {
@@ -61,7 +61,7 @@ class ActivityRunController extends ActivityControllerBase_1.ActivityControllerB
     static wFe()
     {
         var e = new Protocol_1.Aki.Protocol.xhs;
-        Net_1.Net.Call(21481, e; e =>
+        Net_1.Net.Call(15418, e; e =>
         {
             ModelManager_1.ModelManager.ActivityRunModel.OnReceiveMessageData(e)
         })
@@ -70,17 +70,17 @@ class ActivityRunController extends ActivityControllerBase_1.ActivityControllerB
     {
         var e = new Protocol_1.Aki.Protocol.qhs;
         e.e8n = t;
-        e.t8n = i, Net_1.Net.Call(24399, e; e =>
+        e.t8n = i, Net_1.Net.Call(18520, e; e =>
         {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21667) : ModelManager_1.ModelManager.ActivityRunModel.OnGetChallengeReward(t, i)
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21815) : ModelManager_1.ModelManager.ActivityRunModel.OnGetChallengeReward(t, i)
         })
     }
     static RequestTransToParkourChallenge(e)
     {
         var t = new Protocol_1.Aki.Protocol.khs;
-        t.e8n = e, Net_1.Net.Call(27756, t; e =>
+        t.e8n = e, Net_1.Net.Call(27770, t; e =>
         {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16542) : (UiManager_1.UiManager.CloseView("ActivityRunSuccessView"), UiManager_1.UiManager.CloseView("ActivityRunFailView"))
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29037) : (UiManager_1.UiManager.CloseView("ActivityRunSuccessView"), UiManager_1.UiManager.CloseView("ActivityRunFailView"))
         })
     }
 }(exports.ActivityRunController = ActivityRunController).PFe = e =>

@@ -69,6 +69,6 @@ let CharacterOutlookComponent = class CharacterOutlookComponent extends BaseOutl
         return !!this.ActorComp && (e = ConfigManager_1.ConfigManager.RoleConfig.GetBaseRoleId(this.ActorComp.CreatureData.GetPbDataId()), ModelManager_1.ModelManager.RoleModel.IsMainRole(e)) && 0 === ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender()
     }
 };
-CharacterOutlookComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(356)], CharacterOutlookComponent);
+CharacterOutlookComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(358)], CharacterOutlookComponent);
 exports.CharacterOutlookComponent = CharacterOutlookComponent;
 //# sourceMappingURL=CharacterOutlookComponent.js.map

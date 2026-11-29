@@ -38,11 +38,11 @@ class GachaController extends UiControllerBase_1.UiControllerBase
     }
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(20485, GachaController.OnGachaResultNotify), Net_1.Net.Register(15278, GachaController.OnGachaNewNotify), Net_1.Net.Register(15918, GachaController.OnGachaDiscountNotify)
+        Net_1.Net.Register(28624, GachaController.OnGachaResultNotify), Net_1.Net.Register(19691, GachaController.OnGachaNewNotify), Net_1.Net.Register(17962, GachaController.OnGachaDiscountNotify)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(20485), Net_1.Net.UnRegister(15278), Net_1.Net.UnRegister(15918)
+        Net_1.Net.UnRegister(28624), Net_1.Net.UnRegister(19691), Net_1.Net.UnRegister(17962)
     }
     static CanCloseView()
     {
@@ -65,35 +65,35 @@ class GachaController extends UiControllerBase_1.UiControllerBase
             e && GachaController.ZHt.add(e.GetDataId())
         });
         var n;
-        r = await Net_1.Net.CallAsync(19232, r);
-        r && (r.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrGachaIsNotInOpenTime ? (n = new ConfirmBoxDefine_1.ConfirmBoxDataNew(67), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(n); this.zHt()) : r.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(r.Q4n, 28271) : (ModelManager_1.ModelManager.GachaModel.UpdateCount(e, a, o); ModelManager_1.ModelManager.GachaModel.CurGachaResult = r.tws, UiManager_1.UiManager.OpenView("DrawMainView"), KuroSdkReport_1.KuroSdkReport.OnGachaResult(e, r.tws)))
+        r = await Net_1.Net.CallAsync(15674, r);
+        r && (r.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrGachaIsNotInOpenTime ? (n = new ConfirmBoxDefine_1.ConfirmBoxDataNew(67), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(n); this.zHt()) : r.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(r.Q4n, 24377) : (ModelManager_1.ModelManager.GachaModel.UpdateCount(e, a, o); ModelManager_1.ModelManager.GachaModel.CurGachaResult = r.tws, UiManager_1.UiManager.OpenView("DrawMainView"), KuroSdkReport_1.KuroSdkReport.OnGachaResult(e, r.tws)))
     }
     static async GachaPoolDetailRequestAsync(e)
     {
         var a = Protocol_1.Aki.Protocol._m_.create();
-        e = (a.o9n = e, await Net_1.Net.CallAsync(21264, a));
-        return e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18488), e
+        e = (a.o9n = e, await Net_1.Net.CallAsync(22753, a));
+        return e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29972), e
     }
     static GachaInfoRequest(a; e = 0)
     {
         var o = TimeUtil_1.TimeUtil.GetServerTime() - this.ejt;
-        this.ejt = TimeUtil_1.TimeUtil.GetServerTime(), o < this.tjt ? a && !UiManager_1.UiManager.IsViewOpen("GachaMainView") && UiManager_1.UiManager.OpenView("GachaMainView") : (o = Protocol_1.Aki.Protocol.Xrs.create(), Net_1.Net.Call(25069, o; e =>
+        this.ejt = TimeUtil_1.TimeUtil.GetServerTime(), o < this.tjt ? a && !UiManager_1.UiManager.IsViewOpen("GachaMainView") && UiManager_1.UiManager.OpenView("GachaMainView") : (o = Protocol_1.Aki.Protocol.Xrs.create(), Net_1.Net.Call(24769, o; e =>
         {
-            e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22256) : ModelManager_1.ModelManager.LoadingModel?.IsLoading ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Gacha", 35, "[GachaController.GachaInfoRequest] 在Loading中,打开抽卡界面取消") : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Gacha", 35, "抽卡服务端数据:", ["Result", JSON.stringify(e)]), ModelManager_1.ModelManager.GachaModel.InitGachaInfoMap(e.zUs); ModelManager_1.ModelManager.GachaModel.TodayResultCount = e.ZUs; ModelManager_1.ModelManager.GachaModel.RecordId = e.ews, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshGachaMainView), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnOpenGachaChanged), a && !UiManager_1.UiManager.IsViewOpen("GachaMainView") && UiManager_1.UiManager.OpenView("GachaMainView")) : Log_1.Log.CheckError() && Log_1.Log.Error("Gacha", 8, "请求抽奖数据失败")
+            e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24599) : ModelManager_1.ModelManager.LoadingModel?.IsLoading ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Gacha", 35, "[GachaController.GachaInfoRequest] 在Loading中,打开抽卡界面取消") : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Gacha", 35, "抽卡服务端数据:", ["Result", JSON.stringify(e)]), ModelManager_1.ModelManager.GachaModel.InitGachaInfoMap(e.zUs); ModelManager_1.ModelManager.GachaModel.TodayResultCount = e.ZUs; ModelManager_1.ModelManager.GachaModel.RecordId = e.ews, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshGachaMainView), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnOpenGachaChanged), a && !UiManager_1.UiManager.IsViewOpen("GachaMainView") && UiManager_1.UiManager.OpenView("GachaMainView")) : Log_1.Log.CheckError() && Log_1.Log.Error("Gacha", 8, "请求抽奖数据失败")
         }))
     }
     static async GachaInfoRequestAsync()
     {
         var e = TimeUtil_1.TimeUtil.GetServerTime() - this.ejt;
-        this.ejt = TimeUtil_1.TimeUtil.GetServerTime(), e < this.tjt || (e = Protocol_1.Aki.Protocol.Xrs.create(), (e = await Net_1.Net.CallAsync(25069, e)) ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22256) : ModelManager_1.ModelManager.LoadingModel?.IsLoading ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Gacha", 35, "[GachaController.GachaInfoRequest] 在Loading中,打开抽卡界面取消") : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Gacha", 35, "抽卡服务端数据-Async:", ["Result", JSON.stringify(e)]), ModelManager_1.ModelManager.GachaModel.InitGachaInfoMap(e.zUs); ModelManager_1.ModelManager.GachaModel.TodayResultCount = e.ZUs; ModelManager_1.ModelManager.GachaModel.RecordId = e.ews, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshGachaMainView), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnOpenGachaChanged)) : Log_1.Log.CheckError() && Log_1.Log.Error("Gacha", 8, "请求抽奖数据失败"))
+        this.ejt = TimeUtil_1.TimeUtil.GetServerTime(), e < this.tjt || (e = Protocol_1.Aki.Protocol.Xrs.create(), (e = await Net_1.Net.CallAsync(24769, e)) ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24599) : ModelManager_1.ModelManager.LoadingModel?.IsLoading ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Gacha", 35, "[GachaController.GachaInfoRequest] 在Loading中,打开抽卡界面取消") : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Gacha", 35, "抽卡服务端数据-Async:", ["Result", JSON.stringify(e)]), ModelManager_1.ModelManager.GachaModel.InitGachaInfoMap(e.zUs); ModelManager_1.ModelManager.GachaModel.TodayResultCount = e.ZUs; ModelManager_1.ModelManager.GachaModel.RecordId = e.ews, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshGachaMainView), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnOpenGachaChanged)) : Log_1.Log.CheckError() && Log_1.Log.Error("Gacha", 8, "请求抽奖数据失败"))
     }
     static TryGachaInfoRequest(a)
     {
         var e = TimeUtil_1.TimeUtil.GetServerTime() - this.ejt;
         e = (this.ejt = TimeUtil_1.TimeUtil.GetServerTime(), e < this.tjt && a?.(!0), Protocol_1.Aki.Protocol.Xrs.create());
-        Net_1.Net.Call(25069, e; e =>
+        Net_1.Net.Call(24769, e; e =>
         {
-            e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22256), a?.(!1)) : ModelManager_1.ModelManager.LoadingModel?.IsLoading ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Gacha", 35, "[GachaController.GachaInfoRequest] 在Loading中,打开抽卡界面取消"), a?.(!1)) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Gacha", 35, "抽卡服务端数据:", ["Result", JSON.stringify(e)]), ModelManager_1.ModelManager.GachaModel.InitGachaInfoMap(e.zUs); ModelManager_1.ModelManager.GachaModel.TodayResultCount = e.ZUs; ModelManager_1.ModelManager.GachaModel.RecordId = e.ews, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshGachaMainView), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnOpenGachaChanged), a?.(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Gacha", 8, "请求抽奖数据失败"), a?.(!1))
+            e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24599), a?.(!1)) : ModelManager_1.ModelManager.LoadingModel?.IsLoading ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Gacha", 35, "[GachaController.GachaInfoRequest] 在Loading中,打开抽卡界面取消"), a?.(!1)) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Gacha", 35, "抽卡服务端数据:", ["Result", JSON.stringify(e)]), ModelManager_1.ModelManager.GachaModel.InitGachaInfoMap(e.zUs); ModelManager_1.ModelManager.GachaModel.TodayResultCount = e.ZUs; ModelManager_1.ModelManager.GachaModel.RecordId = e.ews, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshGachaMainView), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnOpenGachaChanged), a?.(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Gacha", 8, "请求抽奖数据失败"), a?.(!1))
         })
     }
     static OpenGachaView(a)
@@ -107,9 +107,9 @@ class GachaController extends UiControllerBase_1.UiControllerBase
     {
         var e = Protocol_1.Aki.Protocol.eos.create();
         e.t9n = a;
-        e.o9n = o, Net_1.Net.Call(29160, e; e =>
+        e.o9n = o, Net_1.Net.Call(18382, e; e =>
         {
-            e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19735) : (e = ModelManager_1.ModelManager.GachaModel.GetGachaInfo(a)) ? (e.UsePoolId = o, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.GachaPoolSelectResponse, a, o)) : Log_1.Log.CheckError() && Log_1.Log.Error("Gacha", 44, "卡池设置失败") : Log_1.Log.CheckError() && Log_1.Log.Error("Gacha", 44, "选择卡池失败")
+            e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 26770) : (e = ModelManager_1.ModelManager.GachaModel.GetGachaInfo(a)) ? (e.UsePoolId = o, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.GachaPoolSelectResponse, a, o)) : Log_1.Log.CheckError() && Log_1.Log.Error("Gacha", 44, "卡池设置失败") : Log_1.Log.CheckError() && Log_1.Log.Error("Gacha", 44, "选择卡池失败")
         })
     }
     static PreloadGachaResultResource(e)

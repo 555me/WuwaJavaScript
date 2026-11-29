@@ -231,7 +231,7 @@ class PhotographView extends UiTickViewBase_1.UiTickViewBase
         };
         this.KQi = () =>
         {
-            PhotographController_1.PhotographController.IsFightPhotoCameraClosing() || (UiManager_1.UiManager.IsViewOpen("PhotographSetupView") && UiManager_1.UiManager.CloseView("PhotographSetupView"), PhotographController_1.PhotographController.SetHasTakenPhotoInThisSession(), Net_1.Net.Send(27304, Protocol_1.Aki.Protocol._Zn.create()), PhotographController_1.PhotographController.ScreenShot(
+            PhotographController_1.PhotographController.IsFightPhotoCameraClosing() || (UiManager_1.UiManager.IsViewOpen("PhotographSetupView") && UiManager_1.UiManager.CloseView("PhotographSetupView"), PhotographController_1.PhotographController.SetHasTakenPhotoInThisSession(), Net_1.Net.Send(27667, Protocol_1.Aki.Protocol._Zn.create()), PhotographController_1.PhotographController.ScreenShot(
             {
                 ScreenShot: !0,
                 PrepareFullScreenShot: !0,

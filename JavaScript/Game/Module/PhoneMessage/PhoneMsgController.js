@@ -40,11 +40,11 @@ class PhoneMsgController extends ControllerBase_1.ControllerBase
     }
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(23082, PhoneMsgController.Clf), Net_1.Net.Register(18965, PhoneMsgController.plf)
+        Net_1.Net.Register(19319, PhoneMsgController.Clf), Net_1.Net.Register(16878, PhoneMsgController.plf)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(23082), Net_1.Net.UnRegister(18965)
+        Net_1.Net.UnRegister(19319), Net_1.Net.UnRegister(16878)
     }
     static QuickOpenPhoneMsgPanelViewBig(e, n)
     {
@@ -121,7 +121,7 @@ class PhoneMsgController extends ControllerBase_1.ControllerBase
     static RequestAllMsg()
     {
         var e = new Protocol_1.Aki.Protocol.Iaf;
-        Net_1.Net.Call(19425, e; e =>
+        Net_1.Net.Call(27824, e; e =>
         {
             e && e.Faf && (ModelManager_1.ModelManager.PhoneMsgModel.InitChatShow(e.Vaf, e.jaf, e.kWy, e.qWy, e.Naf, e.Haf, e.GWy, e.OWy), ModelManager_1.ModelManager.PhoneMsgModel.AddMessages(e.Faf, void 0, !1, !0))
         })
@@ -133,11 +133,11 @@ class PhoneMsgController extends ControllerBase_1.ControllerBase
         {
             if (n.IsRead) return !0;
             var a = new Protocol_1.Aki.Protocol.baf;
-            a = (a.v9n = e, await Net_1.Net.CallAsync(25131, a));
+            a = (a.v9n = e, await Net_1.Net.CallAsync(22565, a));
             if (a)
             {
                 if (a.G9n === Protocol_1.Aki.Protocol.Q4n.KRs) return n.IsRead = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhoneMsgSetAsRead, e), !0;
-                ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(a.G9n, 16177)
+                ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(a.G9n, 22561)
             }
         }
         return !1
@@ -145,11 +145,11 @@ class PhoneMsgController extends ControllerBase_1.ControllerBase
     static async ShortMessageReplyAsync(e, n, a)
     {
         var o = new Protocol_1.Aki.Protocol.waf;
-        o = (o.v9n = e, o.$af = n; o.Waf = a, await Net_1.Net.CallAsync(22894, o));
+        o = (o.v9n = e, o.$af = n; o.Waf = a, await Net_1.Net.CallAsync(19917, o));
         if (o)
         {
             if (o.G9n === Protocol_1.Aki.Protocol.Q4n.KRs) return ModelManager_1.ModelManager.PhoneMsgModel.SetShortMsgOptionData(e, n, a), !0;
-            ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(o.G9n, 24310)
+            ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(o.G9n, 15611)
         }
         return !1
     }
@@ -159,11 +159,11 @@ class PhoneMsgController extends ControllerBase_1.ControllerBase
         if (n)
         {
             var a = new Protocol_1.Aki.Protocol.Paf;
-            a = (a.v9n = e, await Net_1.Net.CallAsync(29328, a));
+            a = (a.v9n = e, await Net_1.Net.CallAsync(25967, a));
             if (a)
             {
                 if (a.G9n === Protocol_1.Aki.Protocol.Q4n.KRs) return n.IsReceived = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhoneMsgSetReceived, e), !0;
-                ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(a.G9n, 24310)
+                ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(a.G9n, 15611)
             }
         }
         return !1
@@ -175,11 +175,11 @@ class PhoneMsgController extends ControllerBase_1.ControllerBase
         if (o)
         {
             var r = new Protocol_1.Aki.Protocol.Uaf;
-            r = (r.v9n = e; r.Oaf = n; r.CM_ = a, await Net_1.Net.CallAsync(22887, r));
+            r = (r.v9n = e; r.Oaf = n; r.CM_ = a, await Net_1.Net.CallAsync(27550, r));
             if (r)
             {
                 if (r.G9n === Protocol_1.Aki.Protocol.Q4n.KRs) return o.LatestProgress = n, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhoneMsgReadProgressUpdate, e, n, a), !0;
-                ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(r.G9n, 19489)
+                ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(r.G9n, 16431)
             }
         }
         return !1
@@ -188,25 +188,25 @@ class PhoneMsgController extends ControllerBase_1.ControllerBase
     {
         var e = new Protocol_1.Aki.Protocol.kaf;
         e.Vaf = n;
-        e.jaf = a, Net_1.Net.Call(27855, e; e =>
+        e.jaf = a, Net_1.Net.Call(15866, e; e =>
         {
-            e && (e.G9n === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.PhoneMsgModel.CurrentUsingChatDialogId = n; ModelManager_1.ModelManager.PhoneMsgModel.CurrentUsingChatBgId = a, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhoneMsgChatShowChange)) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 27652))
+            e && (e.G9n === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.PhoneMsgModel.CurrentUsingChatDialogId = n; ModelManager_1.ModelManager.PhoneMsgModel.CurrentUsingChatBgId = a, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhoneMsgChatShowChange)) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 26988))
         })
     }
     static SendChangeChatThemeRequest(n)
     {
         var e = new Protocol_1.Aki.Protocol.DWy;
-        e.kWy = n, Net_1.Net.Call(29084, e; e =>
+        e.kWy = n, Net_1.Net.Call(28714, e; e =>
         {
-            e && (e.G9n === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.PhoneMsgModel.CurrentUsingChatThemeId = n, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhoneMsgChatShowChange)) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 21146))
+            e && (e.G9n === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.PhoneMsgModel.CurrentUsingChatThemeId = n, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhoneMsgChatShowChange)) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 22066))
         })
     }
     static SendChangeChatCharmRequest(n)
     {
         var e = new Protocol_1.Aki.Protocol.UWy;
-        e.qWy = n, Net_1.Net.Call(23634, e; e =>
+        e.qWy = n, Net_1.Net.Call(16253, e; e =>
         {
-            e && (e.G9n === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.PhoneMsgModel.CurrentUsingChatCharmId = n, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhoneMsgChatShowChange)) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 15958))
+            e && (e.G9n === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.PhoneMsgModel.CurrentUsingChatCharmId = n, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhoneMsgChatShowChange)) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 27617))
         })
     }
     static OpenAttachmentImgView(e)

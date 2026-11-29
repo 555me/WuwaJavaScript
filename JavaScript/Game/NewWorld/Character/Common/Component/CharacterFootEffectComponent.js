@@ -271,7 +271,7 @@ this.uae]);
     }
     Mzd()
     {
-        var i = this.Entity?.GetComponent(227);
+        var i = this.Entity?.GetComponent(229);
         if (i)
         {
             let t = void 0;
@@ -335,7 +335,7 @@ this.uae]);
         var t = this.n0u();
         this.Xrg.Stop();
         this.Yrg.Start();
-        this.Entity.GetComponent(211)?.PostFootstepAudio(t);
+        this.Entity.GetComponent(213)?.PostFootstepAudio(t);
         this.Yrg.Stop()
     }
     k5r()

@@ -13,10 +13,10 @@ class LinkCooperationHandler
     {
         this.Tsh = new Map
     }
-    Trigger(e, t)
+    Trigger(e, t, r)
     {
-        var r;
-        return !(!t.IsAutoRole() || !(t = t.EntityHandle.Entity) || !ModelManager_1.ModelManager.BattleLinkModel.CanUseLinkSkill(t.Id) || (r = this.Tsh.get(t.Id)) && Date.now() - r < BattleLinkDefine_1.LINK_TRIGGER_INTERVAL || (this.Tsh.set(t.Id, Date.now()), BattleLinkController_1.BattleLinkController.UseLinkSkill(t), 0))
+        var n;
+        return !(!t.IsAutoRole() || !(t = t.EntityHandle.Entity) || !ModelManager_1.ModelManager.BattleLinkModel.CanUseLinkSkill(t.Id) || (n = this.Tsh.get(t.Id)) && Date.now() - n < BattleLinkDefine_1.LINK_TRIGGER_INTERVAL || (this.Tsh.set(t.Id, Date.now()), BattleLinkController_1.BattleLinkController.UseLinkSkill(t), 0))
     }
     Clear()
     {

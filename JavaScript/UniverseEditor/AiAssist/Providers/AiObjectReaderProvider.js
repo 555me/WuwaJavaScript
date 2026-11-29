@@ -17,13 +17,13 @@ class AiObjectReaderProvider
 {
     constructor(e)
     {
-        this.ugS = e?.QuestMgr ?? QuestManager_1.QuestManager.Instance;
-        this.cgS = e?.LevelPlayMgr ?? LevelPlayManager_1.LevelPlayManager.Instance;
-        this.dgS = e?.FlowListMgr ?? FlowListManager_1.FlowListManager.Instance;
-        this.mgS = e?.LdmHub ?? LevelDataManager_1.LevelDataManagerHub.Instance;
-        this.ggS = e?.TemplateMgr ?? EntityTemplateManager_1.EntityTemplateManager.Instance;
-        this.fgS = e?.BundleMgr ?? EntityBundleManager_1.EntityBundleManager.Instance;
-        this.CgS = e?.BtFragmentMgr ?? BehaviorTreeFragmentManager_1.BehaviorTreeFragmentManager.Instance
+        this.zpS = e?.QuestMgr ?? QuestManager_1.QuestManager.Instance;
+        this.JpS = e?.LevelPlayMgr ?? LevelPlayManager_1.LevelPlayManager.Instance;
+        this.ZpS = e?.FlowListMgr ?? FlowListManager_1.FlowListManager.Instance;
+        this.evS = e?.LdmHub ?? LevelDataManager_1.LevelDataManagerHub.Instance;
+        this.tvS = e?.TemplateMgr ?? EntityTemplateManager_1.EntityTemplateManager.Instance;
+        this.ivS = e?.BundleMgr ?? EntityBundleManager_1.EntityBundleManager.Instance;
+        this.rvS = e?.BtFragmentMgr ?? BehaviorTreeFragmentManager_1.BehaviorTreeFragmentManager.Instance
     }
     GetRelationData(e)
     {
@@ -55,34 +55,34 @@ class AiObjectReaderProvider
         switch (e)
         {
             case "Entity":
-                return this.SgS(t);
+                return this.avS(t);
             case "Quest":
-                return this.MgS();
+                return this.hvS();
             case "LevelPlay":
-                return this.EgS();
+                return this.lvS();
             case "Flow":
-                return this.IgS();
+                return this._vS();
             case "EntityTemplate":
-                return this.TgS();
+                return this.uvS();
             case "Prefab":
-                return this.RgS();
+                return this.cvS();
             case "BehaviorTreeFragment":
-                return this.LgS();
+                return this.dvS();
             default:
                 return []
         }
     }
     GetEntityTemplateById(e)
     {
-        return this.ggS.GetTemplateById(e)
+        return this.tvS.GetTemplateById(e)
     }
     GetEntityTemplateByBpType(e)
     {
-        return this.ggS.GetTemplateByBpType(e)
+        return this.tvS.GetTemplateByBpType(e)
     }
     ListEntityTemplatesDetailed(e)
     {
-        var t = this.ggS.GetAllTemplate();
+        var t = this.tvS.GetAllTemplate();
         r = e ? e.toLowerCase() : void 0;
         a = [];
         for (const i of t) r && !i.Name.toLowerCase().includes(r) && !i.BlueprintType.toLowerCase().includes(r) || a.push(
@@ -94,12 +94,12 @@ class AiObjectReaderProvider
         });
         return a
     }
-    SgS(e)
+    avS(e)
     {
         var t = [];
-        for (const i of void 0 !== e ? [e] : this.mgS.GetLevelIds())
+        for (const i of void 0 !== e ? [e] : this.evS.GetLevelIds())
         {
-            var r = this.mgS.GetLevelDataManagerById(i);
+            var r = this.evS.GetLevelDataManagerById(i);
             if (r)
                 for (var [a] of r.EntityRecordMap)
                 {
@@ -113,9 +113,9 @@ class AiObjectReaderProvider
         }
         return t
     }
-    MgS()
+    hvS()
     {
-        return this.ugS.Quests.map(e =>
+        return this.zpS.Quests.map(e =>
         {
             e = (0, EditorObject_1.genQuestUid)(e.Id);
             return {
@@ -124,9 +124,9 @@ class AiObjectReaderProvider
             }
         })
     }
-    EgS()
+    lvS()
     {
-        return this.cgS.LevelPlays.map(e =>
+        return this.JpS.LevelPlays.map(e =>
         {
             e = (0, EditorObject_1.genLevelPlayUidByObj)(e);
             return {
@@ -135,10 +135,10 @@ class AiObjectReaderProvider
             }
         })
     }
-    IgS()
+    _vS()
     {
         var e = [];
-        for (const r of this.dgS.FlowListItems)
+        for (const r of this.ZpS.FlowListItems)
             for (const a of r.FlowList.Flows)
             {
                 var t = (0, EditorObject_1.genFlowUid)(r.FlowList.Id, a.Id);
@@ -150,9 +150,9 @@ class AiObjectReaderProvider
             }
         return e
     }
-    TgS()
+    uvS()
     {
-        return this.ggS.GetAllTemplate().map(e =>
+        return this.tvS.GetAllTemplate().map(e =>
         {
             e = (0, EditorObject_1.genEntityTemplateUid)(e.BlueprintType);
             return {
@@ -161,9 +161,9 @@ class AiObjectReaderProvider
             }
         })
     }
-    RgS()
+    cvS()
     {
-        return this.fgS.GetAllBundle().map(e =>
+        return this.ivS.GetAllBundle().map(e =>
         {
             e = (0, EditorObject_1.genPrefabUid)(e.PrefabId);
             return {
@@ -172,9 +172,9 @@ class AiObjectReaderProvider
             }
         })
     }
-    LgS()
+    dvS()
     {
-        return this.CgS.FragmentItems.map(e =>
+        return this.rvS.FragmentItems.map(e =>
         {
             e = (0, EditorObject_1.genBehaviorTreeFragmentUid)(e.Fragment.Id);
             return {

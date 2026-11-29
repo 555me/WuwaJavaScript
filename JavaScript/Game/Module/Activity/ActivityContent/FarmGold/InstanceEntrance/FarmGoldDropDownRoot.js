@@ -20,18 +20,18 @@ class FarmGoldDropDownRoot extends UiPanelBase_1.UiPanelBase
         this.Pe = void 0;
         this.lLt = void 0;
         this.xqe = void 0;
-        this.siM = t =>
+        this.lfM = t =>
         {
             var i = this.GetScrollViewWithScrollbar(3);
             this.OUt(!i.RootUIComp.bIsUIActive)
         };
-        this.aiM = () =>
+        this._fM = () =>
         {
             var t = new FarmGoldDropDownItem_1.FarmGoldDropDownItem;
             return t.SetActivityData(this.CNe);
-            t.SetClickCallback(this.hiM), t
+            t.SetClickCallback(this.ufM), t
         };
-        this.hiM = (t, i) =>
+        this.ufM = (t, i) =>
         {
             this.xqe.GetSelectedIndex() !== i && (i = this.CNe.GetLevelDataByIndex(this.Pe.GetConfig().SortId - 1), ActivityControllerHolder_1.ActivityControllerHolder.FarmGoldController.RequestSetDifficulty(this.CNe.Id; i.GetInstId(), t); this.OUt(!1))
         };
@@ -44,11 +44,11 @@ class FarmGoldDropDownRoot extends UiPanelBase_1.UiPanelBase
     {
         this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UIText], [3, UE.UIScrollViewWithScrollbarComponent], [4, UE.UIItem]];
         this.BtnBindInfo = [[0;
-this.siM]]
+this.lfM]]
     }
     OnStart()
     {
-        this.xqe = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(3); this.aiM; this.GetItem(4).GetOwner());
+        this.xqe = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(3); this._fM; this.GetItem(4).GetOwner());
         this.OUt(!1)
     }
     SetActivityData(t)
@@ -58,15 +58,15 @@ this.siM]]
     RefreshLevelData(t)
     {
         this.Pe = t;
-        this.liM();
-        this._iM()
+        this.cfM();
+        this.dfM()
     }
-    _iM()
+    dfM()
     {
         var t;
         this.Pe && (t = this.CNe ? ConfigManager_1.ConfigManager.FarmGoldConfig.GetFarmGoldDifficultList(this.CNe.Id; this.Pe.GetInstId()) : []; this.xqe.RefreshByData(t); this.xqe.SelectGridProxy(this.Pe.GetSelectDifficultIndex()))
     }
-    liM()
+    cfM()
     {
         this.Pe && this.GetText(1).SetText(this.CNe.GetDifficultTogText(this.Pe.GetSelectDifficult()))
     }

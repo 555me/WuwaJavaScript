@@ -18,6 +18,6 @@ const EntityComponent_1 = require("../../../Core/Entity/EntityComponent");
 RegisterComponent_1 = require("../../../Core/Entity/RegisterComponent");
 let SceneItemGroupAiComponent = class SceneItemGroupAiComponent extends EntityComponent_1.EntityComponent
 {};
-SceneItemGroupAiComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(299)], SceneItemGroupAiComponent);
+SceneItemGroupAiComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(301)], SceneItemGroupAiComponent);
 exports.SceneItemGroupAiComponent = SceneItemGroupAiComponent;
 //# sourceMappingURL=SceneItemGroupAiComponent.js.map

@@ -34,7 +34,7 @@ class LevelConditionListenerCheckEntityHasSceneItemAttributeTag extends LevelLis
     {
         if (this.fMm?.Valid)
         {
-            var e = this.fMm.GetComponent(227);
+            var e = this.fMm.GetComponent(229);
             if (e)
                 for (const t of this.ListeningInfo.Tags) e.AddTagAddOrRemoveListener(t; this.gMm);
             else Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 40, "实体状态条件监听失败: 实体无Tag组件")
@@ -45,7 +45,7 @@ class LevelConditionListenerCheckEntityHasSceneItemAttributeTag extends LevelLis
     {
         if (EventSystem_1.EventSystem.RemoveAllTargetUseKey(this); this.kHa && this.kHa.Cancel(); this.kHa = void 0; this.fMm?.Valid)
         {
-            var e = this.fMm.GetComponent(227);
+            var e = this.fMm.GetComponent(229);
             if (e)
                 for (const t of this.ListeningInfo.Tags) e.RemoveTagAddOrRemoveListener(t; this.gMm)
         }

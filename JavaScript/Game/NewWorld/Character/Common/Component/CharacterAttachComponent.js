@@ -63,7 +63,7 @@ let CharacterAttachComponent = CharacterAttachComponent_1 = class CharacterAttac
         this.EIe = this.Entity.GetComponent(0);
         this.Hte = this.Entity.GetComponent(3);
         this.Gce = this.Entity.GetComponent(197);
-        this.Lie = this.Entity.GetComponent(227);
+        this.Lie = this.Entity.GetComponent(229);
         this.lpu = !0, EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf; this.hJl), !0
     }
     OnActivate()
@@ -74,7 +74,7 @@ let CharacterAttachComponent = CharacterAttachComponent_1 = class CharacterAttac
     yql()
     {
         var t, e, i, a;
-        this.EIe?.Valid && this.EIe.PbCombineTargetServerId && (i = this.EIe.PbCombineTargetServerId; e = ModelManager_1.ModelManager.CreatureModel.GetEntityId(i), (e = EntitySystem_1.EntitySystem.Get(e))?.Valid) && (t = ModelManager_1.ModelManager.CharacterModel.GetHandleByEntity(e), (e = e.GetComponent(199))?.Valid) && !e.HasFollower(ModelManager_1.ModelManager.CharacterModel.GetHandleByEntity(this.Entity)) && (e = e.GetFollowerAttachInfo(i)) && (i = t.Entity.GetComponent(78))?.Valid && (i = i.GetPartByIndex(e.jjn)) && !FNameUtil_1.FNameUtil.IsNothing(i.CombinePartSocketName) && (a = new UE.Vector(e.Iql?.X ?? 0, e.Iql?.Y ?? 0, e.Iql?.Z ?? 0); this.StartAttachToTarget(t, i.CombinePartSocketName, a, e.jjn, void 0); this.AttachToTarget(t, void 0, !1))
+        this.EIe?.Valid && this.EIe.PbCombineTargetServerId && (i = this.EIe.PbCombineTargetServerId; e = ModelManager_1.ModelManager.CreatureModel.GetEntityId(i), (e = EntitySystem_1.EntitySystem.Get(e))?.Valid) && (t = ModelManager_1.ModelManager.CharacterModel.GetHandleByEntity(e), (e = e.GetComponent(202))?.Valid) && !e.HasFollower(ModelManager_1.ModelManager.CharacterModel.GetHandleByEntity(this.Entity)) && (e = e.GetFollowerAttachInfo(i)) && (i = t.Entity.GetComponent(78))?.Valid && (i = i.GetPartByIndex(e.jjn)) && !FNameUtil_1.FNameUtil.IsNothing(i.CombinePartSocketName) && (a = new UE.Vector(e.Iql?.X ?? 0, e.Iql?.Y ?? 0, e.Iql?.Z ?? 0); this.StartAttachToTarget(t, i.CombinePartSocketName, a, e.jjn, void 0); this.AttachToTarget(t, void 0, !1))
     }
     Eql()
     {
@@ -91,7 +91,7 @@ let CharacterAttachComponent = CharacterAttachComponent_1 = class CharacterAttac
                     if (r?.Valid)
                     {
                         var h = ModelManager_1.ModelManager.CharacterModel.GetHandleByEntity(this.Entity);
-                        o = r.GetComponent(199);
+                        o = r.GetComponent(202);
                         if (o?.Valid && !this.HasFollower(ModelManager_1.ModelManager.CharacterModel.GetHandleByEntity(r)))
                         {
                             r = r.GetComponent(78);
@@ -144,19 +144,19 @@ this.r4a?.Id]), t && this.u4a(e, i); this.c4a(); this.m4a())
             --t)
         {
             var r = this.l4a[t];
-            r.Entity?.Valid && (r = r.Entity.GetComponent(199))?.Valid && r.DetachFromHost(e, e, i, a)
+            r.Entity?.Valid && (r = r.Entity.GetComponent(202))?.Valid && r.DetachFromHost(e, e, i, a)
         }
         this.l4a.length = 0
     }
     _4a()
     {
         var t;
-        this.r4a?.Valid && (t = this.r4a.Entity.GetComponent(199))?.Valid && t.d4a(ModelManager_1.ModelManager.CharacterModel.GetHandleByEntity(this.Entity))
+        this.r4a?.Valid && (t = this.r4a.Entity.GetComponent(202))?.Valid && t.d4a(ModelManager_1.ModelManager.CharacterModel.GetHandleByEntity(this.Entity))
     }
     m4a()
     {
         var t;
-        this.r4a?.Valid && (t = this.r4a.Entity.GetComponent(199))?.Valid && t.C4a(ModelManager_1.ModelManager.CharacterModel.GetHandleByEntity(this.Entity))
+        this.r4a?.Valid && (t = this.r4a.Entity.GetComponent(202))?.Valid && t.C4a(ModelManager_1.ModelManager.CharacterModel.GetHandleByEntity(this.Entity))
     }
     d4a(t)
     {
@@ -206,7 +206,7 @@ this.r4a?.Id]);
         i.Rql.Roll = 0;
         i.jjn = this.Mql;
         e.Dql = i;
-        e.Pql = MathUtils_1.MathUtils.NumberToLong(ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(this.r4a.Id)), CombatMessage_1.CombatNet.Call(28910; this.Entity, e; t =>
+        e.Pql = MathUtils_1.MathUtils.NumberToLong(ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(this.r4a.Id)), CombatMessage_1.CombatNet.Call(29749; this.Entity, e; t =>
         {
             t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (CharacterAttachComponent_1.Lql && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 58, "[CharacterAttach]发起请求合体：合体失败", ["ErrorCode", t.Q4n], ["EntityId";
 this.Entity.Id], ["TargetEntityId";
@@ -220,7 +220,7 @@ this.r4a?.Id])
     static AddCombineEntitiesRelationNotify(t, e)
     {
         var i, a, r, h, o;
-        CharacterAttachComponent_1.Lql && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 58, "[CharacterAttach]同步请求合体：开始合体", ["EntityId", t?.Id], ["TargetEntityId", MathUtils_1.MathUtils.LongToNumber(e.Pql ?? 0)]), t && (i = t.GetComponent(199))?.Valid && (a = e.Dql) && (r = ModelManager_1.ModelManager.CreatureModel.GetEntityId(MathUtils_1.MathUtils.LongToNumber(e.Pql)), (r = EntitySystem_1.EntitySystem.Get(r))?.Valid ? (h = (r = ModelManager_1.ModelManager.CharacterModel.GetHandleByEntity(r)).Entity.GetComponent(78))?.Valid && (h = h.GetPartByIndex(a.jjn)) && !FNameUtil_1.FNameUtil.IsNothing(h.CombinePartSocketName) && (o = new UE.Vector(a.Iql?.X ?? 0, a.Iql?.Y ?? 0, a.Iql?.Z ?? 0), i.StartAttachToTarget(r, h.CombinePartSocketName, o, a?.jjn, void 0), i.AttachToTarget(r, void 0, !1), CharacterAttachComponent_1.Lql) && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 58, "[CharacterAttach]同步请求合体：合体成功", ["EntityId", t?.Id], ["TargetEntityId", MathUtils_1.MathUtils.LongToNumber(e.Pql ?? 0)]) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 58, "同步合体失败，因为合体目标非法"))
+        CharacterAttachComponent_1.Lql && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 58, "[CharacterAttach]同步请求合体：开始合体", ["EntityId", t?.Id], ["TargetEntityId", MathUtils_1.MathUtils.LongToNumber(e.Pql ?? 0)]), t && (i = t.GetComponent(202))?.Valid && (a = e.Dql) && (r = ModelManager_1.ModelManager.CreatureModel.GetEntityId(MathUtils_1.MathUtils.LongToNumber(e.Pql)), (r = EntitySystem_1.EntitySystem.Get(r))?.Valid ? (h = (r = ModelManager_1.ModelManager.CharacterModel.GetHandleByEntity(r)).Entity.GetComponent(78))?.Valid && (h = h.GetPartByIndex(a.jjn)) && !FNameUtil_1.FNameUtil.IsNothing(h.CombinePartSocketName) && (o = new UE.Vector(a.Iql?.X ?? 0, a.Iql?.Y ?? 0, a.Iql?.Z ?? 0), i.StartAttachToTarget(r, h.CombinePartSocketName, o, a?.jjn, void 0), i.AttachToTarget(r, void 0, !1), CharacterAttachComponent_1.Lql) && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 58, "[CharacterAttach]同步请求合体：合体成功", ["EntityId", t?.Id], ["TargetEntityId", MathUtils_1.MathUtils.LongToNumber(e.Pql ?? 0)]) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 58, "同步合体失败，因为合体目标非法"))
     }
     Aql(t)
     {
@@ -229,7 +229,7 @@ this.Entity.Id], ["TargetEntityId";
 this.r4a?.Id]);
         var e = Protocol_1.Aki.Protocol.tfl.create();
         e.xql = MathUtils_1.MathUtils.NumberToLong(ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(this.Entity.Id));
-        e.wql = MathUtils_1.MathUtils.NumberToLong(ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(this.r4a.Id)), CombatMessage_1.CombatNet.Call(20585; this.Entity, e; t =>
+        e.wql = MathUtils_1.MathUtils.NumberToLong(ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(this.r4a.Id)), CombatMessage_1.CombatNet.Call(22155; this.Entity, e; t =>
         {
             t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (CharacterAttachComponent_1.Lql && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 58, "[CharacterAttach]发起请求解体：解体失败", ["ErrorCode", t.Q4n], ["EntityId";
 this.Entity.Id], ["TargetEntityId";
@@ -243,7 +243,7 @@ this.r4a?.Id])
     static RemoveCombineRelationNotify(t, e)
     {
         var i;
-        CharacterAttachComponent_1.Lql && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 58, "[CharacterAttach]同步请求解体：开始解体", ["EntityId", t?.Id], ["TargetEntityId", MathUtils_1.MathUtils.LongToNumber(e.Pql ?? 0)]), t && (i = t.GetComponent(199))?.Valid && (i.DetachFromHost(!1, !1, !1), CharacterAttachComponent_1.Lql) && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 58, "[CharacterAttach]同步请求解体：解体成功", ["EntityId", t?.Id], ["TargetEntityId", MathUtils_1.MathUtils.LongToNumber(e.Pql ?? 0)])
+        CharacterAttachComponent_1.Lql && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 58, "[CharacterAttach]同步请求解体：开始解体", ["EntityId", t?.Id], ["TargetEntityId", MathUtils_1.MathUtils.LongToNumber(e.Pql ?? 0)]), t && (i = t.GetComponent(202))?.Valid && (i.DetachFromHost(!1, !1, !1), CharacterAttachComponent_1.Lql) && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 58, "[CharacterAttach]同步请求解体：解体成功", ["EntityId", t?.Id], ["TargetEntityId", MathUtils_1.MathUtils.LongToNumber(e.Pql ?? 0)])
     }
     SetEnableDebugLog(t)
     {
@@ -270,6 +270,6 @@ this.r4a?.Id])
 };
 CharacterAttachComponent.Lql = !1;
 CharacterAttachComponent.Gue = new UE.Rotator, __decorate([CombatMessage_1.CombatNet.Listen("Jpl", !0)], CharacterAttachComponent, "AddCombineEntitiesRelationNotify", null), __decorate([CombatMessage_1.CombatNet.Listen("Zpl", !0)], CharacterAttachComponent, "RemoveCombineRelationNotify", null);
-CharacterAttachComponent = CharacterAttachComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(199)], CharacterAttachComponent);
+CharacterAttachComponent = CharacterAttachComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(202)], CharacterAttachComponent);
 exports.CharacterAttachComponent = CharacterAttachComponent;
 //# sourceMappingURL=CharacterAttachComponent.js.map

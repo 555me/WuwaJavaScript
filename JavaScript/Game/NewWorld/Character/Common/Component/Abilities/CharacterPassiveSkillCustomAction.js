@@ -43,9 +43,9 @@ const builtinFunc = {
     },
     UpdateTag: (t, e, l, r, i) =>
     {
-        var o = e?.GetComponent(227);
+        var o = e?.GetComponent(229);
         a = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(l[r] ?? "");
-        return o && a && e?.GetComponent(232)?.HasBuffAuthority() ? (o?.TagContainer.UpdateExactTag(7, a, i), !0) : (CombatLog_1.CombatLog.Warn("PassiveSkill", t.Owner, "被动技能本地更新tag失败", ["skillId", t.SkillId], ["tagArray", l], ["index", r], ["target", e?.Id]), !1)
+        return o && a && e?.GetComponent(234)?.HasBuffAuthority() ? (o?.TagContainer.UpdateExactTag(7, a, i), !0) : (CombatLog_1.CombatLog.Warn("PassiveSkill", t.Owner, "被动技能本地更新tag失败", ["skillId", t.SkillId], ["tagArray", l], ["index", r], ["target", e?.Id]), !1)
     },
     AddBuffByArray: (t, e, l, r, i, o) => r < 0 || !l || r >= l.length ? (CombatLog_1.CombatLog.Warn("PassiveSkill", t.Owner, "被动技能添加buff失败", ["index", r], ["buffIds", l]), !1) : AddCustomBuff(t, e, l[r], i, o),
     EndAbilityVision: (t, e, l) =>
@@ -77,7 +77,7 @@ const builtinFunc = {
     {
         if (l = Number(l), 0 !== r)
         {
-            var i = e?.GetComponent(232);
+            var i = e?.GetComponent(234);
             if (!i || !i.HasBuffAuthority()) return CombatLog_1.CombatLog.Warn("PassiveSkill", t.Owner, "被动技能移除buff失败", ["skillId", t.SkillId], ["targetEntity", e?.Id]), !1;
             e = "被动技能" + t.SkillId;
             i.RemoveBuff(l, r, e)

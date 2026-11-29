@@ -22,7 +22,7 @@ class ThirdPartySdkManager
         e = BaseConfigController_1.BaseConfigController.GetPackageConfigOrDefault("Changelist", "");
         r = (cpp_1.FCrashSightProxy.SetBranchInfo(r, e), UE.KuroLauncherLibrary.GetAppChangeList());
         e = (cpp_1.FCrashSightProxy.SetCustomData("AppChangelist", r), UE.KuroStaticLibrary.IsModuleLoaded("TpSafe"));
-        e && (void 0 !== ThirdPartySdkManager.BBe && (TimerSystem_1.GameplayTimerSystem.Remove(ThirdPartySdkManager.BBe); ThirdPartySdkManager.BBe = void 0), ThirdPartySdkManager.InitDataTransferTimerForTpSafe(), Net_1.Net.Register(24754, ThirdPartySdkManager.bBe)), Platform_1.Platform.IsAndroidPlatform() && (r = UE.KuroAudioStatics.IsAndroidApiUsingOpenSL(), cpp_1.FCrashSightProxy.SetCustomData("AudioAPI", r ? "OpenSL" : "AAudio"));
+        e && (void 0 !== ThirdPartySdkManager.BBe && (TimerSystem_1.GameplayTimerSystem.Remove(ThirdPartySdkManager.BBe); ThirdPartySdkManager.BBe = void 0), ThirdPartySdkManager.InitDataTransferTimerForTpSafe(), Net_1.Net.Register(18756, ThirdPartySdkManager.bBe)), Platform_1.Platform.IsAndroidPlatform() && (r = UE.KuroAudioStatics.IsAndroidApiUsingOpenSL(), cpp_1.FCrashSightProxy.SetCustomData("AudioAPI", r ? "OpenSL" : "AAudio"));
         this.rPn()
     }
     static rPn()
@@ -55,7 +55,7 @@ class ThirdPartySdkManager
     static NBe()
     {
         var r, e;
-        Net_1.Net.IsServerConnected() && 0 < (r = cpp_1.FTpSafeProxy.GetAntiData()).byteLength && ((e = Protocol_1.Aki.Protocol.e$n.create()).v6n = new Uint8Array(r), Net_1.Net.Send(21559, e))
+        Net_1.Net.IsServerConnected() && 0 < (r = cpp_1.FTpSafeProxy.GetAntiData()).byteLength && ((e = Protocol_1.Aki.Protocol.e$n.create()).v6n = new Uint8Array(r), Net_1.Net.Send(27745, e))
     }
     static GBe()
     {

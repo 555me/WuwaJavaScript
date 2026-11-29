@@ -12,38 +12,38 @@ class CharacterTeleportLockHelper
 {
     static Lock(e)
     {
-        0 === this.R7M.size && (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole; this.xie), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUpdateSceneTeam; this.dLe));
-        this.R7M.add(e);
-        this.w7M()
+        0 === this.Q1E.size && (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole; this.xie), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUpdateSceneTeam; this.dLe));
+        this.Q1E.add(e);
+        this.X1E()
     }
     static Unlock(e)
     {
-        !this.R7M.delete(e) || 0 < this.R7M.size || (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole; this.xie), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUpdateSceneTeam; this.dLe); this.L7M())
+        !this.Q1E.delete(e) || 0 < this.Q1E.size || (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole; this.xie), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUpdateSceneTeam; this.dLe); this.Y1E())
     }
-    static w7M()
+    static X1E()
     {
-        this.P7M(ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity)
+        this.z1E(ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity)
     }
-    static P7M(e)
+    static z1E(e)
     {
         var t;
-        this.LUp?.Valid && this.LUp.Id === e?.Id || (this.L7M(), e?.Valid && (t = e.Entity?.GetComponent(131)) && (t.TeleportLock = !0; this.LUp = e))
+        this.LUp?.Valid && this.LUp.Id === e?.Id || (this.Y1E(), e?.Valid && (t = e.Entity?.GetComponent(131)) && (t.TeleportLock = !0; this.LUp = e))
     }
-    static L7M()
+    static Y1E()
     {
         var e;
         this.LUp?.Valid && (e = this.LUp.Entity?.GetComponent(131)) && (e.TeleportLock = !1);
         this.LUp = void 0
     }
 }
-exports.CharacterTeleportLockHelper = CharacterTeleportLockHelper, (_a = CharacterTeleportLockHelper).R7M = new Set;
+exports.CharacterTeleportLockHelper = CharacterTeleportLockHelper, (_a = CharacterTeleportLockHelper).Q1E = new Set;
 CharacterTeleportLockHelper.LUp = void 0;
 CharacterTeleportLockHelper.xie = e =>
 {
-    _a.P7M(e)
+    _a.z1E(e)
 };
 CharacterTeleportLockHelper.dLe = () =>
 {
-    _a.w7M()
+    _a.X1E()
 };
 //# sourceMappingURL=CharacterTeleportLockHelper.js.map

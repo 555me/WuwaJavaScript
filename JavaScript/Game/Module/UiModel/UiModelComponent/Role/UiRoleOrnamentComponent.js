@@ -48,7 +48,7 @@ let UiRoleOrnamentComponent = class UiRoleOrnamentComponent extends UiModelCompo
         this.OXp = new Map;
         this.FXp = new Map;
         this.NXp = new Map;
-        this.dPS = new Map;
+        this.xOS = new Map;
         this.y9p = !1;
         this.z$p = void 0;
         this.VXp = (t, e) =>
@@ -120,7 +120,7 @@ let UiRoleOrnamentComponent = class UiRoleOrnamentComponent extends UiModelCompo
 this.n$t?.MainMeshComponent?.SkeletalMesh?.GetName()]);
                 this.Yfp.clear();
                 for (const a of t) this.Yfp.set(a.ModelId, a);
-                this.mPS(t);
+                this.BOS(t);
                 var n;
                 r = new Set;
                 for (const h of [...this.C4C.keys()]) this.Yfp.has(h) ? r.add(h) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 99, "OrnamentComp 销毁饰品", ["modelId", h]); this.Acp(h));
@@ -233,7 +233,7 @@ this.n$t?.MainMeshComponent?.SkeletalMesh?.GetName()]), !this.y9p && this.Ucp() 
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 99, "OrnamentComp 销毁所有饰品", ["handles", [...this.C4C.keys()]]);
         this.U4p.clear();
         this.WXp();
-        this.gPS();
+        this.kOS();
         this.Zfp();
         this.Jfp();
         for (const t of this.C4C.values()) SkeletalObserverManager_1.SkeletalObserverManager.DestroySkeletalObserver(t);
@@ -265,18 +265,18 @@ this.n$t?.MainMeshComponent?.SkeletalMesh?.GetName()]), !this.y9p && this.Ucp() 
                 for (const e of t) this.m1t.RemoveBuffByBuffId(e);
         this.zfp.clear()
     }
-    mPS(t)
+    BOS(t)
     {
         if (this.Xte)
         {
             var e = new Set(t.map(t => t.ModelId));
-            for (const i of [...this.dPS.keys()]) e.has(i) || this.fPS(i);
-            for (const s of t) this.CPS(s.ModelId, s.EquipTags)
+            for (const i of [...this.xOS.keys()]) e.has(i) || this.GOS(i);
+            for (const s of t) this.OOS(s.ModelId, s.EquipTags)
         }
     }
-    CPS(t, e)
+    OOS(t, e)
     {
-        if (this.Xte && !this.dPS.has(t))
+        if (this.Xte && !this.xOS.has(t))
         {
             var i = [];
             for (const o of e)
@@ -284,28 +284,28 @@ this.n$t?.MainMeshComponent?.SkeletalMesh?.GetName()]), !this.y9p && this.Ucp() 
                 var s = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(o);
                 GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(s) ? (this.Xte.AddTagById(s), i.push(s)) : Log_1.Log.CheckError() && Log_1.Log.Error("UiModel", 99, "OrnamentComp EquipTag不存在", ["tagName", o])
             }
-            0 < i.length && (this.dPS.set(t, i), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("UiModel", 99, "OrnamentComp 添加装配Tag", ["modelId", t], ["tagNames", i.map(t => GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(t))])
+            0 < i.length && (this.xOS.set(t, i), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("UiModel", 99, "OrnamentComp 添加装配Tag", ["modelId", t], ["tagNames", i.map(t => GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(t))])
         }
     }
-    fPS(t)
+    GOS(t)
     {
-        var e = this.dPS.get(t);
+        var e = this.xOS.get(t);
         if (e && this.Xte)
         {
             for (const i of e) this.Xte.ReduceTagById(i);
-            this.dPS.delete(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 99, "OrnamentComp 移除装配Tag", ["modelId", t], ["tagNames", e.map(t => GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(t))])
+            this.xOS.delete(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 99, "OrnamentComp 移除装配Tag", ["modelId", t], ["tagNames", e.map(t => GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(t))])
         }
-        else this.dPS.delete(t)
+        else this.xOS.delete(t)
     }
-    gPS()
+    kOS()
     {
         if (this.Xte)
-            for (var [t, e] of this.dPS)
+            for (var [t, e] of this.xOS)
             {
                 for (const i of e) this.Xte.ReduceTagById(i);
                 Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 99, "OrnamentComp 移除装配Tag", ["modelId", t], ["tagNames", e.map(t => GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(t))])
             }
-        this.dPS.clear()
+        this.xOS.clear()
     }
     HXp(t)
     {
@@ -363,9 +363,9 @@ this.n$t?.MainMeshComponent?.SkeletalMesh?.GetName()]), !this.y9p && this.Ucp() 
     {
         let e = this.Icp.get(t);
         var i, s, o, n;
-        e && 0 < e.size || (i = this.M4C(t)).Effects.Num() <= 0 && i.UIEffects.Num() <= 0 || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 99, "OrnamentComp 饰品有配置常驻特效", ["Id", t]), (s = this.C4C.get(t)) && (o = s.Model?.CheckGetComponent(1)?.MainMeshComponent) && (n = s.Model?.CheckGetComponent(4)) && (e || (e = new Set; this.Icp.set(t, e)); this.tLM(t, i.Effects, o, n, e, "Effects"); this.tLM(t, i.UIEffects, o, n, e, "UIEffects"), s.Model?.CheckGetComponent(0)?.GetVisible() || n.OnModelVisibleChange(!1)))
+        e && 0 < e.size || (i = this.M4C(t)).Effects.Num() <= 0 && i.UIEffects.Num() <= 0 || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 99, "OrnamentComp 饰品有配置常驻特效", ["Id", t]), (s = this.C4C.get(t)) && (o = s.Model?.CheckGetComponent(1)?.MainMeshComponent) && (n = s.Model?.CheckGetComponent(4)) && (e || (e = new Set; this.Icp.set(t, e)); this.nVM(t, i.Effects, o, n, e, "Effects"); this.nVM(t, i.UIEffects, o, n, e, "UIEffects"), s.Model?.CheckGetComponent(0)?.GetVisible() || n.OnModelVisibleChange(!1)))
     }
-    tLM(e, i, s, o, n, r)
+    nVM(e, i, s, o, n, r)
     {
         for (let t = 0; t < i.Num(); t++)
         {

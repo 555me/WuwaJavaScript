@@ -70,7 +70,7 @@ let RoleElementComponent = class RoleElementComponent extends EntityComponent_1.
         this.n$t = this.Entity.GetComponent(3);
         this.$te = this.Entity.GetComponent(191);
         this.m1t = this.Entity.GetComponent(193);
-        this.Xte = this.Entity.CheckGetComponent(227);
+        this.Xte = this.Entity.CheckGetComponent(229);
         this.$te.AddListener(EAttributeId.Proto_ElementEnergy; this.o$e, "RoleElementComponent"), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.RoleOnStateInherit; this.I3r), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRevive; this.g7r), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf; this.Jze), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBattleStateChanged; this.Zpe), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharHitLocal; this.Vin), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharBeHitLocal; this.Vin);
         this.Gin = PhantomUtil_1.PhantomUtil.GetSummonedEntity(this.Entity, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantCustom);
         var t = this.Gin?.Entity;

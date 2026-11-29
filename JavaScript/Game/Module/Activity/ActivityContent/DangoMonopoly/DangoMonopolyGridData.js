@@ -1,4 +1,14 @@
 "use strict";
+var __decorate = this && this.__decorate || function (t, i, s, e)
+{
+    var r;
+    o = arguments.length;
+    h = o < 3 ? i : null === e ? e = Object.getOwnPropertyDescriptor(i, s) : e;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) h = Reflect.decorate(t, i, s, e);
+    else
+        for (var n = t.length - 1; 0 <= n; n--)(r = t[n]) && (h = (o < 3 ? r(h) : 3 < o ? r(i, s, h) : r(i, s)) || h);
+    return 3 < o && h && Object.defineProperty(i, s, h), h
+};
 Object.defineProperty(exports, "__esModule",
 {
     value: !0
@@ -119,6 +129,21 @@ class DangoMonopolyGridData
     {
         return this.MoveFinishBuffId || this.AddPropertyId || 0
     }
+    LogInfo()
+    {
+        var t = [];
+        this.IsExistItem() ? (t.push(["物品Id";
+this.ItemId]), t.push(["物品数量";
+this.ItemCount])) : this.IsExistDango() && (t.push(["团子Id";
+this.DangoId]), t.push(["特性Id";
+this.AddPropertyId]));
+        this.MoveFinishBuffId && t.push(["移动完成触发特性";
+this.MoveFinishBuffId]), Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 70, "大富翁-格子信息", ["Id";
+this.Id], ["Pos";
+this.GetPosition()], ["所属棋盘Id";
+this.BelongBoard.Id], ...t)
+    }
 }
+__decorate([Macro_1.MethodPruner], DangoMonopolyGridData.prototype, "LogInfo", null);
 exports.DangoMonopolyGridData = DangoMonopolyGridData;
 //# sourceMappingURL=DangoMonopolyGridData.js.map

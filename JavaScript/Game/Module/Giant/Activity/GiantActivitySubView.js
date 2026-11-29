@@ -29,7 +29,7 @@ class GiantActivitySubView extends ActivitySubViewBase_1.ActivitySubViewBase
                 }, UiManager_1.UiManager.OpenView("GiantSystemMainView", i)) : UiManager_1.UiManager.OpenView("QuestView"; this.ActivityBaseData.GetUnFinishPreGuideQuestId())
             })
         };
-        this.VRS = i =>
+        this.ExS = i =>
         {
             i === this.ActivityBaseData?.Id && this.LSc?.RefreshFunctionArea()
         }
@@ -56,11 +56,11 @@ class GiantActivitySubView extends ActivitySubViewBase_1.ActivitySubViewBase
     }
     OnAddEventListener()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.VRS)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.ExS)
     }
     OnRemoveEventListener()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.VRS)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.ExS)
     }
     OnTimer(i)
     {

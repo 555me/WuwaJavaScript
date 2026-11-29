@@ -49,11 +49,11 @@ class CyberPunkController extends ActivityControllerBase_1.ActivityControllerBas
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(23668; this.rKp), Net_1.Net.Register(29069; this.uXp)
+        Net_1.Net.Register(20541; this.rKp), Net_1.Net.Register(26915; this.uXp)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(23668), Net_1.Net.UnRegister(29069)
+        Net_1.Net.UnRegister(20541), Net_1.Net.UnRegister(26915)
     }
     GetCurrentActivityDataStatic()
     {
@@ -63,19 +63,19 @@ class CyberPunkController extends ActivityControllerBase_1.ActivityControllerBas
     RequestScoreReward(t, r)
     {
         var e = Protocol_1.Aki.Protocol.s8p.create();
-        e.f8p = t, Net_1.Net.Call(28427, e; e =>
+        e.f8p = t, Net_1.Net.Call(19638, e; e =>
         {
-            e && (e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 20097) : ((e = this.GetCurrentActivityDataStatic()) && (e.UpdateRewardScoreId(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, e.Id), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityViewRefreshCurrent, e.Id), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnCyberPunkTaskRefresh)), 0 < (e = e?.GetClaimableTaskIds() ?? []).length && this.RequestTaskReward(e), r?.()))
+            e && (e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 18694) : ((e = this.GetCurrentActivityDataStatic()) && (e.UpdateRewardScoreId(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, e.Id), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityViewRefreshCurrent, e.Id), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnCyberPunkTaskRefresh)), 0 < (e = e?.GetClaimableTaskIds() ?? []).length && this.RequestTaskReward(e), r?.()))
         })
     }
     RequestTaskReward(n, o)
     {
         var e = Protocol_1.Aki.Protocol.l8p.create();
         t = (e.B6n = n; this.GetCurrentActivityDataStatic());
-        t && (e.w6n = t.Id), Net_1.Net.Call(28256, e; e =>
+        t && (e.w6n = t.Id), Net_1.Net.Call(23034, e; e =>
         {
             if (e)
-                if (e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 17834);
+                if (e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 20629);
                 else
                 {
                     var t = this.GetCurrentActivityDataStatic();
@@ -91,9 +91,9 @@ class CyberPunkController extends ActivityControllerBase_1.ActivityControllerBas
     PreOpenStoryFunction(e, t)
     {
         var r = Protocol_1.Aki.Protocol.o8p.create();
-        r.d6n = e, Net_1.Net.Call(21322, r; e =>
+        r.d6n = e, Net_1.Net.Call(28840, r; e =>
         {
-            e && (e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 20110) : t?.())
+            e && (e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 20156) : t?.())
         })
     }
     GetCurrentActivityData()

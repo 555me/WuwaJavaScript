@@ -33,12 +33,12 @@ class CodeSkill_Feixue_BurstEXZ extends CodeSkillBase_1.CodeSkillBase
         this._zv = 0;
         this.uzv = !1;
         this.SkillComp.SetSkillPriority(t.SkillId, INTERRUPT_PRIORITY);
-        this.Entity.GetComponent(227)?.HasTag(-1898186757) ? this.Bzv(t, 1) : this.kzv(t)
+        this.Entity.GetComponent(229)?.HasTag(-1898186757) ? this.Bzv(t, 1) : this.kzv(t)
     }
     OnTick(t, i)
     {
         var s;
-        3 === this.KTe && (s = this.Entity.GetComponent(227)) && (s.HasAllTag([40422668, -1867662364]) ? this.gzv(i) : this.uzv || (this.uzv = !0, s.HasAnyTag([-1898186757]) ? (this.lzv = !0; this.fzv(i)) : this.EndSelf(i)))
+        3 === this.KTe && (s = this.Entity.GetComponent(229)) && (s.HasAllTag([40422668, -1867662364]) ? this.gzv(i) : this.uzv || (this.uzv = !0, s.HasAnyTag([-1898186757]) ? (this.lzv = !0; this.fzv(i)) : this.EndSelf(i)))
     }
     OnEnd(t)
     {

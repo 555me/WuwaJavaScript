@@ -159,15 +159,15 @@ class SkillButtonData
         this.ConfigVehicle && (this.AttributeUsageMode = this.ConfigVehicle.AttributeUsageMode; this.AttributeUsageParams = this.ConfigVehicle.AttributeUsageParams; this.kY_(this.ConfigVehicle));
         this.vSo = i.IsLongPressControlCamera;
         this.TSo = t.GetComponent(45);
-        this.LSo = t.GetComponent(230);
-        this.GameplayTagComponent = t.GetComponent(227);
-        this.BuffComponent = t.GetComponent(232);
+        this.LSo = t.GetComponent(232);
+        this.GameplayTagComponent = t.GetComponent(229);
+        this.BuffComponent = t.GetComponent(234);
         this.u1t = t.GetComponent(0);
         this.RSo = t.GetComponent(71);
         this.$te = t.GetComponent(191);
         this.USo = t.GetComponent(49);
-        this.Cvl = t.GetComponent(252);
-        this.pWu = t.GetComponent(339);
+        this.Cvl = t.GetComponent(254);
+        this.pWu = t.GetComponent(341);
         this.InitCustomHandle();
         this.InitVehicleHandle();
         this.qSo();
@@ -876,14 +876,14 @@ i.GetBuffItemTotalCdTime(t)]) : [0, 0]
     }
     IsVehicleSkillInCd()
     {
-        if (this.Cvl?.IsOnVehicle && (this.Cvl.IsVehicleType("Gongduola") && (this.Cvl.VehicleEntity?.GetComponent(271))?.IsSprintSkillInCd())) return !0;
+        if (this.Cvl?.IsOnVehicle && (this.Cvl.IsVehicleType("Gongduola") && (this.Cvl.VehicleEntity?.GetComponent(273))?.IsSprintSkillInCd())) return !0;
         return !1
     }
     GetVehicleSkillCd()
     {
         if (this.Cvl?.IsOnVehicle && this.Cvl.IsVehicleType("Gongduola"))
         {
-            var t = this.Cvl.VehicleEntity?.GetComponent(271)?.GetSprintSkillRemainingCd();
+            var t = this.Cvl.VehicleEntity?.GetComponent(273)?.GetSprintSkillRemainingCd();
             if (t) return t
         }
         return [0, 0]
@@ -897,10 +897,10 @@ i.GetBuffItemTotalCdTime(t)]) : [0, 0]
         if (this.Config)
         {
             this.CustomHandleList.length = 0;
-            for (const t of this.Config.CustomHandleIds) this.smS(t)
+            for (const t of this.Config.CustomHandleIds) this.KCS(t)
         }
     }
-    smS(t)
+    KCS(t)
     {
         t = SkillButtonCustomHandleFactory_1.SkillButtonCustomHandleFactory.GetSkillButtonCustomHandleById(t);
         t && (t.Init(this), t.Refresh(); this.CustomHandleList.push(t))
@@ -919,7 +919,7 @@ i.GetBuffItemTotalCdTime(t)]) : [0, 0]
         var t;
         this.IsLimitCountVehicleSkill = !1;
         this.RemainingCountVehicleSkill = 0;
-        5 === this.CSo && this.Cvl?.IsOnVehicle && this.Cvl.IsVehicleType("Gongduola") && (this.IsLimitCountVehicleSkill = !0; t = this.Cvl.VehicleEntity?.GetComponent(271)) && (this.RemainingCountVehicleSkill = t.GetSprintSkillUsableCount())
+        5 === this.CSo && this.Cvl?.IsOnVehicle && this.Cvl.IsVehicleType("Gongduola") && (this.IsLimitCountVehicleSkill = !0; t = this.Cvl.VehicleEntity?.GetComponent(273)) && (this.RemainingCountVehicleSkill = t.GetSprintSkillUsableCount())
     }
     IsEnableLongPress()
     {
@@ -951,7 +951,7 @@ i.GetBuffItemTotalCdTime(t)]) : [0, 0]
     {
         let t = void 0;
         var i;
-        this.ConfigVehicle ? t = this.sDe?.Entity : this.Cvl?.IsOnVehicle && this.Cvl?.IsEnableLongPressLeave() && (t = this.Cvl?.VehicleEntity), t && (i = t?.GetComponent(264)?.GetHoldConfig(this.RO); this.fvl = i ? i[1] : 0);
+        this.ConfigVehicle ? t = this.sDe?.Entity : this.Cvl?.IsOnVehicle && this.Cvl?.IsEnableLongPressLeave() && (t = this.Cvl?.VehicleEntity), t && (i = t?.GetComponent(266)?.GetHoldConfig(this.RO); this.fvl = i ? i[1] : 0);
         this.pWu && 0 < (i = this.pWu.GetLongPressDuration(this.RO)) && (this.fvl = i)
     }
     GetLongPressDuration()
@@ -978,7 +978,7 @@ i.GetBuffItemTotalCdTime(t)]) : [0, 0]
     {
         let t = void 0;
         this.ConfigVehicle ? t = this.sDe?.Entity : this.Cvl?.IsOnVehicle && (t = this.Cvl?.VehicleEntity);
-        var i = !!t?.GetComponent(264)?.IsHoldingAction(this.RO);
+        var i = !!t?.GetComponent(266)?.IsHoldingAction(this.RO);
         s = !!this.pWu?.IsHoldingAction(this.RO);
         return i || s
     }

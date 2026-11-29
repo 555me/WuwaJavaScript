@@ -35,7 +35,7 @@ this.EntityHandle.Id], ["HasBuffAuthority", t]))
     }
     rXy()
     {
-        var e = this.EntityHandle.Entity?.GetComponent(232);
+        var e = this.EntityHandle.Entity?.GetComponent(234);
         return !!e && e.HasBuffAuthority()
     }
     gYo(e)

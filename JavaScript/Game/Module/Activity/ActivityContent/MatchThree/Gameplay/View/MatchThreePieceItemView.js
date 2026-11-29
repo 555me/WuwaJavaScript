@@ -17,12 +17,12 @@ class MatchThreePieceItemView extends UiPanelBase_1.UiPanelBase
         this.Type = 1;
         this.Piece = void 0;
         this.SequencePlayer = void 0;
-        this.mkM = !1
+        this.jKM = !1
     }
     BindData(e; s = !1)
     {
         this.Type = e;
-        this.mkM = s
+        this.jKM = s
     }
     SetType(e)
     {
@@ -41,7 +41,7 @@ class MatchThreePieceItemView extends UiPanelBase_1.UiPanelBase
     OnStart()
     {
         this.SequencePlayer = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem);
-        this.mkM ? this.mkM = !1 : this.ResetVisualState()
+        this.jKM ? this.jKM = !1 : this.ResetVisualState()
     }
     async PrepareAppearanceAsync()
     {

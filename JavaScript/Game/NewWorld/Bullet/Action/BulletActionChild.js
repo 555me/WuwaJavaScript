@@ -56,6 +56,7 @@ class BulletActionChild extends BulletActionBase_1.BulletActionBase
 this.BulletInfo.BulletRowName]); this.BulletInfo.LiveTime < e.Delay * TimeUtil_1.TimeUtil.InverseMillisecond + this.ChildInfo.HaveSummonedBulletNumber[l] * e.Interval * TimeUtil_1.TimeUtil.InverseMillisecond)))
             {
                 this.ChildInfo.HaveSummonedBulletNumber[l]++;
+                l = BulletUtil_1.BulletUtil.CollectParentsId(this.BulletInfo);
                 l = BulletController_1.BulletController.CreateBulletCustomTarget(this.BulletInfo.Attacker, e.RowName.toString(); this.BulletInfo.ActorComponent.ActorTransform,
                 {
                     SkillId: this.BulletInfo.BulletInitParams.SkillId,
@@ -63,7 +64,7 @@ this.BulletInfo.BulletRowName]); this.BulletInfo.LiveTime < e.Delay * TimeUtil_1
                     ParentTargetId: this.BulletInfo.Target?.Id,
                     ParentId: this.BulletInfo.Entity.Id,
                     BattleContext: this.BulletInfo.BulletInitParams.BattleContext,
-                    ParentIds: void 0
+                    ParentIds: l
                 }; this.BulletInfo.ContextId);
                 if (l) BulletUtil_1.BulletUtil.ProcessHandOverEffectToSon(this.BulletInfo, l);
                 else if (e.BreakOnFail) return

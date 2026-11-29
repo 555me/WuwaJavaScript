@@ -39,6 +39,6 @@ let MonsterFlowComponent = class MonsterFlowComponent extends CharacterFlowCompo
         return !!super.CheckCondition() && !!this.Stn && (this.Stn.IsInLogicRange && !this.I5r.IsInFightState() || (this.ForceStopFlow(), !1))
     }
 };
-MonsterFlowComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(202)], MonsterFlowComponent);
+MonsterFlowComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(204)], MonsterFlowComponent);
 exports.MonsterFlowComponent = MonsterFlowComponent;
 //# sourceMappingURL=MonsterFlowComponent.js.map

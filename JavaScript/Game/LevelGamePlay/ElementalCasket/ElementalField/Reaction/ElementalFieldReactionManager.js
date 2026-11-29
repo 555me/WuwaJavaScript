@@ -82,7 +82,7 @@ class ElementalFieldReactionManager
             let i = void 0;
             var t = r.Entity;
             s = t.GetComponent(0);
-            if (void 0 !== (i = s.IsPlayer() ? t.GetComponent(383).FieldElementType : t.GetComponent(384)?.GetElementalType()))
+            if (void 0 !== (i = s.IsPlayer() ? t.GetComponent(385).FieldElementType : t.GetComponent(386)?.GetElementalType()))
             {
                 var o = this.hIy.get(n);
                 let t = this.lIy.get(n);
@@ -101,7 +101,7 @@ class ElementalFieldReactionManager
                             {
                                 if (i !== ModelManager_1.ModelManager.ElementalCasketModel.MonsterDetectableMap.get(l)?.GetElementalType()) continue
                             }
-                            else if ((v.IsSceneItem() || v.IsNpc()) && i !== f.GetComponent(385)?.GetElementalType()) continue;
+                            else if ((v.IsSceneItem() || v.IsNpc()) && i !== f.GetComponent(387)?.GetElementalType()) continue;
                             t || (t = new Map; this.lIy.set(n, t));
                             let e = t.get(h);
                             var l = !e || 0 === e.size;
@@ -146,7 +146,7 @@ class ElementalFieldReactionManager
     }
     DKy(e, t, i, r, n)
     {
-        var s = t.Entity.GetComponent(387);
+        var s = t.Entity.GetComponent(389);
         o = s?.GetDynamicActorSource();
         if (o && 0 < (s = s.ResolveActorsByShapes(r)).length && o.OnActorsEnterField(s), n && i)
             for (const a of i) a.ExecuteEnter(e, t)
@@ -155,7 +155,7 @@ class ElementalFieldReactionManager
     {
         if (t.Valid)
         {
-            var s = t.Entity.GetComponent(387);
+            var s = t.Entity.GetComponent(389);
             o = s?.GetDynamicActorSource();
             if (o && 0 < (s = s.ResolveActorsByShapes(r)).length && o.OnActorsLeaveField(s), n && i)
                 for (const a of i) a.ExecuteLeave(e, t)
@@ -177,7 +177,7 @@ class ElementalFieldReactionManager
     }
     cjy(t, i)
     {
-        var r = i.Entity?.GetComponent(387)?.GetAffectPbDataId();
+        var r = i.Entity?.GetComponent(389)?.GetAffectPbDataId();
         if (r)
         {
             this.njy.set(i.Id, r);

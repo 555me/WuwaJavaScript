@@ -21,7 +21,7 @@ class TsAnimNotifyEndSkill extends TsAnimNotifyBase_1.default
         {
             e = e.CharacterActorComponent?.Entity;
             if (!e?.Valid) return !1;
-            var t = e.GetComponent(227);
+            var t = e.GetComponent(229);
             i = e.GetComponent(46);
             s = e.GetComponent(193);
             if (!t?.Valid || !i?.Valid || !s?.Valid || i.IsSkillMontageInvalid(r.GetName())) return !1;

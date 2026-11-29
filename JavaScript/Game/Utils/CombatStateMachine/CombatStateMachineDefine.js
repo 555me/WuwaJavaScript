@@ -81,7 +81,8 @@ exports.Fsm = void 0,
             constructor()
             {
                 this.MoveState = 0;
-                this.OpenDebugMode = !1
+                this.OpenDebugMode = !1;
+                this.SplineIndex = -1
             }
         };
         s.TaskBeHitMontage = class u

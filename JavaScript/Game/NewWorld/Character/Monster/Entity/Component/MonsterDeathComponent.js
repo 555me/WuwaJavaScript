@@ -56,7 +56,7 @@ let MonsterDeathComponent = class MonsterDeathComponent extends BaseDeathCompone
     }
     OnInit()
     {
-        return this.Xte = this.Entity.CheckGetComponent(227), !0
+        return this.Xte = this.Entity.CheckGetComponent(229), !0
     }
     OnStart()
     {
@@ -71,7 +71,7 @@ let MonsterDeathComponent = class MonsterDeathComponent extends BaseDeathCompone
     }
     ExecuteDeath(e)
     {
-        return !!super.ExecuteDeath(e) && (SceneTeamController_1.SceneTeamController.EmitEvent(this.Entity, EventDefine_1.EEventName.CharOnRoleDeadBefore); this.Entity.GetComponent(193)?.RemoveBuffByEffectType(36, "实体死亡移除冰冻buff"); this.Xte.AddTag(1008164187); this.Entity.GetComponent(199)?.DetachFromHost(!0, !1, !1); this.Entity.GetComponent(46)?.StopAllSkills("MonsterDeathComponent.ExecuteDeath"); this.Entity.GetComponent(118)?.ResetCharState(); this.Entity.GetComponent(193)?.RemoveAllDurationBuffs("实体死亡清理持续型buff"); this.Xte?.HasTag(563345536) && (this.Entity.GetComponent(1)?.Owner)?.SetActorEnableCollision(!1); this.PlayDeathAnimation(e); this.Bml(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CharOnRoleDead; this.Entity.Id), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf), !0)
+        return !!super.ExecuteDeath(e) && (SceneTeamController_1.SceneTeamController.EmitEvent(this.Entity, EventDefine_1.EEventName.CharOnRoleDeadBefore); this.Entity.GetComponent(193)?.RemoveBuffByEffectType(36, "实体死亡移除冰冻buff"); this.Xte.AddTag(1008164187); this.Entity.GetComponent(202)?.DetachFromHost(!0, !1, !1); this.Entity.GetComponent(46)?.StopAllSkills("MonsterDeathComponent.ExecuteDeath"); this.Entity.GetComponent(118)?.ResetCharState(); this.Entity.GetComponent(193)?.RemoveAllDurationBuffs("实体死亡清理持续型buff"); this.Xte?.HasTag(563345536) && (this.Entity.GetComponent(1)?.Owner)?.SetActorEnableCollision(!1); this.PlayDeathAnimation(e); this.Bml(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CharOnRoleDead; this.Entity.Id), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf), !0)
     }
     PlayDeathAnimation(i)
     {
@@ -141,6 +141,6 @@ let MonsterDeathComponent = class MonsterDeathComponent extends BaseDeathCompone
         }
     }
 };
-MonsterDeathComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(203)], MonsterDeathComponent);
+MonsterDeathComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(205)], MonsterDeathComponent);
 exports.MonsterDeathComponent = MonsterDeathComponent;
 //# sourceMappingURL=MonsterDeathComponent.js.map

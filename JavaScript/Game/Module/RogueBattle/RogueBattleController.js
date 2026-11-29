@@ -20,11 +20,11 @@ class RogueBattleController extends UiControllerBase_1.UiControllerBase
 {
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(28115, RogueBattleController.OnRogueRoomInfoNotify), Net_1.Net.Register(28509, RogueBattleController.OnRogueResInstOptionsUpdateNotify), Net_1.Net.Register(29404, RogueBattleController.OnRogueResGainDataUpdateNotify), Net_1.Net.Register(27121, RogueBattleController.OnRogueResElementUpdateNotify), Net_1.Net.Register(21609, RogueBattleController.OnRogueResRoleBondUpdateNotify), Net_1.Net.Register(28455, RogueBattleController.OnRogueResFormationUpdateNotify)
+        Net_1.Net.Register(17621, RogueBattleController.OnRogueRoomInfoNotify), Net_1.Net.Register(22593, RogueBattleController.OnRogueResInstOptionsUpdateNotify), Net_1.Net.Register(19168, RogueBattleController.OnRogueResGainDataUpdateNotify), Net_1.Net.Register(25962, RogueBattleController.OnRogueResElementUpdateNotify), Net_1.Net.Register(26110, RogueBattleController.OnRogueResRoleBondUpdateNotify), Net_1.Net.Register(21662, RogueBattleController.OnRogueResFormationUpdateNotify)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(28115), Net_1.Net.UnRegister(28509), Net_1.Net.UnRegister(29404), Net_1.Net.UnRegister(27121), Net_1.Net.UnRegister(21609), Net_1.Net.UnRegister(28455)
+        Net_1.Net.UnRegister(17621), Net_1.Net.UnRegister(22593), Net_1.Net.UnRegister(19168), Net_1.Net.UnRegister(25962), Net_1.Net.UnRegister(26110), Net_1.Net.UnRegister(21662)
     }
     static OnAddEvents()
     {
@@ -37,32 +37,32 @@ class RogueBattleController extends UiControllerBase_1.UiControllerBase
     static async GotoNextRoomRequest()
     {
         var e = new Protocol_1.Aki.Protocol.UBc;
-        e = await Net_1.Net.CallAsync(22010, e);
-        e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24488) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("RogueBattle", 35, "进入下一层成功"))
+        e = await Net_1.Net.CallAsync(21785, e);
+        e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16498) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("RogueBattle", 35, "进入下一层成功"))
     }
     static async SwitchFormationRequest(e)
     {
         var o = new Protocol_1.Aki.Protocol.El1;
-        e = (o.c5n = e, await Net_1.Net.CallAsync(27031, o));
-        e?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && e?.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrUpdateFightRoleRepeated && ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27031)
+        e = (o.c5n = e, await Net_1.Net.CallAsync(16834, o));
+        e?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && e?.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrUpdateFightRoleRepeated && ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16834)
     }
     static async ChangeFormationAllListRequest(e, o)
     {
         var t = new Protocol_1.Aki.Protocol.Kr1;
-        o = (t.do1 = new Protocol_1.Aki.Protocol.do1; t.do1.Q6n = o.filter(e => 0 !== e); t.c5n = e, await Net_1.Net.CallAsync(24365, t));
-        o && (o.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && o.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrUpdateFightRoleRepeated ? ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(o.Q4n, 24365) : ModelManager_1.ModelManager.RogueBattleModel.UpdateFormationData(e, o.do1))
+        o = (t.do1 = new Protocol_1.Aki.Protocol.do1; t.do1.Q6n = o.filter(e => 0 !== e); t.c5n = e, await Net_1.Net.CallAsync(25778, t));
+        o && (o.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && o.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrUpdateFightRoleRepeated ? ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(o.Q4n, 25778) : ModelManager_1.ModelManager.RogueBattleModel.UpdateFormationData(e, o.do1))
     }
     static async ChangeFormationRequest(e, o, t)
     {
         var r = new Protocol_1.Aki.Protocol.Kr1;
         a = ModelManager_1.ModelManager.RogueBattleModel.GetFormationDataByIndex(e);
-        a ? (a.Q6n[o] === t ? a.Q6n[o] = 0 : a.Q6n[o] = t; a.Q6n = a.Q6n.filter(e => 0 !== e).concat(a.Q6n.filter(e => 0 === e)); r.do1 = new Protocol_1.Aki.Protocol.do1; r.do1.Q6n = a.Q6n.filter(e => 0 !== e); r.c5n = e, (o = await Net_1.Net.CallAsync(24365, r)) && (o.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && o.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrUpdateFightRoleRepeated ? ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(o.Q4n, 24365) : ModelManager_1.ModelManager.RogueBattleModel.UpdateFormationData(e, o.do1))) : Log_1.Log.CheckError() && Log_1.Log.Error("RogueBattle", 35, "没有找到阵型数据", ["Index:", e])
+        a ? (a.Q6n[o] === t ? a.Q6n[o] = 0 : a.Q6n[o] = t; a.Q6n = a.Q6n.filter(e => 0 !== e).concat(a.Q6n.filter(e => 0 === e)); r.do1 = new Protocol_1.Aki.Protocol.do1; r.do1.Q6n = a.Q6n.filter(e => 0 !== e); r.c5n = e, (o = await Net_1.Net.CallAsync(25778, r)) && (o.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && o.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrUpdateFightRoleRepeated ? ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(o.Q4n, 25778) : ModelManager_1.ModelManager.RogueBattleModel.UpdateFormationData(e, o.do1))) : Log_1.Log.CheckError() && Log_1.Log.Error("RogueBattle", 35, "没有找到阵型数据", ["Index:", e])
     }
     static async SelectTokenRequest(e)
     {
         var o = new Protocol_1.Aki.Protocol.yEc;
-        e = (o.VB1 = e, await Net_1.Net.CallAsync(27894, o));
-        e && (e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs && ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 27894), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RogueBattleSelectOption))
+        e = (o.VB1 = e, await Net_1.Net.CallAsync(22248, o));
+        e && (e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs && ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 22248), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RogueBattleSelectOption))
     }
     static async OpenBuffSelectViewById(e)
     {

@@ -65,6 +65,10 @@ class Area
     {
         return this.isinitactived()
     }
+    get CurveId()
+    {
+        return this.curveid()
+    }
     get WorldMonsterLevelMax()
     {
         return GameUtils_1.GameUtils.ConvertToMap(this.worldmonsterlevelmaxLength(); this.worldmonsterlevelmaxKey; this.worldmonsterlevelmaxValue, this)
@@ -263,54 +267,59 @@ class Area
         var t = this.J7.__offset(this.z7, 28);
         return !t || !!this.J7.readInt8(this.z7 + t)
     }
+    curveid()
+    {
+        var t = this.J7.__offset(this.z7, 30);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
     GetWorldmonsterlevelmaxAt(t, s)
     {
         return this.worldmonsterlevelmax(t)
     }
     worldmonsterlevelmax(t, s)
     {
-        var i = this.J7.__offset(this.z7, 30);
+        var i = this.J7.__offset(this.z7, 32);
         return i ? (s || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t); this.J7) : null
     }
     worldmonsterlevelmaxLength()
     {
-        var t = this.J7.__offset(this.z7, 30);
+        var t = this.J7.__offset(this.z7, 32);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     weathergroupid()
     {
-        var t = this.J7.__offset(this.z7, 32);
+        var t = this.J7.__offset(this.z7, 34);
         return t ? this.J7.readInt32(this.z7 + t) : 1
     }
     wuyinquid()
     {
-        var t = this.J7.__offset(this.z7, 34);
+        var t = this.J7.__offset(this.z7, 36);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     stateid()
     {
-        var t = this.J7.__offset(this.z7, 36);
+        var t = this.J7.__offset(this.z7, 38);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     atmosphereid()
     {
-        var t = this.J7.__offset(this.z7, 38);
+        var t = this.J7.__offset(this.z7, 40);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     edgewallname(t)
     {
-        var s = this.J7.__offset(this.z7, 40);
+        var s = this.J7.__offset(this.z7, 42);
         s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
     deliverymarktype()
     {
-        var t = this.J7.__offset(this.z7, 42);
+        var t = this.J7.__offset(this.z7, 44);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     sortindex()
     {
-        var t = this.J7.__offset(this.z7, 44);
+        var t = this.J7.__offset(this.z7, 46);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     GetEnterareatagsAt(t, s)
@@ -319,12 +328,12 @@ class Area
     }
     enterareatags(t, s)
     {
-        var i = this.J7.__offset(this.z7, 46);
+        var i = this.J7.__offset(this.z7, 48);
         return i ? (s || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t); this.J7) : null
     }
     enterareatagsLength()
     {
-        var t = this.J7.__offset(this.z7, 46);
+        var t = this.J7.__offset(this.z7, 48);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     GetLeaveareatagsAt(t, s)
@@ -333,42 +342,42 @@ class Area
     }
     leaveareatags(t, s)
     {
-        var i = this.J7.__offset(this.z7, 48);
+        var i = this.J7.__offset(this.z7, 50);
         return i ? (s || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t); this.J7) : null
     }
     leaveareatagsLength()
     {
-        var t = this.J7.__offset(this.z7, 48);
+        var t = this.J7.__offset(this.z7, 50);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     phantomformationid()
     {
-        var t = this.J7.__offset(this.z7, 50);
+        var t = this.J7.__offset(this.z7, 52);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     phantomformationmultiswitch()
     {
-        var t = this.J7.__offset(this.z7, 52);
+        var t = this.J7.__offset(this.z7, 54);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
     sunspiritareacollectmaxnum()
     {
-        var t = this.J7.__offset(this.z7, 54);
+        var t = this.J7.__offset(this.z7, 56);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     isdisableinexplore()
     {
-        var t = this.J7.__offset(this.z7, 56);
+        var t = this.J7.__offset(this.z7, 58);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
     isplayerposneedcheck()
     {
-        var t = this.J7.__offset(this.z7, 58);
+        var t = this.J7.__offset(this.z7, 60);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
     isenablesceneinteractioneffects()
     {
-        var t = this.J7.__offset(this.z7, 60);
+        var t = this.J7.__offset(this.z7, 62);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     GetFunctionidsAt(t, s)
@@ -377,17 +386,17 @@ class Area
     }
     functionids(t, s)
     {
-        var i = this.J7.__offset(this.z7, 62);
+        var i = this.J7.__offset(this.z7, 64);
         return i ? (s || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t); this.J7) : null
     }
     functionidsLength()
     {
-        var t = this.J7.__offset(this.z7, 62);
+        var t = this.J7.__offset(this.z7, 64);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     outareaborderconfigid()
     {
-        var t = this.J7.__offset(this.z7, 64);
+        var t = this.J7.__offset(this.z7, 66);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     GetTreasurecheststattypesAt(t)
@@ -396,17 +405,17 @@ class Area
     }
     treasurecheststattypes(t)
     {
-        var s = this.J7.__offset(this.z7, 66);
+        var s = this.J7.__offset(this.z7, 68);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
     treasurecheststattypesLength()
     {
-        var t = this.J7.__offset(this.z7, 66);
+        var t = this.J7.__offset(this.z7, 68);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     treasurecheststattypesArray()
     {
-        var t = this.J7.__offset(this.z7, 66);
+        var t = this.J7.__offset(this.z7, 68);
         return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
 }

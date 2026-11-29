@@ -30,50 +30,50 @@ class VisionEquipGroupController extends UiControllerBase_1.UiControllerBase
     }
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(16384; this.WdM)
+        Net_1.Net.Register(24673; this.JwM)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(16384)
+        Net_1.Net.UnRegister(24673)
     }
     static async RequestVisionEquipGroupInfo()
     {
         var e = new Protocol_1.Aki.Protocol.Dv_;
-        e = await Net_1.Net.CallAsync(25068, e);
+        e = await Net_1.Net.CallAsync(17188, e);
         ModelManager_1.ModelManager.VisionEquipGroupModel.RefreshVisionEquipGroupData(e.Zb_)
     }
     static RequestDeleteVisionEquipGroup(e)
     {
         var o = new Protocol_1.Aki.Protocol.Ov_;
-        o.c5n = e, Net_1.Net.Call(28863, Protocol_1.Aki.Protocol.Ov_.create(o); e =>
+        o.c5n = e, Net_1.Net.Call(23423, Protocol_1.Aki.Protocol.Ov_.create(o); e =>
         {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16721) : (ModelManager_1.ModelManager.VisionEquipGroupModel.RefreshVisionEquipGroupData(e.Zb_), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnVisionGroupDataDelete))
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 15716) : (ModelManager_1.ModelManager.VisionEquipGroupModel.RefreshVisionEquipGroupData(e.Zb_), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnVisionGroupDataDelete))
         })
     }
     static RequestPutVisionGroupToTop(e)
     {
         var o;
-        0 === e ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnVisionGroupDataToTop) : ((o = new Protocol_1.Aki.Protocol.Fv_).c5n = e, Net_1.Net.Call(19922, Protocol_1.Aki.Protocol.Fv_.create(o); e =>
+        0 === e ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnVisionGroupDataToTop) : ((o = new Protocol_1.Aki.Protocol.Fv_).c5n = e, Net_1.Net.Call(17197, Protocol_1.Aki.Protocol.Fv_.create(o); e =>
         {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24824) : (ModelManager_1.ModelManager.VisionEquipGroupModel.RefreshVisionEquipGroupData(e.Zb_), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnVisionGroupDataToTop))
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 15428) : (ModelManager_1.ModelManager.VisionEquipGroupModel.RefreshVisionEquipGroupData(e.Zb_), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnVisionGroupDataToTop))
         }))
     }
     static RequestApplyVisionGroup(o, r)
     {
-        if (ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity.GetComponent(227).HasTag(-1720844833)) ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("VisionSkilling");
+        if (ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity.GetComponent(229).HasTag(-1720844833)) ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("VisionSkilling");
         else if (PhantomUtil_1.PhantomUtil.IsInVisionSkill()) ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("VisionSkilling");
         else
         {
             let e = !1;
             var t = EntitySystem_1.EntitySystem.Get(ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Id);
             t = PhantomUtil_1.PhantomUtil.GetSummonedEntity(t, Number(Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantVision));
-            (e = t && t.Entity.Active ? !0 : e) ? ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("VisionSkilling"): RoleController_1.RoleController.CheckCharacterInBattleTagAndShowTips(!0) || ((t = new Protocol_1.Aki.Protocol.xy_).c5n = o; t.Q6n = r, Net_1.Net.Call(23641, Protocol_1.Aki.Protocol.xy_.create(t); e =>
+            (e = t && t.Entity.Active ? !0 : e) ? ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("VisionSkilling"): RoleController_1.RoleController.CheckCharacterInBattleTagAndShowTips(!0) || ((t = new Protocol_1.Aki.Protocol.xy_).c5n = o; t.Q6n = r, Net_1.Net.Call(19499, Protocol_1.Aki.Protocol.xy_.create(t); e =>
             {
-                if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19113);
+                if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29599);
                 else
                 {
                     var o = e.UBs;
-                    InventoryController_1.InventoryController.ApplyPhantomStackSplitAndMerge(e.utS, e.ctS, "UseEquipGroup");
+                    InventoryController_1.InventoryController.ApplyPhantomStackSplitAndMerge(e.NeS, e.VeS, "UseEquipGroup");
                     for (const r of o) ModelManager_1.ModelManager.PhantomBattleModel.UpdateRoleEquipmentData(r), ModelManager_1.ModelManager.PhantomBattleModel.UpdateFetterList(r.Q6n);
                     ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("VisionAssembleHasUseTips"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PhantomEquip)
                 }
@@ -81,7 +81,7 @@ class VisionEquipGroupController extends UiControllerBase_1.UiControllerBase
         }
     }
 }
-exports.VisionEquipGroupController = VisionEquipGroupController, (_a = VisionEquipGroupController).WdM = e =>
+exports.VisionEquipGroupController = VisionEquipGroupController, (_a = VisionEquipGroupController).JwM = e =>
 {
     var o = [];
     for (const t of e.Zb_)
@@ -98,13 +98,13 @@ VisionEquipGroupController.Q5e = () =>
 VisionEquipGroupController.RequestAddVisionEquipGroup = async (e, o) =>
 {
     var r = new Protocol_1.Aki.Protocol.kv_;
-    e = (r.Q6n = e; r.H8n = o, await Net_1.Net.CallAsync(18869, r));
-    return e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 17340) : (ModelManager_1.ModelManager.VisionEquipGroupModel.RefreshVisionEquipGroupData(e.Zb_); o = ModelManager_1.ModelManager.VisionEquipGroupModel.GetVisionEquipGroupList().length; r = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomEquipGroupCountMax(), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("VisionAssembleHasSave", o, r), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnVisionGroupDataAdd)), e.Q4n
+    e = (r.Q6n = e; r.H8n = o, await Net_1.Net.CallAsync(29614, r));
+    return e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25327) : (ModelManager_1.ModelManager.VisionEquipGroupModel.RefreshVisionEquipGroupData(e.Zb_); o = ModelManager_1.ModelManager.VisionEquipGroupModel.GetVisionEquipGroupList().length; r = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomEquipGroupCountMax(), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("VisionAssembleHasSave", o, r), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnVisionGroupDataAdd)), e.Q4n
 };
 VisionEquipGroupController.RequestChangeVisionGroupName = async (e, o) =>
 {
     var r = new Protocol_1.Aki.Protocol.Nv_;
-    e = (r.c5n = e; r.H8n = o, await Net_1.Net.CallAsync(18907, r));
-    return e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24824) : (ModelManager_1.ModelManager.VisionEquipGroupModel.RefreshVisionEquipGroupData(e.Zb_), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnVisionGroupDataChangeName)), e.Q4n
+    e = (r.c5n = e; r.H8n = o, await Net_1.Net.CallAsync(25395, r));
+    return e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 15428) : (ModelManager_1.ModelManager.VisionEquipGroupModel.RefreshVisionEquipGroupData(e.Zb_), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnVisionGroupDataChangeName)), e.Q4n
 };
 //# sourceMappingURL=VisionEquipGroupController.js.map

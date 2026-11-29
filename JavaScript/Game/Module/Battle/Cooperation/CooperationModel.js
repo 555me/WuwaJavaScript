@@ -5,7 +5,9 @@ Object.defineProperty(exports, "__esModule",
 });
 exports.CooperationModel = void 0;
 const ModelBase_1 = require("../../../../Core/Framework/ModelBase");
+MechaController_1 = require("../../../NewWorld/Character/Role/Mecha/Controller/MechaController");
 LinkCooperationHandler_1 = require("./CooperationHandler/LinkCooperationHandler");
+MechaCooperationHandler_1 = require("./CooperationHandler/MechaCooperationHandler");
 QteCooperationHandler_1 = require("./CooperationHandler/QteCooperationHandler");
 SceneTeamCooperationHandler_1 = require("./CooperationHandler/SceneTeamCooperationHandler");
 class CooperationModel extends ModelBase_1.ModelBase
@@ -17,7 +19,7 @@ class CooperationModel extends ModelBase_1.ModelBase
     }
     OnInit()
     {
-        return this.vYo = [new LinkCooperationHandler_1.LinkCooperationHandler, new QteCooperationHandler_1.QteCooperationHandler, new SceneTeamCooperationHandler_1.SceneTeamCooperationHandler], !0
+        return this.vYo = [new LinkCooperationHandler_1.LinkCooperationHandler, new MechaCooperationHandler_1.MechaCooperationHandler, new QteCooperationHandler_1.QteCooperationHandler, new SceneTeamCooperationHandler_1.SceneTeamCooperationHandler], !0
     }
     OnLeaveLevel()
     {
@@ -28,6 +30,11 @@ class CooperationModel extends ModelBase_1.ModelBase
     GetHandlers()
     {
         return this.vYo
+    }
+    MechaGoDown(e)
+    {
+        e = e.EntityHandle.Entity.CheckGetComponent(106);
+        MechaController_1.MechaController.RequestChangeMechDriver(0), e.OnGoDownAction()
     }
 }
 exports.CooperationModel = CooperationModel;

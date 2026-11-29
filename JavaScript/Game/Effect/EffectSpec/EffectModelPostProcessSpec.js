@@ -86,11 +86,11 @@ class EffectModelPostProcessSpec extends EffectSpec_1.EffectSpec
     }
     static IsNeedPostEffect(t, s)
     {
-        return !(t && !s && (s = ModelManager_1.ModelManager.CharacterModel.GetHandle(t))?.Valid && ((s = (t = s.Entity).GetComponent(0)).GetEntityType() === Protocol_1.Aki.Protocol.kks.zAS && !t.GetComponent(3).IsAutonomousProxy || (s = ModelManager_1.ModelManager.CreatureModel.GetEntityId(s.GetSummonerId()), (s = EntitySystem_1.EntitySystem.Get(s)?.GetComponent(0)) && s.GetEntityType() === Protocol_1.Aki.Protocol.kks.zAS && !t.GetComponent(3).IsAutonomousProxy)))
+        return !(t && !s && (s = ModelManager_1.ModelManager.CharacterModel.GetHandle(t))?.Valid && ((s = (t = s.Entity).GetComponent(0)).GetEntityType() === Protocol_1.Aki.Protocol.kks.X4S && !t.GetComponent(3).IsAutonomousProxy || (s = ModelManager_1.ModelManager.CreatureModel.GetEntityId(s.GetSummonerId()), (s = EntitySystem_1.EntitySystem.Get(s)?.GetComponent(0)) && s.GetEntityType() === Protocol_1.Aki.Protocol.kks.X4S && !t.GetComponent(3).IsAutonomousProxy)))
     }
     static IsDisableInUltraSkill(t)
     {
-        return !t || !(t = ModelManager_1.ModelManager.CharacterModel.GetHandle(t))?.Valid || (t = t.Entity).GetComponent(0).GetEntityType() !== Protocol_1.Aki.Protocol.kks.zAS || !t.GetComponent(3).IsAutonomousProxy
+        return !t || !(t = ModelManager_1.ModelManager.CharacterModel.GetHandle(t))?.Valid || (t = t.Entity).GetComponent(0).GetEntityType() !== Protocol_1.Aki.Protocol.kks.X4S || !t.GetComponent(3).IsAutonomousProxy
     }
     OnPlay()
     {

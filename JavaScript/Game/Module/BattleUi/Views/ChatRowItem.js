@@ -49,7 +49,7 @@ class ChatRowItem extends BattleChildView_1.BattleChildView
             l = e.SenderPlayerNumber ?? ModelManager_1.ModelManager.OnlineModel?.GetCurrentTeamListById(T)?.PlayerNumber;
             _ = `<color=#aadcef>${void 0!==l?`[${l}P]`:""}[${_=e.SenderPlayerName}]</color>`, LguiUtil_1.LguiUtil.SetLocalTextNew(r, "Text_TeamTag_Text"), t?.SetUIActive(!1), a?.SetUIActive(!0)
         }
-        if (e.ContentType === Protocol_1.Aki.Protocol.p8n.DIs && (1 === e.ContentChatRoomType ? s === T ? LguiUtil_1.LguiUtil.SetLocalTextNew(i, "Text_TalkToFriendWithOutTag_Text", _, n) : LguiUtil_1.LguiUtil.SetLocalTextNew(i, "Text_FriendTalkToMeExpressionWithOutTag_Text", _, n) : LguiUtil_1.LguiUtil.SetLocalTextNew(i, "Text_TeamTalkWithoutTag_Text", _, n); i.SetUIActive(!0); i.bBestFit = !1); e.ContentType === Protocol_1.Aki.Protocol.p8n.Proto_Emoji)
+        if (e.ContentType === Protocol_1.Aki.Protocol.p8n.DIs && (1 === e.ContentChatRoomType ? s === T ? LguiUtil_1.LguiUtil.SetLocalTextNew(i, "Text_TalkToFriendWithOutTag_Text", _, n) : LguiUtil_1.LguiUtil.SetLocalTextNew(i, "Text_FriendTalkToMeExpressionWithOutTag_Text", _, n) : LguiUtil_1.LguiUtil.SetLocalTextNew(i, "Text_TeamTalkWithoutTag_Text", _, n); i.SetUIActive(!0); i.bBestFit = !1); e.ContentType === Protocol_1.Aki.Protocol.p8n.YFS)
         {
             o = Number(e.Content);
             l = ConfigManager_1.ConfigManager.ChatConfig.GetExpressionConfig(o);
@@ -111,7 +111,7 @@ class ChatRowLoopItem extends GridProxyAbstract_1.GridProxyAbstract
             _ = e.SenderPlayerNumber ?? ModelManager_1.ModelManager.OnlineModel?.GetCurrentTeamListById(n)?.PlayerNumber;
             g = `<color=#aadcef>${void 0!==_?`[${_}P]`:""}[${g=e.SenderPlayerName}]</color>`, LguiUtil_1.LguiUtil.SetLocalTextNew(s, "Text_TeamTag_Text"), r?.SetUIActive(!1), o?.SetUIActive(!0)
         }
-        if (e.ContentType === Protocol_1.Aki.Protocol.p8n.DIs && (1 === e.ContentChatRoomType ? l === n ? LguiUtil_1.LguiUtil.SetLocalTextNew(a, "Text_TalkToFriendWithOutTag_Text", g, u) : LguiUtil_1.LguiUtil.SetLocalTextNew(a, "Text_FriendTalkToMeExpressionWithOutTag_Text", g, u) : LguiUtil_1.LguiUtil.SetLocalTextNew(a, "Text_TeamTalkWithoutTag_Text", g, u); a.SetUIActive(!0); a.bBestFit = !1); e.ContentType === Protocol_1.Aki.Protocol.p8n.Proto_Emoji)
+        if (e.ContentType === Protocol_1.Aki.Protocol.p8n.DIs && (1 === e.ContentChatRoomType ? l === n ? LguiUtil_1.LguiUtil.SetLocalTextNew(a, "Text_TalkToFriendWithOutTag_Text", g, u) : LguiUtil_1.LguiUtil.SetLocalTextNew(a, "Text_FriendTalkToMeExpressionWithOutTag_Text", g, u) : LguiUtil_1.LguiUtil.SetLocalTextNew(a, "Text_TeamTalkWithoutTag_Text", g, u); a.SetUIActive(!0); a.bBestFit = !1); e.ContentType === Protocol_1.Aki.Protocol.p8n.YFS)
         {
             T = Number(e.Content);
             _ = ConfigManager_1.ConfigManager.ChatConfig.GetExpressionConfig(T);
@@ -217,7 +217,7 @@ class ChatRowDynamicItemInSide extends UiPanelBase_1.UiPanelBase
             n = void 0 !== t ? `[${t}P]` : "";
             u = `<color=#aadcef>${n}[${u=e.SenderPlayerName}]</color>`, LguiUtil_1.LguiUtil.SetLocalTextNew(o, "Text_TeamTag_Text"), a?.SetUIActive(!1), r?.SetUIActive(!0)
         }
-        if (e.ContentType === Protocol_1.Aki.Protocol.p8n.DIs && (1 === e.ContentChatRoomType ? T === l ? LguiUtil_1.LguiUtil.SetLocalTextNew(i, "Text_TalkToFriendWithOutTag_Text", u, _) : LguiUtil_1.LguiUtil.SetLocalTextNew(i, "Text_FriendTalkToMeExpressionWithOutTag_Text", u, _) : LguiUtil_1.LguiUtil.SetLocalTextNew(i, "Text_TeamTalkWithoutTag_Text", u, _); i.SetUIActive(!0); i.bBestFit = !1; this.GetHorizontalLayout(0)?.SetAlign(0)); e.ContentType === Protocol_1.Aki.Protocol.p8n.Proto_Emoji)
+        if (e.ContentType === Protocol_1.Aki.Protocol.p8n.DIs && (1 === e.ContentChatRoomType ? T === l ? LguiUtil_1.LguiUtil.SetLocalTextNew(i, "Text_TalkToFriendWithOutTag_Text", u, _) : LguiUtil_1.LguiUtil.SetLocalTextNew(i, "Text_FriendTalkToMeExpressionWithOutTag_Text", u, _) : LguiUtil_1.LguiUtil.SetLocalTextNew(i, "Text_TeamTalkWithoutTag_Text", u, _); i.SetUIActive(!0); i.bBestFit = !1; this.GetHorizontalLayout(0)?.SetAlign(0)); e.ContentType === Protocol_1.Aki.Protocol.p8n.YFS)
         {
             s = Number(e.Content);
             n = ConfigManager_1.ConfigManager.ChatConfig.GetExpressionConfig(s);

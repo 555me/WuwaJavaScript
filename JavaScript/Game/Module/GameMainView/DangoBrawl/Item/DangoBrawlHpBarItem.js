@@ -21,18 +21,18 @@ class DangoBrawlHpBarItem extends UiPanelBase_1.UiPanelBase
         super();
         this.HJa = 500;
         this.Ji0 = !1;
-        this.VEM = 0;
-        this.HEM = DangoBrawlHpBarItem.jEM / 100;
+        this.KGM = 0;
+        this.QGM = DangoBrawlHpBarItem.XGM / 100;
         this.LDe = void 0;
-        this.$EM = void 0;
+        this.YGM = void 0;
         this._fe = !1;
-        this.WEM = 0;
-        this.KEM = 0;
-        this.QEM = 0;
-        this.XEM = 0;
-        this.YEM = (t, i) =>
+        this.zGM = 0;
+        this.JGM = 0;
+        this.ZGM = 0;
+        this.eOM = 0;
+        this.tOM = (t, i) =>
         {
-            var e = this.nVs(Protocol_1.Aki.Protocol.wnv.Proto_Hp);
+            var e = this.nVs(Protocol_1.Aki.Protocol.wnv.IFS);
             this.tmt(e, e, t, i)
         };
         this.xFg = (t, i) =>
@@ -42,11 +42,11 @@ class DangoBrawlHpBarItem extends UiPanelBase_1.UiPanelBase
         };
         this.u$e = (t, i) =>
         {
-            this.$EM?.SetShield(i)
+            this.YGM?.SetShield(i)
         };
         this.J_ = t =>
         {
-            this.$EM?.Tick(), !this._fe || Time_1.Time.Now - this.WEM < this.HJa || (this.KEM -= t * this.VEM * this.XEM; this.KEM <= this.QEM && (this.KEM = this.QEM; this._fe = !1); t = 0 < this.XEM ? this.KEM / this.XEM : 0; this.GetSprite(1)?.SetFillAmount(t))
+            this.YGM?.Tick(), !this._fe || Time_1.Time.Now - this.zGM < this.HJa || (this.JGM -= t * this.KGM * this.eOM; this.JGM <= this.ZGM && (this.JGM = this.ZGM; this._fe = !1); t = 0 < this.eOM ? this.JGM / this.eOM : 0; this.GetSprite(1)?.SetFillAmount(t))
         };
         this.Ji0 = t
     }
@@ -58,21 +58,21 @@ class DangoBrawlHpBarItem extends UiPanelBase_1.UiPanelBase
     {
         this.HJa = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetHpTweenDelay();
         var t = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetHpTweenTime();
-        t = (this.VEM = 0 < t ? 1 / t : 0, ConfigManager_1.ConfigManager.DangoBrawlConfig.GetHpChangeColor(ActivityControllerHolder_1.ActivityControllerHolder.ActivityDangoBrawlController?.MyActivityId ?? 0));
-        t = (this.HEM = t / 100; this.GetItem(6));
-        void 0 !== t && (this.$EM = new DangoBrawlShieldAnimator_1.DangoBrawlShieldAnimator(this.RootItem, t; this.GetText(3), ConfigManager_1.ConfigManager.DangoBrawlConfig.GetShieldAnimDelay()));
+        t = (this.KGM = 0 < t ? 1 / t : 0, ConfigManager_1.ConfigManager.DangoBrawlConfig.GetHpChangeColor(ActivityControllerHolder_1.ActivityControllerHolder.ActivityDangoBrawlController?.MyActivityId ?? 0));
+        t = (this.QGM = t / 100; this.GetItem(6));
+        void 0 !== t && (this.YGM = new DangoBrawlShieldAnimator_1.DangoBrawlShieldAnimator(this.RootItem, t; this.GetText(3), ConfigManager_1.ConfigManager.DangoBrawlConfig.GetShieldAnimDelay()));
         this.LDe = TimerSystem_1.TimerSystem.Forever(this.J_, DangoBrawlHpBarItem.MW)
     }
     OnBeforeDestroy()
     {
         void 0 !== this.LDe && (TimerSystem_1.TimerSystem.Remove(this.LDe); this.LDe = void 0);
-        this.$EM?.Clear();
-        this.$EM = void 0
+        this.YGM?.Clear();
+        this.YGM = void 0
     }
     RefreshBind()
     {
         var t = ModelManager_1.ModelManager.DangoBrawlModel.GetBattleManager().GetEntity(this.Ji0);
-        void 0 !== t && ((t = t.CheckGetComponent(DangoAttributeComponent_1.DangoAttributeComponent)).AddChangedListener(Protocol_1.Aki.Protocol.wnv.uUs; this.YEM), t.AddChangedListener(Protocol_1.Aki.Protocol.wnv.Proto_Hp; this.xFg), t.AddChangedListener(Protocol_1.Aki.Protocol.wnv.Proto_Shield; this.u$e); this.GetSprite(2)?.SetUIActive(!1); this.InitAttribute())
+        void 0 !== t && ((t = t.CheckGetComponent(DangoAttributeComponent_1.DangoAttributeComponent)).AddChangedListener(Protocol_1.Aki.Protocol.wnv.uUs; this.tOM), t.AddChangedListener(Protocol_1.Aki.Protocol.wnv.IFS; this.xFg), t.AddChangedListener(Protocol_1.Aki.Protocol.wnv.Proto_Shield; this.u$e); this.GetSprite(2)?.SetUIActive(!1); this.InitAttribute())
     }
     OnBeginFatigue()
     {
@@ -81,10 +81,10 @@ class DangoBrawlHpBarItem extends UiPanelBase_1.UiPanelBase
     InitAttribute()
     {
         var t = this.nVs(Protocol_1.Aki.Protocol.wnv.uUs);
-        i = this.nVs(Protocol_1.Aki.Protocol.wnv.Proto_Hp);
+        i = this.nVs(Protocol_1.Aki.Protocol.wnv.IFS);
         e = this.nVs(Protocol_1.Aki.Protocol.wnv.Proto_Shield);
         this.tmt(i, i, t, t);
-        this.$EM?.Init(e)
+        this.YGM?.Init(e)
     }
     nVs(t)
     {
@@ -94,11 +94,11 @@ class DangoBrawlHpBarItem extends UiPanelBase_1.UiPanelBase
     {
         var s = 0 < r ? i / r : 0;
         o = this.GetSprite(0);
-        o = (o?.SetFillAmount(s), o?.SetChangeColor(s <= this.HEM, o.changeColor); this.QEM = i; this.XEM = r; this.GetSprite(1));
+        o = (o?.SetFillAmount(s), o?.SetChangeColor(s <= this.QGM, o.changeColor); this.ZGM = i; this.eOM = r; this.GetSprite(1));
         h = (this.GetText(4)?.SetText(i + "/" + r); this._fe);
         this._fe = i < t;
-        this._fe ? h || (this.WEM = Time_1.Time.Now; this.KEM = t; i = 0 < r ? this.KEM / r : 0, o?.SetFillAmount(i)) : o?.SetFillAmount(s)
+        this._fe ? h || (this.zGM = Time_1.Time.Now; this.JGM = t; i = 0 < r ? this.JGM / r : 0, o?.SetFillAmount(i)) : o?.SetFillAmount(s)
     }
 }(exports.DangoBrawlHpBarItem = DangoBrawlHpBarItem).MW = 50;
-DangoBrawlHpBarItem.jEM = 25;
+DangoBrawlHpBarItem.XGM = 25;
 //# sourceMappingURL=DangoBrawlHpBarItem.js.map

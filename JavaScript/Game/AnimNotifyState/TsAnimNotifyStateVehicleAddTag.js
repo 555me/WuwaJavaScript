@@ -25,10 +25,10 @@ class TsAnimNotifyStateVehicleAddTag extends TsAnimNotifyStateBase_1.default
         s = this.Tag?.TagId;
         if (!(s && e instanceof TsBaseVehicle_1.default)) return !1;
         var e = e.VehicleActorComponent?.Entity;
-        r = e?.GetComponent(265);
+        r = e?.GetComponent(267);
         if (!e || !r) return !1;
         this.AddToVehicle && r.TagContainer.AddExactTag(4, s);
-        e = e.GetComponent(256);
+        e = e.GetComponent(258);
         if (this.AddToDriver && e.Driver && r.AddTagForPassenger(e.Driver, 4, s); this.AddToPassengerExceptDriver)
             for (const o of e.PassengerInfoMap.values()) !o.IsDriver && o.PassengerEntity && r.AddTagForPassenger(o.PassengerEntity, 4, s);
         return !0
@@ -39,10 +39,10 @@ class TsAnimNotifyStateVehicleAddTag extends TsAnimNotifyStateBase_1.default
         i = this.Tag?.TagId;
         if (!(i && e instanceof TsBaseVehicle_1.default)) return !1;
         var e = e.VehicleActorComponent?.Entity;
-        s = e?.GetComponent(265);
+        s = e?.GetComponent(267);
         if (!e || !s) return !1;
-        this.AddToVehicle && (e?.GetComponent(227))?.TagContainer.RemoveExactTag(4, i);
-        e = e.GetComponent(256);
+        this.AddToVehicle && (e?.GetComponent(229))?.TagContainer.RemoveExactTag(4, i);
+        e = e.GetComponent(258);
         if (this.AddToDriver && e.Driver && s.RemoveTagForPassenger(e.Driver, 4, i); this.AddToPassengerExceptDriver)
             for (const r of e.PassengerInfoMap.values()) !r.IsDriver && r.PassengerEntity && s.RemoveTagForPassenger(r.PassengerEntity, 4, i);
         return !0

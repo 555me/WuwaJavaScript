@@ -69,7 +69,7 @@ class VisionEquipmentView extends UiViewBase_1.UiViewBase
         this.LoopScrollView = void 0;
         this.w9i = new Array;
         this.B9i = void 0;
-        this.xAM = void 0;
+        this.F9M = void 0;
         this.b9i = 0;
         this.q9i = void 0;
         this.G9i = void 0;
@@ -78,7 +78,7 @@ class VisionEquipmentView extends UiViewBase_1.UiViewBase
         this.Mpt = void 0;
         this.O9i = void 0;
         this.k9i = INVALIDINDEX;
-        this.KdM = !1;
+        this.ZwM = !1;
         this.rut = 0;
         this.F9i = 0;
         this.V9i = !1;
@@ -122,7 +122,7 @@ class VisionEquipmentView extends UiViewBase_1.UiViewBase
             this.Tiy.SetSelectedIndices([0]);
             this.Liy()
         };
-        this.GES = i =>
+        this.cDS = i =>
         {
             i.IsDeselect || 0 <= (i = this.t7i.indexOf(i.Cost)) && this.e7i?.SelectToggleByIndex(i)
         };
@@ -209,7 +209,7 @@ this.B9i?.GetUniqueId() ?? 0]);
             var i = new VisionIntensifyView_1.VisionIntensifyViewPassData;
             i.UniqueId = this.B9i.GetUniqueId();
             i.RoleId = this.dFe;
-            this.xAM = i, UiManager_1.UiManager.OpenView("VisionIntensifyView", i)
+            this.F9M = i, UiManager_1.UiManager.OpenView("VisionIntensifyView", i)
         };
         this.Osa = () =>
         {
@@ -339,23 +339,23 @@ this.B9i?.GetUniqueId() ?? 0]);
         };
         this.bdi = (i, t) =>
         {
-            this.KdM = !0;
+            this.ZwM = !0;
             this.a7i();
-            this.KdM = !1
+            this.ZwM = !1
         };
         this.Ndi = i =>
         {
-            this.KdM = !0;
+            this.ZwM = !0;
             this.a7i();
-            this.KdM = !1
+            this.ZwM = !1
         };
-        this.JcM = (i, t) =>
+        this.owM = (i, t) =>
         {
             void 0 !== this.B9i && this.B9i.GetUniqueId() === i && void 0 !== (i = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(t)) && this.R7i(i)
         };
         this.F7i = () =>
         {
-            this.LoopScrollView.DeselectCurrentGridProxy(), 0 < this.w9i.length ? (this.GetLoopScrollViewComponent(6).RootUIComp.SetUIActive(!0); this.LoopScrollView.ReloadData(this.w9i; this.KdM)) : this.GetLoopScrollViewComponent(6).RootUIComp.SetUIActive(!1);
+            this.LoopScrollView.DeselectCurrentGridProxy(), 0 < this.w9i.length ? (this.GetLoopScrollViewComponent(6).RootUIComp.SetUIActive(!0); this.LoopScrollView.ReloadData(this.w9i; this.ZwM)) : this.GetLoopScrollViewComponent(6).RootUIComp.SetUIActive(!1);
             this.WTt()
         };
         this.G7i = () =>
@@ -475,7 +475,7 @@ this.B9i?.GetUniqueId() ?? 0]);
                 this.F7i();
                 i = 0 < i?.length;
                 this.GetLoopScrollViewComponent(6).RootUIComp.SetUIActive(i);
-                this.KdM || this.iHi(e, t, s)
+                this.ZwM || this.iHi(e, t, s)
             }
         }
     }
@@ -491,11 +491,11 @@ this.Hl_]]
     }
     OnAddEventListener()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PhantomPersonalSkillActive; this.F7i), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnItemFuncValueChange; this.I3a), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PhantomEquipError; this.OnEquipError), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PhantomEquip; this.OnPhantomEquip), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PhantomEquipWithSourceAndTargetPos; this.Y7i), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.VisionFilterMonster; this.OnVisionFilterMonster), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPlayCameraAnimationFinish; this.l7i), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.VisionSkinViewClose; this.zqn), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAddPhantomItemList; this.bdi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRemovePhantomItem; this.Ndi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhantomStackMerge; this.JcM)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PhantomPersonalSkillActive; this.F7i), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnItemFuncValueChange; this.I3a), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PhantomEquipError; this.OnEquipError), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PhantomEquip; this.OnPhantomEquip), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PhantomEquipWithSourceAndTargetPos; this.Y7i), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.VisionFilterMonster; this.OnVisionFilterMonster), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPlayCameraAnimationFinish; this.l7i), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.VisionSkinViewClose; this.zqn), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAddPhantomItemList; this.bdi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRemovePhantomItem; this.Ndi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhantomStackMerge; this.owM)
     }
     OnRemoveEventListener()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PhantomPersonalSkillActive; this.F7i), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnItemFuncValueChange; this.I3a), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PhantomEquipError; this.OnEquipError), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PhantomEquip; this.OnPhantomEquip), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PhantomEquipWithSourceAndTargetPos; this.Y7i), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.VisionFilterMonster; this.OnVisionFilterMonster), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPlayCameraAnimationFinish; this.l7i), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.VisionSkinViewClose; this.zqn), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAddPhantomItemList; this.bdi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRemovePhantomItem; this.Ndi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhantomStackMerge; this.JcM)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PhantomPersonalSkillActive; this.F7i), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnItemFuncValueChange; this.I3a), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PhantomEquipError; this.OnEquipError), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PhantomEquip; this.OnPhantomEquip), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PhantomEquipWithSourceAndTargetPos; this.Y7i), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.VisionFilterMonster; this.OnVisionFilterMonster), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPlayCameraAnimationFinish; this.l7i), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.VisionSkinViewClose; this.zqn), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAddPhantomItemList; this.bdi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRemovePhantomItem; this.Ndi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhantomStackMerge; this.owM)
     }
     OnStart()
     {
@@ -559,7 +559,7 @@ this.Hl_]]
         this.Ko_ = new VisionEquipmentRecommendItem_1.VisionEquipmentRecommendItem;
         this.Ko_.BindOnChangeAttrCallBack(this.$o_);
         this.Ko_.OnDeselectMainPhantomCallback = this.Vcm;
-        this.Ko_.OnMainPhantomFilterChanged = this.GES;
+        this.Ko_.OnMainPhantomFilterChanged = this.cDS;
         this.Ko_.OnSelectAllCallback = this.biy;
         this.Tiy = new MultiSelectDropDown_1.MultiSelectDropDown(this.GetItem(22); this.m8e; this.c8e);
         this.wiy = new VisionEquipmentRecommendFetterGroupView_1.VisionEquipmentRecommendFetterGroupView, await Promise.all([this.q9i.Init();
@@ -868,10 +868,10 @@ this.wiy.CreateThenShowByActorAsync(this.GetItem(37).GetOwner())])
     {
         i ? (this.q9i.SetActive(!0); this.q9i.Update(i; this.dFe; this.O5t, !1)) : this.q9i.SetActive(!1)
     }
-    kAM()
+    N9M()
     {
-        var i = this.xAM?.UniqueId ?? 0;
-        this.xAM = void 0, i <= 0 || void 0 !== (i = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(i)) && (this.B9i = i)
+        var i = this.F9M?.UniqueId ?? 0;
+        this.F9M = void 0, i <= 0 || void 0 !== (i = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(i)) && (this.B9i = i)
     }
     N7i(i; t = !0)
     {
@@ -893,7 +893,7 @@ this.wiy.CreateThenShowByActorAsync(this.GetItem(37).GetOwner())])
     {
         var i;
         ModelManager_1.ModelManager.PhantomBattleModel?.AddNeedCameraFocusMethodDisableViewCount(), UiSceneUtils_1.UiSceneUtils.SetSceneFloorReflection(!0, !0), 0 < this.N9i && !UiSceneManager_1.UiSceneManager.HasVisionSkeletalHandle() && (i = this.N9i; this.N9i = 0; this._7i(i, !1)), ModelManager_1.ModelManager.PhantomBattleModel.ClearCurrentDragIndex();
-        this.kAM(), ModelManager_1.ModelManager.PhantomBattleModel.GetVisionLevelUpTag() ? (this.a7i(), ModelManager_1.ModelManager.PhantomBattleModel.ClearVisionLevelUp()) : (0 < ModelManager_1.ModelManager.PhantomBattleModel.CurrentSelectFetterGroupId && (i = this.i7i.indexOf(ModelManager_1.ModelManager.PhantomBattleModel.CurrentSelectFetterGroupId), (ModelManager_1.ModelManager.PhantomBattleModel.CurrentSelectFetterGroupId = 0) < i ? this.Tiy.SetSelectedIndices([i]) : this.Tiy.SetSelectedIndices([0])); this.a7i());
+        this.N9M(), ModelManager_1.ModelManager.PhantomBattleModel.GetVisionLevelUpTag() ? (this.a7i(), ModelManager_1.ModelManager.PhantomBattleModel.ClearVisionLevelUp()) : (0 < ModelManager_1.ModelManager.PhantomBattleModel.CurrentSelectFetterGroupId && (i = this.i7i.indexOf(ModelManager_1.ModelManager.PhantomBattleModel.CurrentSelectFetterGroupId), (ModelManager_1.ModelManager.PhantomBattleModel.CurrentSelectFetterGroupId = 0) < i ? this.Tiy.SetSelectedIndices([i]) : this.Tiy.SetSelectedIndices([0])); this.a7i());
         this.K7i();
         this.MHi();
         this.uHi();

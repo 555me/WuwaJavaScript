@@ -33,7 +33,7 @@ class TsTaskDestroySelf extends TsTaskAbortImmediatelyBase_1.default
         this.InitTsVariables();
         const r = e.AiController;
         var t, o;
-        r ? (t = r.CharActorComp; o = r.CharActorComp.Entity.GetComponent(54); this.TsIsPause ? (o?.DisableAi("玩家主控权"), t.CreatureData.GetEntityType() === Protocol_1.Aki.Protocol.kks.zAS && TimerSystem_1.TimerSystem.Next(e =>
+        r ? (t = r.CharActorComp; o = r.CharActorComp.Entity.GetComponent(54); this.TsIsPause ? (o?.DisableAi("玩家主控权"), t.CreatureData.GetEntityType() === Protocol_1.Aki.Protocol.kks.X4S && TimerSystem_1.TimerSystem.Next(e =>
         {
             var s = r.CharActorComp;
             t = r.CharActorComp.Entity;

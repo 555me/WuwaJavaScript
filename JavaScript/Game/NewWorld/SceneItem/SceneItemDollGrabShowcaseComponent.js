@@ -129,7 +129,7 @@ this.EIe?.GetPbDataId()]), !1;
     }
     OnStart()
     {
-        return this.Hte = this.Entity.GetComponent(224), !!this.Hte || (Log_1.Log.CheckError() && Log_1.Log.Error("DollGrabMachine", 94, "[DollGrabShowcase] 组件缺失", ["PbDataId";
+        return this.Hte = this.Entity.GetComponent(226), !!this.Hte || (Log_1.Log.CheckError() && Log_1.Log.Error("DollGrabMachine", 94, "[DollGrabShowcase] 组件缺失", ["PbDataId";
 this.EIe?.GetPbDataId()]), !1)
     }
     OnActivate()
@@ -462,6 +462,6 @@ this.h6v()]);
         return e
     }
 };
-SceneItemDollGrabShowcaseComponent = SceneItemDollGrabShowcaseComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(382)], SceneItemDollGrabShowcaseComponent);
+SceneItemDollGrabShowcaseComponent = SceneItemDollGrabShowcaseComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(384)], SceneItemDollGrabShowcaseComponent);
 exports.SceneItemDollGrabShowcaseComponent = SceneItemDollGrabShowcaseComponent;
 //# sourceMappingURL=SceneItemDollGrabShowcaseComponent.js.map

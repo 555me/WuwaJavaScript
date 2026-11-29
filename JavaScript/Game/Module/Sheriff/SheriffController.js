@@ -45,9 +45,9 @@ class SheriffController extends ActivityControllerBase_1.ActivityControllerBase
         {
             if (0 === this.ZoneConfigMap.size)
                 for (const i of ConfigManager_1.ConfigManager.SheriffConfig.GetZoneConfigAll()) this.ZoneConfigMap.set(i.AnomalyFuncId, i.Id);
-            this.ZoneConfigMap.has(e) && t && (t = new Protocol_1.Aki.Protocol.ei0; e = this.ZoneConfigMap.get(e); t.mi0 = [e], Net_1.Net.Call(20973, t; e =>
+            this.ZoneConfigMap.has(e) && t && (t = new Protocol_1.Aki.Protocol.ei0; e = this.ZoneConfigMap.get(e); t.mi0 = [e], Net_1.Net.Call(22828, t; e =>
             {
-                ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 25351) || ModelManager_1.ModelManager.SheriffModel.UpdateZoneInfo(e.gi0)
+                ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 16096) || ModelManager_1.ModelManager.SheriffModel.UpdateZoneInfo(e.gi0)
             }))
         }
     }
@@ -84,11 +84,11 @@ class SheriffController extends ActivityControllerBase_1.ActivityControllerBase
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(17753; this.rn0), Net_1.Net.Register(29606; this.on0), Net_1.Net.Register(18326; this.RTy)
+        Net_1.Net.Register(22311; this.rn0), Net_1.Net.Register(20770; this.on0), Net_1.Net.Register(15627; this.RTy)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(17753), Net_1.Net.UnRegister(29606), Net_1.Net.UnRegister(18326)
+        Net_1.Net.UnRegister(22311), Net_1.Net.UnRegister(20770), Net_1.Net.UnRegister(15627)
     }
     OpenAnalysisClueView(e)
     {
@@ -97,8 +97,8 @@ class SheriffController extends ActivityControllerBase_1.ActivityControllerBase
     async OnUiGameplayFinish(e, t, i)
     {
         var r = Protocol_1.Aki.Protocol.wJn.create();
-        e = (r.h5n = Protocol_1.Aki.Protocol.h3s.Proto_SheriffInference; r.a5n = "" + e; r.si0 = new Protocol_1.Aki.Protocol.Ci0; r.si0.ni0 = new Protocol_1.Aki.Protocol.fi0; r.si0.ni0.oi0 = t; r.si0.ni0.ax1 = i, await Net_1.Net.CallAsync(24744, r));
-        return !(!e || e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 19566), 1))
+        e = (r.h5n = Protocol_1.Aki.Protocol.h3s.Proto_SheriffInference; r.a5n = "" + e; r.si0 = new Protocol_1.Aki.Protocol.Ci0; r.si0.ni0 = new Protocol_1.Aki.Protocol.fi0; r.si0.ni0.oi0 = t; r.si0.ni0.ax1 = i, await Net_1.Net.CallAsync(15059, r));
+        return !(!e || e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 21067), 1))
     }
     ReadTerminalFirstOpenRedDot()
     {

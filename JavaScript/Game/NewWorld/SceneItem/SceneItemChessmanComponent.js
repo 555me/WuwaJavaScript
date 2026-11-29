@@ -76,8 +76,8 @@ let SceneItemChessmanComponent = SceneItemChessmanComponent_1 = class SceneItemC
     {
         return this.DGa = this.Entity.GetComponent(156);
         this.o4o = this.Entity.GetComponent(146);
-        this.n$t = this.Entity.GetComponent(224);
-        this.Xte = this.Entity.GetComponent(218);
+        this.n$t = this.Entity.GetComponent(226);
+        this.Xte = this.Entity.GetComponent(220);
         this.o4o?.AddStopMoveCallback(this.RGa), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted; this.Rnn), !0
     }
     OnEnd()
@@ -114,6 +114,6 @@ let SceneItemChessmanComponent = SceneItemChessmanComponent_1 = class SceneItemC
         e ? this.Xte?.AddTag(1683487425) : this.Xte?.RemoveTag(1683487425), t ? this.Xte?.AddTag(1462419867) : this.Xte?.RemoveTag(1462419867)
     }
 };
-SceneItemChessmanComponent = SceneItemChessmanComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(297)], SceneItemChessmanComponent);
+SceneItemChessmanComponent = SceneItemChessmanComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(299)], SceneItemChessmanComponent);
 exports.SceneItemChessmanComponent = SceneItemChessmanComponent;
 //# sourceMappingURL=SceneItemChessmanComponent.js.map

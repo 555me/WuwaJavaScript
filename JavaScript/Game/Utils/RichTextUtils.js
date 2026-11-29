@@ -7,22 +7,30 @@ exports.RichTextUtils = void 0;
 const puerts_1 = require("puerts");
 UE = require("ue");
 Info_1 = require("../../Core/Common/Info");
+LanguageSystem_1 = require("../../Core/Common/LanguageSystem");
 Log_1 = require("../../Core/Common/Log");
+CommonDefine_1 = require("../../Core/Define/CommonDefine");
 MultiTextLang_1 = require("../../Core/Define/ConfigQuery/MultiTextLang");
 StringUtils_1 = require("../../Core/Utils/StringUtils");
 ModelManager_1 = require("../Manager/ModelManager");
 class RichTextUtils
 {
-    static Vih(t)
+    static Vih(e)
     {
-        var e = {};
-        for (RichTextUtils.CBu.lastIndex = 0; null !== (r = RichTextUtils.CBu.exec(t));)
+        var r = {};
+        for (RichTextUtils.CBu.lastIndex = 0; null !== (i = RichTextUtils.CBu.exec(e));)
         {
-            var i = r[1];
-            r = r[2];
-            e[i] = r
+            var t = i[1];
+            i = i[2];
+            r[t] = i
         }
-        return e
+        return r
+    }
+    static DaE(e)
+    {
+        var r;
+        e = e.trim();
+        if (/^[+-]?\d+(?:[.,]\d+)?$/.test(e)) return e.includes(".") || e.includes(",") ? "O" : (e = e.replace(/^[+-]/, ""); r = Number(e.slice(-1)); e = Number(e.slice(-2)); 1 === r && 11 !== e ? "S" : 2 <= r && r <= 4 && (e < 12 || 14 < e) ? "P" : "T")
     }
     static Initialize()
     {
@@ -36,33 +44,53 @@ class RichTextUtils
 RichTextUtils.lVa = () => ModelManager_1.ModelManager.PlayerInfoModel?.GetAccountName() ?? "";
 RichTextUtils._Va = () =>
 {
-    var t = ModelManager_1.ModelManager.PlayerInfoModel?.GetPlayerGender();
-    return 1 === t ? MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Text_He_Text") : 0 === t ? MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Text_She_Text") : ""
-};
-RichTextUtils.uVa = t =>
-{
     var e = ModelManager_1.ModelManager.PlayerInfoModel?.GetPlayerGender();
-    return 1 === e ? t.Get(0) : 0 === e ? t.Get(1) : ""
+    return 1 === e ? MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Text_He_Text") : 0 === e ? MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Text_She_Text") : ""
 };
-RichTextUtils.Hih = t =>
+RichTextUtils.uVa = e =>
 {
-    t = t.Get(0);
-    t = RichTextUtils.Vih(t);
-    return Info_1.Info.IsInTouch() ? StringUtils_1.StringUtils.IsBlank(t.Touch) ? "TouchParamError" : t.Touch : Info_1.Info.IsInGamepad() ? StringUtils_1.StringUtils.IsBlank(t.Gamepad) ? "GamepadParamError" : t.Gamepad : StringUtils_1.StringUtils.IsBlank(t.PC) ? "PCParamError" : t.PC
+    var r = ModelManager_1.ModelManager.PlayerInfoModel?.GetPlayerGender();
+    return 1 === r ? e.Get(0) : 0 === r ? e.Get(1) : ""
 };
-RichTextUtils.jih = t =>
+RichTextUtils.Hih = e =>
 {
-    var e;
-    return t.IsValidIndex(1) ? (e = t.Get(0); t = Number(t.Get(1)), (e = RichTextUtils.Vih(e)).T && 2 < t ? e.T : 1 < t ? e.P : e.S) : "ParamError"
+    e = e.Get(0);
+    e = RichTextUtils.Vih(e);
+    return Info_1.Info.IsInTouch() ? StringUtils_1.StringUtils.IsBlank(e.Touch) ? "TouchParamError" : e.Touch : Info_1.Info.IsInGamepad() ? StringUtils_1.StringUtils.IsBlank(e.Gamepad) ? "GamepadParamError" : e.Gamepad : StringUtils_1.StringUtils.IsBlank(e.PC) ? "PCParamError" : e.PC
 };
-RichTextUtils.CR1 = t =>
+RichTextUtils.jih = e =>
 {
-    t = t.Get(0);
-    t = RichTextUtils.Vih(t);
-    if ("Global" === t.VarType)
+    if (!e.IsValidIndex(1)) return "ParamError";
+    var r = e.Get(0);
+    e = e.Get(1);
+    t = RichTextUtils.Vih(r);
+    if (LanguageSystem_1.LanguageSystem.PackageLanguage.startsWith(CommonDefine_1.RUSSIA_ISO639_1))
     {
-        t = ModelManager_1.ModelManager.WorldModel?.GetWorldStateGeneric(t.Key);
-        if (t) return MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t)
+        r = RichTextUtils.DaE(e);
+        if (!r) return "ParamError";
+        switch (r)
+        {
+            case "S":
+                return t.S ?? "ParamError";
+            case "P":
+                return t.P ?? "ParamError";
+            case "T":
+                return t.T ?? t.P ?? "ParamError";
+            case "O":
+                return t.O ?? t.P ?? t.T ?? "ParamError"
+        }
+    }
+    r = Number(e);
+    return t.T && 2 < r ? t.T : 1 < r ? t.P : t.S
+};
+RichTextUtils.CR1 = e =>
+{
+    e = e.Get(0);
+    e = RichTextUtils.Vih(e);
+    if ("Global" === e.VarType)
+    {
+        e = ModelManager_1.ModelManager.WorldModel?.GetWorldStateGeneric(e.Key);
+        if (e) return MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e)
     }
     return ""
 };
@@ -74,9 +102,9 @@ RichTextUtils.cVa = {
     Sap: RichTextUtils.jih,
     Var: RichTextUtils.CR1
 };
-RichTextUtils.hVa = (t, e) =>
+RichTextUtils.hVa = (e, r) =>
 {
-    var i = RichTextUtils.cVa[t];
-    return i ? i(e) : (Log_1.Log.CheckError() && Log_1.Log.Error("TextUtil", 10, "找不到对应的富文本方法", ["RichType", t]), "NoFunc")
+    var t = RichTextUtils.cVa[e];
+    return t ? t(r) : (Log_1.Log.CheckError() && Log_1.Log.Error("TextUtil", 10, "找不到对应的富文本方法", ["RichType", e]), "NoFunc")
 };
 //# sourceMappingURL=RichTextUtils.js.map

@@ -14,55 +14,55 @@ class PlayerElementalCoreEffectAbility extends LevelEntityAbilityBase_1.LevelEnt
     constructor()
     {
         super(...arguments);
-        this.QyS = void 0;
-        this.XyS = void 0;
-        this.YyS = 0;
-        this.zyS = !1
+        this.qRS = void 0;
+        this.FRS = void 0;
+        this.NRS = 0;
+        this.VRS = !1
     }
     ShouldActivate(e)
     {
-        return e.GetComponent(383).ElementalCoreVisible
+        return e.GetComponent(385).ElementalCoreVisible
     }
     ShouldDeactivate(e)
     {
-        return !e.GetComponent(383).ElementalCoreVisible
+        return !e.GetComponent(385).ElementalCoreVisible
     }
     OnActivated(e)
     {
-        this.JyS(e)
+        this.HRS(e)
     }
     OnDeactivated(e)
     {
-        this.QyS = void 0;
-        this.XyS = void 0;
-        this.zyS = !1, 0 !== this.YyS && (0 < (e = e.GetComponent(383).ElementalCoreHandleId) && this.iSS(e; this.YyS); this.YyS = 0)
+        this.qRS = void 0;
+        this.FRS = void 0;
+        this.VRS = !1, 0 !== this.NRS && (0 < (e = e.GetComponent(385).ElementalCoreHandleId) && this.KRS(e; this.NRS); this.NRS = 0)
     }
     OnTick(e, t)
     {
-        this.JyS(e)
+        this.HRS(e)
     }
-    JyS(e)
+    HRS(e)
     {
         var t;
         i = ModelManager_1.ModelManager.ElementalCasketModel.PlayerElementalCoreData;
-        !i || (t = (e = e.GetComponent(383)).ElementalCoreHandleId) <= 0 || (this.ZyS(t, i); this.eSS(t, e.ElementalCoreState, e.FieldOpened))
+        !i || (t = (e = e.GetComponent(385)).ElementalCoreHandleId) <= 0 || (this.jRS(t, i); this.$RS(t, e.ElementalCoreState, e.FieldOpened))
     }
-    eSS(e, t, i)
+    $RS(e, t, i)
     {
-        this.zyS !== i && (this.zyS = i, 4 !== t) && 5 !== t && 6 !== t && i && this.tSS(e, -1003580132)
+        this.VRS !== i && (this.VRS = i, 4 !== t) && 5 !== t && 6 !== t && i && this.WRS(e, -1003580132)
     }
-    ZyS(e, t)
+    jRS(e, t)
     {
         var i = t.ElementalType;
         t = t.CoreState;
-        this.QyS === i && this.XyS === t || (this.QyS = i; this.XyS = t, 0 !== this.YyS && this.iSS(e; this.YyS); i = ElementalCasketHelper_1.ElementalCasketHelper.GetElementalCorePerformTag(i, t); this.YyS = i; this.tSS(e, i))
+        this.qRS === i && this.FRS === t || (this.qRS = i; this.FRS = t, 0 !== this.NRS && this.KRS(e; this.NRS); i = ElementalCasketHelper_1.ElementalCasketHelper.GetElementalCorePerformTag(i, t); this.NRS = i; this.WRS(e, i))
     }
-    tSS(e, t)
+    WRS(e, t)
     {
         t = GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(t);
         t && SceneInteractionManager_1.SceneInteractionManager.Get().PlayExtraEffectByTag(e, t, !1)
     }
-    iSS(e, t)
+    KRS(e, t)
     {
         t = GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(t);
         t && SceneInteractionManager_1.SceneInteractionManager.Get().StopExtraEffectByTag(e, t)

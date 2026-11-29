@@ -130,7 +130,7 @@ t.GetName()]), !1)
     }
     TrySetMovementMode(t)
     {
-        ((t.CharacterActorComponent?.Entity)?.GetComponent(252))?.IsOnVehicle || t.KuroSetMovementMode(
+        ((t.CharacterActorComponent?.Entity)?.GetComponent(254))?.IsOnVehicle || t.KuroSetMovementMode(
         {
             Mode: 1,
             CustomMode: 0,

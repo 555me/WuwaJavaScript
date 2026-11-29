@@ -65,7 +65,7 @@ let RolePreloadComponent = RolePreloadComponent_1 = class RolePreloadComponent e
     }
     OnInitData()
     {
-        return PreloadDefine_1.PreloadSetting.UseNewPreload && (this.tRr = this.Entity.GetComponent(45); this.u1t = this.Entity.GetComponent(0); this.Entity.GetComponent(227).ListenForTagAddOrRemove(1996802261; this.YJr)), !0
+        return PreloadDefine_1.PreloadSetting.UseNewPreload && (this.tRr = this.Entity.GetComponent(45); this.u1t = this.Entity.GetComponent(0); this.Entity.GetComponent(229).ListenForTagAddOrRemove(1996802261; this.YJr)), !0
     }
     OnTick(e)
     {
@@ -147,7 +147,7 @@ let RolePreloadComponent = RolePreloadComponent_1 = class RolePreloadComponent e
             r && 0 < r.length && "None" !== r && ((i = ResourceSystem_1.ResourceSystem.GetLoadedAsset(r, UE.DataTable))?.IsValid() || CombatLog_1.CombatLog.Warn("Skill"; this.Entity, "SkillComponent中找不到玩法额外技能表", ["加载类型", l], ["ActorPath", o.BlueprintClassPath], ["额外技能表Path", r]); this.tRr.AddFightDataTable(0, i, 4))
         }
         t = this.u1t.GetEntityType();
-        t === Protocol_1.Aki.Protocol.kks.zAS ? this.tzr() : t === Protocol_1.Aki.Protocol.kks.Proto_Vision ? this.izr() : this.u1t?.SummonType !== Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeDefault ? this.tzr() : t === Protocol_1.Aki.Protocol.kks.Proto_Monster ? this.ozr() : t === Protocol_1.Aki.Protocol.kks.HI_ && this.qHl(), RolePreloadComponent_1.r31.Stop()
+        t === Protocol_1.Aki.Protocol.kks.X4S ? this.tzr() : t === Protocol_1.Aki.Protocol.kks.Proto_Vision ? this.izr() : this.u1t?.SummonType !== Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeDefault ? this.tzr() : t === Protocol_1.Aki.Protocol.kks.Proto_Monster ? this.ozr() : t === Protocol_1.Aki.Protocol.kks.HI_ && this.qHl(), RolePreloadComponent_1.r31.Stop()
     }
     tzr()
     {
@@ -348,7 +348,7 @@ o.GetName()])
     ZJr()
     {
         var e = this.u1t.GetEntityType();
-        e === Protocol_1.Aki.Protocol.kks.zAS || e === Protocol_1.Aki.Protocol.kks.Proto_Vision || e === Protocol_1.Aki.Protocol.kks.HI_ ? this.JJr(!0) : this.JJr(!1)
+        e === Protocol_1.Aki.Protocol.kks.X4S || e === Protocol_1.Aki.Protocol.kks.Proto_Vision || e === Protocol_1.Aki.Protocol.kks.HI_ ? this.JJr(!0) : this.JJr(!1)
     }
     JJr(e)
     {
@@ -449,7 +449,7 @@ this.fGn?.BulletDataTable?.ToAssetPathName()]), !1)
             {
                 this.XJr.HasMorphAssets = !0;
                 this.Entity.GetComponent(27)?.SetHasMorphMontage(!0);
-                var t = this.Entity.GetComponent(323);
+                var t = this.Entity.GetComponent(325);
                 i = ResourceSystem_1.ResourceSystem.Load(DataTableUtil_1.dataTablePaths.get(0), UE.DataTable);
                 r = new Set;
                 this.XJr.MorphAssetsPaths = r;
@@ -539,6 +539,6 @@ RolePreloadComponent.Rgy = Stats_1.Stat.Create("Preload.SwitchDynamicFightDataTa
 RolePreloadComponent.wgy = Stats_1.Stat.Create("Preload.ReleaseDynamicFightDataTables");
 RolePreloadComponent.yRc = Stats_1.Stat.Create("Preload.PreloadMorphCollectAssetByModelId");
 RolePreloadComponent.SRc = Stats_1.Stat.Create("Preload.PreloadMorphLoadAssetAsync");
-RolePreloadComponent = RolePreloadComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(242)], RolePreloadComponent);
+RolePreloadComponent = RolePreloadComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(244)], RolePreloadComponent);
 exports.RolePreloadComponent = RolePreloadComponent;
 //# sourceMappingURL=RolePreloadComponent.js.map

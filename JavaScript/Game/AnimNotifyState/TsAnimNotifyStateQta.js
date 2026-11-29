@@ -53,10 +53,10 @@ this.exportIndex]);
             if (!t?.Valid) return !1;
             if (!t.IsAutonomousProxy) return !1
         }
-        return !(this.存在Tag时才触发 && this.存在Tag时才触发.TagName !== StringUtils_1.NONE_STRING && !i?.GetComponent(227)?.HasTag(this.存在Tag时才触发.TagId) || (!(t = i?.GetComponent(45))?.Valid || t?.IsSkillMontageInvalid(e.GetName()) ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 98, "AnsQta:触发:技能已无效", ["";
+        return !(this.存在Tag时才触发 && this.存在Tag时才触发.TagName !== StringUtils_1.NONE_STRING && !i?.GetComponent(229)?.HasTag(this.存在Tag时才触发.TagId) || (!(t = i?.GetComponent(45))?.Valid || t?.IsSkillMontageInvalid(e.GetName()) ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 98, "AnsQta:触发:技能已无效", ["";
 this.QtaId], ["i";
 this.exportIndex], ["";
-e.GetName()]), 1) : (t = ModelManager_1.ModelManager.CharacterModel?.GetHandleByEntity(i); i = i?.GetComponent(232)?.CreateAnimNotifyContent(e.GetName(); this.exportIndex), t && i && (this.开始时直接结束其它Qta && ControllerHolder_1.ControllerHolder.QtaController.StopCurrentQta(); e = ControllerHolder_1.ControllerHolder.QtaController.StartQta(this.QtaId, void 0, 2,
+e.GetName()]), 1) : (t = ModelManager_1.ModelManager.CharacterModel?.GetHandleByEntity(i); i = i?.GetComponent(234)?.CreateAnimNotifyContent(e.GetName(); this.exportIndex), t && i && (this.开始时直接结束其它Qta && ControllerHolder_1.ControllerHolder.QtaController.StopCurrentQta(); e = ControllerHolder_1.ControllerHolder.QtaController.StartQta(this.QtaId, void 0, 2,
         {
             MessageId: i,
             EntityHandle: t

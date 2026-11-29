@@ -145,6 +145,7 @@ this.Pe?.Id ?? 0])
     }
     u3e()
     {
+        ModelManager_1.ModelManager.ActivityModel.GetForceHideActivityTimeTextFlag();
         this.GetText(3).SetUIActive(!1);
         this.GetItem(4).SetUIActive(!1)
     }

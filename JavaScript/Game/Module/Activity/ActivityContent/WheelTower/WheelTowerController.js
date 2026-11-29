@@ -235,11 +235,11 @@ class WheelTowerController extends ActivityControllerBase_1.ActivityControllerBa
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(23657; this.gof), Net_1.Net.Register(23956; this.K8f), Net_1.Net.Register(20235; this.X8f), Net_1.Net.Register(28883; this.Y8f), Net_1.Net.Register(23161; this.jzf), Net_1.Net.Register(24370; this.OfC)
+        Net_1.Net.Register(22826; this.gof), Net_1.Net.Register(29296; this.K8f), Net_1.Net.Register(17959; this.X8f), Net_1.Net.Register(20617; this.Y8f), Net_1.Net.Register(23907; this.jzf), Net_1.Net.Register(23954; this.OfC)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(23657), Net_1.Net.UnRegister(23956), Net_1.Net.UnRegister(20235), Net_1.Net.UnRegister(28883), Net_1.Net.UnRegister(23161), Net_1.Net.UnRegister(24370)
+        Net_1.Net.UnRegister(22826), Net_1.Net.UnRegister(29296), Net_1.Net.UnRegister(17959), Net_1.Net.UnRegister(20617), Net_1.Net.UnRegister(23907), Net_1.Net.UnRegister(23954)
     }
     TryOpenOverridePopupView(e)
     {
@@ -256,8 +256,8 @@ class WheelTowerController extends ActivityControllerBase_1.ActivityControllerBa
     {
         var o = ModelManager_1.ModelManager.WheelTowerModel;
         r = new Protocol_1.Aki.Protocol.xif;
-        o = (r.gG_ = o.GetCurrentLevelRecord().gG_, await Net_1.Net.CallAsync(16212, r));
-        o && (o.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(o.Q4n, 25854) : e())
+        o = (r.gG_ = o.GetCurrentLevelRecord().gG_, await Net_1.Net.CallAsync(18770, r));
+        o && (o.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(o.Q4n, 21480) : e())
     }
     RequestSelectedRoundChallenge()
     {
@@ -289,54 +289,54 @@ class WheelTowerController extends ActivityControllerBase_1.ActivityControllerBa
     async RequestRoleEnergyUpdate()
     {
         var e = new Protocol_1.Aki.Protocol.Fif;
-        e = (e.bN_ = ModelManager_1.ModelManager.WheelTowerModel.ActivityData.CycleId, await Net_1.Net.CallAsync(24038, e));
-        e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25538) : ModelManager_1.ModelManager.WheelTowerModel.ActivityData.OnRoleEnergyUpdateNotify(e.rrf))
+        e = (e.bN_ = ModelManager_1.ModelManager.WheelTowerModel.ActivityData.CycleId, await Net_1.Net.CallAsync(25179, e));
+        e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18418) : ModelManager_1.ModelManager.WheelTowerModel.ActivityData.OnRoleEnergyUpdateNotify(e.rrf))
     }
     async RequestTaskReceive(e)
     {
         var o;
         e = ModelManager_1.ModelManager.WheelTowerModel.ActivityData.GetCanReceiveRewardId(e ? 2 : 1);
-        0 === e.length ? Log_1.Log.CheckError() && Log_1.Log.Error("WheelTower", 91, "没有可领取的奖励，但意外点击到了领取奖励按钮！") : ((o = new Protocol_1.Aki.Protocol.kif).irf = e, (o = await Net_1.Net.CallAsync(19524, o)) ? o.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(o.Q4n, 15099) : ModelManager_1.ModelManager.WheelTowerModel.ActivityData.OnTaskClaim(e) : Log_1.Log.CheckError() && Log_1.Log.Error("WheelTower", 91, "领取奖励请求异常，服务器返回为空！"))
+        0 === e.length ? Log_1.Log.CheckError() && Log_1.Log.Error("WheelTower", 91, "没有可领取的奖励，但意外点击到了领取奖励按钮！") : ((o = new Protocol_1.Aki.Protocol.kif).irf = e, (o = await Net_1.Net.CallAsync(21587, o)) ? o.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(o.Q4n, 19288) : ModelManager_1.ModelManager.WheelTowerModel.ActivityData.OnTaskClaim(e) : Log_1.Log.CheckError() && Log_1.Log.Error("WheelTower", 91, "领取奖励请求异常，服务器返回为空！"))
     }
     async RequestSeasonTaskReceive()
     {
         var e;
         o = ModelManager_1.ModelManager.WheelTowerModel.ActivityData.GetCanReceiveSeasonRewardIds();
-        0 === o.length ? Log_1.Log.CheckError() && Log_1.Log.Error("WheelTower", 72, "没有可领取的赛季奖励，但意外点击到了领取赛季奖励按钮！") : ((e = new Protocol_1.Aki.Protocol.knC).irf = o, (e = await Net_1.Net.CallAsync(23587, e)) ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20020) : ModelManager_1.ModelManager.WheelTowerModel.ActivityData.OnSeasonTaskClaim(o) : Log_1.Log.CheckError() && Log_1.Log.Error("WheelTower", 72, "领取赛季奖励请求异常，服务器返回为空！"))
+        0 === o.length ? Log_1.Log.CheckError() && Log_1.Log.Error("WheelTower", 72, "没有可领取的赛季奖励，但意外点击到了领取赛季奖励按钮！") : ((e = new Protocol_1.Aki.Protocol.knC).irf = o, (e = await Net_1.Net.CallAsync(18579, e)) ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18717) : ModelManager_1.ModelManager.WheelTowerModel.ActivityData.OnSeasonTaskClaim(o) : Log_1.Log.CheckError() && Log_1.Log.Error("WheelTower", 72, "领取赛季奖励请求异常，服务器返回为空！"))
     }
     async RequestSeasonTaskProgress()
     {
         var e = new Protocol_1.Aki.Protocol.Utp;
-        e = await Net_1.Net.CallAsync(18463, e);
+        e = await Net_1.Net.CallAsync(29384, e);
         e ? ModelManager_1.ModelManager.WheelTowerModel.ActivityData.UpdateSeasonTaskList(e.$nC) : Log_1.Log.CheckError() && Log_1.Log.Error("WheelTower", 72, "请求赛季进度，服务器返回为空！")
     }
     async RequestMedalInfo()
     {
         var e = new Protocol_1.Aki.Protocol.pav;
-        e = await Net_1.Net.CallAsync(26935, e);
+        e = await Net_1.Net.CallAsync(20015, e);
         e ? ModelManager_1.ModelManager.WheelTowerModel.ActivityData.ParseMedalInfos(e.yav) : Log_1.Log.CheckError() && Log_1.Log.Error("WheelTower", 91, "请求赛季徽章信息，服务器返回为空！")
     }
     async RequestSeasonScoreReceive()
     {
         var e;
         o = ModelManager_1.ModelManager.WheelTowerModel.ActivityData.GetCanReceiveSeasonScoreRewardIds();
-        0 === o.length ? Log_1.Log.CheckError() && Log_1.Log.Error("WheelTower", 91, "没有可领取的赛季进度奖励，但意外点击到了领取赛季进度奖励按钮！") : ((e = new Protocol_1.Aki.Protocol.NnC).irf = o, (e = await Net_1.Net.CallAsync(26245, e)) ? (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24617), ModelManager_1.ModelManager.WheelTowerModel.ActivityData.OnSeasonScoreClaim(o)) : Log_1.Log.CheckError() && Log_1.Log.Error("WheelTower", 91, "领取赛季进度奖励请求异常，服务器返回为空！"))
+        0 === o.length ? Log_1.Log.CheckError() && Log_1.Log.Error("WheelTower", 91, "没有可领取的赛季进度奖励，但意外点击到了领取赛季进度奖励按钮！") : ((e = new Protocol_1.Aki.Protocol.NnC).irf = o, (e = await Net_1.Net.CallAsync(25773, e)) ? (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20070), ModelManager_1.ModelManager.WheelTowerModel.ActivityData.OnSeasonScoreClaim(o)) : Log_1.Log.CheckError() && Log_1.Log.Error("WheelTower", 91, "领取赛季进度奖励请求异常，服务器返回为空！"))
     }
     async RequestResetLevelRecord(e)
     {
         var o = new Protocol_1.Aki.Protocol.Xdf;
-        e = (o.gG_ = e, await Net_1.Net.CallAsync(23758, o));
-        e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19209) : Log_1.Log.CheckError() && Log_1.Log.Error("WheelTower", 91, "重置关卡请求异常，服务器返回为空！")
+        e = (o.gG_ = e, await Net_1.Net.CallAsync(26015, o));
+        e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 26372) : Log_1.Log.CheckError() && Log_1.Log.Error("WheelTower", 91, "重置关卡请求异常，服务器返回为空！")
     }
     async RequestRecommendInfo()
     {
         var e;
-        ModelManager_1.ModelManager.WheelTowerModel.ActivityData.IsRequestedRecommendLineUp || (e = new Protocol_1.Aki.Protocol.GnC, (e = await Net_1.Net.CallAsync(23165, e)) ? (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 15290), e.QnC && ModelManager_1.ModelManager.WheelTowerModel.ActivityData.UpdateRecommendLineUp(e.QnC.XnC)) : Log_1.Log.CheckError() && Log_1.Log.Error("WheelTower", 72, "请求推荐阵容，返回为空！"))
+        ModelManager_1.ModelManager.WheelTowerModel.ActivityData.IsRequestedRecommendLineUp || (e = new Protocol_1.Aki.Protocol.GnC, (e = await Net_1.Net.CallAsync(28236, e)) ? (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24075), e.QnC && ModelManager_1.ModelManager.WheelTowerModel.ActivityData.UpdateRecommendLineUp(e.QnC.XnC)) : Log_1.Log.CheckError() && Log_1.Log.Error("WheelTower", 72, "请求推荐阵容，返回为空！"))
     }
     async RequestLastCycleReviewInfo()
     {
         var e = new Protocol_1.Aki.Protocol.xnC;
-        e = await Net_1.Net.CallAsync(17540, e);
+        e = await Net_1.Net.CallAsync(25342, e);
         if (e)
         {
             if (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs) return e.cmC
@@ -346,9 +346,9 @@ class WheelTowerController extends ActivityControllerBase_1.ActivityControllerBa
     RequestEndChallenge(o)
     {
         var e = new Protocol_1.Aki.Protocol.Oif;
-        Net_1.Net.Call(16812, e; e =>
+        Net_1.Net.Call(16261, e; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 15315) : o())
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27537) : o())
         })
     }
     OpenSeasonMedalView(e, o)

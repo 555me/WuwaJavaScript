@@ -58,9 +58,9 @@ class LevelEventStopSceneItemMove extends LevelGeneralBase_1.LevelEventBase
                 }
                 else Log_1.Log.CheckError() && Log_1.Log.Error("Event", 32, "实体不合法", ["entityId", v])
             }
-            Net_1.Net.Call(29926, t; e =>
+            Net_1.Net.Call(22140, t; e =>
             {
-                e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20130)
+                e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24487)
             });
             for (const M of o)
             {

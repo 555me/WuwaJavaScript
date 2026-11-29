@@ -44,7 +44,7 @@ class PlayerInputHandle
             for (const e of this.JQa) ControllerHolder_1.ControllerHolder.InputDistributeController.InputAxis(e[0], 0);
             this.JQa.clear()
         };
-        this.P3M = t =>
+        this.CtE = t =>
         {
             this.wDa.delete(t);
             this.JQa.delete(t), ControllerHolder_1.ControllerHolder.InputDistributeController.InputAxis(t, 0, !0)
@@ -61,12 +61,12 @@ class PlayerInputHandle
         {
             this.IsRecording = t
         };
-        this.m_S = []
+        this.umS = []
     }
     Initialize()
     {
         this.eCe = new CombinationActionHandle_1.CombinationActionHandle;
-        this.tCe = new CombinationAxisHandle_1.CombinationAxisHandle, Info_1.Info.AxisInputOptimize && EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnShowMouseCursor; this.fZt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MobileGamepadDisconnect; this.$Q_), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ClearAxisInputCache; this.P3M), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.DisableCustomInputData; this.fq1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.EnableCacheCustomInputData; this.gq1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.EnableActionRecord; this.N9u)
+        this.tCe = new CombinationAxisHandle_1.CombinationAxisHandle, Info_1.Info.AxisInputOptimize && EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnShowMouseCursor; this.fZt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MobileGamepadDisconnect; this.$Q_), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ClearAxisInputCache; this.CtE), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.DisableCustomInputData; this.fq1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.EnableCacheCustomInputData; this.gq1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.EnableActionRecord; this.N9u)
     }
     Clear()
     {
@@ -75,7 +75,7 @@ class PlayerInputHandle
         this.tCe.Clear();
         this.tCe = void 0;
         this.wDa.clear();
-        this.mq1.Clear(), Info_1.Info.AxisInputOptimize && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnShowMouseCursor; this.fZt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MobileGamepadDisconnect; this.$Q_), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ClearAxisInputCache; this.P3M), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.DisableCustomInputData; this.fq1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.EnableCacheCustomInputData; this.gq1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.EnableActionRecord; this.N9u)
+        this.mq1.Clear(), Info_1.Info.AxisInputOptimize && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnShowMouseCursor; this.fZt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MobileGamepadDisconnect; this.$Q_), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ClearAxisInputCache; this.CtE), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.DisableCustomInputData; this.fq1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.EnableCacheCustomInputData; this.gq1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.EnableActionRecord; this.N9u)
     }
     Tick(t)
     {
@@ -99,11 +99,11 @@ class PlayerInputHandle
     InputAction(t, e, n)
     {
         var i;
-        this.mq1.IsActionEnable(t) && (i = n.KeyName.toString(); this.c$a(i)) && this.iCe(i) && (this.IsRecording && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CharInputAction, t, e, n), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Test", 90, "Record:" + t + e), !this.m$a(t) || this.g_S(i) ? this.yF_(t, e) : ControllerHolder_1.ControllerHolder.InputDistributeController.InputAction(t, e))
+        this.mq1.IsActionEnable(t) && (i = n.KeyName.toString(); this.c$a(i)) && this.iCe(i) && (this.IsRecording && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CharInputAction, t, e, n), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Test", 90, "Record:" + t + e), !this.m$a(t) || this.cmS(i) ? this.yF_(t, e) : ControllerHolder_1.ControllerHolder.InputDistributeController.InputAction(t, e))
     }
     InputAxis(t, e; n = !1)
     {
-        Info_1.Info.IsMobileInputModel() && Info_1.Info.IsInTouch() || (this.tCe.CheckCombinationAxis(t) && this.eCe.CheckCombinationActionByAxisName(t) && !this.f_S(t) ? Info_1.Info.AxisInputOptimize ? n ? this.wDa.set(t, e) : (this.JQa.set(t, e), ControllerHolder_1.ControllerHolder.InputDistributeController.InputAxis(t, e)) : ControllerHolder_1.ControllerHolder.InputDistributeController.InputAxis(t, e) : this.KWf(t, e, n))
+        Info_1.Info.IsMobileInputModel() && Info_1.Info.IsInTouch() || (this.tCe.CheckCombinationAxis(t) && this.eCe.CheckCombinationActionByAxisName(t) && !this.dmS(t) ? Info_1.Info.AxisInputOptimize ? n ? this.wDa.set(t, e) : (this.JQa.set(t, e), ControllerHolder_1.ControllerHolder.InputDistributeController.InputAxis(t, e)) : ControllerHolder_1.ControllerHolder.InputDistributeController.InputAxis(t, e) : this.KWf(t, e, n))
     }
     TouchBegin(t, e)
     {
@@ -148,7 +148,7 @@ class PlayerInputHandle
     d$a(t, e)
     {
         var n = this.mq1.GetCustomActionName(t);
-        if (n && this.c$a(t) && this.iCe(t) && (!e || !this.g_S(t)))
+        if (n && this.c$a(t) && this.iCe(t) && (!e || !this.cmS(t)))
             for (const i of n)
             {
                 if (!this.m$a(i) && e) return;
@@ -169,11 +169,11 @@ class PlayerInputHandle
     {
         return this.eCe.CheckCombinationAction(t)
     }
-    g_S(t)
+    cmS(t)
     {
         return this.eCe.GetBlockInputKeySet().has(t) || this.tCe.GetBlockInputKeySet().has(t)
     }
-    f_S(t)
+    dmS(t)
     {
         var e = this.eCe.GetBlockInputKeySet();
         n = this.tCe.GetBlockInputKeySet();
@@ -182,9 +182,9 @@ class PlayerInputHandle
             t = InputSettingsManager_1.InputSettingsManager.GetAxisBinding(t);
             if (t)
             {
-                this.m_S.length = 0;
-                t.GetKeyNameList(this.m_S);
-                for (const i of this.m_S)
+                this.umS.length = 0;
+                t.GetKeyNameList(this.umS);
+                for (const i of this.umS)
                     if (e.has(i) || n.has(i)) return !0
             }
         }

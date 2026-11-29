@@ -206,12 +206,12 @@ class DangoBrawlFightersServerData
     constructor()
     {
         this.d9v = new Map;
-        this.o8S = new Map
+        this.htM = new Map
     }
     Init(t)
     {
         this.d9v.clear();
-        this.o8S.clear();
+        this.htM.clear();
         this.UpdateFighters(t)
     }
     UpdateFighters(t)
@@ -230,17 +230,17 @@ class DangoBrawlFightersServerData
     }
     GetSelfFighter()
     {
-        return this.GetAllFighter().find(t => t.Camp === Protocol_1.Aki.Protocol.Rnv.zAS)
+        return this.GetAllFighter().find(t => t.Camp === Protocol_1.Aki.Protocol.Rnv.X4S)
     }
     GetPreAttr(t)
     {
-        var r = this.o8S.get(t);
+        var r = this.htM.get(t);
         return void 0 !== r ? r : this.GetSelfFighter()?.GetAttr(t) ?? 0
     }
     CachePreAttrs()
     {
         var t = this.GetSelfFighter();
-        void 0 !== t && (this.o8S.set(Protocol_1.Aki.Protocol.wnv.uUs, t.MaxHp); this.o8S.set(Protocol_1.Aki.Protocol.wnv.N2s, t.Cost))
+        void 0 !== t && (this.htM.set(Protocol_1.Aki.Protocol.wnv.uUs, t.MaxHp); this.htM.set(Protocol_1.Aki.Protocol.wnv.N2s, t.Cost))
     }
     GetMaxHpDelta()
     {

@@ -88,13 +88,13 @@ let MotorcycleWindFieldComponent = MotorcycleWindFieldComponent_1 = class Motorc
     OnStart()
     {
         this.Hte = this.Entity.GetComponent(1);
-        var t = this.Entity.GetComponent(227);
+        var t = this.Entity.GetComponent(229);
         return t ? (t.HasTag(-1809415382) || (this.Wvp = this.Disable("WindField.NoInSoar")), t.AddTagAddOrRemoveListener(-1809415382; this.AIC)) : this.Wvp = this.Disable("WindField.NotInSoar");
         this.Rne = this.Disable("WindField.NotUsed"), !0
     }
     OnEnd()
     {
-        var t = this.Entity.GetComponent(227);
+        var t = this.Entity.GetComponent(229);
         return t && t.RemoveTagAddOrRemoveListener(-1809415382; this.AIC), !0
     }
     OnTick(t)
@@ -139,6 +139,6 @@ this.Hte?.Owner?.GetName()]);
     }
 };
 MotorcycleWindFieldComponent.TmpVector = Vector_1.Vector.Create();
-MotorcycleWindFieldComponent = MotorcycleWindFieldComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(288)], MotorcycleWindFieldComponent);
+MotorcycleWindFieldComponent = MotorcycleWindFieldComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(290)], MotorcycleWindFieldComponent);
 exports.MotorcycleWindFieldComponent = MotorcycleWindFieldComponent;
 //# sourceMappingURL=MotorcycleWindFieldComponent.js.map

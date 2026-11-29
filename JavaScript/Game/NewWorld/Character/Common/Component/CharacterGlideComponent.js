@@ -345,7 +345,7 @@ this.Hte.InputDirectProxy]);
         return this.Hte = this.Entity.CheckGetComponent(3);
         this.o4o = this.Entity.CheckGetComponent(197);
         this.H5r = this.Entity.CheckGetComponent(90);
-        this.Xte = this.Entity.CheckGetComponent(227);
+        this.Xte = this.Entity.CheckGetComponent(229);
         this.oRe = this.Entity.CheckGetComponent(196);
         this.Xdl = this.Entity.GetComponent(125);
         this.Hkl = SoarConfigParams.SoarConfigBase, EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnUnifiedMoveStateChanged; this.hUe), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged; this.DVr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CustomMoveGlide; this.J5r), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CustomMoveSoar; this.z5r), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeSelectedExploreId; this.KQc);

@@ -40,11 +40,11 @@ class QuestNewController extends ControllerWithAssistantBase_1.ControllerWithAss
 {
     static OnRegisterNetEvent()
     {
-        super.OnRegisterNetEvent(), Net_1.Net.Register(18320, QuestNewController.wro), Net_1.Net.Register(29359, QuestNewController.Bro), Net_1.Net.Register(24184, QuestNewController.bro), Net_1.Net.Register(25205, QuestNewController.qro), Net_1.Net.Register(17785, QuestNewController.Gro), Net_1.Net.Register(19285, QuestNewController.Nro), Net_1.Net.Register(22612, QuestNewController.kka), Net_1.Net.Register(29677, QuestNewController.Nka), Net_1.Net.Register(26304, QuestNewController.mgl), Net_1.Net.Register(29463, QuestNewController.BF1), Net_1.Net.Register(28873, QuestNewController.SH1), Net_1.Net.Register(16030, QuestNewController.MH1), Net_1.Net.Register(17725, QuestNewController._pu), Net_1.Net.Register(22595, QuestNewController.aDu), Net_1.Net.Register(25104, QuestNewController.J2u), Net_1.Net.Register(25995, QuestNewController.Hro)
+        super.OnRegisterNetEvent(), Net_1.Net.Register(26332, QuestNewController.wro), Net_1.Net.Register(28423, QuestNewController.Bro), Net_1.Net.Register(24932, QuestNewController.bro), Net_1.Net.Register(18240, QuestNewController.qro), Net_1.Net.Register(23933, QuestNewController.Gro), Net_1.Net.Register(17670, QuestNewController.Nro), Net_1.Net.Register(19460, QuestNewController.kka), Net_1.Net.Register(17604, QuestNewController.Nka), Net_1.Net.Register(20591, QuestNewController.mgl), Net_1.Net.Register(19641, QuestNewController.BF1), Net_1.Net.Register(25402, QuestNewController.SH1), Net_1.Net.Register(26999, QuestNewController.MH1), Net_1.Net.Register(19770, QuestNewController._pu), Net_1.Net.Register(19399, QuestNewController.aDu), Net_1.Net.Register(20024, QuestNewController.J2u), Net_1.Net.Register(28362, QuestNewController.Hro)
     }
     static OnUnRegisterNetEvent()
     {
-        super.OnUnRegisterNetEvent(), Net_1.Net.UnRegister(18320), Net_1.Net.UnRegister(29359), Net_1.Net.UnRegister(24184), Net_1.Net.UnRegister(25205), Net_1.Net.UnRegister(17785), Net_1.Net.UnRegister(22612), Net_1.Net.UnRegister(29677), Net_1.Net.UnRegister(26304), Net_1.Net.UnRegister(29463), Net_1.Net.UnRegister(28873), Net_1.Net.UnRegister(16030), Net_1.Net.UnRegister(17725), Net_1.Net.UnRegister(22595), Net_1.Net.UnRegister(25104), Net_1.Net.UnRegister(25995)
+        super.OnUnRegisterNetEvent(), Net_1.Net.UnRegister(26332), Net_1.Net.UnRegister(28423), Net_1.Net.UnRegister(24932), Net_1.Net.UnRegister(18240), Net_1.Net.UnRegister(23933), Net_1.Net.UnRegister(19460), Net_1.Net.UnRegister(17604), Net_1.Net.UnRegister(20591), Net_1.Net.UnRegister(19641), Net_1.Net.UnRegister(25402), Net_1.Net.UnRegister(26999), Net_1.Net.UnRegister(19770), Net_1.Net.UnRegister(19399), Net_1.Net.UnRegister(20024), Net_1.Net.UnRegister(28362)
     }
     static OnInit()
     {
@@ -169,9 +169,9 @@ class QuestNewController extends ControllerWithAssistantBase_1.ControllerWithAss
             B5n: t,
             gHn: o
         });
-        Net_1.Net.Call(28280, e; e =>
+        Net_1.Net.Call(21613, e; e =>
         {
-            e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 29563), ModelManager_1.ModelManager.QuestNewModel.SetQuestRedDot(t; 1 === o)
+            e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 20515), ModelManager_1.ModelManager.QuestNewModel.SetQuestRedDot(t; 1 === o)
         })
     }
     static IsTrackPositionOutFailRange(e)
@@ -193,17 +193,17 @@ class QuestNewController extends ControllerWithAssistantBase_1.ControllerWithAss
         {
             a2s: [t]
         });
-        Net_1.Net.Call(23e3, e; e =>
+        Net_1.Net.Call(16007, e; e =>
         {
-            e && (e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 24175), ModelManager_1.ModelManager.QuestNewModel.RemoveLackResourceQuest(t), o) && o()
+            e && (e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 25509), ModelManager_1.ModelManager.QuestNewModel.RemoveLackResourceQuest(t), o) && o()
         })
     }
     static RequestQuestNpcMoveOver(e)
     {
         var t;
-        ModelManager_1.ModelManager.RecallQuestModel.IsInRecallInstance() ? ControllerHolder_1.ControllerHolder.RecallQuestController.RequestRecallQuestNpcMoveOver(e) : ((t = Protocol_1.Aki.Protocol.f1s.create()).F4n = MathUtils_1.MathUtils.NumberToLong(e), Net_1.Net.Call(19428, t; e =>
+        ModelManager_1.ModelManager.RecallQuestModel.IsInRecallInstance() ? ControllerHolder_1.ControllerHolder.RecallQuestController.RequestRecallQuestNpcMoveOver(e) : ((t = Protocol_1.Aki.Protocol.f1s.create()).F4n = MathUtils_1.MathUtils.NumberToLong(e), Net_1.Net.Call(26829, t; e =>
         {
-            e && e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 21885)
+            e && e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 18703)
         }))
     }
     static RequestSetQuestFocusMode(e, o)
@@ -212,10 +212,10 @@ class QuestNewController extends ControllerWithAssistantBase_1.ControllerWithAss
         {
             B5n: e
         });
-        Net_1.Net.Call(16174, e; e =>
+        Net_1.Net.Call(27843, e; e =>
         {
             var t;
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrForcedOccupationResource || e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_InstanceCannotSetQuestFocus || e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_InstanceCannotCancelQuestFocus || e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_DisabledFocusMode ? (t = ConfigManager_1.ConfigManager.ErrorCodeConfig.GetTextByErrorId(e.Q4n), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(t)) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22593)), o) && o(!1)
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrForcedOccupationResource || e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_InstanceCannotSetQuestFocus || e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_InstanceCannotCancelQuestFocus || e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_DisabledFocusMode ? (t = ConfigManager_1.ConfigManager.ErrorCodeConfig.GetTextByErrorId(e.Q4n), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(t)) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20100)), o) && o(!1)
         })
     }
     static RequestCancelQuestFocusMode(e, t)
@@ -224,9 +224,9 @@ class QuestNewController extends ControllerWithAssistantBase_1.ControllerWithAss
         {
             B5n: e
         });
-        Net_1.Net.Call(15853, e; e =>
+        Net_1.Net.Call(16327, e; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28253), t) && t()
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28959), t) && t()
         })
     }
     static RequestAcceptFocusWaitQuest(t, o)
@@ -235,9 +235,9 @@ class QuestNewController extends ControllerWithAssistantBase_1.ControllerWithAss
         {
             B5n: t
         });
-        Net_1.Net.Call(25258, e; e =>
+        Net_1.Net.Call(23365, e; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23033), ModelManager_1.ModelManager.QuestNewModel.RemovePendingAcceptQuestOnFocusMode(t), o) && o()
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 26709), ModelManager_1.ModelManager.QuestNewModel.RemovePendingAcceptQuestOnFocusMode(t), o) && o()
         })
     }
     static RequestSetFocusModeDeterCondition(e)
@@ -246,9 +246,9 @@ class QuestNewController extends ControllerWithAssistantBase_1.ControllerWithAss
         {
             p6u: e
         });
-        Net_1.Net.Call(23749, e; e =>
+        Net_1.Net.Call(24904, e; e =>
         {
-            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23033)
+            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 26709)
         })
     }
     static NotifyTraceQuestFromServer(e)
@@ -382,9 +382,9 @@ QuestNewController.mgl = e =>
     _a.HandleGiveUpNotify(e.B5n, e.C9n, e.YE_; e =>
     {
         var t = new Protocol_1.Aki.Protocol.gg_;
-        t.B5n = e, Net_1.Net.Call(27030, t; e =>
+        t.B5n = e, Net_1.Net.Call(23670, t; e =>
         {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19178)
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22689)
         })
     }, "任务放弃打断剧情")
 };
@@ -395,12 +395,12 @@ QuestNewController.Yht = () =>
     t.IsServerNotifyEnd && (t.IsServerNotifyEnd = !1; t = t.ServerNotifyEndQuestId, ModelManager_1.ModelManager.RecallQuestModel.IsInRecallInstance() ? (e = Protocol_1.Aki.Protocol.rx0.create(
     {
         LM0: t
-    }), Net_1.Net.Call(17217, e; e =>
+    }), Net_1.Net.Call(27176, e; e =>
     {
-        e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 21194)
-    })) : ((e = new Protocol_1.Aki.Protocol.gg_).B5n = t, Net_1.Net.Call(27030, e; e =>
+        e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 18020)
+    })) : ((e = new Protocol_1.Aki.Protocol.gg_).B5n = t, Net_1.Net.Call(23670, e; e =>
     {
-        e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19178)
+        e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22689)
     })))
 };
 QuestNewController.Nka = e =>

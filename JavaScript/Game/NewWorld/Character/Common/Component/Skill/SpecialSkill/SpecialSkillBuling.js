@@ -34,7 +34,7 @@ class SpecialSkillBuling extends SpecialSkillBase_1.SpecialSkillBase
     {
         this.Jh = this.SpecialSkillComponent.Entity;
         this.$te = this.Jh.GetComponent(191);
-        this.Xte = this.Jh.GetComponent(215);
+        this.Xte = this.Jh.GetComponent(217);
         this.n$t = this.Jh.CheckGetComponent(3);
         this.fwu();
         this.n$t?.IsRoleAndCtrlByMe && (this.$te && (this.$te.AddListener(slotSpecialEnergyType; this._yo); this.CFd = !0); this.yFd(); this.SFd())

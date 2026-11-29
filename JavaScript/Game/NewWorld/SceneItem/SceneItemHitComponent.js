@@ -84,9 +84,9 @@ let SceneItemHitComponent = SceneItemHitComponent_1 = class SceneItemHitComponen
     }
     OnStart()
     {
-        this.inn = this.Entity.GetComponent(218);
+        this.inn = this.Entity.GetComponent(220);
         this.Ifn = this.Entity.GetComponent(148);
-        this.Hte = this.Entity.GetComponent(224);
+        this.Hte = this.Entity.GetComponent(226);
         this.w0n = this.Entity.GetComponent(0).GetEntityOnlineInteractType();
         var t = this.Hte?.CreatureData;
         if (t)
@@ -208,11 +208,11 @@ let SceneItemHitComponent = SceneItemHitComponent_1 = class SceneItemHitComponen
     {
         let i = void 0;
         var n = t.ReBulletData.Render.EffectOnHit.get(12);
-        ((i = n && 0 < n.length && t.Attacker.GetComponent(227)?.HasTag(412116357) ? n : i) || (i = t.ReBulletData.Render.EffectOnHit.get(4)) && 0 !== i.length) && (n = new UE.TransformDouble(t.HitEffectRotation.ToUeRotator(), t.HitPosition.ToUeVector(), Vector_1.Vector.OneVectorDouble), BulletCollisionUtil_1.BulletCollisionUtil.PlaySceneItemHitEffect(t.Attacker, i, n, t.ReBulletData.Render.AudioOnHit, e))
+        ((i = n && 0 < n.length && t.Attacker.GetComponent(229)?.HasTag(412116357) ? n : i) || (i = t.ReBulletData.Render.EffectOnHit.get(4)) && 0 !== i.length) && (n = new UE.TransformDouble(t.HitEffectRotation.ToUeRotator(), t.HitPosition.ToUeVector(), Vector_1.Vector.OneVectorDouble), BulletCollisionUtil_1.BulletCollisionUtil.PlaySceneItemHitEffect(t.Attacker, i, n, t.ReBulletData.Render.AudioOnHit, e))
     }
     Bfn(e, i)
     {
-        var n = this.Entity.GetComponent(218);
+        var n = this.Entity.GetComponent(220);
         if (n)
         {
             var r = SceneInteractionManager_1.SceneInteractionManager.Get().GetPartCollisionActorsNum(this.Hte.GetSceneInteractionLevelHandleId());

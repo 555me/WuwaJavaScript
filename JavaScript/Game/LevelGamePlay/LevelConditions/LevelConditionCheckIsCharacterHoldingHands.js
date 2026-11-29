@@ -11,7 +11,7 @@ class LevelConditionCheckIsCharacterHoldingHands extends LevelGeneralBase_1.Leve
     CheckNew(e, a)
     {
         var r;
-        return !!e && !!(r = this.m7u(e.Target)) && !!(r = r.Entity?.GetComponent(339)) && e.IsHoldingHands === (0 !== r.GetRoleState())
+        return !!e && !!(r = this.m7u(e.Target)) && !!(r = r.Entity?.GetComponent(341)) && e.IsHoldingHands === (0 !== r.GetRoleState())
     }
     m7u(e)
     {

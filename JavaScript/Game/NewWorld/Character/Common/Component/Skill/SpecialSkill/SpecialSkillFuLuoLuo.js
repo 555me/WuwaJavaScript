@@ -62,7 +62,7 @@ class SpecialSkillFuLuoLuo extends SpecialSkillBase_1.SpecialSkillBase
     {
         this.Jh = this.SpecialSkillComponent.Entity;
         this.$te = this.Jh.GetComponent(191);
-        this.Xte = this.Jh.GetComponent(215);
+        this.Xte = this.Jh.GetComponent(217);
         this.n$t = this.Jh.CheckGetComponent(3);
         this.Jh.GetComponent(105)?.SetEnableRefreshStarScarByEnergy(!1);
         var t = this.Jh.GetComponent(0);

@@ -112,8 +112,8 @@ class FunctionController extends UiControllerBase_1.UiControllerBase
     static async E7t(o)
     {
         var n = Protocol_1.Aki.Protocol.Krs.create();
-        n = (n.d6n = o, await Net_1.Net.CallAsync(25127, n));
-        return n.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(n.Q4n, 21232), !1) : (ModelManager_1.ModelManager.FunctionModel.RefreshInfoManualState(o); this.TryOpenFunctionOpenView())
+        n = (n.d6n = o, await Net_1.Net.CallAsync(17511, n));
+        return n.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(n.Q4n, 26209), !1) : (ModelManager_1.ModelManager.FunctionModel.RefreshInfoManualState(o); this.TryOpenFunctionOpenView())
     }
     static M7t()
     {
@@ -135,17 +135,17 @@ class FunctionController extends UiControllerBase_1.UiControllerBase
     }
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(19093; o =>
+        Net_1.Net.Register(27777; o =>
         {
             ModelManager_1.ModelManager.FunctionModel.SetFunctionOpenInfo(o)
-        }), Net_1.Net.Register(18542; o =>
+        }), Net_1.Net.Register(17017; o =>
         {
             ModelManager_1.ModelManager.FunctionModel.UpdateFunctionOpenInfo(o), FunctionController.TryOpenFunctionOpenView()
         })
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(19093), Net_1.Net.UnRegister(18542)
+        Net_1.Net.UnRegister(27777), Net_1.Net.UnRegister(17017)
     }
     static async mXa()
     {

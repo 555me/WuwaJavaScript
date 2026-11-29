@@ -278,7 +278,7 @@ class GameModeController extends ControllerBase_1.ControllerBase
                         var o = ModelManager_1.ModelManager.GameModeModel.InstanceDungeon.MapConfigId;
                         a = ModelManager_1.ModelManager.GameModeModel.InstanceDungeon.Id;
                         r = Vector_1.Vector.Create(_.BornLocation);
-                        ControllerHolder_1.ControllerHolder.UnopenedAreaController.OnCheckUnopenedArea(r, o, a) || (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 3, "加载场景:检测到处于未开放区域，请求传送"); r = Protocol_1.Aki.Protocol.ECs.create(), Net_1.Net.Call(17532, r, () =>
+                        ControllerHolder_1.ControllerHolder.UnopenedAreaController.OnCheckUnopenedArea(r, o, a) || (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 3, "加载场景:检测到处于未开放区域，请求传送"); r = Protocol_1.Aki.Protocol.ECs.create(), Net_1.Net.Call(29247, r, () =>
                         {})), ModelManager_1.ModelManager.GameModeModel.MapConfig.IgnoreWorldOrigin ? (WorldController_1.WorldController.SetEnableWorldOrigin(!0), WorldController_1.WorldController.EndWorldOriginInLoadingMode("JoinScene", Vector_1.Vector.ZeroVector), WorldController_1.WorldController.SetEnableWorldOrigin(!1)) : (WorldController_1.WorldController.SetEnableWorldOrigin(!0), WorldController_1.WorldController.EndWorldOriginInLoadingMode("JoinScene", ModelManager_1.ModelManager.GameModeModel.RoleLocation)), PerfSightController_1.PerfSightController.MarkLevelLoadCompleted();
                         ControllerHolder_1.ControllerHolder.BlackScreenFadeController.NeedGuarantee = !0;
                         _.WorldDoneAndLoadingClosed = !0;
@@ -322,8 +322,8 @@ class GameModeController extends ControllerBase_1.ControllerBase
             o = e.CreateChild("打开Loading界面");
             a = e.CreateChild("关闭Loading界面");
             o = (e.Start(), LoadingController_1.LoadingController.SetProgress(0, void 0, 1, !0); this.PreventEntityFalling(), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 3, "改变场景模式:打开Loading界面(开始)"), o.Restart(), await LoadingController_1.LoadingController.GameModeOpenLoading(), o.Stop(), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 3, "改变场景模式:打开Loading界面(完成)"), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 3, "改变场景模式:打开ChangeSceneModeEndNotify协议(开始)"), await r.ChangeSceneModeEndNotifyPromise.Promise, Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 3, "改变场景模式:打开ChangeSceneModeEndNotify协议(完成)"), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 3, "改变场景模式:请求服务器SceneModeChangeFinishRequest(开始)"), Protocol_1.Aki.Protocol.yfs.create());
-            o = await Net_1.Net.CallAsync(16826, o);
-            return o && o.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(o.Q4n, 20026), !1) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 3, "改变场景模式:请求服务器SceneModeChangeFinishRequest(完成)"), ModelManager_1.ModelManager.SceneTeamModel.LoadTeamPromise && (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 71, "改变场景模式:等待加载编队(开始)"), await Promise.race([ModelManager_1.ModelManager.SceneTeamModel.LoadTeamPromise.Promise, r.ChangeSceneModePromise.Promise]), Log_1.Log.CheckInfo()) && Log_1.Log.Info("GameMode", 71, "改变场景模式:等待加载编队(完成)"), r.UseWorldPartition && r.StreamingSource?.IsValid() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 71, "改变场景模式:检测场景流送(开始)", ["流送源Pos", r.StreamingSource?.D_K2_GetActorLocation()]); this.m6("GameModeController.Change:CheckStreaming Start"), await this.Pfr(r.ChangeSceneModeVoxelPromise, r.ChangeSceneModeStreamingPromise); this.m6("GameModeController.Change:CheckStreaming End"), Log_1.Log.CheckInfo()) && Log_1.Log.Info("GameMode", 71, "改变场景模式:检测场景流送(完成)"); this.EnableEntityFalling(), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 3, "改变场景模式:关闭Loading界面(开始)"), a.Start(), await LoadingController_1.LoadingController.GameModeCloseLoading(), a.Stop(), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 3, "改变场景模式:关闭Loading界面(完成)"), r.ResetChangeModePromise(); r.ChangeModeState = !1, e.Stop(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ChangeModeFinish), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 3, "改变场景模式:完成"), Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 3, "改变场景模式", ["MapPath", ModelManager_1.ModelManager.GameModeModel.MapPath], ["耗时", e.ToString()]), !0)
+            o = await Net_1.Net.CallAsync(15487, o);
+            return o && o.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(o.Q4n, 22755), !1) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 3, "改变场景模式:请求服务器SceneModeChangeFinishRequest(完成)"), ModelManager_1.ModelManager.SceneTeamModel.LoadTeamPromise && (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 71, "改变场景模式:等待加载编队(开始)"), await Promise.race([ModelManager_1.ModelManager.SceneTeamModel.LoadTeamPromise.Promise, r.ChangeSceneModePromise.Promise]), Log_1.Log.CheckInfo()) && Log_1.Log.Info("GameMode", 71, "改变场景模式:等待加载编队(完成)"), r.UseWorldPartition && r.StreamingSource?.IsValid() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 71, "改变场景模式:检测场景流送(开始)", ["流送源Pos", r.StreamingSource?.D_K2_GetActorLocation()]); this.m6("GameModeController.Change:CheckStreaming Start"), await this.Pfr(r.ChangeSceneModeVoxelPromise, r.ChangeSceneModeStreamingPromise); this.m6("GameModeController.Change:CheckStreaming End"), Log_1.Log.CheckInfo()) && Log_1.Log.Info("GameMode", 71, "改变场景模式:检测场景流送(完成)"); this.EnableEntityFalling(), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 3, "改变场景模式:关闭Loading界面(开始)"), a.Start(), await LoadingController_1.LoadingController.GameModeCloseLoading(), a.Stop(), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 3, "改变场景模式:关闭Loading界面(完成)"), r.ResetChangeModePromise(); r.ChangeModeState = !1, e.Stop(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ChangeModeFinish), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 3, "改变场景模式:完成"), Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 3, "改变场景模式", ["MapPath", ModelManager_1.ModelManager.GameModeModel.MapPath], ["耗时", e.ToString()]), !0)
         }, void 0, void 0, new TaskBase_1.TaskInterruptOptions(TaskBase_1.ETaskPriority.High));
         TaskSystem_1.TaskSystem.AddTask(o), await TaskSystem_1.TaskSystem.Run()
     }
@@ -616,13 +616,13 @@ this.jRc.Size()], ["强制打断", l.DataLayerSwitchAborted]), e
         ModelManager_1.ModelManager.GameModeModel.ClearCacheTimeDilationValue(), Time_1.Time.SetTimeDilation(e), ControllerHolder_1.ControllerHolder.TimeOfDayController.ChangeTimeScale(e), ControllerHolder_1.ControllerHolder.CharacterController.SetTimeDilation(e), ControllerHolder_1.ControllerHolder.FormationDataController.SetTimeDilation(e), ControllerHolder_1.ControllerHolder.BulletController.SetTimeDilation(e), CameraController_1.CameraController.SetTimeDilation(e), ControllerHolder_1.ControllerHolder.ComponentForceTickController.SetTimeDilation(e);
         EffectEnvironment_1.EffectEnvironment.GlobalTimeScale = e;
         var o = Protocol_1.Aki.Protocol.GCs.create();
-        o.dKn = e, Net_1.Net.Send(16707, o);
+        o.dKn = e, Net_1.Net.Send(23501, o);
         0 === e && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PauseGame, 1);
         1 === e && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PauseGame, 0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TriggerUiTimeDilation)
     }
     static FixBornLocation(e = void 0; o = !0)
     {
-        Global_1.Global.BaseCharacter && !(Global_1.Global.BaseCharacter.CharacterActorComponent?.Entity.GetComponent(253))?.IsOnVehicle && (e ? Global_1.Global.BaseCharacter.CharacterActorComponent.TeleportAndFindStandLocation(e) : Global_1.Global.BaseCharacter.CharacterActorComponent.FixBornLocation("主控玩家.修正地面", !0), o && Global_1.Global.BaseCharacter.KuroSetMovementMode(
+        Global_1.Global.BaseCharacter && !(Global_1.Global.BaseCharacter.CharacterActorComponent?.Entity.GetComponent(255))?.IsOnVehicle && (e ? Global_1.Global.BaseCharacter.CharacterActorComponent.TeleportAndFindStandLocation(e) : Global_1.Global.BaseCharacter.CharacterActorComponent.FixBornLocation("主控玩家.修正地面", !0), o && Global_1.Global.BaseCharacter.KuroSetMovementMode(
         {
             Mode: 1,
             Context: "[GameModeController.FixBornLocation]"
@@ -655,9 +655,9 @@ this.jRc.Size()], ["强制打断", l.DataLayerSwitchAborted]), e
     static wfr(e)
     {
         var o = Protocol_1.Aki.Protocol.lms.create();
-        o.r6n = e, Net_1.Net.Call(16648, o; e =>
+        o.r6n = e, Net_1.Net.Call(21449, o; e =>
         {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20475)
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29509)
         })
     }
     static ApplyMaterialParameterCollection(e)
@@ -864,7 +864,7 @@ this.jRc.Size()], ["强制打断", l.DataLayerSwitchAborted]), e
         else if (ModelManager_1.ModelManager.GameModeModel.PlayTravelMp4) Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 46, "加载场景:播放CG(开始)"), await LevelLoadingController_1.LevelLoadingController.WaitOpenLoading(19, 5, void 0, ModelManager_1.ModelManager.GameModeModel.TravelMp4Path, () =>
         {
             var e = Protocol_1.Aki.Protocol.D$_.create();
-            e.x$_ = ModelManager_1.ModelManager.GameModeModel.TravelMp4Path ?? "", Net_1.Net.Call(16124, e; e =>
+            e.x$_ = ModelManager_1.ModelManager.GameModeModel.TravelMp4Path ?? "", Net_1.Net.Call(25361, e; e =>
             {
                 e && e.Cvs === Protocol_1.Aki.Protocol.Q4n.KRs || Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 46, "播放CG完成请求失败", ["ErrorCode", e.Cvs]), ModelManager_1.ModelManager.GameModeModel.VideoStartPromise.SetResult(!0)
             })
@@ -943,12 +943,12 @@ GameModeController.jRc = Vector_1.Vector.Create();
 GameModeController.hra = () =>
 {
     var e;
-    Net_1.Net.IsServerConnected() && ((e = Protocol_1.Aki.Protocol.GCs.create()).dKn = 0, Net_1.Net.Send(16707, e), Log_1.Log.CheckInfo()) && Log_1.Log.Info("GameMode", 55, "ApplicationHasDeactivated 发生时停协议", ["TimeDilation", Time_1.Time.TimeDilation])
+    Net_1.Net.IsServerConnected() && ((e = Protocol_1.Aki.Protocol.GCs.create()).dKn = 0, Net_1.Net.Send(23501, e), Log_1.Log.CheckInfo()) && Log_1.Log.Info("GameMode", 55, "ApplicationHasDeactivated 发生时停协议", ["TimeDilation", Time_1.Time.TimeDilation])
 };
 GameModeController.Oje = () =>
 {
     var e;
-    Net_1.Net.IsServerConnected() && ((e = Protocol_1.Aki.Protocol.GCs.create()).dKn = Time_1.Time.TimeDilation, Net_1.Net.Send(16707, e), Log_1.Log.CheckInfo()) && Log_1.Log.Info("GameMode", 55, "ApplicationHasReactivated 发生时停协议", ["TimeDilation", Time_1.Time.TimeDilation])
+    Net_1.Net.IsServerConnected() && ((e = Protocol_1.Aki.Protocol.GCs.create()).dKn = Time_1.Time.TimeDilation, Net_1.Net.Send(23501, e), Log_1.Log.CheckInfo()) && Log_1.Log.Info("GameMode", 55, "ApplicationHasReactivated 发生时停协议", ["TimeDilation", Time_1.Time.TimeDilation])
 };
 GameModeController.uMe = () =>
 {

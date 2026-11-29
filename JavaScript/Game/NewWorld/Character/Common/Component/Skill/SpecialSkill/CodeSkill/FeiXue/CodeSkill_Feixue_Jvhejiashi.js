@@ -73,7 +73,7 @@ class CodeSkill_Feixue_Jvhejiashi extends CodeSkillBase_1.CodeSkillBase
     }
     fJv(t)
     {
-        var i = this.Entity.GetComponent(227);
+        var i = this.Entity.GetComponent(229);
         this.hJv = i?.ListenForTagAddOrRemove(-1388400236, (i, e) =>
         {
             e && this.EndSelf(t)

@@ -47,7 +47,7 @@ let RbBlockComponent = class RbBlockComponent extends RbBaseComponent_1.RbBaseCo
     }
     OnStart()
     {
-        if (this.Hte = this.Entity.GetComponent(224), void 0 === this.Hte) return Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 32, "[RbBlockComponent] OnStart ActorComp is undefined"), !1;
+        if (this.Hte = this.Entity.GetComponent(226), void 0 === this.Hte) return Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 32, "[RbBlockComponent] OnStart ActorComp is undefined"), !1;
         if (this.EIe = this.Entity.GetComponent(0), void 0 === this.EIe) return !1;
         this.dSm();
         var t = this.EIe.RbBlockInfo;
@@ -57,7 +57,7 @@ let RbBlockComponent = class RbBlockComponent extends RbBaseComponent_1.RbBaseCo
         this.SizeZ = t.ntm;
         this.IsVisionBlock = void 0 !== t.VIm;
         this.IsVisionBlock || void 0 === t.NIm || (this.IsMainController = t.NIm.htm), void 0 !== this.IncId ? (this.ChangeMoveState(t.Y4n, !0), 0 < this.mRm.Size && this._Sm?.IsFinished() && this.ChangeMoveState(this.mRm.Pop(), !0)) : this.I3f(t.Y4n);
-        t = this.Entity.GetComponent(224), Log_1.Log.CheckInfo() && Log_1.Log.Info("RollBlock", 32, "[RbBlockComponent] OnStart", ["SizeX";
+        t = this.Entity.GetComponent(226), Log_1.Log.CheckInfo() && Log_1.Log.Info("RollBlock", 32, "[RbBlockComponent] OnStart", ["SizeX";
 this.SizeX], ["SizeY";
 this.SizeY], ["location", t?.ActorLocation]);
         t = this.EIe?.RbBlockInfo?.gff;
@@ -180,6 +180,6 @@ this.mRm.Size]), -1 !== this.Rne && (this.Enable(this.Rne, "[RollBlock] CurMoveS
         void 0 === o ? Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 32, "[SetActorLocation] ActorComp is undefined") : o.SetActorLocationAndRotation(t.ToUeVector(), e.ToUeRotator(), "RollBlockController")
     }
 };
-RbBlockComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(347)], RbBlockComponent);
+RbBlockComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(349)], RbBlockComponent);
 exports.RbBlockComponent = RbBlockComponent;
 //# sourceMappingURL=RbBlockComponent.js.map

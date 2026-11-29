@@ -33,9 +33,9 @@ class CameraAssistant extends SeqBaseAssistant_1.SeqBaseAssistant
         this.dYs = void 0;
         this.CYs = void 0;
         this.pYi = new Map;
-        this.AwM = Vector_1.Vector.Create();
+        this.N4M = Vector_1.Vector.Create();
         this.mZm = void 0;
-        this.UwM = void 0
+        this.V4M = void 0
     }
     PreAllPlay()
     {
@@ -69,7 +69,7 @@ class CameraAssistant extends SeqBaseAssistant_1.SeqBaseAssistant
             var r = UE.NewArray(UE.Actor);
             t = ModelManager_1.ModelManager.CameraModel.MainModel.SequenceCamera.DisplayComponent.CineCamera;
             o = this.Model.CurLevelSeqActor;
-            a = (ModelManager_1.ModelManager.CameraModel.MainModel.SequenceCamera.RegisterLevelSequenceActor(o); this.UwM = o; this.Model.SequenceData.相机过渡时间);
+            a = (ModelManager_1.ModelManager.CameraModel.MainModel.SequenceCamera.RegisterLevelSequenceActor(o); this.V4M = o; this.Model.SequenceData.相机过渡时间);
             (a <= 0 || 0 !== this.Model.SubSeqIndex) && t.ResetSeqCineCamSetting(), r.Add(t);
             o.SetBindingByTag(SequenceDefine_1.CAMERA_TAG, r, !1, !0);
             let e = ModelManager_1.ModelManager.CameraModel.MainModel.CameraTransform;
@@ -79,7 +79,7 @@ class CameraAssistant extends SeqBaseAssistant_1.SeqBaseAssistant
     }
     EachStop()
     {
-        this.UwM && (ModelManager_1.ModelManager.CameraModel?.MainModel.SequenceCamera?.UnregisterLevelSequenceActor(this.UwM); this.UwM = void 0)
+        this.V4M && (ModelManager_1.ModelManager.CameraModel?.MainModel.SequenceCamera?.UnregisterLevelSequenceActor(this.V4M); this.V4M = void 0)
     }
     AllStop()
     {
@@ -98,7 +98,7 @@ class CameraAssistant extends SeqBaseAssistant_1.SeqBaseAssistant
     }
     End()
     {
-        if (CameraAssistant.F4S(); this.Model.IsViewTargetControl)
+        if (CameraAssistant.qzS(); this.Model.IsViewTargetControl)
         {
             var e, r;
             CameraController_1.CameraController.MainModel.FightCamera.LogicComponent.ExitCameraGuideAtOnce();
@@ -116,9 +116,9 @@ class CameraAssistant extends SeqBaseAssistant_1.SeqBaseAssistant
     UpdateFollowSequencePlayerCameraAnchor()
     {
         var e = 3 === this.Model.State && !0 === this.Model.PlayOptions?.FollowSequencePlayer ? this.Model.SeqMainCharacter : void 0;
-        !e?.IsValid() || (e = e.D_K2_GetActorLocation()).X === this.Model.HidePos.X && e.Y === this.Model.HidePos.Y && e.Z === this.Model.HidePos.Z ? CameraAssistant.F4S() : (this.AwM.FromUeVector(e), CameraController_1.CameraController.MainModel.FightCamera?.LogicComponent?.SetOverrideLocation(this.AwM))
+        !e?.IsValid() || (e = e.D_K2_GetActorLocation()).X === this.Model.HidePos.X && e.Y === this.Model.HidePos.Y && e.Z === this.Model.HidePos.Z ? CameraAssistant.qzS() : (this.N4M.FromUeVector(e), CameraController_1.CameraController.MainModel.FightCamera?.LogicComponent?.SetOverrideLocation(this.N4M))
     }
-    static F4S()
+    static qzS()
     {
         CameraController_1.CameraController.MainModel.FightCamera?.LogicComponent?.ClearOverrideLocation()
     }

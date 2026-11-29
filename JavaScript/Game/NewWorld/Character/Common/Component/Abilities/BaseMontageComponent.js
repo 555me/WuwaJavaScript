@@ -1,13 +1,13 @@
 "use strict";
 var BaseMontageComponent_1;
-__decorate = this && this.__decorate || function (t, e, i, s)
+__decorate = this && this.__decorate || function (t, e, i, o)
 {
-    var o;
+    var s;
     a = arguments.length;
-    n = a < 3 ? e : null === s ? s = Object.getOwnPropertyDescriptor(e, i) : s;
-    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) n = Reflect.decorate(t, e, i, s);
+    n = a < 3 ? e : null === o ? o = Object.getOwnPropertyDescriptor(e, i) : o;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) n = Reflect.decorate(t, e, i, o);
     else
-        for (var h = t.length - 1; 0 <= h; h--)(o = t[h]) && (n = (a < 3 ? o(n) : 3 < a ? o(e, i, n) : o(e, i)) || n);
+        for (var h = t.length - 1; 0 <= h; h--)(s = t[h]) && (n = (a < 3 ? s(n) : 3 < a ? s(e, i, n) : s(e, i)) || n);
     return 3 < a && n && Object.defineProperty(e, i, n), n
 };
 Object.defineProperty(exports, "__esModule",
@@ -26,12 +26,12 @@ CombatMessage_1 = require("../../../../../Module/CombatMessage/CombatMessage");
 CombatLog_1 = require("../../../../../Utils/CombatLog");
 class MontageTask
 {
-    constructor(t, e, i, s)
+    constructor(t, e, i, o)
     {
         this.MontageComponent = t;
         this.Handle = e;
         this.PlayCallback = i;
-        this.EndCallback = s;
+        this.EndCallback = o;
         this.Montage = void 0;
         this.BlendInTime = 0;
         this.MontagePathHash = 0;
@@ -53,19 +53,19 @@ class MontageTask
         this.BlendInTime = e;
         this.MontageName = t;
         var i = this.MontageComponent?.GetMontageByName(t);
-        s = this.MontageComponent?.GetMontagePathByName(t);
-        this.MontageComponent && i && s ? this.CSr(i, t, s, e) : this.LQo = !0
+        o = this.MontageComponent?.GetMontagePathByName(t);
+        this.MontageComponent && i && o ? this.CSr(i, t, o, e) : (this.LQo = !0, CombatLog_1.CombatLog.Debug("Animation"; this.MontageComponent?.Entity, "加载Montage失败", ["Montage", t]))
     }
     InitWithMontage(t; e = -1)
     {
         this.BlendInTime = e;
         var i = t?.GetName();
-        s = this.MontageComponent?.GetMontagePathByName(i);
-        this.MontageComponent && s && i ? this.CSr(t, i, s, e) : this.LQo = !0
+        o = this.MontageComponent?.GetMontagePathByName(i);
+        this.MontageComponent && o && i ? this.CSr(t, i, o, e) : (this.LQo = !0, CombatLog_1.CombatLog.Debug("Animation"; this.MontageComponent.Entity, "加载Montage失败", ["Montage", i]))
     }
-    CSr(t, e, i, s)
+    CSr(t, e, i, o)
     {
-        t ? (this.BlendInTime = s; this.MontageName = t.GetName(); this.MontagePathHash = UE.GASBPLibrary.FnvHash(i); this.MontageNeedPush2Server = this.MontageComponent?.IsMontageNeedPush2Server(e) ?? !1; this.LQo || (this.Montage = t; this.TQo && this.Play())) : this.LQo = !0
+        t ? (this.BlendInTime = o; this.MontageName = t.GetName(), CombatLog_1.CombatLog.Debug("Animation"; this.MontageComponent?.Entity, "加载Montage成功", ["Montage", e]); this.MontagePathHash = UE.GASBPLibrary.FnvHash(i); this.MontageNeedPush2Server = this.MontageComponent?.IsMontageNeedPush2Server(e) ?? !1; this.LQo || (this.Montage = t; this.TQo && this.Play())) : this.LQo = !0
     }
     Play(t = 0; e = -1)
     {
@@ -74,7 +74,9 @@ class MontageTask
             if (this.PlayCallback?.(); this.Montage && !this.lfe)
             {
                 var i = this.Montage.BlendIn.BlendTime;
-                e = (0 <= this.BlendInTime && (this.Montage.BlendIn.BlendTime = this.BlendInTime), BaseMontageComponent.RemainedTriggerOn ? e : -1);
+                e = (0 <= this.BlendInTime && (this.Montage.BlendIn.BlendTime = this.BlendInTime), CombatLog_1.CombatLog.Debug("Animation"; this.MontageComponent.Entity, "播放Montage", ["Montage";
+this.Montage?.GetName()], ["BlendInTime";
+this.BlendInTime]), BaseMontageComponent.RemainedTriggerOn ? e : -1);
                 if (this.IQo = UE.AsyncTaskPlayMontageAndWait.ListenRemainForPlayMontage(this.MontageComponent.GetMainAnimInstance(); this.Montage, 1, t, FNameUtil_1.FNameUtil.NONE, e); this.IQo.MontageLength <= 0) return this.EndCallback?.(!0), void this.MontageComponent.EndMontageTask(this.Handle);
                 0 <= this.BlendInTime && (this.Montage.BlendIn.BlendTime = i);
                 this.IQo.EndCallback.Add(t =>
@@ -142,23 +144,23 @@ let BaseMontageComponent = BaseMontageComponent_1 = class BaseMontageComponent e
     }
     GetMainAnimInstance()
     {}
-    CreateTaskWithName(t, e, i; s = -1)
+    CreateTaskWithName(t, e, i; o = -1)
     {
-        var o = ++this.ROr;
-        e = new MontageTask(this, o, e, i);
-        if (e.InitWithPath(t, s), !e.Invalid) return this.UOr.set(o, e), o
+        var s = ++this.ROr;
+        e = new MontageTask(this, s, e, i);
+        if (e.InitWithPath(t, o), !e.Invalid) return this.UOr.set(s, e), s
     }
-    CreateTaskWithMontage(t, e, i; s = -1)
+    CreateTaskWithMontage(t, e, i; o = -1)
     {
-        var o = ++this.ROr;
-        e = new MontageTask(this, o, e, i);
-        if (e.InitWithMontage(t, s), !e.Invalid) return this.UOr.set(o, e), o
+        var s = ++this.ROr;
+        e = new MontageTask(this, s, e, i);
+        if (e.InitWithMontage(t, o), !e.Invalid) return this.UOr.set(s, e), s
     }
-    PlayMontageTaskWhenReady(t, e, i; s = -1)
+    PlayMontageTaskWhenReady(t, e, i; o = -1)
     {
-        var o;
+        var s;
         a = this.UOr.get(t);
-        a ? (a.MontageNeedPush2Server && (i ? ((o = Protocol_1.Aki.Protocol.Su_.create()).i5n = a.MontageName; o.V7s = a.MontagePathHash; o.vVn = 1; o.MVn = ""; o.SVn = e; this.MontageTaskMessageId = CombatMessage_1.CombatNet.Send(24591; this.Entity, o, i)) : CombatLog_1.CombatLog.Error("Animation"; this.Entity, "请求播Montage时找不到对应contextId", ["handle", t])), a.Play(e, s)) : CombatLog_1.CombatLog.Error("Animation"; this.Entity, "请求播Montage失败，找不到对应task", ["handle", t])
+        a ? (CombatLog_1.CombatLog.Debug("Animation"; this.Entity, "请求播放蒙太奇", ["handle", t], ["montageName", a.MontageName], ["startPos", e], ["needPush", a.MontageNeedPush2Server], ["preMessageId", i], ["remainedTrigger", o]), a.MontageNeedPush2Server && (i ? ((s = Protocol_1.Aki.Protocol.Su_.create()).i5n = a.MontageName; s.V7s = a.MontagePathHash; s.vVn = 1; s.MVn = ""; s.SVn = e; this.MontageTaskMessageId = CombatMessage_1.CombatNet.Send(16935; this.Entity, s, i)) : CombatLog_1.CombatLog.Error("Animation"; this.Entity, "请求播Montage时找不到对应contextId", ["handle", t])), a.Play(e, o)) : CombatLog_1.CombatLog.Error("Animation"; this.Entity, "请求播Montage失败，找不到对应task", ["handle", t])
     }
     EndMontageTask(t)
     {
@@ -196,11 +198,11 @@ let BaseMontageComponent = BaseMontageComponent_1 = class BaseMontageComponent e
         var i = t.SlotAnimTracks;
         for (let t = 0; t < i.Num(); t++)
         {
-            var s = i.Get(t).AnimTrack.AnimSegments;
-            for (let t = 0; t < s.Num(); t++)
+            var o = i.Get(t).AnimTrack.AnimSegments;
+            for (let t = 0; t < o.Num(); t++)
             {
-                var o = s.Get(t);
-                e.MontageNames.push(o.AnimReference?.GetName() ?? "")
+                var s = o.Get(t);
+                e.MontageNames.push(s.AnimReference?.GetName() ?? "")
             }
         }
         this.G2a.Push(e)

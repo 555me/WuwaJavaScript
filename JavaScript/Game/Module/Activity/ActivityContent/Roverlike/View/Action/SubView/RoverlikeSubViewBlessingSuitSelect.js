@@ -58,7 +58,7 @@ class RoverlikeSubViewBlessingSuitSelect extends RoverlikeActionSubViewBase_1.Ro
             var e = new RoverlikeBlessingRoleItem_1.RoverlikeBlessingRoleItem;
             return e.BindOnRoleClick(this.T81), e
         };
-        this.a1S = () =>
+        this.XcS = () =>
         {
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGuideTriggerEvent, "RoverlikeBlessingSuitSelect")
         }
@@ -136,7 +136,7 @@ this.qWm]]
                 BlessId: i,
                 AllowToggleInteract: !1
             });
-            this.y5c.RefreshByData(t; this.a1S, !0)
+            this.y5c.RefreshByData(t; this.XcS, !0)
         }
     }
     OnRefreshSubView()

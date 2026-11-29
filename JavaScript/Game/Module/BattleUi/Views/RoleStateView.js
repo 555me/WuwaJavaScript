@@ -6,6 +6,7 @@ Object.defineProperty(exports, "__esModule",
 exports.RoleStateView = void 0;
 const UE = require("ue");
 CommonParamById_1 = require("../../../../Core/Define/ConfigCommon/CommonParamById");
+Protocol_1 = require("../../../../Core/Define/Net/Protocol");
 TimerSystem_1 = require("../../../../Core/Timer/TimerSystem");
 MathUtils_1 = require("../../../../Core/Utils/MathUtils");
 EventDefine_1 = require("../../../Common/Event/EventDefine");
@@ -26,6 +27,7 @@ class RoleStateView extends BattleVisibleChildView_1.BattleVisibleChildView
         this.E0 = void 0;
         this.$te = void 0;
         this.l1t = void 0;
+        this.AdS = void 0;
         this.cmt = void 0;
         this.snt = -1;
         this.j1t = 0;
@@ -45,7 +47,11 @@ class RoleStateView extends BattleVisibleChildView_1.BattleVisibleChildView
         };
         this.hXe = t =>
         {
-            t === this.E0 && (this.RefreshHpAndShield(!0); this.SetNiagaraActive(!0))
+            t === this.E0 && (this.RefreshHpAndShield(!0); this.UdS(); this.SetNiagaraActive(!0))
+        };
+        this.DdS = (t, i, e) =>
+        {
+            t === this.E0 && this.UdS()
         };
         this.m2 = t =>
         {
@@ -72,7 +78,7 @@ class RoleStateView extends BattleVisibleChildView_1.BattleVisibleChildView
     }
     OnRegisterComponent()
     {
-        this.ComponentRegisterInfos = [[0, UE.UISprite], [1, UE.UIText], [2, UE.UIText], [3, UE.UISprite], [4, UE.UISprite], [5, UE.UISprite], [6, UE.UINiagara], [7, UE.UIText], [8, UE.UIItem], [11, UE.UIItem]]
+        this.ComponentRegisterInfos = [[0, UE.UISprite], [1, UE.UIText], [2, UE.UIText], [3, UE.UISprite], [4, UE.UISprite], [5, UE.UISprite], [6, UE.UINiagara], [7, UE.UIText], [8, UE.UIItem], [11, UE.UIItem], [12, UE.UISprite]]
     }
     Initialize(t)
     {
@@ -95,7 +101,7 @@ class RoleStateView extends BattleVisibleChildView_1.BattleVisibleChildView
     }
     Refresh(t)
     {
-        t ? (this.Wst = t; this.E0 = t?.EntityHandle?.Id; this.$te = t.AttributeComponent; this.l1t = t?.EntityHandle?.Entity?.GetComponent(84); this.RefreshRoleState()) : (this.Wst = void 0; this.E0 = void 0; this.$te = void 0; this.l1t = void 0; this.Mmt())
+        t ? (this.Wst = t; this.E0 = t?.EntityHandle?.Id; this.$te = t.AttributeComponent; this.l1t = t?.EntityHandle?.Entity?.GetComponent(84); this.AdS = t?.EntityHandle?.Entity?.GetComponent(395); this.RefreshRoleState()) : (this.Wst = void 0; this.E0 = void 0; this.$te = void 0; this.l1t = void 0; this.AdS = void 0; this.Mmt())
     }
     IsValid()
     {
@@ -107,11 +113,11 @@ class RoleStateView extends BattleVisibleChildView_1.BattleVisibleChildView
     }
     Ore()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiHealthChanged; this.hXe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiShieldChanged; this.u$e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiLevelChanged; this.m2), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TextLanguageChange; this.vmt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiMotorcycleStateChanged; this.Wef)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiHealthChanged; this.hXe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiShieldChanged; this.u$e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiVirtualHpChanged; this.DdS), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiLevelChanged; this.m2), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TextLanguageChange; this.vmt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiMotorcycleStateChanged; this.Wef)
     }
     kre()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiHealthChanged; this.hXe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiShieldChanged; this.u$e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiLevelChanged; this.m2), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TextLanguageChange; this.vmt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiMotorcycleStateChanged; this.Wef)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiHealthChanged; this.hXe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiShieldChanged; this.u$e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiVirtualHpChanged; this.DdS), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiLevelChanged; this.m2), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TextLanguageChange; this.vmt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiMotorcycleStateChanged; this.Wef)
     }
     Tick(t)
     {
@@ -137,12 +143,18 @@ class RoleStateView extends BattleVisibleChildView_1.BattleVisibleChildView
     }
     RefreshRoleState()
     {
-        this.IsValid() && (this.ist(); this.RefreshHpAndShield(); this.pmt(); this.llf(); this.SetVisible(1, !0))
+        this.IsValid() && (this.ist(); this.RefreshHpAndShield(); this.UdS(); this.pmt(); this.llf(); this.SetVisible(1, !0))
     }
     RefreshHpAndShield(t = !1)
     {
         var i, e, s, h;
         this.IsValid() && (i = this.$te) && (h = i.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_Life); i = i.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.l5n); s = this.l1t.ShieldTotal; e = h / i; s = Math.min(s / i, 1); h = Math.ceil(h) + "/" + Math.ceil(i); this.dmt.Right = -(1 - e) * this.Cmt; this.mmt.SetRectClipOffset(this.dmt); this.GetText(1).SetText(h); this.GetText(7).SetText(h); this.Cst(e); this.gst(s), t ? this.fst() : this.ist(); this.snt = e)
+    }
+    UdS()
+    {
+        var t, i, e;
+        s = this.GetSprite(12);
+        s && (e = this.$te; i = this.AdS, e && i && (t = e.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.l5n); e = e.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_Life); i = i.GetValue(Protocol_1.Aki.Protocol.nVy.Proto_CVT_VirtualHp); e = 0 < t ? MathUtils_1.MathUtils.Clamp((e + i) / t, 0, 1) : 0; this.snt < e) && 0 < e ? (s.SetFillAmount(e); s.SetUIActive(!0)) : s.SetUIActive(!1))
     }
     fst()
     {

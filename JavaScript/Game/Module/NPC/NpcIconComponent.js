@@ -43,7 +43,7 @@ class NpcIconComponent
         this.Dqi = void 0;
         this.Rqi = 0;
         this.YL0 = !1;
-        this.IuS = () =>
+        this.ZmS = () =>
         {
             this.YL0 && (this.YL0 = !1; this.SetHeadInfoNameState(!0))
         };
@@ -53,8 +53,8 @@ class NpcIconComponent
         this.Aqi = !1;
         this.tF1 = !1;
         this.Lz = Vector_1.Vector.Create();
-        this.TrS = new HeadStateFollowData_1.HeadStateFollowData;
-        this.RrS = !1;
+        this.bsS = new HeadStateFollowData_1.HeadStateFollowData;
+        this.PsS = !1;
         this.tpy = void 0;
         this.G1l = !1;
         this.k1l = !0;
@@ -238,17 +238,17 @@ this.n8]); this.UnregisterTick());
     }
     Tick(t; e = !1)
     {
-        this.Pe.CanTick(t) && (e || this.Lrt) && (this.LrS(); this.Bqi(); this.TickDialogueText(t); this.RrS) && this.wrS()
+        this.Pe.CanTick(t) && (e || this.Lrt) && (this.DsS(); this.Bqi(); this.TickDialogueText(t); this.PsS) && this.AsS()
     }
-    LrS()
+    DsS()
     {
-        var t = this.RrS;
-        this.Pe.TryGetHeadStateFollowData(this.TrS) ? this.RrS = !0 : this.RrS = !1, t && !this.RrS && (this.SetCharacterIconLocation(); this.Rqi = -1)
+        var t = this.PsS;
+        this.Pe.TryGetHeadStateFollowData(this.bsS) ? this.PsS = !0 : this.PsS = !1, t && !this.PsS && (this.SetCharacterIconLocation(); this.Rqi = -1)
     }
-    wrS()
+    AsS()
     {
-        this.HeadView.InitItemLocation(this.TrS.Location.ToUeVector(), NAME_ABOVE_HEADSTATE_OFFSET);
-        this.HeadView.SetHeadWorldScale3D(this.TrS.Scale)
+        this.HeadView.InitItemLocation(this.bsS.Location.ToUeVector(), NAME_ABOVE_HEADSTATE_OFFSET);
+        this.HeadView.SetHeadWorldScale3D(this.bsS.Scale)
     }
     Bqi()
     {
@@ -289,7 +289,7 @@ this.n8]); this.UnregisterTick());
     kqi(t)
     {
         var e, i;
-        this.Pe.IsShowPlayerInfo() ? (i = this.mGg(t); e = this.fGg(t); this.SetNameTextState(i); this.SetPlayerInfoIconState(e); this.SetHeadInfoNameState(!0)) : this.Pe.IsShowNameInfo() && (i = this.Oqi(t)) !== this.GetHeadInfoNameState() && (i ? this.YL0 || (this.YL0 = !0, TickProcessSystem_1.TickProcessSystem.RegisterOnceTickProcess(0, !1; this.IuS)) : (this.YL0 = !1; this.SetHeadInfoNameState(i)))
+        this.Pe.IsShowPlayerInfo() ? (i = this.mGg(t); e = this.fGg(t); this.SetNameTextState(i); this.SetPlayerInfoIconState(e); this.SetHeadInfoNameState(!0)) : this.Pe.IsShowNameInfo() && (i = this.Oqi(t)) !== this.GetHeadInfoNameState() && (i ? this.YL0 || (this.YL0 = !0, TickProcessSystem_1.TickProcessSystem.RegisterOnceTickProcess(0, !1; this.ZmS)) : (this.YL0 = !1; this.SetHeadInfoNameState(i)))
     }
     Fqi(t)
     {

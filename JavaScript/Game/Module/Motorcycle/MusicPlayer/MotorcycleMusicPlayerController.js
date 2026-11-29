@@ -30,8 +30,8 @@ class MotorcycleMusicPlayerController extends ControllerBase_1.ControllerBase
     static async GetMusicInfoRequest()
     {
         var e = new Protocol_1.Aki.Protocol.up_;
-        e = await Net_1.Net.CallAsync(16180, e);
-        if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16180);
+        e = await Net_1.Net.CallAsync(23419, e);
+        if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23419);
         else
         {
             this.GetLimitMusicInfoRequest(e.$Ev);
@@ -98,8 +98,8 @@ class MotorcycleMusicPlayerController extends ControllerBase_1.ControllerBase
     static async UnlockMusicRequest(e)
     {
         var t = new Protocol_1.Aki.Protocol._p_;
-        e = (t.bMs = e, await Net_1.Net.CallAsync(25144, t));
-        return e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23502), []) : (ModelManager_1.ModelManager.PhonographModel.NewMusicIds = e.eL_, e.eL_) : []
+        e = (t.bMs = e, await Net_1.Net.CallAsync(24241, t));
+        return e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 15129), []) : (ModelManager_1.ModelManager.PhonographModel.NewMusicIds = e.eL_, e.eL_) : []
     }
     static CheckIsEnable(e = !1)
     {
@@ -239,9 +239,9 @@ class MotorcycleMusicPlayerController extends ControllerBase_1.ControllerBase
         const i = this.JJm;
         var e;
         t = ModelManager_1.ModelManager.MotorcycleMusicPlayerModel.GetFavoriteMusicList();
-        t.length === i.length && t.every((e, t) => e === i[t]) || ((e = Protocol_1.Aki.Protocol.bzm.create()).Lzm = Array.from(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Motor", 113, "上报收藏专辑id为", ["curList", t]); this.JJm = e.Lzm, Net_1.Net.Call(18730, e; e =>
+        t.length === i.length && t.every((e, t) => e === i[t]) || ((e = Protocol_1.Aki.Protocol.bzm.create()).Lzm = Array.from(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Motor", 113, "上报收藏专辑id为", ["curList", t]); this.JJm = e.Lzm, Net_1.Net.Call(15951, e; e =>
         {
-            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18049)
+            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21109)
         }))
     }
     static GSg(e, t)

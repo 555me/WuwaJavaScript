@@ -58,11 +58,11 @@ class LineCrossActivityController extends ActivityControllerBase_1.ActivityContr
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(27261; this.yid)
+        Net_1.Net.Register(19751; this.yid)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(27261)
+        Net_1.Net.UnRegister(19751)
     }
     wPu(e)
     {
@@ -72,9 +72,9 @@ class LineCrossActivityController extends ActivityControllerBase_1.ActivityContr
     {
         var t = new Protocol_1.Aki.Protocol.yed;
         t.s5n = r;
-        ModelManager_1.ModelManager.LineCrossModel.CurrentChallengeFinishState = ModelManager_1.ModelManager.LineCrossModel.GetChallengeFinishState(e, r), Net_1.Net.Call(26440, t; e =>
+        ModelManager_1.ModelManager.LineCrossModel.CurrentChallengeFinishState = ModelManager_1.ModelManager.LineCrossModel.GetChallengeFinishState(e, r), Net_1.Net.Call(24466, t; e =>
         {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21987)
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20051)
         })
     }
     async OpenLineCrossActivityView()

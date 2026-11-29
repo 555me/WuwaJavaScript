@@ -53,7 +53,7 @@ class SpecialSkillZheZhi extends SpecialSkillBase_1.SpecialSkillBase
         var e = this.f2a.GetComponent(0);
         if (e.GetPlayerId() === ModelManager_1.ModelManager.CreatureModel.GetPlayerId())
         {
-            this.Xte = this.f2a?.GetComponent(227);
+            this.Xte = this.f2a?.GetComponent(229);
             for (let t = 1; t < HE_MAX_COUNT + 1; t++)
             {
                 const s = PhantomUtil_1.PhantomUtil.GetSummonedEntity(this.f2a, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantCustom, t);
@@ -92,7 +92,7 @@ this.f2a.Id], ["ZhezhiCreatureDataId", e?.GetCreatureDataId()], ["CustomServerEn
             this.M2a.forEach((t, e) =>
             {
                 var i = t.Entity;
-                s = i?.GetComponent(227);
+                s = i?.GetComponent(229);
                 i && i.Active && this.S2a.has(t) && s?.HasTag(activeTag) && (t = i.GetComponent(3); s = UE.GameplayStatics.D_ProjectWorldToScreen(Global_1.Global.CharacterController, t.ActorLocationProxy.ToUeVector(); this.fii, !0); i = (0, puerts_1.$unref)(this.fii), s && 0 < i.X && i.X < this.D2a && 0 < i.Y && i.Y < this.A2a ? (this.L2a.Set(i.X - this.D2a / 2, (i.Y - this.A2a / 2) / 10), (s = this.L2a.SizeSquared()) < r && (h = e; r = s)) : (i = Vector_1.Vector.DistSquared(t.ActorLocationProxy; this.n$t.ActorLocationProxy)) < a && (l = e; a = i))
             });
             var t = 0 < h ? h : l;

@@ -105,11 +105,11 @@ class MultiMotorController extends ActivityControllerBase_1.ActivityControllerBa
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(28720; this.qi0), Net_1.Net.Register(21549; this.Gi0), Net_1.Net.Register(20286; this.Oi0), Net_1.Net.Register(20033; this.Or0), Net_1.Net.Register(28235; this.Fr0), Net_1.Net.Register(29052; this.Nr0)
+        Net_1.Net.Register(23561; this.qi0), Net_1.Net.Register(18526; this.Gi0), Net_1.Net.Register(22410; this.Oi0), Net_1.Net.Register(26913; this.Or0), Net_1.Net.Register(22458; this.Fr0), Net_1.Net.Register(18955; this.Nr0)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(28720), Net_1.Net.UnRegister(21549), Net_1.Net.UnRegister(20286), Net_1.Net.UnRegister(20033), Net_1.Net.UnRegister(28235), Net_1.Net.UnRegister(29052)
+        Net_1.Net.UnRegister(23561), Net_1.Net.UnRegister(18526), Net_1.Net.UnRegister(22410), Net_1.Net.UnRegister(26913), Net_1.Net.UnRegister(22458), Net_1.Net.UnRegister(18955)
     }
     OnAddEvents()
     {
@@ -144,7 +144,7 @@ class MultiMotorController extends ActivityControllerBase_1.ActivityControllerBa
     {
         var r = new Protocol_1.Aki.Protocol.ppp;
         r.r6n = e;
-        r.nvs = t, Net_1.Net.Send(18346, r)
+        r.nvs = t, Net_1.Net.Send(21734, r)
     }
     MotorOnlineRewardRequest(e)
     {
@@ -157,9 +157,9 @@ class MultiMotorController extends ActivityControllerBase_1.ActivityControllerBa
             const a = [];
             for ([t, n] of o.TaskDataMap) r && n.IsGlobalTask && n.IsFinished ? a.push(-t) : r || n.IsGlobalTask || n.LevelId !== e || !n.IsFinished || a.push(t);
             i.cOl = a;
-            i.k6n = r ? Protocol_1.Aki.Protocol.djp.Proto_GlobalReward : Protocol_1.Aki.Protocol.djp.Proto_LevelReward, Net_1.Net.Call(24796, i; e =>
+            i.k6n = r ? Protocol_1.Aki.Protocol.djp.Proto_GlobalReward : Protocol_1.Aki.Protocol.djp.Proto_LevelReward, Net_1.Net.Call(28685, i; e =>
             {
-                if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18856);
+                if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22772);
                 else
                 {
                     for (const t of a) o.TaskDataMap.get(r ? -t : t)?.RefreshState(2);

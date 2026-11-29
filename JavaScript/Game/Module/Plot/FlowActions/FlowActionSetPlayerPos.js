@@ -17,19 +17,19 @@ class FlowActionSetPlayerPos extends FlowActionServerAction_1.FlowActionServerAc
     constructor()
     {
         super(...arguments);
-        this.__S = e =>
+        this.$dS = e =>
         {
             e === Protocol_1.Aki.Protocol.Q4n.Proto_ErrPlayerIsTeleportCanNotDoTeleport && ControllerHolder_1.ControllerHolder.FlowController.BackgroundFlow("传送失败结束剧情", !0, !1, !1)
         };
         this.Ilt = e =>
         {
             e = LevelGeneralContextUtil_1.LevelGeneralContextUtil.CreateByServerContext(e?.GameCtx);
-            !e || 15 !== e.Type || e.FlowActionId !== this.Context.CurActionId && e.FlowActionId !== this.Context.CurSubActionId || this.ZcS()
+            !e || 15 !== e.Type || e.FlowActionId !== this.Context.CurActionId && e.FlowActionId !== this.Context.CurSubActionId || this.xfS()
         }
     }
     OnExecute()
     {
-        this.RequestServerAction(!1; this.__S), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportComplete; this.Ilt)
+        this.RequestServerAction(!1; this.$dS), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportComplete; this.Ilt)
     }
     OnBackgroundExecute()
     {
@@ -37,9 +37,9 @@ class FlowActionSetPlayerPos extends FlowActionServerAction_1.FlowActionServerAc
     }
     OnInterruptExecute()
     {
-        EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.TeleportComplete; this.Ilt) && this.ZcS()
+        EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.TeleportComplete; this.Ilt) && this.xfS()
     }
-    ZcS()
+    xfS()
     {
         ModelManager_1.ModelManager.PlotModel.SetTemplatePlayerTransform(
         {

@@ -112,8 +112,8 @@ class ChargeSlashCurveControl extends(exports.CurveControlBase = CurveControlBas
     }
     OnInit(t)
     {
-        this.Hte = this.Entity?.GetComponent(224);
-        this.Lie = this.Entity?.GetComponent(218);
+        this.Hte = this.Entity?.GetComponent(226);
+        this.Lie = this.Entity?.GetComponent(220);
         const s = t.CurveControlConfig;
         this.pb1 = s.UpHeight, s.UpCurvePath && !StringUtils_1.StringUtils.IsEmpty(s.UpCurvePath) && ResourceSystem_1.ResourceSystem.LoadAsync(s.UpCurvePath, UE.CurveFloat; t =>
         {

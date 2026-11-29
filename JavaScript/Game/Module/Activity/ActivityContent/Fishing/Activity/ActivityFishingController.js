@@ -62,11 +62,11 @@ class ActivityFishingController extends ActivityControllerBase_1.ActivityControl
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(28644, ActivityFishingController.ZP_), Net_1.Net.Register(19138, ActivityFishingController.ex_), Net_1.Net.Register(24887, ActivityFishingController.tx_)
+        Net_1.Net.Register(28551, ActivityFishingController.ZP_), Net_1.Net.Register(29128, ActivityFishingController.ex_), Net_1.Net.Register(24345, ActivityFishingController.tx_)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(28644), Net_1.Net.UnRegister(19138), Net_1.Net.UnRegister(24887)
+        Net_1.Net.UnRegister(28551), Net_1.Net.UnRegister(29128), Net_1.Net.UnRegister(24345)
     }
     static GetCurrentActivityData()
     {
@@ -80,18 +80,18 @@ class ActivityFishingController extends ActivityControllerBase_1.ActivityControl
     static FishingActivityLimitRewardRequest(e)
     {
         var i = new Protocol_1.Aki.Protocol.ky_;
-        i.gps = e, Net_1.Net.Call(26494, i; e =>
+        i.gps = e, Net_1.Net.Call(19345, i; e =>
         {
-            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23099)
+            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 26742)
         })
     }
     static FishingActivityMilestoneRewardRequest(e)
     {
         var i = new Protocol_1.Aki.Protocol.Oy_;
         t = this.GetCurrentActivityData();
-        t && (i.w6n = t.Id; i.KM_ = e, Net_1.Net.Call(25523, i; e =>
+        t && (i.w6n = t.Id; i.KM_ = e, Net_1.Net.Call(27945, i; e =>
         {
-            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21498)
+            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28187)
         }))
     }
 }

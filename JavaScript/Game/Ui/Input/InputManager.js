@@ -155,7 +155,7 @@ this.DisableShortcutKeyViewRecord.Size()], ["count", n ?? 0])
                 this.SetShowCursor(!1);
                 break;
             default:
-                this.EOM()
+                this.UXM()
         }
     }
     static dmr(e, t)
@@ -176,20 +176,20 @@ this.DisableShortcutKeyViewRecord.Size()], ["count", n ?? 0])
     {
         var n;
         a = UiConfig_1.UiConfig.TryGetViewInfo(e);
-        return !(!a || (2 === a.ShowCursorType ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("InputManager", 10, "打开界面时显示鼠标 失败，原因是因为此界面的显示鼠标类型为：不影响鼠标显隐", ["viewName", e]), 1) : 0 === a.ShowCursorType ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("InputManager", 10, "打开界面时显示鼠标 失败，原因是因为此界面的显示鼠标类型为：隐藏鼠标", ["viewName", e]); this.EOM(), 1) : (n = this.Umr.Add(e), 0 !== InputManager.ymr || (Log_1.Log.CheckInfo() && Log_1.Log.Info("InputManager", 10, "打开界面时尝试显示鼠标成功", ["ViewName", e], ["ShowCursorType";
-a.ShowCursorType], ["count", n]); this.EOM(), 0))))
+        return !(!a || (2 === a.ShowCursorType ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("InputManager", 10, "打开界面时显示鼠标 失败，原因是因为此界面的显示鼠标类型为：不影响鼠标显隐", ["viewName", e]), 1) : 0 === a.ShowCursorType ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("InputManager", 10, "打开界面时显示鼠标 失败，原因是因为此界面的显示鼠标类型为：隐藏鼠标", ["viewName", e]); this.UXM(), 1) : (n = this.Umr.Add(e), 0 !== InputManager.ymr || (Log_1.Log.CheckInfo() && Log_1.Log.Info("InputManager", 10, "打开界面时尝试显示鼠标成功", ["ViewName", e], ["ShowCursorType";
+a.ShowCursorType], ["count", n]); this.UXM(), 0))))
     }
     static pmr(e, t)
     {
         var n = UiConfig_1.UiConfig.TryGetViewInfo(e);
         n && (2 === n.ShowCursorType ? Log_1.Log.CheckInfo() && Log_1.Log.Info("InputManager", 10, "关闭界面时尝试隐藏失败，原因是因为UI表中，此界面的显示鼠标类型为：不影响鼠标显隐藏", ["viewName", e]) : 0 !== InputManager.ymr ? (this.Umr.Remove(e), Log_1.Log.CheckInfo() && Log_1.Log.Info("InputManager", 10, "关闭界面时尝试隐藏失败，原因是因为运行了总是显示鼠标的GM指令")) : (this.Umr.Has(e) ? (this.Umr.Remove(e), Log_1.Log.CheckInfo() && Log_1.Log.Info("InputManager", 10, "关闭界面时尝试隐藏鼠标成功", ["viewName", e], ["ShowCursorType";
 n.ShowCursorType])) : Log_1.Log.CheckInfo() && Log_1.Log.Info("InputManager", 10, "关闭界面时尝试隐藏失败，原因是因为此界面没有再显示鼠标界面列表中", ["viewName", e], ["ShowMouseViewList";
-this.Umr]); this.EOM()))
+this.Umr]); this.UXM()))
     }
-    static EOM()
+    static UXM()
     {
         var e, t;
-        0 === this.ymr && (t = this.Imr(); e = 1 === this.Umr.Size() && this.Umr.Has("NetWorkMaskView"), (t = t && !e) && !this.TuS ? (this.TuS = !0, GameSettingsDeviceRender_1.GameSettingsDeviceRender.TemporaryDisableFrameGeneration("CursorVisialbe")) : !t && this.TuS && (this.TuS = !1, GameSettingsDeviceRender_1.GameSettingsDeviceRender.CancelTemporaryDisableFrameGeneration("CursorVisialbe")))
+        0 === this.ymr && (t = this.Imr(); e = 1 === this.Umr.Size() && this.Umr.Has("NetWorkMaskView"), (t = t && !e) && !this.egS ? (this.egS = !0, GameSettingsDeviceRender_1.GameSettingsDeviceRender.TemporaryDisableFrameGeneration("CursorVisialbe")) : !t && this.egS && (this.egS = !1, GameSettingsDeviceRender_1.GameSettingsDeviceRender.CancelTemporaryDisableFrameGeneration("CursorVisialbe")))
     }
     static Imr()
     {
@@ -201,7 +201,7 @@ this.Umr]); this.EOM()))
     {
         InputManager.Umr.Clear();
         InputManager.SetAlwaysShowCursor(!1);
-        this.TuS && (this.TuS = !1, GameSettingsDeviceRender_1.GameSettingsDeviceRender.CancelTemporaryDisableFrameGeneration("CursorVisialbe"))
+        this.egS && (this.egS = !1, GameSettingsDeviceRender_1.GameSettingsDeviceRender.CancelTemporaryDisableFrameGeneration("CursorVisialbe"))
     }
     static SetAlwaysShowCursor(e)
     {
@@ -306,12 +306,12 @@ this.Umr]); this.EOM()))
     static AddDynamicShowMouseView(e)
     {
         var t = this.Umr.Add(e);
-        this.EOM(), Log_1.Log.CheckInfo() && Log_1.Log.Info("InputManager", 116, "增加动态显示鼠标界面", ["ViewName", e], ["count", t])
+        this.UXM(), Log_1.Log.CheckInfo() && Log_1.Log.Info("InputManager", 116, "增加动态显示鼠标界面", ["ViewName", e], ["count", t])
     }
     static RemoveDynamicShowMouseView(e)
     {
         var t = this.Umr.Remove(e);
-        this.EOM(), Log_1.Log.CheckInfo() && Log_1.Log.Info("InputManager", 116, "移除动态显示鼠标界面", ["ViewName", e], ["count", t])
+        this.UXM(), Log_1.Log.CheckInfo() && Log_1.Log.Info("InputManager", 116, "移除动态显示鼠标界面", ["ViewName", e], ["count", t])
     }
 }
 exports.InputManager = InputManager, (_a = InputManager).ymr = 0;
@@ -319,7 +319,7 @@ InputManager.Amr = !1;
 InputManager.Pmr = !1;
 InputManager.gU = !1;
 InputManager.Umr = new InputViewRecord_1.InputViewRecord;
-InputManager.TuS = !1;
+InputManager.egS = !1;
 InputManager.DisableShortcutKeyViewRecord = new InputViewRecord_1.InputViewRecord;
 InputManager.DisableCloseViewByShortcutKeyViewRecord = new InputViewRecord_1.InputViewRecord;
 InputManager.m9s = void 0, InputManager.$ya = new ViewHotKeyHandleContainer_1.ViewHotKeyHandleContainer;
@@ -361,7 +361,7 @@ InputManager.REt = () =>
 };
 InputManager.umr = () =>
 {
-    InputManager.EOM()
+    InputManager.UXM()
 };
 InputManager.sX1 = () =>
 {

@@ -19,20 +19,20 @@ class ExploreInteractPoint extends EntitySceneInteractPointBase_1.EntitySceneInt
     constructor(t)
     {
         super();
-        this.nx = t;
-        this.S1S = 0;
+        this.Context = t;
+        this.wcS = 0;
         this.b1n = !1;
-        this.TMS = void 0;
-        this.RMS = Vector_1.Vector.Create();
-        this.LMS = Quat_1.Quat.Create();
-        this.dAS = new SplineLandingResolver_1.SplineLandingResolver;
+        this.HwS = void 0;
+        this.jwS = Vector_1.Vector.Create();
+        this.$wS = Quat_1.Quat.Create();
+        this.EKS = new SplineLandingResolver_1.SplineLandingResolver;
         this.aln = void 0;
         this.Rhl = void 0;
         this._sr = new Set;
         this.d4l = new Set;
         this.m4l = new Set;
         this.C4l = new Set;
-        this.E1S = t =>
+        this.PcS = t =>
         {
             this.b1n = t
         };
@@ -40,7 +40,7 @@ class ExploreInteractPoint extends EntitySceneInteractPointBase_1.EntitySceneInt
         {
             (0 === this.C4l.size || e?.Valid && (this.C4l.has(e.PbDataId) && (this.m4l.add(e.Entity); this.C4l.delete(e.PbDataId)); 0 === this.C4l.size)) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AddEntity; this.GUe)
         };
-        this.S1S = this.nx.GetInteractTagId() ?? 0
+        this.wcS = this.Context.GetInteractTagId() ?? 0
     }
     GetPointStrategyType()
     {
@@ -48,69 +48,79 @@ class ExploreInteractPoint extends EntitySceneInteractPointBase_1.EntitySceneInt
     }
     GetInteractType()
     {
-        return this.nx.GetInteractType()
+        return this.Context.GetInteractType()
     }
     Init()
     {
         super.Init();
-        var t;
-        e = this.GetEntityHandle()?.Entity;
-        e && (t = e.GetComponent(95)) && (this.b1n = t.IsOverlappingPlayer(), EventSystem_1.EventSystem.AddWithTarget(e, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal; this.E1S); this.p4l())
+        var t = this.GetEntityHandle()?.Entity;
+        if (t)
+        {
+            if (this.ShouldCheckInRange())
+            {
+                var e = t.GetComponent(95);
+                if (!e) return;
+                this.b1n = e.IsOverlappingPlayer(), EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal; this.PcS)
+            }
+            else this.b1n = !0;
+            this.OnInit();
+            this.p4l()
+        }
     }
     Clear()
     {
         this.b1n = !1;
-        this.dAS.Clear();
-        this.I1S();
-        this.nx.Dispose();
+        this.EKS.Clear();
+        this.DcS();
+        this.Context.Dispose();
         var t = this.GetEntityHandle()?.Entity;
-        t && (EventSystem_1.EventSystem.RemoveWithTarget(t, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal; this.E1S), super.Clear())
+        t && (this.ShouldCheckInRange() && EventSystem_1.EventSystem.RemoveWithTarget(t, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal; this.PcS); this.OnClear(), super.Clear())
     }
     GetEntityHandle()
     {
-        return this.nx.GetEntityHandle()
+        return this.Context.GetEntityHandle()
     }
     GetLocation()
     {
-        return this.dAS.GetResolvedLocation() ?? super.GetLocation()
+        return this.EKS.GetResolvedLocation() ?? super.GetLocation()
     }
-    CheckEntityCondition()
+    CheckPointCondition(t)
     {
-        return !!this.b1n && this.nx.CheckEntityCondition(this.GetOwnerActor())
+        return !!this.b1n && !!this.Context.CheckContextAndCheckExploreSkillInteractEntityCondition() && this.OnCheckPointCondition(t)
     }
     GetLockWeight(t)
     {
-        return this.nx.GetLockWeight(this.GetLocation(), t)
+        return this.Context.GetLockWeight(this.GetLocation(), t)
     }
     BuildLockWeightDebugText(t)
     {
-        return this.nx.BuildLockWeightDebugText(this.GetLocation(), t)
+        return this.Context.BuildLockWeightDebugText(this.GetLocation(), t)
     }
     GetInteractTagId()
     {
-        return this.S1S
+        return this.wcS
     }
     UseTwoPhaseBlockCheck()
     {
-        return this.nx.UseTwoPhaseBlockCheck()
+        return this.Context.UseTwoPhaseBlockCheck()
     }
     ClearResolvedSplineLanding()
     {
-        this.dAS.Clear()
+        this.EKS.Clear()
     }
     TryResolveSplineLanding(t)
     {
-        this.dAS.TryResolve(this.nx.TryGetLandingSpline(); super.GetLocation(), t)
+        this.EKS.TryResolve(this.Context.TryGetLandingSpline(); super.GetLocation(), t)
     }
     GetRaycastDestLocation()
     {
         var t, e;
         i = this.GetLocation();
-        if (i) return (t = this.nx.GetRaycastDestOffset()) && (e = this.GetEntityHandle()?.Entity?.GetComponent(1))?.Owner ? (this.TMS || (this.TMS = Vector_1.Vector.Create()); this.RMS.Set(t.X ?? 0, t.Y ?? 0, t.Z ?? 0), e.ActorRotationProxy.Quaternion(this.LMS); this.LMS.RotateVector(this.RMS; this.RMS); this.TMS.DeepCopy(i); this.TMS.AdditionEqual(this.RMS); this.TMS) : i
+        if (i) return (t = this.Context.GetRaycastDestOffset()) && (e = this.GetEntityHandle()?.Entity?.GetComponent(1))?.Owner ? (this.HwS || (this.HwS = Vector_1.Vector.Create()); this.jwS.Set(t.X ?? 0, t.Y ?? 0, t.Z ?? 0), e.ActorRotationProxy.Quaternion(this.$wS); this.$wS.RotateVector(this.jwS; this.jwS); this.HwS.DeepCopy(i); this.HwS.AdditionEqual(this.jwS); this.HwS) : i
     }
     p4l()
     {
-        var t = this.nx.GetIgnoresCollisionCfg();
+        var t = this.Context.GetIgnoresCollisionCfg();
         if (t)
         {
             this.aln = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetSubsystem(GlobalData_1.GlobalData.World, UE.KuroActorSubsystem.StaticClass());
@@ -134,7 +144,7 @@ class ExploreInteractPoint extends EntitySceneInteractPointBase_1.EntitySceneInt
             }; this.aln.OnAddToSubsystem.Add(this.Rhl))
         }
     }
-    I1S()
+    DcS()
     {
         EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.AddEntity; this.GUe) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AddEntity; this.GUe);
         this.Rhl && (this.aln?.OnAddToSubsystem.Remove(this.Rhl); this.Rhl = void 0);
@@ -164,6 +174,18 @@ class ExploreInteractPoint extends EntitySceneInteractPointBase_1.EntitySceneInt
             }
         }
         return !1
+    }
+    OnInit()
+    {}
+    OnCheckPointCondition(t)
+    {
+        return !0
+    }
+    OnClear()
+    {}
+    ShouldCheckInRange()
+    {
+        return !0
     }
 }
 exports.ExploreInteractPoint = ExploreInteractPoint;

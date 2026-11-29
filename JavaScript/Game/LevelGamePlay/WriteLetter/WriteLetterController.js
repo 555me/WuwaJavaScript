@@ -25,11 +25,11 @@ class WriteLetterController extends ControllerBase_1.ControllerBase
     }
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(21985; this.jLv)
+        Net_1.Net.Register(26133; this.jLv)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(21985)
+        Net_1.Net.UnRegister(26133)
     }
     static OpenWriteLetter(e)
     {
@@ -88,7 +88,7 @@ class WriteLetterController extends ControllerBase_1.ControllerBase
     {
         var t = Protocol_1.Aki.Protocol.wJn.create();
         t.a5n = e;
-        t.h5n = Protocol_1.Aki.Protocol.h3s.Proto_WriteLetter, Net_1.Net.Call(24744, t; e =>
+        t.h5n = Protocol_1.Aki.Protocol.h3s.Proto_WriteLetter, Net_1.Net.Call(15059, t; e =>
         {})
     }
     static RecordWriteLetterContent(e, t)
@@ -100,7 +100,7 @@ class WriteLetterController extends ControllerBase_1.ControllerBase
     {
         var e;
         r = ModelManager_1.ModelManager.WriteLetterModel;
-        r && r.HasLetterContent(t) && (r = r.GetLetterContentPb(t)) && ((e = Protocol_1.Aki.Protocol.Mp0.create()).Up0 = [r], Net_1.Net.Call(26392, e; e =>
+        r && r.HasLetterContent(t) && (r = r.GetLetterContentPb(t)) && ((e = Protocol_1.Aki.Protocol.Mp0.create()).Up0 = [r], Net_1.Net.Call(22032, e; e =>
         {
             e && e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Event", 7, "[WriteLetterController] 保存信件内容失败", ["LetterId", t], ["ErrorId", e.BEs])
         }))

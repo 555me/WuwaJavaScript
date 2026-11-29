@@ -224,7 +224,7 @@ let MotorcycleMoveComponent = class MotorcycleMoveComponent extends VehicleMoveC
     OnStart()
     {
         var t = super.OnStart();
-        i = (this.$zo = this.Entity.GetComponent(268); this.VehicleMovement?.ResetMotorcycle(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 6, "Motorcycle Move OnStart", ["Result", t]); this.MotorSubState = 3; this.ph_ = this.Entity.GetComponent(256); this.ph_?.Config?.Asset);
+        i = (this.$zo = this.Entity.GetComponent(270); this.VehicleMovement?.ResetMotorcycle(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 6, "Motorcycle Move OnStart", ["Result", t]); this.MotorSubState = 3; this.ph_ = this.Entity.GetComponent(258); this.ph_?.Config?.Asset);
         if (i)
         {
             let e = i.非加速状态buff.Num();
@@ -384,6 +384,6 @@ let MotorcycleMoveComponent = class MotorcycleMoveComponent extends VehicleMoveC
         this.MotorSubState = this.VehicleMovement.MotorSubState
     }
 };
-MotorcycleMoveComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(276)], MotorcycleMoveComponent);
+MotorcycleMoveComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(278)], MotorcycleMoveComponent);
 exports.MotorcycleMoveComponent = MotorcycleMoveComponent;
 //# sourceMappingURL=MotorcycleMoveComponent.js.map

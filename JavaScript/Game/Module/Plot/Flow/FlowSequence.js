@@ -47,7 +47,7 @@ class FlowSequence
         this.L9_ = new Map;
         this.Q9u = void 0;
         this.njc = new Array;
-        this.TZy = new Map;
+        this.YZy = new Map;
         this.U$i = -1;
         this.A$i = !1;
         this.owt = e =>
@@ -120,7 +120,7 @@ class FlowSequence
         this.Q9u?.Remove();
         this.Q9u = void 0;
         this.njc.length = 0;
-        this.TZy.clear(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 39, "清理引用数据-FlowSequence")
+        this.YZy.clear(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 39, "清理引用数据-FlowSequence")
     }
     Init(e, t)
     {
@@ -198,7 +198,7 @@ i.GetLocation()], ["修正后位置", e]), await TeleportController_1.TeleportCo
             }
             for (const t of this.njc)
             {
-                var e = this.TZy.get(t);
+                var e = this.YZy.get(t);
                 e ? SeqNpcPerformStateManager_1.SeqNpcPerformStateManager.Restore(e, "FlowSequence结束") : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 75, "[FlowSequence] Relation快照获取失败", ["Key", t.toString()])
             }
         }
@@ -228,7 +228,7 @@ i.GetLocation()], ["修正后位置", e]), await TeleportController_1.TeleportCo
             {
                 this.njc.push(o);
                 var t = ModelManager_1.ModelManager.SequenceModel.NpcRelationMap.get(o);
-                t && this.TZy.set(o, t)
+                t && this.YZy.set(o, t)
             }
             if (ControllerHolder_1.ControllerHolder.SequenceController.ManualFinish(); this.p$i = !1, 0 < this.fkl.size)
                 for (const s of this.fkl.keys()) this.OnQteEnd(s);

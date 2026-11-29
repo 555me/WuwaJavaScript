@@ -185,7 +185,7 @@ this.Data.BushIEParam.SpawnBoxOffset])), EffectSystem_1.EffectSystem.SetEffectPa
             if (h)
             {
                 var h = this.OwnerStateComponent?.MoveState;
-                _ = this.Owner.CharacterActorComponent?.Entity?.GetComponent(227);
+                _ = this.Owner.CharacterActorComponent?.Entity?.GetComponent(229);
                 let t = SOARING_TREE_EFFCT;
                 e = (1 === this.CacheData.BushIEParam.TreeEffectTypeIndex && (t = SOARING_TREE_EFFCT_SPECIAL), 0);
                 i = 0;

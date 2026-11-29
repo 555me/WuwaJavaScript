@@ -8,66 +8,66 @@ class DotNetSeededRandom
 {
     constructor(e)
     {
-        this.XoM = new Array(56).fill(0);
-        this.YoM = 0;
-        this.zoM = 21;
+        this.J0M = new Array(56).fill(0);
+        this.Z0M = 0;
+        this.epM = 21;
         e = -2147483648 === e ? 2147483647 : Math.abs(0 | e);
-        let t = DotNetSeededRandom.JoM - e;
-        d = (t < 0 && (t += DotNetSeededRandom.ZoM); this.XoM[55] = t, 1);
+        let t = DotNetSeededRandom.tpM - e;
+        d = (t < 0 && (t += DotNetSeededRandom.ipM); this.J0M[55] = t, 1);
         for (let e = 1; e < 55; e++)
         {
             var o = 21 * e % 55;
-            this.XoM[o] = d, (d = t - d) < 0 && (d += DotNetSeededRandom.ZoM);
-            t = this.XoM[o]
+            this.J0M[o] = d, (d = t - d) < 0 && (d += DotNetSeededRandom.ipM);
+            t = this.J0M[o]
         }
         for (let e = 1; e < 5; e++)
-            for (let e = 1; e < 56; e++) this.XoM[e] -= this.XoM[1 + (e + 30) % 55];
-        this.XoM[e] < 0 && (this.XoM[e] += DotNetSeededRandom.ZoM)
+            for (let e = 1; e < 56; e++) this.J0M[e] -= this.J0M[1 + (e + 30) % 55];
+        this.J0M[e] < 0 && (this.J0M[e] += DotNetSeededRandom.ipM)
     }
-    enM()
+    rpM()
     {
-        let e = this.YoM + 1;
-        t = (56 <= e && (e = 1); this.zoM + 1);
-        d = (56 <= t && (t = 1); this.XoM[e] - this.XoM[t]);
-        return d === DotNetSeededRandom.ZoM && d--, d < 0 && (d += DotNetSeededRandom.ZoM);
-        this.XoM[e] = d;
-        this.YoM = e;
-        this.zoM = t, d
+        let e = this.Z0M + 1;
+        t = (56 <= e && (e = 1); this.epM + 1);
+        d = (56 <= t && (t = 1); this.J0M[e] - this.J0M[t]);
+        return d === DotNetSeededRandom.ipM && d--, d < 0 && (d += DotNetSeededRandom.ipM);
+        this.J0M[e] = d;
+        this.Z0M = e;
+        this.epM = t, d
     }
     Next(e)
     {
-        return Math.floor(this.enM() * (1 / DotNetSeededRandom.ZoM) * e)
+        return Math.floor(this.rpM() * (1 / DotNetSeededRandom.ipM) * e)
     }
     NextDouble()
     {
-        return this.enM() * (1 / DotNetSeededRandom.ZoM)
+        return this.rpM() * (1 / DotNetSeededRandom.ipM)
     }
 }
-DotNetSeededRandom.ZoM = 2147483647;
-DotNetSeededRandom.JoM = 161803398;
+DotNetSeededRandom.ipM = 2147483647;
+DotNetSeededRandom.tpM = 161803398;
 class GameRandom
 {
     constructor(e)
     {
         this.Seed = e;
         this.Calls = 0;
-        this.tnM = new DotNetSeededRandom(e)
+        this.opM = new DotNetSeededRandom(e)
     }
     Reseed(e)
     {
         this.Seed = e;
         this.Calls = 0;
-        this.tnM = new DotNetSeededRandom(e)
+        this.opM = new DotNetSeededRandom(e)
     }
     Next(e)
     {
         return this.Calls++;
-        this.tnM.Next(e)
+        this.opM.Next(e)
     }
     NextDouble()
     {
         return this.Calls++;
-        this.tnM.NextDouble()
+        this.opM.NextDouble()
     }
 }
 exports.GameRandom = GameRandom;

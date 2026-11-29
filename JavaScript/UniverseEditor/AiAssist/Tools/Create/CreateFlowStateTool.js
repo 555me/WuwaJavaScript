@@ -10,9 +10,9 @@ class CreateFlowStateTool
 {
     constructor(e, t, o)
     {
-        this.WgS = e;
-        this.KgS = t;
-        this.QgS = o;
+        this.AvS = e;
+        this.UvS = t;
+        this.xvS = o;
         this.Definition = {
             Name: "create_flow_state",
             Description: "在指定 Flow 下创建一个新的 State。FlowListId / FlowId 缺省时尝试从当前工具上下文 primary 推断。",
@@ -57,8 +57,8 @@ class CreateFlowStateTool
         };
         try
         {
-            var s = this.WgS.CreateFlowState(i, r);
-            a = (0, AiToolUtils_1.validateObjectAfterChange)(s.Uid; this.KgS; this.QgS);
+            var s = this.AvS.CreateFlowState(i, r);
+            a = (0, AiToolUtils_1.validateObjectAfterChange)(s.Uid; this.UvS; this.xvS);
             return {
                 Success: !0,
                 Data:
@@ -67,8 +67,8 @@ class CreateFlowStateTool
                     StateId: s.State.Id,
                     FlowId: r,
                     FlowListId: i,
-                    DisplayName: this.KgS.GetDisplayName(s.Uid),
-                    FilePath: this.KgS.GetFilePath(s.Uid),
+                    DisplayName: this.UvS.GetDisplayName(s.Uid),
+                    FilePath: this.UvS.GetFilePath(s.Uid),
                     Validation: a
                 },
                 Metadata:

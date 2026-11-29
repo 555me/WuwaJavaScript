@@ -36,73 +36,73 @@ class DangoBrawlRoundSettleView extends UiViewBase_1.UiViewBase
         super(t);
         this.za = void 0;
         this.G2e = void 0;
-        this.StM = !1;
-        this.MtM = !1;
-        this.FeM = void 0;
-        this.NeM = void 0;
-        this.VeM = void 0;
-        this.HeM = void 0;
+        this.IgM = !1;
+        this.TgM = !1;
+        this.HmM = void 0;
+        this.jmM = void 0;
+        this.$mM = void 0;
+        this.WmM = void 0;
         this.xQu = void 0;
-        this.jeM = () => new DangoBrawlProgressItem_1.DangoBrawlProgressItem;
-        this.$eM = () => new DangoBrawlRoundAddProgressItem_1.DangoBrawlRoundAddProgressItem;
-        this.eeM = () => new DangoBrawlRetryCountItem_1.DangoBrawlRetryCountItem;
-        this.EtM = "Trophy_Start";
-        this.ItM = "Lose";
+        this.KmM = () => new DangoBrawlProgressItem_1.DangoBrawlProgressItem;
+        this.QmM = () => new DangoBrawlRoundAddProgressItem_1.DangoBrawlRoundAddProgressItem;
+        this.rmM = () => new DangoBrawlRetryCountItem_1.DangoBrawlRetryCountItem;
+        this.RgM = "Trophy_Start";
+        this.wgM = "Lose";
         this.$jm = (t, e) =>
         {
-            e === this.EtM && this.TtM();
-            e === this.ItM && this.RtM()
+            e === this.RgM && this.LgM();
+            e === this.wgM && this.PgM()
         };
-        this.LtM = () =>
+        this.DgM = () =>
         {
             this.Hide()
         };
-        this.hTM = () =>
+        this.lqM = () =>
         {
             this.Show()
         };
         this.zFe = () =>
         {
-            this.btM()
+            this.UgM()
         };
-        this.PtM = () =>
+        this.AgM = () =>
         {
             var t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(557);
             t.IsEscViewTriggerCallBack = !1, t.FunctionMap.set(2, () =>
             {
-                this.btM(!0)
+                this.UgM(!0)
             }), ConfirmBoxController_1.ConfirmBoxController.ShowConfirmBoxNew(t)
         };
-        this.DtM = () =>
+        this.BgM = () =>
         {
             var t;
-            this.MtM ? this.btM() : ((t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(570)).IsEscViewTriggerCallBack = !1, t.FunctionMap.set(2, () =>
+            this.TgM ? this.UgM() : ((t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(570)).IsEscViewTriggerCallBack = !1, t.FunctionMap.set(2, () =>
             {
-                this.btM(!1, !0)
+                this.UgM(!1, !0)
             }), ConfirmBoxController_1.ConfirmBoxController.ShowConfirmBoxNew(t))
         };
         this.hJt = () =>
         {
-            this.btM()
+            this.UgM()
         }
     }
     OnRegisterComponent()
     {
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIText], [2, UE.UIItem], [3, UE.UIHorizontalLayout], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIHorizontalLayout], [7, UE.UIItem], [8, UE.UIHorizontalLayout], [9, UE.UIItem], [10, UE.UIHorizontalLayout], [11, UE.UIItem], [12, UE.UIButtonComponent], [13, UE.UIItem], [14, UE.UIButtonComponent], [15, UE.UIButtonComponent], [16, UE.UIItem], [17, UE.UIButtonComponent], [18, UE.UIButtonComponent], [19, UE.UIItem], [20, UE.UIItem], [21, UE.UIButtonComponent], [22, UE.UIButtonComponent], [23, UE.UIButtonComponent], [24, UE.UIText]];
         this.BtnBindInfo = [[12;
-this.LtM], [14;
+this.DgM], [14;
 this.zFe], [15;
-this.PtM], [17;
+this.AgM], [17;
 this.hJt], [18;
-this.DtM]]
+this.BgM]]
     }
     async OnBeforeStartAsync()
     {
-        this.FeM = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(3); this.jeM);
-        this.NeM = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(6); this.$eM);
-        this.VeM = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(8); this.jeM);
-        this.HeM = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(10); this.eeM);
-        this.Qh_(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlRoundSettleRecover; this.hTM), await Promise.resolve()
+        this.HmM = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(3); this.KmM);
+        this.jmM = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(6); this.QmM);
+        this.$mM = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(8); this.KmM);
+        this.WmM = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(10); this.rmM);
+        this.Qh_(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlRoundSettleRecover; this.lqM), await Promise.resolve()
     }
     OnStart()
     {
@@ -113,33 +113,33 @@ this.DtM]]
     OnBeforeShow()
     {
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlRoundSettleStateChanged, !0);
-        this.azS(!0)
+        this._uM(!0)
     }
     OnBeforeHide()
     {
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlRoundSettleStateChanged, !1);
-        this.azS(!1)
+        this._uM(!1)
     }
     OnBeforeDestroy()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlRoundSettleRecover; this.hTM), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlRoundSettleClosed)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlRoundSettleRecover; this.lqM), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlRoundSettleClosed)
     }
-    TtM()
+    LgM()
     {
         if (this.G2e === EDangoBrawlRoundSettleState.AddRound)
         {
-            if (void 0 !== this.VeM)
-                for (const t of this.VeM.GetLayoutItemList()) t.PlayAnim();
-            if (void 0 !== this.NeM)
-                for (const e of this.NeM.GetLayoutItemList()) e.PlayAnim()
+            if (void 0 !== this.$mM)
+                for (const t of this.$mM.GetLayoutItemList()) t.PlayAnim();
+            if (void 0 !== this.jmM)
+                for (const e of this.jmM.GetLayoutItemList()) e.PlayAnim()
         }
-        else if (void 0 !== this.FeM)
-            for (const i of this.FeM.GetLayoutItemList()) i.PlayAnim()
+        else if (void 0 !== this.HmM)
+            for (const i of this.HmM.GetLayoutItemList()) i.PlayAnim()
     }
-    RtM()
+    PgM()
     {
-        if (void 0 !== this.HeM)
-            for (const t of this.HeM.GetLayoutItemList()) t.PlayAnim()
+        if (void 0 !== this.WmM)
+            for (const t of this.WmM.GetLayoutItemList()) t.PlayAnim()
     }
     Og()
     {
@@ -155,20 +155,20 @@ this.DtM]]
         a = e?.HpCount ?? 0;
         e = e?.WinCount ?? 0;
         t = (i ? o = r + 1 : s = t + 1, o + s);
-        a = (this.HeM?.RefreshByData(DangoBrawlUtil_1.DangoBrawlUtil.BuildRetryHeartList(a, s, !i)), o >= e);
+        a = (this.WmM?.RefreshByData(DangoBrawlUtil_1.DangoBrawlUtil.BuildRetryHeartList(a, s, !i)), o >= e);
         a = (this.G2e = a ? e <= r && 0 < n ? EDangoBrawlRoundSettleState.AddRound : EDangoBrawlRoundSettleState.NormalRoundFinal : EDangoBrawlRoundSettleState.NormalRound; this.G2e === EDangoBrawlRoundSettleState.AddRound);
         r = this.G2e === EDangoBrawlRoundSettleState.NormalRound;
         h = this.G2e === EDangoBrawlRoundSettleState.NormalRoundFinal;
         r = r || h;
-        this.StM = 0 < n && h;
-        this.MtM = i && o >= e + n;
+        this.IgM = 0 < n && h;
+        this.TgM = i && o >= e + n;
         this.GetItem(2).SetUIActive(!a);
         this.GetItem(5).SetUIActive(a);
         this.GetButton(18).RootUIComp.SetUIActive(a);
-        this.GetItem(13).SetUIActive(this.StM);
-        this.GetItem(16).SetUIActive(!this.StM);
+        this.GetItem(13).SetUIActive(this.IgM);
+        this.GetItem(16).SetUIActive(!this.IgM);
         let l = "";
-        r ? (l = DangoBrawlDefine_1.EDangoBrawlTextKey.RoundSettleRound; h = this.BuildBrawlProgressItemDataList(e, o, !1, i); this.FeM?.RefreshByData(h)) : a && (l = DangoBrawlDefine_1.EDangoBrawlTextKey.RoundSettleAddRound; r = o - e; h = this.BuildBrawlProgressItemDataList(e, o, !1, !1); a = this.BuildBrawlProgressItemDataList(n, r, !0, i); this.VeM?.RefreshByData(h); this.NeM?.RefreshByData(a)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), l, t), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), l, t), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(24), DangoBrawlDefine_1.EDangoBrawlTextKey.RoundSettleAddRoundNum, n)
+        r ? (l = DangoBrawlDefine_1.EDangoBrawlTextKey.RoundSettleRound; h = this.BuildBrawlProgressItemDataList(e, o, !1, i); this.HmM?.RefreshByData(h)) : a && (l = DangoBrawlDefine_1.EDangoBrawlTextKey.RoundSettleAddRound; r = o - e; h = this.BuildBrawlProgressItemDataList(e, o, !1, !1); a = this.BuildBrawlProgressItemDataList(n, r, !0, i); this.$mM?.RefreshByData(h); this.jmM?.RefreshByData(a)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), l, t), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), l, t), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(24), DangoBrawlDefine_1.EDangoBrawlTextKey.RoundSettleAddRoundNum, n)
     }
     BuildBrawlProgressItemDataList(e, i; r = !1; o = !1)
     {
@@ -185,11 +185,11 @@ this.DtM]]
     {
         this.xQu = this.RootActor?.GetComponentByClass(UE.TsUiBlur_C.StaticClass())
     }
-    azS(t)
+    _uM(t)
     {
         this.xQu?.SetEnableUiBlur(t)
     }
-    async btM(t = !1; e = !1)
+    async UgM(t = !1; e = !1)
     {
         var i = ModelManager_1.ModelManager.DangoBrawlModel.GetBattleManager();
         e = (e && i?.SetForceEnterFinalState(!0), await ActivityControllerHolder_1.ActivityControllerHolder.ActivityDangoBrawlController.RequestFightOver(t));

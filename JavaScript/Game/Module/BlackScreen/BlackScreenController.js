@@ -47,19 +47,19 @@ class BlackScreenController extends UiControllerBase_1.UiControllerBase
     static AddBlackScreen(e, t; r = "Black"; i = "Default")
     {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 10, "触发开始黑屏", ["标签", t], ["颜色", r], ["样式", i]);
-        this.Y3S === t && (this.Y3S = void 0);
+        this.EYS === t && (this.EYS = void 0);
         var n = this.$Gy(i);
         i = (0 === n.size && this.HGy(i).ShowTemp(e, r), n.get(t));
         i ? n.set(t, ++i) : n.set(t, 1)
     }
     static AddBlackScreenDeferred(e, t)
     {
-        0 < this.$Gy("Default").size ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 75, "触发延迟黑屏,但系统黑幕已打开,直接引用计数", ["标签", t]); this.AddBlackScreen(e, t)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 75, "触发延迟黑屏,等待演出黑幕关闭时打开", ["标签", t]); this.Y3S = t; this.z3S = e)
+        0 < this.$Gy("Default").size ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 75, "触发延迟黑屏,但系统黑幕已打开,直接引用计数", ["标签", t]); this.AddBlackScreen(e, t)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 75, "触发延迟黑屏,等待演出黑幕关闭时打开", ["标签", t]); this.EYS = t; this.IYS = e)
     }
     static ConsumePendingBlackScreen(e)
     {
         var t;
-        void 0 !== this.Y3S && (t = this.Y3S; this.Y3S = void 0, Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 75, "演出黑幕关闭,消费延迟黑屏标记打开系统黑幕", ["标签", t]); this.AddBlackScreen(this.z3S, t, e))
+        void 0 !== this.EYS && (t = this.EYS; this.EYS = void 0, Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 75, "演出黑幕关闭,消费延迟黑屏标记打开系统黑幕", ["标签", t]); this.AddBlackScreen(this.IYS, t, e))
     }
     static async AddBlackScreenAsync(e, t; r = "Black"; i = "Default")
     {
@@ -71,7 +71,7 @@ class BlackScreenController extends UiControllerBase_1.UiControllerBase
     }
     static RemoveBlackScreen(e, t; r = "Default")
     {
-        this.Y3S === t && (Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 75, "取消未消费的延迟黑屏标记", ["标签", t]); this.Y3S = void 0);
+        this.EYS === t && (Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 75, "取消未消费的延迟黑屏标记", ["标签", t]); this.EYS = void 0);
         var i, n;
         a = this.jGy.get(r);
         a && (n = (i = this.$Gy(r)).get(t)) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 10, "触发结束黑屏", ["标签", t], ["样式", r]); 1 === n ? i.delete(t) : i.set(t, --n); 0 === i.size) && a.HideTemp(e)
@@ -84,7 +84,7 @@ class BlackScreenController extends UiControllerBase_1.UiControllerBase
     }
     static OnClear()
     {
-        this.Y3S = void 0;
+        this.EYS = void 0;
         for (const e of this.jGy.values()) e.Destroy();
         return this.jGy.clear(), !0
     }
@@ -95,8 +95,8 @@ class BlackScreenController extends UiControllerBase_1.UiControllerBase
 }
 exports.BlackScreenController = BlackScreenController, (_a = BlackScreenController).jGy = new Map;
 BlackScreenController.WGy = new Map;
-BlackScreenController.Y3S = void 0;
-BlackScreenController.z3S = "None";
+BlackScreenController.EYS = void 0;
+BlackScreenController.IYS = "None";
 BlackScreenController.i0t = () =>
 {
     _a.HGy("Default")

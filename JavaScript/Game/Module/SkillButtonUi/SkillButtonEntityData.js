@@ -112,7 +112,7 @@ class SkillButtonEntityData extends SkillButtonEntityDataBase_1.SkillButtonEntit
             h = this.SkillButtonDataMap.get(7);
             h && h.IsUseItem && (s = h.IsEnable(), h.RefreshIsEnable(); this.IsCurEntity) && (s !== h.IsEnable() && this.EnableChanged.add(h); this.EnableNextTick())
         };
-        this.amS = (t, i) =>
+        this.QCS = (t, i) =>
         {
             this.syo()
         };
@@ -410,15 +410,15 @@ class SkillButtonEntityData extends SkillButtonEntityDataBase_1.SkillButtonEntit
         this.RoleId = SkillButtonUiController_1.SkillButtonUiController.GetRoleId(t);
         this.RoleConfig = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(this.RoleId);
         this.AttributeComponent = t.GetComponent(191);
-        this.GameplayTagComponent = t.GetComponent(227);
+        this.GameplayTagComponent = t.GetComponent(229);
         this.SkillComponent = t.GetComponent(46);
-        this.CharacterSkillCdComponent = t.GetComponent(230);
-        this.Cvl = t.GetComponent(252);
+        this.CharacterSkillCdComponent = t.GetComponent(232);
+        this.Cvl = t.GetComponent(254);
         i = ConfigManager_1.ConfigManager.SkillButtonConfig;
         this.SkillButtonConfigList = i.GetAllSkillButtonConfig(this.RoleId);
         this.SkillCommonButtonConfigList = i.GetAllSkillCommonButtonConfig();
         this.RoleType = this.RoleConfig.RoleType;
-        2 === this.RoleConfig.RoleType ? this.SkillButtonIndexConfig = i.GetSkillIndexConfig(this.RoleId) : this.SkillButtonIndexConfig = void 0;
+        2 === this.RoleConfig.RoleType ? this.SkillButtonIndexConfig = i.GetSkillIndexConfig(this.RoleId) : 6 === this.RoleConfig.RoleType ? this.SkillButtonIndexConfig = i.GetSkillIndexConfig(6) : this.SkillButtonIndexConfig = void 0;
         this.vyo();
         this.Myo();
         this.c$e();
@@ -567,7 +567,7 @@ this.RoleId], ["ButtonType", n]) : r && (n = o.get(n); this.Syo(r, _, n))
                     for (const M of p.SkillIconTagIds) this.ListenForTagSignificantChangedWithTag(M; this.vKm);
                     for (const C of p.DynamicEffectTagIdMap.keys()) this.ListenForTagSignificantChangedWithTag(C; this.yKm)
                 } this.ListenForTagSignificantChangedWithTag(40422668; this.ayo);
-            this.ListenForTagSignificantChangedWithTag(SkillButtonData_1.controlVisionTagId; this.amS);
+            this.ListenForTagSignificantChangedWithTag(SkillButtonData_1.controlVisionTagId; this.QCS);
             let t = this.SkillButtonIndexConfig;
             var i = new Set;
             if (!t)

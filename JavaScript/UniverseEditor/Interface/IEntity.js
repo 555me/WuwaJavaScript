@@ -3488,6 +3488,16 @@ exports.entityDetailsAki = {
         EntityLogic: "Item",
         Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "NavMeshComponent"]
     },
+    DynamicLevelPlayRandomPoint:
+    {
+        Category: "场景类",
+        Owner: 7,
+        Status: "可使用",
+        Description: "动态玩法随机点位实体",
+        EntityType: "动态玩法随机点位(DynamicLevelPlayRandomPoint)",
+        EntityLogic: "ClientOnly",
+        Components: ["BaseInfoComponent", "DynamicLevelPlayRandomPointComponent"]
+    },
     Electricity:
     {
         Category: "机关玩法类",

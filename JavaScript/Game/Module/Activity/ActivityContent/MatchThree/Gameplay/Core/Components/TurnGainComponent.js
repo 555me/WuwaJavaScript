@@ -8,12 +8,12 @@ class TurnGainComponent
 {
     constructor(t)
     {
-        this.WiM = t;
+        this.XfM = t;
         this.Caps = 0
     }
     OnCleared(t, s, e, o)
     {
-        0 < this.WiM && t.AddTurns(this.WiM)
+        0 < this.XfM && t.AddTurns(this.XfM)
     }
 }
 exports.TurnGainComponent = TurnGainComponent;

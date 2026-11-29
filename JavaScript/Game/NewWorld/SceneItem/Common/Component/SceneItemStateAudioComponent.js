@@ -114,7 +114,7 @@ this.EIe?.GetPbDataId()], ["Label", i.Label]))
     }
     static get Dependencies()
     {
-        return [224, 0]
+        return [226, 0]
     }
     OnInitData(t)
     {
@@ -202,7 +202,7 @@ this.EIe.GetPbDataId()]), !1;
     o_n(t, i)
     {
         var e;
-        this.N1n.Type === IComponent_1.EAkEventType.Default && t ? (e = this.Entity?.GetComponent(224)?.Owner)?.IsValid() ? (t = (0, AudioSystem_1.parseAudioEventPath)(t); t = AudioSystem_1.AudioSystem.PostEvent(t, e), 1 !== i && (this.K1n = t)) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 7, "[PostDefaultAkEvent]未能获取到该实体对应的有效Actor", ["PbDataId";
+        this.N1n.Type === IComponent_1.EAkEventType.Default && t ? (e = this.Entity?.GetComponent(226)?.Owner)?.IsValid() ? (t = (0, AudioSystem_1.parseAudioEventPath)(t); t = AudioSystem_1.AudioSystem.PostEvent(t, e), 1 !== i && (this.K1n = t)) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 7, "[PostDefaultAkEvent]未能获取到该实体对应的有效Actor", ["PbDataId";
 this.EIe?.GetPbDataId()]) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 7, "[PostDefaultAkEvent]Path为空", ["PbDataId";
 this.EIe?.GetPbDataId()])
     }

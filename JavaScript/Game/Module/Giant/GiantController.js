@@ -40,19 +40,19 @@ class GiantController extends ControllerBase_1.ControllerBase
     }
     static Gpi()
     {
-        Net_1.Net.Register(29120, GiantController.rqy), Net_1.Net.Register(18571, GiantController.oqy), Net_1.Net.Register(17776, GiantController.nqy), Net_1.Net.Register(29556, GiantController.sqy), Net_1.Net.Register(25972, GiantController.SsS), Net_1.Net.Register(25359, GiantController.MsS), Net_1.Net.Register(23920, GiantController.EsS), Net_1.Net.Register(27023, GiantController.IsS), Net_1.Net.Register(18243, GiantController.ddS)
+        Net_1.Net.Register(16606, GiantController.rqy), Net_1.Net.Register(15465, GiantController.oqy), Net_1.Net.Register(20248, GiantController.nqy), Net_1.Net.Register(16858, GiantController.sqy), Net_1.Net.Register(28513, GiantController.FlS), Net_1.Net.Register(23461, GiantController.NlS), Net_1.Net.Register(18721, GiantController.VlS), Net_1.Net.Register(27654, GiantController.HlS), Net_1.Net.Register(20730, GiantController.JfS)
     }
     static Npi()
     {
-        Net_1.Net.UnRegister(29120), Net_1.Net.UnRegister(18571), Net_1.Net.UnRegister(17776), Net_1.Net.UnRegister(29556), Net_1.Net.UnRegister(25972), Net_1.Net.UnRegister(25359), Net_1.Net.UnRegister(23920), Net_1.Net.UnRegister(27023), Net_1.Net.UnRegister(18243)
+        Net_1.Net.UnRegister(16606), Net_1.Net.UnRegister(15465), Net_1.Net.UnRegister(20248), Net_1.Net.UnRegister(16858), Net_1.Net.UnRegister(28513), Net_1.Net.UnRegister(23461), Net_1.Net.UnRegister(18721), Net_1.Net.UnRegister(27654), Net_1.Net.UnRegister(20730)
     }
     static sCe()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone, GiantController.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.DoLeaveLevel, GiantController.Cu1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnGetNewItem, GiantController.HRS), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRemoveItemRedDot, GiantController.HRS)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone, GiantController.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.DoLeaveLevel, GiantController.Cu1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnGetNewItem, GiantController.IxS), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRemoveItemRedDot, GiantController.IxS)
     }
     static aCe()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone, GiantController.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.DoLeaveLevel, GiantController.Cu1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnGetNewItem, GiantController.HRS), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRemoveItemRedDot, GiantController.HRS)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone, GiantController.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.DoLeaveLevel, GiantController.Cu1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnGetNewItem, GiantController.IxS), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRemoveItemRedDot, GiantController.IxS)
     }
     static SetGiantSystemUnlocked(t)
     {
@@ -85,23 +85,23 @@ class GiantController extends ControllerBase_1.ControllerBase
     {
         void 0 !== GiantController._qy && (TimerSystem_1.TimerSystem.Remove(GiantController._qy); GiantController._qy = void 0; GiantController.uqy = !0, GiantBodyActor_1.GiantBodyActor.SetRestVariantIsA(!0))
     }
-    static YuS()
+    static DgS()
     {
-        GiantController.zuS();
-        GiantController.JuS = TimerSystem_1.TimerSystem.Forever(() =>
+        GiantController.AgS();
+        GiantController.UgS = TimerSystem_1.TimerSystem.Forever(() =>
         {
-            GiantController.ZuS()
+            GiantController.xgS()
         }, GiantDefine_1.GiantDefine.SightTickIntervalMs)
     }
-    static zuS()
+    static AgS()
     {
-        void 0 !== GiantController.JuS && (TimerSystem_1.TimerSystem.Remove(GiantController.JuS); GiantController.JuS = void 0)
+        void 0 !== GiantController.UgS && (TimerSystem_1.TimerSystem.Remove(GiantController.UgS); GiantController.UgS = void 0)
     }
-    static ZuS()
+    static xgS()
     {
         var t, o;
         e = ModelManager_1.ModelManager.GiantModel;
-        void 0 !== e && (GiantBodyActor_1.GiantBodyActor.SetSightPlayingSpecial(0 !== e.GetCurrentMontageId()); e = GiantBodyActor_1.GiantBodyActor.GetSkeletalMesh(); t = Global_1.Global.BaseCharacter, void 0 !== e) && t?.IsValid() && ((o = GiantController.ecS).FromUeVector(t.D_K2_GetActorLocation()), GiantController.tcS.FromUeVector(e.D_GetSocketLocation(FNameUtil_1.FNameUtil.GetDynamicFName(GiantDefine_1.GiantDefine.SightHeadBoneName))), o.SubtractionEqual(GiantController.tcS), o.IsNearlyZero() || (GiantController.icS.FromUeQuat(e.K2_GetComponentQuaternion()), GiantController.icS.Inverse(GiantController.icS), GiantController.icS.RotateVector(o, o), o.Normalize(), GiantBodyActor_1.GiantBodyActor.SetSightTargetDirect(o.X, o.Y, o.Z)))
+        void 0 !== e && (GiantBodyActor_1.GiantBodyActor.SetSightPlayingSpecial(0 !== e.GetCurrentMontageId()); e = GiantBodyActor_1.GiantBodyActor.GetSkeletalMesh(); t = Global_1.Global.BaseCharacter, void 0 !== e) && t?.IsValid() && ((o = GiantController.BgS).FromUeVector(t.D_K2_GetActorLocation()), GiantController.kgS.FromUeVector(e.D_GetSocketLocation(FNameUtil_1.FNameUtil.GetDynamicFName(GiantDefine_1.GiantDefine.SightHeadBoneName))), o.SubtractionEqual(GiantController.kgS), o.IsNearlyZero() || (GiantController.GgS.FromUeQuat(e.K2_GetComponentQuaternion()), GiantController.GgS.Inverse(GiantController.GgS), GiantController.GgS.RotateVector(o, o), o.Normalize(), GiantBodyActor_1.GiantBodyActor.SetSightTargetDirect(o.X, o.Y, o.Z)))
     }
     static async PlayMontage(t, o)
     {
@@ -159,7 +159,7 @@ t.GetCurrentMontageId()]), GiantBodyActor_1.GiantBodyActor.StopCurrentMontage(),
                 o.push(GiantController.cqy(e.GiantAnimationId));
                 break;
             case ICommon_1.EGiantResponseType.PlayFlow:
-                o.push(GiantController.HbS(e.FlowConfig))
+                o.push(GiantController._OS(e.FlowConfig))
         }
         await Promise.all(o)
     }
@@ -170,7 +170,7 @@ t.GetCurrentMontageId()]), GiantBodyActor_1.GiantBodyActor.StopCurrentMontage(),
         a.uby = t;
         a.MPs = {};
         for ([e, r] of o) a.MPs[e] = r;
-        Net_1.Net.Call(26525, a; t =>
+        Net_1.Net.Call(17535, a; t =>
         {
             var o;
             e = ModelManager_1.ModelManager.GiantModel;
@@ -184,7 +184,7 @@ t.GetCurrentMontageId()]), GiantBodyActor_1.GiantBodyActor.StopCurrentMontage(),
         a.uby = t;
         a.MPs = {};
         for ([e, r] of o) a.MPs[e] = r;
-        Net_1.Net.Call(24629, a; t =>
+        Net_1.Net.Call(24760, a; t =>
         {
             var o;
             e = ModelManager_1.ModelManager.GiantModel;
@@ -193,11 +193,11 @@ t.GetCurrentMontageId()]), GiantBodyActor_1.GiantBodyActor.StopCurrentMontage(),
     }
     static SendGiantStableValueActivityRequest(e)
     {
-        var t = new Protocol_1.Aki.Protocol.$eS;
-        Net_1.Net.Call(20090, t; t =>
+        var t = new Protocol_1.Aki.Protocol.RtS;
+        Net_1.Net.Call(23341, t; t =>
         {
             var o = ModelManager_1.ModelManager.GiantModel;
-            void 0 !== o && void 0 !== t && o.SetGotRewardIds(t.JeS), e?.(t)
+            void 0 !== o && void 0 !== t && o.SetGotRewardIds(t.DtS), e?.(t)
         })
     }
     static OpenUnlockConditionView(t)
@@ -229,7 +229,7 @@ t.GetCurrentMontageId()]), GiantBodyActor_1.GiantBodyActor.StopCurrentMontage(),
     {
         var t = new Protocol_1.Aki.Protocol.hsy;
         t._sy = 142;
-        t.Ghu = [r], Net_1.Net.Call(25810, t; t =>
+        t.Ghu = [r], Net_1.Net.Call(25166, t; t =>
         {
             var o = new Set;
             if (void 0 !== t && t.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs)
@@ -253,12 +253,12 @@ t.GetCurrentMontageId()]), GiantBodyActor_1.GiantBodyActor.StopCurrentMontage(),
     {
         GiantBodyActor_1.GiantBodyActor.Spawn(() =>
         {
-            GiantController.mqy(), GiantController.YuS()
+            GiantController.mqy(), GiantController.DgS()
         })
     }
     static fqy()
     {
-        GiantController.zuS(), GiantController.lqy(), GiantBodyActor_1.GiantBodyActor.Destroy()
+        GiantController.AgS(), GiantController.lqy(), GiantBodyActor_1.GiantBodyActor.Destroy()
     }
     static async cqy(t)
     {
@@ -273,7 +273,7 @@ t.GetCurrentMontageId()]), GiantBodyActor_1.GiantBodyActor.StopCurrentMontage(),
                 await GiantController.PlayMontage(t, o)
         }
     }
-    static async HbS(t)
+    static async _OS(t)
     {
         const o = new CustomPromise_1.CustomPromise;
         FlowController_1.FlowController.StartFlowForTeleportTransition(t.FlowListName, t.FlowId, t.StateId, () =>
@@ -288,7 +288,7 @@ exports.GiantController = GiantController, (_a = GiantController).rqy = t =>
     var o = ModelManager_1.ModelManager.GiantModel;
     if (void 0 !== o)
     {
-        o.SetUnlockedDeliveryItems(t.ttS);
+        o.SetUnlockedDeliveryItems(t.UtS);
         for (const n of t.fby)
         {
             var e = n.uby;
@@ -296,8 +296,8 @@ exports.GiantController = GiantController, (_a = GiantController).rqy = t =>
             o.SetStage(e, n.F6n - 1);
             o.SetEcoStatus(e, n.H6n)
         }
-        for (const r of t.itS) o.SetAccessState(r.etS, r.I0S);
-        o.SetAccessItemInfos(r.etS, r.MPs)
+        for (const r of t.xtS) o.SetAccessState(r.AtS, r.SMS);
+        o.SetAccessItemInfos(r.AtS, r.MPs)
     }
 };
 GiantController.oqy = t =>
@@ -336,36 +336,36 @@ GiantController.sqy = t =>
     var o = ModelManager_1.ModelManager.GiantModel;
     void 0 !== o && (o.SetStableValue(t.uby, 0); o.SetStage(t.uby, 0); o.SetEcoStatus(t.uby, Protocol_1.Aki.Protocol.Tby.Proto_Noraml))
 };
-GiantController.SsS = t =>
+GiantController.FlS = t =>
 {
     var o = ModelManager_1.ModelManager.GiantModel;
-    void 0 !== o && o.AddUnlockedDeliveryItems(t.ttS)
+    void 0 !== o && o.AddUnlockedDeliveryItems(t.UtS)
 };
-GiantController.MsS = t =>
+GiantController.NlS = t =>
 {
     var o = ModelManager_1.ModelManager.GiantModel;
-    void 0 !== o && void 0 !== (t = t.rtS) && (o.SetAccessState(t.etS, t.I0S); o.SetAccessItemInfos(t.etS, t.MPs), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGiantAccessProgressChange, t.etS, 0, 0))
+    void 0 !== o && void 0 !== (t = t.ktS) && (o.SetAccessState(t.AtS, t.SMS); o.SetAccessItemInfos(t.AtS, t.MPs), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGiantAccessProgressChange, t.AtS, 0, 0))
 };
-GiantController.EsS = t =>
+GiantController.VlS = t =>
 {
     var o = ModelManager_1.ModelManager.GiantModel;
     if (void 0 !== o)
     {
-        for (const e of t.itS) o.SetAccessState(e.etS, e.I0S);
+        for (const e of t.xtS) o.SetAccessState(e.AtS, e.SMS);
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGiantAccessProgressChange, 0, 0, 0)
     }
 };
-GiantController.IsS = t =>
+GiantController.HlS = t =>
 {
     var o = ModelManager_1.ModelManager.GiantModel;
     void 0 !== o && o.SetTotalStableValue(t.dvs)
 };
-GiantController.ddS = t =>
+GiantController.JfS = t =>
 {
     var o = ModelManager_1.ModelManager.GiantModel;
-    void 0 !== o && o.AddInteractedNodeIds(t.BrS)
+    void 0 !== o && o.AddInteractedNodeIds(t.FsS)
 };
-GiantController.HRS = () =>
+GiantController.IxS = () =>
 {
     ModelManager_1.ModelManager.GiantModel?.NotifyContentRedDotDirty()
 };
@@ -379,8 +379,8 @@ GiantController.Cu1 = () =>
 };
 GiantController._qy = void 0;
 GiantController.uqy = !0;
-GiantController.JuS = void 0;
-GiantController.tcS = Vector_1.Vector.Create();
-GiantController.ecS = Vector_1.Vector.Create();
-GiantController.icS = Quat_1.Quat.Create();
+GiantController.UgS = void 0;
+GiantController.kgS = Vector_1.Vector.Create();
+GiantController.BgS = Vector_1.Vector.Create();
+GiantController.GgS = Quat_1.Quat.Create();
 //# sourceMappingURL=GiantController.js.map

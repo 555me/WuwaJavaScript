@@ -173,11 +173,11 @@ class ServerNotifyAssistant extends ControllerAssistantBase_1.ControllerAssistan
     {}
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(23007; this.X$t), Net_1.Net.Register(21488; this.$$t), Net_1.Net.Register(22070; this.Y$t), Net_1.Net.Register(18266; this.J$t), Net_1.Net.Register(26088; this.z$t), Net_1.Net.Register(26092; this.Z$t), Net_1.Net.Register(29172; this.eYt), Net_1.Net.Register(27863; this.iYt), Net_1.Net.Register(25834; this.oYt), Net_1.Net.Register(16786; this.rYt), Net_1.Net.Register(28831; this.nYt), Net_1.Net.Register(20792; this.sYt), Net_1.Net.Register(21125; this.uMa), Net_1.Net.Register(27925; this.Ahl)
+        Net_1.Net.Register(25074; this.X$t), Net_1.Net.Register(17313; this.$$t), Net_1.Net.Register(27182; this.Y$t), Net_1.Net.Register(28671; this.J$t), Net_1.Net.Register(26024; this.z$t), Net_1.Net.Register(26215; this.Z$t), Net_1.Net.Register(15786; this.eYt), Net_1.Net.Register(24576; this.iYt), Net_1.Net.Register(22370; this.oYt), Net_1.Net.Register(20496; this.rYt), Net_1.Net.Register(19654; this.nYt), Net_1.Net.Register(17087; this.sYt), Net_1.Net.Register(16237; this.uMa), Net_1.Net.Register(25499; this.Ahl)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(23007), Net_1.Net.UnRegister(21488), Net_1.Net.UnRegister(22070), Net_1.Net.UnRegister(18266), Net_1.Net.UnRegister(26092), Net_1.Net.UnRegister(29172), Net_1.Net.UnRegister(27863), Net_1.Net.UnRegister(25834), Net_1.Net.UnRegister(16786), Net_1.Net.UnRegister(28831), Net_1.Net.UnRegister(20792), Net_1.Net.UnRegister(21125), Net_1.Net.UnRegister(27925)
+        Net_1.Net.UnRegister(25074), Net_1.Net.UnRegister(17313), Net_1.Net.UnRegister(27182), Net_1.Net.UnRegister(28671), Net_1.Net.UnRegister(26215), Net_1.Net.UnRegister(15786), Net_1.Net.UnRegister(24576), Net_1.Net.UnRegister(22370), Net_1.Net.UnRegister(20496), Net_1.Net.UnRegister(19654), Net_1.Net.UnRegister(17087), Net_1.Net.UnRegister(16237), Net_1.Net.UnRegister(25499)
     }
     OpenSystemBoardResultRequest(e, o)
     {
@@ -188,9 +188,9 @@ class ServerNotifyAssistant extends ControllerAssistantBase_1.ControllerAssistan
             j7n: e,
             w5n: o
         });
-        Net_1.Net.Call(24936, r; e =>
+        Net_1.Net.Call(22488, r; e =>
         {
-            e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 23490, void 0, !1)
+            e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 22843, void 0, !1)
         })
     }
 }

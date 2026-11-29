@@ -17,43 +17,43 @@ class DangoBrawlStickyCtrl
     {
         this.bly = void 0;
         this.YQv = void 0;
-        this.L7S = void 0;
+        this.AiM = void 0;
         this.Pe = void 0;
         this.u1y = void 0;
-        this.P7S = void 0;
-        this.T7S = void 0;
-        this.b7S = !1;
+        this.UiM = void 0;
+        this.PiM = void 0;
+        this.BiM = !1;
         this.bly = a;
         this.YQv = t;
-        this.L7S = o;
+        this.AiM = o;
         this.Pe = i;
         this.u1y = s;
-        this.P7S = r;
-        this.T7S = e
+        this.UiM = r;
+        this.PiM = e
     }
     TryEnterReplaceSticky(i, t)
     {
         var a;
-        !this.T7S.SupportsSticky || void 0 === (i = DangoBrawlStickyUtil_1.DangoBrawlStickyUtil.PickReplaceCandidate(i, t; this.P7S.Layer.IsActive)) || i.MyUid <= 0 || void 0 !== this.Pe.BenchData?.GetItem(i.MyUid) && void 0 !== (t = this.L7S.Get(DangoBrawlDefine_1.EDragSourceKind.Bench)) && (a = DangoBrawlStickyCtrl.D7S(); this.A7S(t, i.MyUid, a, i.MyRotation))
+        !this.PiM.SupportsSticky || void 0 === (i = DangoBrawlStickyUtil_1.DangoBrawlStickyUtil.PickReplaceCandidate(i, t; this.UiM.Layer.IsActive)) || i.MyUid <= 0 || void 0 !== this.Pe.BenchData?.GetItem(i.MyUid) && void 0 !== (t = this.AiM.Get(DangoBrawlDefine_1.EDragSourceKind.Bench)) && (a = DangoBrawlStickyCtrl.xiM(); this.kiM(t, i.MyUid, a, i.MyRotation))
     }
     UpdateMove(i)
     {
         var t;
-        this.bly.IsSticky() && !this.b7S && void 0 !== (t = this.bly.GetPayLoad()) && (t.Visual.MoveTo(DangoBrawlUtil_1.DangoBrawlUtil.PointerToLgui(i)); this.u1y.UpdateFromPointer(t.Visual, i))
+        this.bly.IsSticky() && !this.BiM && void 0 !== (t = this.bly.GetPayLoad()) && (t.Visual.MoveTo(DangoBrawlUtil_1.DangoBrawlUtil.PointerToLgui(i)); this.u1y.UpdateFromPointer(t.Visual, i))
     }
     async Place(t)
     {
         if (this.bly.IsSticky())
         {
             var a = this.bly.GetPayLoad()?.SourceView;
-            let i = !(this.b7S = !0);
+            let i = !(this.BiM = !0);
             try
             {
-                i = await this.U7S(t)
+                i = await this.GiM(t)
             }
             finally
             {
-                this.b7S = !1
+                this.BiM = !1
             }
             i ? (a?.OnDragSourceEnd(); this.u1y.Clear()) : this.bly.IsHolding() && void 0 !== (a = this.bly.GetPayLoad()) && (this.M1y(a.Visual, DangoBrawlUtil_1.DangoBrawlUtil.PointerToLgui(t)), void 0 !== a.LastTarget) && this.u1y.Update(a.Visual, a.LastTarget)
         }
@@ -63,7 +63,7 @@ class DangoBrawlStickyCtrl
         var i, t;
         this.bly.IsSticky() && void 0 !== (i = this.bly.GetPayLoad()) && (t = DangoBrawlUtil_1.DangoBrawlUtil.NextRotate(i.Visual.Rotate); i.Visual.Rotate = t, i.Visual.DraggableItem?.SetDraggableRotation(t))
     }
-    async A7S(i, t, a; e = void 0)
+    async kiM(i, t, a; e = void 0)
     {
         var r;
         o = ModelManager_1.ModelManager.DangoBrawlModel?.GetViewRegistry();
@@ -71,7 +71,7 @@ class DangoBrawlStickyCtrl
         for (let i = 0; i < 10 && void 0 === s; i++) void 0 === (s = o?.GetView(t)) && await DangoBrawlUtil_1.DangoBrawlUtil.WaitFrame();
         return void 0 !== s && void 0 !== (r = await i.Build(s)) && (r = r.Visual, void 0 !== e && (r.Rotate = e, r.DraggableItem?.SetDraggableRotation(e)); this.bly.EnterSticky(i, r, void 0, void 0, s), s.OnDragSourceBegin(), r.MoveTo(DangoBrawlUtil_1.DangoBrawlUtil.PointerToLgui(a)), !0)
     }
-    async U7S(i)
+    async GiM(i)
     {
         var t = this.bly.GetPayLoad();
         if (void 0 !== t)
@@ -80,7 +80,7 @@ class DangoBrawlStickyCtrl
             e = t.Adapter;
             t = t.LastSucAnchor;
             i = this.YQv.Resolve(a, i);
-            e = await this.P7S.Current.CommitStrategy.Commit(e, a, i, t);
+            e = await this.UiM.Current.CommitStrategy.Commit(e, a, i, t);
             if (e === DangoBrawlDefine_1.EPlaceResult.Success) return this.bly.ExitBlocking(), !0;
             e === DangoBrawlDefine_1.EPlaceResult.Holding && this.bly.StickyToHolding(i)
         }
@@ -92,7 +92,7 @@ class DangoBrawlStickyCtrl
         e = this.YQv.GetZone(DangoBrawlDefine_1.EDragTargetKind.Bag);
         void 0 !== e?.BagExtra && void 0 !== (e = e.BagExtra.GetGridContainer()) && e.IsValid() && (a = DangoBrawlDefine_1.DangoBrawlConst.GridSize; e = DangoBrawlUtil_1.DangoBrawlUtil.CalcGridSnapByPointer(e, i, t, a), i.MoveTo(e.CorrectedPointer))
     }
-    static D7S()
+    static xiM()
     {
         var i = LguiEventSystemManager_1.LguiEventSystemManager.GetPointerEventData(0)?.pointerPosition;
         return void 0 === i && void 0 === (i = Global_1.Global.CharacterController?.GetCursorPosition()) ? new UE.Vector(0, 0, 0) : new UE.Vector(i.X, i.Y, 0)

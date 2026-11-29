@@ -33,16 +33,16 @@ class SplineLandingSelector
         if (!t?.IsValid()) return !1;
         var n = t.GetSplineLength();
         if (n <= 0) return !1;
-        var _ = this.jPS(i);
-        this.vRM.DeepCopy(i.CurrentRoleLocation);
-        this.vRM.SubtractionEqual(i.CameraLocation);
-        let c = this.vRM.Normalize();
-        return c && (Vector_1.Vector.CrossProduct(this.vRM, _; this.WPS); c = this.WPS.Normalize());
-        this.KPS = 0;
-        this.QPS(t, n, c, i, a, s);
-        this.XPS(e, r)
+        var _ = this.eKS(i);
+        this.$NM.DeepCopy(i.CurrentRoleLocation);
+        this.$NM.SubtractionEqual(i.CameraLocation);
+        let c = this.$NM.Normalize();
+        return c && (Vector_1.Vector.CrossProduct(this.$NM, _; this.iKS); c = this.iKS.Normalize());
+        this.rKS = 0;
+        this.oKS(t, n, c, i, a, s);
+        this.nKS(e, r)
     }
-    static QPS(e, i, r, a, s, n)
+    static oKS(e, i, r, a, s, n)
     {
         var _ = void 0 !== s && void 0 !== n;
         c = Math.max(MIN_SAMPLE_STEP, i / MAX_SAMPLE_COUNT);
@@ -52,69 +52,69 @@ class SplineLandingSelector
         {
             var o, S;
             d = Math.min(t, i);
-            u = (_ ? (o = e.D_GetLocationAtDistanceAlongSpline(d, 0); this.YPS.FromUeVector(o), n.RotateVector(this.YPS; this.zPS); this.zPS.AdditionEqual(s)) : (o = e.D_GetLocationAtDistanceAlongSpline(d, 1); this.zPS.FromUeVector(o)); this.JPS());
+            u = (_ ? (o = e.D_GetLocationAtDistanceAlongSpline(d, 0); this.sKS.FromUeVector(o), n.RotateVector(this.sKS; this.aKS); this.aKS.AdditionEqual(s)) : (o = e.D_GetLocationAtDistanceAlongSpline(d, 1); this.aKS.FromUeVector(o)); this.hKS());
             if (!u) break;
-            if (u.Location.DeepCopy(this.zPS); u.DistToPlayer = Vector_1.Vector.Dist(u.Location, a.CurrentRoleLocation), r && (this.ZPS.DeepCopy(this.zPS); this.ZPS.SubtractionEqual(a.CameraLocation); S = Vector_1.Vector.DotProduct(this.ZPS; this.WPS), Math.abs(S) <= PLANE_HIT_EPSILON ? u.IsPlaneHit = !0 : l && h * S < 0 && this.eAS(h, S, a); h = S; this.tAS.DeepCopy(this.zPS); l = !0), i <= d) break
+            if (u.Location.DeepCopy(this.aKS); u.DistToPlayer = Vector_1.Vector.Dist(u.Location, a.CurrentRoleLocation), r && (this.lKS.DeepCopy(this.aKS); this.lKS.SubtractionEqual(a.CameraLocation); S = Vector_1.Vector.DotProduct(this.lKS; this.iKS), Math.abs(S) <= PLANE_HIT_EPSILON ? u.IsPlaneHit = !0 : l && h * S < 0 && this._KS(h, S, a); h = S; this.uKS.DeepCopy(this.aKS); l = !0), i <= d) break
         }
     }
-    static eAS(t, e, i)
+    static _KS(t, e, i)
     {
-        var r = this.JPS();
-        r && (t = t / (t - e); this.zPS.Subtraction(this.tAS; this.Q_y); this.Q_y.Multiply(t; this.Q_y); this.tAS.Addition(this.Q_y, r.Location); r.IsPlaneHit = !0; r.DistToPlayer = Vector_1.Vector.Dist(r.Location, i.CurrentRoleLocation))
+        var r = this.hKS();
+        r && (t = t / (t - e); this.aKS.Subtraction(this.uKS; this.Q_y); this.Q_y.Multiply(t; this.Q_y); this.uKS.Addition(this.Q_y, r.Location); r.IsPlaneHit = !0; r.DistToPlayer = Vector_1.Vector.Dist(r.Location, i.CurrentRoleLocation))
     }
-    static XPS(t, e)
+    static nKS(t, e)
     {
         var i = SceneInteractDebugDraw_1.SceneInteractDebugDraw.Enabled;
         let r = 0;
-        for (let t = 0; t < this.KPS; t++) this.iAS[t].IsPlaneHit && r++;
+        for (let t = 0; t < this.rKS; t++) this.cKS[t].IsPlaneHit && r++;
         var a = 0 < r;
         let s = void 0;
-        for (let t = 0; t < this.KPS; t++)
+        for (let t = 0; t < this.rKS; t++)
         {
-            var n = this.iAS[t];
-            i && SceneInteractDebugDraw_1.SceneInteractDebugDraw.DrawSplineLandingCandidate(n.Location, n.IsPlaneHit), a && !n.IsPlaneHit || s && !this.rAS(n, s) || (s = n)
+            var n = this.cKS[t];
+            i && SceneInteractDebugDraw_1.SceneInteractDebugDraw.DrawSplineLandingCandidate(n.Location, n.IsPlaneHit), a && !n.IsPlaneHit || s && !this.dKS(n, s) || (s = n)
         }
-        return !!s && (e.DeepCopy(s.Location), i && SceneInteractDebugDraw_1.SceneInteractDebugDraw.DrawSplineLandingResult(t, s.Location, s.IsPlaneHit, s.DistToPlayer; this.KPS, r), !0)
+        return !!s && (e.DeepCopy(s.Location), i && SceneInteractDebugDraw_1.SceneInteractDebugDraw.DrawSplineLandingResult(t, s.Location, s.IsPlaneHit, s.DistToPlayer; this.rKS, r), !0)
     }
-    static rAS(t, e)
+    static dKS(t, e)
     {
-        return t.DistToPlayer < e.DistToPlayer - PLAYER_DIST_TOLERANCE || !(e.DistToPlayer < t.DistToPlayer - PLAYER_DIST_TOLERANCE) && this.oAS(t) < this.oAS(e)
+        return t.DistToPlayer < e.DistToPlayer - PLAYER_DIST_TOLERANCE || !(e.DistToPlayer < t.DistToPlayer - PLAYER_DIST_TOLERANCE) && this.mKS(t) < this.mKS(e)
     }
-    static oAS(t)
+    static mKS(t)
     {
-        return void 0 === t.ScreenCenterDistSq && (t.ScreenCenterDistSq = this.nAS(t.Location)), t.ScreenCenterDistSq
+        return void 0 === t.ScreenCenterDistSq && (t.ScreenCenterDistSq = this.gKS(t.Location)), t.ScreenCenterDistSq
     }
-    static nAS(t)
+    static gKS(t)
     {
         var e;
         i = Global_1.Global.CharacterController;
         return i && UE.GameplayStatics.D_ProjectWorldToScreen(i, t.ToUeVector(); this.z0f, !1) ? (i = UE.WidgetLayoutLibrary.GetViewportSize(GlobalData_1.GlobalData.World), (e = (t = (0, puerts_1.$unref)(this.z0f)).X - .5 * i.X) * e + (e = t.Y - .5 * i.Y) * e) : Number.MAX_VALUE
     }
-    static JPS()
+    static hKS()
     {
-        if (!(this.KPS >= MAX_CANDIDATE_COUNT))
+        if (!(this.rKS >= MAX_CANDIDATE_COUNT))
         {
-            let t = this.iAS[this.KPS];
-            return t || (t = new LandingCandidate; this.iAS[this.KPS] = t);
-            this.KPS++;
+            let t = this.cKS[this.rKS];
+            return t || (t = new LandingCandidate; this.cKS[this.rKS] = t);
+            this.rKS++;
             t.IsPlaneHit = !1;
             t.DistToPlayer = 0;
             t.ScreenCenterDistSq = void 0, t
         }
     }
-    static jPS(t)
+    static eKS(t)
     {
         t = t.CurrentRoleEntityHandle?.Entity?.GetComponent(1);
         return GravityUtils_1.GravityUtils.GetGravityDirectForActor(t)
     }
-}(exports.SplineLandingSelector = SplineLandingSelector).vRM = Vector_1.Vector.Create();
-SplineLandingSelector.WPS = Vector_1.Vector.Create();
-SplineLandingSelector.zPS = Vector_1.Vector.Create();
-SplineLandingSelector.YPS = Vector_1.Vector.Create();
-SplineLandingSelector.tAS = Vector_1.Vector.Create();
-SplineLandingSelector.ZPS = Vector_1.Vector.Create();
+}(exports.SplineLandingSelector = SplineLandingSelector).$NM = Vector_1.Vector.Create();
+SplineLandingSelector.iKS = Vector_1.Vector.Create();
+SplineLandingSelector.aKS = Vector_1.Vector.Create();
+SplineLandingSelector.sKS = Vector_1.Vector.Create();
+SplineLandingSelector.uKS = Vector_1.Vector.Create();
+SplineLandingSelector.lKS = Vector_1.Vector.Create();
 SplineLandingSelector.Q_y = Vector_1.Vector.Create();
 SplineLandingSelector.z0f = (0, puerts_1.$ref)(new UE.Vector2D(0, 0));
-SplineLandingSelector.iAS = [];
-SplineLandingSelector.KPS = 0;
+SplineLandingSelector.cKS = [];
+SplineLandingSelector.rKS = 0;
 //# sourceMappingURL=SplineLandingSelector.js.map

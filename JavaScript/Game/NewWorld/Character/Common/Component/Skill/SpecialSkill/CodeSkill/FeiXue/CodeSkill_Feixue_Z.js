@@ -129,21 +129,21 @@ class CodeSkill_Feixue_Z extends CodeSkillBase_1.CodeSkillBase
     }
     fJv()
     {
-        var t = this.Entity.GetComponent(227);
+        var t = this.Entity.GetComponent(229);
         this.hJv = t?.ListenForTagAddOrRemove(-1388400236; this.UJv)
     }
     FJv()
     {
-        var t = this.Entity.GetComponent(227);
+        var t = this.Entity.GetComponent(229);
         this.LJv = t?.ListenForTagAddOrRemove(123096699; this.xJv)
     }
     NJv()
     {
-        this.Entity.GetComponent(227)?.HasTag(123096699) && this.DJv()
+        this.Entity.GetComponent(229)?.HasTag(123096699) && this.DJv()
     }
     VJv()
     {
-        var t = this.Entity.GetComponent(227);
+        var t = this.Entity.GetComponent(229);
         this.bJv = t?.ListenForTagAddOrRemove(332850079; this.BJv)
     }
     kJv()

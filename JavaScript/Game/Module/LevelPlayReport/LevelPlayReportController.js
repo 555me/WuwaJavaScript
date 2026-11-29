@@ -15,17 +15,17 @@ class LevelPlayReportController extends UiControllerBase_1.UiControllerBase
 {
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(25358, LevelPlayReportController.kgg)
+        Net_1.Net.Register(26190, LevelPlayReportController.kgg)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(25358)
+        Net_1.Net.UnRegister(26190)
     }
     static async RequestSimpleTrackReportAsync()
     {
         var e = Protocol_1.Aki.Protocol.Lp_.create();
-        e = await Net_1.Net.CallAsync(15365, e, UiDefine_1.UI_REQUEST_TIMEOUT);
-        return !!e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23444), !1) : (ModelManager_1.ModelManager.LevelPlayReportModel.UpdateSimpleReportMsg(e.Gb_), !0))
+        e = await Net_1.Net.CallAsync(16908, e, UiDefine_1.UI_REQUEST_TIMEOUT);
+        return !!e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 26759), !1) : (ModelManager_1.ModelManager.LevelPlayReportModel.UpdateSimpleReportMsg(e.Gb_), !0))
     }
     static async CheckAndRequestLevelPlayVarAsync(e, o)
     {
@@ -34,14 +34,14 @@ class LevelPlayReportController extends UiControllerBase_1.UiControllerBase
     static async RequestLevelPlayVarAsync(e, o)
     {
         var t = Protocol_1.Aki.Protocol.Gp_.create();
-        t = (t.r6n = e; t._ps = o, await Net_1.Net.CallAsync(17974, t));
-        t && (ModelManager_1.ModelManager.LevelPlayReportModel.SetRequestDetailFlag(e, o), t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 21256) : ModelManager_1.ModelManager.LevelPlayReportModel.UpdateDetailReportMsg(e, o, t.hEs))
+        t = (t.r6n = e; t._ps = o, await Net_1.Net.CallAsync(15081, t));
+        t && (ModelManager_1.ModelManager.LevelPlayReportModel.SetRequestDetailFlag(e, o), t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 24397) : ModelManager_1.ModelManager.LevelPlayReportModel.UpdateDetailReportMsg(e, o, t.hEs))
     }
     static async RequestPlayPointStateAsync(e, o)
     {
         var t = Protocol_1.Aki.Protocol.y0_.create();
-        o = (t.xNl = e; t.r6n = o, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 70, "LevelPlayReportController.RequestPlayPointStateAsync"), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 70, "y0_", ["", t]), await Net_1.Net.CallAsync(16155, t, UiDefine_1.UI_REQUEST_TIMEOUT));
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 70, "S0_", ["", o]), o && (o.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(o.Q4n, 29313) : ModelManager_1.ModelManager.ExploreProgressModel.UpdatePlayPointState(e, o.qb_))
+        o = (t.xNl = e; t.r6n = o, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 70, "LevelPlayReportController.RequestPlayPointStateAsync"), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 70, "y0_", ["", t]), await Net_1.Net.CallAsync(15101, t, UiDefine_1.UI_REQUEST_TIMEOUT));
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 70, "S0_", ["", o]), o && (o.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(o.Q4n, 27082) : ModelManager_1.ModelManager.ExploreProgressModel.UpdatePlayPointState(e, o.qb_))
     }
     static async RequestSingleLevelPlayStateListAsync(e, o)
     {
@@ -52,13 +52,13 @@ class LevelPlayReportController extends UiControllerBase_1.UiControllerBase
     static async RequestLevelPlayStateListAsync(e)
     {
         var o = Protocol_1.Aki.Protocol.Av_.create();
-        o = (o._Wl = e, await Net_1.Net.CallAsync(17858, o));
+        o = (o._Wl = e, await Net_1.Net.CallAsync(25994, o));
         o && (o.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlayReport", 64, "请求玩法点状态返回失败:", ["ErrorCode:", o.Q4n]) : ModelManager_1.ModelManager.LevelPlayReportModel.UpdateLevelPlayStateMsg(e, o.kb_))
     }
     static async RequestLevelPlayRewardsAsync(e, o)
     {
         var t = Protocol_1.Aki.Protocol.tgf.create();
-        t = (t.r6n = e; t._ps = o, await Net_1.Net.CallAsync(16467, t));
+        t = (t.r6n = e; t._ps = o, await Net_1.Net.CallAsync(28352, t));
         t && (t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlayReport", 87, "请求玩法点奖励返回失败:", ["ErrorCode:", t.Q4n]) : ModelManager_1.ModelManager.LevelPlayReportModel.UpdateLevelPlayRewardsMsg(e, o, t.ogf, t.ngf))
     }
 }(exports.LevelPlayReportController = LevelPlayReportController).kgg = e =>

@@ -166,10 +166,10 @@ class InputSettingsManager
         Log_1.Log.CheckInfo() && Log_1.Log.Info("InputSettings", 96, "服务端存储的键盘布局与本地布局不一致，转换服务端键盘覆盖项", ["服务端存储布局", t], ["本地布局", i]), ModelManager_1.ModelManager.SkillButtonUiModel?.GamepadData?.AddAllowChangeKeyReason("OnDeviceLangChange");
         try
         {
-            this.ZxM(t, i);
-            this.e2M(t, i);
-            this.t2M(t, i);
-            this.i2M(t, i)
+            this.lWM(t, i);
+            this._WM(t, i);
+            this.uWM(t, i);
+            this.cWM(t, i)
         }
         finally
         {
@@ -177,13 +177,13 @@ class InputSettingsManager
         }
         return EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDeviceLangChange), !0
     }
-    static r2M(t, i, e)
+    static dWM(t, i, e)
     {
         return InputSettings_1.InputSettings.GetKey(e)?.IsKeyboardKey ? this.yZa(t, i, e) : e
     }
-    static ZxM(i, e)
+    static lWM(i, e)
     {
-        for (var [t, n] of this.o2M)
+        for (var [t, n] of this.mWM)
         {
             var a = this.GetActionBinding(t);
             if (a)
@@ -194,16 +194,16 @@ class InputSettingsManager
                     let t = !1;
                     for (const p of s)
                     {
-                        var o = this.r2M(i, e, p);
+                        var o = this.dWM(i, e, p);
                         o !== p && (t = !0), r.push(o)
                     }
                     t && a.SetKeyboardKeys(r, g)
                 }
         }
     }
-    static e2M(i, e)
+    static _WM(i, e)
     {
-        for (var [t, n] of this.n2M)
+        for (var [t, n] of this.gWM)
         {
             var a = this.GetAxisBinding(t);
             if (a)
@@ -215,16 +215,16 @@ class InputSettingsManager
                     let t = !1;
                     for ([s, r] of o)
                     {
-                        var p = this.r2M(i, e, s);
+                        var p = this.dWM(i, e, s);
                         p !== s && (t = !0), g.set(p, r)
                     }
                     t && a.SetKeyboardKeys(g, u)
                 }
         }
     }
-    static t2M(i, e)
+    static uWM(i, e)
     {
-        for (var [t, n] of this.s2M)
+        for (var [t, n] of this.fWM)
         {
             var a = this.GetCombinationActionBindingByActionName(t);
             if (a)
@@ -236,17 +236,17 @@ class InputSettingsManager
                     let t = !1;
                     for ([s, r] of o)
                     {
-                        var p = this.r2M(i, e, s);
-                        u = this.r2M(i, e, r);
+                        var p = this.dWM(i, e, s);
+                        u = this.dWM(i, e, r);
                         p === s && u === r || (t = !0), g.set(p, u)
                     }
                     t && a.ReplaceKeyboardKeyMap(c, g)
                 }
         }
     }
-    static i2M(i, e)
+    static cWM(i, e)
     {
-        for (var [t, n] of this.a2M)
+        for (var [t, n] of this.CWM)
         {
             var a = this.GetCombinationAxisBindingByAxisName(t);
             if (a)
@@ -258,8 +258,8 @@ class InputSettingsManager
                     let t = !1;
                     for ([s, r] of o)
                     {
-                        var p = this.r2M(i, e, r);
-                        u = this.r2M(i, e, s);
+                        var p = this.dWM(i, e, r);
+                        u = this.dWM(i, e, s);
                         p === r && u === s || (t = !0), g.set(u, p)
                     }
                     t && a.ReplaceKeyboardKeyMap(c, g)
@@ -268,7 +268,7 @@ class InputSettingsManager
     }
     static RebuildDefaultInputSnapshot()
     {
-        this.h2M(), InputSettings_1.InputSettings.ClearCombinationActionMappings(), InputSettings_1.InputSettings.ClearCombinationAxisMappings();
+        this.pWM(), InputSettings_1.InputSettings.ClearCombinationActionMappings(), InputSettings_1.InputSettings.ClearCombinationAxisMappings();
         this.RefreshAllActionKeys();
         this.RefreshAllAxisKeys();
         this.RefreshCombinationActionKeys();
@@ -276,7 +276,7 @@ class InputSettingsManager
         this.j_f();
         this.SwitchKeysByBindingType(this.CurrentBindingType)
     }
-    static h2M()
+    static pWM()
     {
         this.qEe?.ResetAllActionBindingStates();
         this.GEe?.ResetAllAxisBindingStates()
@@ -572,12 +572,12 @@ t.GetAxisName()], ["KeyName", void 0])
     }
     static RebuildCurrentCombinationRuntimeMappings()
     {
-        var t = this.l2M();
-        i = this._2M();
+        var t = this.vWM();
+        i = this.yWM();
         Log_1.Log.CheckInfo() && Log_1.Log.Info("InputSettings", 96, "组合键运行时按键映射重建完成", ["BindingType";
 this.CurrentBindingType], ["CombinationActionKeyPairCount", t], ["CombinationAxisKeyPairCount", i])
     }
-    static l2M()
+    static vWM()
     {
         InputSettings_1.InputSettings.ClearCombinationActionMappings();
         this.NEe.ClearKeyNameIndex();
@@ -597,7 +597,7 @@ this.CurrentBindingType], ["CombinationActionKeyPairCount", t], ["CombinationAxi
         }
         return this.Ykn(), t
     }
-    static _2M()
+    static yWM()
     {
         InputSettings_1.InputSettings.ClearCombinationAxisMappings();
         this.OEe.ClearKeyNameIndex();
@@ -924,33 +924,33 @@ t.GetActionName()], ["RemoveMainKey", i], ["RemoveSecondaryKeyName", e], ["bindi
     {
         return !(!this.Jkn || (LocalStorage_1.LocalStorage.SetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.CombineAction; this.kEe); this.Jkn = !1))
     }
-    static u2M(t, i, e)
+    static SWM(t, i, e)
     {
         let n = t.get(i);
         n || (n = new Set, t.set(i, n)), n.add(e)
     }
     static MarkAppliedKeyboardActionOverride(t, i)
     {
-        this.u2M(this.o2M, t, i)
+        this.SWM(this.mWM, t, i)
     }
     static MarkAppliedKeyboardAxisOverride(t, i)
     {
-        this.u2M(this.n2M, t, i)
+        this.SWM(this.gWM, t, i)
     }
     static MarkAppliedKeyboardCombinationActionOverride(t, i)
     {
-        this.u2M(this.s2M, t, i)
+        this.SWM(this.fWM, t, i)
     }
     static MarkAppliedKeyboardCombinationAxisOverride(t, i)
     {
-        this.u2M(this.a2M, t, i)
+        this.SWM(this.CWM, t, i)
     }
     static ClearAppliedServerOverrides()
     {
-        this.o2M.clear();
-        this.n2M.clear();
-        this.s2M.clear();
-        this.a2M.clear()
+        this.mWM.clear();
+        this.gWM.clear();
+        this.fWM.clear();
+        this.CWM.clear()
     }
 }
 exports.InputSettingsManager = InputSettingsManager, (_a = InputSettingsManager).qEe = void 0;
@@ -978,8 +978,8 @@ InputSettingsManager.vZa = () =>
     var t = InputSettings_1.InputSettings.GetKeyboardPrimaryLangId();
     _a.CurrentDeviceLang = t, _a.ChangeActionAndAxisPcKeys(t)
 };
-InputSettingsManager.o2M = new Map;
-InputSettingsManager.n2M = new Map;
-InputSettingsManager.s2M = new Map;
-InputSettingsManager.a2M = new Map;
+InputSettingsManager.mWM = new Map;
+InputSettingsManager.gWM = new Map;
+InputSettingsManager.fWM = new Map;
+InputSettingsManager.CWM = new Map;
 //# sourceMappingURL=InputSettingsManager.js.map

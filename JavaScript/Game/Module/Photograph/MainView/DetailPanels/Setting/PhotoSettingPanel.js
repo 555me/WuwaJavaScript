@@ -22,13 +22,13 @@ class PhotoSettingPanel extends PhotoDetailPanelBase_1.PhotoDetailPanelBase
     {
         super(...arguments);
         this.kKi = new Map;
-        this.FfM = new Map;
-        this.NfM = new Set;
-        this.TgM = void 0;
-        this.VfM = void 0;
-        this.HfM = [];
-        this.jmM = 1;
-        this.jfM = (t, e, i) =>
+        this.WbM = new Map;
+        this.KbM = new Set;
+        this.DPM = void 0;
+        this.QbM = void 0;
+        this.XbM = [];
+        this.YLM = 1;
+        this.YbM = (t, e, i) =>
         {
             for (const o of t)
             {
@@ -48,39 +48,39 @@ class PhotoSettingPanel extends PhotoDetailPanelBase_1.PhotoDetailPanelBase
                 }
             }
         };
-        this.$fM = () =>
+        this.zbM = () =>
         {
             var t;
-            this.VfM && 0 !== this.HfM.length && (t = this.HfM.findIndex(t => t.IsDefault); this.VfM.SelectGridProxy(t = 0 <= t ? t : 0); this.ViewModel.CurrentTemplateId = this.HfM[t].Id)
+            this.QbM && 0 !== this.XbM.length && (t = this.XbM.findIndex(t => t.IsDefault); this.QbM.SelectGridProxy(t = 0 <= t ? t : 0); this.ViewModel.CurrentTemplateId = this.XbM[t].Id)
         };
-        this.WfM = () =>
+        this.JbM = () =>
         {
             var t = new PhotoCameraTempItem_1.PhotoCameraTempItem;
-            return t.OnTemplateClick = this.KfM;
+            return t.OnTemplateClick = this.ZbM;
             t.SetViewModel(this.ViewModel), t
         };
-        this.cgM = t =>
+        this.pPM = t =>
         {
-            this.TgM?.SelectByKey(t.Id);
-            this.jmM = t.Type;
+            this.DPM?.SelectByKey(t.Id);
+            this.YLM = t.Type;
             this.SetSubTabId(t.Id, !0);
-            this._gM(this.jmM)
+            this.fPM(this.YLM)
         };
-        this.KfM = t =>
+        this.ZbM = t =>
         {
-            this.ViewModel.IsSwitchingMode || (this.VfM?.SelectGridProxy(t); t = this.HfM[t]; this.ViewModel.CurrentTemplateId = t.Id, t.IsDefault ? this.O2M(t) : this.q2M(t))
+            this.ViewModel.IsSwitchingMode || (this.QbM?.SelectGridProxy(t); t = this.XbM[t]; this.ViewModel.CurrentTemplateId = t.Id, t.IsDefault ? this.QWM(t) : this.XWM(t))
         };
-        this.F2M = () =>
+        this.YWM = () =>
         {
-            var t = this.N2M();
+            var t = this.zWM();
             t && (t.ClearDefaultState(); t.TemplateId = 0; t.TemplateDaPath = "");
-            this.$fM()
+            this.zbM()
         };
         this._dy = t =>
         {
-            this.VfM?.ClearSelectInfo();
-            this.QfM();
-            this.XfM()
+            this.QbM?.ClearSelectInfo();
+            this.eDM();
+            this.tDM()
         }
     }
     OnRegisterComponent()
@@ -97,16 +97,16 @@ class PhotoSettingPanel extends PhotoDetailPanelBase_1.PhotoDetailPanelBase
     }
     async OnBeforeStartAsync()
     {
-        this.VfM = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(1); this.GetItem(2).GetOwner(); this.WfM);
-        this.TgM = new PhotoSubTabPanel_1.PhotoSubTabPanel;
-        this.TgM.OnSubTabClick = this.cgM, await this.TgM.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), await this.dgM()
+        this.QbM = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(1); this.GetItem(2).GetOwner(); this.JbM);
+        this.DPM = new PhotoSubTabPanel_1.PhotoSubTabPanel;
+        this.DPM.OnSubTabClick = this.pPM, await this.DPM.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), await this.vPM()
     }
     OnStart()
     {
         this.ViewModel.OnModeChanged.add(this._dy);
-        this.ViewModel.OnCameraReset.add(this.F2M)
+        this.ViewModel.OnCameraReset.add(this.YWM)
     }
-    async dgM()
+    async vPM()
     {
         var t = [];
         e = ConfigManager_1.ConfigManager.PhotographConfig.GetPhotoTabConfigByType(1);
@@ -116,21 +116,21 @@ class PhotoSettingPanel extends PhotoDetailPanelBase_1.PhotoDetailPanelBase
                 var i = ConfigManager_1.ConfigManager.PhotographConfig.GetPhotoSubTabConfigById(s);
                 i && t.push(i)
             }
-        await this.TgM.RefreshByDataAsync(t, !0), t.length <= 0 || (this.TgM.SelectByKey((e = t[0]).Id); this.jmM = e.Type; this.SetSubTabId(e.Id), await this._gM(this.jmM))
+        await this.DPM.RefreshByDataAsync(t, !0), t.length <= 0 || (this.DPM.SelectByKey((e = t[0]).Id); this.YLM = e.Type; this.SetSubTabId(e.Id), await this.fPM(this.YLM))
     }
-    async _gM(t)
+    async fPM(t)
     {
-        this.jmM = t;
+        this.YLM = t;
         this.RefreshContentVisible();
-        1 === t ? await this.QfM() : await this.XfM()
+        1 === t ? await this.eDM() : await this.tDM()
     }
     RefreshContentVisible()
     {
-        var t = 1 === this.jmM;
+        var t = 1 === this.YLM;
         this.GetItem(3)?.SetUIActive(t);
         this.GetLoopScrollViewComponent(1)?.RootUIComp.SetUIActive(!t && !this.IsCurrentSubTabBanned)
     }
-    async QfM()
+    async eDM()
     {
         var t = ConfigManager_1.ConfigManager.PhotographConfig.GetPhotoModeConfigByType(this.ViewModel.CurrentMode);
         if (t)
@@ -146,30 +146,30 @@ class PhotoSettingPanel extends PhotoDetailPanelBase_1.PhotoDetailPanelBase
             for (const u of t.PhotoSetupList)
             {
                 var o = ConfigManager_1.ConfigManager.PhotographConfig.GetPhotoSetupConfigById(u);
-                e && o && !o.IsShowInPS5 || i && o && !o.IsShowInXbox || (s.push(u); this.FfM.has(u)) || r.push(u)
+                e && o && !o.IsShowInPS5 || i && o && !o.IsShowInXbox || (s.push(u); this.WbM.has(u)) || r.push(u)
             }
-            for (const c of this.NfM)
+            for (const c of this.KbM)
             {
-                var a = this.FfM.get(c);
+                var a = this.WbM.get(c);
                 a && (a.SetInCurrentMode(!1); a.SetUiActive(!1))
             }
-            this.NfM.clear();
+            this.KbM.clear();
             this.kKi.clear(), 0 < r.length && (f.SetUIActive(!0); g.SetUIActive(!0); p.SetUIActive(!0), await Promise.all(r.map(async t => this.Rx0(t, _, f, g, p))); f.SetUIActive(!1); g.SetUIActive(!1); p.SetUIActive(!1));
             for (let t = 0; t < s.length; t++)
             {
                 var h = s[t];
-                n = this.FfM.get(h);
+                n = this.WbM.get(h);
                 l = ConfigManager_1.ConfigManager.PhotographConfig.GetPhotoSetupConfigById(h);
-                n && l && (n.InitializeById(h); n.SetInCurrentMode(!0); n.SetUiActive(!0); this.YfM(n, t); this.NfM.add(h); this.kKi.set(l.ValueType, n))
+                n && l && (n.InitializeById(h); n.SetInCurrentMode(!0); n.SetUiActive(!0); this.iDM(n, t); this.KbM.add(h); this.kKi.set(l.ValueType, n))
             }
-            this.fIM();
-            this.zfM()
+            this.SOM();
+            this.rDM()
         }
     }
-    fIM()
+    SOM()
     {
         for (const e of this.kKi.values()) e.SetSubItem(!1);
-        for (const i of this.NfM)
+        for (const i of this.KbM)
         {
             var t = ConfigManager_1.ConfigManager.PhotographConfig.GetPhotoSetupConfigById(i);
             if (t)
@@ -177,11 +177,11 @@ class PhotoSettingPanel extends PhotoDetailPanelBase_1.PhotoDetailPanelBase
                     for (const r of s.ArrayInt) this.fQi(r)?.SetSubItem(!0)
         }
     }
-    YfM(t, e)
+    iDM(t, e)
     {
         (t.GetOriginalItem() ?? t.GetRootItem())?.SetHierarchyIndex(e)
     }
-    zfM()
+    rDM()
     {
         for (const t of this.kKi.values()) t instanceof PhotoToggleSetItem_1.PhotoToggleSetItem && t.RefreshSubOption()
     }
@@ -204,34 +204,34 @@ class PhotoSettingPanel extends PhotoDetailPanelBase_1.PhotoDetailPanelBase
                 case 0:
                     var h = LguiUtil_1.LguiUtil.DuplicateActor(r.GetOwner(), i);
                     n = new PhotoToggleSetItem_1.PhotoToggleSetItem;
-                    n.BindRefreshSubOptions(this.jfM), await (t = n).CreateThenShowByActorAsync(h);
+                    n.BindRefreshSubOptions(this.YbM), await (t = n).CreateThenShowByActorAsync(h);
                     break;
                 case 2:
                     n = LguiUtil_1.LguiUtil.DuplicateActor(o.GetOwner(), i);
                     await (t = new PhotographDropDownSetup_1.PhotographDropDownSetup).CreateThenShowByActorAsync(n)
             }
-            t && this.FfM.set(e, t)
+            t && this.WbM.set(e, t)
         }
     }
-    JfM()
+    oDM()
     {
-        for (const t of this.FfM.values()) t.Destroy();
-        this.FfM.clear();
+        for (const t of this.WbM.values()) t.Destroy();
+        this.WbM.clear();
         this.kKi.clear();
-        this.NfM.clear()
+        this.KbM.clear()
     }
-    async XfM()
+    async tDM()
     {
         var t = ConfigManager_1.ConfigManager.PhotographConfig.GetPhotoModeConfigByType(this.ViewModel.CurrentMode);
-        t && (t = ConfigManager_1.ConfigManager.PhotographConfig.GetPhotoTemplateListByGroupId(t.PhotoTemplateGroupId); this.HfM.length = 0, t && this.HfM.push(...t), await this.VfM.RefreshByDataAsync(this.HfM, !1, !0), 0 < this.HfM.length) && this.VfM.GetSelectedGridIndex() < 0 && this.V2M()
+        t && (t = ConfigManager_1.ConfigManager.PhotographConfig.GetPhotoTemplateListByGroupId(t.PhotoTemplateGroupId); this.XbM.length = 0, t && this.XbM.push(...t), await this.QbM.RefreshByDataAsync(this.XbM, !1, !0), 0 < this.XbM.length) && this.QbM.GetSelectedGridIndex() < 0 && this.JWM()
     }
-    V2M()
+    JWM()
     {
-        if (this.VfM && 0 !== this.HfM.length)
+        if (this.QbM && 0 !== this.XbM.length)
         {
-            const e = this.N2M()?.TemplateId ?? 0;
-            var t = this.HfM.findIndex(t => t.Id === e);
-            t < 0 ? this.$fM() : (this.VfM.SelectGridProxy(t); this.ViewModel.CurrentTemplateId = this.HfM[t].Id)
+            const e = this.zWM()?.TemplateId ?? 0;
+            var t = this.XbM.findIndex(t => t.Id === e);
+            t < 0 ? this.zbM() : (this.QbM.SelectGridProxy(t); this.ViewModel.CurrentTemplateId = this.XbM[t].Id)
         }
         else this.ViewModel.CurrentTemplateId = 1
     }
@@ -239,26 +239,26 @@ class PhotoSettingPanel extends PhotoDetailPanelBase_1.PhotoDetailPanelBase
     {
         super.OnBeforeDestroy();
         this.ViewModel.OnModeChanged.delete(this._dy);
-        this.ViewModel.OnCameraReset.delete(this.F2M);
-        this.JfM()
+        this.ViewModel.OnCameraReset.delete(this.YWM);
+        this.oDM()
     }
-    q2M(t)
+    XWM(t)
     {
         var e, i;
-        t.DAPath && (e = ControllerHolder_1.ControllerHolder.PhotographController.GetPhotoCamera()) && ((i = this.H2M()) && (i.HasDefaultState || i.CaptureDefaultState(); i.TemplateId = t.Id; i.TemplateDaPath = t.DAPath), e.ApplyTemplate(t.DAPath))
+        t.DAPath && (e = ControllerHolder_1.ControllerHolder.PhotographController.GetPhotoCamera()) && ((i = this.ZWM()) && (i.HasDefaultState || i.CaptureDefaultState(); i.TemplateId = t.Id; i.TemplateDaPath = t.DAPath), e.ApplyTemplate(t.DAPath))
     }
-    O2M(t)
+    QWM(t)
     {
         var e;
-        i = this.N2M();
+        i = this.zWM();
         i && i.HasDefaultState && (e = ControllerHolder_1.ControllerHolder.PhotographController.GetPhotoCamera()) && (e.ApplyDefaultTemplate(i.DefaultLens), ControllerHolder_1.ControllerHolder.PhotographController.RestoreDepthOfField(i.DefaultDofMap); i.TemplateId = t.Id; i.TemplateDaPath = "", i.ClearDefaultState())
     }
-    N2M()
+    zWM()
     {
         var t = ConfigManager_1.ConfigManager.PhotographConfig.GetPhotoModeIdByType(this.ViewModel.CurrentMode);
         if (!(t <= 0)) return ControllerHolder_1.ControllerHolder.PhotoSnapshotController.GetSessionSnapshot(t)?.Template
     }
-    H2M()
+    ZWM()
     {
         var t = ConfigManager_1.ConfigManager.PhotographConfig.GetPhotoModeIdByType(this.ViewModel.CurrentMode);
         if (!(t <= 0)) return ControllerHolder_1.ControllerHolder.PhotoSnapshotController.GetOrCreateSessionSnapshot(t).Template

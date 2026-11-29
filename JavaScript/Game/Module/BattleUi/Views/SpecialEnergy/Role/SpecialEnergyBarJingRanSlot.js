@@ -80,21 +80,21 @@ class SpecialEnergyBarJingRanSlot extends SpecialEnergyBarSlot_1.SpecialEnergyBa
         this._Ty = !1;
         this.LO0 = 0;
         this.wzd = 0;
-        this.guS = !1;
-        this.puS = !1;
+        this.jmS = !1;
+        this.KmS = !1;
         this.W1e = 0;
-        this.vuS = 0;
-        this.yuS = 0;
-        this.SuS = 0;
+        this.QmS = 0;
+        this.XmS = 0;
+        this.YmS = 0;
         this.eXe = 0
     }
     MarkStateChange()
     {
-        this.puS = !1
+        this.KmS = !1
     }
     SetStrengthState(t)
     {
-        this.guS !== t && (this.guS = t; this.puS = !1; this.SetUseEffectMode(this.guS ? 1 : 0))
+        this.jmS !== t && (this.jmS = t; this.KmS = !1; this.SetUseEffectMode(this.jmS ? 1 : 0))
     }
     async InitSlotItem(t)
     {
@@ -107,7 +107,7 @@ class SpecialEnergyBarJingRanSlot extends SpecialEnergyBarSlot_1.SpecialEnergyBa
         super.OnInitData();
         this.LO0 = this.GetTargetAttributePercent();
         this.W1e = this.Config?.ExtraFloatParams[0] ?? DEFAULT_FADE_OUT_TIME;
-        this.vuS = this.Config?.ExtraFloatParams[1] ?? DEFAULT_CONSUME_TIME
+        this.QmS = this.Config?.ExtraFloatParams[1] ?? DEFAULT_CONSUME_TIME
     }
     OnStart()
     {
@@ -141,16 +141,16 @@ class SpecialEnergyBarJingRanSlot extends SpecialEnergyBarSlot_1.SpecialEnergyBa
     Tick(t)
     {
         super.Tick(t);
-        this.IsPlayingConsumeAnim() && (t = t / TimeUtil_1.TimeUtil.InverseMillisecond; this.i1i(t); this.D_e(t); this.MuS(t); this.IsPlayingConsumeAnim() || this.RefreshBarPercent(!1))
+        this.IsPlayingConsumeAnim() && (t = t / TimeUtil_1.TimeUtil.InverseMillisecond; this.i1i(t); this.D_e(t); this.zmS(t); this.IsPlayingConsumeAnim() || this.RefreshBarPercent(!1))
     }
     RefreshBarPercent(i)
     {
-        if (!this.IsPlayingConsumeAnim() || !this.guS)
+        if (!this.IsPlayingConsumeAnim() || !this.jmS)
         {
             var s = this.LO0;
             t = this.wzd;
-            h = this.guS;
-            e = (t <= s ? (this.mTy(!1); this.EuS(1)) : h && (this.mTy(!0); this.yuS = this.W1e; this.SuS = this.vuS; this.puS = !0; this.eXe = 0); this.GetKeyEnable());
+            h = this.jmS;
+            e = (t <= s ? (this.mTy(!1); this.JmS(1)) : h && (this.mTy(!0); this.XmS = this.W1e; this.YmS = this.QmS; this.KmS = !0; this.eXe = 0); this.GetKeyEnable());
             for (let t = 0; t < this.SlotItemList.length; t++)
             {
                 var r = this.SlotItemList[t];
@@ -162,7 +162,7 @@ class SpecialEnergyBarJingRanSlot extends SpecialEnergyBarSlot_1.SpecialEnergyBa
             this.wzd = s
         }
     }
-    EuS(i)
+    JmS(i)
     {
         for (let t = 0; t < this.SlotItemList.length; t++)
         {
@@ -186,29 +186,29 @@ class SpecialEnergyBarJingRanSlot extends SpecialEnergyBarSlot_1.SpecialEnergyBa
     }
     i1i(t)
     {
-        if (!(this.SuS <= 0))
+        if (!(this.YmS <= 0))
         {
-            this.SuS = this.SuS - t;
-            var i = MathUtils_1.MathUtils.Clamp(this.SuS / this.vuS, 0, 1);
+            this.YmS = this.YmS - t;
+            var i = MathUtils_1.MathUtils.Clamp(this.YmS / this.QmS, 0, 1);
             for (let t = 0; t < this.SlotItemList.length; t++) this.SlotItemList[t].SetConsumeEffectAlpha(i)
         }
     }
     D_e(t)
     {
-        if (!(this.yuS <= 0))
+        if (!(this.XmS <= 0))
         {
-            this.yuS = this.yuS - t;
-            var i = MathUtils_1.MathUtils.Clamp(this.yuS / this.W1e, 0, 1);
+            this.XmS = this.XmS - t;
+            var i = MathUtils_1.MathUtils.Clamp(this.XmS / this.W1e, 0, 1);
             for (let t = 0; t < this.SlotItemList.length; t++) this.SlotItemList[t].SetFullEffectAlpha(i)
         }
     }
-    MuS(t)
+    zmS(t)
     {
-        this.puS && (this.eXe = this.eXe + t; this.eXe >= this.W1e + .15) && (this.puS = !1)
+        this.KmS && (this.eXe = this.eXe + t; this.eXe >= this.W1e + .15) && (this.KmS = !1)
     }
     IsPlayingConsumeAnim()
     {
-        return 0 < this.yuS || 0 < this.SuS || this.puS
+        return 0 < this.XmS || 0 < this.YmS || this.KmS
     }
     GetKeyEnable()
     {

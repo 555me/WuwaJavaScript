@@ -13,12 +13,12 @@ class CreateQuestTool
 {
     constructor(e, t, s, i, r, o, n)
     {
-        this.WgS = e;
-        this.KgS = t;
-        this.QgS = s;
-        this.YgS = i;
-        this.zgS = r;
-        this.JgS = o;
+        this.AvS = e;
+        this.UvS = t;
+        this.xvS = s;
+        this.kvS = i;
+        this.GvS = r;
+        this.OvS = o;
         this.eXn = n;
         this.Definition = {
             Name: "create_quest",
@@ -81,7 +81,7 @@ class CreateQuestTool
     }
     Execute(s, e)
     {
-        const i = this.YgS(s.Key);
+        const i = this.kvS(s.Key);
         if (!i) return {
             Success: !1,
             Error:
@@ -98,9 +98,9 @@ class CreateQuestTool
         if (n.Error) return n.Error;
         const u = (0, AiToolUtils_1.parseOptionalNumber)(s.ChapterId, "ChapterId");
         if (u.Error) return u.Error;
-        var t = this.YgS(s.QuestListPath);
-        if (void 0 === t) return e = this.zgS(e);
-        this.JgS("create_quest", "QuestListPath", e, "任务");
+        var t = this.kvS(s.QuestListPath);
+        if (void 0 === t) return e = this.GvS(e);
+        this.OvS("create_quest", "QuestListPath", e, "任务");
         const a = t;
         c = QuestManager_1.QuestIdGenerator.Instance.GenOne();
         e = {
@@ -120,11 +120,11 @@ class CreateQuestTool
             }, () =>
             {
                 var e = Quest_1.questScheme.CreateDefault();
-                t = (e.Id = c; e.Key = i; e.Type = r.Value ?? IQuest_1.defaultQuestType; e.RegionId = o.Value ?? 100, void 0 !== n.Value && (e.DungeonId = n.Value), void 0 !== u.Value && (e.ChapterId = u.Value); this.YgS(s.EdTidName));
-                t = (void 0 !== t && (e.EdTidName = t); this.YgS(s.EdTidDesc));
+                t = (e.Id = c; e.Key = i; e.Type = r.Value ?? IQuest_1.defaultQuestType; e.RegionId = o.Value ?? 100, void 0 !== n.Value && (e.DungeonId = n.Value), void 0 !== u.Value && (e.ChapterId = u.Value); this.kvS(s.EdTidName));
+                t = (void 0 !== t && (e.EdTidName = t); this.kvS(s.EdTidDesc));
                 return void 0 !== t && (e.EdTidDesc = t);
                 h = e;
-                this.WgS.CreateQuest(a, e)
+                this.AvS.CreateQuest(a, e)
             })
         }
         catch (e)
@@ -138,7 +138,7 @@ class CreateQuestTool
                 }
             }
         }
-        t = (0, AiToolUtils_1.validateObjectAfterChange)(d.Uid; this.KgS; this.QgS);
+        t = (0, AiToolUtils_1.validateObjectAfterChange)(d.Uid; this.UvS; this.xvS);
         return {
             Success: !0,
             Data:
@@ -146,8 +146,8 @@ class CreateQuestTool
                 Uid: d.Uid,
                 Id: d.Id,
                 QuestListPath: a,
-                DisplayName: this.KgS.GetDisplayName(d.Uid),
-                FilePath: this.KgS.GetFilePath(d.Uid),
+                DisplayName: this.UvS.GetDisplayName(d.Uid),
+                FilePath: this.UvS.GetFilePath(d.Uid),
                 Validation: t,
                 AppliedDefaults:
                 {

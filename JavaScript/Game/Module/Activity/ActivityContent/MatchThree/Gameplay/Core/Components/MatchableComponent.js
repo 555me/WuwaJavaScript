@@ -13,9 +13,9 @@ class MatchableComponent
     OnCleared(e, t, s, o)
     {
         var a = e.CurrentClearRule;
-        a ? (e.AddScore(a.PieceScore); this.$iM(e, a.PieceEnergy)) : ([a, t] = e.Board.GetPieceGain(t.Type), e.AddScore(t); this.$iM(e, a))
+        a ? (e.AddScore(a.PieceScore); this.QfM(e, a.PieceEnergy)) : ([a, t] = e.Board.GetPieceGain(t.Type), e.AddScore(t); this.QfM(e, a))
     }
-    $iM(e, t)
+    QfM(e, t)
     {
         e.AddCharge(t), 0 < t && e.EmitEnergyTrail(t)
     }

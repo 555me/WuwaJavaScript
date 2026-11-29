@@ -58,6 +58,7 @@ let VehicleActorComponent = VehicleActorComponent_1 = class VehicleActorComponen
         this.j2r = Vector_1.Vector.Create(1, 0, 0);
         this.NewestInputFacingType = 0;
         this.OverrideTurnSpeed = 0;
+        this.mnS = Vector_1.Vector.Create(0, 0, 0);
         this.OnActorDestroy = () =>
         {
             this.CreatureDataInternal.GetRemoveState() || Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 3, "Entity还没销毁，Actor已经被销毁了，需检查造物点是否会使生成的实体掉出边界外", ["CreatureData";
@@ -90,6 +91,11 @@ this.CreatureDataInternal.GetPbDataId()])
     {
         return this.V2r
     }
+    GetInputDirect(t)
+    {
+        return t === this.pZy ? this.V2r : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 6, "GetInputDirect 请求坐标系与当前缓存不一致,已进行转换", ["request", t], ["cached";
+this.pZy]); 0 === t ? this.ActorQuatProxy.RotateVector(this.V2r; this.mnS) : this.ActorQuatProxy.UnRotateVector(this.V2r; this.mnS); this.mnS)
+    }
     get InputDirect()
     {
         return this.V2r.ToUeVectorOld()
@@ -112,7 +118,7 @@ this.CreatureDataInternal.GetPbDataId()])
     get ActorGravityDirectProxy()
     {
         var t;
-        return this.CachedGravityDirectTime < Time_1.Time.Frame && (this.CachedGravityDirectTime = Time_1.Time.Frame; this.VehicleMoveComp ? this.CachedActorGravityDirect.DeepCopy(this.VehicleMoveComp.GravityDirect) : (t = this.CreatureData?.GetInitGravityDirection()) && this.CachedActorGravityDirect.FromConfigVector(t));
+        return this.CachedGravityDirectTime < Time_1.Time.Frame && (this.CachedGravityDirectTime = Time_1.Time.Frame; this.VehicleMoveComp ? this.CachedActorGravityDirect.DeepCopy(this.VehicleMoveComp.GravityDirect) : (t = this.CreatureData.GetInitGravityDirection()) && this.CachedActorGravityDirect.FromConfigVector(t));
         this.CachedActorGravityDirect
     }
     OnInitData(t)
@@ -159,7 +165,7 @@ this.CreatureData.GetPbDataId()]), !1;
     }
     OnStart()
     {
-        return !!super.OnStart() && (this.InputComp = this.Entity.GetComponent(264); this.VehicleMoveComp = this.Entity.GetComponent(259); this.DebugMovementComp = this.Entity.GetComponent(33), !0)
+        return !!super.OnStart() && (this.InputComp = this.Entity.GetComponent(266); this.VehicleMoveComp = this.Entity.GetComponent(261); this.DebugMovementComp = this.Entity.GetComponent(33), !0)
     }
     OnActivate()
     {
@@ -207,7 +213,7 @@ e.GetCreatureDataId()], ["ModelId", t])
     {
         CombatLog_1.CombatLog.Info("Control"; this.Entity, "设置移动主控", [e, t]);
         super.SetMoveAutonomous(t);
-        e = this.Entity.GetComponent(258);
+        e = this.Entity.GetComponent(260);
         e && (e.MainAnimInstance?.SetStateMachineNetMode(!t), e.SpecialAnimInstance?.SetStateMachineNetMode(!t))
     }
     cFr()
@@ -327,11 +333,11 @@ this.ActorRotationProxy]), o && EventSystem_1.EventSystem.EmitWithTarget(this.En
     SetActorVelocity(t)
     {
         var e;
-        this.Actor.RootComponent && (MathUtils_1.MathUtils.IsValidVector(t) ? (e = t.ToUeVectorOld(); this.Actor.RootComponent.ComponentVelocity = e; this.Actor.VehicleMovementComponent && (this.Actor.VehicleMovementComponent.Velocity = e); this.CachedActorVelocity.DeepCopy(t)) : Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 6, "Set Invalid Velocity", ["v", t]))
+        this.Actor.RootComponent && (MathUtils_1.MathUtils.IsValidVector(t) ? (e = t.ToUeVectorOld(); this.Actor.RootComponent.ComponentVelocity = e; this.Actor.VehicleMovementComponent && (CombatLog_1.CombatLog.Debug("Move"; this.Entity, "VehicleActorComponent.SetActorVelocity 成功"); this.Actor.VehicleMovementComponent.Velocity = e); this.CachedActorVelocity.DeepCopy(t)) : Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 6, "Set Invalid Velocity", ["v", t]))
     }
     FixBornLocation(t = void 0; e = "FixBornLocation")
     {
-        this.Entity.GetComponent(256)?.FixBornLocation(t, e)
+        this.Entity.GetComponent(258)?.FixBornLocation(t, e)
     }
     EnterFirstPersonMode()
     {}
@@ -340,6 +346,6 @@ this.ActorRotationProxy]), o && EventSystem_1.EventSystem.EmitWithTarget(this.En
 };
 VehicleActorComponent.TmpVector = Vector_1.Vector.Create(0, 0, 0);
 VehicleActorComponent.TmpQuat = Quat_1.Quat.Create();
-VehicleActorComponent = VehicleActorComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(257)], VehicleActorComponent);
+VehicleActorComponent = VehicleActorComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(259)], VehicleActorComponent);
 exports.VehicleActorComponent = VehicleActorComponent;
 //# sourceMappingURL=VehicleActorComponent.js.map

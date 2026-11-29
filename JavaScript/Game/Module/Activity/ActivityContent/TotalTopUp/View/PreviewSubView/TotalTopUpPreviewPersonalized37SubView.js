@@ -16,44 +16,44 @@ class TotalTopUpPreviewPersonalized37SubView extends TotalTopUpPreviewSubViewBas
     constructor()
     {
         super(...arguments);
-        this.UuM = void 0;
+        this.kTM = void 0;
         this.kqg = [];
-        this.BuM = () =>
+        this.GTM = () =>
         {
-            this.xuM(0)
+            this.OTM(0)
         };
-        this.kuM = () =>
+        this.qTM = () =>
         {
-            this.xuM(1)
+            this.OTM(1)
         };
-        this.GuM = () =>
+        this.FTM = () =>
         {
-            this.xuM(2)
+            this.OTM(2)
         }
     }
     OnRegisterComponent()
     {
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIButtonComponent], [2, UE.UIButtonComponent], [3, UE.UIButtonComponent]];
         this.BtnBindInfo = [[1;
-this.BuM], [2;
-this.kuM], [3;
-this.GuM]]
+this.GTM], [2;
+this.qTM], [3;
+this.FTM]]
     }
-    async OuM(e)
+    async NTM(e)
     {
         if (e?.RewardData)
         {
             this.kqg = [...e.RewardData.ItemIdList];
             for (let e = 0; e < MAGNIFIER_NODES.length; e++) this.SetButtonUiActive(MAGNIFIER_NODES[e], e < this.kqg.length);
             var i = this.GetItem(0)?.GetOwner();
-            i && (this.UuM = new TotalTopUpRecharge37InfoItem_1.TotalTopUpRecharge37InfoItem, await this.UuM.CreateThenShowByActorAsync(i); this.UuM.SetScore(e.RewardData.Score); this.UuM.SetHelpVisible(!1))
+            i && (this.kTM = new TotalTopUpRecharge37InfoItem_1.TotalTopUpRecharge37InfoItem, await this.kTM.CreateThenShowByActorAsync(i); this.kTM.SetScore(e.RewardData.Score); this.kTM.SetHelpVisible(!1))
         }
     }
     ShowPreview(e)
     {
-        this.OuM(e)
+        this.NTM(e)
     }
-    xuM(e)
+    OTM(e)
     {
         if (!(e >= this.kqg.length))
         {

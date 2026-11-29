@@ -54,7 +54,7 @@ let CharacterLevelShootComponent = CharacterLevelShootComponent_1 = class Charac
     OnInitData()
     {
         return this.Hte = this.Entity.GetComponent(3);
-        this.Lie = this.Entity.GetComponent(227);
+        this.Lie = this.Entity.GetComponent(229);
         this._9r = new Array;
         this.u9r = Vector_1.Vector.Create();
         this.c9r = Vector_1.Vector.Create();

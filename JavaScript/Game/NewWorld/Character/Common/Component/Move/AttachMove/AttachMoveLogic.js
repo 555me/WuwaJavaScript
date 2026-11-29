@@ -46,7 +46,7 @@ class AttachMoveLogic
     PrepareAttachMove(t, e, i)
     {
         this.Params = new AttachMoveDefine_1.AttachMoveParams(e);
-        this.TagComp = t.GetComponent(227);
+        this.TagComp = t.GetComponent(229);
         this.ExitCallback = i;
         this.InState = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 43, "[AttachMove] PrepareAttachMove", ["PbDataId";
 t.GetComponent(3)?.CreatureData.GetPbDataId()])

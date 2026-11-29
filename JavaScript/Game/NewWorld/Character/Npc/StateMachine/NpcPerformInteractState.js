@@ -29,7 +29,7 @@ class NpcPerformInteractState extends NpcPerformBaseState_1.NpcPerformBaseState
     }
     CanChangeFrom(e)
     {
-        var t = this.Owner.Entity.GetComponent(209);
+        var t = this.Owner.Entity.GetComponent(211);
         return this.Ptr && 1 === e && !t.IsInPlot
     }
     OnCreate(e)

@@ -13,7 +13,7 @@ class FlowActionChangeInteractOptionText extends FlowActionBase_1.FlowActionBase
     {
         var e;
         t = ModelManager_1.ModelManager.InteractionModel.CurrentInteractEntityId;
-        t && (t = EntitySystem_1.EntitySystem.Get(t)) && (t = t.GetComponent(219)) && (t = t.GetInteractController()) && (t = t.CurrentInteractOption) && (e = this.ActionInfo.Params; t.TidContent = e.TidContent)
+        t && (t = EntitySystem_1.EntitySystem.Get(t)) && (t = t.GetComponent(221)) && (t = t.GetInteractController()) && (t = t.CurrentInteractOption) && (e = this.ActionInfo.Params; t.TidContent = e.TidContent)
     }
 }
 exports.FlowActionChangeInteractOptionText = FlowActionChangeInteractOptionText;

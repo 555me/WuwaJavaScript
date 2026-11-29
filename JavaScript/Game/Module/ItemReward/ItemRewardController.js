@@ -44,11 +44,11 @@ class ItemRewardController extends UiControllerBase_1.UiControllerBase
     }
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(18089; this.mMa)
+        Net_1.Net.Register(19875; this.mMa)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(18089)
+        Net_1.Net.UnRegister(19875)
     }
     static OnAddEvents()
     {

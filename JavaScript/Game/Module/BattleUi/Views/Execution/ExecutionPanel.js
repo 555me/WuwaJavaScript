@@ -12,13 +12,13 @@ TimerSystem_1 = require("../../../../../Core/Timer/TimerSystem");
 EventDefine_1 = require("../../../../Common/Event/EventDefine");
 EventSystem_1 = require("../../../../Common/Event/EventSystem");
 ModelManager_1 = require("../../../../Manager/ModelManager");
-UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase");
 InputDistributeController_1 = require("../../../../Ui/InputDistribute/InputDistributeController");
 InputMappingsDefine_1 = require("../../../../Ui/InputDistribute/InputMappingsDefine");
 ExecutionItem_1 = require("./ExecutionItem");
+ExecutionPanelBase_1 = require("./ExecutionPanelBase");
 CLOSE_ANIM_TIME = 300;
 childType = 17;
-class ExecutionPanel extends UiPanelBase_1.UiPanelBase
+class ExecutionPanel extends ExecutionPanelBase_1.ExecutionPanelBase
 {
     constructor()
     {
@@ -64,8 +64,8 @@ class ExecutionPanel extends UiPanelBase_1.UiPanelBase
     }
     async Initialize(t)
     {
-        await this.CreateByResourceIdAsync("UiItem_FightSkillDeath", t, !0);
-        this.sDe?.Valid && this.mat && this.Show()
+        await this.CreateByResourceIdAsync("UiItem_FightSkillDeath", t);
+        this.IsDestroyOrDestroying || this.sDe?.Valid && this.mat && this.Show()
     }
     OnRegisterComponent()
     {

@@ -31,7 +31,7 @@ class InputBehaviorAction
                 this.Kpl(t, e);
                 break;
             case 1:
-                this.SxS(t, e);
+                this.n4S(t, e);
                 break;
             case 2:
                 this.QKg(t, e)
@@ -42,9 +42,9 @@ class InputBehaviorAction
         var i = EntitySystem_1.EntitySystem.GetComponent(e.Entity.Id, 45);
         i?.Valid && i.PlaySkillMontageWithEndAbility(e.Skill, t.MontageIndex, t.StartSection, t.StartTime)
     }
-    static SxS(e, t)
+    static n4S(e, t)
     {
-        var i = EntitySystem_1.EntitySystem.GetComponent(t.Entity.Id, 227);
+        var i = EntitySystem_1.EntitySystem.GetComponent(t.Entity.Id, 229);
         a = e.Tags.GameplayTags;
         if (i?.Valid)
             for (let t = 0; t < a.Num(); t++)

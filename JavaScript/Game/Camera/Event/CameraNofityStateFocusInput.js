@@ -4,10 +4,11 @@ Object.defineProperty(exports, "__esModule",
     value: !0
 });
 const Vector_1 = require("../../../Core/Utils/Math/Vector");
+TsAnimNotifyStateBase_1 = require("../../AnimNotifyState/TsAnimNotifyStateBase");
 TsBaseCharacter_1 = require("../../Character/TsBaseCharacter");
 ModelManager_1 = require("../../Manager/ModelManager");
+CharacterUnifiedStateTypes_1 = require("../../NewWorld/Character/Common/Component/Abilities/CharacterUnifiedStateTypes");
 BaseLockOnComponent_1 = require("../../NewWorld/Character/Common/Component/LockOn/BaseLockOnComponent");
-TsAnimNotifyStateBase_1 = require("../../AnimNotifyState/TsAnimNotifyStateBase");
 ActorUtils_1 = require("../../Utils/ActorUtils");
 CameraUtility_1 = require("../CameraUtility");
 class CameraNofityStateFocusInput extends TsAnimNotifyStateBase_1.default
@@ -19,12 +20,15 @@ class CameraNofityStateFocusInput extends TsAnimNotifyStateBase_1.default
         this.MaxDistance = 1e3;
         this.LockOnPart = "";
         this.生效客户端类型 = 1;
-        this.LockOnMap = new Map
+        this.EnterLockDirection = !1;
+        this.LockOnMap = new Map;
+        this.OldLockStateMap = new Map
     }
     Constructor()
     {
         super.Constructor();
-        this.LockOnMap = new Map
+        this.LockOnMap = new Map;
+        this.OldLockStateMap = new Map
     }
     K2_NotifyBegin(e, t, r)
     {
@@ -44,7 +48,7 @@ class CameraNofityStateFocusInput extends TsAnimNotifyStateBase_1.default
                     i = Vector_1.Vector.Dist(i, o);
                     if (i < this.MinDistance || i > this.MaxDistance) return !1;
                     o = s?.Entity?.GetComponent(36);
-                    o && ((i = new BaseLockOnComponent_1.LockOnInfo).EntityHandle = a; i.SocketName = "None" === this.LockOnPart ? "" : this.LockOnPart; this.LockOnMap.set(e.EntityId, i), o.ForceLookAt(i, !0))
+                    o && ((i = new BaseLockOnComponent_1.LockOnInfo).EntityHandle = a; i.SocketName = "None" === this.LockOnPart ? "" : this.LockOnPart; this.LockOnMap.set(e.EntityId, i), o.ForceLookAt(i, !0); this.EnterLockDirection) && (a = s.Entity?.GetComponent(194); this.OldLockStateMap.set(e.EntityId, a?.DirectionState === CharacterUnifiedStateTypes_1.ECharDirectionState.LockDirection), o.EnterLockDirection())
                 }
             }
         }
@@ -54,7 +58,7 @@ class CameraNofityStateFocusInput extends TsAnimNotifyStateBase_1.default
     {
         var r, a;
         e = e?.GetOwner();
-        return e instanceof TsBaseCharacter_1.default && !(!(r = this.LockOnMap.get(e.EntityId)) || !e?.IsValid() || !(a = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity) || ((a = a.Entity?.GetComponent(36)) && a.ForceLookAt(r, !1); this.LockOnMap.delete(e.EntityId), 0))
+        return e instanceof TsBaseCharacter_1.default && !(!(a = this.LockOnMap.get(e.EntityId)) || !e?.IsValid() || !(r = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity) || ((r = r.Entity?.GetComponent(36)) && (r.ForceLookAt(a, !1); a = this.OldLockStateMap.get(e.EntityId) ?? !1; this.EnterLockDirection) && !a && r.ExitLockDirection(); this.OldLockStateMap.delete(e.EntityId); this.LockOnMap.delete(e.EntityId), 0))
     }
     GetNotifyName()
     {

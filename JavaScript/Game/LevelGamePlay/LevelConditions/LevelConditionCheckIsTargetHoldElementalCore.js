@@ -12,13 +12,13 @@ class LevelConditionCheckIsTargetHoldElementalBox extends LevelGeneralBase_1.Lev
     CheckNew(e, l, a)
     {
         if (!e) return !1;
-        l = this.aGS(e, l, a);
+        l = this.oHS(e, l, a);
         let r = void 0 !== l;
         return r && (void 0 !== e.TargetElementalType && l.ElementalType !== e.TargetElementalType || void 0 !== e.ElementalBoxId && l.ElementalBoxId !== e.ElementalBoxId) && (r = !1), e.IsHolding ? r : !r
     }
-    aGS(e, l, a)
+    oHS(e, l, a)
     {
-        return "Player" === e.Target.Type ? ModelManager_1.ModelManager.ElementalCasketModel.PlayerElementalCoreData : (e = LevelGamePlayUtils_1.LevelGamePlayUtils.GetEntityHandleByCheckTargetEntityConfig(e.Target, l, a)?.Entity)?.Valid ? e.GetComponent(391)?.GetElementalCoreData() : void 0
+        return "Player" === e.Target.Type ? ModelManager_1.ModelManager.ElementalCasketModel.PlayerElementalCoreData : (e = LevelGamePlayUtils_1.LevelGamePlayUtils.GetEntityHandleByCheckTargetEntityConfig(e.Target, l, a)?.Entity)?.Valid ? e.GetComponent(394)?.GetElementalCoreData() : void 0
     }
 }
 exports.LevelConditionCheckIsTargetHoldElementalBox = LevelConditionCheckIsTargetHoldElementalBox;

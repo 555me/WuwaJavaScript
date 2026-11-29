@@ -30,16 +30,17 @@ let PawnPerceptionComponent = class PawnPerceptionComponent extends EntityCompon
         super(...arguments);
         this.Can = void 0;
         this.vhn = !1;
-        this.yRM = !1;
+        this.h3M = !1;
         this.Mhn = !1;
         this.Ehn = !1;
         this.NearbyEnable = !1;
         this.Shn = !1;
+        this.YbS = void 0;
         this.yhn = void 0;
         this.rzr = void 0;
         this.ConfigId = -0;
         this.Ihn = void 0;
-        this.SRM = void 0;
+        this.l3M = void 0;
         this.j3f = new Map;
         this.iOu = new Map;
         this.rOu = new Set;
@@ -51,8 +52,9 @@ let PawnPerceptionComponent = class PawnPerceptionComponent extends EntityCompon
         };
         this.Rhn = t =>
         {
+            var i = this.NearbyEnable;
             this.NearbyEnable = t;
-            this.Shn = !1
+            this.Shn = !1, !i && t && this.zbS()
         }
     }
     get IsInInteractRange()
@@ -61,7 +63,7 @@ let PawnPerceptionComponent = class PawnPerceptionComponent extends EntityCompon
     }
     get IsInInteractForbiddenRange()
     {
-        return this.yRM
+        return this.h3M
     }
     get InAnyOptionWithOffsetRange()
     {
@@ -92,16 +94,16 @@ this.Entity.Id]);
     }
     SetInteractForbiddenRange(t; i = 0; e = void 0)
     {
-        this.SRM ? this.SRM.UpdateDistance(t; 0 === i ? t : i) : this.SRM = this.rzr.CreatePerceptionEvent(t; this.Entity?.GameBudgetManagedToken, () =>
+        this.l3M ? this.l3M.UpdateDistance(t; 0 === i ? t : i) : this.l3M = this.rzr.CreatePerceptionEvent(t; this.Entity?.GameBudgetManagedToken, () =>
         {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 119, "进入禁止交互范围", ["EntityId";
 this.Entity.Id]);
-            this.yRM = !0
+            this.h3M = !0
         }, () =>
         {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 119, "离开禁止交互范围", ["EntityId";
 this.Entity.Id]);
-            this.yRM = !1
+            this.h3M = !1
         }, void 0, void 0, i, e)
     }
     SetInteractRangeWithTags(t, i; e = 0; n = void 0; s = void 0; h = void 0)
@@ -184,7 +186,7 @@ t.GetPbDataId()]), !1)
     {
         var t, i;
         e = this.Entity.GetComponent(179);
-        return e && (t = e.ShowRange; i = e.HideRange; this.NearbyEnable = e.EnableTracking; this.Shn = !1; this.rzr.CreatePerceptionEvent(t; this.Entity?.GameBudgetManagedToken, () =>
+        return e && (t = e.ShowRange; i = e.HideRange; this.NearbyEnable = e.EnableTracking; this.Shn = !1; this.YbS = this.rzr.CreatePerceptionEvent(t; this.Entity?.GameBudgetManagedToken, () =>
         {
             this.Shn = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnEnterNearbyTrackRange; this.Entity)
         }, () =>
@@ -196,11 +198,17 @@ t.GetPbDataId()]), !1)
     {
         return this.Shn && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RemoveNearbyTrack; this.Entity), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.LeaveLogicRange; this.vzr), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnUpdateNearbyEnable; this.Rhn);
         this.Ihn = void 0;
-        this.SRM = void 0;
+        this.l3M = void 0;
         this.Thn = void 0;
         this.Lhn = void 0;
+        this.YbS = void 0;
         this.j3f.clear();
         this.yhn.Empty(), !0
+    }
+    zbS()
+    {
+        var t;
+        this.Entity.GetComponent(179)?.EnableConditionalPerception && (t = this.Entity.GameBudgetManagedToken) && this.YbS && (this.YbS.Unregister(); this.YbS.Register(t))
     }
     GetDebugString()
     {

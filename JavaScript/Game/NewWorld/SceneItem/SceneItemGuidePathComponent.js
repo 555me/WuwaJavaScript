@@ -135,7 +135,7 @@ let SceneItemGuidePathComponent = SceneItemGuidePathComponent_1 = class SceneIte
     OnActivate()
     {
         this.Hte = this.Entity.GetComponent(1);
-        this.Lie = this.Entity.GetComponent(218);
+        this.Lie = this.Entity.GetComponent(220);
         this.sxr = this.Disable("[SceneItemGuidePathComponent.OnActivate] 默认Disable"), Info_1.Info.EnableForceTick || (this.tfn = this.Hte.Owner.GetComponentByClass(UE.KuroSceneItemGuidePathComponent.StaticClass()); this.tfn?.IsValid() || (this.tfn = this.Hte.Owner.AddComponentByClass(UE.KuroSceneItemGuidePathComponent.StaticClass(), !1, new UE.Transform, !1)); this.tfn.SetComponentTickEnabled(!1));
         this.pfn();
         var t = this.Entity.GetComponent(0)?.GetPbDataId() ?? 0;
@@ -184,9 +184,9 @@ this.Lo.SplineEntityId])
     dfn(e = !1; i = void 0)
     {
         var t = Protocol_1.Aki.Protocol.Ems.create();
-        t.F4n = MathUtils_1.MathUtils.NumberToLong(this.Hte.CreatureData.GetCreatureDataId()), Net_1.Net.Call(22989, t; t =>
+        t.F4n = MathUtils_1.MathUtils.NumberToLong(this.Hte.CreatureData.GetCreatureDataId()), Net_1.Net.Call(19183, t; t =>
         {
-            t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 18085);
+            t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 19619);
             this.ofn = t.ZLs, Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 32, "response", ["entityID", t.F4n], ["resetTime", t.ZLs]), e && this.tfn?.IsValid() && this.H51() && this.tfn.StartTick(this.sfn; this.afn; this.hfn, colorString; this.rfn / 1e3; this.ofn / 1e3), void 0 !== i && i()
         })
     }

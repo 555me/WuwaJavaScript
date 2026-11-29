@@ -23,11 +23,11 @@ class DangoBrawlOutGameData
         this.uPd = new Map;
         this.h3v = !1;
         this.ar = void 0;
-        this.a8S = [];
+        this.utM = [];
         this.q6c = new Map;
         this.rwg = 0;
         this.fOp = new Set;
-        this.d7M = 0
+        this.a1E = 0
     }
     PhraseEx(e, t)
     {
@@ -36,7 +36,7 @@ class DangoBrawlOutGameData
         this.UpdateRoleDataList(t.vgp);
         this.UpdateItemDataList(t.Auv);
         this.UpdateLevelDataList(t.M3c);
-        this.UpdateShopCoinCost(t.idS);
+        this.UpdateShopCoinCost(t.HfS);
         this.UpdateSaveData(t.Uuv);
         this.COp(t.pfg)
     }
@@ -154,7 +154,7 @@ this.GetTaskTotalNum(e)]
     UpdateRoleDataList(e; t = !1)
     {
         var r = [];
-        for (const a of e) this.rha.includes(a) || (t && this.a8S.push(a); this.rha.push(a), r.push(a));
+        for (const a of e) this.rha.includes(a) || (t && this.utM.push(a); this.rha.push(a), r.push(a));
         return r
     }
     GetOppositePlayerRoleId(e)
@@ -175,8 +175,8 @@ this.GetTaskTotalNum(e)]
     DequeueUnlockNotifyRole()
     {
         var e;
-        if (0 !== this.a8S.length) return e = this.a8S[0];
-        this.a8S.splice(0, 1), e
+        if (0 !== this.utM.length) return e = this.utM[0];
+        this.utM.splice(0, 1), e
     }
     IsRoleUnlocked(e)
     {
@@ -266,16 +266,16 @@ this.GetTaskTotalNum(e)]
     }
     GetShopCoinCost()
     {
-        return this.d7M
+        return this.a1E
     }
     UpdateShopCoinCost(e)
     {
-        this.d7M = e
+        this.a1E = e
     }
     IsAllShopGoodsSoldOut()
     {
         var e = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetActivityConfigById(this.LOe);
-        return void 0 !== e && !((e = e.LimitCoinMax) <= 0) && this.d7M >= e
+        return void 0 !== e && !((e = e.LimitCoinMax) <= 0) && this.a1E >= e
     }
 }
 exports.DangoBrawlOutGameData = DangoBrawlOutGameData;

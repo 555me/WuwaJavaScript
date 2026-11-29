@@ -163,7 +163,7 @@ this.ActionGuid])
         if ("ChangeAnimalEmotionBubble" === e.Type && e.AnimalEntityIds)
             for (const o of e.AnimalEntityIds)
             {
-                var l = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(o)?.Entity?.GetComponent(355);
+                var l = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(o)?.Entity?.GetComponent(357);
                 l && l.UpdateAnimalEmotionPair(e.MontagePath, e.EmotionName)
             }
         t?.()
@@ -213,7 +213,7 @@ this.ActionGuid])
     {
         var t = Global_1.Global.BaseCharacter?.CharacterActorComponent;
         if (!t) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 80, "LevelEventExecClientBattleAction释放摩托车技能失败, 玩家角色未找到CharacterActorComponent"), !1;
-        t = t.Entity.GetComponent(252);
+        t = t.Entity.GetComponent(254);
         if (!t || !t.VehicleEntity?.Valid) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 80, "LevelEventExecClientBattleAction释放摩托车技能失败, 未找到载具实体"), !1;
         if ("Motorcycle" !== t.VehicleType) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 73, `LevelEventExecClientBattleAction释放摩托车技能失败, EVehicleType${t.VehicleType}不是Motorcycle`), !1;
         var n = t.VehicleEntity.GetComponent(45);

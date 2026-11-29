@@ -152,11 +152,11 @@ class TowerDefenseController extends ActivityControllerBase_1.ActivityController
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(20433; this.tZs), Net_1.Net.Register(18881; this.iZs), Net_1.Net.Register(19510; this.rZs), Net_1.Net.Register(21135; this.ECa), Net_1.Net.Register(29765; this.Zra), Net_1.Net.Register(18859; this.tQa), Net_1.Net.Register(29503; this.iQa)
+        Net_1.Net.Register(22074; this.tZs), Net_1.Net.Register(27362; this.iZs), Net_1.Net.Register(29007; this.rZs), Net_1.Net.Register(20624; this.ECa), Net_1.Net.Register(25133; this.Zra), Net_1.Net.Register(22951; this.tQa), Net_1.Net.Register(26009; this.iQa)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(20433), Net_1.Net.UnRegister(18881), Net_1.Net.UnRegister(19510), Net_1.Net.UnRegister(21135), Net_1.Net.UnRegister(29765), Net_1.Net.UnRegister(18859), Net_1.Net.UnRegister(29503)
+        Net_1.Net.UnRegister(22074), Net_1.Net.UnRegister(27362), Net_1.Net.UnRegister(29007), Net_1.Net.UnRegister(20624), Net_1.Net.UnRegister(25133), Net_1.Net.UnRegister(22951), Net_1.Net.UnRegister(26009)
     }
     GetActivityLevelUnlockState(e)
     {
@@ -408,7 +408,7 @@ class TowerDefenseController extends ActivityControllerBase_1.ActivityController
         {
             var e = Protocol_1.Aki.Protocol.gzs.create();
             const t = ModelManager_1.ModelManager.TowerDefenseModel;
-            e.BVn = n, Net_1.Net.CallAsync(18725, e).then(e =>
+            e.BVn = n, Net_1.Net.CallAsync(27446, e).then(e =>
             {
                 if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefense", 65, "塔防积分奖励的response", ["response", e], ["rewardIds", n]), e && e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs)
                 {
@@ -425,7 +425,7 @@ class TowerDefenseController extends ActivityControllerBase_1.ActivityController
         {
             var e = Protocol_1.Aki.Protocol.mzs.create();
             const t = ModelManager_1.ModelManager.TowerDefenseModel;
-            e.BVn = n, Net_1.Net.CallAsync(23941, e).then(e =>
+            e.BVn = n, Net_1.Net.CallAsync(21808, e).then(e =>
             {
                 if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefense", 65, "塔防关卡奖励的response", ["response", e], ["instanceIds", n]), e && e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs)
                 {
@@ -439,21 +439,21 @@ class TowerDefenseController extends ActivityControllerBase_1.ActivityController
     static async RequestSelfRankData(e)
     {
         var r = Protocol_1.Aki.Protocol.Nhc.create();
-        e = (r.s5n = e, await Net_1.Net.CallAsync(15513, r));
+        e = (r.s5n = e, await Net_1.Net.CallAsync(17579, r));
         e && ModelManager_1.ModelManager.TowerDefenseModel.RankData.SetSelfServerData(e.mnc)
     }
     static async RequestRankList(e)
     {
         var r = Protocol_1.Aki.Protocol.nnc.create();
-        e = (r.s5n = e, await Net_1.Net.CallAsync(16075, r));
-        e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrTowerDefenceRankCd ? (ModelManager_1.ModelManager.TowerDefenseModel.RankData.SetSelfServerData(e.mnc), ModelManager_1.ModelManager.TowerDefenseModel.RankData.SetIsOpenAnonymousName(!e.lnc)) : e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29510) : (ModelManager_1.ModelManager.TowerDefenseModel.RankData.SetFriendServerData(e.dnc), ModelManager_1.ModelManager.TowerDefenseModel.RankData.SetSelfServerData(e.mnc), ModelManager_1.ModelManager.TowerDefenseModel.RankData.SetIsOpenAnonymousName(!e.lnc)))
+        e = (r.s5n = e, await Net_1.Net.CallAsync(23544, r));
+        e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrTowerDefenceRankCd ? (ModelManager_1.ModelManager.TowerDefenseModel.RankData.SetSelfServerData(e.mnc), ModelManager_1.ModelManager.TowerDefenseModel.RankData.SetIsOpenAnonymousName(!e.lnc)) : e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 15681) : (ModelManager_1.ModelManager.TowerDefenseModel.RankData.SetFriendServerData(e.dnc), ModelManager_1.ModelManager.TowerDefenseModel.RankData.SetSelfServerData(e.mnc), ModelManager_1.ModelManager.TowerDefenseModel.RankData.SetIsOpenAnonymousName(!e.lnc)))
     }
     static RequestRankShowName(e, r)
     {
         var n = Protocol_1.Aki.Protocol.anc.create();
-        n.lnc = e, Net_1.Net.Call(16285, n; e =>
+        n.lnc = e, Net_1.Net.Call(29068, n; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29510) : r?.())
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 15681) : r?.())
         })
     }
     static HandleSettleViewExit()
@@ -464,9 +464,9 @@ class TowerDefenseController extends ActivityControllerBase_1.ActivityController
     static RequestChallengeQuit()
     {
         var e = Protocol_1.Aki.Protocol.xZv.create();
-        Net_1.Net.CallAsync(27718, e).then(e =>
+        Net_1.Net.CallAsync(17582, e).then(e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16362) : TowerDefenseController.HandleSettleViewExit())
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 26714) : TowerDefenseController.HandleSettleViewExit())
         }, () =>
         {})
     }

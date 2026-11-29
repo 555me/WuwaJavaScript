@@ -31,8 +31,7 @@ var ELauncherStorageGlobalKey, ELauncherStorageDeviceKey;
     e[e.RecentlyLoginUID = 18] = "RecentlyLoginUID";
     e[e.UserFinishedVideoList = 19] = "UserFinishedVideoList";
     e[e.SdkLastTimeLoginRegion = 20] = "SdkLastTimeLoginRegion";
-    e[e.UserFinishedQuests = 21] = "UserFinishedQuests";
-    e[e.VulkanRefreshRevision = 22] = "VulkanRefreshRevision"
+    e[e.UserFinishedQuests = 21] = "UserFinishedQuests"
 }(ELauncherStorageGlobalKey = exports.ELauncherStorageGlobalKey || (exports.ELauncherStorageGlobalKey = {})),
 function (e)
 {

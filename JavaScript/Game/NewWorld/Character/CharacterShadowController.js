@@ -32,12 +32,12 @@ class CharacterShadowController extends ControllerBase_1.ControllerBase
     }
     static OnAddEvents()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SetImageQuality; this.SKo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AddEntity; this.GUe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RemoveEntity; this.zpe), void 0 !== this.g5M && (0, puerts_1.releaseManualReleaseDelegate)(this.f5M);
-        this.g5M = (0, puerts_1.toManualReleaseDelegate)(this.f5M), UE.KuroCharRenderingComponent.BindCharacterShadowConfigChangedCallback(this.g5M)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SetImageQuality; this.SKo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AddEntity; this.GUe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RemoveEntity; this.zpe), void 0 !== this.aaE && (0, puerts_1.releaseManualReleaseDelegate)(this.haE);
+        this.aaE = (0, puerts_1.toManualReleaseDelegate)(this.haE), UE.KuroCharRenderingComponent.BindCharacterShadowConfigChangedCallback(this.aaE)
     }
     static OnRemoveEvents()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SetImageQuality; this.SKo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AddEntity; this.GUe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RemoveEntity; this.zpe), void 0 !== this.g5M && (UE.KuroCharRenderingComponent.UnbindCharacterShadowConfigChangedCallback(), (0, puerts_1.releaseManualReleaseDelegate)(this.f5M); this.g5M = void 0)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SetImageQuality; this.SKo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AddEntity; this.GUe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RemoveEntity; this.zpe), void 0 !== this.aaE && (UE.KuroCharRenderingComponent.UnbindCharacterShadowConfigChangedCallback(), (0, puerts_1.releaseManualReleaseDelegate)(this.haE); this.aaE = void 0)
     }
     static EKo()
     {
@@ -53,7 +53,7 @@ class CharacterShadowController extends ControllerBase_1.ControllerBase
     {
         var e;
         t = new Date;
-        3 <= (t.getTime() - this.Uqn.getTime()) / 1e3 / 60 && (this.Uqn = t; t = UE.Guid.NewGuid(), cpp_1.KuroCharacterShadowLibrary.Set(t), (e = new Protocol_1.Aki.Protocol.CombatMessage.Vfs).s5n = t.ToString(); t = await Net_1.Net.CallAsync(28795, e)) && cpp_1.KuroCharacterShadowLibrary.SetR(t.YLs)
+        3 <= (t.getTime() - this.Uqn.getTime()) / 1e3 / 60 && (this.Uqn = t; t = UE.Guid.NewGuid(), cpp_1.KuroCharacterShadowLibrary.Set(t), (e = new Protocol_1.Aki.Protocol.CombatMessage.Vfs).s5n = t.ToString(); t = await Net_1.Net.CallAsync(20053, e)) && cpp_1.KuroCharacterShadowLibrary.SetR(t.YLs)
     }
     static OnTick(e)
     {
@@ -102,9 +102,9 @@ CharacterShadowController.fya = new Set;
 CharacterShadowController.gya = new Set;
 CharacterShadowController.pya = new Set;
 CharacterShadowController.RKo = !1;
-CharacterShadowController.g5M = void 0;
+CharacterShadowController.aaE = void 0;
 CharacterShadowController.Uqn = void 0;
-CharacterShadowController.f5M = e =>
+CharacterShadowController.haE = e =>
 {
     Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 65, "OnCharacterShadowConfigChanged", ["CVarName", e?.toString()]), _a.EKo()
 };

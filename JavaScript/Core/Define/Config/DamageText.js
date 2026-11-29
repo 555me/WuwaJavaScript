@@ -112,6 +112,10 @@ class DamageText
     {
         return this.iconscale()
     }
+    get TextUiType()
+    {
+        return this.textuitype()
+    }
     __init(t, i)
     {
         return this.z7 = t;
@@ -298,6 +302,11 @@ class DamageText
     {
         var t = this.J7.__offset(this.z7, 52);
         return t ? this.J7.readFloat32(this.z7 + t) : 1
+    }
+    textuitype()
+    {
+        var t = this.J7.__offset(this.z7, 54);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
     }
 }
 exports.DamageText = DamageText;

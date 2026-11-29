@@ -156,15 +156,15 @@ class Game
             e instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Game", 3, "[Game.LeaveLevel] 调用EventSystem.Emit(EEventName.ClearWorld)异常。", e, ["error", e.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Game", 3, "[Game.LeaveLevel] 调用EventSystem.Emit(EEventName.ClearWorld)异常。", ["error", e])
         }
     }
-    static Cve(r, ...e)
+    static Cve(a, ...e)
     {
         try
         {
-            r.Tick(...e)
+            a.Tick(...e)
         }
         catch (e)
         {
-            e instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Game", 20, "Error when execute", e, ["this type", r.constructor.name], ["error", e.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Game", 20, "Error when execute", ["this type", r.constructor.name], ["error", e])
+            e instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Game", 20, "Error when execute", e, ["this type", a.constructor.name], ["error", e.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Game", 20, "Error when execute", ["this type", a.constructor.name], ["error", e])
         }
     }
     static async rve()
@@ -258,7 +258,7 @@ Game.AfterTickPriority1 = e =>
 };
 Game.AfterTick = e =>
 {
-    TickSystem_1.TickSystem.IsPaused || (UeSkeletalTickManageComponent_1.UeSkeletalTickController.AfterTickManagers(e * MathUtils_1.MathUtils.MillisecondToSecond), BulletController_1.BulletController.AfterTick(e), ComponentForceTickController_1.ComponentForceTickController.AfterTick(e)), EffectSystem_1.EffectSystem.AfterTick(e), CombatMessageController_1.CombatMessageController.AfterTick(e), PlotController_1.PlotController.AfterTick(e), GameModeController_1.GameModeController.AfterTick(e)
+    TickSystem_1.TickSystem.IsPaused || (UeSkeletalTickManageComponent_1.UeSkeletalTickController.AfterTickManagers(e * MathUtils_1.MathUtils.MillisecondToSecond), BulletController_1.BulletController.AfterTick(e), ComponentForceTickController_1.ComponentForceTickController.AfterTick(e), UeSkeletalTickManageComponent_1.UeSkeletalTickController.TickAfterMovement(e * MathUtils_1.MathUtils.MillisecondToSecond)), EffectSystem_1.EffectSystem.AfterTick(e), CombatMessageController_1.CombatMessageController.AfterTick(e), PlotController_1.PlotController.AfterTick(e), GameModeController_1.GameModeController.AfterTick(e)
 };
 Game.AfterCameraTick = e =>
 {

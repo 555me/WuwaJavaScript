@@ -1,4 +1,14 @@
 "use strict";
+var __decorate = this && this.__decorate || function (t, i, s, h)
+{
+    var a;
+    e = arguments.length;
+    r = e < 3 ? i : null === h ? h = Object.getOwnPropertyDescriptor(i, s) : h;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) r = Reflect.decorate(t, i, s, h);
+    else
+        for (var o = t.length - 1; 0 <= o; o--)(a = t[o]) && (r = (e < 3 ? a(r) : 3 < e ? a(i, s, r) : a(i, s)) || r);
+    return 3 < e && r && Object.defineProperty(i, s, r), r
+};
 Object.defineProperty(exports, "__esModule",
 {
     value: !0
@@ -8,6 +18,7 @@ const UE = require("ue");
 Log_1 = require("../../Core/Common/Log");
 CommonParamById_1 = require("../../Core/Define/ConfigCommon/CommonParamById");
 Macro_1 = require("../../Core/Preprocessor/Macro");
+GameplayTagUtils_1 = require("../../Core/Utils/GameplayTagUtils");
 MathCommon_1 = require("../../Core/Utils/Math/MathCommon");
 Quat_1 = require("../../Core/Utils/Math/Quat");
 Rotator_1 = require("../../Core/Utils/Math/Rotator");
@@ -22,6 +33,7 @@ CAMERA_DIRECTION_ARROW_SIZE = 2e3;
 INVALID_PITCH_THRESHOLD = 100;
 INVALID_PITCH_TIME = .5;
 vehicleStandbyZone = [-971155539];
+characterStandbyZone = [GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName("角色.Common.功能开关.镜头保持")];
 class CameraRotationZone
 {
     constructor()
@@ -34,6 +46,7 @@ class CameraRotationZone
         this.i1h = void 0;
         this.Whl = void 0;
         this.Qhl = void 0;
+        this.W4M = void 0;
         this.Ogm = void 0;
         this.Ggm = void 0;
         this.Fgm = void 0;
@@ -69,12 +82,12 @@ class CameraRotationZone
     SetCharacter(t)
     {
         this.e1h = t;
-        this.e1h?.Valid && (this.t1h = this.e1h.Entity.GetComponent(71); this.i1h = this.e1h.Entity.GetComponent(3); this.Whl = this.e1h.Entity.GetComponent(68); this.Qhl = this.e1h.Entity.GetComponent(196), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Camera", 58, "CameraRotationZone init Character")
+        this.e1h?.Valid && (this.t1h = this.e1h.Entity.GetComponent(71); this.i1h = this.e1h.Entity.GetComponent(3); this.Whl = this.e1h.Entity.GetComponent(68); this.Qhl = this.e1h.Entity.GetComponent(196); this.W4M = this.e1h.Entity.GetComponent(229), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Camera", 58, "CameraRotationZone init Character")
     }
     SetVehicle(t)
     {
         this.Ogm = t;
-        this.Ogm?.Valid ? (this.Ggm = this.Ogm.Entity.GetComponent(257); this.Fgm = this.Ogm.Entity.GetComponent(265), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 58, "CameraRotationZone init Vehicle")) : (this.Ggm = void 0; this.Fgm = void 0)
+        this.Ogm?.Valid ? (this.Ggm = this.Ogm.Entity.GetComponent(259); this.Fgm = this.Ogm.Entity.GetComponent(267), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 58, "CameraRotationZone init Vehicle")) : (this.Ggm = void 0; this.Fgm = void 0)
     }
     UpdateInputState(t)
     {
@@ -99,8 +112,7 @@ class CameraRotationZone
         this.Sqf = this.Hh.PitchSoftZoneMin;
         this.Mqf = this.Hh.PitchSoftZoneMax;
         this.Eqf = this.Hh.PitchDeadZoneMin;
-        this.Iqf = this.Hh.PitchDeadZoneMax;
-        3 === this.Hh.CameraZoneMode && (this.Sqf += Math.max(0; this.Hh.PlayerRotatorInGravity.Pitch))
+        this.Iqf = this.Hh.PitchDeadZoneMax, 3 !== this.Hh.CameraZoneMode && 5 !== this.Hh.CameraZoneMode || (this.Sqf += Math.max(0; this.Hh.PlayerRotatorInGravity.Pitch))
     }
     Jhl(t, i)
     {
@@ -113,13 +125,13 @@ this.t1h.IsInCameraDrivenAutoFlightMode()], ["rollback", 0 < this.zhl && !this.I
     Zhl(t, i, s, h)
     {
         if (0 === this.Khl && this.bqf()) return i;
-        var e = MathUtils_1.MathUtils.Lerp(this.Hh.PitchZoneSpeedMin; this.Hh.PitchZoneSpeedMax, MathUtils_1.MathUtils.Clamp(Math.abs(s) / this.Mqf, 0, 1));
-        h = h * e;
-        let a = i;
-        return 0 !== this.Khl && 1 !== this.Khl && (a = this.pQl(i, t, h, s), (i = MathUtils_1.MathUtils.WrapAngle(t - a)) >= this.Sqf) && i <= this.Mqf && (this.Khl = 2);
+        var a = MathUtils_1.MathUtils.Lerp(this.Hh.PitchZoneSpeedMin; this.Hh.PitchZoneSpeedMax, MathUtils_1.MathUtils.Clamp(Math.abs(s) / this.Mqf, 0, 1));
+        h = h * a;
+        let e = i;
+        return 0 !== this.Khl && 1 !== this.Khl && (e = this.pQl(i, t, h, s), (i = MathUtils_1.MathUtils.WrapAngle(t - e)) >= this.Sqf) && i <= this.Mqf && (this.Khl = 2);
         this.m6c && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 58, "[PitchZone stage2]", ["State";
-this.Khl], ["actorPitch", t.toFixed(2)], ["targetPitch", a.toFixed(2)], ["speed", e.toFixed(2)], ["deltaPitch", s.toFixed(2)], ["targetDeltaPitch", h.toFixed(2)]);
-        a = 1 === this.Hh.CameraZoneMode || 2 === this.Hh.CameraZoneMode ? this.vQl(2 === this.Khl, t, a; this.Sqf; this.Mqf; this.Eqf; this.Iqf) : this.$1g(2 === this.Khl, t, a; this.Sqf; this.Mqf; this.Eqf; this.Iqf)
+this.Khl], ["actorPitch", t.toFixed(2)], ["targetPitch", e.toFixed(2)], ["speed", a.toFixed(2)], ["deltaPitch", s.toFixed(2)], ["targetDeltaPitch", h.toFixed(2)]);
+        e = 1 === this.Hh.CameraZoneMode || 2 === this.Hh.CameraZoneMode ? this.vQl(2 === this.Khl, t, e; this.Sqf; this.Mqf; this.Eqf; this.Iqf) : this.$1g(2 === this.Khl, t, e; this.Sqf; this.Mqf; this.Eqf; this.Iqf)
     }
     UpdateYawZone(t)
     {
@@ -147,20 +159,20 @@ this.r1h], ["targetYaw", i.toFixed(2)])
         if (0 === this.r1h && this.Lqf()) return CameraUtility_1.CameraUtility.GetYawInGravity(this.Hh.DesiredCamera.ArmRotation);
         var i, s;
         h = this.Hh.PlayerRotatorInGravity.Yaw;
-        e = CameraUtility_1.CameraUtility.GetYawInGravity(this.Hh.DesiredCamera.ArmRotation);
-        a = MathUtils_1.MathUtils.WrapAngle(h - e);
+        a = CameraUtility_1.CameraUtility.GetYawInGravity(this.Hh.DesiredCamera.ArmRotation);
+        e = MathUtils_1.MathUtils.WrapAngle(h - a);
         t = t * this.Ngm();
-        let r = e;
-        return 2 === this.r1h ? r = this.u1h(e, t) : 3 === this.r1h ? (r = this.c1h(e, t, a, r); i = this.m1h() ? this.Cqf : this.pqf; s = MathUtils_1.MathUtils.WrapAngle(h - r), (a < 0 && i < s || 0 < a && s < i) && (this.r1h = 2)) : 4 !== this.r1h && 5 !== this.r1h || (r = this.d1h(e, h, t, a), (s = MathUtils_1.MathUtils.WrapAngle(h - r)) >= this.Cqf && s <= this.pqf && (this.r1h = 2));
+        let r = a;
+        return 2 === this.r1h ? r = this.u1h(a, t) : 3 === this.r1h ? (r = this.c1h(a, t, e, r); i = this.m1h() ? this.Cqf : this.pqf; s = MathUtils_1.MathUtils.WrapAngle(h - r), (e < 0 && i < s || 0 < e && s < i) && (this.r1h = 2)) : 4 !== this.r1h && 5 !== this.r1h || (r = this.d1h(a, h, t, e), (s = MathUtils_1.MathUtils.WrapAngle(h - r)) >= this.Cqf && s <= this.pqf && (this.r1h = 2));
         this.m6c && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 58, "[YawZone stage2]", ["State";
-this.r1h], ["actorYaw", h.toFixed(2)], ["targetYaw", r.toFixed(2)], ["deltaYaw", a.toFixed(2)]);
+this.r1h], ["actorYaw", h.toFixed(2)], ["targetYaw", r.toFixed(2)], ["deltaYaw", e.toFixed(2)]);
         r = this.vQl(2 === this.r1h || 5 === this.r1h, h, r; this.Cqf; this.pqf; this.vqf; this.yqf);
         this.m6c && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 58, "[YawZone stage3]", ["State";
 this.r1h], ["targetYaw", r.toFixed(2)]), r
     }
     u1h(t, i)
     {
-        return 3 === this.Hh.CameraZoneMode && this.oQ_() && !MathUtils_1.MathUtils.IsNearlyZero(this.glm.Y, MathUtils_1.MathUtils.KindaSmallNumber) ? this.m1h() ? MathUtils_1.MathUtils.WrapAngle(t + i * this.Hh.YawSoftZoneSpeedRatio) : MathUtils_1.MathUtils.WrapAngle(t - i * this.Hh.YawSoftZoneSpeedRatio) : MathUtils_1.MathUtils.WrapAngle(t + (this.oQ_() ? this.m1h() ? i : -i : 0))
+        return 3 !== this.Hh.CameraZoneMode && 5 !== this.Hh.CameraZoneMode || !this.oQ_() || MathUtils_1.MathUtils.IsNearlyZero(this.glm.Y, MathUtils_1.MathUtils.KindaSmallNumber) ? MathUtils_1.MathUtils.WrapAngle(t + (this.oQ_() ? this.m1h() ? i : -i : 0)) : this.m1h() ? MathUtils_1.MathUtils.WrapAngle(t + i * this.Hh.YawSoftZoneSpeedRatio) : MathUtils_1.MathUtils.WrapAngle(t - i * this.Hh.YawSoftZoneSpeedRatio)
     }
     c1h(t, i, s, h)
     {
@@ -170,34 +182,34 @@ this.r1h], ["targetYaw", r.toFixed(2)]), r
     {
         if (h < 0)
         {
-            const e = MathUtils_1.MathUtils.WrapAngle(t - s * this.Hh.YawTransToForwardSpeedRatio);
-            a = MathUtils_1.MathUtils.WrapAngle(i - e);
-            return 0 < a ? i : e
+            const a = MathUtils_1.MathUtils.WrapAngle(t - s * this.Hh.YawTransToForwardSpeedRatio);
+            e = MathUtils_1.MathUtils.WrapAngle(i - a);
+            return 0 < e ? i : a
         }
-        const e = MathUtils_1.MathUtils.WrapAngle(t + s * this.Hh.YawTransToForwardSpeedRatio);
-        a = MathUtils_1.MathUtils.WrapAngle(i - e);
-        return a < 0 ? i : e
+        const a = MathUtils_1.MathUtils.WrapAngle(t + s * this.Hh.YawTransToForwardSpeedRatio);
+        e = MathUtils_1.MathUtils.WrapAngle(i - a);
+        return e < 0 ? i : a
     }
     pQl(t, i, s, h)
     {
         if (h < 0)
         {
-            const e = MathUtils_1.MathUtils.WrapAngle(t - s);
-            a = MathUtils_1.MathUtils.WrapAngle(i - e);
-            return 0 < a ? i : e
+            const a = MathUtils_1.MathUtils.WrapAngle(t - s);
+            e = MathUtils_1.MathUtils.WrapAngle(i - a);
+            return 0 < e ? i : a
         }
-        const e = MathUtils_1.MathUtils.WrapAngle(t + s);
-        a = MathUtils_1.MathUtils.WrapAngle(i - e);
-        return a < 0 ? i : e
+        const a = MathUtils_1.MathUtils.WrapAngle(t + s);
+        e = MathUtils_1.MathUtils.WrapAngle(i - a);
+        return e < 0 ? i : a
     }
-    vQl(t, i, s, h, e, a, r)
+    vQl(t, i, s, h, a, e, r)
     {
         var o = MathUtils_1.MathUtils.WrapAngle(i - s);
-        h = t ? h : a;
-        a = t ? e : r;
-        return o < h ? MathUtils_1.MathUtils.WrapAngle(i - h) : a < o ? MathUtils_1.MathUtils.WrapAngle(i - a) : s
+        h = t ? h : e;
+        e = t ? a : r;
+        return o < h ? MathUtils_1.MathUtils.WrapAngle(i - h) : e < o ? MathUtils_1.MathUtils.WrapAngle(i - e) : s
     }
-    $1g(t, i, s, h, e, a, r)
+    $1g(t, i, s, h, a, e, r)
     {
         var o = this.Gue;
         _ = this.Lz;
@@ -205,14 +217,14 @@ this.r1h], ["targetYaw", r.toFixed(2)]), r
         return s.DeepCopy(this.Hh.PlayerRotatorInGravity);
         s.Roll = 0, s.Quaternion(this.az);
         this.az.UnRotateVector(_, _), _.Rotation(o);
-        o.Pitch = this.W1g(t, i, o.Pitch, h, e, a, r), o.Vector(_);
+        o.Pitch = this.W1g(t, i, o.Pitch, h, a, e, r), o.Vector(_);
         this.az.RotateVector(_, _), _.Rotation(o), o.Pitch
     }
-    W1g(t, i, s, h, e, a, r)
+    W1g(t, i, s, h, a, e, r)
     {
-        h = t ? h : a;
-        a = t ? e : r;
-        return s < -a ? -a : -h < s ? -h : s
+        h = t ? h : e;
+        e = t ? a : r;
+        return s < -e ? -e : -h < s ? -h : s
     }
     mug()
     {
@@ -224,11 +236,15 @@ this.r1h], ["targetYaw", r.toFixed(2)]), r
     }
     o1l()
     {
-        return !(0 < this.c1e.size) && (1 === this.Hh.CameraZoneMode ? this.Hh.CharacterMoveEnterState === CharacterUnifiedStateTypes_1.ECharMoveState.Soar || this.Qhl.HasKuroRootMotion || this.t1h.IsInCameraDrivenAutoFlightMode() || 0 < this.$hl && 0 < this.Xhl && !this.IsYawRollback() : 2 === this.Hh.CameraZoneMode ? 0 < this.$hl && 0 < this.Xhl && !this.IsYawRollback() : 3 === this.Hh.CameraZoneMode && (!this.IsStandByLargePitchAngle() || this.Fgm.HasAnyTag(vehicleStandbyZone) || this.Ggm.ActorVelocityProxy.Size() <= 5 || 0 < this.$hl && 0 < this.Xhl && !this.IsYawRollback()))
+        return !(0 < this.c1e.size) && (1 === this.Hh.CameraZoneMode ? this.Hh.CharacterMoveEnterState === CharacterUnifiedStateTypes_1.ECharMoveState.Soar || this.Qhl.HasKuroRootMotion || this.t1h.IsInCameraDrivenAutoFlightMode() || 0 < this.$hl && 0 < this.Xhl && !this.IsYawRollback() : 2 === this.Hh.CameraZoneMode ? 0 < this.$hl && 0 < this.Xhl && !this.IsYawRollback() : 3 === this.Hh.CameraZoneMode ? !this.IsStandByLargePitchAngle() || this.Fgm.HasAnyTag(vehicleStandbyZone) || this.Ggm.ActorVelocityProxy.Size() <= 5 || 0 < this.$hl && 0 < this.Xhl && !this.IsYawRollback() : 5 === this.Hh.CameraZoneMode && this.K4M())
+    }
+    K4M()
+    {
+        return !this.IsStandByLargePitchAngle() || this.W4M.HasAnyTag(characterStandbyZone) || this.i1h.ActorVelocityProxy.Size() <= 5 || 0 < this.$hl && 0 < this.Xhl && !this.IsYawRollback()
     }
     e1l()
     {
-        return !(0 < this.c1e.size) && (1 === this.Hh.CameraZoneMode ? this.Hh.CharacterMoveEnterState === CharacterUnifiedStateTypes_1.ECharMoveState.Soar || this.Qhl.HasKuroRootMotion || this.t1h.IsInCameraDrivenAutoFlightMode() || 0 < this.zhl && !this.IsPitchRollback() : 2 === this.Hh.CameraZoneMode ? 0 < this.zhl && !this.IsPitchRollback() : 3 === this.Hh.CameraZoneMode && (!this.IsStandByLargePitchAngle() || this.Fgm.HasAnyTag(vehicleStandbyZone) || this.Ggm.ActorVelocityProxy.Size() <= 5 || 0 < this.zhl && !this.IsPitchRollback()))
+        return !(0 < this.c1e.size) && (1 === this.Hh.CameraZoneMode ? this.Hh.CharacterMoveEnterState === CharacterUnifiedStateTypes_1.ECharMoveState.Soar || this.Qhl.HasKuroRootMotion || this.t1h.IsInCameraDrivenAutoFlightMode() || 0 < this.zhl && !this.IsPitchRollback() : 2 === this.Hh.CameraZoneMode ? 0 < this.zhl && !this.IsPitchRollback() : 3 === this.Hh.CameraZoneMode ? !this.IsStandByLargePitchAngle() || this.Fgm.HasAnyTag(vehicleStandbyZone) || this.Ggm.ActorVelocityProxy.Size() <= 5 || 0 < this.zhl && !this.IsPitchRollback() : 5 === this.Hh.CameraZoneMode && (!this.IsStandByLargePitchAngle() || this.W4M.HasAnyTag(characterStandbyZone) || this.i1h.ActorVelocityProxy.Size() <= 5 || 0 < this.zhl && !this.IsPitchRollback()))
     }
     a1h()
     {
@@ -236,39 +252,39 @@ this.r1h], ["targetYaw", r.toFixed(2)]), r
     }
     h1h()
     {
-        return (1 === this.Hh.CameraZoneMode || 3 === this.Hh.CameraZoneMode) && this.IsYawInputEnable() && this.IsYawRollback()
+        return (1 === this.Hh.CameraZoneMode || 3 === this.Hh.CameraZoneMode || 5 === this.Hh.CameraZoneMode) && this.IsYawInputEnable() && this.IsYawRollback()
     }
     t1l()
     {
-        return 1 === this.Hh.CameraZoneMode ? !this.Qhl.HasKuroRootMotion && this.IsPitchInputEnable() && this.IsPitchRollback() : 3 === this.Hh.CameraZoneMode && this.IsPitchInputEnable() && this.IsPitchRollback()
+        return 1 === this.Hh.CameraZoneMode ? !this.Qhl.HasKuroRootMotion && this.IsPitchInputEnable() && this.IsPitchRollback() : (3 === this.Hh.CameraZoneMode || 5 === this.Hh.CameraZoneMode) && this.IsPitchInputEnable() && this.IsPitchRollback()
     }
     oQ_()
     {
-        return 1 === this.Hh.CameraZoneMode || 3 === this.Hh.CameraZoneMode
+        return 1 === this.Hh.CameraZoneMode || 3 === this.Hh.CameraZoneMode || 5 === this.Hh.CameraZoneMode
     }
     m1h()
     {
-        return 1 === this.Hh.CameraZoneMode ? this.glm.Y < 0 : 3 === this.Hh.CameraZoneMode && 0 < this.glm.Y
+        return 1 === this.Hh.CameraZoneMode ? this.glm.Y < 0 : (3 === this.Hh.CameraZoneMode || 5 === this.Hh.CameraZoneMode) && 0 < this.glm.Y
     }
     l1h()
     {
-        return 1 === this.Hh.CameraZoneMode || 3 === this.Hh.CameraZoneMode || (this.Hh.CameraZoneMode, !1)
+        return 1 === this.Hh.CameraZoneMode || 3 === this.Hh.CameraZoneMode || 5 === this.Hh.CameraZoneMode || (this.Hh.CameraZoneMode, !1)
     }
     g1h(t)
     {
-        return (1 === this.Hh.CameraZoneMode || 3 === this.Hh.CameraZoneMode) && 0 < this.glm.Y && 0 < t
+        return (1 === this.Hh.CameraZoneMode || 3 === this.Hh.CameraZoneMode || 5 === this.Hh.CameraZoneMode) && 0 < this.glm.Y && 0 < t
     }
     p1h(t)
     {
-        return (1 === this.Hh.CameraZoneMode || 3 === this.Hh.CameraZoneMode) && this.glm.Y < 0 && t < 0
+        return (1 === this.Hh.CameraZoneMode || 3 === this.Hh.CameraZoneMode || 5 === this.Hh.CameraZoneMode) && this.glm.Y < 0 && t < 0
     }
     n1l()
     {
-        return 1 === this.Hh.CameraZoneMode || 2 === this.Hh.CameraZoneMode ? this.IsYawRollback() : 3 === this.Hh.CameraZoneMode && (this.IsYawRollback() || 2 === this.r1h && !MathUtils_1.MathUtils.IsNearlyZero(this.glm.Y, MathUtils_1.MathUtils.KindaSmallNumber))
+        return 1 === this.Hh.CameraZoneMode || 2 === this.Hh.CameraZoneMode ? this.IsYawRollback() : (3 === this.Hh.CameraZoneMode || 5 === this.Hh.CameraZoneMode) && (this.IsYawRollback() || 2 === this.r1h && !MathUtils_1.MathUtils.IsNearlyZero(this.glm.Y, MathUtils_1.MathUtils.KindaSmallNumber))
     }
     i1l()
     {
-        return 1 === this.Hh.CameraZoneMode ? this.Qhl.HasKuroRootMotion || this.IsPitchRollback() : 2 === this.Hh.CameraZoneMode ? this.IsPitchRollback() : 3 === this.Hh.CameraZoneMode && (this.IsPitchRollback() || 2 === this.r1h && !MathUtils_1.MathUtils.IsNearlyZero(this.glm.X, MathUtils_1.MathUtils.KindaSmallNumber))
+        return 1 === this.Hh.CameraZoneMode ? this.Qhl.HasKuroRootMotion || this.IsPitchRollback() : 2 === this.Hh.CameraZoneMode ? this.IsPitchRollback() : (3 === this.Hh.CameraZoneMode || 5 === this.Hh.CameraZoneMode) && (this.IsPitchRollback() || 2 === this.Khl && !MathUtils_1.MathUtils.IsNearlyZero(this.glm.X, MathUtils_1.MathUtils.KindaSmallNumber))
     }
     Ngm()
     {
@@ -279,11 +295,11 @@ this.r1h], ["targetYaw", r.toFixed(2)]), r
     }
     bqf()
     {
-        return 3 !== this.Hh.CameraZoneMode
+        return 3 !== this.Hh.CameraZoneMode && 5 !== this.Hh.CameraZoneMode
     }
     Lqf()
     {
-        return 3 !== this.Hh.CameraZoneMode
+        return 3 !== this.Hh.CameraZoneMode && 5 !== this.Hh.CameraZoneMode
     }
     o1h()
     {
@@ -331,7 +347,7 @@ this.r1h], ["targetYaw", r.toFixed(2)]), r
     }
     IsHasYawHorizontalMovement()
     {
-        return !(3 === this.Hh.CameraZoneMode && this.Vgm() && MathUtils_1.MathUtils.IsNearlyZero(this.Ggm.ActorVelocityProxy.Size(), 5) || MathUtils_1.MathUtils.IsNearlyZero(this.glm.Y, MathUtils_1.MathUtils.KindaSmallNumber))
+        return 3 === this.Hh.CameraZoneMode && this.Vgm() ? !MathUtils_1.MathUtils.IsNearlyZero(this.Ggm.ActorVelocityProxy.Size(), 5) && !MathUtils_1.MathUtils.IsNearlyZero(this.glm.Y, MathUtils_1.MathUtils.KindaSmallNumber) : !(5 === this.Hh.CameraZoneMode && this.i1h?.Valid && MathUtils_1.MathUtils.IsNearlyZero(this.i1h.ActorVelocityProxy.Size(), 5) || MathUtils_1.MathUtils.IsNearlyZero(this.glm.Y, MathUtils_1.MathUtils.KindaSmallNumber))
     }
     Lock(t)
     {
@@ -345,6 +361,28 @@ this.r1h], ["targetYaw", r.toFixed(2)]), r
     {
         return !!this.Ogm?.Valid
     }
+    DebugDrawZone()
+    {
+        var t;
+        i = this.Hh.PlayerRotatorInGravity.Yaw;
+        let s = this.Hh.PlayerRotatorInGravity.Pitch;
+        1 === this.Hh.CameraZoneMode && (t = this.i1h.ActorVelocityProxy, MathUtils_1.MathUtils.LookRotationForwardFirst(t, Vector_1.Vector.UpVectorProxy; this.az); this.az.Rotator(this.Gue); s = this.Gue.Pitch);
+        this.DebugDrawYawSoftZone(this.Cqf; this.pqf, s, i, ColorUtils_1.ColorUtils.LinearGreen);
+        this.DebugDrawYawSoftZone(this.vqf; this.yqf, s, i, ColorUtils_1.ColorUtils.LinearRed);
+        this.DrawCamera()
+    }
+    DebugDrawYawSoftZone(t, i, s, h, a)
+    {
+        var e = Vector_1.Vector.Create();
+        let r = i - t;
+        r < 0 && (r += 360), new Rotator_1.Rotator(s, r / 2 + t + h, 0).Vector(e), UE.KismetSystemLibrary.D_DrawDebugCone(GlobalData_1.GlobalData.World; this.Hh.PlayerLocation.ToUeVector(), e.ToUeVector(), 300, MathCommon_1.MathCommon.UnwindDegrees(i - t) * MathUtils_1.MathUtils.DegToRad / 2, 0, 100, a, 0, 1)
+    }
+    DrawCamera()
+    {
+        var t = Vector_1.Vector.Create(this.Hh.PlayerLocation);
+        i = Vector_1.Vector.Create();
+        this.Hh.DesiredCamera.ArmRotation.Vector(i), i.Normalize(), i.MultiplyEqual(CAMERA_DIRECTION_LENGTH), t.AdditionEqual(i), UE.KismetSystemLibrary.D_DrawDebugArrow(this.Hh.Character.CharacterActorComponent.Actor; this.Hh.PlayerLocation.ToUeVector(), t.ToUeVector(), CAMERA_DIRECTION_ARROW_SIZE; 2 === this.r1h || 5 === this.r1h ? ColorUtils_1.ColorUtils.LinearGreen : ColorUtils_1.ColorUtils.LinearRed, void 0, 10)
+    }
     Clear()
     {
         this.Hh = void 0;
@@ -355,5 +393,6 @@ this.r1h], ["targetYaw", r.toFixed(2)]), r
         this.Qhl = void 0
     }
 }
+__decorate([Macro_1.MethodPruner], CameraRotationZone.prototype, "DebugDrawZone", null), __decorate([Macro_1.MethodPruner], CameraRotationZone.prototype, "DebugDrawYawSoftZone", null), __decorate([Macro_1.MethodPruner], CameraRotationZone.prototype, "DrawCamera", null);
 exports.CameraRotationZone = CameraRotationZone;
 //# sourceMappingURL=CameraRotationZone.js.map

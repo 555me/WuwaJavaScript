@@ -49,7 +49,7 @@ class CodeSkill_Feixue_Jvhe_Air extends CodeSkillBase_1.CodeSkillBase
     OnTick(t, e)
     {
         var i;
-        this.sJv && this.Hzv && !this.uzv && (i = this.Entity.GetComponent(227)) && !i.HasAllTag([40422668, -1867662364]) && (this.uzv = !0, i.HasAnyTag([-1898186757])) && this.EndSelf(e)
+        this.sJv && this.Hzv && !this.uzv && (i = this.Entity.GetComponent(229)) && !i.HasAllTag([40422668, -1867662364]) && (this.uzv = !0, i.HasAnyTag([-1898186757])) && this.EndSelf(e)
     }
     OnEnd(t)
     {
@@ -59,7 +59,7 @@ class CodeSkill_Feixue_Jvhe_Air extends CodeSkillBase_1.CodeSkillBase
     }
     Zzv(t)
     {
-        var e = this.Entity.GetComponent(227);
+        var e = this.Entity.GetComponent(229);
         e?.HasTag(-169524846) ? (e.HasTag(-1148449449) ? this.iJv(t, [1108409e3, 1108101702]) : e.HasTag(599362821) ? this.iJv(t, [1108201005, 1108401003, 1108409003, 1108101702]) : e.HasTag(-1782647705) ? this.iJv(t, [1108201004, 1108401002, 1108409002, 1108101702]) : this.iJv(t, [1108201003, 1108401001, 1108409001, 1108101702]); this.rJv(t, JVHE_BULLET_ID)) : (this.iJv(t, [1108409e3]); this.rJv(t, JVHE_NO_STACK_BULLET_ID))
     }
     iJv(t, e)
@@ -108,7 +108,7 @@ class CodeSkill_Feixue_Jvhe_Air extends CodeSkillBase_1.CodeSkillBase
     nJv()
     {
         this.zzv();
-        var t = this.Entity.GetComponent(227);
+        var t = this.Entity.GetComponent(229);
         this.Xzv = t?.ListenForTagAddOrRemove(-1256279256; this.Yzv)
     }
     zzv()

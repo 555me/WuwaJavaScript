@@ -32,14 +32,14 @@ class PowerController extends UiControllerBase_1.UiControllerBase
 {
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(24514; e =>
+        Net_1.Net.Register(15434; e =>
         {
             ModelManager_1.ModelManager.PowerModel.UpdatePowerData(e._Xs)
         })
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(24514)
+        Net_1.Net.UnRegister(15434)
     }
     static OnAddEvents()
     {
@@ -175,9 +175,9 @@ PowerController.SendUpdatePowerRequest = e =>
     Log_1.Log.CheckDebug() && Log_1.Log.Debug("PowerModule", 28, "体力拉取", ["itemList", e]);
     var r = Protocol_1.Aki.Protocol.YZn.create();
     r.BVn = e;
-    _a.Mea = TimeUtil_1.TimeUtil.GetServerTime(), Net_1.Net.Call(17150, r; e =>
+    _a.Mea = TimeUtil_1.TimeUtil.GetServerTime(), Net_1.Net.Call(16179, r; e =>
     {
-        e && (e.G9n === Protocol_1.Aki.Protocol.Q4n.KRs ? ModelManager_1.ModelManager.PowerModel.UpdatePowerData(e.uXs) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 16637))
+        e && (e.G9n === Protocol_1.Aki.Protocol.Q4n.KRs ? ModelManager_1.ModelManager.PowerModel.UpdatePowerData(e.uXs) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 23716))
     })
 };
 //# sourceMappingURL=PowerController.js.map

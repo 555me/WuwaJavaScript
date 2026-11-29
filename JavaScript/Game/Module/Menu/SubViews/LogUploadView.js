@@ -32,7 +32,7 @@ class LogUploadView extends UiViewBase_1.UiViewBase
         this.mBi = 0;
         this.dBi = 0;
         this.MYy = !1;
-        this._lS = void 0;
+        this.LuS = void 0;
         this.CBi = void 0;
         this.gBi = void 0;
         this.fBi = void 0;
@@ -101,7 +101,7 @@ this.MBi]]
     OnStart()
     {
         var t;
-        this.OpenParam && (t = this.OpenParam; this.vBi = t.OpenSourceType; this.MYy = t.AutoStartUpload; this._lS = t.ErrorCode);
+        this.OpenParam && (t = this.OpenParam; this.vBi = t.OpenSourceType; this.MYy = t.AutoStartUpload; this.LuS = t.ErrorCode);
         this.CBi = this.GetText(0);
         this.gBi = this.GetSprite(2);
         this.fBi = new ButtonItem_1.ButtonItem(this.GetItem(3));
@@ -193,10 +193,10 @@ this.MBi]]
         this.gBi.SetFillAmount(0);
         this.DBi();
         this.UploadDelegate || (this.UploadDelegate = (0, puerts_1.toManualReleaseDelegate)(this.UploadEventCallBack));
-        2 === this.vBi && LogController_1.LogController.RequestOutputDebugInfo(), void 0 !== this._lS ? LauncherLogUpload_1.LauncherLogUpload.SendLog(this.UploadDelegate,
+        2 === this.vBi && LogController_1.LogController.RequestOutputDebugInfo(), void 0 !== this.LuS ? LauncherLogUpload_1.LauncherLogUpload.SendLog(this.UploadDelegate,
         {
             Reason: LauncherUploadDefine_1.ELauncherLogUploadReason.ErrorPopupWithCode,
-            Info: this._lS.toString()
+            Info: this.LuS.toString()
         }) : this.MYy ? LauncherLogUpload_1.LauncherLogUpload.SendLog(this.UploadDelegate,
         {
             Reason: LauncherUploadDefine_1.ELauncherLogUploadReason.ErrorPopup

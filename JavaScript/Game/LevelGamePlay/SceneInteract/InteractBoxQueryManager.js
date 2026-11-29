@@ -24,8 +24,8 @@ class InteractBoxQueryManager
 {
     constructor()
     {
-        this.w1S = 1;
-        this.b1S = new Map;
+        this.BcS = 1;
+        this.kcS = new Map;
         this.gme = Vector_1.Vector.Create();
         this.fz = Vector_1.Vector.Create();
         this.pz = Vector_1.Vector.Create()
@@ -41,35 +41,35 @@ class InteractBoxQueryManager
         for (const a of e)
         {
             var h = new SolidBox;
-            i = (this.P1S(h, t, s, a); h.RefCount = 1; this.w1S++);
-            this.b1S.set(i, h), r.push(i)
+            i = (this.GcS(h, t, s, a); h.RefCount = 1; this.BcS++);
+            this.kcS.set(i, h), r.push(i)
         }
         return r
     }
     AddRef(t)
     {
-        t = this.b1S.get(t);
+        t = this.kcS.get(t);
         t && t.RefCount++
     }
     Release(t)
     {
-        var s = this.b1S.get(t);
-        s && (s.RefCount--, s.RefCount <= 0) && this.b1S.delete(t)
+        var s = this.kcS.get(t);
+        s && (s.RefCount--, s.RefCount <= 0) && this.kcS.delete(t)
     }
     QueryAll(t, s)
     {
-        for (var [e, r] of this.b1S) this.A1S(r, t) && s.add(e)
+        for (var [e, r] of this.kcS) this.qcS(r, t) && s.add(e)
     }
     GetBoxSnapshot(t)
     {
-        return this.b1S.get(t)
+        return this.kcS.get(t)
     }
     Clear()
     {
-        this.b1S.clear();
-        this.w1S = 1
+        this.kcS.clear();
+        this.BcS = 1
     }
-    P1S(t, s, e, r)
+    GcS(t, s, e, r)
     {
         t.Position.DeepCopy(s), t.Rotation.DeepCopy(e), t.LocationOffset.DeepCopy(r.LocationOffset), t.HalfExtent.DeepCopy(r.HalfExtent);
         var s = this.gme;
@@ -90,7 +90,7 @@ class InteractBoxQueryManager
         h.Y = r.Y + a;
         h.Z = r.Z + e
     }
-    A1S(t, s)
+    qcS(t, s)
     {
         var e = t.WorldAabbMin;
         r = t.WorldAabbMax;

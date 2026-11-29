@@ -2,13 +2,13 @@
 var _a;
 __decorate = this && this.__decorate || function (e, o, t, l)
 {
-    var r;
-    a = arguments.length;
-    s = a < 3 ? o : null === l ? l = Object.getOwnPropertyDescriptor(o, t) : l;
+    var a;
+    r = arguments.length;
+    s = r < 3 ? o : null === l ? l = Object.getOwnPropertyDescriptor(o, t) : l;
     if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) s = Reflect.decorate(e, o, t, l);
     else
-        for (var i = e.length - 1; 0 <= i; i--)(r = e[i]) && (s = (a < 3 ? r(s) : 3 < a ? r(o, t, s) : r(o, t)) || s);
-    return 3 < a && s && Object.defineProperty(o, t, s), s
+        for (var i = e.length - 1; 0 <= i; i--)(a = e[i]) && (s = (r < 3 ? a(s) : 3 < r ? a(o, t, s) : a(o, t)) || s);
+    return 3 < r && s && Object.defineProperty(o, t, s), s
 };
 Object.defineProperty(exports, "__esModule",
 {
@@ -34,11 +34,11 @@ class SkillMessageController extends ControllerBase_1.ControllerBase
     }
     static OnInit()
     {
-        return Net_1.Net.Register(28626, SkillMessageController.sCc), !0
+        return Net_1.Net.Register(19891, SkillMessageController.sCc), !0
     }
     static OnClear()
     {
-        return Net_1.Net.UnRegister(28626), SkillMessageController.UIt.clear(), !0
+        return Net_1.Net.UnRegister(19891), SkillMessageController.UIt.clear(), !0
     }
     static PreUseSkillNotify(e, o)
     {
@@ -53,8 +53,8 @@ class SkillMessageController extends ControllerBase_1.ControllerBase
     static SkillNotify(e, o, t)
     {
         var l;
-        r = e?.GetComponent(45);
-        r ? (l = MathUtils_1.MathUtils.LongToBigInt(t.X8n), SkillMessageController.UIt.has(l) ? o.pVn.fVn === SKILL_PLAY_MONTAGE && (l = MathUtils_1.MathUtils.LongToBigInt(t.$8n), r.SimulatePlayMontage(o.dVn?.r5n ? MathUtils_1.MathUtils.LongToNumber(o.dVn?.r5n) : 0, o.pVn.lVn, o.pVn.vVn, o.pVn.MVn, o.pVn.SVn, l)) : CombatLog_1.CombatLog.Info("Skill", e, "技能释放未被确认，拒绝其后续行为", ["技能Id", o.dVn.r5n])) : Log_1.Log.CheckError() && Log_1.Log.Error("MultiplayerCombat", 14, "[CreatureController.SkillNotify] 不存在skillComponent。")
+        a = e?.GetComponent(45);
+        a ? (l = MathUtils_1.MathUtils.LongToBigInt(t.X8n), SkillMessageController.UIt.has(l) ? o.pVn.fVn === SKILL_PLAY_MONTAGE && (CombatLog_1.CombatLog.Debug("Skill", e, "播放蒙太奇通知", ["技能Id", o.dVn.r5n], ["MontageIndex", o.pVn.lVn]); l = MathUtils_1.MathUtils.LongToBigInt(t.$8n), a.SimulatePlayMontage(o.dVn?.r5n ? MathUtils_1.MathUtils.LongToNumber(o.dVn?.r5n) : 0, o.pVn.lVn, o.pVn.vVn, o.pVn.MVn, o.pVn.SVn, l)) : CombatLog_1.CombatLog.Info("Skill", e, "技能释放未被确认，拒绝其后续行为", ["技能Id", o.dVn.r5n])) : Log_1.Log.CheckError() && Log_1.Log.Error("MultiplayerCombat", 14, "[CreatureController.SkillNotify] 不存在skillComponent。")
     }
     static EndSkillNotify(e, o, t)
     {
@@ -63,47 +63,48 @@ class SkillMessageController extends ControllerBase_1.ControllerBase
     static UseSkillRequest(o, e, t)
     {
         const l = o.GetComponent(45);
-        var r = e.SkillId;
-        a = e.SkillInfo.AutonomouslyBySimulate;
+        var a = e.SkillId;
+        r = e.SkillInfo.AutonomouslyBySimulate;
         s = e.SkillInfo.MoveControllerTime;
         i = e.InterruptLevel;
         _ = e.PreContextId;
-        c = e.MNc;
-        n = Protocol_1.Aki.Protocol.b3n.create();
-        r = (n.dVn = Protocol_1.Aki.Protocol.W3s.create(); n.dVn.r5n = r, ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(t));
-        n.dVn.CVn = MathUtils_1.MathUtils.NumberToLong(r);
-        n.dVn.J8n = Time_1.Time.NowSeconds;
-        n.dVn.gVn = a;
-        n.dVn.n5n = 1e3 * s;
-        n.dVn.EVn = i;
-        n.Qh1 = e.BattleContext?.BattleFlags.map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e)) ?? [];
-        const C = e.FightStateHandle;
-        return C && (n.dVn.mVn = l.FightStateComp?.GetFightState() ?? 0), CombatMessage_1.CombatNet.Call(15873, o, n; e =>
+        n = e.MNc;
+        g = Protocol_1.Aki.Protocol.b3n.create();
+        a = (g.dVn = Protocol_1.Aki.Protocol.W3s.create(); g.dVn.r5n = a, ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(t));
+        g.dVn.CVn = MathUtils_1.MathUtils.NumberToLong(a);
+        g.dVn.J8n = Time_1.Time.NowSeconds;
+        g.dVn.gVn = r;
+        g.dVn.n5n = 1e3 * s;
+        g.dVn.EVn = i;
+        g.Qh1 = e.BattleContext?.BattleFlags.map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e)) ?? [];
+        const c = e.FightStateHandle;
+        return c && (g.dVn.mVn = l.FightStateComp?.GetFightState() ?? 0), CombatLog_1.CombatLog.Debug("FightState", o, "UseSkillRequest", ["FightState", g.dVn.mVn], ["PreContextId", _], ["CombatMessageId", n]), CombatMessage_1.CombatNet.Call(22910, o, g; e =>
         {
-            o.IsEnd || (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? C && l.FightStateComp?.ConfirmState(C) : (CombatLog_1.CombatLog.Info("Skill", o, "技能释放服务器拒绝，技能终止", ["技能Id", e.dVn?.r5n]), l.EndSkill(MathUtils_1.MathUtils.LongToNumber(e.dVn.r5n), "SkillMessageController.UseSkillRequest")))
-        }, _, c), !0
+            o.IsEnd || (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? c && l.FightStateComp?.ConfirmState(c) : (CombatLog_1.CombatLog.Info("Skill", o, "技能释放服务器拒绝，技能终止", ["技能Id", e.dVn?.r5n]), l.EndSkill(MathUtils_1.MathUtils.LongToNumber(e.dVn.r5n), "SkillMessageController.UseSkillRequest")))
+        }, _, n), !0
     }
     static EndSkillRequest(e, o, t)
     {
         var l;
-        return e ? ((l = Protocol_1.Aki.Protocol.ne_.create()).dVn = Protocol_1.Aki.Protocol.W3s.create(); l.dVn.r5n = o; l.dVn.J8n = Time_1.Time.NowSeconds; l.x9n = t.Reason; l.WSl = Protocol_1.Aki.Protocol.WSl.create(); l.WSl.F4n = t.EntityId; l.WSl.r5n = t.SkillId; l.WSl.Mjn = t.BulletId, CombatMessage_1.CombatNet.Send(18120, e, l), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("MultiplayerCombat", 14, "[CreatureController.EndSkillRequest] entityId无效。", ["EntityId", void 0]), !1)
+        return e ? ((l = Protocol_1.Aki.Protocol.ne_.create()).dVn = Protocol_1.Aki.Protocol.W3s.create(); l.dVn.r5n = o; l.dVn.J8n = Time_1.Time.NowSeconds; l.x9n = t.Reason; l.WSl = Protocol_1.Aki.Protocol.WSl.create(); l.WSl.F4n = t.EntityId; l.WSl.r5n = t.SkillId; l.WSl.Mjn = t.BulletId, CombatMessage_1.CombatNet.Send(22719, e, l), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("MultiplayerCombat", 14, "[CreatureController.EndSkillRequest] entityId无效。", ["EntityId", void 0]), !1)
     }
-    static MontageRequest(o, e, t, l, r; a = 1; s = ""; i = 0; _ = void 0; c = void 0)
+    static MontageRequest(o, e, t, l, a; r = 1; s = ""; i = 0; _ = void 0; n = void 0)
     {
-        const n = Number(t);
+        const g = Number(t);
+        CombatLog_1.CombatLog.Debug("Skill", o, "播放蒙太奇请求", ["技能Id", g], ["MontageIndex", a], ["preCombatMessageId", _], ["combatMessageId", n], ["speedRatio", r]);
         t = Protocol_1.Aki.Protocol.W3s.create();
-        t.r5n = n;
+        t.r5n = g;
         t.CVn = l;
         t.J8n = Time_1.Time.NowSeconds;
         l = Protocol_1.Aki.Protocol.T4s.create();
         l.fVn = e;
-        l.lVn = r;
-        l.vVn = a;
+        l.lVn = a;
+        l.vVn = r;
         l.MVn = s;
         l.SVn = i;
         e = Protocol_1.Aki.Protocol.w3n.create();
         e.dVn = t;
-        e.pVn = l, CombatMessage_1.CombatNet.Call(28732, o, e; e =>
+        e.pVn = l, CombatMessage_1.CombatNet.Call(18235, o, e; e =>
         {
             if (!o.IsEnd) switch (e.Q4n)
             {
@@ -111,30 +112,31 @@ class SkillMessageController extends ControllerBase_1.ControllerBase
                 case Protocol_1.Aki.Protocol.Q4n.Proto_ErrCombatSkillGAHandleGetEntityFailed:
                     break;
                 default:
-                    CombatLog_1.CombatLog.Error("Skill", o, "播放蒙太奇请求失败", ["技能Id", n], ["ErrorCode", e?.Q4n])
+                    CombatLog_1.CombatLog.Error("Skill", o, "播放蒙太奇请求失败", ["技能Id", g], ["ErrorCode", e?.Q4n])
             }
-        }, _, c)
+        }, _, n)
     }
-    static AnimNotifyRequest(e, o, t, l; r = void 0; a = void 0)
+    static AnimNotifyRequest(e, o, t, l; a = void 0; r = void 0)
     {
+        CombatLog_1.CombatLog.Debug("Skill", e, "播放蒙太奇AN", ["技能Id", o], ["MontageIndex", t], ["animNotifyIndex", l], ["preCombatMessageId", a], ["combatMessageId", r]);
         var s = Protocol_1.Aki.Protocol.Pe_.create();
         s.yVn = l;
         s.lVn = t;
-        s.r5n = o, CombatMessage_1.CombatNet.Send(19776, e, Protocol_1.Aki.Protocol.Pe_.create(s), r, a)
+        s.r5n = o, CombatMessage_1.CombatNet.Send(29253, e, Protocol_1.Aki.Protocol.Pe_.create(s), a, r)
     }
     static PassiveSkillAddRequest(e, o; t = void 0)
     {
         CombatLog_1.CombatLog.Info("Skill", e, "添加被动Request", ["被动技能Id", o]);
         var l = Protocol_1.Aki.Protocol.Be_.create();
-        r = (l.IVn = MathUtils_1.MathUtils.NumberToLong(o); l.TVn = e.GetComponent(0).GetCreatureDataId(), ModelManager_1.ModelManager.CombatMessageModel.GenMessageId());
-        return 0n === t && CombatLog_1.CombatLog.Error("Message", e, "请求服务器添加被动技能时，发送的PreMessageId无效", ["entity", e], ["skillId", o], ["preCombatMessageId", t], ["combatMessageId", r]), CombatMessage_1.CombatNet.Send(19744, e, Protocol_1.Aki.Protocol.Be_.create(l), t, r), r
+        a = (l.IVn = MathUtils_1.MathUtils.NumberToLong(o); l.TVn = e.GetComponent(0).GetCreatureDataId(), ModelManager_1.ModelManager.CombatMessageModel.GenMessageId());
+        return 0n === t && CombatLog_1.CombatLog.Error("Message", e, "请求服务器添加被动技能时，发送的PreMessageId无效", ["entity", e], ["skillId", o], ["preCombatMessageId", t], ["combatMessageId", a]), CombatMessage_1.CombatNet.Send(17201, e, Protocol_1.Aki.Protocol.Be_.create(l), t, a), a
     }
     static PassiveSkillRemoveRequest(e, o; t = void 0; l = void 0)
     {
         CombatLog_1.CombatLog.Info("Skill", e, "移除被动Request", ["被动技能Id", o]);
-        var r = Protocol_1.Aki.Protocol.je_.create();
-        r.IVn = MathUtils_1.MathUtils.NumberToLong(o);
-        r.TVn = e.GetComponent(0).GetCreatureDataId(), CombatMessage_1.CombatNet.Send(21698, e, Protocol_1.Aki.Protocol.je_.create(r), t, l)
+        var a = Protocol_1.Aki.Protocol.je_.create();
+        a.IVn = MathUtils_1.MathUtils.NumberToLong(o);
+        a.TVn = e.GetComponent(0).GetCreatureDataId(), CombatMessage_1.CombatNet.Send(26813, e, Protocol_1.Aki.Protocol.je_.create(a), t, l)
     }
     static aCc(e, o)
     {

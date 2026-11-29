@@ -118,7 +118,7 @@ class DamageAccumulation extends ExtraEffectBase_1.BuffEffect
         var t = this.OwnerBuffComponent.GetBuffByHandle(this.ActiveHandleId);
         if (t?.IsValid())
         {
-            var e = this.OwnerBuffComponent.GetEntity()?.CheckGetComponent(232);
+            var e = this.OwnerBuffComponent.GetEntity()?.CheckGetComponent(234);
             for (const s of this.aXo) e.AddIterativeBuff(s, t, void 0, !0, `因为其它buff额外效果而移除（前置buff Id=${this.BuffId};
  handle=${this.ActiveHandleId}）`)
         }

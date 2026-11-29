@@ -48,6 +48,10 @@ class RoleGuideActivity
     {
         return this.clientprefabtype()
     }
+    get HideRemainingTime()
+    {
+        return this.hideremainingtime()
+    }
     __init(t, i)
     {
         return this.z7 = t;
@@ -104,6 +108,11 @@ class RoleGuideActivity
     {
         var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    hideremainingtime()
+    {
+        var t = this.J7.__offset(this.z7, 22);
+        return !!t && !!this.J7.readInt8(this.z7 + t)
     }
 }
 exports.RoleGuideActivity = RoleGuideActivity;

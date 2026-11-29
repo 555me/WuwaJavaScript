@@ -18,15 +18,15 @@ class DangoBrawlBattleSkillManager
 {
     constructor()
     {
-        this.K9S = "DangoBrawlSkillEffectConfig";
-        this.Q9S = new Map;
-        this.X9S = [];
-        this.Y9S = new Map;
-        this.z9S = new Map
+        this.zrM = "DangoBrawlSkillEffectConfig";
+        this.JrM = new Map;
+        this.ZrM = [];
+        this.eoM = new Map;
+        this.toM = new Map
     }
     Init()
     {
-        this.J9S()
+        this.ioM()
     }
     OnActivateGroup(e)
     {
@@ -38,58 +38,58 @@ class DangoBrawlBattleSkillManager
             {
                 ItemUId: t.GAy,
                 IsTriggerLimit: !1
-            })), void 0 !== (i = this.Z9S(t.Tz0))) && (i = new DangoBrawlSkillPerformer_1.DangoBrawlSkillPerformer(this, i, t); this.X9S.push(i), i.Start())
+            })), void 0 !== (i = this.roM(t.Tz0))) && (i = new DangoBrawlSkillPerformer_1.DangoBrawlSkillPerformer(this, i, t); this.ZrM.push(i), i.Start())
         }
     }
     Destroy()
     {
-        var e = [...this.X9S];
-        this.X9S.splice(0);
+        var e = [...this.ZrM];
+        this.ZrM.splice(0);
         for (const i of e) i.Destroy();
-        this.Q9S.clear();
-        this.Y9S.clear();
-        this.z9S.clear()
+        this.JrM.clear();
+        this.eoM.clear();
+        this.toM.clear()
     }
     Unregister(e)
     {
-        e = this.X9S.indexOf(e);
-        0 <= e && this.X9S.splice(e, 1)
+        e = this.ZrM.indexOf(e);
+        0 <= e && this.ZrM.splice(e, 1)
     }
     TryClaimOffsetOrigin(e)
     {
         e = e ?? "";
-        return !(this.Y9S.get(e) ?? !1) && (this.Y9S.set(e, !0), !0)
+        return !(this.eoM.get(e) ?? !1) && (this.eoM.set(e, !0), !0)
     }
     ReleaseOffsetOrigin(e)
     {
-        this.Y9S.delete(e ?? "")
+        this.eoM.delete(e ?? "")
     }
     RegisterOffset(e, i)
     {
         e = e ?? "";
-        let t = this.z9S.get(e);
-        void 0 === t && (t = []; this.z9S.set(e, t)), t.push(i)
+        let t = this.toM.get(e);
+        void 0 === t && (t = []; this.toM.set(e, t)), t.push(i)
     }
     UnregisterOffset(e, i)
     {
-        e = this.z9S.get(e ?? "");
+        e = this.toM.get(e ?? "");
         void 0 !== e && 0 <= (i = e.indexOf(i)) && e.splice(i, 1)
     }
     GetActiveOffsets(e)
     {
-        return this.z9S.get(e ?? "") ?? []
+        return this.toM.get(e ?? "") ?? []
     }
     get HasActivePerformer()
     {
-        return 0 < this.X9S.length
+        return 0 < this.ZrM.length
     }
     Tick(i)
     {
-        for (let e = this.X9S.length - 1; 0 <= e; e--) this.X9S[e].Tick(i)
+        for (let e = this.ZrM.length - 1; 0 <= e; e--) this.ZrM[e].Tick(i)
     }
     GetSegmentHitDelayMs(e, i)
     {
-        e = this.Z9S(e);
+        e = this.roM(e);
         if (void 0 === e) return 0;
         e = e.DamageHitDelay;
         if (void 0 === e || 0 === e.Num()) return 0;
@@ -98,34 +98,34 @@ class DangoBrawlBattleSkillManager
     }
     GetMontageLoopTimeMs(e)
     {
-        e = this.Z9S(e);
+        e = this.roM(e);
         return void 0 === e ? 0 : 1e3 * e.MontageLoopTime
     }
-    Z9S(e)
+    roM(e)
     {
         var i = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetSkillConfigById(e);
         if (void 0 !== i)
         {
             var i = i.PlayEffectId;
-            t = this.Q9S.get(i);
+            t = this.JrM.get(i);
             if (void 0 !== t) return t;
             Log_1.Log.CheckWarn() && Log_1.Log.Warn("DangoBrawl", 78, "[SkillManager] DangoBrawlSkillEffectConfig 查不到 playEffectId, 跳过表现", ["skillConfigId", e], ["playEffectId", i])
         }
     }
-    J9S()
+    ioM()
     {
-        this.Q9S.clear();
-        var e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(this.K9S);
+        this.JrM.clear();
+        var e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(this.zrM);
         if (e)
         {
             var i = ResourceSystem_1.ResourceSystem.Load(e, UE.DataTable);
             if (void 0 !== i && i.IsValid())
-                for (const t of DataTableUtil_1.DataTableUtil.GetDataTableAllRowFromTable(i)) this.Q9S.set(t.Id, t);
+                for (const t of DataTableUtil_1.DataTableUtil.GetDataTableAllRowFromTable(i)) this.JrM.set(t.Id, t);
             else Log_1.Log.CheckError() && Log_1.Log.Error("DangoBrawl", 78, "[SkillManager] 加载 DangoBrawlSkillEffectConfig 失败", ["resourceId";
-this.K9S], ["path", e])
+this.zrM], ["path", e])
         }
         else Log_1.Log.CheckError() && Log_1.Log.Error("DangoBrawl", 78, "[SkillManager] UiResourceConfig 缺 DangoBrawlSkillEffectConfig 资源 id 配置", ["resourceId";
-this.K9S])
+this.zrM])
     }
 }
 exports.DangoBrawlBattleSkillManager = DangoBrawlBattleSkillManager;

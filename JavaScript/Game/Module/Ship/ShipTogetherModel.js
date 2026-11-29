@@ -66,13 +66,13 @@ class ShipTogetherModel extends ModelBase_1.ModelBase
         };
         this.IY1 = e =>
         {
-            var t = (Global_1.Global.BaseCharacter?.GetEntityNoBlueprint())?.GetComponent(227);
+            var t = (Global_1.Global.BaseCharacter?.GetEntityNoBlueprint())?.GetComponent(229);
             this.Dnu(e), e ? t?.AddTag(-844934933) : t?.RemoveTag(-844934933)
         };
         this.Bnu = () =>
         {
             var e = Protocol_1.Aki.Protocol.xZ1.create();
-            Net_1.Net.Call(23123, e, () =>
+            Net_1.Net.Call(15031, e, () =>
             {})
         };
         this.IsInMovieRideSharingMode = !1;
@@ -97,7 +97,7 @@ class ShipTogetherModel extends ModelBase_1.ModelBase
         };
         this.sLp = e =>
         {
-            var t = (Global_1.Global.BaseCharacter?.GetEntityNoBlueprint())?.GetComponent(227);
+            var t = (Global_1.Global.BaseCharacter?.GetEntityNoBlueprint())?.GetComponent(229);
             this.Dnu(e), e ? (t?.AddTag(85955131), t?.RemoveTag(-364969802)) : (t?.RemoveTag(85955131), t?.AddTag(-364969802))
         };
         this.QGp = !1
@@ -163,12 +163,12 @@ class ShipTogetherModel extends ModelBase_1.ModelBase
     TY1(e)
     {
         var t = e?.PassengerEntity;
-        (t?.GetComponent(227))?.AddTag(-1296410005), ((e?.VehicleEntity)?.GetComponent(265))?.AddTagForPassenger(t, 1, 1937468570)
+        (t?.GetComponent(229))?.AddTag(-1296410005), ((e?.VehicleEntity)?.GetComponent(267))?.AddTagForPassenger(t, 1, 1937468570)
     }
     RY1(e)
     {
         var t = e?.PassengerEntity;
-        (t?.GetComponent(227))?.RemoveTag(-1296410005), ((e?.VehicleEntity)?.GetComponent(265))?.RemoveTagForPassenger(t, 1, 1937468570)
+        (t?.GetComponent(229))?.RemoveTag(-1296410005), ((e?.VehicleEntity)?.GetComponent(267))?.RemoveTagForPassenger(t, 1, 1937468570)
     }
     bY1(e)
     {
@@ -176,12 +176,12 @@ class ShipTogetherModel extends ModelBase_1.ModelBase
     }
     LY1(e)
     {
-        ((Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity)?.GetComponent(227))?.RemoveTag(-844934933), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCoBathSwitchFirstPlayerView; this.IY1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnScreenShotDone; this.Bnu), ModelManager_1.ModelManager.ShowerModel.ExitAndClear()
+        ((Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity)?.GetComponent(229))?.RemoveTag(-844934933), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCoBathSwitchFirstPlayerView; this.IY1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnScreenShotDone; this.Bnu), ModelManager_1.ModelManager.ShowerModel.ExitAndClear()
     }
     Dnu(e)
     {
         var t = Protocol_1.Aki.Protocol.AZ1.create();
-        t.BZ1 = e ? Protocol_1.Aki.Protocol.kZ1.j4n : Protocol_1.Aki.Protocol.kZ1.Proto_Third, Net_1.Net.Call(23750, t, () =>
+        t.BZ1 = e ? Protocol_1.Aki.Protocol.kZ1.j4n : Protocol_1.Aki.Protocol.kZ1.Proto_Third, Net_1.Net.Call(18783, t, () =>
         {})
     }
     CanEnterMotorcycleMovieRideSharingMode(e)
@@ -204,9 +204,9 @@ class ShipTogetherModel extends ModelBase_1.ModelBase
     {
         var e = Protocol_1.Aki.Protocol.Pof.create();
         e.SDs = t;
-        e.Uof = Protocol_1.Aki.Protocol.Bof.Proto_ShareRideMode_MovieMotor, Net_1.Net.Call(25279, e; e =>
+        e.Uof = Protocol_1.Aki.Protocol.Bof.Proto_ShareRideMode_MovieMotor, Net_1.Net.Call(16312, e; e =>
         {
-            e?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25137); this.PostMovieRideSharingModeChangeForMotorcycle(t, !1))
+            e?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16719); this.PostMovieRideSharingModeChangeForMotorcycle(t, !1))
         })
     }
     async OnMovieRideSharingModeChangeForMotorcycle(e)
@@ -240,7 +240,7 @@ this.R0f], ["success", t]); this.xMf?.SetResult(); this.xMf = void 0; this.R0f =
         var e = ModelManager_1.ModelManager.VehicleModel?.RideSharingInfoMap.values().next().value;
         t = e?.RoleId ?? 0;
         i = e?.RoleCreatureId ?? 0;
-        if (i && t) switch (Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity.GetComponent(252)?.VehicleType)
+        if (i && t) switch (Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity.GetComponent(254)?.VehicleType)
         {
             case "Gongduola":
                 ModelManager_1.ModelManager.GameAudioModel.RegisterDriveAudioEvent(t, i);
@@ -256,7 +256,7 @@ this.R0f], ["success", t]); this.xMf?.SetResult(); this.xMf = void 0; this.R0f =
     hLp(e)
     {
         var t = Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity;
-        i = t?.GetComponent(227);
+        i = t?.GetComponent(229);
         t && ControllerHolder_1.ControllerHolder.CreatureController.SetActorVisible(t, !0, !0, !0, "MoonTogether", !1);
         this.QGp = !1, i?.RemoveTag(85955131), i?.RemoveTag(-364969802), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCoBathSwitchFirstPlayerView; this.sLp), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnScreenShotDone; this.Bnu), ModelManager_1.ModelManager.MoonTogetherModel.ExitAndClear(), ModelManager_1.ModelManager.MoonTogetherModel.ClearCurInviteRole()
     }
@@ -270,7 +270,7 @@ this.R0f], ["success", t]); this.xMf?.SetResult(); this.xMf = void 0; this.R0f =
     }
     zbl()
     {
-        switch (Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity.GetComponent(252)?.VehicleType)
+        switch (Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity.GetComponent(254)?.VehicleType)
         {
             case "Gongduola":
                 ModelManager_1.ModelManager.GameAudioModel.RemoveDriveAudioEvent();
@@ -283,20 +283,20 @@ this.R0f], ["success", t]); this.xMf?.SetResult(); this.xMf = void 0; this.R0f =
     {
         var e = ModelManager_1.ModelManager.VehicleModel?.RideSharingInfoMap.values().next().value;
         t = e?.RoleId ?? 0;
-        (e?.RoleCreatureId ?? 0) && t && "Motorcycle" === (e = Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity.GetComponent(252))?.VehicleType && ((e?.VehicleEntity)?.GetComponent(265))?.AddTag(1532403006)
+        (e?.RoleCreatureId ?? 0) && t && "Motorcycle" === (e = Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity.GetComponent(254))?.VehicleType && ((e?.VehicleEntity)?.GetComponent(267))?.AddTag(1532403006)
     }
     Ddp()
     {
-        var e = Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity.GetComponent(252);
-        "Motorcycle" === e?.VehicleType && ((e?.VehicleEntity)?.GetComponent(265))?.RemoveTag(1532403006)
+        var e = Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity.GetComponent(254);
+        "Motorcycle" === e?.VehicleType && ((e?.VehicleEntity)?.GetComponent(267))?.RemoveTag(1532403006)
     }
     jGp(e, t, i)
     {
-        "CyberpunkShareEmptyVehicle" === ((Global_1.Global.BaseCharacter?.GetEntityNoBlueprint())?.GetComponent(252))?.VehicleType && this.XGp(e, t, i)
+        "CyberpunkShareEmptyVehicle" === ((Global_1.Global.BaseCharacter?.GetEntityNoBlueprint())?.GetComponent(254))?.VehicleType && this.XGp(e, t, i)
     }
     $Gp(e, t)
     {
-        "CyberpunkShareEmptyVehicle" === ((Global_1.Global.BaseCharacter?.GetEntityNoBlueprint())?.GetComponent(252))?.VehicleType && this.YGp(e, t)
+        "CyberpunkShareEmptyVehicle" === ((Global_1.Global.BaseCharacter?.GetEntityNoBlueprint())?.GetComponent(254))?.VehicleType && this.YGp(e, t)
     }
 }
 exports.ShipTogetherModel = ShipTogetherModel;

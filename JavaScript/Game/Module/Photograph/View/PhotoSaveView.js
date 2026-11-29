@@ -265,7 +265,7 @@ this.nKi]]
     }
     async h5v(e)
     {
-        var t = this.adS(e);
+        var t = this.GfS(e);
         i = (this.Q6y(!1, t[0]); this.o5v = new GachaShareTenPanel_1.GachaShareTenPanel; this.o5v.OpenParam = t, ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("UiView_SettlementShare"));
         await this.o5v.OnlyCreateByPathAsync(i; this.GetItem(36));
         this.AddChild(this.o5v);
@@ -293,7 +293,7 @@ this.nKi]]
         });
         this.GetVerticalLayout(38).RootUIComp.SetUIActive(1 < h.length)
     }
-    adS(e)
+    GfS(e)
     {
         const r = e =>
         {

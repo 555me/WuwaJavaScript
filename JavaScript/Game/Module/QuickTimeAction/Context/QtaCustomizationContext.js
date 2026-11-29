@@ -27,7 +27,8 @@ class QtaCustomizationContext extends QtaContextBase_1.QtaContextBase
     }
     get QtaCustomizationLogic()
     {
-        if (this.kOC) return this.kOC
+        if (this.kOC) return this.kOC;
+        QtaLog_1.QtaLog.Debug(this, "Qta定制型：未正确初始化")
     }
     OnSetConfig(t)
     {

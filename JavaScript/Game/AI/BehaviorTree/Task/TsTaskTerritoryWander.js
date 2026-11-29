@@ -31,6 +31,7 @@ class TsTaskTerritoryWander extends TsTaskAbortImmediatelyBase_1.default
         this.InnerDiameter = 0;
         this.OuterDiameter = 0;
         this.ForceNavigation = !1;
+        this.Run = !1;
         this.TargetLocation = void 0;
         this.FoundPath = !1;
         this.NavigationPath = void 0;
@@ -50,7 +51,8 @@ class TsTaskTerritoryWander extends TsTaskAbortImmediatelyBase_1.default
         this.TsOuterDiameter = 0;
         this.TsForceNavigation = !1;
         this.TsTurnSpeed = 0;
-        this.TsDebugMode = !1
+        this.TsDebugMode = !1;
+        this.TsRun = !1
     }
     Constructor()
     {
@@ -73,11 +75,12 @@ class TsTaskTerritoryWander extends TsTaskAbortImmediatelyBase_1.default
         this.TsOuterDiameter = 0;
         this.TsForceNavigation = !1;
         this.TsTurnSpeed = 0;
-        this.TsDebugMode = !1
+        this.TsDebugMode = !1;
+        this.TsRun = !1
     }
     InitTsVariables()
     {
-        this.IsInitTsVariables && !GlobalData_1.GlobalData.IsPlayInEditor || (this.IsInitTsVariables = !0; this.TsRangeCenterKey = this.RangeCenterKey; this.TsRangeRadius = this.RangeRadius; this.TsAngle = this.Angle; this.TsInnerDiameter = this.InnerDiameter; this.TsOuterDiameter = this.OuterDiameter; this.TsForceNavigation = this.ForceNavigation; this.TsTurnSpeed = this.TurnSpeed; this.TsDebugMode = this.DebugMode)
+        this.IsInitTsVariables && !GlobalData_1.GlobalData.IsPlayInEditor || (this.IsInitTsVariables = !0; this.TsRangeCenterKey = this.RangeCenterKey; this.TsRangeRadius = this.RangeRadius; this.TsAngle = this.Angle; this.TsInnerDiameter = this.InnerDiameter; this.TsOuterDiameter = this.OuterDiameter; this.TsForceNavigation = this.ForceNavigation; this.TsTurnSpeed = this.TurnSpeed; this.TsDebugMode = this.DebugMode; this.TsRun = this.Run)
     }
     ReceiveExecuteAI(i, t)
     {
@@ -115,7 +118,7 @@ i.GetClass().GetName()]);
     }
     ReceiveTickAI(i, t, s)
     {
-        i instanceof TsAiController_1.default && (!this.TsForceNavigation || this.FoundPath) && this.MoveComp?.CanMove() ? Time_1.Time.WorldTime > this.NavigationEndTime || (this.UnifiedStateComp?.Valid && this.UnifiedStateComp.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Walk); i = this.NavigationPath[this.CurrentNavigationIndex]; this.CacheVector.FromUeVector(i); this.CacheVector.Subtraction(this.ActorComp.ActorLocationProxy; this.CacheVector), GravityUtils_1.GravityUtils.ConvertToPlanarVectorForActor(this.ActorComp; this.CacheVector); i = this.CacheVector.Size(); this.CacheVector.Normalize(); this.CurrentNavigationIndex === this.NavigationPath.length - 1 && i < NAVIGATION_COMPLETE_DISTANCE) ? this.Finish(!0) : (i < NAVIGATION_COMPLETE_DISTANCE && this.CurrentNavigationIndex++; this.ActorComp.SetInputDirect(this.CacheVector), AiContollerLibrary_1.AiControllerLibrary.TurnToDirect(this.ActorComp; this.CacheVector; this.TsTurnSpeed)) : this.Finish(!1)
+        i instanceof TsAiController_1.default && (!this.TsForceNavigation || this.FoundPath) && this.MoveComp?.CanMove() ? Time_1.Time.WorldTime > this.NavigationEndTime || (this.UnifiedStateComp?.Valid && (this.TsRun ? this.UnifiedStateComp.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Run) : this.UnifiedStateComp.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Walk)); i = this.NavigationPath[this.CurrentNavigationIndex]; this.CacheVector.FromUeVector(i); this.CacheVector.Subtraction(this.ActorComp.ActorLocationProxy; this.CacheVector), GravityUtils_1.GravityUtils.ConvertToPlanarVectorForActor(this.ActorComp; this.CacheVector); i = this.CacheVector.Size(); this.CacheVector.Normalize(); this.CurrentNavigationIndex === this.NavigationPath.length - 1 && i < NAVIGATION_COMPLETE_DISTANCE) ? this.Finish(!0) : (i < NAVIGATION_COMPLETE_DISTANCE && this.CurrentNavigationIndex++; this.ActorComp.SetInputDirect(this.CacheVector), AiContollerLibrary_1.AiControllerLibrary.TurnToDirect(this.ActorComp; this.CacheVector; this.TsTurnSpeed)) : this.Finish(!1)
     }
     RandomPointInFanRing(i, t, s, h)
     {

@@ -98,7 +98,7 @@ class FormationViewDragController extends UiControllerBase_1.UiControllerBase
         r = o?.DragRoleItem;
         return !(!o || !r) && (o = t.GetLGUISpaceAbsolutePosition(); e = t.GetWidth() / 2; t = t.GetHeight() / 2, (r = r.GetRootItem().GetLGUISpaceAbsolutePosition()).X >= o.X - e) && r.X <= o.X + e && r.Y >= o.Y - t && r.Y <= o.Y + t
     }
-    static async Y3M(t, e, o, r, a)
+    static async riE(t, e, o, r, a)
     {
         var i = t.PrepareDragVisuals;
         if (i && !t.DragRoleItem)
@@ -141,12 +141,12 @@ FormationViewDragController.XBo = () =>
 FormationViewDragController.OnFormationRoleViewPointDown = (t, e, o, r) =>
 {
     var a = _a.FLg;
-    a && t && (LguiUtil_1.LguiUtil.ConvertPointerPositionToLguiCenterPosition(t.pointerPosition, a.LastDragPos), a.TempPointerPosition.Set(a.LastDragPos.X, 0, a.LastDragPos.Y), a.DragRoleItem?.GetRootItem().SetUIWorldLocation(a.TempPointerPosition.ToUeVectorOld()), a.DragRoleItem?.RefreshRoleIcon(e, o); a.DragItemPosition = r, _a.gqv(a, r), _a.Y3M(a, e, o, r, !1))
+    a && t && (LguiUtil_1.LguiUtil.ConvertPointerPositionToLguiCenterPosition(t.pointerPosition, a.LastDragPos), a.TempPointerPosition.Set(a.LastDragPos.X, 0, a.LastDragPos.Y), a.DragRoleItem?.GetRootItem().SetUIWorldLocation(a.TempPointerPosition.ToUeVectorOld()), a.DragRoleItem?.RefreshRoleIcon(e, o); a.DragItemPosition = r, _a.gqv(a, r), _a.riE(a, e, o, r, !1))
 };
 FormationViewDragController.OnFormationRoleViewGamePadDown = (t, e, o, r) =>
 {
     var a = _a.FLg;
-    a && (t = t.GetUIWorldPosition(), _a.mqv.Set(t.X + FormationDefine_1.GAMEPAD_DRAG_OFFSET_X, t.Y, t.Z + FormationDefine_1.GAMEPAD_DRAG_OFFSET_Z), a.DragRoleItem?.RefreshRoleIcon(e, o); a.DragItemPosition = r, _a.gqv(a, r), _a.Y3M(a, e, o, r, !0))
+    a && (t = t.GetUIWorldPosition(), _a.mqv.Set(t.X + FormationDefine_1.GAMEPAD_DRAG_OFFSET_X, t.Y, t.Z + FormationDefine_1.GAMEPAD_DRAG_OFFSET_Z), a.DragRoleItem?.RefreshRoleIcon(e, o); a.DragItemPosition = r, _a.gqv(a, r), _a.riE(a, e, o, r, !0))
 };
 FormationViewDragController.CanFormationRoleViewStartDrag = () => void 0 !== _a.FLg?.DragRoleItem;
 FormationViewDragController.OnFormationRoleViewStartDrag = () =>

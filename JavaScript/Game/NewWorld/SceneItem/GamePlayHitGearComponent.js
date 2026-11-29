@@ -172,7 +172,7 @@ let GamePlayHitGearComponent = GamePlayHitGearComponent_1 = class GamePlayHitGea
     }
     OnStart()
     {
-        if (this.Hte = this.Entity.GetComponent(224), !this.Hte) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 30, "[SceneItemPatrolComponent.OnInit] SceneItemPatrolComponent初始化失败 Actor Component Undefined"), !1;
+        if (this.Hte = this.Entity.GetComponent(226), !this.Hte) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 30, "[SceneItemPatrolComponent.OnInit] SceneItemPatrolComponent初始化失败 Actor Component Undefined"), !1;
         if (this.Jun = this.Entity.GetComponent(173); this.Jun.RegisterComponent(this; this.Lo); this._pn = this.Entity.GetComponent(76); this.Gce = this.Entity.GetComponent(146); this._pn?.SetEnableMovementSync(!1, "GamePlayHitGearComponent OnStart默认关闭"); this.icn && this.zun)
         {
             var t = ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(this.zun);
@@ -213,7 +213,7 @@ this.zun]), !1;
                 for (var [i, o] of this._Pl)
                 {
                     var i = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(i);
-                    n = i.Entity?.GetComponent(227);
+                    n = i.Entity?.GetComponent(229);
                     if (n)
                     {
                         for (var [s, r] of o.TagListeners) r || (r = n.ListenForTagAddOrRemove(s; this.CPl)) && o.TagListeners.set(s, r);
@@ -290,14 +290,14 @@ this.Entity.GetComponent(0)?.GetPbDataId()]); this.m5i + 1 !== Time_1.Time.Frame
                 if (t.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrTargetGearFinished) Log_1.Log.CheckWarn() && Log_1.Log.Warn("World", 32, "靶机关已完成");
                 else
                 {
-                    if (t.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrTargetGearEntityNotExist) return t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? t.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrOnlineInteractNoPermission ? void 0 : void ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 15616) : void(this.Entity?.Valid && EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.UpdateSceneItemState));
+                    if (t.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrTargetGearEntityNotExist) return t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? t.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrOnlineInteractNoPermission ? void 0 : void ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 18402) : void(this.Entity?.Valid && EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.UpdateSceneItemState));
                     Log_1.Log.CheckWarn() && Log_1.Log.Warn("World", 32, "靶机关不存在")
                 }
         })
     }
     IsCanBeManipulateLock()
     {
-        var t = this.Entity.GetComponent(218);
+        var t = this.Entity.GetComponent(220);
         return -1590436469 === this.scn && t.HasTag(-3775711)
     }
     GetHitPoint()
@@ -317,7 +317,7 @@ this.Entity.GetComponent(0)?.GetPbDataId()]); this.m5i + 1 !== Time_1.Time.Frame
             {
                 t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t);
                 if (!t?.Valid) return !1;
-                t = t.Entity?.GetComponent(227);
+                t = t.Entity?.GetComponent(229);
                 if (!t) return !1;
                 if (!t.HasAnyTag(e.TagListeners.keys())) return !1
             }

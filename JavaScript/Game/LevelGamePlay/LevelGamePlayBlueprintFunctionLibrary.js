@@ -12,17 +12,73 @@ class LevelGamePlayBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
 {
     Constructor()
     {}
-    static ApplyScanEffect(e, r)
+    static CanEnterConsciousnessManifest(e)
     {
-        return ControllerHolder_1.ControllerHolder.LevelGamePlayController.HandleScanResponse(e, r)
+        throw new Error("Implemented in C#.")
+    }
+    static IsConsciousnessManifestActive(e)
+    {
+        throw new Error("Implemented in C#.")
+    }
+    static EnterConsciousnessManifest(e)
+    {
+        throw new Error("Implemented in C#.")
+    }
+    static ExitConsciousnessManifest(e, t)
+    {
+        throw new Error("Implemented in C#.")
+    }
+    static CanFireConsciousnessResonance(e)
+    {
+        throw new Error("Implemented in C#.")
+    }
+    static GetConsciousnessBubbleShotPlanId(e)
+    {
+        throw new Error("Implemented in C#.")
+    }
+    static GetConsciousnessBubbleShotTargetLocation(e)
+    {
+        throw new Error("Implemented in C#.")
+    }
+    static GetConsciousnessBubbleColor(e)
+    {
+        throw new Error("Implemented in C#.")
+    }
+    static RegisterConsciousnessBubbleBullet(e, t, n)
+    {
+        throw new Error("Implemented in C#.")
+    }
+    static GetConsciousnessManifestMode(e)
+    {
+        throw new Error("Implemented in C#.")
+    }
+    static GetConsciousnessManifestRadius(e)
+    {
+        throw new Error("Implemented in C#.")
+    }
+    static SetConsciousnessManifestProfileSet(e)
+    {
+        throw new Error("Implemented in C#.")
+    }
+    static ClearConsciousnessManifestProfileSet()
+    {
+        throw new Error("Implemented in C#.")
+    }
+    static GetActiveConsciousnessManifestProfile(e)
+    {
+        throw new Error("Implemented in C#.")
+    }
+    static ApplyScanEffect(e, t)
+    {
+        return ControllerHolder_1.ControllerHolder.LevelGamePlayController.HandleScanResponse(e, t)
     }
     static ClearAllScanEffects()
     {
         ControllerHolder_1.ControllerHolder.LevelGamePlayController.HandleClearAllScanEffect()
     }
-    static SceneInteractionBind(e, r, t)
+    static SceneInteractionBind(e, t, n)
     {
-        SceneInteractionManager_1.SceneInteractionManager.Get().EmitActor(e, r, t)
+        SceneInteractionManager_1.SceneInteractionManager.Get().EmitActor(e, t, n)
     }
     static GetScanMaxDistance()
     {
@@ -34,33 +90,33 @@ class LevelGamePlayBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     }
     static GetPolygonListFromSplines(e)
     {
-        var r = UE.NewArray(UE.KuroGeometrySimplePolygon);
-        t = (0, puerts_1.$unref)(e);
-        for (let e = 0; e < t.Num(); e++)
+        var t = UE.NewArray(UE.KuroGeometrySimplePolygon);
+        n = (0, puerts_1.$unref)(e);
+        for (let e = 0; e < n.Num(); e++)
         {
-            var n, a;
-            i = t.Get(e);
-            i?.IsValid() && (n = new UE.KuroGeometrySimplePolygon; n = (0, puerts_1.$ref)(n), (a = new UE.KuroSplineSamplingOptions).SampleSpacing = 3, UE.KuroSimplePolygonLibrary.SampleSplineToPolygon(i, n, a); i = (0, puerts_1.$unref)(n), r.Add(i))
+            var r, s;
+            o = n.Get(e);
+            o?.IsValid() && (r = new UE.KuroGeometrySimplePolygon; r = (0, puerts_1.$ref)(r), (s = new UE.KuroSplineSamplingOptions).SampleSpacing = 3, UE.KuroSimplePolygonLibrary.SampleSplineToPolygon(o, r, s); o = (0, puerts_1.$unref)(r), t.Add(o))
         }
-        return UE.KuroPolygonListLibrary.CreatePolygonListFromSimplePolygons(r)
+        return UE.KuroPolygonListLibrary.CreatePolygonListFromSimplePolygons(t)
     }
-    static PolygonsOpenPathsDifferenceViaSplines(e, r, t, n, a)
+    static PolygonsOpenPathsDifferenceViaSplines(e, t, n, r, s)
     {
         e = LevelGamePlayBlueprintFunctionLibrary.GetPolygonListFromSplines(e);
-        r = LevelGamePlayBlueprintFunctionLibrary.GetPolygonListFromSplines(r);
-        return UE.KuroPolygonListLibrary.PolygonsOpenPathsDifference(e, r, t, n, a)
+        t = LevelGamePlayBlueprintFunctionLibrary.GetPolygonListFromSplines(t);
+        return UE.KuroPolygonListLibrary.PolygonsOpenPathsDifference(e, t, n, r, s)
     }
     static DifferenceSelectedActorsSplines()
     {
-        var r = UE.VRScoutingInteractor.GetSelectedActors();
-        t = UE.NewArray(UE.SplineComponent);
+        var t = UE.VRScoutingInteractor.GetSelectedActors();
         n = UE.NewArray(UE.SplineComponent);
-        for (let e = 0; e < r.Num(); e++)
+        r = UE.NewArray(UE.SplineComponent);
+        for (let e = 0; e < t.Num(); e++)
         {
-            var a = r.Get(e);
-            a?.IsValid() && (a = a.GetComponentByClass(UE.SplineComponent.StaticClass()), (0 === e ? t : n).Add(a))
+            var s = t.Get(e);
+            s?.IsValid() && (s = s.GetComponentByClass(UE.SplineComponent.StaticClass()), (0 === e ? n : r).Add(s))
         }
-        return LevelGamePlayBlueprintFunctionLibrary.PolygonsOpenPathsDifferenceViaSplines((0, puerts_1.$ref)(t), (0, puerts_1.$ref)(n), 3, 1, 1)
+        return LevelGamePlayBlueprintFunctionLibrary.PolygonsOpenPathsDifferenceViaSplines((0, puerts_1.$ref)(n), (0, puerts_1.$ref)(r), 3, 1, 1)
     }
     static UseNewScanSystem()
     {

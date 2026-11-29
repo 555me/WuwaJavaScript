@@ -1,4 +1,14 @@
 "use strict";
+var __decorate = this && this.__decorate || function (t, e, i, s)
+{
+    var r;
+    h = arguments.length;
+    a = h < 3 ? e : null === s ? s = Object.getOwnPropertyDescriptor(e, i) : s;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) a = Reflect.decorate(t, e, i, s);
+    else
+        for (var f = t.length - 1; 0 <= f; f--)(r = t[f]) && (a = (h < 3 ? r(a) : 3 < h ? r(e, i, a) : r(e, i)) || a);
+    return 3 < h && a && Object.defineProperty(e, i, a), a
+};
 Object.defineProperty(exports, "__esModule",
 {
     value: !0
@@ -76,7 +86,7 @@ this.YQo])
         if (this.QQo?.RemoveListener(this.KQo.ListenAttributeId; this._yo); 3 === this.GoalType && 0 < this.dvy.size)
         {
             var t, e;
-            i = this.OwnerEntity?.CheckGetComponent(227);
+            i = this.OwnerEntity?.CheckGetComponent(229);
             for ([t, e] of this.dvy) i?.TagContainer.UpdateExactTag(2, t, -e);
             this.dvy.clear()
         }
@@ -170,12 +180,32 @@ this.YQo])
             for (const h of this.Ids)
             {
                 var s = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(h);
-                r = ((this.OwnerEntity?.CheckGetComponent(227))?.TagContainer.UpdateExactTag(2, s, i), (this.dvy.get(s) ?? 0) + i);
+                r = ((this.OwnerEntity?.CheckGetComponent(229))?.TagContainer.UpdateExactTag(2, s, i), (this.dvy.get(s) ?? 0) + i);
                 r <= 0 ? this.dvy.delete(s) : this.dvy.set(s, r)
             }
         }
     }
+    GetDebugEffectString()
+    {
+        let t = this.KQo?.GetDebugString() + "时";
+        switch (this.GoalType)
+        {
+            case 0:
+                t += "添加buff " + this.Ids;
+                break;
+            case 1:
+                t += "创建子弹 " + this.Ids;
+                break;
+            case 2:
+                t += "移除buff " + this.Ids;
+                break;
+            case 3:
+                t += "添加Tag " + this.Ids
+        }
+        return t
+    }
 }
+__decorate([Macro_1.MethodPruner], AttributeEventEffects.prototype, "GetDebugEffectString", null);
 exports.AttributeEventEffects = AttributeEventEffects;
 class AttributeConvert extends ExtraEffectBase_1.BuffEffect
 {
@@ -247,7 +277,7 @@ this.xul]));
     {
         if (!this.Bul || this.Pul !== CharacterAttributeTypes_1.EAttributeId.Proto_EAttributeType_None)
         {
-            var t = this.ExactOwnerEntity.CheckGetComponent(232);
+            var t = this.ExactOwnerEntity.CheckGetComponent(234);
             for (const i of t?.GetTargetComponents(191) ?? [])
             {
                 const s = i.Entity;
@@ -263,7 +293,7 @@ this.xul]));
     }
     OnRemoved()
     {
-        var t = this.ExactOwnerEntity.CheckGetComponent(232);
+        var t = this.ExactOwnerEntity.CheckGetComponent(234);
         for (const h of t?.GetTargetComponents(191) ?? [])
         {
             var e = h.Entity;
@@ -295,6 +325,23 @@ this.xul]));
 this.ActiveHandleId], ["buff Id";
 this.BuffId])
     }
+    GetDebugEffectString()
+    {
+        let t = "属性" + this.xul;
+        switch (this.bul)
+        {
+            case 2:
+                t += "任何变化的";
+                break;
+            case 0:
+                t += "减少的";
+                break;
+            case 1:
+                t += "增加的"
+        }
+        return t = (t += (this.qul ? "绝对值" : "") + this.Bul ? "万分比" : "数值") + (`按照${(100*this.dBi).toFixed(2)}% + ${this.yB}转换为属性` + this.wul)
+    }
 }
+__decorate([Macro_1.MethodPruner], AttributeConvert.prototype, "GetDebugEffectString", null);
 exports.AttributeConvert = AttributeConvert;
 //# sourceMappingURL=ExtraEffectAttributeEvent.js.map

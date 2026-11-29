@@ -22,16 +22,16 @@ class TrapDefenseController extends UiControllerBase_1.UiControllerBase
 {
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(23974; this.c9u), Net_1.Net.Register(25763; e =>
+        Net_1.Net.Register(18970; this.c9u), Net_1.Net.Register(26406; e =>
         {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefenseEvent", 70, "L7u", ["增益Buff全量更新通知", e]), ModelManager_1.ModelManager.TrapDefenseModel?.ProtoBdBuffAllUpdateNotify(e)
-        }), Net_1.Net.Register(22298; e =>
+        }), Net_1.Net.Register(24152; e =>
         {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefenseEvent", 70, "I7u", ["增益Buff选择通知", e]), ModelManager_1.ModelManager.TrapDefenseModel?.ProtoBdBuffSelectUpdateNotify(e)
-        }), Net_1.Net.Register(21410; e =>
+        }), Net_1.Net.Register(26179; e =>
         {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefenseEvent", 70, "Wud", ["增益Buff获得更新通知", e]), ModelManager_1.ModelManager.TrapDefenseModel?.ProtoBdBuffGetUpdateNotify(e)
-        }), Net_1.Net.Register(19577; this.KHc), Net_1.Net.Register(26815; this.XHc), Net_1.Net.Register(16748; this.WYc), Net_1.Net.Register(27045; this.QYc), Net_1.Net.Register(26436; this.gid), Net_1.Net.Register(18546; this.U0d)
+        }), Net_1.Net.Register(17146; this.KHc), Net_1.Net.Register(25161; this.XHc), Net_1.Net.Register(15100; this.WYc), Net_1.Net.Register(25993; this.QYc), Net_1.Net.Register(24367; this.gid), Net_1.Net.Register(23273; this.U0d)
     }
     static OnAddOpenViewCheckFunction()
     {
@@ -43,7 +43,7 @@ class TrapDefenseController extends UiControllerBase_1.UiControllerBase
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(23974), Net_1.Net.UnRegister(25763), Net_1.Net.UnRegister(22298), Net_1.Net.UnRegister(19577), Net_1.Net.UnRegister(26815), Net_1.Net.UnRegister(16748), Net_1.Net.UnRegister(27045), Net_1.Net.UnRegister(26436), Net_1.Net.UnRegister(18546)
+        Net_1.Net.UnRegister(18970), Net_1.Net.UnRegister(26406), Net_1.Net.UnRegister(24152), Net_1.Net.UnRegister(17146), Net_1.Net.UnRegister(25161), Net_1.Net.UnRegister(15100), Net_1.Net.UnRegister(25993), Net_1.Net.UnRegister(24367), Net_1.Net.UnRegister(23273)
     }
     static OnAddEvents()
     {
@@ -56,9 +56,9 @@ class TrapDefenseController extends UiControllerBase_1.UiControllerBase
     static RequestTrapDefenseUseItem(r)
     {
         var e = Protocol_1.Aki.Protocol.dZc.create();
-        e.bzc = r, Net_1.Net.Call(16123, e; e =>
+        e.bzc = r, Net_1.Net.Call(19928, e; e =>
         {
-            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_TrapDefenseItemNotEnough ? Log_1.Log.CheckInfo() && Log_1.Log.Info("TowerDefenseEvent", 10, "塔防尝试使用道具不足", ["ItemId", r]) : e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28819) : (e = ModelManager_1.ModelManager.TrapDefenseModel?.BattleInventoryData.GetItemData(r)) && e.IsUseSkill && (TDPlayerController_1.TowerDefensePlayerController.PlayerDoSkill(e.SkillIndex), ModelManager_1.ModelManager.TrapDefenseModel?.BattleData.RefreshExploreSkillData()))
+            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_TrapDefenseItemNotEnough ? Log_1.Log.CheckInfo() && Log_1.Log.Info("TowerDefenseEvent", 10, "塔防尝试使用道具不足", ["ItemId", r]) : e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29077) : (e = ModelManager_1.ModelManager.TrapDefenseModel?.BattleInventoryData.GetItemData(r)) && e.IsUseSkill && (TDPlayerController_1.TowerDefensePlayerController.PlayerDoSkill(e.SkillIndex), ModelManager_1.ModelManager.TrapDefenseModel?.BattleData.RefreshExploreSkillData()))
         })
     }
     static OpenOrganDevelop(e, o; r = 0; a = void 0)
@@ -76,9 +76,9 @@ class TrapDefenseController extends UiControllerBase_1.UiControllerBase
     static RequestTrapDefenseDevelopReset()
     {
         var e = Protocol_1.Aki.Protocol.iHc.create();
-        e.w6n = ModelManager_1.ModelManager.TrapDefenseModel.GetActivityId(), Net_1.Net.Call(21084, e; e =>
+        e.w6n = ModelManager_1.ModelManager.TrapDefenseModel.GetActivityId(), Net_1.Net.Call(19483, e; e =>
         {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24446) : (ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("TrapDefense_Building_Reset_Text"), ModelManager_1.ModelManager.TrapDefenseModel.ViewModelBuildingDevelop.ResetAllOrgan(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TrapDefenseOnDevelopResetAll))
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23351) : (ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("TrapDefense_Building_Reset_Text"), ModelManager_1.ModelManager.TrapDefenseModel.ViewModelBuildingDevelop.ResetAllOrgan(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TrapDefenseOnDevelopResetAll))
         })
     }
     static RequestTrapDefenseDevelopLevelUp(e)
@@ -96,17 +96,17 @@ class TrapDefenseController extends UiControllerBase_1.UiControllerBase
     static XYc(e, r)
     {
         var o = Protocol_1.Aki.Protocol.N9c.create();
-        o.s5n = e, Net_1.Net.Call(18133, o; e =>
+        o.s5n = e, Net_1.Net.Call(19912, o; e =>
         {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21393) : (ModelManager_1.ModelManager.TrapDefenseModel.ViewModelBuildingDevelop.OnItemUpdate(r), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("TowerDefense_Building_LevelUp"))
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 15415) : (ModelManager_1.ModelManager.TrapDefenseModel.ViewModelBuildingDevelop.OnItemUpdate(r), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("TowerDefense_Building_LevelUp"))
         })
     }
     static KYc(e, r)
     {
         var o = Protocol_1.Aki.Protocol.$9c.create();
-        o.s5n = e, Net_1.Net.Call(20936, o; e =>
+        o.s5n = e, Net_1.Net.Call(19904, o; e =>
         {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24981) : (ModelManager_1.ModelManager.TrapDefenseModel.ViewModelBuildingDevelop.OnItemUpdate(r), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("TowerDefense_Building_LevelUp"))
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19686) : (ModelManager_1.ModelManager.TrapDefenseModel.ViewModelBuildingDevelop.OnItemUpdate(r), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("TowerDefense_Building_LevelUp"))
         })
     }
     static RequestTrapDefenseDevelopResetOne(e)
@@ -124,17 +124,17 @@ class TrapDefenseController extends UiControllerBase_1.UiControllerBase
     static zYc(e, r)
     {
         var o = Protocol_1.Aki.Protocol.J9c.create();
-        o.s5n = e, Net_1.Net.Call(18594, o; e =>
+        o.s5n = e, Net_1.Net.Call(21234, o; e =>
         {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20421) : (ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("TrapDefense_Building_Reset_Text"), ModelManager_1.ModelManager.TrapDefenseModel.ViewModelBuildingDevelop.OnItemUpdate(r))
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 17312) : (ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("TrapDefense_Building_Reset_Text"), ModelManager_1.ModelManager.TrapDefenseModel.ViewModelBuildingDevelop.OnItemUpdate(r))
         })
     }
     static YYc(e, r)
     {
         var o = Protocol_1.Aki.Protocol.eHc.create();
-        o.s5n = e, Net_1.Net.Call(26508, o; e =>
+        o.s5n = e, Net_1.Net.Call(25324, o; e =>
         {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29607) : (ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("TrapDefense_Building_Reset_Text"), ModelManager_1.ModelManager.TrapDefenseModel.ViewModelBuildingDevelop.OnItemUpdate(r))
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20121) : (ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("TrapDefense_Building_Reset_Text"), ModelManager_1.ModelManager.TrapDefenseModel.ViewModelBuildingDevelop.OnItemUpdate(r))
         })
     }
     static async RequestTrapDefenseDevelopBranch(e)
@@ -145,14 +145,14 @@ class TrapDefenseController extends UiControllerBase_1.UiControllerBase
     static async ZYc(e, r, o)
     {
         var a = Protocol_1.Aki.Protocol.j9c.create();
-        e = (a.s5n = e; a.yHc = r, await Net_1.Net.CallAsync(17310, a));
-        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 16970) && (ModelManager_1.ModelManager.TrapDefenseModel.ViewModelBuildingDevelop.OnItemUpdate(o), !0)
+        e = (a.s5n = e; a.yHc = r, await Net_1.Net.CallAsync(21551, a));
+        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 18102) && (ModelManager_1.ModelManager.TrapDefenseModel.ViewModelBuildingDevelop.OnItemUpdate(o), !0)
     }
     static async JYc(e, r, o)
     {
         var a = Protocol_1.Aki.Protocol.Q9c.create();
-        e = (a.s5n = e; a.yHc = r, await Net_1.Net.CallAsync(16263, a));
-        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 27327) && (ModelManager_1.ModelManager.TrapDefenseModel.ViewModelBuildingDevelop.OnItemUpdate(o), !0)
+        e = (a.s5n = e; a.yHc = r, await Net_1.Net.CallAsync(22875, a));
+        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 17127) && (ModelManager_1.ModelManager.TrapDefenseModel.ViewModelBuildingDevelop.OnItemUpdate(o), !0)
     }
     static OpenPauseView()
     {
@@ -229,14 +229,14 @@ class TrapDefenseController extends UiControllerBase_1.UiControllerBase
     static async RequestBdBuffSelect(e)
     {
         var r = Protocol_1.Aki.Protocol.R7u.create();
-        e = (r.P7u = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 70, "R7u", ["", r]), await Net_1.Net.CallAsync(18252, r));
-        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 70, "w7u", ["", e]), !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 25867)
+        e = (r.P7u = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 70, "R7u", ["", r]), await Net_1.Net.CallAsync(29325, r));
+        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 70, "w7u", ["", e]), !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 15724)
     }
     static async RequestBdBuffRefresh()
     {
         var e = Protocol_1.Aki.Protocol.T7u.create();
-        e = (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 70, "T7u", ["", e]), await Net_1.Net.CallAsync(25671, e));
-        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 70, "b7u", ["", e]), !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 20307) && (ModelManager_1.ModelManager.TrapDefenseModel?.ProtoBdBuffRefreshResponse(e), !0)
+        e = (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 70, "T7u", ["", e]), await Net_1.Net.CallAsync(25031, e));
+        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 70, "b7u", ["", e]), !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 26989) && (ModelManager_1.ModelManager.TrapDefenseModel?.ProtoBdBuffRefreshResponse(e), !0)
     }
     static async RequestChallenge(e; r = !1)
     {
@@ -250,48 +250,48 @@ class TrapDefenseController extends UiControllerBase_1.UiControllerBase
     static async RequestTrapDefenseChallengeQuit(e)
     {
         var r = Protocol_1.Aki.Protocol.Y9c.create();
-        e = (AudioSystem_1.AudioSystem.ExecuteAction("play_2_6_tower_defence_music_ingame", 0); r.eou = e, await Net_1.Net.CallAsync(24031, r));
-        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 27534)
+        e = (AudioSystem_1.AudioSystem.ExecuteAction("play_2_6_tower_defence_music_ingame", 0); r.eou = e, await Net_1.Net.CallAsync(25142, r));
+        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 15534)
     }
     static async RequestTrapDefenseSlotUpdate(e)
     {
         var r = Protocol_1.Aki.Protocol.sHc.create();
-        e = (r.q6n = e, await Net_1.Net.CallAsync(28106, r));
-        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 20401)
+        e = (r.q6n = e, await Net_1.Net.CallAsync(16311, r));
+        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 26184)
     }
     static async RequestTrapDefenseCurChallengeInfo()
     {
         var e = Protocol_1.Aki.Protocol.qld.create();
-        e = await Net_1.Net.CallAsync(19548, e);
-        return ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 19452) ? 0 : e?.j6n.length ?? 0
+        e = await Net_1.Net.CallAsync(23217, e);
+        return ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 20852) ? 0 : e?.j6n.length ?? 0
     }
     static async RequestTrapDefenseRewardClaim(e)
     {
         var r = Protocol_1.Aki.Protocol.O9c.create();
-        e = (r.BVn = e, await Net_1.Net.CallAsync(24481, r));
-        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 26764)
+        e = (r.BVn = e, await Net_1.Net.CallAsync(24796, r));
+        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 24595)
     }
     static async RequestTrapDefenseSpecialRewardClaim(e)
     {
         var r = Protocol_1.Aki.Protocol.G9c.create();
-        e = (r.BVn = [e], await Net_1.Net.CallAsync(18758, r));
-        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 27113)
+        e = (r.BVn = [e], await Net_1.Net.CallAsync(20032, r));
+        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 26164)
     }
     static async RequestTrapDefenseTechUnlock(e)
     {
         var r = ModelManager_1.ModelManager.TrapDefenseModel.TalentTreeData.NodeIdMap.get(e);
-        return !(!r || !ModelManager_1.ModelManager.TrapDefenseModel.TalentTreeData.CanNodeAfford(r) || ((r = Protocol_1.Aki.Protocol.B9c.create()).s5n = e; e = await Net_1.Net.CallAsync(21102, r), ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 19615)) || (ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("TrapDefenseTalentNodeUpgradeTips"), 0))
+        return !(!r || !ModelManager_1.ModelManager.TrapDefenseModel.TalentTreeData.CanNodeAfford(r) || ((r = Protocol_1.Aki.Protocol.B9c.create()).s5n = e; e = await Net_1.Net.CallAsync(19949, r), ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 29676)) || (ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("TrapDefenseTalentNodeUpgradeTips"), 0))
     }
     static async RequestTrapDefenseShopRefresh()
     {
         var e;
-        return !(ModelManager_1.ModelManager.TrapDefenseModel.ShopData.RemainingRefreshCount <= 0 || (e = Protocol_1.Aki.Protocol.fzc.create(); e = await Net_1.Net.CallAsync(17409, e), ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 29329)) || (ModelManager_1.ModelManager.TrapDefenseModel.ProtoShopRefreshResponse(e), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("TrapDefenseShopRefreshSuccess"), 0))
+        return !(ModelManager_1.ModelManager.TrapDefenseModel.ShopData.RemainingRefreshCount <= 0 || (e = Protocol_1.Aki.Protocol.fzc.create(); e = await Net_1.Net.CallAsync(24991, e), ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 28408)) || (ModelManager_1.ModelManager.TrapDefenseModel.ProtoShopRefreshResponse(e), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("TrapDefenseShopRefreshSuccess"), 0))
     }
     static async RequestTrapDefenseShopPurchase(e, r; o = 1)
     {
         var a = Protocol_1.Aki.Protocol.Czc.create();
-        o = (0 === r ? (a.bzc = e; a.Nzc = "bzc"; a.PJc = o) : 1 === r && (a.Pzc = e; a.Nzc = "Pzc"; a.PJc = 1), await Net_1.Net.CallAsync(17521, a));
-        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(o, 29351) && (void 0 !== o?.Q4n && (ModelManager_1.ModelManager.TrapDefenseModel.ProtoShopPurchaseResponse(o.A8s, e), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("TrapDefenseShopPurchaseSuccess")), !0)
+        o = (0 === r ? (a.bzc = e; a.Nzc = "bzc"; a.PJc = o) : 1 === r && (a.Pzc = e; a.Nzc = "Pzc"; a.PJc = 1), await Net_1.Net.CallAsync(28688, a));
+        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(o, 22989) && (void 0 !== o?.Q4n && (ModelManager_1.ModelManager.TrapDefenseModel.ProtoShopPurchaseResponse(o.A8s, e), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("TrapDefenseShopPurchaseSuccess")), !0)
     }
     static UpdateEnemyPositions()
     {

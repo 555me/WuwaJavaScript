@@ -35,43 +35,43 @@ class GiantSystemQuestView extends UiViewBase_1.UiViewBase
         super(...arguments);
         this.r$y = Protocol_1.Aki.Protocol.Eby.Proto_Fire;
         this.G$y = !1;
-        this.OaS = 1;
+        this.o_S = 1;
         this.Qyi = void 0;
         this.H3e = void 0;
-        this.FaS = void 0;
-        this.bES = new Set;
+        this.n_S = void 0;
+        this.oDS = new Set;
         this.E1u = [];
-        this.NaS = void 0;
-        this.$RS = void 0;
-        this.WRS = void 0;
+        this.s_S = void 0;
+        this.RxS = void 0;
+        this.LxS = void 0;
         this.k$y = () =>
         {
             this.bl()
         };
-        this.PES = () =>
+        this.nDS = () =>
         {
             var t = new GiantQuestGuideItem_1.GiantQuestGuideItem;
-            return t.OnHoverCallBack = this.DES, t
+            return t.OnHoverCallBack = this.aDS, t
         };
-        this.DES = t =>
+        this.aDS = t =>
         {
-            this.xES(t)
+            this.lDS(t)
         };
-        this.VaS = t =>
+        this.a_S = t =>
         {
             var i = ModelManager_1.ModelManager.GiantModel;
-            for (const e of t.GroupAccessIds) i.GetAccessState(e) !== Protocol_1.Aki.Protocol.T0S.Proto_AccessLock && i.MarkAccessRead(e);
+            for (const e of t.GroupAccessIds) i.GetAccessState(e) !== Protocol_1.Aki.Protocol.EMS.Proto_AccessLock && i.MarkAccessRead(e);
             0 < t.SkipConfigId && SkipTaskManager_1.SkipTaskManager.RunByConfigId(t.SkipConfigId, t.AnchorItemId)
         };
-        this.HaS = () =>
+        this.h_S = () =>
         {
             this.d$y(-1)
         };
-        this.jaS = () =>
+        this.l_S = () =>
         {
             this.d$y(1)
         };
-        this.$aS = () =>
+        this.__S = () =>
         {
             var t;
             this._$y() ? ControllerHolder_1.ControllerHolder.GiantController.OpenUnlockConditionView(this.r$y) : (t = {
@@ -84,9 +84,9 @@ class GiantSystemQuestView extends UiViewBase_1.UiViewBase
     {
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIExtendToggle], [2, UE.UIExtendToggle], [3, UE.UIExtendToggle], [4, UE.UILoopScrollViewComponent], [5, UE.UIExtendToggle], [6, UE.UITexture], [7, UE.UIButtonComponent], [8, UE.UIButtonComponent], [9, UE.UISprite], [10, UE.UISprite], [11, UE.UIText], [12, UE.UIText], [13, UE.UIItem], [14, UE.UIText], [15, UE.UIItem], [16, UE.UIItem], [17, UE.UIText], [18, UE.UIItem], [19, UE.UIScrollViewWithScrollbarComponent], [20, UE.UIExtendToggle], [21, UE.UIItem], [22, UE.UIScrollViewWithScrollbarComponent], [23, UE.UIItem], [24, UE.UIButtonComponent], [25, UE.UIItem], [26, UE.UISprite], [27, UE.UISprite], [28, UE.UIText], [29, UE.UIText]];
         this.BtnBindInfo = [[7;
-this.HaS], [8;
-this.jaS], [24;
-this.$aS]]
+this.h_S], [8;
+this.l_S], [24;
+this.__S]]
     }
     OnBeforeCreate()
     {
@@ -97,7 +97,7 @@ this.$aS]]
     async OnBeforeStartAsync()
     {
         var t = this.GetButton(24);
-        void 0 !== t && (this.$RS = new GiantDeliverBtnItem_1.GiantDeliverBtnItem, await this.$RS.Init(t))
+        void 0 !== t && (this.RxS = new GiantDeliverBtnItem_1.GiantDeliverBtnItem, await this.RxS.Init(t))
     }
     OnStart()
     {
@@ -105,27 +105,27 @@ this.$aS]]
         void 0 !== t && (this.H3e = new GenericLayout_1.GenericLayout(t, () =>
         {
             var t = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid;
-            return t.ShowReceivedCallBack = () => this.KRS(), t
+            return t.ShowReceivedCallBack = () => this.wxS(), t
         }));
-        this.KaS();
-        this.QaS();
-        this.XaS();
+        this.c_S();
+        this.d_S();
+        this.m_S();
         this.Qyi = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0));
         this.Qyi.SetCloseCallBack(() =>
         {
             this.CloseMe()
         });
-        this.bES.add(this.r$y);
-        this.OaS = this.p$y();
+        this.oDS.add(this.r$y);
+        this.o_S = this.p$y();
         this.bl();
-        this.QRS()
+        this.bxS()
     }
     OnBeforeDestroy()
     {
-        var t = this.$RS?.GetRedDotItem();
-        void 0 !== t && void 0 !== this.WRS && RedDotController_1.RedDotController.UnBindGivenUi("GiantDeliverable", t; this.WRS);
-        this.WRS = void 0;
-        this.$RS = void 0
+        var t = this.RxS?.GetRedDotItem();
+        void 0 !== t && void 0 !== this.LxS && RedDotController_1.RedDotController.UnBindGivenUi("GiantDeliverable", t; this.LxS);
+        this.LxS = void 0;
+        this.RxS = void 0
     }
     OnAddEventListener()
     {
@@ -134,97 +134,97 @@ this.$aS]]
     OnRemoveEventListener()
     {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnGiantStableValueChange; this.k$y), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnGiantStageCross; this.k$y), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnGiantEcoStatusChange; this.k$y), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnGiantAccessProgressChange; this.k$y);
-        this.BES()
+        this._DS()
     }
-    BES()
+    _DS()
     {
-        if (0 !== this.bES.size)
+        if (0 !== this.oDS.size)
         {
             var t = ModelManager_1.ModelManager.GiantModel;
             i = [];
-            for (const e of this.bES)
+            for (const e of this.oDS)
                 for (const s of GiantConfig_1.GiantConfig.GetEcoItemAccessList(e)) t.HasNewAccess(s.Id) && i.push(s.Id);
-            this.bES.clear(), t.MarkAccessReadBatch(i)
+            this.oDS.clear(), t.MarkAccessReadBatch(i)
         }
     }
-    KaS()
+    c_S()
     {
         var t = this.GetLoopScrollViewComponent(4);
         i = this.GetExtendToggle(5)?.GetOwner();
-        void 0 !== t && void 0 !== i && (this.FaS = new LoopScrollView_1.LoopScrollView(t, i; this.PES))
+        void 0 !== t && void 0 !== i && (this.n_S = new LoopScrollView_1.LoopScrollView(t, i; this.nDS))
     }
-    xES(t)
+    lDS(t)
     {
         t = this.E1u[t]?.GroupAccessIds;
         if (void 0 !== t)
         {
             var i = ModelManager_1.ModelManager.GiantModel;
-            for (const e of t) i.GetAccessState(e) !== Protocol_1.Aki.Protocol.T0S.Proto_AccessLock && i.MarkAccessRead(e)
+            for (const e of t) i.GetAccessState(e) !== Protocol_1.Aki.Protocol.EMS.Proto_AccessLock && i.MarkAccessRead(e)
         }
     }
-    QaS()
+    d_S()
     {
         var t = this.GetScrollViewWithScrollbar(22)?.GetContent()?.GetComponentByClass(UE.UILayoutBase.StaticClass());
         i = this.GetItem(23)?.GetOwner();
-        void 0 !== t && void 0 !== i && (this.NaS = new GenericLayout_1.GenericLayout(t, () => new GiantCollectedCoinItem_1.GiantCollectedCoinItem, i))
+        void 0 !== t && void 0 !== i && (this.s_S = new GenericLayout_1.GenericLayout(t, () => new GiantCollectedCoinItem_1.GiantCollectedCoinItem, i))
     }
-    XaS()
+    m_S()
     {
         for (let t = 0; t < tabChildList.length; t++)
         {
             const i = tabEcoList[t];
             this.GetExtendToggle(tabChildList[t])?.OnStateChange.Add(t =>
             {
-                1 === t && this.YaS(i)
+                1 === t && this.g_S(i)
             })
         }
     }
-    YaS(t)
+    g_S(t)
     {
-        this.r$y !== t && (this.r$y = t; this.bES.add(t); this.OaS = this.p$y(); this.PlayOrReplaySequence("Switch2"); this.bl(); this.FaS?.ScrollToGridIndex(0, !1); this.QRS())
+        this.r$y !== t && (this.r$y = t; this.oDS.add(t); this.o_S = this.p$y(); this.PlayOrReplaySequence("Switch2"); this.bl(); this.n_S?.ScrollToGridIndex(0, !1); this.bxS())
     }
-    QRS()
+    bxS()
     {
-        this.FaS?.GetUiAnimController()?.Play()
+        this.n_S?.GetUiAnimController()?.Play()
     }
     bl()
     {
         var t = GiantDefine_1.GiantDefine.EcoDisplayConfigs[this.r$y];
         i = ModelManager_1.ModelManager.GiantModel.GetEcoStatus(this.r$y);
         this.q$y();
-        this.zaS();
+        this.f_S();
         this.Kbe(t, i);
         this.y$y(t, i);
         this.Nqe();
         this.S$y();
         this.KGt();
-        this.JaS();
-        this.ZaS();
-        this.ehS(i);
-        this.XRS()
+        this.C_S();
+        this.p_S();
+        this.v_S(i);
+        this.PxS()
     }
-    XRS()
+    PxS()
     {
         var t;
-        i = this.$RS?.GetRedDotItem();
-        void 0 !== i && (t = this.G$y ? void 0 : this.r$y; this.WRS !== t) && (void 0 !== this.WRS && RedDotController_1.RedDotController.UnBindGivenUi("GiantDeliverable", i; this.WRS), void 0 !== t && RedDotController_1.RedDotController.BindRedDot("GiantDeliverable", i, void 0, t); this.WRS = t)
+        i = this.RxS?.GetRedDotItem();
+        void 0 !== i && (t = this.G$y ? void 0 : this.r$y; this.LxS !== t) && (void 0 !== this.LxS && RedDotController_1.RedDotController.UnBindGivenUi("GiantDeliverable", i; this.LxS), void 0 !== t && RedDotController_1.RedDotController.BindRedDot("GiantDeliverable", i, void 0, t); this.LxS = t)
     }
     q$y()
     {
         var t = !this.G$y;
         this.GetButton(24)?.RootUIComp.SetUIActive(t)
     }
-    zaS()
+    f_S()
     {
         for (let t = 0; t < tabChildList.length; t++)
         {
             var i = tabEcoList[t];
             e = this.GetExtendToggle(tabChildList[t]);
             i = (e?.SetToggleState(i === this.r$y ? 1 : 0, !1), ModelManager_1.ModelManager.GiantModel.GetEcoStatus(i) === Protocol_1.Aki.Protocol.Tby.Proto_MaxStableValue);
-            this.thS(e)?.SetUIActive(i)
+            this.y_S(e)?.SetUIActive(i)
         }
     }
-    thS(t)
+    y_S(t)
     {
         t = t?.GetOwner();
         if (t?.IsValid())
@@ -245,13 +245,13 @@ this.$aS]]
         var e = UE.Color.FromHex(t.OutlineColorHex);
         this.GetText(11)?.SetText(GiantConfig_1.GiantConfig.ResolveLocalTextOrKey(t.MindsetNameKey));
         this.E$y(11, e);
-        this.ihS();
+        this.S_S();
         this.I$y()
     }
-    ihS()
+    S_S()
     {
-        var t = GiantConfig_1.GiantConfig.GetLevelUnlock(this.r$y; this.OaS);
-        i = this.WfS();
+        var t = GiantConfig_1.GiantConfig.GetLevelUnlock(this.r$y; this.o_S);
+        i = this.HyS();
         e = (i ? t?.PostUnlockDesc1 : t?.PreUnlockDesc) ?? "";
         i = (i ? t?.PostUnlockDesc2 : "") ?? "";
         t = !StringUtils_1.StringUtils.IsNothing(e);
@@ -259,18 +259,18 @@ this.$aS]]
         this.GetText(17)?.SetUIActive(e);
         this.GetSprite(27)?.SetUIActive(e);
         this.GetItem(15)?.SetUIActive(e), e && this.GetText(17)?.SetText(GiantConfig_1.GiantConfig.ResolveLocalTextOrKey(i));
-        this.NfS()
+        this.OyS()
     }
-    NfS()
+    OyS()
     {
-        var t = this.OaS >= this.w$y();
+        var t = this.o_S >= this.w$y();
         i = t ? GiantConfig_1.GiantConfig.GetTextKeyTraitTitleMax() : GiantConfig_1.GiantConfig.GetTextKeyTraitTitleUpgrade();
         i = (this.GetText(28)?.SetText(GiantConfig_1.GiantConfig.ResolveLocalTextOrKey(i)), t ? GiantConfig_1.GiantConfig.GetRewardTitleOfferingText(this.r$y) : GiantConfig_1.GiantConfig.ResolveLocalTextOrKey(GiantConfig_1.GiantConfig.GetTextKeyRewardTitleUpgrade()));
         this.GetText(29)?.SetText(i)
     }
     I$y()
     {
-        var t = this.WfS();
+        var t = this.HyS();
         i = this.GetText(14);
         e = this.GetText(17);
         s = this.GetSprite(26);
@@ -283,27 +283,27 @@ this.$aS]]
     }
     Nqe()
     {
-        this.GetText(12)?.SetText("Lv." + this.OaS)
+        this.GetText(12)?.SetText("Lv." + this.o_S)
     }
-    WfS()
+    HyS()
     {
         var t = this.p$y();
-        return this.OaS < t || t >= this.w$y()
+        return this.o_S < t || t >= this.w$y()
     }
-    KRS()
+    wxS()
     {
-        return this.OaS < this.w$y() ? this.WfS() : ModelManager_1.ModelManager.GiantModel.GetEcoStatus(this.r$y) === Protocol_1.Aki.Protocol.Tby.Proto_MaxStableValue
+        return this.o_S < this.w$y() ? this.HyS() : ModelManager_1.ModelManager.GiantModel.GetEcoStatus(this.r$y) === Protocol_1.Aki.Protocol.Tby.Proto_MaxStableValue
     }
     KGt()
     {
         var t, i;
-        void 0 !== this.H3e && (void 0 === (i = GiantConfig_1.GiantConfig.GetDeliveryReward(this.r$y)) ? this.H3e.RefreshByData([]) : (t = void 0 !== (t = i.DropIds[this.OaS - 1]) ? [t] : [i.MaxLevelDropId]; i = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemListByIdList(t); this.H3e.RefreshByData(i)))
+        void 0 !== this.H3e && (void 0 === (i = GiantConfig_1.GiantConfig.GetDeliveryReward(this.r$y)) ? this.H3e.RefreshByData([]) : (t = void 0 !== (t = i.DropIds[this.o_S - 1]) ? [t] : [i.MaxLevelDropId]; i = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemListByIdList(t); this.H3e.RefreshByData(i)))
     }
-    JaS()
+    C_S()
     {
-        void 0 !== this.FaS && (this.E1u = this.rhS(); this.FaS.RefreshByData(this.E1u))
+        void 0 !== this.n_S && (this.E1u = this.M_S(); this.n_S.RefreshByData(this.E1u))
     }
-    rhS()
+    M_S()
     {
         const i = ModelManager_1.ModelManager.GiantModel;
         var t = i.GetEcoStatus(this.r$y) === Protocol_1.Aki.Protocol.Tby.Proto_MaxStableValue;
@@ -322,10 +322,10 @@ this.$aS]]
                 ItemId: t,
                 Count: i
             }));
-            h = (a.sort((t, i) => GiantConfig_1.GiantConfig.GetItemQuality(t.ItemId) - GiantConfig_1.GiantConfig.GetItemQuality(i.ItemId)), C.some(t => i.GetAccessState(t.Id) === Protocol_1.Aki.Protocol.T0S.Proto_AccessLock));
+            h = (a.sort((t, i) => GiantConfig_1.GiantConfig.GetItemQuality(t.ItemId) - GiantConfig_1.GiantConfig.GetItemQuality(i.ItemId)), C.some(t => i.GetAccessState(t.Id) === Protocol_1.Aki.Protocol.EMS.Proto_AccessLock));
             _ = a.reduce((t, i) => t + i.Count, 0);
             h = h ? 0 : _ <= 0 ? 2 : 1;
-            _ = C.find(t => i.GetAccessState(t.Id) !== Protocol_1.Aki.Protocol.T0S.Proto_AccessLock && 0 < this.tyM(t.Id));
+            _ = C.find(t => i.GetAccessState(t.Id) !== Protocol_1.Aki.Protocol.EMS.Proto_AccessLock && 0 < this.txM(t.Id));
             v = !t && C.some(t => i.HasNewAccess(t.Id));
             l = void 0 !== _ && GiantConfig_1.GiantConfig.GetAccessHasSkip(_.AccessPathId);
             d = C.reduce((t, i) => i.Id < t.Id ? i : t, C[0]);
@@ -342,14 +342,14 @@ this.$aS]]
                     Items: a,
                     HasNew: v,
                     HasSkip: l,
-                    OnGoto: this.VaS
+                    OnGoto: this.a_S
                 }), v && !l)
-                for (const u of f) i.GetAccessState(u) !== Protocol_1.Aki.Protocol.T0S.Proto_AccessLock && i.MarkAccessReadSilently(u)
+                for (const u of f) i.GetAccessState(u) !== Protocol_1.Aki.Protocol.EMS.Proto_AccessLock && i.MarkAccessReadSilently(u)
         }
         const c = t => 1 === t ? 0 : 0 === t ? 1 : 2;
         return e.sort((t, i) => c(t.State) - c(i.State)), e
     }
-    tyM(t)
+    txM(t)
     {
         var i;
         t = ModelManager_1.ModelManager.GiantModel.GetAccessItemInfos(t);
@@ -358,9 +358,9 @@ this.$aS]]
         for ([, i] of t) e += i;
         return e
     }
-    ZaS()
+    p_S()
     {
-        if (void 0 !== this.NaS)
+        if (void 0 !== this.s_S)
         {
             const i = ModelManager_1.ModelManager.InventoryModel;
             var t = GiantConfig_1.GiantConfig.GetEcoItemIds(this.r$y).sort((t, i) => GiantConfig_1.GiantConfig.GetItemQuality(i) - GiantConfig_1.GiantConfig.GetItemQuality(t)).map(t => (
@@ -368,10 +368,10 @@ this.$aS]]
                 ItemId: t,
                 Count: i.GetItemCountByConfigId(t)
             }));
-            this.NaS.RefreshByData(t)
+            this.s_S.RefreshByData(t)
         }
     }
-    ehS(t)
+    v_S(t)
     {
         t = t === Protocol_1.Aki.Protocol.Tby.Proto_MaxStableValue;
         this.GetItem(25)?.SetUIActive(t);
@@ -381,8 +381,8 @@ this.$aS]]
     }
     d$y(t)
     {
-        t = this.OaS + t;
-        t < 1 || t > this.B$y() || (this.OaS = t; this.PlayOrReplaySequence("Switch"); this.S$y(); this.Nqe(); this.ihS(); this.I$y(); this.KGt())
+        t = this.o_S + t;
+        t < 1 || t > this.B$y() || (this.o_S = t; this.PlayOrReplaySequence("Switch"); this.S$y(); this.Nqe(); this.S_S(); this.I$y(); this.KGt())
     }
     B$y()
     {
@@ -391,8 +391,8 @@ this.$aS]]
     S$y()
     {
         var t = this.B$y();
-        this.GetButton(7)?.RootUIComp.SetUIActive(1 < this.OaS);
-        this.GetButton(8)?.RootUIComp.SetUIActive(this.OaS < t)
+        this.GetButton(7)?.RootUIComp.SetUIActive(1 < this.o_S);
+        this.GetButton(8)?.RootUIComp.SetUIActive(this.o_S < t)
     }
     _$y()
     {

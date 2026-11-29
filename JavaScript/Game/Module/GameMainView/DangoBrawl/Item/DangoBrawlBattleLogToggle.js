@@ -14,9 +14,9 @@ class DangoBrawlBattleLogToggle extends UiPanelBase_1.UiPanelBase
     {
         super();
         this.Ji0 = !1;
-        this.FEM = 0;
+        this.$GM = 0;
         this.GZt = void 0;
-        this.NEM = e =>
+        this.WGM = e =>
         {
             this.GZt?.(e)
         };
@@ -26,7 +26,7 @@ class DangoBrawlBattleLogToggle extends UiPanelBase_1.UiPanelBase
     {
         this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UITexture], [2, UE.UITexture]];
         this.BtnBindInfo = [[0;
-this.NEM]]
+this.WGM]]
     }
     SetOnToggleCallback(e)
     {
@@ -42,11 +42,11 @@ this.NEM]]
         if (void 0 !== i)
         {
             var i = i.GetDangoId(this.Ji0);
-            if (i !== this.FEM)
+            if (i !== this.$GM)
             {
-                this.FEM = i;
+                this.$GM = i;
                 let e = "";
-                this.Ji0 ? void 0 !== (i = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetRoleConfigById(this.FEM)) && (e = i.LogIcon) : void 0 !== (i = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetOpponentConfigById(this.FEM)) && (e = i.RoleIcon);
+                this.Ji0 ? void 0 !== (i = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetRoleConfigById(this.$GM)) && (e = i.LogIcon) : void 0 !== (i = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetOpponentConfigById(this.$GM)) && (e = i.RoleIcon);
                 this.SetTextureByPath(e; this.GetTexture(1));
                 this.SetTextureByPath(e; this.GetTexture(2))
             }

@@ -14,7 +14,7 @@ class TotalTopUpPreviewWeapon37SubView extends TotalTopUpPreviewSubViewBase_1.To
     constructor()
     {
         super(...arguments);
-        this.UuM = void 0;
+        this.kTM = void 0;
         this.fkg = [];
         this.aFo = () =>
         {
@@ -37,14 +37,14 @@ class TotalTopUpPreviewWeapon37SubView extends TotalTopUpPreviewSubViewBase_1.To
         this.BtnBindInfo = [[1;
 this.aFo]]
     }
-    async OuM(e)
+    async NTM(e)
     {
         var a;
-        e?.RewardData && (this.fkg = [...e.RewardData.TotalTopUpWeaponPackageData?.WeaponTrialIdList ?? []]; a = this.GetItem(0)?.GetOwner()) && (this.UuM = new TotalTopUpRecharge37InfoItem_1.TotalTopUpRecharge37InfoItem, await this.UuM.CreateThenShowByActorAsync(a); this.UuM.SetScore(e.RewardData.Score); this.UuM.SetHelpVisible(!1))
+        e?.RewardData && (this.fkg = [...e.RewardData.TotalTopUpWeaponPackageData?.WeaponTrialIdList ?? []]; a = this.GetItem(0)?.GetOwner()) && (this.kTM = new TotalTopUpRecharge37InfoItem_1.TotalTopUpRecharge37InfoItem, await this.kTM.CreateThenShowByActorAsync(a); this.kTM.SetScore(e.RewardData.Score); this.kTM.SetHelpVisible(!1))
     }
     ShowPreview(e)
     {
-        this.OuM(e)
+        this.NTM(e)
     }
 }
 exports.TotalTopUpPreviewWeapon37SubView = TotalTopUpPreviewWeapon37SubView;

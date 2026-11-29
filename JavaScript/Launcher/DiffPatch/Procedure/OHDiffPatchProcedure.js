@@ -18,44 +18,44 @@ class OpenHarmonyDiffPatchProcedure extends MobileDiffPatchProcedure_1.MobileDif
     {
         super(e, r);
         this.FX0 = new OHPresetResourceConsumer_1.OHPresetResourceConsumer;
-        this.FlS = !1;
-        this.NlS = !1, LauncherLog_1.LauncherLog.Info("Create OpenHarmony DiffPatchProcedure"), NearbyQuitGate_1.NearbyQuitGate.SetPresenter(async () =>
+        this.tcS = !1;
+        this.icS = !1, LauncherLog_1.LauncherLog.Info("Create OpenHarmony DiffPatchProcedure"), NearbyQuitGate_1.NearbyQuitGate.SetPresenter(async () =>
         {
             await this.ViewMgr?.ShowDialog(!1, "HotFixTipsTitle", "HotFix_OH_NearbyTransfer", void 0, void 0, "ConfirmText"), AppUtil_1.AppUtil.QuitGame("Nearby Receive Complete"), await this.ViewMgr?.WaitFrame()
         });
         this.NX0 = UE.OHNearbyNotifyLib.GetNotify();
-        this.VlS = e =>
+        this.rcS = e =>
         {
-            6 === e && this.HlS()
+            6 === e && this.ocS()
         };
-        this.NX0?.OnTransferEvent.Add(this.VlS);
-        6 === this.NX0?.GetLastTransferState() && this.HlS()
+        this.NX0?.OnTransferEvent.Add(this.rcS);
+        6 === this.NX0?.GetLastTransferState() && this.ocS()
     }
-    HlS()
+    ocS()
     {
-        this.NlS || (this.NlS = !0, LauncherLog_1.LauncherLog.Info("NotifyNearbyReceiveComplete"), NearbyQuitGate_1.NearbyQuitGate.Trip(); this.jlS?.Stop())
+        this.icS || (this.icS = !0, LauncherLog_1.LauncherLog.Info("NotifyNearbyReceiveComplete"), NearbyQuitGate_1.NearbyQuitGate.Trip(); this.ncS?.Stop())
     }
     async UpdateResource(e, r, t)
     {
-        this.jlS = r;
-        this.FlS = t;
+        this.ncS = r;
+        this.tcS = t;
         try
         {
             return await super.UpdateResource(e, r, t)
         }
         finally
         {
-            this.jlS = void 0
+            this.ncS = void 0
         }
     }
     async OnAfterResolveManifests(e)
     {
-        LauncherLog_1.LauncherLog.Info("OpenHarmony OnAfterResolveManifests"), await this.FX0.ConsumeAfterManifest(e; this.ViewMgr; this.FlS)
+        LauncherLog_1.LauncherLog.Info("OpenHarmony OnAfterResolveManifests"), await this.FX0.ConsumeAfterManifest(e; this.ViewMgr; this.tcS)
     }
     CleanupPresetResources()
     {
         LauncherLog_1.LauncherLog.Info("OpenHarmony CleanupPresetResources");
-        this.NX0 && (this.NX0.OnTransferEvent.Remove(this.VlS); this.NX0 = void 0);
+        this.NX0 && (this.NX0.OnTransferEvent.Remove(this.rcS); this.NX0 = void 0);
         this.FX0.Cleanup()
     }
     PreComplete()

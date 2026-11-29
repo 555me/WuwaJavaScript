@@ -13,7 +13,7 @@ class SpecialEnergyBarSuoMingSlotItem extends SpecialEnergyBarSlotItem_1.Special
     constructor()
     {
         super(...arguments);
-        this.iCS = void 0
+        this.ZyS = void 0
     }
     OnRegisterComponent()
     {
@@ -22,7 +22,7 @@ class SpecialEnergyBarSuoMingSlotItem extends SpecialEnergyBarSlotItem_1.Special
     }
     SwitchFullEffect(t)
     {
-        this.iCS !== t && (this.iCS = t; this.GetUiNiagara(3).SetUIActive(!t); this.GetUiNiagara(9).SetUIActive(t))
+        this.ZyS !== t && (this.ZyS = t; this.GetUiNiagara(3).SetUIActive(!t); this.GetUiNiagara(9).SetUIActive(t))
     }
     UpdateFinalEffectPercent(t)
     {
@@ -34,8 +34,8 @@ class SpecialEnergyBarSuoMingSlot extends SpecialEnergyBarSlot_1.SpecialEnergyBa
     constructor()
     {
         super(...arguments);
-        this.rCS = void 0;
-        this.oCS = []
+        this.eSS = void 0;
+        this.tSS = []
     }
     async InitSlotItem(t)
     {
@@ -59,7 +59,7 @@ class SpecialEnergyBarSuoMingSlot extends SpecialEnergyBarSlot_1.SpecialEnergyBa
         var t = new BattleUiSpecialEnergyBarData_1.SpecialEnergyBarKeyInfo;
         t.Action = 1;
         t.ActionType = 4;
-        this.oCS.push(t)
+        this.tSS.push(t)
     }
     RefreshBarPercent(t = !1)
     {
@@ -74,15 +74,15 @@ class SpecialEnergyBarSuoMingSlot extends SpecialEnergyBarSlot_1.SpecialEnergyBa
     }
     GetKeyEnable()
     {
-        return !!this.rCS || 1 <= this.PercentMachine.GetCurPercent()
+        return !!this.eSS || 1 <= this.PercentMachine.GetCurPercent()
     }
     SetIsInFinalState(t)
     {
-        if (this.rCS !== t)
+        if (this.eSS !== t)
         {
-            this.rCS = t;
+            this.eSS = t;
             for (const e of this.SlotItemList) e?.SwitchFullEffect(t);
-            t ? this.KeyItem?.SwitchToKeyInfoList(this.oCS) : this.KeyItem?.SwitchToDefault();
+            t ? this.KeyItem?.SwitchToKeyInfoList(this.tSS) : this.KeyItem?.SwitchToDefault();
             this.RefreshBarPercent()
         }
     }

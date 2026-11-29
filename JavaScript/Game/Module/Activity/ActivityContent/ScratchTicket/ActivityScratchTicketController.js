@@ -45,11 +45,11 @@ class ActivityScratchTicketController extends ActivityControllerBase_1.ActivityC
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(16808, ActivityScratchTicketController.Iol)
+        Net_1.Net.Register(28148, ActivityScratchTicketController.Iol)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(16808)
+        Net_1.Net.UnRegister(28148)
     }
     OnAddEvents()
     {
@@ -63,16 +63,16 @@ class ActivityScratchTicketController extends ActivityControllerBase_1.ActivityC
     {
         var e = Protocol_1.Aki.Protocol.tC_.create();
         e.Tol = t;
-        e.c5n = r, Net_1.Net.Call(23653, e; e =>
+        e.c5n = r, Net_1.Net.Call(29821, e; e =>
         {
-            e && (e.fMs !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.fMs, 15806) : ModelManager_1.ModelManager.ActivityScratchTicketModel.OnScratchCardRewardResponse(r, t, e, i))
+            e && (e.fMs !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.fMs, 26632) : ModelManager_1.ModelManager.ActivityScratchTicketModel.OnScratchCardRewardResponse(r, t, e, i))
         })
     }
     static async SendScratchCardActivityInfoRequest()
     {
         var e;
         t = ModelManager_1.ModelManager.ActivityScratchTicketModel.GetScratchTicketData();
-        return void 0 !== t && ((e = Protocol_1.Aki.Protocol.mg_.create()).w6n = t.Id, !!(e = await Net_1.Net.CallAsync(27153, e))) && (e.fMs !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.fMs, 15806), !1) : void 0 !== e.YVn && (t.InitData(e.YVn), !0))
+        return void 0 !== t && ((e = Protocol_1.Aki.Protocol.mg_.create()).w6n = t.Id, !!(e = await Net_1.Net.CallAsync(15282, e))) && (e.fMs !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.fMs, 26632), !1) : void 0 !== e.YVn && (t.InitData(e.YVn), !0))
     }
     static ShowScratchTicketRewardTip(e)
     {

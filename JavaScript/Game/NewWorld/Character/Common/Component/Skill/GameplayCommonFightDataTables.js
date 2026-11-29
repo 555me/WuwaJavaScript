@@ -14,7 +14,7 @@ function setGameplayCommonFightDataTables(a)
 
 function getGameplayCommonSkillInfoTable(a)
 {
-    if (a === Protocol_1.Aki.Protocol.kks.zAS) return gameplayCommonFightDataTables?.RoleSkillDataTable
+    if (a === Protocol_1.Aki.Protocol.kks.X4S) return gameplayCommonFightDataTables?.RoleSkillDataTable
 }
 
 function getGameplayCommonBulletDataTable()

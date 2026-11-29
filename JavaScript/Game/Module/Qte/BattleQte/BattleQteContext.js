@@ -57,7 +57,7 @@ this.BattleQteId]);
     {
         if (r)
         {
-            var s = a.GetComponent(227);
+            var s = a.GetComponent(229);
             let e = !0;
             o = void 0;
             if (s)

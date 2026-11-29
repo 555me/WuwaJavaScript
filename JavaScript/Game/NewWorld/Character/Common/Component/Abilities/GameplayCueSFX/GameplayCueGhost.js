@@ -52,7 +52,7 @@ this.CueConfig.Id]) : ((t = Transform_1.Transform.Create()).SetLocation(this.Act
     D9u()
     {
         var t;
-        return 0 < this.BuffHandleId && (t = (this.EntityHandle.Entity?.GetComponent(232))?.GetBuffByHandle(this.BuffHandleId)) && t.GetInstigator()?.GetComponent(0)?.IsRole() ? 1 : 0
+        return 0 < this.BuffHandleId && (t = (this.EntityHandle.Entity?.GetComponent(234))?.GetBuffByHandle(this.BuffHandleId)) && t.GetInstigator()?.GetComponent(0)?.IsRole() ? 1 : 0
     }
 }
 exports.GameplayCueGhost = GameplayCueGhost;

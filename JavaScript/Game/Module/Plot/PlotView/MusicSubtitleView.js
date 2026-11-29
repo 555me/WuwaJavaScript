@@ -47,12 +47,12 @@ class MusicSubtitleView extends UiTickViewBase_1.UiTickViewBase
         this.zyt = 0;
         this.Svo = -1;
         this.MIC = !1;
-        this.jGS = {
+        this.jHS = {
             OnAudioStart: (i, t) =>
             {
                 this.Cce = i;
                 this.sye = !0;
-                this.$GS(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "[MusicSubtitle] 音乐字幕播放开始", ["akEvent", t], ["StartTime";
+                this.$HS(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "[MusicSubtitle] 音乐字幕播放开始", ["akEvent", t], ["StartTime";
 this.Svo], ["StartPosition", i])
             },
             OnAudioEnd: i =>
@@ -92,7 +92,7 @@ this.Svo])))
         };
         this.ResetAudioStartTime = () =>
         {
-            this.sye && (this.TIC(); this.$GS())
+            this.sye && (this.TIC(); this.$HS())
         }
     }
     OnRegisterComponent()
@@ -128,16 +128,16 @@ this.zyt]), MusicSubtitleManager_1.MusicSubtitleManager.Stop(this.zyt);
     }
     OnAfterShow()
     {
-        this.Sdg(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.VideoViewShow; this.Sdg), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.VideoViewHide; this.Mdg), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotSequenceStarted; this.ResetAudioStartTime), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotSequenceEnd; this.SeekAudio), Application_1.Application.AddApplicationHandler(1; this.EIC), Application_1.Application.AddApplicationHandler(0; this.IIC), MusicSubtitleManager_1.MusicSubtitleManager.AttachView(this.zyt; this.jGS) || this.CloseMe()
+        this.Sdg(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.VideoViewShow; this.Sdg), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.VideoViewHide; this.Mdg), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotSequenceStarted; this.ResetAudioStartTime), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotSequenceEnd; this.SeekAudio), Application_1.Application.AddApplicationHandler(1; this.EIC), Application_1.Application.AddApplicationHandler(0; this.IIC), MusicSubtitleManager_1.MusicSubtitleManager.AttachView(this.zyt; this.jHS) || this.CloseMe()
     }
     OnAfterHide()
     {
         this.MIC && (this.GetOriginalItem().SetUIParent(UiLayer_1.UiLayer.GetLayerRootUiItem(UiLayerType_1.ELayerType.Float)); this.MIC = !1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.VideoViewShow; this.Sdg), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.VideoViewHide; this.Mdg), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotSequenceStarted; this.ResetAudioStartTime), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotSequenceEnd; this.SeekAudio), Application_1.Application.RemoveApplicationHandler(1; this.EIC), Application_1.Application.RemoveApplicationHandler(0; this.IIC);
-        this.sye = !1, MusicSubtitleManager_1.MusicSubtitleManager.DetachView(this.zyt; this.jGS)
+        this.sye = !1, MusicSubtitleManager_1.MusicSubtitleManager.DetachView(this.zyt; this.jHS)
     }
     OnBeforeDestroy()
     {
-        MusicSubtitleManager_1.MusicSubtitleManager.DetachView(this.zyt; this.jGS)
+        MusicSubtitleManager_1.MusicSubtitleManager.DetachView(this.zyt; this.jHS)
     }
     OnTick(i)
     {
@@ -157,7 +157,7 @@ this.Cce * CommonDefine_1.SECOND_PER_MILLIONSECOND])
         var i;
         this.sye && void 0 !== (i = MusicSubtitleManager_1.MusicSubtitleManager.GetSourcePlayPosition(this.zyt)) && (this.Cce = i, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Plot", 27, "[MusicSubtitle] SyncAudioTimeToSubtitle", ["audioTime", i])
     }
-    $GS()
+    $HS()
     {
         this.Svo = ModelManager_1.ModelManager.SequenceModel.GetCurrentPlayPosition() * CommonDefine_1.MILLIONSECOND_PER_SECOND - this.Cce, Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "[MusicSubtitleSync] 重置音频开始时间", ["AudioStartTime";
 this.Svo])

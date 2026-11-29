@@ -24,19 +24,19 @@ class DangoBrawlOccupationTitleItem extends GridProxyAbstract_1.GridProxyAbstrac
     constructor()
     {
         super(...arguments);
-        this.JjS = 0;
+        this.tsM = 0;
         this.OnClickToggleBack = void 0;
         this.IsCurrentOccupation = void 0;
-        this.FJS = "";
-        this.NJS = "";
-        this.VJS = "";
+        this.HcM = "";
+        this.jcM = "";
+        this.$cM = "";
         this.v$e = !1;
         this.U4C = void 0;
         this.D4C = void 0;
-        this.gke = () => !0 !== this.IsCurrentOccupation?.(this.JjS);
+        this.gke = () => !0 !== this.IsCurrentOccupation?.(this.tsM);
         this.N8e = t =>
         {
-            this.OnClickToggleBack?.(this.GridIndex; this.JjS)
+            this.OnClickToggleBack?.(this.GridIndex; this.tsM)
         }
     }
     OnRegisterComponent()
@@ -52,21 +52,21 @@ this.N8e]]
     }
     OnBeforeDestroy()
     {
-        this.HJS()
+        this.WcM()
     }
     Refresh(t, i, e)
     {
-        this.JjS = t;
-        t = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetOccupationConfigById(this.JjS);
+        this.tsM = t;
+        t = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetOccupationConfigById(this.tsM);
         let s = 0;
         1 < t.IconTitle.length && (o = ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender(); s = o);
         var o = t.IconTitle[s],
-            [o, n] = (this.SetSpriteByPath(o; this.GetSprite(EItemComponent.SprRole), !1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(EItemComponent.TxtMainTitle), t.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(EItemComponent.TxtSubTitle), t.RoleName); this.jJS(t));
+            [o, n] = (this.SetSpriteByPath(o; this.GetSprite(EItemComponent.SprRole), !1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(EItemComponent.TxtMainTitle), t.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(EItemComponent.TxtSubTitle), t.RoleName); this.KcM(t));
         t = t.SpineAnim ?? "";
         this.RAr(o, n, t);
         this.EUt(i)
     }
-    jJS(t)
+    KcM(t)
     {
         var i = t.SpineAtlasPaths.length;
         e = t.SpineSkeletonDataPaths.length;
@@ -77,34 +77,34 @@ this.N8e]]
     }
     RAr(t, i, e)
     {
-        this.$JS(t, i, e)
+        this.QcM(t, i, e)
     }
-    async $JS(i, e, s)
+    async QcM(i, e, s)
     {
         if (i && e)
         {
-            this.VJS = s;
+            this.$cM = s;
             let t = !1;
-            if (i === this.FJS && e === this.NJS) t = !0;
+            if (i === this.HcM && e === this.jcM) t = !0;
             else
             {
                 if (this.v$e) return;
                 this.v$e = !0;
                 try
                 {
-                    t = await this.WJS(i, e)
+                    t = await this.XcM(i, e)
                 }
                 finally
                 {
                     this.v$e = !1
                 }
             }
-            t && this.KJS(this.VJS)
+            t && this.YcM(this.$cM)
         }
     }
-    async WJS(t, i)
+    async XcM(t, i)
     {
-        this.HJS();
+        this.WcM();
         this.U4C = new LoadAsyncPromise_1.LoadAsyncPromise(t, UE.SpineAtlasAsset);
         this.D4C = new LoadAsyncPromise_1.LoadAsyncPromise(i, UE.SpineSkeletonDataAsset);
         var e = await Promise.all([this.U4C.Promise;
@@ -112,9 +112,9 @@ this.D4C.Promise]);
         s = e[0];
         e = e[1];
         o = this.GetSpine(EItemComponent.SpineRole);
-        return !(void 0 === s || void 0 === e || void 0 === o || !o.IsValid() || (o.Atlas = s; o.SkeletonData = e; this.FJS = t; this.NJS = i; this.U4C = void 0; this.D4C = void 0))
+        return !(void 0 === s || void 0 === e || void 0 === o || !o.IsValid() || (o.Atlas = s; o.SkeletonData = e; this.HcM = t; this.jcM = i; this.U4C = void 0; this.D4C = void 0))
     }
-    HJS()
+    WcM()
     {
         this.U4C?.CancelAsyncLoad();
         this.D4C?.CancelAsyncLoad();
@@ -123,9 +123,9 @@ this.D4C.Promise]);
     }
     PlaySpine()
     {
-        this.KJS(this.VJS)
+        this.YcM(this.$cM)
     }
-    KJS(t)
+    YcM(t)
     {
         var i;
         !this.v$e && t && void 0 !== (i = this.GetSpine(EItemComponent.SpineRole)) && i.IsValid() && i.SetAnimation(0, t, !0)

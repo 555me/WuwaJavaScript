@@ -58,15 +58,15 @@ class BulletActionDestroyBullet extends BulletActionBase_1.BulletActionBase
         {
             var o;
             s = l[t];
-            (4 === s.Condition && this.BulletInfo.IsTimeNotEnough || 3 === s.Condition && e.IsNumberNotEnough || 0 === s.Condition && e.IsActiveSummonChildBullet) && (o = Number(s.RowName), isNaN(o) || !o || s.Num < 1 || (o = BulletController_1.BulletController.CreateBulletCustomTarget(this.BulletInfo.Attacker, s.RowName.toString(); this.BulletInfo.ActorComponent.ActorTransform,
+            (4 === s.Condition && this.BulletInfo.IsTimeNotEnough || 3 === s.Condition && e.IsNumberNotEnough || 0 === s.Condition && e.IsActiveSummonChildBullet) && (o = Number(s.RowName), isNaN(o) || !o || s.Num < 1 || (o = BulletUtil_1.BulletUtil.CollectParentsId(this.BulletInfo), (s = BulletController_1.BulletController.CreateBulletCustomTarget(this.BulletInfo.Attacker, s.RowName.toString(); this.BulletInfo.ActorComponent.ActorTransform,
             {
                 SkillId: this.BulletInfo.BulletInitParams.SkillId,
                 SkillContextId: this.BulletInfo.BulletInitParams.SkillContextId,
                 ParentTargetId: this.BulletInfo.Target?.Id,
                 ParentId: this.BulletInfo.Entity.Id,
                 BattleContext: this.BulletInfo.BulletInitParams.BattleContext,
-                ParentIds: void 0
-            }; this.BulletInfo.ContextId)) && BulletUtil_1.BulletUtil.ProcessHandOverEffectToSon(this.BulletInfo, o))
+                ParentIds: o
+            }; this.BulletInfo.ContextId)) && BulletUtil_1.BulletUtil.ProcessHandOverEffectToSon(this.BulletInfo, s)))
         }
     }
     B5o()

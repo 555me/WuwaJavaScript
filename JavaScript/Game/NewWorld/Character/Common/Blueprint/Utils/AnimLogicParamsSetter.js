@@ -44,6 +44,7 @@ class AnimLogicParamsSetter
         this.ClimbState = new CharacterClimbComponent_1.SClimbState;
         this.ClimbRadius = 0;
         this.InputRotator = Rotator_1.Rotator.Create();
+        this.ExtraFaceBsRotator = Rotator_1.Rotator.Create();
         this.ClimbOnWallAngle = 0;
         this.SprintSwimOffset = 0;
         this.SprintSwimOffsetLerpSpeed = 0;
@@ -95,7 +96,12 @@ class AnimLogicParamsSetter
         this.IsAirRailSlideMove = !1;
         this.RailSlideJumpType = 0;
         this.UseLandAnimation = !1;
-        this.RailSlideAnimType = 0
+        this.RailSlideAnimType = 0;
+        this.QuadrupedFrontTurnAngle = 0;
+        this.QuadrupedTurnStartAngle = 0;
+        this.QuadrupedLeanAlpha = 0;
+        this.QuadrupedSmoothedTurnAngle = 0;
+        this.QuadrupedRawTurnAngleNormalized = 0
     }
 }
 exports.AnimLogicParamsSetter = AnimLogicParamsSetter;

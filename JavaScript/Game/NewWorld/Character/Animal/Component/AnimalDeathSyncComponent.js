@@ -48,7 +48,7 @@ let AnimalDeathSyncComponent = class AnimalDeathSyncComponent extends BaseDeathC
     }
     OnStart()
     {
-        return !(!super.OnStart() || (this.Xte = this.Entity.CheckGetComponent(227); this.HBr = this.Entity.CheckGetComponent(118), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharBeHitLocal; this.gne); this.Entity.CheckGetComponent(0).GetLivingStatus() === Protocol_1.Aki.Protocol.JEs.Proto_Dead && TimerSystem_1.TimerSystem.Next(() =>
+        return !(!super.OnStart() || (this.Xte = this.Entity.CheckGetComponent(229); this.HBr = this.Entity.CheckGetComponent(118), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharBeHitLocal; this.gne); this.Entity.CheckGetComponent(0).GetLivingStatus() === Protocol_1.Aki.Protocol.JEs.Proto_Dead && TimerSystem_1.TimerSystem.Next(() =>
         {
             this.ExecuteDeath(void 0)
         }); this.SBy = !1))

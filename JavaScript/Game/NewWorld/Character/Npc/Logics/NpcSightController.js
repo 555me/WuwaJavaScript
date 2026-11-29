@@ -75,7 +75,7 @@ class NpcSightController
         this.ActorComp = this.Entity.GetComponent(2);
         this.AnimComp = this.Entity.GetComponent(50);
         this.CharacterAnimComp = this.Entity.GetComponent(196);
-        this.PerformComp = this.Entity.GetComponent(209)
+        this.PerformComp = this.Entity.GetComponent(211)
     }
     Init()
     {

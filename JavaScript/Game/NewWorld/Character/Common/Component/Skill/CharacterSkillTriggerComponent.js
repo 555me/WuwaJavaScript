@@ -122,6 +122,6 @@ let CharacterSkillTriggerComponent = CharacterSkillTriggerComponent_1 = class Ch
     }
 };
 CharacterSkillTriggerComponent.Dgy = Stats_1.Stat.Create("CharacterSkillTriggerComponent.OnSkillIdsChanged");
-CharacterSkillTriggerComponent = CharacterSkillTriggerComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(231)], CharacterSkillTriggerComponent);
+CharacterSkillTriggerComponent = CharacterSkillTriggerComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(233)], CharacterSkillTriggerComponent);
 exports.CharacterSkillTriggerComponent = CharacterSkillTriggerComponent;
 //# sourceMappingURL=CharacterSkillTriggerComponent.js.map

@@ -14,18 +14,18 @@ class ElementalFieldTagReaction
     ExecuteEnter(e, t)
     {
         var a = t.Id;
-        this.ABy.has(a) || (t = t.Entity.GetComponent(227)) && void 0 !== (e = this.UBy(e)) && void 0 !== (e = ElementalCasketHelper_1.ElementalCasketHelper.GetElementalTag(e)) && (t.AddTag(e); this.ABy.set(a, e))
+        this.ABy.has(a) || (t = t.Entity.GetComponent(229)) && void 0 !== (e = this.UBy(e)) && void 0 !== (e = ElementalCasketHelper_1.ElementalCasketHelper.GetElementalTag(e)) && (t.AddTag(e); this.ABy.set(a, e))
     }
     ExecuteLeave(e, t)
     {
         var a = t.Id;
         l = this.ABy.get(a);
-        void 0 !== l && (t = t.Entity.GetComponent(227)) && (t.RemoveTag(l); this.ABy.delete(a))
+        void 0 !== l && (t = t.Entity.GetComponent(229)) && (t.RemoveTag(l); this.ABy.delete(a))
     }
     UBy(e)
     {
-        var t = e.Entity.GetComponent(383);
-        return t ? t.FieldElementType : (t = e.Entity.GetComponent(384)) ? t.GetElementalType() : void 0
+        var t = e.Entity.GetComponent(385);
+        return t ? t.FieldElementType : (t = e.Entity.GetComponent(386)) ? t.GetElementalType() : void 0
     }
 }
 exports.ElementalFieldTagReaction = ElementalFieldTagReaction;

@@ -21,24 +21,24 @@ class DangoBrawlBattleBackpackPanel extends UiPanelBase_1.UiPanelBase
     constructor()
     {
         super(...arguments);
-        this.OMM = new Map;
-        this.qMM = new Map;
-        this.lJS = new Stack_1.Stack;
-        this._JS = new Stack_1.Stack;
-        this.FMM = new Map;
+        this.V2M = new Map;
+        this.H2M = new Map;
+        this.ccM = new Stack_1.Stack;
+        this.dcM = new Stack_1.Stack;
+        this.j2M = new Map;
         this.OnItemClick = void 0;
-        this.NMM = void 0;
-        this.VMM = void 0;
-        this.a6M = new Map;
+        this.$2M = void 0;
+        this.W2M = void 0;
+        this.ahE = new Map;
         this.KNy = t =>
         {
-            this.HMM(t);
+            this.K2M(t);
             var a = t.MyItemData;
             void 0 !== a && this.OnItemClick?.(t.GetRootItem(), a)
         };
-        this.jMM = t =>
+        this.Q2M = t =>
         {
-            this.$MM(t);
+            this.X2M(t);
             var a = t.MyItemData;
             void 0 !== a && this.OnItemClick?.(t.GetRootItem(), a)
         }
@@ -58,125 +58,125 @@ class DangoBrawlBattleBackpackPanel extends UiPanelBase_1.UiPanelBase
         {
             var a = [];
             if (Array.isArray(t))
-                for (const i of t) a.push(i.MyTemplateType === DangoBrawlDefine_1.EDangoBrawlTemplateType.Bag ? this.WMM(i) : this.KMM(i));
+                for (const i of t) a.push(i.MyTemplateType === DangoBrawlDefine_1.EDangoBrawlTemplateType.Bag ? this.Y2M(i) : this.z2M(i));
             else
-                for (const e of t.MyInfoList) a.push(this.QMM(e));
+                for (const e of t.MyInfoList) a.push(this.J2M(e));
             await Promise.all(a)
         }
     }
     AU()
     {
         this.ClearItemSelected();
-        for (const t of this.OMM.values()) t.ResetOnInit();
-        this.lJS.Push(t);
-        this.OMM.clear();
-        for (const a of this.qMM.values()) a.ResetOnInit();
-        this._JS.Push(a);
-        this.qMM.clear();
-        this.FMM.clear()
+        for (const t of this.V2M.values()) t.ResetOnInit();
+        this.ccM.Push(t);
+        this.V2M.clear();
+        for (const a of this.H2M.values()) a.ResetOnInit();
+        this.dcM.Push(a);
+        this.H2M.clear();
+        this.j2M.clear()
     }
-    async QMM(t)
+    async J2M(t)
     {
         var a = t.Cev.v9n;
         a = DangoBrawlUtil_1.DangoBrawlUtil.GetTemplateId(a);
-        return DangoBrawlUtil_1.DangoBrawlUtil.GetTemplateType(a) === DangoBrawlDefine_1.EDangoBrawlTemplateType.Bag ? this.WMM(t) : this.KMM(t)
+        return DangoBrawlUtil_1.DangoBrawlUtil.GetTemplateType(a) === DangoBrawlDefine_1.EDangoBrawlTemplateType.Bag ? this.Y2M(t) : this.z2M(t)
     }
-    async WMM(t)
+    async Y2M(t)
     {
         var a;
-        i = await this.MJS();
-        void 0 !== i && (a = t instanceof DangoBrawlBackpackItemData_1.DangoBrawlBackpackItemData ? t.MyUid : t.Cev._z0; this.OMM.set(a, i); i.OnClickItem = this.KNy, i.RefreshOnShow(t))
+        i = await this.TcM();
+        void 0 !== i && (a = t instanceof DangoBrawlBackpackItemData_1.DangoBrawlBackpackItemData ? t.MyUid : t.Cev._z0; this.V2M.set(a, i); i.OnClickItem = this.KNy, i.RefreshOnShow(t))
     }
-    async MJS()
+    async TcM()
     {
         var t, a;
-        return this.lJS.Empty ? (t = this.GetItem(2); a = this.GetItem(3), void 0 !== t && void 0 !== a ? (t = LguiUtil_1.LguiUtil.CopyItem(t, a), await (a = new DangoBrawlBattleBackpack_1.DangoBrawlBattleBackpack).CreateThenShowByActorAsync(t.GetOwner()), a) : void 0) : this.lJS.Pop()
+        return this.ccM.Empty ? (t = this.GetItem(2); a = this.GetItem(3), void 0 !== t && void 0 !== a ? (t = LguiUtil_1.LguiUtil.CopyItem(t, a), await (a = new DangoBrawlBattleBackpack_1.DangoBrawlBattleBackpack).CreateThenShowByActorAsync(t.GetOwner()), a) : void 0) : this.ccM.Pop()
     }
-    async KMM(t)
+    async z2M(t)
     {
-        var a = await this.IJS();
-        void 0 !== a && (t = t instanceof DangoBrawlBackpackItemData_1.DangoBrawlBackpackItemData ? t : new DangoBrawlBackpackItemData_1.DangoBrawlBackpackItemData(new DangoBrawlServerData_1.DangoBrawlBackPackItemServerData(t)); this.XMM(t.MyUid, t.MyConfigId, a), a.RefreshOnShow(t))
+        var a = await this.wcM();
+        void 0 !== a && (t = t instanceof DangoBrawlBackpackItemData_1.DangoBrawlBackpackItemData ? t : new DangoBrawlBackpackItemData_1.DangoBrawlBackpackItemData(new DangoBrawlServerData_1.DangoBrawlBackPackItemServerData(t)); this.Z2M(t.MyUid, t.MyConfigId, a), a.RefreshOnShow(t))
     }
-    async IJS()
+    async wcM()
     {
         var t, a;
-        return this._JS.Empty ? (t = this.GetItem(1); a = this.GetItem(4), void 0 !== t && void 0 !== a ? ((t = LguiUtil_1.LguiUtil.CopyItem(t, a)).SetUIActive(!0), await (a = new DangoBrawlBattleBackpackItem_1.DangoBrawlBattleBackpackItem).CreateThenShowByActorAsync(t.GetOwner()), a) : void 0) : this._JS.Pop()
+        return this.dcM.Empty ? (t = this.GetItem(1); a = this.GetItem(4), void 0 !== t && void 0 !== a ? ((t = LguiUtil_1.LguiUtil.CopyItem(t, a)).SetUIActive(!0), await (a = new DangoBrawlBattleBackpackItem_1.DangoBrawlBattleBackpackItem).CreateThenShowByActorAsync(t.GetOwner()), a) : void 0) : this.dcM.Pop()
     }
-    XMM(t, a, i)
+    Z2M(t, a, i)
     {
-        this.qMM.set(t, i);
-        let e = this.FMM.get(a);
-        e || (e = []; this.FMM.set(a, e)), e.push(i);
-        i.OnClickItem = this.jMM
+        this.H2M.set(t, i);
+        let e = this.j2M.get(a);
+        e || (e = []; this.j2M.set(a, e)), e.push(i);
+        i.OnClickItem = this.Q2M
     }
     ShowItemDamageText(t, a, i, e, r, s)
     {
         let o = void 0;
-        var n = this.qMM.get(t);
-        n ? o = n.GetCenterItem() : (n = this.OMM.get(t)) && (o = n.GetCenterItem()), void 0 !== o && ModelManager_1.ModelManager.DangoBrawlModel.GetBattleManager()?.ShowUiDamageText(a, o, i, e, r, s)
+        var n = this.H2M.get(t);
+        n ? o = n.GetCenterItem() : (n = this.V2M.get(t)) && (o = n.GetCenterItem()), void 0 !== o && ModelManager_1.ModelManager.DangoBrawlModel.GetBattleManager()?.ShowUiDamageText(a, o, i, e, r, s)
     }
     RegisterTimerHandle()
     {
-        for (const t of this.qMM.values()) t.RegisterFightingTickCallback()
+        for (const t of this.H2M.values()) t.RegisterFightingTickCallback()
     }
     UnRegisterTimerHandle()
     {
-        for (const t of this.qMM.values()) t.UnregisterFightingTickCallback();
-        for (const a of this._JS) a.UnregisterFightingTickCallback()
+        for (const t of this.H2M.values()) t.UnregisterFightingTickCallback();
+        for (const a of this.dcM) a.UnregisterFightingTickCallback()
     }
     CaptureCdSnapshots()
     {
-        this.a6M.clear();
-        for (var [t, a] of this.qMM)
+        this.ahE.clear();
+        for (var [t, a] of this.H2M)
         {
             a = a.TryGetCdSnapshot();
-            void 0 !== a && this.a6M.set(t, a)
+            void 0 !== a && this.ahE.set(t, a)
         }
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoBrawl", 78, "[CaptureCdSnapshots]", ["count";
-this.a6M.size])
+this.ahE.size])
     }
     RestoreCdSnapshots()
     {
-        if (0 !== this.a6M.size)
+        if (0 !== this.ahE.size)
         {
-            for (var [t, a] of this.a6M) this.qMM.get(t)?.ApplyCdSnapshot(a);
+            for (var [t, a] of this.ahE) this.H2M.get(t)?.ApplyCdSnapshot(a);
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoBrawl", 78, "[RestoreCdSnapshots]", ["count";
-this.a6M.size])
+this.ahE.size])
         }
     }
     ClearCdSnapshots()
     {
-        this.a6M.clear()
+        this.ahE.clear()
     }
     OnItemCdUpdate(t, a)
     {
-        t = this.qMM.get(t);
+        t = this.H2M.get(t);
         return !!t && (t.RefreshOnCDChange(a), !0)
     }
     OnWeaponStop(t, a)
     {
-        t = this.qMM.get(t);
+        t = this.H2M.get(t);
         return !!t && (t.OnWeaponStop(a), !0)
     }
     OnItemEffectShow(t)
     {
-        var a = this.qMM.get(t.ItemUId);
-        return (a || !!(a = this.OMM.get(t.ItemUId))) && (a.OnItemEffectShow(t), !0)
+        var a = this.H2M.get(t.ItemUId);
+        return (a || !!(a = this.V2M.get(t.ItemUId))) && (a.OnItemEffectShow(t), !0)
     }
     ClearItemSelected()
     {
-        this.NMM?.SetSelected(!1);
-        this.VMM?.SetSelected(!1);
-        this.NMM = void 0;
-        this.VMM = void 0
+        this.$2M?.SetSelected(!1);
+        this.W2M?.SetSelected(!1);
+        this.$2M = void 0;
+        this.W2M = void 0
     }
-    HMM(t)
+    K2M(t)
     {
-        this.NMM !== t && (this.ClearItemSelected(), (this.NMM = t).SetSelected(!0))
+        this.$2M !== t && (this.ClearItemSelected(), (this.$2M = t).SetSelected(!0))
     }
-    $MM(t)
+    X2M(t)
     {
-        this.VMM !== t && (this.ClearItemSelected(), (this.VMM = t).SetSelected(!0))
+        this.W2M !== t && (this.ClearItemSelected(), (this.W2M = t).SetSelected(!0))
     }
 }
 exports.DangoBrawlBattleBackpackPanel = DangoBrawlBattleBackpackPanel;

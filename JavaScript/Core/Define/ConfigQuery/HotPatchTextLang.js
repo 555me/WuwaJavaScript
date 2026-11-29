@@ -30,30 +30,31 @@ exports.configHotPatchTextLang = {
     {
         initStat?.Start(), ConfigCommon_1.ConfigCommon.GetLangStatementId(TABLE, DB, COMMAND), initStat?.Stop()
     },
-    GetLocalText: (t; o = 0) =>
+    GetLocalText: (t; e = 0) =>
     {},
-    GetLocalTextNew: (t; o = void 0) =>
+    GetLocalTextNew: (t; e = void 0) =>
     {
-        if (LanguageSystem_1.LanguageSystem.GmShowLanguageKey) return e = LanguageSystem_1.LanguageSystem.GetCultureOrDefault(o), TABLE + `|${t}|` + e;
+        if (LanguageSystem_1.LanguageSystem.GmShowLanguageKey) return o = LanguageSystem_1.LanguageSystem.GetCultureOrDefault(e), TABLE + `|${t}|` + o;
+        if (Macro_1.NOT_SHIPPING_ENVIRONMENT && "" !== LanguageSystem_1.LanguageSystem.GmReplaceTextContent) return LanguageSystem_1.LanguageSystem.GmReplaceTextContent;
         ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getLocalTextStat?.Start();
-        var e = Stats_1.Stat.CreateNoFlameGraph("" + LOCAL_TEXT_STAT_PREFIX + t + `, ${o})`);
-        e?.Start();
+        var o = Stats_1.Stat.CreateNoFlameGraph("" + LOCAL_TEXT_STAT_PREFIX + t + `, ${e})`);
+        o?.Start();
         let n = langCache.get(t);
         n || (n = new Map, langCache.set(t, n));
-        var a = LanguageSystem_1.LanguageSystem.GetCultureOrDefault(o);
+        var a = LanguageSystem_1.LanguageSystem.GetCultureOrDefault(e);
         let i = n.get(a);
-        if (i) return e?.Stop(), getLocalTextStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), i;
+        if (i) return o?.Stop(), getLocalTextStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), i;
         var g = ConfigCommon_1.ConfigCommon.GetLangStatementId(TABLE, DB, COMMAND, a);
-        if (r = ConfigCommon_1.ConfigCommon.CheckStatement(g) && ConfigCommon_1.ConfigCommon.BindString(g, 1, t, ...logPair, ["Id", t]) && 0 < ConfigCommon_1.ConfigCommon.Step(g, !0, ...logPair, ["传入语言", o], ["查询语言", a], ["文本Id", t]))
+        if (C = ConfigCommon_1.ConfigCommon.CheckStatement(g) && ConfigCommon_1.ConfigCommon.BindString(g, 1, t, ...logPair, ["Id", t]) && 0 < ConfigCommon_1.ConfigCommon.Step(g, !0, ...logPair, ["传入语言", e], ["查询语言", a], ["文本Id", t]))
         {
-            var C = void 0;
-            if ([r, C] = ConfigCommon_1.ConfigCommon.GetValue(g, 0, ...logPair, ["传入语言", o], ["查询语言", a], ["文本Id", t]), r)
+            var r = void 0;
+            if ([C, r] = ConfigCommon_1.ConfigCommon.GetValue(g, 0, ...logPair, ["传入语言", e], ["查询语言", a], ["文本Id", t]), C)
             {
-                var r = DeserializeConfig_1.DeserializeConfig.ParseStringRange(C, 0, C.byteLength, ...logPair, ["传入语言", o], ["查询语言", a], ["文本Id", t]);
-                if (r.Success) return i = r.Value, ConfigCommon_1.ConfigCommon.Reset(g), e?.Stop(), getLocalTextStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), StringUtils_1.StringUtils.IsEmpty(i) && o !== CommonDefine_1.CHS && (C = exports.configHotPatchTextLang.GetLocalTextNew(t, CommonDefine_1.CHS), StringUtils_1.StringUtils.IsEmpty(C) || (r = void 0 === o ? "" : "|" + o; i = TEXTNOTFOUNT + "|" + t + r)), n.set(a, i), i
+                var C = DeserializeConfig_1.DeserializeConfig.ParseStringRange(r, 0, r.byteLength, ...logPair, ["传入语言", e], ["查询语言", a], ["文本Id", t]);
+                if (C.Success) return i = C.Value, ConfigCommon_1.ConfigCommon.Reset(g), o?.Stop(), getLocalTextStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), StringUtils_1.StringUtils.IsEmpty(i) && e !== CommonDefine_1.CHS && (r = exports.configHotPatchTextLang.GetLocalTextNew(t, CommonDefine_1.CHS), StringUtils_1.StringUtils.IsEmpty(r) || (C = void 0 === e ? "" : "|" + e; i = TEXTNOTFOUNT + "|" + t + C)), n.set(a, i), i
             }
         }
-        ConfigCommon_1.ConfigCommon.Reset(g), e?.Stop(), getLocalTextStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop()
+        ConfigCommon_1.ConfigCommon.Reset(g), o?.Stop(), getLocalTextStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop()
     }
 };
 exports.ClearHotPatchTextLangStatementIdsAndCache = ClearHotPatchTextLangStatementIdsAndCache;

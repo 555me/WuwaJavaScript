@@ -252,7 +252,7 @@ class IosAuditController extends ControllerBase_1.ControllerBase
                         var o = ModelManager_1.ModelManager.GameModeModel.InstanceDungeon.MapConfigId;
                         t = ModelManager_1.ModelManager.GameModeModel.InstanceDungeon.Id;
                         a = Vector_1.Vector.Create(l.BornLocation);
-                        ControllerHolder_1.ControllerHolder.UnopenedAreaController.OnCheckUnopenedArea(a, o, t) || (Log_1.Log.CheckInfo() && Log_1.Log.Info("IosAudit", 3, "加载场景:检测到处于未开放区域，请求传送"); a = Protocol_1.Aki.Protocol.ECs.create(), Net_1.Net.Call(17532, a, () =>
+                        ControllerHolder_1.ControllerHolder.UnopenedAreaController.OnCheckUnopenedArea(a, o, t) || (Log_1.Log.CheckInfo() && Log_1.Log.Info("IosAudit", 3, "加载场景:检测到处于未开放区域，请求传送"); a = Protocol_1.Aki.Protocol.ECs.create(), Net_1.Net.Call(29247, a, () =>
                         {})), ModelManager_1.ModelManager.GameModeModel.MapConfig.IgnoreWorldOrigin ? (WorldController_1.WorldController.SetEnableWorldOrigin(!0), WorldController_1.WorldController.EndWorldOriginInLoadingMode("JoinScene", Vector_1.Vector.ZeroVector), WorldController_1.WorldController.SetEnableWorldOrigin(!1)) : (WorldController_1.WorldController.SetEnableWorldOrigin(!0), WorldController_1.WorldController.EndWorldOriginInLoadingMode("JoinScene", ModelManager_1.ModelManager.GameModeModel.RoleLocation)), PerfSightController_1.PerfSightController.MarkLevelLoadCompleted();
                         ControllerHolder_1.ControllerHolder.BlackScreenFadeController.NeedGuarantee = !0;
                         l.WorldDoneAndLoadingClosed = !0;
@@ -523,14 +523,14 @@ this.jRc.Size()], ["强制打断", l.DataLayerSwitchAborted]), e
         ModelManager_1.ModelManager.GameModeModel.ClearCacheTimeDilationValue(), Time_1.Time.SetTimeDilation(e), ControllerHolder_1.ControllerHolder.TimeOfDayController.ChangeTimeScale(e), ControllerHolder_1.ControllerHolder.CharacterController.SetTimeDilation(e), ControllerHolder_1.ControllerHolder.FormationDataController.SetTimeDilation(e), ControllerHolder_1.ControllerHolder.BulletController.SetTimeDilation(e), CameraController_1.CameraController.SetTimeDilation(e), ControllerHolder_1.ControllerHolder.ComponentForceTickController.SetTimeDilation(e);
         EffectEnvironment_1.EffectEnvironment.GlobalTimeScale = e;
         var o = Protocol_1.Aki.Protocol.GCs.create();
-        o.dKn = e, Net_1.Net.Send(16707, o);
+        o.dKn = e, Net_1.Net.Send(23501, o);
         0 === e && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PauseGame, 1);
         1 === e && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PauseGame, 0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TriggerUiTimeDilation)
     }
     static FixBornLocation(e = void 0)
     {
         var o;
-        Global_1.Global.BaseCharacter && !(Global_1.Global.BaseCharacter.CharacterActorComponent?.Entity.GetComponent(253))?.IsOnVehicle && (e ? Global_1.Global.BaseCharacter.CharacterActorComponent.TeleportAndFindStandLocation(e) : Global_1.Global.BaseCharacter.CharacterActorComponent.FixBornLocation("主控玩家.修正地面", !0), Global_1.Global.BaseCharacter.KuroSetMovementMode(
+        Global_1.Global.BaseCharacter && !(Global_1.Global.BaseCharacter.CharacterActorComponent?.Entity.GetComponent(255))?.IsOnVehicle && (e ? Global_1.Global.BaseCharacter.CharacterActorComponent.TeleportAndFindStandLocation(e) : Global_1.Global.BaseCharacter.CharacterActorComponent.FixBornLocation("主控玩家.修正地面", !0), Global_1.Global.BaseCharacter.KuroSetMovementMode(
         {
             Mode: 1,
             Context: "[IosAuditController.FixBornLocation]"
@@ -563,9 +563,9 @@ this.jRc.Size()], ["强制打断", l.DataLayerSwitchAborted]), e
     static wfr(e)
     {
         var o = Protocol_1.Aki.Protocol.lms.create();
-        o.r6n = e, Net_1.Net.Call(16648, o; e =>
+        o.r6n = e, Net_1.Net.Call(21449, o; e =>
         {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20475)
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29509)
         })
     }
     static ApplyMaterialParameterCollection(e)
@@ -761,7 +761,7 @@ this.jRc.Size()], ["强制打断", l.DataLayerSwitchAborted]), e
         else if (ModelManager_1.ModelManager.GameModeModel.PlayTravelMp4) Log_1.Log.CheckInfo() && Log_1.Log.Info("IosAudit", 46, "加载场景:播放CG(开始)"), await LevelLoadingController_1.LevelLoadingController.WaitOpenLoading(19, 5, void 0, ModelManager_1.ModelManager.GameModeModel.TravelMp4Path, () =>
         {
             var e = Protocol_1.Aki.Protocol.D$_.create();
-            e.x$_ = ModelManager_1.ModelManager.GameModeModel.TravelMp4Path ?? "", Net_1.Net.Call(16124, e; e =>
+            e.x$_ = ModelManager_1.ModelManager.GameModeModel.TravelMp4Path ?? "", Net_1.Net.Call(25361, e; e =>
             {
                 e && e.Cvs === Protocol_1.Aki.Protocol.Q4n.KRs || Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 46, "播放CG完成请求失败", ["ErrorCode", e.Cvs]), ModelManager_1.ModelManager.GameModeModel.VideoStartPromise.SetResult(!0)
             })

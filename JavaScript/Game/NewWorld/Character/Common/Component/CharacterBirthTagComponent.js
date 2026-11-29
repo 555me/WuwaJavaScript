@@ -53,7 +53,7 @@ this.Hte?.Entity.Id]); this.mKa())
     OnStart()
     {
         this.Hte = this.Entity.GetComponent(3);
-        this.Lie = this.Entity.GetComponent(227);
+        this.Lie = this.Entity.GetComponent(229);
         var t = this.Hte.CreatureData?.GetPbEntityInitData();
         if (t && this.Lie && this.Hte && (this._Ka = (0, IComponent_1.getComponent)(t.ComponentsData, "AiComponent"); this._Ka))
         {
@@ -119,7 +119,7 @@ this.Hte?.CreatureData.GetPbDataId()]))
                 this.Lie.HasTag(s) || this.Lie.AddTag(s)
             }
             if (e.EmotionBubbleIds)
-                for (const t of e.EmotionBubbleIds) t && this.Entity.GetComponent(355)?.PlayEmotionBubbleById(t);
+                for (const t of e.EmotionBubbleIds) t && this.Entity.GetComponent(357)?.PlayEmotionBubbleById(t);
             0 !== this.cKa.length && (this.uKa = !0, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WeatherChange; this.dIe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CrossHour; this.J5l); this.mKa())
         }
     }
@@ -138,6 +138,6 @@ this.Hte?.Entity.Id]); this.Lie.RemoveTag(e))
             }
     }
 };
-CharacterBirthTagComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(295)], CharacterBirthTagComponent);
+CharacterBirthTagComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(297)], CharacterBirthTagComponent);
 exports.CharacterBirthTagComponent = CharacterBirthTagComponent;
 //# sourceMappingURL=CharacterBirthTagComponent.js.map

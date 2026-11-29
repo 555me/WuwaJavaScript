@@ -97,7 +97,7 @@ let BaseGravityComponent = class BaseGravityComponent extends EntityComponent_1.
     }
     WTv()
     {
-        var t = this.Entity.GetComponent(227);
+        var t = this.Entity.GetComponent(229);
         if (t)
             for (const e of FORBID_ROTATE_TAG_IDS)
                 if (t.HasTag(e)) return !0;

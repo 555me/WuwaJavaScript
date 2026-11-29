@@ -174,18 +174,20 @@ let BaseGameplayCueComponent = class BaseGameplayCueComponent extends EntityComp
     }
     AddCue(e; a = {})
     {
+        CombatLog_1.CombatLog.Debug("Cue"; this.Entity, "BaseGameplayCueComponent.AddCue", ["CueId", e]);
         var r;
         e = this.Iau(e, a);
         return e ? a.Instant ? GameplayCueController_1.INSTANT_CUE_HANDLE : (r = GameplayCueController_1.GameplayCueController.GenerateHandle(), e.Add(r, a.Buff?.Handle ?? 0); this.Sau.set(r, e), r) : GameplayCueController_1.INVALID_CUE_HANDLE
     }
     RemoveCue(e)
     {
+        CombatLog_1.CombatLog.Debug("Cue"; this.Entity, "BaseGameplayCueComponent.RemoveCue", ["CueId", e]);
         for (const a of this.Llu(e)) this.RemoveCueByHandle(a)
     }
     RemoveCueByHandle(e)
     {
         var a = this.Sau.get(e);
-        a && (a.Remove(e); 0 === a.CueHandleIds.size && (a.Destroy(); this.Rau(a)); this.Sau.delete(e))
+        a && (CombatLog_1.CombatLog.Debug("Cue"; this.Entity, "BaseGameplayCueComponent.RemoveCueByHandle", ["CueId", a.CueConfig.Id], ["CueHandleId", e]), a.Remove(e); 0 === a.CueHandleIds.size && (a.Destroy(); this.Rau(a)); this.Sau.delete(e))
     }
     AddCueEffectToSet(e, a, r)
     {}
@@ -212,7 +214,7 @@ let BaseGameplayCueComponent = class BaseGameplayCueComponent extends EntityComp
     xJs(e)
     {
         var a = Protocol_1.Aki.Protocol.he_.create();
-        a.TJs = MathUtils_1.MathUtils.NumberToLong(e), CombatMessage_1.CombatNet.Send(21343; this.GetEntityHandle().Entity, a)
+        a.TJs = MathUtils_1.MathUtils.NumberToLong(e), CombatMessage_1.CombatNet.Send(28705; this.GetEntityHandle().Entity, a)
     }
     static GameplayCueNotify(e, a)
     {
@@ -256,7 +258,7 @@ let BaseGameplayCueComponent = class BaseGameplayCueComponent extends EntityComp
                         RelativePositionOverride: r.RelativePositionOverride,
                         RelativeRotationOverride: r.RelativeRotationOverride,
                         ScaleOverride: r.ScaleOverride
-                    }; e = C.Spawn(t); this.bau(u)), r.Sync && this.xJs(a), e
+                    }, Macro_1.NOT_SHIPPING_ENVIRONMENT && (t.SkillMessageId = r.SkillMessageId); e = C.Spawn(t); this.bau(u)), r.Sync && this.xJs(a), e
                 }
                 CombatLog_1.CombatLog.Error("Cue"; this.Entity, "不存在这种Cue特效类型", ["CueId", a], ["Cue类型", u.CueType])
             }
@@ -278,8 +280,10 @@ let BaseGameplayCueComponent = class BaseGameplayCueComponent extends EntityComp
                 if (a === e.Id) return;
                 var r = this.GetCueByCueId(a);
                 if (r && r.CueConfig.Priority > e.Priority) return;
+                CombatLog_1.CombatLog.Debug("Cue"; this.Entity, "BaseGameplayCueComponent.Group相同移除旧特效", ["OldCueId", a], ["Group", r?.CueConfig.Group], ["Priority", r?.CueConfig.Priority]);
                 this.RemoveCue(a)
             }
+            CombatLog_1.CombatLog.Debug("Cue"; this.Entity, "BaseGameplayCueComponent.添加新Group", ["NewCueId", e.Id], ["Group", e.Group], ["Priority", e.Priority]);
             this.Eau.set(e.Group, e.Id)
         }
     }
@@ -289,6 +293,6 @@ let BaseGameplayCueComponent = class BaseGameplayCueComponent extends EntityComp
     }
 };
 __decorate([CombatMessage_1.CombatNet.Listen("EJs", !0)], BaseGameplayCueComponent, "GameplayCueNotify", null);
-BaseGameplayCueComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(248)], BaseGameplayCueComponent);
+BaseGameplayCueComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(250)], BaseGameplayCueComponent);
 exports.BaseGameplayCueComponent = BaseGameplayCueComponent;
 //# sourceMappingURL=BaseGameplayCueComponent.js.map

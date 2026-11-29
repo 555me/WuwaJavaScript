@@ -76,7 +76,7 @@ this.Entity.GetComponent(0)?.GetPbDataId()]) : EventSystem_1.EventSystem.AddWith
     ccn()
     {
         var e = this.Entity.CheckGetComponent(151);
-        t = this.Entity.CheckGetComponent(218);
+        t = this.Entity.CheckGetComponent(220);
         let n = void 0;
         r = void 0;
         switch (e.State)
@@ -96,7 +96,7 @@ this.Entity.GetComponent(0)?.GetPbDataId()]) : EventSystem_1.EventSystem.AddWith
     }
     CloseAllCollisions()
     {
-        var e = this.Entity.GetComponent(224);
+        var e = this.Entity.GetComponent(226);
         n = (SceneItemTreasureBoxComponent_1.gcn(e.Owner), SceneInteractionManager_1.SceneInteractionManager.Get().GetSceneInteractionAllActorsInLevel(e.GetSceneInteractionLevelHandleId()));
         if (n)
             for (let e = 0; t = n.Num(); e < t; e++)

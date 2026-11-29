@@ -133,7 +133,7 @@ this.OnBtnShop]]
     }
     fC0()
     {
-        var e = this._C0?.iu0 === Protocol_1.Aki.Protocol.uu0.Proto_NormalInst;
+        var e = this._C0?.iu0 === Protocol_1.Aki.Protocol.uu0.RzS;
         i = this._C0?.iu0 === Protocol_1.Aki.Protocol.uu0.Proto_TowerTrial;
         this.hC0?.SetProcessingState(i);
         this.lC0?.SetProcessingState(e)
@@ -172,18 +172,18 @@ this.OnBtnShop]]
         var e = this._C0.iu0 === Protocol_1.Aki.Protocol.uu0.Proto_TowerTrial ? 518 : 530;
         e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(e);
         e.IsEscViewTriggerCallBack = !1;
-        this._C0.iu0 === Protocol_1.Aki.Protocol.uu0.Proto_NormalInst && e.SetTextArgs(this._C0.iqs.toString(); this._C0.rqs.toString());
+        this._C0.iu0 === Protocol_1.Aki.Protocol.uu0.RzS && e.SetTextArgs(this._C0.iqs.toString(); this._C0.rqs.toString());
         const i = e =>
         {
             e && (this.gC0(); this.XT0())
         };
         return e.FunctionMap.set(1, () =>
         {
-            this._C0?.iu0 === Protocol_1.Aki.Protocol.uu0.Proto_NormalInst && ControllerHolder_1.ControllerHolder.RoguelikeController.RoguelikeResultRequest(this._C0.r6n, i);
+            this._C0?.iu0 === Protocol_1.Aki.Protocol.uu0.RzS && ControllerHolder_1.ControllerHolder.RoguelikeController.RoguelikeResultRequest(this._C0.r6n, i);
             this._C0?.iu0 === Protocol_1.Aki.Protocol.uu0.Proto_TowerTrial && ControllerHolder_1.ControllerHolder.RoguelikeController.RoguelikeBossChallengeResultRequest(this._C0.r6n, i)
         }), e.FunctionMap.set(2, () =>
         {
-            ControllerHolder_1.ControllerHolder.RoleController.IsInRoleTrial() ? ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("TrialRoleDungeonsLimit") : (this._C0?.iu0 === Protocol_1.Aki.Protocol.uu0.Proto_NormalInst && ControllerHolder_1.ControllerHolder.RoguelikeController.RoguelikeStartRequest(!0; this._C0.r6n, [], 0); this._C0?.iu0 === Protocol_1.Aki.Protocol.uu0.Proto_TowerTrial && ControllerHolder_1.ControllerHolder.RoguelikeController.RoguelikeBossChallengeStartRequest(this._C0.r6n, 0))
+            ControllerHolder_1.ControllerHolder.RoleController.IsInRoleTrial() ? ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("TrialRoleDungeonsLimit") : (this._C0?.iu0 === Protocol_1.Aki.Protocol.uu0.RzS && ControllerHolder_1.ControllerHolder.RoguelikeController.RoguelikeStartRequest(!0; this._C0.r6n, [], 0); this._C0?.iu0 === Protocol_1.Aki.Protocol.uu0.Proto_TowerTrial && ControllerHolder_1.ControllerHolder.RoguelikeController.RoguelikeBossChallengeStartRequest(this._C0.r6n, 0))
         });
         e.IsEscViewTriggerCallBack = !1, ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e), !0
     }

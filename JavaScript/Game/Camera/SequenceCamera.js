@@ -27,10 +27,10 @@ class SequenceCamera extends Entity_1.Entity
         super(...arguments);
         this.ele = void 0;
         this.yme = void 0;
-        this.SwM = void 0;
-        this.MwM = void 0;
-        this.EwM = new Map;
-        this.IwM = !1
+        this.E4M = void 0;
+        this.I4M = void 0;
+        this.T4M = new Map;
+        this.R4M = !1
     }
     static StaticGameBudgetConfig()
     {
@@ -54,59 +54,59 @@ class SequenceCamera extends Entity_1.Entity
     }
     RegisterLevelSequenceActor(e)
     {
-        e?.IsValid() ? this.MwM !== e && (kuroSplitScreenPreviewController.RequestRuntimeTakeover("主屏LevelSequenceActor注册接管"); this.MwM && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Camera", 106, "主屏SequenceCamera注册被新的LevelSequenceActor覆盖", ["oldActor";
-this.TwM(this.MwM)], ["newActor";
-this.TwM(e)]); this.RwM(this.MwM)); this.MwM = e) : Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 106, "拒绝注册无效的主屏LevelSequenceActor")
+        e?.IsValid() ? this.I4M !== e && (kuroSplitScreenPreviewController.RequestRuntimeTakeover("主屏LevelSequenceActor注册接管"); this.I4M && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Camera", 106, "主屏SequenceCamera注册被新的LevelSequenceActor覆盖", ["oldActor";
+this.w4M(this.I4M)], ["newActor";
+this.w4M(e)]); this.L4M(this.I4M)); this.I4M = e) : Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 106, "拒绝注册无效的主屏LevelSequenceActor")
     }
     UnregisterLevelSequenceActor(e)
     {
-        this.MwM === e && (this.RwM(e); this.MwM = void 0)
+        this.I4M === e && (this.L4M(e); this.I4M = void 0)
     }
     GetLevelSequenceActor()
     {
-        return this.MwM?.IsValid() ? this.MwM : void 0
+        return this.I4M?.IsValid() ? this.I4M : void 0
     }
     HasSeparateCameraTagBinding(e)
     {
-        for (const t of this.EwM.values())
+        for (const t of this.T4M.values())
             if (t.SequenceCameraTag.op_Equality(e)) return !0;
         return !1
     }
     RegisterSeparateCameraBinding(e, t, r, i)
     {
-        this.EwM.set(e, new SequenceSeparateCameraBinding(t, r, i))
+        this.T4M.set(e, new SequenceSeparateCameraBinding(t, r, i))
     }
     RemoveSeparateCameraBinding(e)
     {
-        var t = this.EwM.get(e);
-        r = this.MwM;
-        this.EwM.delete(e), t && r?.IsValid() && t.CineCamera.IsValid() && r.RemoveBindingByTag(t.SequenceCameraTag, t.CineCamera, !0)
+        var t = this.T4M.get(e);
+        r = this.I4M;
+        this.T4M.delete(e), t && r?.IsValid() && t.CineCamera.IsValid() && r.RemoveBindingByTag(t.SequenceCameraTag, t.CineCamera, !0)
     }
     MarkMainCameraLayoutOverridden()
     {
-        this.IwM = !0
+        this.R4M = !0
     }
     ClearMainCameraLayoutOverride()
     {
-        this.IwM = !1
+        this.R4M = !1
     }
-    TwM(e)
+    w4M(e)
     {
         return e.IsValid() ? e.GetName() : "InvalidActor"
     }
-    RwM(e)
+    L4M(e)
     {
         var t, r;
-        i = new Map(this.EwM);
-        a = this.IwM;
-        this.EwM.clear();
-        this.IwM = !1;
+        i = new Map(this.T4M);
+        a = this.R4M;
+        this.T4M.clear();
+        this.R4M = !1;
         for ([t, r] of i) e?.IsValid() && r.CineCamera.IsValid() && e.RemoveBindingByTag(r.SequenceCameraTag, r.CineCamera, !0), r.CameraModel.ReleaseOwnedSequenceSeparateCamera(t);
-        a && this.SwM?.ResetMainCameraLayout()
+        a && this.E4M?.ResetMainCameraLayout()
     }
     OnCreate(e)
     {
-        return e ? (this.SwM = e, !!this.AddComponent(SequenceCameraDisplayComponent_1.SequenceCameraDisplayComponent, 0, e) && !!this.AddComponent(SequenceCameraPlayerComponent_1.SequenceCameraPlayerComponent, 0, e) && (this.RegisterToGameBudgetController(void 0), !0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 58, "Invalid CameraModelInstance on Create SequenceCamera"), !1)
+        return e ? (this.E4M = e, !!this.AddComponent(SequenceCameraDisplayComponent_1.SequenceCameraDisplayComponent, 0, e) && !!this.AddComponent(SequenceCameraPlayerComponent_1.SequenceCameraPlayerComponent, 0, e) && (this.RegisterToGameBudgetController(void 0), !0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 58, "Invalid CameraModelInstance on Create SequenceCamera"), !1)
     }
     OnStart()
     {
@@ -115,9 +115,9 @@ this.TwM(e)]); this.RwM(this.MwM)); this.MwM = e) : Log_1.Log.CheckError() && Lo
     }
     OnClear()
     {
-        return this.RwM(this.MwM);
-        this.MwM = void 0;
-        this.SwM = void 0;
+        return this.L4M(this.I4M);
+        this.I4M = void 0;
+        this.E4M = void 0;
         this.ele = void 0, !(this.yme = void 0)
     }
 }

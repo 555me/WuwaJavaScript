@@ -64,22 +64,22 @@ class WorldController extends ControllerBase_1.ControllerBase
     {
         var e;
         return ModelManager_1.ModelManager.WorldModel.CurrentSchedulerDelta = MAX_DELTA, GameBudgetInterfaceController_1.GameBudgetInterfaceController.IsOpen && (e = GameSettingsDeviceRender_1.GameSettingsDeviceRender.FrameRate, GameBudgetInterfaceController_1.GameBudgetInterfaceController.SetMaximumFrameRate(e));
-        PerformanceController_1.PerformanceController.IsOpenCatchWorldEntity = !Info_1.Info.IsBuildShipping, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SettingFrameRateChanged; this.zfi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBattleStateChanged; this.Zpe), LoadModeManager_1.LoadModeManager.AddLoadModeAppliedListener(WorldController.M9M), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUpdateSceneTeam; this.Bpr), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLeaveOnlineWorld; this.Mze), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ChangePerformanceLimitMode; this.Zfi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportStart; this.bpr), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportComplete; this.Ilt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone; this.nye), Net_1.Net.Register(19104, WorldController.RBn), TickSystem_1.TickSystem.Add(this.k1r.bind(this), "WorldController", 2), TickSystem_1.TickSystem.Add(this.Bbl.bind(this), "WorldController", 5, !0), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "wo.ParallelOffset 1");
+        PerformanceController_1.PerformanceController.IsOpenCatchWorldEntity = !Info_1.Info.IsBuildShipping, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SettingFrameRateChanged; this.zfi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBattleStateChanged; this.Zpe), LoadModeManager_1.LoadModeManager.AddLoadModeAppliedListener(WorldController.J_E), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUpdateSceneTeam; this.Bpr), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLeaveOnlineWorld; this.Mze), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ChangePerformanceLimitMode; this.Zfi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportStart; this.bpr), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportComplete; this.Ilt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone; this.nye), Net_1.Net.Register(27648, WorldController.RBn), TickSystem_1.TickSystem.Add(this.k1r.bind(this), "WorldController", 2), TickSystem_1.TickSystem.Add(this.Bbl.bind(this), "WorldController", 5, !0), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "wo.ParallelOffset 1");
         this.qpr = TimerSystem_1.GameplayTimerSystem.Forever(this.Gpr, 18e5, 1, void 0, "WorldController.OnInit.MemoryGcCheck", !1);
         this.LTl = TimerSystem_1.GameplayTimerSystem.Forever(this.RTl, 5e3), !0
     }
     static OnClear()
     {
-        return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SettingFrameRateChanged; this.zfi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBattleStateChanged; this.Zpe), LoadModeManager_1.LoadModeManager.RemoveLoadModeAppliedListener(WorldController.M9M);
-        WorldController.E9M = !1, EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUpdateSceneTeam; this.Bpr), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLeaveOnlineWorld; this.Mze), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ChangePerformanceLimitMode; this.Zfi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TeleportStart; this.bpr), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TeleportComplete; this.Ilt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone; this.nye), Net_1.Net.UnRegister(19104);
+        return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SettingFrameRateChanged; this.zfi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBattleStateChanged; this.Zpe), LoadModeManager_1.LoadModeManager.RemoveLoadModeAppliedListener(WorldController.J_E);
+        WorldController.Z_E = !1, EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUpdateSceneTeam; this.Bpr), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLeaveOnlineWorld; this.Mze), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ChangePerformanceLimitMode; this.Zfi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TeleportStart; this.bpr), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TeleportComplete; this.Ilt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone; this.nye), Net_1.Net.UnRegister(27648);
         ModelManager_1.ModelManager.WorldModel.ControlPlayerLastLocation = void 0;
         this.LTl && (TimerSystem_1.GameplayTimerSystem.Remove(this.LTl); this.LTl = void 0), !0
     }
     static SetLoopMapStreamingBudgetEnabled(e)
     {
-        WorldController.E9M = e, WorldController.moh()
+        WorldController.Z_E = e, WorldController.moh()
     }
-    static M9M(e)
+    static J_E(e)
     {
         WorldController.moh()
     }
@@ -90,7 +90,7 @@ class WorldController extends ControllerBase_1.ControllerBase
         if ("None" !== t && "Loading" !== t && o?.IsValid())
         {
             let e = "InGameLoading" === t ? 8 : 4;
-            WorldController.E9M && (e = 16), "InGame" !== t && "ForceInGame" !== t || !WorldController.Kpr || (e = 1), UE.KismetSystemLibrary.ExecuteConsoleCommand(o, "wp.Runtime.MaxLoadingStreamingCells " + e)
+            WorldController.Z_E && (e = 16), "InGame" !== t && "ForceInGame" !== t || !WorldController.Kpr || (e = 1), UE.KismetSystemLibrary.ExecuteConsoleCommand(o, "wp.Runtime.MaxLoadingStreamingCells " + e)
         }
     }
     static ForceGarbageCollection(e)
@@ -205,12 +205,12 @@ class WorldController extends ControllerBase_1.ControllerBase
     {
         var t = e.Entity;
         o = e.GetEntityType();
-        (o !== Protocol_1.Aki.Protocol.kks.Proto_Monster && o !== Protocol_1.Aki.Protocol.kks.HI_ || t.GetComponent(245)) && (e = e.GetPlayerId() === ModelManager_1.ModelManager.CreatureModel.GetPlayerId() || o === Protocol_1.Aki.Protocol.kks.sDS; o = (o = t.GetComponent(177)) ? o.HasMoveAuthority() : e; t.GetComponent(1).SetAutonomous(e, o))
+        (o !== Protocol_1.Aki.Protocol.kks.Proto_Monster && o !== Protocol_1.Aki.Protocol.kks.HI_ || t.GetComponent(247)) && (e = e.GetPlayerId() === ModelManager_1.ModelManager.CreatureModel.GetPlayerId() || o === Protocol_1.Aki.Protocol.kks.oVS; o = (o = t.GetComponent(177)) ? o.HasMoveAuthority() : e; t.GetComponent(1).SetAutonomous(e, o))
     }
     static SetActorGravityDirection(e, t)
     {
         var o;
-        t && (e = e.GetInitGravityDirection()) && ((o = (t = ActorUtils_1.ActorUtils.GetEntityByActor(t)?.Entity)?.GetComponent(260)) ? o.SetGravityDirectForVehicle(0, e) : (t?.GetComponent(52))?.SetGravityByPriority(0, e))
+        t && (e = e.GetInitGravityDirection()) && ((o = (t = ActorUtils_1.ActorUtils.GetEntityByActor(t)?.Entity)?.GetComponent(262)) ? o.SetGravityDirectForVehicle(0, e) : (t?.GetComponent(52))?.SetGravityByPriority(0, e))
     }
     static SetActorLocationAndRotation(e, t)
     {
@@ -329,7 +329,7 @@ a.GetName()]))
         if (!ModelManager_1.ModelManager.GameModeModel.UseWorldPartition || !e) return !1;
         var l = GlobalData_1.GlobalData.World;
         if (!l?.IsValid()) return !1;
-        if (o === Protocol_1.Aki.Protocol.kks.zAS || o === Protocol_1.Aki.Protocol.kks.Proto_Vision || i) return !1;
+        if (o === Protocol_1.Aki.Protocol.kks.X4S || o === Protocol_1.Aki.Protocol.kks.Proto_Vision || i) return !1;
         let a = void 0;
         if (!(a = r === Protocol_1.Aki.Protocol.rLs.F6n ? EntityVoxelInfoByMapIdAndEntityId_1.configEntityVoxelInfoByMapIdAndEntityId.GetConfig(ModelManager_1.ModelManager.GameModeModel.MapId, e) : a)) switch (VoxelUtils_1.VoxelUtils.GetVoxelInfo(l, t).EnvType)
         {
@@ -352,9 +352,9 @@ a.GetName()]))
     }
     static RequestToNearestTeleport()
     {
-        Net_1.Net.Call(17532, Protocol_1.Aki.Protocol.ECs.create(); e =>
+        Net_1.Net.Call(29247, Protocol_1.Aki.Protocol.ECs.create(); e =>
         {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrPlayerIsTeleportCanNotDoTeleport && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23277)
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrPlayerIsTeleportCanNotDoTeleport && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24386)
         })
     }
     static GetEntitiesInRangeWithLocation(t, o, r, i, e)
@@ -412,7 +412,7 @@ a.GetName()]))
     {
         var i, l;
         a = EntitySystem_1.EntitySystem.Get(e);
-        a ? (i = PhantomUtil_1.PhantomUtil.GetSummonedEntity(a, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantCustom, t)) ? (o = a.GetComponent(45)?.GetSkill(o)?.MNc, (l = new Protocol_1.Aki.Protocol.IW0).RKn = MathUtils_1.MathUtils.NumberToLong(i.CreatureDataId); l.m5n = r, CombatMessage_1.CombatNet.Call(23569, a, l; e =>
+        a ? (i = PhantomUtil_1.PhantomUtil.GetSummonedEntity(a, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantCustom, t)) ? (o = a.GetComponent(45)?.GetSkill(o)?.MNc, (l = new Protocol_1.Aki.Protocol.IW0).RKn = MathUtils_1.MathUtils.NumberToLong(i.CreatureDataId); l.m5n = r, CombatMessage_1.CombatNet.Call(20372, a, l; e =>
         {
             e && e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs || Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneTeam", 49, "请求切换机关伴生物状态失败", ["ErrorCode", e?.Q4n])
         }, o)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 49, "无法找到伴生物", ["ownerEntityId", e], ["pos", t]) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 49, "无法找到伴生物拥有者实体", ["ownerEntityId", e])
@@ -483,7 +483,7 @@ a.GetName()]))
     }
     static Fbl(e)
     {
-        return this.p8l++, !(this.p8l < this.CheckRateMax || (this.p8l = 0, Math.abs(e.X - this.Gbl.X) < this.OriginNeedChangeMax && Math.abs(e.Y - this.Gbl.Y) < this.OriginNeedChangeMax && Math.abs(e.Z - this.Gbl.Z) < this.OriginNeedChangeMax) || this.mTl === Time_1.Time.Frame || ModelManager_1.ModelManager.PlotModel?.IsInPlot || !UiManager_1.UiManager.IsViewOpen("BattleView") || FormationDataController_1.FormationDataController.GlobalIsInFight || (e = Global_1.Global.BaseCharacter.GetEntityIdNoBlueprint(), !(e = EntitySystem_1.EntitySystem.Get(e)?.GetComponent(227))) || e.HasTag(-1371021686) || e.HasTag(1491611589) || e.HasTag(504239013))
+        return this.p8l++, !(this.p8l < this.CheckRateMax || (this.p8l = 0, Math.abs(e.X - this.Gbl.X) < this.OriginNeedChangeMax && Math.abs(e.Y - this.Gbl.Y) < this.OriginNeedChangeMax && Math.abs(e.Z - this.Gbl.Z) < this.OriginNeedChangeMax) || this.mTl === Time_1.Time.Frame || ModelManager_1.ModelManager.PlotModel?.IsInPlot || !UiManager_1.UiManager.IsViewOpen("BattleView") || FormationDataController_1.FormationDataController.GlobalIsInFight || (e = Global_1.Global.BaseCharacter.GetEntityIdNoBlueprint(), !(e = EntitySystem_1.EntitySystem.Get(e)?.GetComponent(229))) || e.HasTag(-1371021686) || e.HasTag(1491611589) || e.HasTag(504239013))
     }
     static SetEnableZAxisOffset(e, t)
     {
@@ -511,7 +511,7 @@ a.GetName()]))
     }
 }
 exports.WorldController = WorldController, (_a = WorldController).Kpr = !1;
-WorldController.E9M = !1;
+WorldController.Z_E = !1;
 WorldController.qpr = void 0;
 WorldController.LTl = void 0;
 WorldController.Qpr = !1;

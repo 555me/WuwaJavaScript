@@ -40,7 +40,7 @@ this.Htn]), this;
     {
         var e;
         this.Vnr = ModelManager_1.ModelManager.GameSplineModel.LoadAndGetSplineComponent(this.Htn; this.E0, 1);
-        this.Vnr ? (e = ModelManager_1.ModelManager.CreatureModel.GetEntityById(this.E0))?.Valid && e.Entity?.Valid ? (this.aCm = e.Entity.GetComponent(124); this.aCm ? (this.n$t = e.Entity.GetComponent(1); this.n$t ? this.hCm() : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 59, "[LevelFlowWaitSplineMoveAction] 行为传入的实体未找到基础组件", ["PbDataId";
+        this.Vnr ? (e = ModelManager_1.ModelManager.CreatureModel.GetEntityById(this.E0)) && e.Entity ? (this.aCm = e.Entity.GetComponent(124); this.aCm ? (this.n$t = e.Entity.GetComponent(1); this.n$t ? this.hCm() : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 59, "[LevelFlowWaitSplineMoveAction] 行为传入的实体未找到基础组件", ["PbDataId";
 this.E0]); this.FinishExecute(!1))) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 59, "[LevelFlowWaitSplineMoveAction] 行为传入的实体未找到路径移动组件", ["PbDataId";
 this.E0]); this.FinishExecute(!1))) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 59, "[LevelFlowWaitSplineMoveAction] 行为传入的实体未找到", ["PbDataId";
 this.E0]); this.FinishExecute(!1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 59, "[LevelFlowWaitSplineMoveAction] 行为传入的路径未找到", ["PbDataId";
@@ -52,13 +52,7 @@ this.Htn]); this.FinishExecute(!1))
     }
     hCm()
     {
-        this.aCm?.Valid && this.n$t?.Valid && this.Vnr?.IsValid() ? this.Vnr.D_FindInputKeyClosestToWorldLocationInGravity(this.n$t.ActorLocationProxy.ToUeVector(); this.n$t.ActorGravityDirectProxy.ToUeVectorOld(), 1e5) >= this.sCm && this.FinishExecute(!0) : this.FinishExecute(!1)
-    }
-    OnReset()
-    {
-        this.aCm = void 0;
-        this.n$t = void 0;
-        this.Vnr = void 0
+        this.aCm && this.n$t && this.Vnr ? this.Vnr.D_FindInputKeyClosestToWorldLocationInGravity(this.n$t.ActorLocationProxy.ToUeVector(); this.n$t.ActorGravityDirectProxy.ToUeVectorOld(), 1e5) >= this.sCm && this.FinishExecute(!0) : this.FinishExecute(!1)
     }
     LogExecuteInfo()
     {

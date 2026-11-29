@@ -25,9 +25,10 @@ FollowUtils_1 = require("./FollowUtils");
 IFollow_1 = require("./IFollow");
 PlayerFollowerChairHandler_1 = require("./PlayerFollowerChairHandler");
 PlayerFollowerFollowShooterHandler_1 = require("./PlayerFollowerFollowShooterHandler");
+PlayerFollowerMechaHandler_1 = require("./PlayerFollowerMechaHandler");
 PlayerFollowerVehicleHandler_1 = require("./PlayerFollowerVehicleHandler");
 getHandlerTypeChain = new PlayerFollowerFollowShooterHandler_1.RegardAsFollowShooterHandler;
-getHandlerTypeChain.SetNext(new PlayerFollowerVehicleHandler_1.RegardAsVehicleHandler).SetNext(new PlayerFollowerChairHandler_1.RegardAsChairHandler);
+getHandlerTypeChain.SetNext(new PlayerFollowerVehicleHandler_1.RegardAsVehicleHandler).SetNext(new PlayerFollowerChairHandler_1.RegardAsChairHandler).SetNext(new PlayerFollowerMechaHandler_1.RegardAsMechaHandler);
 let PlayerFollowableComponent = PlayerFollowableComponent_1 = class PlayerFollowableComponent extends EntityComponent_1.EntityComponent
 {
     constructor()
@@ -141,7 +142,7 @@ let PlayerFollowableComponent = PlayerFollowableComponent_1 = class PlayerFollow
         FollowUtils_1.FollowUtils.SetPlayerFollowShooterEnable(this.j8, e)
     }
 };
-PlayerFollowableComponent.rzf = new Map([[IFollow_1.EPlayerFollowerHandlerType.FollowShooter, PlayerFollowerFollowShooterHandler_1.playerFollowerFollowShooterHandlerFactory], [IFollow_1.EPlayerFollowerHandlerType.Vehicle, PlayerFollowerVehicleHandler_1.playerFollowerVehicleHandlerFactory], [IFollow_1.EPlayerFollowerHandlerType.Chair, PlayerFollowerChairHandler_1.playerFollowerChairHandlerFactory]]);
-PlayerFollowableComponent = PlayerFollowableComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(247)], PlayerFollowableComponent);
+PlayerFollowableComponent.rzf = new Map([[IFollow_1.EPlayerFollowerHandlerType.FollowShooter, PlayerFollowerFollowShooterHandler_1.playerFollowerFollowShooterHandlerFactory], [IFollow_1.EPlayerFollowerHandlerType.Vehicle, PlayerFollowerVehicleHandler_1.playerFollowerVehicleHandlerFactory], [IFollow_1.EPlayerFollowerHandlerType.Chair, PlayerFollowerChairHandler_1.playerFollowerChairHandlerFactory], [IFollow_1.EPlayerFollowerHandlerType.Mecha, PlayerFollowerMechaHandler_1.playerFollowerMechaHandlerFactory]]);
+PlayerFollowableComponent = PlayerFollowableComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(249)], PlayerFollowableComponent);
 exports.PlayerFollowableComponent = PlayerFollowableComponent;
 //# sourceMappingURL=PlayerFollowableComponent.js.map

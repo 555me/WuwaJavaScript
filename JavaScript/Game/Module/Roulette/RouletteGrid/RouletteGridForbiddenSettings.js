@@ -65,11 +65,11 @@ class RouletteGridForbiddenSettings
 }
 exports.RouletteGridForbiddenSettings = RouletteGridForbiddenSettings, (_a = RouletteGridForbiddenSettings).w0o = () =>
 {
-    return (ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(227))?.HasTag(-1002623896) ?? !1
+    return (ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(229))?.HasTag(-1002623896) ?? !1
 };
 RouletteGridForbiddenSettings.vha = () =>
 {
-    return (ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(227))?.HasTag(-1488322179) ?? !1
+    return (ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(229))?.HasTag(-1488322179) ?? !1
 };
 RouletteGridForbiddenSettings.uag = () => ModelManager_1.ModelManager.GameModeModel.IsMulti;
 RouletteGridForbiddenSettings.cag = () =>

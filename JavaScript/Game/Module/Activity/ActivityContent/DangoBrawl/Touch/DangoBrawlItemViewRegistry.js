@@ -9,23 +9,23 @@ class DangoBrawlItemViewRegistry
     constructor()
     {
         this.cXv = new Map;
-        this.tjS = new Map;
+        this.onM = new Map;
         this.dXv = new Map;
-        this.ijS = new Map;
+        this.nnM = new Map;
         this.rXv = new Map;
-        this.rjS = void 0
+        this.snM = void 0
     }
     Start()
     {}
     Stop()
     {
         this.cXv.clear();
-        this.tjS.clear();
+        this.onM.clear();
         for (const t of this.dXv.values()) t.Destroy();
         this.dXv.clear();
-        this.ijS.clear();
+        this.nnM.clear();
         this.rXv.clear();
-        this.rjS = void 0
+        this.snM = void 0
     }
     Register(t, e)
     {
@@ -45,39 +45,39 @@ class DangoBrawlItemViewRegistry
     }
     RegisterBackpackView(t)
     {
-        this.rjS = t
+        this.snM = t
     }
     UnregisterBackpackView(t)
     {
-        this.rjS === t && (this.rjS = void 0)
+        this.snM === t && (this.snM = void 0)
     }
     GetBackpackView()
     {
-        return this.rjS
+        return this.snM
     }
     RegisterItemZone(t, e)
     {
-        this.ijS.set(t, e)
+        this.nnM.set(t, e)
     }
     UnregisterItemZone(t)
     {
-        this.ijS.delete(t)
+        this.nnM.delete(t)
     }
     GetItemZone(t)
     {
-        return this.ijS.get(t)
+        return this.nnM.get(t)
     }
     RegisterLineOwner(t, e)
     {
-        t <= 0 || this.tjS.set(t, e)
+        t <= 0 || this.onM.set(t, e)
     }
     UnregisterLineOwner(t, e)
     {
-        this.tjS.get(t) === e && this.tjS.delete(t)
+        this.onM.get(t) === e && this.onM.delete(t)
     }
     GetLineOwner(t)
     {
-        return this.tjS.get(t)
+        return this.onM.get(t)
     }
     RegisterPendingProxy(t, e)
     {

@@ -81,10 +81,10 @@ function applyOffsetThenGetTransform(e, t)
 }
 class SpawnEffectImplementation
 {
-    static F4M(e, t)
+    static grE(e, t)
     {
-        var n = SpawnEffectImplementation.N4M.get(e);
-        n ? n.push(t) : (SpawnEffectImplementation.N4M.set(e, [t]), EventSystem_1.EventSystem.OnceWithTarget(e, EventDefine_1.EEventName.RemoveEntity, SpawnEffectImplementation.V4M))
+        var n = SpawnEffectImplementation.frE.get(e);
+        n ? n.push(t) : (SpawnEffectImplementation.frE.set(e, [t]), EventSystem_1.EventSystem.OnceWithTarget(e, EventDefine_1.EEventName.RemoveEntity, SpawnEffectImplementation.CrE))
     }
     static RegisterEffectHandler(a)
     {
@@ -107,7 +107,7 @@ class SpawnEffectImplementation
         return (e, t, n) =>
         {
             n = n.value;
-            n || Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 75, "[SpawnEffectImplementation] ESwitchEffectStateEffectType参数不对", ["ESwitchEffectStateEffectType", a]), SpawnEffectImplementation.LoS.has(a) ? Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 75, "[SpawnEffectImplementation] ESwitchEffectStateEffectType重复注册", ["ESwitchEffectStateEffectType", a]) : SpawnEffectImplementation.LoS.set(a, n)
+            n || Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 75, "[SpawnEffectImplementation] ESwitchEffectStateEffectType参数不对", ["ESwitchEffectStateEffectType", a]), SpawnEffectImplementation.qaS.has(a) ? Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 75, "[SpawnEffectImplementation] ESwitchEffectStateEffectType重复注册", ["ESwitchEffectStateEffectType", a]) : SpawnEffectImplementation.qaS.set(a, n)
         }
     }
     static ScreenEffectHandler(e, t)
@@ -144,7 +144,7 @@ class SpawnEffectImplementation
                     {
                         EffectId: o
                     }
-                }, !0), n.EntityHandle?.Valid && n.EntityHandle.Entity?.Valid && (SpawnEffectImplementation.F4M(n.EntityHandle, o), n.ShouldAttachToEntity))
+                }, !0), n.EntityHandle?.Valid && n.EntityHandle.Entity?.Valid && (SpawnEffectImplementation.grE(n.EntityHandle, o), n.ShouldAttachToEntity))
             {
                 var t = n.EntityHandle.Entity.GetComponent(1)?.Owner;
                 a = EffectSystem_1.EffectSystem.GetEffectActor(o);
@@ -243,7 +243,7 @@ class SpawnEffectImplementation
     }
     static SwitchEffectStateHandler(e, t)
     {
-        var n = SpawnEffectImplementation.LoS.get(e.EffectType.Type);
+        var n = SpawnEffectImplementation.qaS.get(e.EffectType.Type);
         if (n) return n(e, t);
         Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelPlay", 75, "[SwitchEffectStateHandler] 未注册的特效类型", ["Type", e.EffectType.Type])
     }
@@ -265,7 +265,7 @@ class SpawnEffectImplementation
         var n;
         e = e.EffectType;
         a = ModelManager_1.ModelManager.CreatureModel.GetEntityById(Global_1.Global.BaseCharacter.EntityId);
-        a && a.Entity && (a = a.Entity.GetComponent(248)) && (a = a.GetCueByCueId(7910000101); n = SpawnEffectImplementation.Opv(e.Pos), a) && n && a.SpawnFlowerAtLocation(n.GetLocation().ToUeVectorOld(), e.Count)
+        a && a.Entity && (a = a.Entity.GetComponent(250)) && (a = a.GetCueByCueId(7910000101); n = SpawnEffectImplementation.Opv(e.Pos), a) && n && a.SpawnFlowerAtLocation(n.GetLocation().ToUeVectorOld(), e.Count)
     }
     static EffectEntityPos2Context(e, t)
     {
@@ -303,14 +303,14 @@ class SpawnEffectImplementation
 }
 SpawnEffectImplementation.NWc = new Map;
 SpawnEffectImplementation.VWc = new Map;
-SpawnEffectImplementation.LoS = new Map;
-SpawnEffectImplementation.N4M = new WeakMap;
-SpawnEffectImplementation.V4M = (e, t) =>
+SpawnEffectImplementation.qaS = new Map;
+SpawnEffectImplementation.frE = new WeakMap;
+SpawnEffectImplementation.CrE = (e, t) =>
 {
-    var n = SpawnEffectImplementation.N4M.get(t);
+    var n = SpawnEffectImplementation.frE.get(t);
     if (n)
     {
-        SpawnEffectImplementation.N4M.delete(t);
+        SpawnEffectImplementation.frE.delete(t);
         for (const a of n) EffectSystem_1.EffectSystem.StopEffectById(a, `[SpawnEffectImplementation] 移除实体${t.Id}销毁特效`, !0)
     }
 }, __decorate([SpawnEffectImplementation.RegisterEffectHandler("ScreenEffect")], SpawnEffectImplementation, "ScreenEffectHandler", null), __decorate([SpawnEffectImplementation.RegisterEffectHandler("Effect")], SpawnEffectImplementation, "CommonEffectHandler", null), __decorate([SpawnEffectImplementation.RegisterEffectHandler("DissolveEffect")], SpawnEffectImplementation, "DissolveEffectHandler", null), __decorate([SpawnEffectImplementation.RegisterEffectHandler("MpcEffect")], SpawnEffectImplementation, "MpcEffectHandler", null), __decorate([SpawnEffectImplementation.RegisterEffectHandler("SwitchEffectState")], SpawnEffectImplementation, "SwitchEffectStateHandler", null), __decorate([SpawnEffectImplementation.RegisterSwitchEffectStateHandler("ScreenEffect")], SpawnEffectImplementation, "SwitchScreenEffectStateHandler", null), __decorate([SpawnEffectImplementation.RegisterSwitchEffectStateHandler("TrailChain")], SpawnEffectImplementation, "SwitchTrailChainEffectStateHandler", null), __decorate([SpawnEffectImplementation.RegisterCommonEffectContextGenerator(1)], SpawnEffectImplementation, "EffectEntityPos2Context", null), __decorate([SpawnEffectImplementation.RegisterCommonEffectContextGenerator(0)], SpawnEffectImplementation, "EffectPlayerPos2Context", null), __decorate([SpawnEffectImplementation.RegisterCommonEffectContextGenerator(2)], SpawnEffectImplementation, "AbsolutePos2Context", null);

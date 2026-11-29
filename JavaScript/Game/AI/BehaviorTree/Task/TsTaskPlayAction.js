@@ -68,7 +68,7 @@ this.TreeAsset?.GetName()], ["aiController", !!i], ["aiComp", !!i?.CharAiDesignC
             o && (e = o, ControllerHolder_1.ControllerHolder.BlackboardController.RemoveValueByEntity(i.Id, "TargetMontageName")), s && Log_1.Log.CheckInfo() && Log_1.Log.Info("AI", 6, "AnimalDebug PlayAction2", ["TsLoopTimeMillisecond";
 this.TsLoopTimeMillisecond], ["time", t], ["TsMontageName";
 this.TsMontageName], ["spMontageName", o], ["montageName", e]);
-            this.InteractComponent = i.GetComponent(219);
+            this.InteractComponent = i.GetComponent(221);
             this.TsMaskInteract && this.InteractComponent && this.InteractComponent.SetInteractionState(!1, "TsTaskPlayAction ReceiveExecuteAI");
             this.EndTime = t + Time_1.Time.WorldTime;
             this.AnimComp = i.GetComponent(196);

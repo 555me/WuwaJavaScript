@@ -70,7 +70,7 @@ class AssistedWalkUtils
         i.TVn = e.CreatureData.GetCreatureDataId();
         i.i7u = s;
         i.r7u = a;
-        i.n3s = 1, Net_1.Net.Call(15637, i, () =>
+        i.n3s = 1, Net_1.Net.Call(23050, i, () =>
         {})
     }
     static dhy(s, a, i, t, o, l)

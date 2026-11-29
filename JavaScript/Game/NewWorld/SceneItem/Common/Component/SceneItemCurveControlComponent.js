@@ -56,6 +56,6 @@ this.Hte?.CreatureData.GetPbDataId()])
         this.nb1 && !this.nb1.IsStop() && this.nb1.Stop()
     }
 };
-SceneItemCurveControlComponent = SceneItemCurveControlComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(335)], SceneItemCurveControlComponent);
+SceneItemCurveControlComponent = SceneItemCurveControlComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(337)], SceneItemCurveControlComponent);
 exports.SceneItemCurveControlComponent = SceneItemCurveControlComponent;
 //# sourceMappingURL=SceneItemCurveControlComponent.js.map

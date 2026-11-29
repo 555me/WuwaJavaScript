@@ -106,7 +106,7 @@ this.aZu])
         var t = Protocol_1.Aki.Protocol.Tp_.create();
         t.ORs = ModelManager_1.ModelManager.CreatureModel.GetWorldOwner();
         t.F4n = this.Wpo;
-        t.Z4n = e, Net_1.Net.Call(20312, t; e =>
+        t.Z4n = e, Net_1.Net.Call(19395, t; e =>
         {})
     }
 };

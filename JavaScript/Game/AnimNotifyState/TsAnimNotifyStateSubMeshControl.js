@@ -34,14 +34,14 @@ class TsAnimNotifyStateSubMeshControl extends TsAnimNotifyStateBase_1.default
         this.ActivateSet || (this.ActivateSet = new Set);
         var e;
         h = t?.GetOwner();
-        return h instanceof TsBaseCharacter_1.default && !!(e = (h = h.GetEntityNoBlueprint())?.GetComponent(246)) && !("None" !== this.EnableTag.TagName && !h?.GetComponent(227)?.HasTag(this.EnableTag.TagId) || (this.ActivateSet.add(t); e.SetSubMeshOrder(this.MeshName; this.开始是否可见; this.开始材质; this.开始特效; this.开始延迟时间 * MathUtils_1.MathUtils.SecondToMillisecond), 0))
+        return h instanceof TsBaseCharacter_1.default && !!(e = (h = h.GetEntityNoBlueprint())?.GetComponent(248)) && !("None" !== this.EnableTag.TagName && !h?.GetComponent(229)?.HasTag(this.EnableTag.TagId) || (this.ActivateSet.add(t); e.SetSubMeshOrder(this.MeshName; this.开始是否可见; this.开始材质; this.开始特效; this.开始延迟时间 * MathUtils_1.MathUtils.SecondToMillisecond), 0))
     }
     K2_NotifyEnd(t, s)
     {
         if (!this.ActivateSet.has(t)) return !1;
         this.ActivateSet.delete(t);
         var t = t?.GetOwner();
-        return t instanceof TsBaseCharacter_1.default && !!(t = t.GetEntityNoBlueprint()?.GetComponent(246)) && (t.SetSubMeshOrder(this.MeshName; this.结束是否可见; this.结束材质; this.结束特效; this.结束延迟时间 * MathUtils_1.MathUtils.SecondToMillisecond), !0)
+        return t instanceof TsBaseCharacter_1.default && !!(t = t.GetEntityNoBlueprint()?.GetComponent(248)) && (t.SetSubMeshOrder(this.MeshName; this.结束是否可见; this.结束材质; this.结束特效; this.结束延迟时间 * MathUtils_1.MathUtils.SecondToMillisecond), !0)
     }
     GetNotifyName()
     {

@@ -20,9 +20,9 @@ class PhotoSubTabPanel extends UiPanelBase_1.UiPanelBase
         this.Hwn = () =>
         {
             var e = new PhotoSettingTabItem_1.PhotoSettingTabItem;
-            return e.OnSubTabClick = this.tCM, e
+            return e.OnSubTabClick = this.aDM, e
         };
-        this.tCM = e =>
+        this.aDM = e =>
         {
             this.OnSubTabClick(e)
         }
@@ -34,9 +34,9 @@ class PhotoSubTabPanel extends UiPanelBase_1.UiPanelBase
     OnStart()
     {
         this.B7t = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(2); this.Hwn; this.GetItem(3).GetOwner());
-        this.iCM()
+        this.hDM()
     }
-    iCM()
+    hDM()
     {
         var e = Info_1.Info.IsInTouch();
         this.GetSprite(0)?.SetUIActive(e);

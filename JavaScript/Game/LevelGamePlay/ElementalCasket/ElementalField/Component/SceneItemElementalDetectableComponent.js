@@ -33,7 +33,7 @@ let SceneItemElementalDetectableComponent = class SceneItemElementalDetectableCo
         this.ijy = 0;
         this.eZy = 0;
         this.tZy = void 0;
-        this.mES = !1;
+        this.HPS = !1;
         this.EKy = void 0;
         this.IKy = new Map;
         this.TKy = new Map;
@@ -41,11 +41,11 @@ let SceneItemElementalDetectableComponent = class SceneItemElementalDetectableCo
         {
             this.wKy()
         };
-        this.gES = () =>
+        this.jPS = () =>
         {
             var e, t, o;
             i = WoodenBoxProliferateHelper_1.WoodenBoxProliferateHelper.GetParamsConfig(this.Entity);
-            i && (e = i.Params, !0 === this.Entity.GetComponent(218)?.ContainsTagByName(e.ProliferatedState)) && (this.mES = !0; t = this.Entity.GetComponent(224)?.GetReferenceActor(i.ReferenceActorKey), (o = WoodenBoxProliferateHelper_1.WoodenBoxProliferateHelper.ResolvePlantLauncher(t)) ? WoodenBoxProliferateHelper_1.WoodenBoxProliferateHelper.Restore(o, e) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelPlay", 102, "[SceneItemElementalDetectableComponent] 未取到增生效果 BP Actor", ["EntityId";
+            i && (e = i.Params, !0 === this.Entity.GetComponent(220)?.ContainsTagByName(e.ProliferatedState)) && (this.HPS = !0; t = this.Entity.GetComponent(226)?.GetReferenceActor(i.ReferenceActorKey), (o = WoodenBoxProliferateHelper_1.WoodenBoxProliferateHelper.ResolvePlantLauncher(t)) ? WoodenBoxProliferateHelper_1.WoodenBoxProliferateHelper.Restore(o, e) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelPlay", 102, "[SceneItemElementalDetectableComponent] 未取到增生效果 BP Actor", ["EntityId";
 this.Entity.Id], ["ReferenceActorKey", i.ReferenceActorKey], ["class", WoodenBoxProliferateHelper_1.WoodenBoxProliferateHelper.GetActorClassName(t)]))
         };
         this.Kla = () =>
@@ -59,12 +59,12 @@ this.Entity.Id], ["ReferenceActorKey", i.ReferenceActorKey], ["class", WoodenBox
     }
     OnStart()
     {
-        return this.fES(), !0
+        return this.$PS(), !0
     }
     OnInitByConfig(e)
     {
         var t;
-        if (super.OnInitByConfig(e), "TransportBox" === e.Range.Type) return (t = this.Entity.GetComponent(381)) ? (this.EKy = t, EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnDynamicDetectableActorsChanged; this.RKy), void this.wKy()) : void(Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelPlay", 102, "[SceneItemElementalDetectableComponent] 配置为运输箱范围但实体未挂 PathDrivenActorSpawnerComponent", ["EntityId";
+        if (super.OnInitByConfig(e), "TransportBox" === e.Range.Type) return (t = this.Entity.GetComponent(383)) ? (this.EKy = t, EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnDynamicDetectableActorsChanged; this.RKy), void this.wKy()) : void(Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelPlay", 102, "[SceneItemElementalDetectableComponent] 配置为运输箱范围但实体未挂 PathDrivenActorSpawnerComponent", ["EntityId";
 this.Entity.Id]));
         "关卡.Common.匣子元素.水" === e.MatchConfig.Type && (t = e.MatchConfig; this.RFy = !t.CanStagnate; this.ijy = t.StagnationActorConfig?.SeqRefEntity ?? 0, 0 < (e = t.StagnationImmuneDurationAfterHit ?? 0)) && (this.eZy = e * MathUtils_1.MathUtils.SecondToMillisecond, EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemEntityHit; this.Kla))
     }
@@ -116,19 +116,19 @@ this.Entity.Id])
     }
     HasWoodenBoxProliferated()
     {
-        return this.mES
+        return this.HPS
     }
     MarkWoodenBoxProliferated()
     {
-        this.mES = !0
+        this.HPS = !0
     }
-    fES()
+    $PS()
     {
-        WoodenBoxProliferateHelper_1.WoodenBoxProliferateHelper.GetParamsConfig(this.Entity) && EventSystem_1.EventSystem.OnceWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionShowCompleted; this.gES)
+        WoodenBoxProliferateHelper_1.WoodenBoxProliferateHelper.GetParamsConfig(this.Entity) && EventSystem_1.EventSystem.OnceWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionShowCompleted; this.jPS)
     }
     OnEnd()
     {
-        if (EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionShowCompleted; this.gES) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionShowCompleted; this.gES); this.tZy && (this.tZy.Remove(); this.tZy = void 0), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemEntityHit; this.Kla) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemEntityHit; this.Kla); this.EKy)
+        if (EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionShowCompleted; this.jPS) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionShowCompleted; this.jPS); this.tZy && (this.tZy.Remove(); this.tZy = void 0), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemEntityHit; this.Kla) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemEntityHit; this.Kla); this.EKy)
         {
             EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnDynamicDetectableActorsChanged; this.RKy);
             for (var [e, t] of this.IKy) this.LKy(e, t);
@@ -143,6 +143,6 @@ this.Entity.Id])
         this.TKy.clear(), super.OnClear()
     }
 };
-SceneItemElementalDetectableComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(387)], SceneItemElementalDetectableComponent);
+SceneItemElementalDetectableComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(389)], SceneItemElementalDetectableComponent);
 exports.SceneItemElementalDetectableComponent = SceneItemElementalDetectableComponent;
 //# sourceMappingURL=SceneItemElementalDetectableComponent.js.map

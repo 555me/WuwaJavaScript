@@ -27,10 +27,10 @@ class FarmGoldInstanceEntranceView extends UiViewBase_1.UiViewBase
         this.lqe = void 0;
         this.Ny1 = void 0;
         this.ESc = void 0;
-        this.uiM = void 0;
+        this.mfM = void 0;
         this.eel = void 0;
         this.CNe = void 0;
-        this.ciM = -1;
+        this.gfM = -1;
         this.C5e = () =>
         {
             var t = new FarmGoldInstanceTabItem_1.FarmGoldInstanceTabItem;
@@ -38,11 +38,11 @@ class FarmGoldInstanceEntranceView extends UiViewBase_1.UiViewBase
         };
         this.etc = (t, e) =>
         {
-            this.ciM !== e && (this.ciM = e; this.Ny1.SelectGridProxy(e), t.SaveOpenState(); this.diM(), ActivityControllerHolder_1.ActivityControllerHolder.FarmGoldController.RequestSetDifficulty(this.CNe.Id; t.GetInstId(); t.GetSelectDifficult()))
+            this.gfM !== e && (this.gfM = e; this.Ny1.SelectGridProxy(e), t.SaveOpenState(); this.ffM(), ActivityControllerHolder_1.ActivityControllerHolder.FarmGoldController.RequestSetDifficulty(this.CNe.Id; t.GetInstId(); t.GetSelectDifficult()))
         };
         this.O2m = () =>
         {
-            var t = this.CNe.GetLevelDataByIndex(this.ciM);
+            var t = this.CNe.GetLevelDataByIndex(this.gfM);
             t && ActivityControllerHolder_1.ActivityControllerHolder.FarmGoldController.HandleDoubleConfirmSoloEnterDungeon(t)
         };
         this.xli = () =>
@@ -55,8 +55,8 @@ class FarmGoldInstanceEntranceView extends UiViewBase_1.UiViewBase
         };
         this.vMl = () =>
         {
-            this.miM();
-            this.uiM.RefreshLevelData(this.CNe.GetLevelDataByIndex(this.ciM))
+            this.CfM();
+            this.mfM.RefreshLevelData(this.CNe.GetLevelDataByIndex(this.gfM))
         }
     }
     OnRegisterComponent()
@@ -70,8 +70,8 @@ this.O2m]]
         this.CNe = this.OpenParam;
         this.Ny1 = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(1); this.GetItem(20).GetOwner(); this.C5e);
         this.ESc = new GenericLayout_1.GenericLayout(this.GetMultiTemplateLayout(9), () => new FarmGoldRecommandTagItem_1.FarmGoldRecommandTagItem);
-        this.uiM = new FarmGoldDropDownRoot_1.FarmGoldDropDownRoot;
-        this.uiM.SetActivityData(this.CNe), await this.uiM.CreateThenShowByActorAsync(this.GetItem(14).GetOwner());
+        this.mfM = new FarmGoldDropDownRoot_1.FarmGoldDropDownRoot;
+        this.mfM.SetActivityData(this.CNe), await this.mfM.CreateThenShowByActorAsync(this.GetItem(14).GetOwner());
         this.eel = new FarmGoldInstanceEntranceScoreItem_1.FarmGoldInstanceEntranceScoreItem;
         this.eel.SetActivityData(this.CNe), await this.eel.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())
     }
@@ -106,24 +106,24 @@ this.O2m]]
     }
     wsc()
     {
-        this.ciM = ActivityControllerHolder_1.ActivityControllerHolder.FarmGoldController.InitLevelIndex;
-        var t = this.CNe.GetLevelDataByIndex(this.ciM);
+        this.gfM = ActivityControllerHolder_1.ActivityControllerHolder.FarmGoldController.InitLevelIndex;
+        var t = this.CNe.GetLevelDataByIndex(this.gfM);
         t.SaveOpenState(), ActivityControllerHolder_1.ActivityControllerHolder.FarmGoldController.RequestSetDifficulty(this.CNe.Id; t.GetInstId(); t.GetSelectDifficult());
         this.Ny1.RefreshByData(this.CNe.GetAllLevelData(), !1, () =>
         {
-            this.ciM = ActivityControllerHolder_1.ActivityControllerHolder.FarmGoldController.InitLevelIndex;
-            this.Ny1.SelectGridProxy(this.ciM);
-            this.diM()
+            this.gfM = ActivityControllerHolder_1.ActivityControllerHolder.FarmGoldController.InitLevelIndex;
+            this.Ny1.SelectGridProxy(this.gfM);
+            this.ffM()
         })
     }
-    diM()
+    ffM()
     {
-        var t = this.CNe.GetLevelDataByIndex(this.ciM);
-        t && (this.GetText(5).SetText(t.GetNameText()); this.GetText(7).SetText(t.GetDescText()); this.ESc.RefreshByData(t.GetRecommendTagConfigList()); this.GetText(12).SetText(t.GetMonsterTips()); this.uiM.RefreshLevelData(t); this.miM(); this.NFe())
+        var t = this.CNe.GetLevelDataByIndex(this.gfM);
+        t && (this.GetText(5).SetText(t.GetNameText()); this.GetText(7).SetText(t.GetDescText()); this.ESc.RefreshByData(t.GetRecommendTagConfigList()); this.GetText(12).SetText(t.GetMonsterTips()); this.mfM.RefreshLevelData(t); this.CfM(); this.NFe())
     }
-    miM()
+    CfM()
     {
-        var t = this.CNe.GetLevelRecommendLevelByIndex(this.ciM);
+        var t = this.CNe.GetLevelRecommendLevelByIndex(this.gfM);
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(16), "RecommendLevel", t)
     }
     OnAddEventListener()
@@ -136,11 +136,11 @@ this.O2m]]
     }
     NFe()
     {
-        var t = this.CNe.GetLevelLockStateByIndex(this.ciM);
+        var t = this.CNe.GetLevelLockStateByIndex(this.gfM);
         this.GetItem(3).SetUIActive(t);
         this.GetItem(13).SetUIActive(!t);
         this.GetItem(11).SetUIActive(!t);
-        this.GetItem(8).SetUIActive(!t), t && this.GetText(4).SetText(this.CNe.GetLevelUnlockTextByIndex(this.ciM))
+        this.GetItem(8).SetUIActive(!t), t && this.GetText(4).SetText(this.CNe.GetLevelUnlockTextByIndex(this.gfM))
     }
 }
 exports.FarmGoldInstanceEntranceView = FarmGoldInstanceEntranceView;

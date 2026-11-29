@@ -19,18 +19,18 @@ class FlagChallengeController extends UiControllerBase_1.UiControllerBase
 {
     static OnAddEvents()
     {
-        Net_1.Net.Register(28118; this.Pou), Net_1.Net.Register(27954; this.GaC), Net_1.Net.Register(22966; this.FaC), Net_1.Net.Register(25423; this.NaC), Net_1.Net.Register(27289; this.ZMC)
+        Net_1.Net.Register(17116; this.Pou), Net_1.Net.Register(18138; this.GaC), Net_1.Net.Register(29916; this.FaC), Net_1.Net.Register(20038; this.NaC), Net_1.Net.Register(16296; this.ZMC)
     }
     static OnRemoveEvents()
     {
-        Net_1.Net.UnRegister(28118), Net_1.Net.UnRegister(27954), Net_1.Net.UnRegister(22966), Net_1.Net.UnRegister(25423), Net_1.Net.UnRegister(27289)
+        Net_1.Net.UnRegister(17116), Net_1.Net.UnRegister(18138), Net_1.Net.UnRegister(29916), Net_1.Net.UnRegister(20038), Net_1.Net.UnRegister(16296)
     }
     static RequestFlagChallengeReward(e, l)
     {
         var a = Protocol_1.Aki.Protocol.A2g.create();
-        a.w6n = e, a.$2g = l, Net_1.Net.Call(19079, a; e =>
+        a.w6n = e, a.$2g = l, Net_1.Net.Call(24823, a; e =>
         {
-            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20586)
+            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19633)
         })
     }
     static RequestChallenge(e, l, a)

@@ -12,12 +12,12 @@ class CreateLevelPlayTool
 {
     constructor(e, t, i, l, o, s, a)
     {
-        this.WgS = e;
-        this.KgS = t;
-        this.QgS = i;
-        this.YgS = l;
-        this.ZgS = o;
-        this.JgS = s;
+        this.AvS = e;
+        this.UvS = t;
+        this.xvS = i;
+        this.kvS = l;
+        this.qvS = o;
+        this.OvS = s;
         this.eXn = a;
         this.Definition = {
             Name: "create_level_play",
@@ -60,7 +60,7 @@ class CreateLevelPlayTool
     }
     Execute(i, e)
     {
-        const l = this.YgS(i.Key);
+        const l = this.kvS(i.Key);
         if (!l) return {
             Success: !1,
             Error:
@@ -69,14 +69,14 @@ class CreateLevelPlayTool
                 Message: "Key 不能为空"
             }
         };
-        var t = (0, AiToolUtils_1.inferToolContext)(e; this.KgS);
+        var t = (0, AiToolUtils_1.inferToolContext)(e; this.UvS);
         t = "resolved" === t.Level.Type ? t.Level.LevelId : void 0;
         o = (0, AiToolUtils_1.parseOptionalNumber)(i.LevelId, "LevelId");
         if (o.Error) return o.Error;
         const s = o.Value ?? t;
-        o = this.YgS(i.LevelPlayListPath);
-        if (void 0 === o) return e = this.ZgS(e);
-        this.JgS("create_level_play", "LevelPlayListPath", e, "玩法");
+        o = this.kvS(i.LevelPlayListPath);
+        if (void 0 === o) return e = this.qvS(e);
+        this.OvS("create_level_play", "LevelPlayListPath", e, "玩法");
         const a = o;
         r = LevelPlayManager_1.LevelPlayIdGenerator.Instance.GenOne();
         e = {
@@ -97,10 +97,10 @@ class CreateLevelPlayTool
             }, () =>
             {
                 var e = LevelPlay_1.levelPlayScheme.CreateDefault();
-                t = (e.Id = r; e.Key = l, void 0 !== s && (e.LevelId = s); this.YgS(i.EdTidName));
+                t = (e.Id = r; e.Key = l, void 0 !== s && (e.LevelId = s); this.kvS(i.EdTidName));
                 return void 0 !== t && (e.EdTidName = t);
                 d = e;
-                this.WgS.CreateLevelPlay(a, e)
+                this.AvS.CreateLevelPlay(a, e)
             })
         }
         catch (e)
@@ -114,7 +114,7 @@ class CreateLevelPlayTool
                 }
             }
         }
-        o = (0, AiToolUtils_1.validateObjectAfterChange)(v.Uid; this.KgS; this.QgS);
+        o = (0, AiToolUtils_1.validateObjectAfterChange)(v.Uid; this.UvS; this.xvS);
         return {
             Success: !0,
             Data:
@@ -123,8 +123,8 @@ class CreateLevelPlayTool
                 Id: v.Id,
                 LevelId: d.LevelId,
                 LevelPlayListPath: a,
-                DisplayName: this.KgS.GetDisplayName(v.Uid),
-                FilePath: this.KgS.GetFilePath(v.Uid),
+                DisplayName: this.UvS.GetDisplayName(v.Uid),
+                FilePath: this.UvS.GetFilePath(v.Uid),
                 Validation: o,
                 AppliedDefaults:
                 {

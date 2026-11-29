@@ -35,7 +35,7 @@ class UiCameraTargetTypePlayer extends UiCameraTargetTypeBase_1.UiCameraTargetTy
     JXm()
     {
         var e = Global_1.Global.BaseCharacter?.CharacterActorComponent;
-        return !(!e || !(e = e.Entity.CheckGetComponent(252)) || !e.VehicleEntity?.Valid || "Motorcycle" !== e.VehicleType)
+        return !(!e || !(e = e.Entity.CheckGetComponent(254)) || !e.VehicleEntity?.Valid || "Motorcycle" !== e.VehicleType)
     }
 }
 exports.UiCameraTargetTypePlayer = UiCameraTargetTypePlayer;

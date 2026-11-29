@@ -1,4 +1,14 @@
 "use strict";
+var __decorate = this && this.__decorate || function (t, e, r, i)
+{
+    var s;
+    a = arguments.length;
+    o = a < 3 ? e : null === i ? i = Object.getOwnPropertyDescriptor(e, r) : i;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) o = Reflect.decorate(t, e, r, i);
+    else
+        for (var h = t.length - 1; 0 <= h; h--)(s = t[h]) && (o = (a < 3 ? s(o) : 3 < a ? s(e, r, o) : s(e, r)) || o);
+    return 3 < a && o && Object.defineProperty(e, r, o), o
+};
 Object.defineProperty(exports, "__esModule",
 {
     value: !0
@@ -22,10 +32,10 @@ class CustomVariable
     }
     static Create(t, e)
     {
-        var r, s;
-        i = new CustomVariable(t);
-        for ([r, s] of t) i.vXc(r, s);
-        return 0 < i.pXc.length && (Log_1.Log.CheckError() && Log_1.Log.Error("Event", 86, "解析表达式自定义变量异常", ["reason", e], ["ErrorInfo", i.pXc], ["CustomVariableStr", i.CXc]); i.pXc.length = 0), i
+        var r, i;
+        s = new CustomVariable(t);
+        for ([r, i] of t) s.vXc(r, i);
+        return 0 < s.pXc.length && (Log_1.Log.CheckError() && Log_1.Log.Error("Event", 86, "解析表达式自定义变量异常", ["reason", e], ["ErrorInfo", s.pXc], ["CustomVariableStr", s.CXc]); s.pXc.length = 0), s
     }
     vXc(t, e)
     {
@@ -34,48 +44,48 @@ class CustomVariable
         else switch (r[0])
         {
             case "Long":
-                var s = Number(r[1]);
-                isNaN(s) ? this.yXc(e + "解析自定义变量格式错误: 数字不合法") : this.VariableMap.set(t,
+                var i = Number(r[1]);
+                isNaN(i) ? this.yXc(e + "解析自定义变量格式错误: 数字不合法") : this.VariableMap.set(t,
                 {
                     Type: 0,
-                    Value: s
+                    Value: i
                 });
                 break;
             case "LongArray":
-                var i = [];
+                var s = [];
                 for (let t = 1; t < r.length; t++)
                 {
                     var a = Number(r[t]);
                     if (isNaN(a)) return void this.yXc(e + "解析自定义变量格式错误: 数组不合法");
-                    i.push(a)
+                    s.push(a)
                 }
                 this.VariableMap.set(t,
                 {
                     Type: 1,
-                    Value: i
-                });
-                break;
-            case "Tag":
-                s = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(r[1]);
-                if (!s) return void this.yXc(e + "解析自定义变量格式错误: Tag不合法");
-                this.VariableMap.set(t,
-                {
-                    Type: 2,
                     Value: s
                 });
                 break;
+            case "Tag":
+                i = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(r[1]);
+                if (!i) return void this.yXc(e + "解析自定义变量格式错误: Tag不合法");
+                this.VariableMap.set(t,
+                {
+                    Type: 2,
+                    Value: i
+                });
+                break;
             case "TagContainer":
-                var h = new CharacterTagContainer_1.TagContainer;
+                var o = new CharacterTagContainer_1.TagContainer;
                 for (let t = 1; t < r.length; t++)
                 {
-                    var o = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(r[t]);
-                    if (!o) return void this.yXc(e + "解析自定义变量格式错误: Tag不合法, 异常tagName" + r[t]);
-                    h.AddExactTag(1, o)
+                    var h = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(r[t]);
+                    if (!h) return void this.yXc(e + "解析自定义变量格式错误: Tag不合法, 异常tagName" + r[t]);
+                    o.AddExactTag(1, h)
                 }
                 this.VariableMap.set(t,
                 {
                     Type: 3,
-                    Value: h
+                    Value: o
                 });
                 break;
             case "String":
@@ -132,18 +142,18 @@ class ExpressionTree
         this.ResetData();
         this.Rgr = e;
         this.pLe = t, r && (this.SXc = CustomVariable.Create(r, t));
-        let s = !0;
+        let i = !0;
         try
         {
             if (this.MXc = this.EXc(); this.IXc(), !this.YMa) throw new Error("有未解析的字符,position" + this.cC)
         }
         catch (t)
         {
-            s = !1, t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Event", 86, "解析表达式异常", t, ["formula";
+            i = !1, t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Event", 86, "解析表达式异常", t, ["formula";
 this.Rgr], ["error", t.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Event", 86, "解析表达式异常", ["formula";
 this.Rgr], ["error", t])
         }
-        return s
+        return i
     }
     EXc()
     {
@@ -161,23 +171,23 @@ this.Rgr], ["error", t])
     {
         var e = [];
         let r = void 0;
-        s = !1;
+        i = !1;
         for (; !this.YMa;)
         {
             this.IXc();
-            var i = this.Rgr[this.cC];
+            var s = this.Rgr[this.cC];
             let t = void 0;
-            if (s = !1, /\d/.test(i)) t = this.RXc();
-            else if (/[a-zA-Z]/.test(i)) t = this.wXc();
-            else if (this.SQv(i)) t = this.MQv();
+            if (i = !1, /\d/.test(s)) t = this.RXc();
+            else if (/[a-zA-Z]/.test(s)) t = this.wXc();
+            else if (this.SQv(s)) t = this.MQv();
             else
             {
-                if ("(" !== i) break;
+                if ("(" !== s) break;
                 t = this.EXc();
-                s = !0
+                i = !0
             }
             if (!t) break;
-            !s && t.NodeType <= 10 ? (r && this.TXc(`解析表达式格式错误:括号内有多个操作符 ${r.Value} 和 ` + t.Value); r = t) : e.push(t)
+            !i && t.NodeType <= 10 ? (r && this.TXc(`解析表达式格式错误:括号内有多个操作符 ${r.Value} 和 ` + t.Value); r = t) : e.push(t)
         }
         if (void 0 !== r) return r.Children = e, r;
         this.TXc("解析表达式格式错误:括号内没有操作符")
@@ -254,19 +264,20 @@ this.Rgr], ["error", t])
                 return t.Value;
             case 12:
                 var e = t.Value;
-                return this.SXc?.GetVariable(e) ?? this.lDt?.[e];
+                r = this.SXc?.GetVariable(e) ?? this.lDt?.[e];
+                return this.AddRunTimeLogInfo(`变量${e}执行结果` + r), r;
             case 1:
-                for (const r of t.Children)
-                    if (!this.Ygr(r)) return !1;
-                return !0;
+                for (const i of t.Children)
+                    if (!this.Ygr(i)) return this.AddRunTimeLogInfo("AND执行结果false"), !1;
+                return this.AddRunTimeLogInfo("AND执行结果true"), !0;
             case 0:
                 for (const s of t.Children)
-                    if (this.Ygr(s)) return !0;
-                return !1;
+                    if (this.Ygr(s)) return this.AddRunTimeLogInfo("OR执行结果true"), !0;
+                return this.AddRunTimeLogInfo("OR执行结果false"), !1;
             case 2:
                 return !(!t.Children || 0 === t.Children.length || this.Ygr(t.Children[0]));
             case 3:
-                for (const i of t.Children) this.Ygr(i);
+                for (const a of t.Children) this.Ygr(a);
                 return !0;
             case 4:
             case 5:
@@ -278,7 +289,8 @@ this.Rgr], ["error", t])
             case 11:
             case 10:
                 e = t.Children.map(t => this.Ygr(t));
-                return ExpressionTreeModel_1.builtinFuncMap.get(t.Value)?.(this.nx, ...e)
+                r = ExpressionTreeModel_1.builtinFuncMap.get(t.Value)?.(this.nx, ...e);
+                return this.AddRunTimeLogInfo(`函数${t.Value}执行结果` + r), r
         }
         return !1
     }
@@ -330,6 +342,7 @@ this.pLe], ["error", t])
                 }
                 finally
                 {
+                    this.PrintRunTimeLogInfo();
                     this.nx = void 0;
                     this.lDt = void 0;
                     this.cp = !1
@@ -340,5 +353,16 @@ this.Rgr], ["reason";
 this.pLe]);
         return r
     }
-}(exports.ExpressionTree = ExpressionTree).Ype = !1;
+    PrintRunTimeLogInfo()
+    {
+        ExpressionTree.Ype && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Event", 86, "表达式执行信息", ["info";
+this.pXc]); this.pXc.length = 0)
+    }
+    AddRunTimeLogInfo(t)
+    {
+        ExpressionTree.Ype && this.pXc.push(t)
+    }
+}
+ExpressionTree.Ype = !1, __decorate([Macro_1.MethodPruner], ExpressionTree.prototype, "PrintRunTimeLogInfo", null), __decorate([Macro_1.MethodPruner], ExpressionTree.prototype, "AddRunTimeLogInfo", null);
+exports.ExpressionTree = ExpressionTree;
 //# sourceMappingURL=ExpressionTree.js.map

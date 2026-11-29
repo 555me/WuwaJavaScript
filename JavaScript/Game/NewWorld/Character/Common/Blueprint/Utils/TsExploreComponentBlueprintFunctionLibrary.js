@@ -105,6 +105,13 @@ class TsExploreComponentBlueprintFunctionLibrary extends UE.BlueprintFunctionLib
         var r = EntitySystem_1.EntitySystem.GetComponent(t, 62);
         return r?.Valid ? BigInt(r.GetFixHookBuffIdByTarget()) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 80, "[TsExploreComponentBlueprintFunctionLibrary] 角色获取定点钩锁BuffId失败", ["CharacterEntityId", t], ["ExploreComponent", r?.Valid]), BigInt(0))
     }
+    static CharacterGetInteractingFixHookExitDistance(t)
+    {
+        var r;
+        e = EntitySystem_1.EntitySystem.GetComponent(t, 62);
+        o = e?.InteractingTarget;
+        return e?.Valid && o ? "FixedPointHook" !== (r = o.GetHookInteractConfig())?.Type ? 0 : r.ExitDistance ?? 0 : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 80, "[TsExploreComponentBlueprintFunctionLibrary] 角色获取当前交互定点钩锁退出距离失败", ["CharacterEntityId", t], ["ExploreComponent", e?.Valid], ["EntityConfigId", o?.EntityConfigId]), 0)
+    }
     static GetMotorcyclePullCollectionBuffIdByTarget(t)
     {
         var r = EntitySystem_1.EntitySystem.GetComponent(t, 63);

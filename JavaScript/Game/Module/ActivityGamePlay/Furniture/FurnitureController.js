@@ -34,11 +34,11 @@ class FurnitureController extends UiControllerBase_1.UiControllerBase
     }
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(16024; this.Bcg), Net_1.Net.Register(29232; this.nAg)
+        Net_1.Net.Register(22848; this.Bcg), Net_1.Net.Register(17976; this.nAg)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(16024), Net_1.Net.UnRegister(29232)
+        Net_1.Net.UnRegister(22848), Net_1.Net.UnRegister(17976)
     }
     static UpdateData(e, r, t, a)
     {
@@ -66,11 +66,11 @@ class FurnitureController extends UiControllerBase_1.UiControllerBase
             }
             a.asf.push(n)
         }
-        var i = await Net_1.Net.CallAsync(21389, a);
+        var i = await Net_1.Net.CallAsync(28828, a);
         if (i)
         {
             if (i.G9n === Protocol_1.Aki.Protocol.Q4n.KRs) return FurnitureController.OnFurnitureSaveResponse(e, i.nsf), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("DIY_SaveSuccess_Tip"), !0;
-            ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(i.G9n, 25998)
+            ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(i.G9n, 26143)
         }
         return !1
     }

@@ -1,4 +1,14 @@
 "use strict";
+var __decorate = this && this.__decorate || function (e, t, s, f)
+{
+    var i;
+    n = arguments.length;
+    r = n < 3 ? t : null === f ? f = Object.getOwnPropertyDescriptor(t, s) : f;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) r = Reflect.decorate(e, t, s, f);
+    else
+        for (var o = e.length - 1; 0 <= o; o--)(i = e[o]) && (r = (n < 3 ? i(r) : 3 < n ? i(t, s, r) : i(t, s)) || r);
+    return 3 < n && r && Object.defineProperty(t, s, r), r
+};
 Object.defineProperty(exports, "__esModule",
 {
     value: !0
@@ -49,18 +59,18 @@ this.BuffId]), EventSystem_1.EventSystem.HasWithTarget(e, EventDefine_1.EEventNa
     }
     CopyBuff(e, t, s)
     {
-        let i = 0;
-        for (var [n, r] of t.entries())
+        let f = 0;
+        for (var [i, n] of t.entries())
         {
-            r = r.GetBuffTotalStackById(e);
-            s[n] = r;
-            i = Math.max(r, i)
+            n = n.GetBuffTotalStackById(e);
+            s[i] = n;
+            f = Math.max(n, f)
         }
-        if (0 !== i)
-            for (var [f, E] of t.entries())
+        if (0 !== f)
+            for (var [r, o] of t.entries())
             {
-                f = i - s[f];
-                0 < f && E.AddIterativeBuff(e; this.PendingBuff, f, !0, "buff的额外效果:复制buff")
+                r = f - s[r];
+                0 < r && o.AddIterativeBuff(e; this.PendingBuff, r, !0, "buff的额外效果:复制buff")
             }
     }
     RemoveEvent()
@@ -74,7 +84,7 @@ this.BuffId]), EventSystem_1.EventSystem.HasWithTarget(e, EventDefine_1.EEventNa
         const t = [];
         s = (this.EntityIds.forEach(e =>
         {
-            e = EntitySystem_1.EntitySystem.Get(e)?.GetComponent(232);
+            e = EntitySystem_1.EntitySystem.Get(e)?.GetComponent(234);
             e && t.push(e)
         }), []);
         this.BuffIds.forEach(e =>
@@ -84,6 +94,11 @@ this.BuffId]), EventSystem_1.EventSystem.HasWithTarget(e, EventDefine_1.EEventNa
     }
     OnExecute()
     {}
+    GetDebugEffectString()
+    {
+        return `获取buff持续时间内buff持有者的子弹${this.BulletId}命中的所有目标,在buff结束时将buff${this.BuffIds}的最高层数复制给其余命中的敌人`
+    }
 }
+__decorate([Macro_1.MethodPruner], ExtraEffectBuffCopy.prototype, "GetDebugEffectString", null);
 exports.ExtraEffectBuffCopy = ExtraEffectBuffCopy;
 //# sourceMappingURL=ExtraEffectBuffCopy.js.map

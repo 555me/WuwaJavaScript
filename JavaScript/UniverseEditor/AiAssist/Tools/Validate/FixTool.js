@@ -9,9 +9,9 @@ class FixTool
 {
     constructor(e, t, i)
     {
-        this.KgS = e;
-        this.rfS = t;
-        this.QgS = i;
+        this.UvS = e;
+        this.HvS = t;
+        this.xvS = i;
         this.Definition = {
             Name: "fix",
             Description: "执行对象 Scheme 自动修复",
@@ -39,8 +39,8 @@ class FixTool
     Execute(e)
     {
         var t = String(e.Uid ?? "");
-        i = this.KgS.GetObjectData(t);
-        s = this.KgS.GetSchemeType(t);
+        i = this.UvS.GetObjectData(t);
+        s = this.UvS.GetSchemeType(t);
         if (!i || !s) return {
             Success: !1,
             Error:
@@ -49,7 +49,7 @@ class FixTool
                 Message: `对象 ${t} 不存在`
             }
         };
-        s = (0, AiToolUtils_1.fixObjectByUid)(t, s, i; this.QgS);
+        s = (0, AiToolUtils_1.fixObjectByUid)(t, s, i; this.xvS);
         if (e.DryRun) return {
             Success: !0,
             Data: s,
@@ -59,8 +59,8 @@ class FixTool
                 AffectedObjects: [t]
             }
         };
-        this.rfS.SaveObject(s.Data, t);
-        i = (0, AiToolUtils_1.validateObjectAfterChange)(t; this.KgS; this.QgS);
+        this.HvS.SaveObject(s.Data, t);
+        i = (0, AiToolUtils_1.validateObjectAfterChange)(t; this.UvS; this.xvS);
         return {
             Success: !0,
             Data:

@@ -123,12 +123,12 @@ class LevelEventAdjustPlayerCamera extends LevelGeneralBase_1.LevelEventBase
     ExecuteNew(e, t)
     {
         var i;
-        e ? (this.OPt = e, Log_1.Log.CheckInfo() && Log_1.Log.Info("Event", 58, "进入相机调整"); i = e.Option.SubScreenBindKey ?? CameraModel_1.MAIN_CAMERA; i = StringUtils_1.StringUtils.IsNothing(i) ? CameraModel_1.MAIN_CAMERA : i; this.dw0 = ModelManager_1.ModelManager.CameraModel?.GetSeparateCameraModel(i); this.dw0 ? this.XGS(e) ? this.gyv(e) : this.fyv(e, void 0, void 0, void 0, void 0) : (this.FinishExecute(!1), Log_1.Log.CheckInfo() && Log_1.Log.Info("Event", 58, "进入相机调整失败,因为model不存在", ["targetCamera", i]))) : this.FinishExecute(!1)
+        e ? (this.OPt = e, Log_1.Log.CheckInfo() && Log_1.Log.Info("Event", 58, "进入相机调整"); i = e.Option.SubScreenBindKey ?? CameraModel_1.MAIN_CAMERA; i = StringUtils_1.StringUtils.IsNothing(i) ? CameraModel_1.MAIN_CAMERA : i; this.dw0 = ModelManager_1.ModelManager.CameraModel?.GetSeparateCameraModel(i); this.dw0 ? this.kHS(e) ? this.gyv(e) : this.fyv(e, void 0, void 0, void 0, void 0) : (this.FinishExecute(!1), Log_1.Log.CheckInfo() && Log_1.Log.Info("Event", 58, "进入相机调整失败,因为model不存在", ["targetCamera", i]))) : this.FinishExecute(!1)
     }
-    XGS(e)
+    kHS(e)
     {
-        let t = this.YGS(e.Option.FadeInCurve?.CurveAsset) || this.YGS(e.Option.FadeOutCurve?.CurveAsset);
-        return t = e.Option.Type !== IAction_1.EAdjustPlayerCamera.Fixed && e.Option.Type !== IAction_1.EAdjustPlayerCamera.FixedSurveillance ? t : t || this.YGS(e.Option.BlendIn?.CurveAsset) || this.YGS(e.Option.BlendOut?.CurveAsset)
+        let t = this.GHS(e.Option.FadeInCurve?.CurveAsset) || this.GHS(e.Option.FadeOutCurve?.CurveAsset);
+        return t = e.Option.Type !== IAction_1.EAdjustPlayerCamera.Fixed && e.Option.Type !== IAction_1.EAdjustPlayerCamera.FixedSurveillance ? t : t || this.GHS(e.Option.BlendIn?.CurveAsset) || this.GHS(e.Option.BlendOut?.CurveAsset)
     }
     async gyv(e)
     {
@@ -171,7 +171,7 @@ this.SAo(r)]);
                 break;
             case IAction_1.EAdjustPlayerCamera.Basic:
                 o.Option.IsSynchronous && (s = !0, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AdjustCameraSync; this.N4l));
-                this.TLe(o), ControllerHolder_1.ControllerHolder.CameraNearClipController.EnableLevelEventAdjustPlayerCameraNearClip(o.Option.NearClipDistanceToTarget), o.Option.SightUi && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SetCameraAimVisible, !0, 0, o.Option.SightUi), !0 === o.Option.HidePlayer && this.dw0.SetHidePlayer(!0, !0), o.Option.LockConfig && this.TfS(o.Option.LockConfig);
+                this.TLe(o), ControllerHolder_1.ControllerHolder.CameraNearClipController.EnableLevelEventAdjustPlayerCameraNearClip(o.Option.NearClipDistanceToTarget), o.Option.SightUi && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SetCameraAimVisible, !0, 0, o.Option.SightUi), !0 === o.Option.HidePlayer && this.dw0.SetHidePlayer(!0, !0), o.Option.LockConfig && this.uyS(o.Option.LockConfig);
                 break;
             case IAction_1.EAdjustPlayerCamera.AxisLock:
                 var a = o.Option.AxisRotate.Y ?? 0;
@@ -208,7 +208,7 @@ this.SAo(r)]);
         }
         s || this.N4l(this.dw0.CameraName)
     }
-    TfS(e)
+    uyS(e)
     {
         var t = this.dw0.FightCamera.LogicComponent;
         e = e.LockTarget.Pos;
@@ -246,13 +246,13 @@ this.SAo(r)]);
             this.dw0.SceneCamera.PlayerComponent.EnterFixSceneSubCamera(v, m, a.Option.Fov, a.Option.FadeInTime, a.Option.FadeOutTime, 1, void 0, a.Option.BlendIn?.Type, a.Option.BlendIn?.BlendExp, a.Option.BlendOut?.Type, a.Option.BlendOut?.BlendExp, e, t, i, o, "", r, n, _, s)
         }
     }
-    YGS(e)
+    GHS(e)
     {
         return !!e && !StringUtils_1.StringUtils.IsNothing(e)
     }
     async SAo(t)
     {
-        if (this.YGS(t))
+        if (this.GHS(t))
         {
             const i = new CustomPromise_1.CustomPromise;
             return ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.CurveFloat; e =>

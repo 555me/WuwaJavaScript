@@ -25,10 +25,10 @@ class KscUtil
     {
         var r = new Array;
         t = (cpp_1.FKuroDataTableFunctionLibrary.GetDataTableAllRowNames(e, r), new Array);
-        for (const i of r)
+        for (const a of r)
         {
             var o = (0, puerts_1.$ref)(void 0);
-            s = cpp_1.FKuroDataTableFunctionLibrary.GetDataTableRowFromName(e, i, o);
+            s = cpp_1.FKuroDataTableFunctionLibrary.GetDataTableRowFromName(e, a, o);
             o = (0, puerts_1.$unref)(o);
             s && t.push(o)
         }
@@ -43,7 +43,7 @@ class KscUtil
                 for (const s of KscUtil.GetDtRows(r))
                 {
                     var o = s.RuntimeDA.ToAssetPathName();
-                    t?.set(s.Id, [s, o])
+                    t?.set(s.Id, [s, o]), KscLog_1.KscLog.Debug("Load", 85, e, "塔防预备记录row信息", ["row Id", s.Id], ["data", s])
                 }
         }
     }
@@ -65,33 +65,36 @@ class KscUtil
                 }
             else
             {
-                Info_1.Info.IsBuildDevelopmentOrDebug;
+                Info_1.Info.IsBuildDevelopmentOrDebug && KscLog_1.KscLog.Debug("Load", 85, s.Context, "[加载Ksc资产] 成功", ["Name", e?.GetName()]);
                 const o = e;
                 s.NativeContainer?.Add(o, s.Id), s.Callback?.(o)
             }
             else t = "[加载Ksc资产] 失败 " + s.Path, KscLog_1.KscLog.Error("Load", 85, s.Context, t), s.FailCallback?.(t)
         })
     }
-    static AsyncLoadKscAssetDt(i, e, a, r, l)
+    static AsyncLoadKscAssetDt(a, e, i, r, l)
     {
         ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.Object, (e, r) =>
         {
             if (e?.IsValid())
+            {
+                KscLog_1.KscLog.Debug("Load", 85, a, "[DT加载] 成功", ["Path", r]);
                 for (const s of KscUtil.GetDtRows(e))
                 {
                     var t = s.Id;
                     o = s.RuntimeDA.ToAssetPathName();
-                    a && a.set(t, o);
+                    i && i.set(t, o), KscLog_1.KscLog.Debug("Load", 85, a, "[DT加载] 开始加载Ksc Da", ["Id", t]);
                     this.AsyncLoadKscAsset(
                     {
-                        Context: i,
+                        Context: a,
                         Id: t,
                         Path: o,
                         NativeContainer: l,
                         KscWorldHandle: this.ujd
                     })
                 }
-            else KscLog_1.KscLog.Error("Load", 85, i, "[DT加载] 失败", ["Path", r])
+            }
+            else KscLog_1.KscLog.Error("Load", 85, a, "[DT加载] 失败", ["Path", r])
         }, 100)
     }
     static GetFollowerSkillIdsByProxies(e)

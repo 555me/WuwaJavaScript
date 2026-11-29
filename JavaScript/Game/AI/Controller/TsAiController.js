@@ -42,6 +42,7 @@ class TsAiController extends UE.KuroAIController
         this.CharStateMachineComp = void 0;
         this.AiController = void 0;
         this.BehaviorTree = void 0;
+        this.IsBTRunningStateDirty = !1;
         this.StateMachineGroup = void 0
     }
     Constructor()
@@ -50,7 +51,8 @@ class TsAiController extends UE.KuroAIController
         this.CharTagComp = void 0;
         this.CharBuffComp = void 0;
         this.CharStateMachineComp = void 0;
-        this.AiController = void 0
+        this.AiController = void 0;
+        this.IsBTRunningStateDirty = !1
     }
     GetEntity()
     {
@@ -62,14 +64,19 @@ class TsAiController extends UE.KuroAIController
     }
     SetupBehaviorTree(t)
     {
-        return this.BehaviorTree !== t && (this.CharAiDesignComp?.ClearBehaviorTreeBubble(); this.BehaviorTree = t; this.RunBehaviorTree(t), !0)
+        return !(this.BehaviorTree === t && !this.IsBTRunningStateDirty || (this.CharAiDesignComp?.ClearBehaviorTreeBubble(); this.BehaviorTree = t; this.RunBehaviorTree(t); this.IsBTRunningStateDirty = !1))
+    }
+    ReceiveUnPossess(t)
+    {
+        super.ReceiveUnPossess(t);
+        this.IsBTRunningStateDirty = !0
     }
     InitAiController(t)
     {
         this.CharAiDesignComp = t;
         this.AiController = t.AiController;
         this.CharBuffComp = t.Entity.GetComponent(193);
-        this.CharTagComp = t.Entity.GetComponent(227);
+        this.CharTagComp = t.Entity.GetComponent(229);
         this.CharStateMachineComp = t.Entity.GetComponent(85)
     }
     DrawDebugLines(t)
@@ -164,7 +171,7 @@ this.GetName()])
     }
     AicApplyBuffToTarget(t, e)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 232);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 234);
         t && this.CharBuffComp?.Valid && t.AddBuffFromAi(this.AiController.AiCombatMessageId, Number(e),
         {
             InstigatorId: this.CharBuffComp.CreatureDataId,

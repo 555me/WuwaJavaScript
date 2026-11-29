@@ -50,10 +50,10 @@ let PhotoCameraInputComponent = class PhotoCameraInputComponent extends PhotoCam
         this.Cuy = new Map;
         this.puy = void 0;
         this.nx = void 0;
-        this.$PM = (t, e) =>
+        this.u5M = (t, e) =>
         {
             0 === t && this.Puy();
-            0 === e && this.WPM();
+            0 === e && this.c5M();
             this.Auy(this.Host?.CurrentMode), ModelManager_1.ModelManager.InputDistributeModel?.RefreshInputDistributeTag()
         };
         this.vuy = (t, e) =>
@@ -94,14 +94,14 @@ let PhotoCameraInputComponent = class PhotoCameraInputComponent extends PhotoCam
         this.Ruy();
         this.wuy();
         var t = ControllerHolder_1.ControllerHolder.PhotographController.CurrentJoystickOwner;
-        t && t.OnOwnerChanged.add(this.$PM)
+        t && t.OnOwnerChanged.add(this.u5M)
     }
     OnDeactivate()
     {
         var t = ControllerHolder_1.ControllerHolder.PhotographController.CurrentJoystickOwner;
-        t && t.OnOwnerChanged.delete(this.$PM);
+        t && t.OnOwnerChanged.delete(this.u5M);
         this.Luy();
-        this.WPM();
+        this.c5M();
         this.buy();
         this.puy && this.nx && this.puy.OnExit(this.nx);
         this.puy = void 0;
@@ -164,7 +164,7 @@ let PhotoCameraInputComponent = class PhotoCameraInputComponent extends PhotoCam
     {
         ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAxisIgnoreLimit(InputMappingsDefine_1.axisMappings.PhotoMoveForward; this.vuy), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAxisIgnoreLimit(InputMappingsDefine_1.axisMappings.PhotoMoveRight; this.yuy), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAxisIgnoreLimit(InputMappingsDefine_1.axisMappings.PhotoMoveUp; this.Suy), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAxisIgnoreLimit(InputMappingsDefine_1.axisMappings.PhotoPitch; this.Muy), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAxisIgnoreLimit(InputMappingsDefine_1.axisMappings.PhotoYaw; this.Euy), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAxisIgnoreLimit(InputMappingsDefine_1.axisMappings.PhotoRoll; this.Iuy), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAxisIgnoreLimit(InputMappingsDefine_1.axisMappings.PhotoFov; this.Tuy)
     }
-    WPM()
+    c5M()
     {
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ClearAxisInputCache, InputMappingsDefine_1.axisMappings.MoveForward), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ClearAxisInputCache, InputMappingsDefine_1.axisMappings.MoveRight)
     }

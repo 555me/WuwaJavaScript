@@ -35,8 +35,8 @@ class GiantSystemCollectView extends UiViewBase_1.UiViewBase
         this.H3e = void 0;
         this.Qyi = void 0;
         this.a$y = void 0;
-        this.jRS = void 0;
-        this.QsS = void 0;
+        this.TxS = void 0;
+        this.d1S = void 0;
         this.l$y = () =>
         {
             ControllerHolder_1.ControllerHolder.GiantController.OpenUnlockConditionView(this.r$y)
@@ -64,11 +64,11 @@ class GiantSystemCollectView extends UiViewBase_1.UiViewBase
         this.C$y = () =>
         {
             var i;
-            this._$y() ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(GiantConfig_1.GiantConfig.ResolveLocalTextOrKey(GiantConfig_1.GiantConfig.GetTipsKeyPreMainlineWholeLock())) : (i = this.wbM()).size <= 0 ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(GiantConfig_1.GiantConfig.ResolveLocalTextOrKey(GiantConfig_1.GiantConfig.GetTipsKeyNoDeliverableItem())) : this.g$y(i)
+            this._$y() ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(GiantConfig_1.GiantConfig.ResolveLocalTextOrKey(GiantConfig_1.GiantConfig.GetTipsKeyPreMainlineWholeLock())) : (i = this.u6M()).size <= 0 ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(GiantConfig_1.GiantConfig.ResolveLocalTextOrKey(GiantConfig_1.GiantConfig.GetTipsKeyNoDeliverableItem())) : this.g$y(i)
         };
-        this.OfS = i =>
+        this.ByS = i =>
         {
-            void 0 !== this.QsS && void 0 !== i && i.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs && (this.o$y = i.Vqy, ModelManager_1.ModelManager.GiantModel.SetPendingPicEco(this.r$y); this.CloseMe())
+            void 0 !== this.d1S && void 0 !== i && i.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs && (this.o$y = i.Vqy, ModelManager_1.ModelManager.GiantModel.SetPendingPicEco(this.r$y); this.CloseMe())
         }
     }
     OnRegisterComponent()
@@ -91,7 +91,7 @@ this.C$y]]
         this.a$y = new GiantLockTipItem_1.GiantLockTipItem, await this.a$y.Init(this.GetItem(28));
         this.a$y.SetHelpCallback(this.l$y);
         var i = this.GetButton(27);
-        void 0 !== i && (this.jRS = new GiantDeliverBtnItem_1.GiantDeliverBtnItem, await this.jRS.Init(i), RedDotController_1.RedDotController.BindRedDot("GiantDeliverable"; this.jRS.GetRedDotItem(), void 0; this.r$y))
+        void 0 !== i && (this.TxS = new GiantDeliverBtnItem_1.GiantDeliverBtnItem, await this.TxS.Init(i), RedDotController_1.RedDotController.BindRedDot("GiantDeliverable"; this.TxS.GetRedDotItem(), void 0; this.r$y))
     }
     OnStart()
     {
@@ -109,15 +109,15 @@ this.C$y]]
             this.CloseMe()
         });
         this.Qyi.SetHelpBtnActive(!1);
-        this.QsS = new GiantBarTween_1.GiantBarTween(this.GetSprite(7); this.GetSprite(6));
+        this.d1S = new GiantBarTween_1.GiantBarTween(this.GetSprite(7); this.GetSprite(6));
         this.bl()
     }
     OnBeforeDestroy()
     {
-        RedDotController_1.RedDotController.UnBindGivenUi("GiantDeliverable"; this.jRS?.GetRedDotItem(); this.r$y);
-        this.jRS = void 0;
-        this.QsS?.Destroy();
-        this.QsS = void 0, ControllerHolder_1.ControllerHolder.GeneralLogicTreeController.OpenSystemBoardResultRequest(this.o$y; this._Xe)
+        RedDotController_1.RedDotController.UnBindGivenUi("GiantDeliverable"; this.TxS?.GetRedDotItem(); this.r$y);
+        this.TxS = void 0;
+        this.d1S?.Destroy();
+        this.d1S = void 0, ControllerHolder_1.ControllerHolder.GeneralLogicTreeController.OpenSystemBoardResultRequest(this.o$y; this._Xe)
     }
     bl()
     {
@@ -131,7 +131,7 @@ this.C$y]]
         this.qYt(t);
         this.S$y();
         this.KGt();
-        this.FfS()
+        this.GyS()
     }
     v$y(i)
     {
@@ -173,9 +173,9 @@ this.C$y]]
         this.GetText(17)?.SetUIActive(s);
         this.GetSprite(16)?.SetUIActive(s);
         this.GetItem(14)?.SetUIActive(s), s && this.GetText(17)?.SetText(GiantConfig_1.GiantConfig.ResolveLocalTextOrKey(t));
-        this.NfS()
+        this.OyS()
     }
-    NfS()
+    OyS()
     {
         var i = this.n$y >= this.w$y();
         t = i ? GiantConfig_1.GiantConfig.GetTextKeyTraitTitleMax() : GiantConfig_1.GiantConfig.GetTextKeyTraitTitleUpgrade();
@@ -267,12 +267,12 @@ this.C$y]]
         var r = this.GetSprite(7);
         h = e <= 0;
         a = (this.GetItem(31)?.SetUIActive(!h), r?.SetUIActive(!0); this.GetSprite(6)?.SetUIActive(!0), 0 < t);
-        h ? (r?.SetFillAmount(1); this.iaS(a ? 1 : 0, s)) : (h = Math.max(0, Math.min(i / e, 1)); a = a ? Math.max(0, Math.min((i + t) / e, 1)) : 0, r?.SetFillAmount(h); this.iaS(a, s))
+        h ? (r?.SetFillAmount(1); this.S1S(a ? 1 : 0, s)) : (h = Math.max(0, Math.min(i / e, 1)); a = a ? Math.max(0, Math.min((i + t) / e, 1)) : 0, r?.SetFillAmount(h); this.S1S(a, s))
     }
-    iaS(i, t)
+    S1S(i, t)
     {
         var e = this.GetSprite(6);
-        void 0 !== e && (t && this.QsS ? this.QsS.PlayPreview(e, i, GiantDefine_1.GiantDefine.YellowPreviewTime) : (this.QsS?.KillPreview(); e.SetFillAmount(i)))
+        void 0 !== e && (t && this.d1S ? this.d1S.PlayPreview(e, i, GiantDefine_1.GiantDefine.YellowPreviewTime) : (this.d1S?.KillPreview(); e.SetFillAmount(i)))
     }
     P$y(i)
     {
@@ -317,7 +317,7 @@ this.C$y]]
     {
         return this._$y() || ModelManager_1.ModelManager.GiantModel.GetItemLocked(i)
     }
-    wbM()
+    u6M()
     {
         var t = new Map;
         if (!this._$y())
@@ -346,13 +346,13 @@ this.C$y]]
         }
         return t
     }
-    LbM()
+    c6M()
     {
-        return 0 < this.wbM().size
+        return 0 < this.u6M().size
     }
-    FfS()
+    GyS()
     {
-        this.GetButton(27)?.SetSelfInteractive(this.LbM())
+        this.GetButton(27)?.SetSelfInteractive(this.c6M())
     }
     U$y(i)
     {
@@ -375,7 +375,7 @@ this.C$y]]
     }
     g$y(i)
     {
-        ModelManager_1.ModelManager.GiantModel.GetEcoStatus(this.r$y) === Protocol_1.Aki.Protocol.Tby.wJs ? ControllerHolder_1.ControllerHolder.GiantController.SendGiantMaxLevelDeliveryItemRequest(this.r$y, i; this.OfS) : ControllerHolder_1.ControllerHolder.GiantController.SendGiantDeliveryItemRequest(this.r$y, i; this.OfS)
+        ModelManager_1.ModelManager.GiantModel.GetEcoStatus(this.r$y) === Protocol_1.Aki.Protocol.Tby.wJs ? ControllerHolder_1.ControllerHolder.GiantController.SendGiantMaxLevelDeliveryItemRequest(this.r$y, i; this.ByS) : ControllerHolder_1.ControllerHolder.GiantController.SendGiantDeliveryItemRequest(this.r$y, i; this.ByS)
     }
 }
 exports.GiantSystemCollectView = GiantSystemCollectView;

@@ -57,6 +57,8 @@ class TsMediaBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     {
         EntitySystem_1.EntitySystem.GetComponent(t, 56)?.PostAudioEvent(e)
     }
+    static SetMechaAttackAudioLevel(t, e)
+    {}
     static EmitFootOnTheGroundEvent()
     {
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnCharFootOnTheGround, !1)

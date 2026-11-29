@@ -27,7 +27,7 @@ class ActivityTimePointRewardController extends ActivityControllerBase_1.Activit
     constructor()
     {
         super(...arguments);
-        this.wuM = e =>
+        this.bTM = e =>
         {
             var r = ModelManager_1.ModelManager.ActivityModel.GetActivityById(exports.CHECK_IN_REWARD_ACTIVITY_ID);
             null != r && (r.OnTimePointRewardUpdate(e.R5n, exports.CHECK_IN_REWARD_ACTIVITY_ID), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityViewRefreshCurrent, r.Id))
@@ -53,27 +53,27 @@ class ActivityTimePointRewardController extends ActivityControllerBase_1.Activit
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(21826; this.wuM)
+        Net_1.Net.Register(18904; this.bTM)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(21826)
+        Net_1.Net.UnRegister(18904)
     }
     GetRewardById(r, t)
     {
         var e = Protocol_1.Aki.Protocol.RYs.create();
-        e.s5n = t, Net_1.Net.Call(25635, e; e =>
+        e.s5n = t, Net_1.Net.Call(22030, e; e =>
         {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18317) : ModelManager_1.ModelManager.ActivityModel.GetActivityById(r).SetRewardToGotState(t)
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21553) : ModelManager_1.ModelManager.ActivityModel.GetActivityById(r).SetRewardToGotState(t)
         })
     }
     GetBatchRewardById(i, o)
     {
-        var e = Protocol_1.Aki.Protocol.rkS.create();
+        var e = Protocol_1.Aki.Protocol.z6S.create();
         e.w6n = i;
-        e.BVn = o, Net_1.Net.Call(28173, e; e =>
+        e.BVn = o, Net_1.Net.Call(18439, e; e =>
         {
-            if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18317);
+            if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21553);
             else
             {
                 var r = ModelManager_1.ModelManager.ActivityModel.GetActivityById(i);

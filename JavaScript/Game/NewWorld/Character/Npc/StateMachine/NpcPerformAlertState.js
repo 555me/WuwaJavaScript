@@ -22,7 +22,7 @@ class NpcPerformAlertState extends NpcPerformBaseState_1.NpcPerformBaseState
     }
     CanChangeFrom(e)
     {
-        var t = this.Owner.Entity.GetComponent(209);
+        var t = this.Owner.Entity.GetComponent(211);
         return void 0 !== this.Owner.Entity.GetComponent(54)?.AiController?.AiAlert?.AiAlertConfig && 1 === e && !t.IsInPlot
     }
     OnEnter(e)

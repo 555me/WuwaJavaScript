@@ -20,7 +20,7 @@ class TowerFormationRoleGrid extends LoopScrollMediumItemGrid_1.LoopScrollMedium
         l = ConfigManager_1.ConfigManager.TowerClimbConfig.GetTowerInfo(d.CurrentSelectFloor)?.Cost ?? 0;
         s = d.GetFloorIncludeRole(t, d.CurrentSelectFloor);
         l = s ? n : n - l;
-        M = this.nuS(t);
+        M = this.FmS(t);
         M = 0 < M ? M : void 0;
         d = d.IsRoleCostEnough(t);
         a = {
@@ -51,7 +51,7 @@ class TowerFormationRoleGrid extends LoopScrollMediumItemGrid_1.LoopScrollMedium
     {
         this.SetSelected(!0, !0)
     }
-    nuS(e)
+    FmS(e)
     {
         for (const o of ModelManager_1.ModelManager.RoleSelectModel.RoleIndexMap)
             if (o[1].GetDataId() === e) return o[0];

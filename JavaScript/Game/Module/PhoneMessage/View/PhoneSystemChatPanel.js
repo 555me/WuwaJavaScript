@@ -43,10 +43,10 @@ class PhoneSystemChatPanel extends UiPanelBase_1.UiPanelBase
         this.ic0 = -1;
         this.dLc = void 0;
         this.nyf = void 0;
-        this.GmM = void 0;
-        this.OmM = "";
-        this.OFM = void 0;
-        this.H3M = !1;
+        this.HLM = void 0;
+        this.jLM = "";
+        this.gZM = void 0;
+        this.QtE = !1;
         this.OnAfterOneMsgShow = void 0;
         this.OnMsgReadFinished = void 0;
         this.J_ = t =>
@@ -65,9 +65,9 @@ class PhoneSystemChatPanel extends UiPanelBase_1.UiPanelBase
             t = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatBgConfig(t).ChatBgPathBig;
             this.SetTextureByPath(t; this.GetTexture(6))
         };
-        this.qmM = () =>
+        this.$LM = () =>
         {
-            this.lmM(ModelManager_1.ModelManager.PhoneMsgModel.CurrentUsingChatThemeId)
+            this.gLM(ModelManager_1.ModelManager.PhoneMsgModel.CurrentUsingChatThemeId)
         };
         this.zrf = () =>
         {
@@ -282,7 +282,7 @@ this.GetItem(13)]]);
             OnAudioStartDelegate: this.rEv,
             OnAudioEndDelegate: this.oEv,
             OnAudioLoadTimeoutDelegate: this.sEv
-        }), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhoneMsgChatShowChange; this.nFf), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhoneMsgChatShowChange; this.qmM); this.GetText(0));
+        }), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhoneMsgChatShowChange; this.nFf), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhoneMsgChatShowChange; this.$LM); this.GetText(0));
         t.bGameRichText = !0;
         t.richText = !0;
         this.dLc = this.GetScrollViewWithScrollbar(4);
@@ -293,7 +293,7 @@ this.GetItem(13)]]);
         this.Rqe = TickSystem_1.TickSystem.Add(this.J_, "PhoneSystemChatPanel", 0, !0, void 0, !0);
         this.GetScrollViewWithScrollbar(4).OnLateUpdate.Bind(this.fUf);
         this.nFf();
-        this.qmM()
+        this.$LM()
     }
     OnBeforeHide()
     {
@@ -304,15 +304,15 @@ this.GetItem(13)]]);
     }
     SetIsBigView(t)
     {
-        this.H3M = t
+        this.QtE = t
     }
     OnBeforeDestroy()
     {
         this.Reset();
-        this.dLc?.OnScrollViewDownUpCallback.Unbind(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhoneMsgChatShowChange; this.nFf), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhoneMsgChatShowChange; this.qmM);
+        this.dLc?.OnScrollViewDownUpCallback.Unbind(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhoneMsgChatShowChange; this.nFf), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhoneMsgChatShowChange; this.$LM);
         this.gUf();
-        this.OFM?.Clear();
-        this.OFM = void 0
+        this.gZM?.Clear();
+        this.gZM = void 0
     }
     SWf()
     {
@@ -326,31 +326,31 @@ this.GetItem(13)]]);
         i = this.GetVerticalLayout(5)?.RootUIComp;
         return !!(i && i.IsValid() && (t = this.nyf?.GetItemByDisplayIndex(this.jAf.length - 1)) && t.IsValid()) && (i = i.GetHeight(); t.GetRelativeTransform().GetLocation().Y + t.GetLocalSpaceBottom() < -i)
     }
-    c5M()
+    oaE()
     {
         var t;
         return !!this.HAf && !(!(t = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetPhoneMsgConfig(this.HAf.ShortMsgId)) || !(t = ModelManager_1.ModelManager.PhoneMsgModel.GetChatPartnerConfigNew(t.WhichChat)) || t.IsGroupChat || !t.Desc || "" === t.Desc)
     }
-    lmM(t)
+    gLM(t)
     {
         var t = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatThemeConfig(t);
-        i = this.H3M ? t.BgTitle2 : t.BgTitleSmall2;
-        s = this.H3M ? t.PrefabTitle2 : t.PrefabTitleSmall2;
+        i = this.QtE ? t.BgTitle2 : t.BgTitleSmall2;
+        s = this.QtE ? t.PrefabTitle2 : t.PrefabTitleSmall2;
         h = this.GetTexture(17);
         e = this.GetItem(21);
-        i = (i && h ? (this.SetTextureByPath(i, h); this.GmM?.SetActive(!1)) : s && e && (this.OmM !== s && (this.GmM?.Destroy(); this.GmM = new UiPanelBase_1.UiPanelBase; this.qFM(s, e); this.OmM = s); this.GmM?.SetActive(!0), h) && this.SetTextureByPath(ModelManager_1.ModelManager.PhoneMsgModel.GetEmptyTexturePath(), h); this.GetText(0));
+        i = (i && h ? (this.SetTextureByPath(i, h); this.HLM?.SetActive(!1)) : s && e && (this.jLM !== s && (this.HLM?.Destroy(); this.HLM = new UiPanelBase_1.UiPanelBase; this.fZM(s, e); this.jLM = s); this.HLM?.SetActive(!0), h) && this.SetTextureByPath(ModelManager_1.ModelManager.PhoneMsgModel.GetEmptyTexturePath(), h); this.GetText(0));
         e = (i && t.TxtTitle2 && i.SetColor(UE.Color.FromHex(t.TxtTitle2)); this.GetSprite(18));
         s = (e && t.BgName ? (this.SetSpriteByPath(t.BgName, e, !1); e.SetUIActive(!0)) : e?.SetUIActive(!1); this.GetSprite(19));
-        h = (s && t.BgDescri ? (this.SetSpriteByPath(t.BgDescri, s, !1); s.SetUIActive(this.c5M())) : s?.SetUIActive(!1); this.GetText(1));
+        h = (s && t.BgDescri ? (this.SetSpriteByPath(t.BgDescri, s, !1); s.SetUIActive(this.oaE())) : s?.SetUIActive(!1); this.GetText(1));
         i = (h && t.TxtDescri && h.SetColor(UE.Color.FromHex(t.TxtDescri)); this.GetText(3));
         e = (i && t.TxtGroup && i.SetColor(UE.Color.FromHex(t.TxtGroup)); this.GetSprite(20));
         e && t.BgGroupChat && this.SetSpriteByPath(t.BgGroupChat, e, !1)
     }
-    async qFM(t, i)
+    async fZM(t, i)
     {
-        await this.GmM.CreateThenShowByPathAsync(t, i);
-        t = this.GmM.GetRootItem();
-        t?.IsValid() && (this.OFM?.Clear(); this.OFM = new LevelSequencePlayer_1.LevelSequencePlayer(t); this.OFM.PlayLevelSequenceByName("Idle"))
+        await this.HLM.CreateThenShowByPathAsync(t, i);
+        t = this.HLM.GetRootItem();
+        t?.IsValid() && (this.gZM?.Clear(); this.gZM = new LevelSequencePlayer_1.LevelSequencePlayer(t); this.gZM.PlayLevelSequenceByName("Idle"))
     }
     gUf()
     {

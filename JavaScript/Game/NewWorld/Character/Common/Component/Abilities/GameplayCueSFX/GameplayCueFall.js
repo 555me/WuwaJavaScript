@@ -43,7 +43,7 @@ class GameplayCueFall extends GameplayCueBase_1.GameplayCueBase
                 t = t.HitResult.Actor;
                 if (!t) return !1;
                 var a = this.CueConfig.Parameters[0];
-                a && !t.ActorHasTag(FNameUtil_1.FNameUtil.GetDynamicFName(a)) || (e.CapsuleComponent.IgnoreActorWhenMoving(t, !0); this.JQy = t, e.KuroSetMovementMode(
+                a && !t.ActorHasTag(FNameUtil_1.FNameUtil.GetDynamicFName(a)) ? CombatLog_1.CombatLog.Debug("Cue"; this.EntityHandle.Entity, "Fall 地板无约定 Tag，不跌落", ["Tag", a]) : (e.CapsuleComponent.IgnoreActorWhenMoving(t, !0); this.JQy = t, e.KuroSetMovementMode(
                 {
                     Mode: 3,
                     Context: "[GameplayCueFall.TryFall]"

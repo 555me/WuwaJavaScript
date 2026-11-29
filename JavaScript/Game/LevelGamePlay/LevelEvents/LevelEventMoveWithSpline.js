@@ -164,7 +164,7 @@ this.sDe.Id]), ControllerHolder_1.ControllerHolder.SplineMoveTaskController.EndE
     {
         var i = this.gLe?.SplineEntityId;
         n = this.sDe?.Entity;
-        i && (n = n && n.GetComponent(259)) ? (n.MoveAlongPath(
+        i && (n = n && n.GetComponent(261)) ? (n.MoveAlongPath(
         {
             SplineId: i,
             ForceToFirstPoint: !!this.gLe?.IsForceToFirstPoint,

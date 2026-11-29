@@ -44,7 +44,7 @@ class TeleportCore extends TeleportContextHolder_1.TeleportContextHolder
         t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
         if (e && !this.l4f()) return Log_1.Log.CheckError() && Log_1.Log.Error("Teleport", 80, "传送失败: 获取当前驾驶载具实体失败"), !1;
         return this.Dlm(!0), Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 40, "TeleportCore:NoLoading起点解暂停");
-        this.HandleTimeDilationBeforeTeleport(), e ? ((r = (o = this.l4f())?.GetComponent(76)) && (r.CollectSampleAndSend(!0); r.SetEnableMovementSync(!1)); r = o?.GetComponent(257); this.Ulm(e, r)) : (o = t?.Entity?.GetComponent(1); this.Ulm(e, o));
+        this.HandleTimeDilationBeforeTeleport(), e ? ((r = (o = this.l4f())?.GetComponent(76)) && (r.CollectSampleAndSend(!0); r.SetEnableMovementSync(!1)); r = o?.GetComponent(259); this.Ulm(e, r)) : (o = t?.Entity?.GetComponent(1); this.Ulm(e, o));
         this.EmitTeleportStartEvent(t?.Entity), ControllerHolder_1.ControllerHolder.CameraController.GetMainPlayerCameraManager().SetGameCameraCutThisFrame(), e ? (this.jlm(); this.Hlm()) : (this.xlm(); this.Blm(); this.qlm()), ModelManager_1.ModelManager.GameModeModel.AddLoadMapHandle("TeleportEntity");
         this.TeleportContext.TeleportStreamingHelper.FlushWorldPartitionUnloadingStreamingCells();
         this.TeleportContext.NeedWaitStreaming && await this.CheckLiveLocationStreamingCompleted(), ModelManager_1.ModelManager.GameModeModel.RemoveLoadMapHandle("TeleportEntity");
@@ -57,7 +57,7 @@ class TeleportCore extends TeleportContextHolder_1.TeleportContextHolder
     {
         ModelManager_1.ModelManager.TeleportModel.IsSkillBlocked = !0;
         var r = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
-        if (e ? (o = this.l4f()?.GetComponent(257); this.Ulm(e, o)) : (o = r?.Entity?.GetComponent(1); this.Ulm(e, o)); this.Dlm(!1); this.EmitTeleportStartEvent(r?.Entity), ModelManager_1.ModelManager.GameModeModel.AddLoadMapHandle("TeleportPlayerWithLoading"); ModelManager_1.ModelManager.GameModeModel.LoadingPhase = 3, await this.TeleportContext.TeleportTransitionHelper.PlayTeleportTransition(), TeleportMisc_1.TeleportMisc.BackToGameIfTargetPositionInvalid(ModelManager_1.ModelManager.TeleportModel.TargetPosition; this.TeleportContext.ClientReason)) return !1;
+        if (e ? (o = this.l4f()?.GetComponent(259); this.Ulm(e, o)) : (o = r?.Entity?.GetComponent(1); this.Ulm(e, o)); this.Dlm(!1); this.EmitTeleportStartEvent(r?.Entity), ModelManager_1.ModelManager.GameModeModel.AddLoadMapHandle("TeleportPlayerWithLoading"); ModelManager_1.ModelManager.GameModeModel.LoadingPhase = 3, await this.TeleportContext.TeleportTransitionHelper.PlayTeleportTransition(), TeleportMisc_1.TeleportMisc.BackToGameIfTargetPositionInvalid(ModelManager_1.ModelManager.TeleportModel.TargetPosition; this.TeleportContext.ClientReason)) return !1;
         this.TeleportContext.Seamless && this.TeleportContext.ForceInGameLoadMode ? LoadModeManager_1.LoadModeManager.SetLoadModeByReason("ForceInGame", "Teleport") : LoadModeManager_1.LoadModeManager.SetLoadModeByReason("Loading", "Teleport");
         ModelManager_1.ModelManager.GameModeModel.LoadingPhase = 4;
         this.EmitTeleportOpenLoadingEndEvent(r?.Entity), e || this.TeleportContext.Seamless || CharacterTeleportLockHelper_1.CharacterTeleportLockHelper.Lock(0);
@@ -154,7 +154,7 @@ this.TeleportContext.ServerReason], ["Reason", e]), ModelManager_1.ModelManager.
         o = r.TeleportContext;
         t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
         l = t?.Entity.GetComponent(3);
-        l ? ((t?.Entity?.GetComponent(196))?.StopModelBuffer(), t?.Entity?.GetComponent(252)?.TryLeaveVehicleWhenTeleport(); l.SetActorRotation(r.TargetRotation.ToUeRotator(), "TeleportController", !1), (t?.Entity?.GetComponent(52))?.SetGravityByPriority(0, r.TargetGravityDirect, !0, -1, !0), l.TeleportAndFindStandLocation(r.TargetPosition), o.KeepSpeedRelativeRotation ? (o = Vector_1.Vector.Create(), r.StartRotation.Quaternion().Inverse(MathUtils_1.MathUtils.CommonTempQuat), MathUtils_1.MathUtils.CommonTempQuat.RotateVector(l.ActorVelocityProxy, o); e = Vector_1.Vector.Create(), r.TargetRotation.Quaternion().RotateVector(o, e), l.MoveComp?.SetForceSpeed(e), Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 80, "传送: 设置玩家位置(保持相对速度)", ["当前位置", r.StartPosition], ["当前旋转", r.StartRotation], ["当前重力", r.StartGravityDirect], ["当前速度", l.ActorVelocityProxy], ["目标位置", r.TargetPosition], ["目标旋转", r.TargetRotation], ["目标重力", r.TargetGravityDirect], ["目标速度", e])) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 80, "传送: 设置玩家位置", ["当前位置", r.StartPosition], ["当前旋转", r.StartRotation], ["当前重力", r.StartGravityDirect], ["目标位置", r.TargetPosition], ["目标旋转", r.TargetRotation], ["目标重力", r.TargetGravityDirect]); this.EmitTeleportChangeLocationEvent(t.Entity), ControllerHolder_1.ControllerHolder.RoleTriggerController.UpdateTransform()) : Log_1.Log.CheckError() && Log_1.Log.Error("Teleport", 80, "传送: HandleCharacterTransform失败, 找不到当前编队实体的CharacterActorComponent")
+        l ? ((t?.Entity?.GetComponent(196))?.StopModelBuffer(), t?.Entity?.GetComponent(254)?.TryLeaveVehicleWhenTeleport(); l.SetActorRotation(r.TargetRotation.ToUeRotator(), "TeleportController", !1), (t?.Entity?.GetComponent(52))?.SetGravityByPriority(0, r.TargetGravityDirect, !0, -1, !0), l.TeleportAndFindStandLocation(r.TargetPosition), o.KeepSpeedRelativeRotation ? (o = Vector_1.Vector.Create(), r.StartRotation.Quaternion().Inverse(MathUtils_1.MathUtils.CommonTempQuat), MathUtils_1.MathUtils.CommonTempQuat.RotateVector(l.ActorVelocityProxy, o); e = Vector_1.Vector.Create(), r.TargetRotation.Quaternion().RotateVector(o, e), l.MoveComp?.SetForceSpeed(e), Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 80, "传送: 设置玩家位置(保持相对速度)", ["当前位置", r.StartPosition], ["当前旋转", r.StartRotation], ["当前重力", r.StartGravityDirect], ["当前速度", l.ActorVelocityProxy], ["目标位置", r.TargetPosition], ["目标旋转", r.TargetRotation], ["目标重力", r.TargetGravityDirect], ["目标速度", e])) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 80, "传送: 设置玩家位置", ["当前位置", r.StartPosition], ["当前旋转", r.StartRotation], ["当前重力", r.StartGravityDirect], ["目标位置", r.TargetPosition], ["目标旋转", r.TargetRotation], ["目标重力", r.TargetGravityDirect]); this.EmitTeleportChangeLocationEvent(t.Entity), ControllerHolder_1.ControllerHolder.RoleTriggerController.UpdateTransform()) : Log_1.Log.CheckError() && Log_1.Log.Error("Teleport", 80, "传送: HandleCharacterTransform失败, 找不到当前编队实体的CharacterActorComponent")
     }
     jlm()
     {
@@ -162,7 +162,7 @@ this.TeleportContext.ServerReason], ["Reason", e]), ModelManager_1.ModelManager.
         r = ModelManager_1.ModelManager.TeleportModel;
         o = r.TeleportContext;
         t = this.l4f();
-        t?.Valid ? (e = t.GetComponent(257), Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 80, "传送: 设置载具位置", ["当前位置", r.StartPosition], ["当前旋转", r.StartRotation], ["当前重力", r.StartGravityDirect], ["当前速度", e.ActorVelocityProxy], ["目标位置", r.TargetPosition], ["目标旋转", r.TargetRotation], ["目标重力", r.TargetGravityDirect], ["目标速度", o.TargetSpeed || Vector_1.Vector.ZeroVectorProxy]); e.SetActorRotation(r.TargetRotation.ToUeRotator(), "Teleport.HandleVehicleTransform"); t.GetComponent(260)?.SetGravityByPriority(0, r.TargetGravityDirect, !0, -1, !0); r = Vector_1.Vector.Create(r.TargetPosition); e.SetActorLocation(r.ToUeVector(), "Teleport.HandleVehicleTransform", !1), e.VehicleMoveComp?.SetForceSpeed(o.TargetSpeed || Vector_1.Vector.ZeroVectorProxy); t.GetComponent(128)?.ForceClearUpdate(); t.GetComponent(76)?.ClearReplaySamples(); this.EmitTeleportChangeLocationEvent(t), ControllerHolder_1.ControllerHolder.RoleTriggerController.UpdateTransform()) : Log_1.Log.CheckError() && Log_1.Log.Error("Teleport", 80, "传送载具: 实体已无效", ["CreatureDataId", t?.CheckGetComponent(0)?.GetCreatureDataId()])
+        t?.Valid ? (e = t.GetComponent(259), Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 80, "传送: 设置载具位置", ["当前位置", r.StartPosition], ["当前旋转", r.StartRotation], ["当前重力", r.StartGravityDirect], ["当前速度", e.ActorVelocityProxy], ["目标位置", r.TargetPosition], ["目标旋转", r.TargetRotation], ["目标重力", r.TargetGravityDirect], ["目标速度", o.TargetSpeed || Vector_1.Vector.ZeroVectorProxy]); e.SetActorRotation(r.TargetRotation.ToUeRotator(), "Teleport.HandleVehicleTransform"); t.GetComponent(262)?.SetGravityByPriority(0, r.TargetGravityDirect, !0, -1, !0); r = Vector_1.Vector.Create(r.TargetPosition); e.SetActorLocation(r.ToUeVector(), "Teleport.HandleVehicleTransform", !1), e.VehicleMoveComp?.SetForceSpeed(o.TargetSpeed || Vector_1.Vector.ZeroVectorProxy); t.GetComponent(128)?.ForceClearUpdate(); t.GetComponent(76)?.ClearReplaySamples(); this.EmitTeleportChangeLocationEvent(t), ControllerHolder_1.ControllerHolder.RoleTriggerController.UpdateTransform()) : Log_1.Log.CheckError() && Log_1.Log.Error("Teleport", 80, "传送载具: 实体已无效", ["CreatureDataId", t?.CheckGetComponent(0)?.GetCreatureDataId()])
     }
     l4f()
     {
@@ -172,7 +172,7 @@ this.TeleportContext.ServerReason], ["Reason", e]), ModelManager_1.ModelManager.
         if (r)
         {
             var r = r?.GetComponent(1);
-            if (r) return r = r.Entity?.GetComponent(252)?.VehicleEntity;
+            if (r) return r = r.Entity?.GetComponent(254)?.VehicleEntity;
             e.TeleportEntity = r
         }
     }
@@ -195,7 +195,7 @@ this.TeleportContext.ServerReason], ["Reason", e]), ModelManager_1.ModelManager.
     async WaitServerResponse()
     {
         var e = new Protocol_1.Aki.Protocol.pCs;
-        Net_1.Net.Call(28614, e; e =>
+        Net_1.Net.Call(16649, e; e =>
         {
             this.TeleportContext.TeleportFinishRequest.SetResult(!0)
         }), await this.TeleportContext.TeleportFinishRequest.Promise

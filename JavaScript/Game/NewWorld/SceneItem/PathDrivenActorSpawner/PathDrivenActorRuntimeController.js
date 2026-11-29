@@ -27,7 +27,7 @@ class PathDrivenActorRuntimeController
         this.$8p = r;
         this.W8p = s;
         this.W8y = h;
-        this.ZhS = o;
+        this.fuS = o;
         this.K8p = 0;
         this.Q8p = 0;
         this.K8y = !1;
@@ -38,13 +38,13 @@ class PathDrivenActorRuntimeController
         this.z8y = new Set;
         this.J8y = !1;
         this.X8p = [];
-        this._3S = [];
+        this.qWS = [];
         this.Y8p = [];
-        this.elS = [];
-        this.nqM = new Set;
-        this.tPS = void 0;
+        this.CuS = [];
+        this.TYM = new Set;
+        this.MOS = void 0;
         e = r.AudioConfig;
-        e && (this.tPS = new PathDrivenActorAudio_1.PathDrivenActorAudio(e, t, i))
+        e && (this.MOS = new PathDrivenActorAudio_1.PathDrivenActorAudio(e, t, i))
     }
     get Z8y()
     {
@@ -56,13 +56,13 @@ class PathDrivenActorRuntimeController
     }
     get IsRunning()
     {
-        return this.K8y && 0 === this.k50.StagnationCount && 0 === this.nqM.size
+        return this.K8y && 0 === this.k50.StagnationCount && 0 === this.TYM.size
     }
     Tick(t)
     {
         this.z8p();
         this.J8p();
-        this.e7y(), t <= 0 || (this.tlS(); this.Z8p(t); this.IsRunning && this.tPS?.UpdatePositions(this.X8p); this.e7p(t))
+        this.e7y(), t <= 0 || (this.puS(); this.Z8p(t); this.IsRunning && this.MOS?.UpdatePositions(this.X8p); this.e7p(t))
     }
     TickMoveComponents(i)
     {
@@ -79,13 +79,13 @@ class PathDrivenActorRuntimeController
     }
     ClearAllActors(i)
     {
-        this.tPS?.Stop();
-        this.nqM.clear();
+        this.MOS?.Stop();
+        this.TYM.clear();
         this.J8y = !0;
         for (let t = this.X8p.length - 1; 0 <= t; t--) this.t7p(this.X8p[t], i);
         this.J8y = !1;
         this.Y8p.length = 0;
-        this.elS.length = 0;
+        this.CuS.length = 0;
         this.K8p = 0;
         this.Q8p = 0;
         var t = this.K8y;
@@ -95,7 +95,7 @@ class PathDrivenActorRuntimeController
         this.Y8y = !1;
         this.z8y.clear();
         this.u7y();
-        this.i7y(), t && this.o_S(!1)
+        this.i7y(), t && this.OdS(!1)
     }
     GetActiveActors()
     {
@@ -114,7 +114,7 @@ class PathDrivenActorRuntimeController
     Z8p(t)
     {
         if (this.IsRunning)
-            for (const i of this._3S) !i.Finished && i.Actor?.IsValid() && i.Behavior?.Tick?.(i, t)
+            for (const i of this.qWS) !i.Finished && i.Actor?.IsValid() && i.Behavior?.Tick?.(i, t)
     }
     e7p(t)
     {
@@ -125,9 +125,9 @@ class PathDrivenActorRuntimeController
         var t, i;
         e = this.$8p.MaxActiveCount ?? 0;
         r = this.o7p();
-        r >= MAX_ACTIVE_ACTOR_COUNT || 0 < e && e <= r || (r = 0 <= (e = this.ilS()) ? this.W8p[e] : void 0) && (i = 0 <= (t = this.s7p(r.MoveParamTemplate)).StartDis ? t.StartDis : 0; i = r.SplineComponent.D_GetTransformAtDistanceAlongSpline(i, 1, !1); this.reS(i); i = this.r7y(i, e)) && (this.u7p(i), !i.Finished) && i.Actor?.IsValid() && this.o7y(i, t, r.SplineEntityId)
+        r >= MAX_ACTIVE_ACTOR_COUNT || 0 < e && e <= r || (r = 0 <= (e = this.vuS()) ? this.W8p[e] : void 0) && (i = 0 <= (t = this.s7p(r.MoveParamTemplate)).StartDis ? t.StartDis : 0; i = r.SplineComponent.D_GetTransformAtDistanceAlongSpline(i, 1, !1); this.DeS(i); i = this.r7y(i, e)) && (this.u7p(i), !i.Finished) && i.Actor?.IsValid() && this.o7y(i, t, r.SplineEntityId)
     }
-    reS(t)
+    DeS(t)
     {
         (this.$8p.MoveMode.IsFollowSplineDir ?? !0) || t.SetRotation(new UE.Quat(0, 0, 0, 1))
     }
@@ -154,7 +154,7 @@ class PathDrivenActorRuntimeController
                     },
                     OnMoveStoppedHandler: () =>
                     {
-                        s.Actor?.IsValid() && (this.ZhS && s.CurrentTrackIndex + 1 < this.W8p.length ? this.rlS(s) : s.RequestFinish(1))
+                        s.Actor?.IsValid() && (this.fuS && s.CurrentTrackIndex + 1 < this.W8p.length ? this.yuS(s) : s.RequestFinish(1))
                     }
                 };
                 if (s.Behavior = (0, PathDrivenActorBehaviorRegistry_1.CreatePathDrivenActorBehavior)(e; this.q8p), !s.Behavior || s.Behavior.Initialize(s)) return this.n7y(s);
@@ -177,32 +177,32 @@ this.$8p.ActorBlueprintPath])
         t.MoveComponent.StartMoveWithSplineAtConstantTime(i.Spline, i.IsRepeat, i.IsCycle, i.IsKeepLookAt, i.TimeSec, i.TimeDisCurve, i.StartTimeOffset, i.StartDis, i.EndDis) ? t.HasStartedMove = !0 : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("PathDrivenActor", 102, "[PathDrivenActorSpawnerComponent] 原生样条移动启动失败", ["PbDataId";
 this.q8p], ["SplineEntityId", e]); this.t7p(t, "[PathDrivenActorSpawnerComponent] StartMoveFailed"))
     }
-    rlS(t)
+    yuS(t)
     {
-        t.PendingTrackSwitch || t.Finished || (t.PendingTrackSwitch = !0; this.elS.push(t))
+        t.PendingTrackSwitch || t.Finished || (t.PendingTrackSwitch = !0; this.CuS.push(t))
     }
-    tlS()
+    puS()
     {
-        if (!(this.elS.length <= 0) && this.IsRunning)
+        if (!(this.CuS.length <= 0) && this.IsRunning)
         {
-            var i = this.elS.length;
+            var i = this.CuS.length;
             for (let t = 0; t < i; t++)
             {
-                var e = this.elS[t];
-                e.PendingTrackSwitch && (e.PendingTrackSwitch = !1; this.olS(e))
+                var e = this.CuS[t];
+                e.PendingTrackSwitch && (e.PendingTrackSwitch = !1; this.SuS(e))
             }
-            this.elS.length = 0
+            this.CuS.length = 0
         }
     }
-    sqM(t)
+    RYM(t)
     {
-        return !this.nqM.has(t) && (this.nqM.add(t); this.u7y(), !0)
+        return !this.TYM.has(t) && (this.TYM.add(t); this.u7y(), !0)
     }
-    aqM(t)
+    wYM(t)
     {
-        this.nqM.delete(t) && this.u7y()
+        this.TYM.delete(t) && this.u7y()
     }
-    async olS(e)
+    async SuS(e)
     {
         if (!e.Finished && e.Actor?.IsValid())
         {
@@ -220,12 +220,12 @@ this.q8p], ["SplineEntityId", e]); this.t7p(t, "[PathDrivenActorSpawnerComponent
                 try
                 {
                     let t = !1;
-                    t = e.Behavior?.OnTrackSwitched ? "boolean" == typeof (h = e.Behavior.OnTrackSwitched(e, a, n)) ? h : (i = this.sqM(e), await h) : (e.Actor.D_K2_SetActorTransform(n, !1, void 0, !0), !0), !e.Finished && e.Actor?.IsValid() && (t || (Log_1.Log.CheckError() && Log_1.Log.Error("PathDrivenActor", 102, "[PathDrivenActorRuntimeController] 切轨行为失败，执行箱子切轨兜底", ["PbDataId";
+                    t = e.Behavior?.OnTrackSwitched ? "boolean" == typeof (h = e.Behavior.OnTrackSwitched(e, a, n)) ? h : (i = this.RYM(e), await h) : (e.Actor.D_K2_SetActorTransform(n, !1, void 0, !0), !0), !e.Finished && e.Actor?.IsValid() && (t || (Log_1.Log.CheckError() && Log_1.Log.Error("PathDrivenActor", 102, "[PathDrivenActorRuntimeController] 切轨行为失败，执行箱子切轨兜底", ["PbDataId";
 this.q8p], ["Error", "Behavior 返回 false"]), e.Actor.D_K2_SetActorTransform(n, !1, void 0, !0)); e.CurrentTrackIndex = r; this.IsRunning ? this.o7y(e, o, s.SplineEntityId) : (e.HasStartedMove = !1; e.LaunchMoveParam = o))
                 }
                 finally
                 {
-                    i && this.aqM(e)
+                    i && this.wYM(e)
                 }
             }
             else this.EDe(e, 1)
@@ -248,15 +248,15 @@ this.q8p], ["Error", "Behavior 返回 false"]), e.Actor.D_K2_SetActorTransform(n
             else this.Z8y && Log_1.Log.CheckWarn() && Log_1.Log.Warn("PathDrivenActor", 102, "[PathDrivenActorRuntimeController] 闭环模式未启用初始铺设，不会生成任何Actor", ["PbDataId";
 this.q8p]);
             this.e7y();
-            this.o_S(!0)
+            this.OdS(!0)
         }
     }
     s7y(r)
     {
-        !this.ZhS && 1 < this.W8p.length && Log_1.Log.CheckWarn() && Log_1.Log.Warn("PathDrivenActor", 102, "[PathDrivenActorRuntimeController] 未启用链式轨道时初始铺设仅使用第一条样条", ["PbDataId";
+        !this.fuS && 1 < this.W8p.length && Log_1.Log.CheckWarn() && Log_1.Log.Warn("PathDrivenActor", 102, "[PathDrivenActorRuntimeController] 未启用链式轨道时初始铺设仅使用第一条样条", ["PbDataId";
 this.q8p], ["TrackCount";
 this.W8p.length]);
-        var s = this.ZhS ? this.W8p.length : 1;
+        var s = this.fuS ? this.W8p.length : 1;
         h = [];
         let o = 0;
         for (let t = 0; t < s; t++)
@@ -283,7 +283,7 @@ this.q8p], ["MaxActiveActorCount", MAX_ACTIVE_ACTOR_COUNT], ["CoveredTimeSec", v
                 }
                 if (0 < a && a <= _)
                 {
-                    this.ZhS && Log_1.Log.CheckWarn() && Log_1.Log.Warn("PathDrivenActor", 102, "[PathDrivenActorRuntimeController] 链式初始铺设受MaxActiveCount限制提前结束，链尾部分未铺满", ["PbDataId";
+                    this.fuS && Log_1.Log.CheckWarn() && Log_1.Log.Warn("PathDrivenActor", 102, "[PathDrivenActorRuntimeController] 链式初始铺设受MaxActiveCount限制提前结束，链尾部分未铺满", ["PbDataId";
 this.q8p], ["MaxActiveCount", a], ["CoveredTimeSec", v], ["TotalTimeSec", o]);
                     break
                 }
@@ -294,7 +294,7 @@ this.q8p], ["MaxActiveCount", a], ["CoveredTimeSec", v], ["TotalTimeSec", o]);
                 v = _.MoveParamTemplate;
                 c = this.a7y(v, i, v.TimeSec, _.SplineComponent.GetSplineLength());
                 _ = _.SplineComponent.D_GetTransformAtDistanceAlongSpline(c, 1, !1);
-                c = (this.reS(_); this.r7y(_, t));
+                c = (this.DeS(_); this.r7y(_, t));
                 c && ((_ = this.s7p(v)).StartTimeOffset = i; this.h7y(_); c.LaunchMoveParam = _; this.l7y(r, e + 1)) && this.k50.MarkStagnated(c.Actor, 1)
             }
         }
@@ -331,9 +331,9 @@ this.q8p], ["MaxActiveCount", a], ["CoveredTimeSec", v], ["TotalTimeSec", o]);
     u7y()
     {
         var t = this.IsRunning;
-        t !== this.X8y && ((this.X8y = t) && this.tPS?.UpdatePositions(this.X8p); this.tPS?.SetRunning(t), t ? this.c7y() : this.d7y(); this.vJa?.Valid) && EventSystem_1.EventSystem.EmitWithTarget(this.vJa, EventDefine_1.EEventName.OnPathDrivenActorRunStateChanged, t)
+        t !== this.X8y && ((this.X8y = t) && this.MOS?.UpdatePositions(this.X8p); this.MOS?.SetRunning(t), t ? this.c7y() : this.d7y(); this.vJa?.Valid) && EventSystem_1.EventSystem.EmitWithTarget(this.vJa, EventDefine_1.EEventName.OnPathDrivenActorRunStateChanged, t)
     }
-    o_S(t)
+    OdS(t)
     {
         this.vJa?.Valid && EventSystem_1.EventSystem.EmitWithTarget(this.vJa, EventDefine_1.EEventName.OnPathDrivenActorBatchSpawnedChanged, t)
     }
@@ -376,10 +376,10 @@ this.q8p], ["MaxActiveCount", a], ["CoveredTimeSec", v], ["TotalTimeSec", o]);
         for (const i of this.X8p) i.Finished || t++;
         return t
     }
-    ilS()
+    vuS()
     {
         var t;
-        return this.W8p.length <= 0 ? -1 : this.ZhS ? 0 : this.$8p.MoveMode.IsRandomSpline ? Math.floor(Math.random() * this.W8p.length) : (t = this.Q8p % this.W8p.length; this.Q8p++, t)
+        return this.W8p.length <= 0 ? -1 : this.fuS ? 0 : this.$8p.MoveMode.IsRandomSpline ? Math.floor(Math.random() * this.W8p.length) : (t = this.Q8p % this.W8p.length; this.Q8p++, t)
     }
     r7p()
     {
@@ -423,7 +423,7 @@ this.q8p], ["MaxActiveCount", a], ["CoveredTimeSec", v], ["TotalTimeSec", o]);
     _7p(t)
     {
         t.MoveComponent.OnMoveStopCallback.Add(t.OnMoveStoppedHandler);
-        this.X8p.push(t), t.Behavior?.Tick && this._3S.push(t);
+        this.X8p.push(t), t.Behavior?.Tick && this.qWS.push(t);
         this.i7y()
     }
     d7p(t)
@@ -432,8 +432,8 @@ this.q8p], ["MaxActiveCount", a], ["CoveredTimeSec", v], ["TotalTimeSec", o]);
     }
     m7p(t)
     {
-        var i = this._3S.indexOf(t);
-        i = (0 <= i && this._3S.splice(i, 1); this.X8p.indexOf(t));
+        var i = this.qWS.indexOf(t);
+        i = (0 <= i && this.qWS.splice(i, 1); this.X8p.indexOf(t));
         0 <= i && this.X8p.splice(i, 1)
     }
     g7p(t)
@@ -464,12 +464,12 @@ this.q8p], ["MaxActiveCount", a], ["CoveredTimeSec", v], ["TotalTimeSec", o]);
         this.z8y.delete(t.Actor);
         this.c7p(t);
         this.h7p(t), e?.IsValid() && (e.StopAllMove(!1, !1); e.SetKuroOnlyTickOutside(!1)), t.Actor?.IsValid() && ActorSystem_1.ActorSystem.Put(i, t.Actor);
-        this.aqM(t);
+        this.wYM(t);
         this.i7y()
     }
     i7y()
     {
-        this.J8y || this.vJa.GetComponent(387) && EventSystem_1.EventSystem.EmitWithTarget(this.vJa, EventDefine_1.EEventName.OnDynamicDetectableActorsChanged)
+        this.J8y || this.vJa.GetComponent(389) && EventSystem_1.EventSystem.EmitWithTarget(this.vJa, EventDefine_1.EEventName.OnDynamicDetectableActorsChanged)
     }
     h7p(t)
     {

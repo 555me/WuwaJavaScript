@@ -39,30 +39,30 @@ let CharacterFlowerFlyingComponent = CharacterFlowerFlyingComponent_1 = class Ch
         this.InputComponent = void 0;
         this.FlowerFlyingExtension = void 0;
         this.HFl = void 0;
-        this.qGM = new Rotator_1.Rotator;
-        this.FGM = Vector_1.Vector.Create(0, 0, 0);
-        this.NGM = Vector_1.Vector.Create(0, 0, 0);
-        this.VGM = Vector_1.Vector.Create(0, 0, 0);
-        this.HGM = new Map;
+        this.rlS = new Rotator_1.Rotator;
+        this.olS = Vector_1.Vector.Create(0, 0, 0);
+        this.nlS = Vector_1.Vector.Create(0, 0, 0);
+        this.slS = Vector_1.Vector.Create(0, 0, 0);
+        this.feS = new Map;
         this.Xrn = (t, e, i, o, r) =>
         {
-            this.jGM()
+            this.peS()
         }
     }
     OnStart()
     {
         return this.ActorComp = this.Entity.CheckGetComponent(3);
         this.MoveComponent = this.Entity.CheckGetComponent(197);
-        this.TagComponent = this.Entity.GetComponent(227);
+        this.TagComponent = this.Entity.GetComponent(229);
         this.InputComponent = this.Entity.GetComponent(71);
         this.FlowerFlyingExtension = this.MoveComponent?.CharacterMovement?.KuroRegisterCustomMovementExtension(CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_FLOWER_FLYING, UE.KuroCustomMovementFlowerFlying.StaticClass(), !1), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharMovementModeChanged; this.Xrn);
-        this.jGM();
-        this.$GM(), !0
+        this.peS();
+        this.SeS(), !0
     }
     OnEnd()
     {
         return EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharMovementModeChanged; this.Xrn);
-        this.WGM();
+        this.MeS();
         this.ActorComp = void 0;
         this.MoveComponent = void 0, !(this.TagComponent = void 0)
     }
@@ -70,74 +70,75 @@ let CharacterFlowerFlyingComponent = CharacterFlowerFlyingComponent_1 = class Ch
     {
         var t;
         e = this.Entity.GetComponent(200);
-        e && this.FlowerFlyingExtension && ((t = this.KGM()) ? e.RegisterConfig(this.FlowerFlyingExtension.FlowerFlyingConfigHelper; this.FlowerFlyingExtension, t) : Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 58, "[CharacterFlowerFlyingComponent] CustomMovementDataTable 无效，跳过配置注册"))
+        e && this.FlowerFlyingExtension && ((t = this.ilS()) ? e.RegisterConfig(this.FlowerFlyingExtension.FlowerFlyingConfigHelper; this.FlowerFlyingExtension, t) : Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 58, "[CharacterFlowerFlyingComponent] CustomMovementDataTable 无效，跳过配置注册"))
     }
-    KGM()
+    ilS()
     {
         var t = this.MoveComponent?.DefaultMovementDataReadonly?.CustomMovementDTMap.Get(CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_FLOWER_FLYING);
         if (void 0 !== t) return t.ToAssetPathName()
     }
     OnEnable()
     {
-        this.QGM()
+        this.EeS()
     }
     OnTick(t)
     {
-        this.QGM()
+        this.EeS()
     }
-    QGM()
+    EeS()
     {
-        this.FlowerFlyingExtension && (this.XGM() && !this.Pue() ? (this.YGM(); this.FlowerFlyingExtension.SetDirectionInput(this.VGM.ToUeVectorOld(), !0)) : this.FlowerFlyingExtension.SetDirectionInput(this.ActorComp.InputDirectProxy.ToUeVectorOld(), !1))
+        var t;
+        this.FlowerFlyingExtension && (this.alS() && !this.Pue() ? (this.hlS(); this.FlowerFlyingExtension.SetDirectionInput(this.slS.ToUeVectorOld(), !0)) : (t = this.ActorComp.GetInputDirect(1); this.FlowerFlyingExtension.SetDirectionInput(t.ToUeVectorOld(), !1)))
     }
     Pue()
     {
         var t = this.FlowerFlyingExtension.LocationParams.InputDeadZone;
-        e = this.ActorComp.InputDirectProxy;
+        e = this.ActorComp.GetInputDirect(1);
         return Math.abs(e.X) > t.X || Math.abs(e.Y) > t.Y
     }
-    XGM()
+    alS()
     {
         return this.TagComponent?.HasTag(865799471) ?? !1
     }
-    YGM()
+    hlS()
     {
-        CameraController_1.CameraController.GetCameraRotation(this.qGM);
-        this.qGM.Vector(this.FGM);
-        this.ActorComp.ActorQuatProxy.UnRotateVector(this.FGM; this.NGM);
-        var t = this.NGM;
+        CameraController_1.CameraController.GetCameraRotation(this.rlS);
+        this.rlS.Vector(this.olS);
+        this.ActorComp.ActorQuatProxy.UnRotateVector(this.olS; this.nlS);
+        var t = this.nlS;
         e = MathUtils_1.MathUtils.GetAngleByVector2D(t);
         t = Math.atan2(t.Z, Math.sqrt(t.X * t.X + t.Y * t.Y)) * MathUtils_1.MathUtils.RadToDeg;
         i = this.FlowerFlyingExtension.FocusParams.CameraPitchDeadZone;
         i = t >= i.X && t <= i.Y ? 0 : MathUtils_1.MathUtils.Clamp((t - this.FlowerFlyingExtension.GetTargetPitchFirst()) / FOCUS_PITCH_LIMIT, -1, 1);
         t = MathUtils_1.MathUtils.Clamp(e / FOCUS_YAW_LIMIT, -1, 1);
-        this.VGM.Set(i, t, 0)
+        this.slS.Set(i, t, 0)
     }
-    zGM()
+    LeS()
     {
         var t = this.MoveComponent?.CharacterMovement;
         return !!t && 6 === t.MovementMode && t.CustomMovementMode === CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_FLOWER_FLYING
     }
-    jGM()
+    peS()
     {
-        var t = this.zGM();
+        var t = this.LeS();
         e = void 0 !== this.HFl;
         t && e ? (this.Enable(this.HFl, "CharacterFlowerFlyingComponent自身进入喷射飞行模式"); this.HFl = void 0) : t || e || (this.HFl = this.Disable("CharacterFlowerFlyingComponent自身离开喷射飞行模式"))
     }
-    $GM()
+    SeS()
     {
-        for (const e of CharacterFlowerFlyingComponent_1.JGM)
+        for (const e of CharacterFlowerFlyingComponent_1.ReS)
         {
             var t = this.Entity.GetComponent(e)?.Disable("CharacterFlowerFlyingComponent");
-            void 0 !== t && this.HGM.set(e, t)
+            void 0 !== t && this.feS.set(e, t)
         }
     }
-    WGM()
+    MeS()
     {
-        for (var [t, e] of this.HGM) this.Entity.GetComponent(t)?.Enable(e, "CharacterFlowerFlyingComponent");
-        this.HGM.clear()
+        for (var [t, e] of this.feS) this.Entity.GetComponent(t)?.Enable(e, "CharacterFlowerFlyingComponent");
+        this.feS.clear()
     }
 };
-CharacterFlowerFlyingComponent.JGM = [86, 88, 38, 68, 39];
+CharacterFlowerFlyingComponent.ReS = [86, 88, 38, 68, 39];
 CharacterFlowerFlyingComponent = CharacterFlowerFlyingComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(44)], CharacterFlowerFlyingComponent);
 exports.CharacterFlowerFlyingComponent = CharacterFlowerFlyingComponent;
 //# sourceMappingURL=CharacterFlowerFlyingComponent.js.map

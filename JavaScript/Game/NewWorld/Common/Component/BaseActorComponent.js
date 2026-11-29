@@ -184,8 +184,9 @@ let BaseActorComponent = BaseActorComponent_1 = class BaseActorComponent extends
     OnStart()
     {
         return this.MoveComp = this.Entity.GetComponent(51);
-        this.VehicleMoveComp = this.Entity.GetComponent(259);
-        this.vJ = ModelManager_1.ModelManager.CreatureModel?.GetEntityById(this.Entity.Id), !0
+        this.VehicleMoveComp = this.Entity.GetComponent(261);
+        this.vJ = ModelManager_1.ModelManager.CreatureModel?.GetEntityById(this.Entity.Id);
+        this.AddDebugInfo(), !0
     }
     OnActivate()
     {
@@ -197,7 +198,8 @@ let BaseActorComponent = BaseActorComponent_1 = class BaseActorComponent extends
     }
     OnEnd()
     {
-        return this.ClearDebugLocationCube(), !0
+        return this.RemoveDebugInfo();
+        this.ClearDebugLocationCube(), !0
     }
     SetAutonomous(t; i = void 0)
     {
@@ -312,7 +314,7 @@ let BaseActorComponent = BaseActorComponent_1 = class BaseActorComponent extends
     get ActorGravityDirectProxy()
     {
         var t;
-        return this.CachedGravityDirectTime < Time_1.Time.Frame && (this.CachedGravityDirectTime = Time_1.Time.Frame; this.VehicleMoveComp ? this.CachedActorGravityDirect.DeepCopy(this.VehicleMoveComp.GravityDirect) : this.MoveComp ? this.CachedActorGravityDirect.DeepCopy(this.MoveComp.GravityDirect) : (t = this.CreatureData?.GetInitGravityDirection()) && this.CachedActorGravityDirect.FromConfigVector(t));
+        return this.CachedGravityDirectTime < Time_1.Time.Frame && (this.CachedGravityDirectTime = Time_1.Time.Frame; this.VehicleMoveComp ? this.CachedActorGravityDirect.DeepCopy(this.VehicleMoveComp.GravityDirect) : this.MoveComp ? this.CachedActorGravityDirect.DeepCopy(this.MoveComp.GravityDirect) : (t = this.CreatureData.GetInitGravityDirection()) && this.CachedActorGravityDirect.FromConfigVector(t));
         this.CachedActorGravityDirect
     }
     get ActorGravityDirection()
@@ -637,6 +639,16 @@ this.CreatureData?.GetPbDataId()], ["Handle", t]);
         var e;
         t?.特效替换表 && 0 < (e = t.特效替换表.ToAssetPathName()).length && (this.ReplaceEffectMap = i.MainAsset.SetupReplaceEffect(e)), t?.蒙太奇替换表 && 0 < (e = t.蒙太奇替换表.ToAssetPathName()).length && (this.ReplaceMontageMap = i.MainAsset.SetupReplaceMontage(e))
     }
+    AddDebugInfo()
+    {
+        var t;
+        this.Entity.GetComponent(234) && this.Entity.GetComponent(45) && (t = GlobalData_1.GlobalData.BpFightManager; this.ActorInternal instanceof UE.BaseCharacter && t.添加Debug的对象(this.ActorInternal), t.AddDebugEntity(this.Entity.Id, UE.KismetSystemLibrary.GetObjectName(this.ActorInternal)))
+    }
+    RemoveDebugInfo()
+    {
+        var t;
+        this.Entity.GetComponent(234) && this.Entity.GetComponent(45) && (t = GlobalData_1.GlobalData.BpFightManager; this.ActorInternal instanceof UE.BaseCharacter && t.删除Debug的对象(this.ActorInternal), t.RemoveDebugEntity(this.Entity.Id, UE.KismetSystemLibrary.GetObjectName(this.ActorInternal)))
+    }
     static RegisterDebugCube(t)
     {
         BaseActorComponent_1.jby.add(t);
@@ -678,7 +690,7 @@ this.CreatureData?.GetPbDataId()], ["Handle", t]);
     }
 };
 BaseActorComponent.jby = new Set, BaseActorComponent.$by = !1;
-BaseActorComponent.Wby = void 0;
+BaseActorComponent.Wby = void 0, __decorate([Macro_1.MethodPruner], BaseActorComponent.prototype, "AddDebugInfo", null), __decorate([Macro_1.MethodPruner], BaseActorComponent.prototype, "RemoveDebugInfo", null);
 BaseActorComponent = BaseActorComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(1)], BaseActorComponent);
 exports.BaseActorComponent = BaseActorComponent;
 //# sourceMappingURL=BaseActorComponent.js.map

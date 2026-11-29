@@ -25,8 +25,11 @@ class KscActionEntityAdd extends KscActionBase_1.KscActionBase
         {
             this.KscCtrl.WorldInit ? t?.IsValid() ? this.IsCancel ? (this.Warn("Load", "战斗实体加载完成任务被取消", ["Id";
 this.EntityId], ["Class";
-this.constructor.name]); this.SetResult()) : this.SCd(t; this.Params).then(t =>
+this.constructor.name]); this.SetResult()) : (this.Debug("Load", "生成战斗实体时加载成功", ["Path";
+this.Params.AssetPath]); this.SCd(t; this.Params).then(t =>
             {
+                this.Debug("Load", "安全加入战斗实体", ["Path";
+this.Params.AssetPath]);
                 this.Params.FinishCallback && t && this.Params.FinishCallback(t)
             }).catch(t =>
             {
@@ -35,7 +38,7 @@ this.Params.AssetPath], ["reason", t?.message])
             }).finally(() =>
             {
                 this.SetResult()
-            }) : (this.Warn("Load", "战斗实体加载失败", ["Path";
+            })) : (this.Warn("Load", "战斗实体加载失败", ["Path";
 this.Params.AssetPath]); this.SetResult()) : (this.Warn("Load", "战斗实体加载失败，KSC世界已清理"); this.SetResult())
         };
         this.hjd = () =>
@@ -66,30 +69,40 @@ this.Params.AssetPath]); this.SetResult()) : (this.Warn("Load", "战斗实体加
     async SCd(t, i)
     {
         var s = this.KscCtrl.CurSubModel?.KscPlayerEntity;
-        if (i.WaitToBegin && !s && await i.WaitToBegin, await this.el0(t, i), !this.IsCancel && this.KscCtrl.WorldInit)
+        if (i.WaitToBegin && !s && await i.WaitToBegin, await this.el0(t, i); this.IsCancel || !this.KscCtrl.WorldInit) this.Debug("Load", "战斗实体预警阶段后已取消或世界已清理", ["Path";
+this.Params.AssetPath]);
+        else
         {
             if (!i.Buffs || 0 === i.Buffs.length)
             {
-                const a = this.KscCtrl.AddEntityImpl(t, i);
-                if (a) return i.OnEntityAdd?.(a), a;
+                const r = this.KscCtrl.AddEntityImpl(t, i);
+                if (r) return i.OnEntityAdd?.(r), r;
                 throw new Error(`战斗实体${t.GetName()}外部关联资产安全加载正常,但后续加入异常`)
             }
             var s = Object.keys(i.Buffs);
             e = await this.KscCtrl.LoadBuffAssets(s);
-            if (this.KscCtrl.WorldInit && !this.IsCancel)
+            if (this.KscCtrl.WorldInit)
             {
-                const a = this.KscCtrl.AddEntityImpl(t, i);
-                if (!a) throw new Error(`战斗实体${t.GetName()}外部关联资产安全加载正常,但后续加入异常`);
-                i.OnEntityAdd?.(a);
-                for (const o of s)
+                if (!this.IsCancel)
                 {
-                    var h = Number.parseInt(o);
-                    h = e.get(h);
-                    r = i.Buffs[o];
-                    a.ApplyBuffSelf(h), 1 < r && a.UpdateBuffWithStackNumSelf(h, r)
+                    const r = this.KscCtrl.AddEntityImpl(t, i);
+                    if (!r) throw new Error(`战斗实体${t.GetName()}外部关联资产安全加载正常,但后续加入异常`);
+                    i.OnEntityAdd?.(r);
+                    for (const o of s)
+                    {
+                        var h = Number.parseInt(o);
+                        h = e.get(h);
+                        a = i.Buffs[o];
+                        r.ApplyBuffSelf(h), 1 < a && r.UpdateBuffWithStackNumSelf(h, a)
+                    }
+                    return r
                 }
-                return a
+                this.Debug("Load", "加载战斗实体里的Buffs后任务已被取消", ["Id";
+this.EntityId], ["Class";
+this.constructor.name])
             }
+            else this.Debug("Load", "加载战斗实体后世界已清理", ["Path";
+this.Params.AssetPath])
         }
     }
     async el0(t, i)

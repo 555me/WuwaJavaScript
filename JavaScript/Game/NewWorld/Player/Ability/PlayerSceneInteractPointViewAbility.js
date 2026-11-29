@@ -8,7 +8,9 @@ const LevelEntityAbilityBase_1 = require("../../../LevelEntityAbility/LevelEntit
 SceneInteractPointManager_1 = require("../../../LevelGamePlay/SceneInteract/SceneInteractPointManager");
 SceneInteractPointView_1 = require("../../../LevelGamePlay/SceneInteract/View/SceneInteractPointView");
 SceneInteractTrackedMarkJumpView_1 = require("../../../LevelGamePlay/SceneInteract/View/SceneInteractTrackedMarkJumpView");
+ModelManager_1 = require("../../../Manager/ModelManager");
 UiLayer_1 = require("../../../Ui/UiLayer");
+PlayerSceneInteractDefine_1 = require("../Define/PlayerSceneInteractDefine");
 interactPointViewCreateInfos = new Map([[0,
 {
     ResourceId: "UiItem_Gousuo",
@@ -25,57 +27,76 @@ class PlayerSceneInteractPointViewAbility extends LevelEntityAbilityBase_1.Level
         super(...arguments);
         this.InteractPoint = void 0;
         this.TargetLocation = void 0;
-        this.gAS = void 0
+        this.bKS = void 0;
+        this.TargetInteractType = void 0;
+        this.PlayerInteractType = 0
     }
     ShouldActivate(e)
     {
-        return this.lrS(e)
+        return this.hsS(e)
     }
     ShouldDeactivate(e)
     {
-        return !this.lrS(e)
+        return !this.hsS(e)
     }
     OnActivated(e)
     {
-        this._rS(e);
-        this.urS(this.fAS(e))
+        this.JCS(e);
+        this.PlayerInteractType = this.ZCS();
+        this._sS(this.PKS(e))
     }
     OnDeactivated(e)
     {
-        this._rS(e);
-        this.crS()
+        this.JCS(e);
+        this.usS();
+        this.PlayerInteractType = 0
     }
     OnTick(e, t)
     {
-        this._rS(e);
-        e = this.fAS(e);
-        void 0 !== this.gAS && this.gAS !== e ? (this.crS(); this.urS(e)) : this.InteractPoint && this.TargetLocation && (this.InteractPoint.UpdateTargetLocation(this.TargetLocation); this.InteractPoint.RefreshPosition())
+        this.lsS(e);
+        var i = this.PKS(e);
+        void 0 !== this.bKS && this.bKS !== i ? (this.usS(); this._sS(i)) : (this.JCS(e); this.InteractPoint && this.TargetLocation && (this.InteractPoint.UpdateTargetLocation(this.TargetLocation); this.InteractPoint.RefreshPosition(); this.e0S()))
     }
-    lrS(e)
+    hsS(e)
     {
         return 0 !== SceneInteractPointManager_1.SceneInteractPointManager.PointSize && void 0 !== e.GetComponent(114)?.GetBestInteractPoint()
     }
-    CAS(e)
+    DKS(e)
     {
         return e?.GetComponent(114)?.GetBestInteractPoint()
     }
-    fAS(e)
+    PKS(e)
     {
-        return this.CAS(e)?.GetInteractType() ?? 0
+        return this.DKS(e)?.GetInteractType() ?? 0
     }
-    _rS(e)
+    JCS(e)
     {
-        this.TargetLocation = this.CAS(e)?.GetLocation()
+        e = e?.GetComponent(114)?.GetBestInteractPoint();
+        this.TargetLocation = e?.GetLocation();
+        this.TargetInteractType = e?.GetInteractType()
     }
-    async urS(e)
+    lsS(e)
+    {
+        this.TargetLocation = this.DKS(e)?.GetLocation()
+    }
+    async _sS(e)
     {
         var t;
-        this.InteractPoint || (t = interactPointViewCreateInfos.get(e) ?? interactPointViewCreateInfos.get(0); this.gAS = e; this.InteractPoint = t.CreateView(); this.InteractPoint.UpdateTargetLocation(this.TargetLocation); e = UiLayer_1.UiLayer.GetBattleViewUnit(1), await this.InteractPoint.CreateThenShowByResourceIdAsync(t.ResourceId, e, !0))
+        this.InteractPoint || (t = interactPointViewCreateInfos.get(e) ?? interactPointViewCreateInfos.get(0); this.bKS = e; this.InteractPoint = t.CreateView(); this.InteractPoint.UpdateTargetLocation(this.TargetLocation); e = (0, PlayerSceneInteractDefine_1.getSceneInteractActionName)(this.TargetInteractType; this.PlayerInteractType); this.InteractPoint.RefreshKeyAction(e); e = UiLayer_1.UiLayer.GetBattleViewUnit(1), await this.InteractPoint.CreateThenShowByResourceIdAsync(t.ResourceId, e, !0))
     }
-    crS()
+    usS()
     {
         this.InteractPoint && (this.InteractPoint.Destroy(); this.InteractPoint = void 0);
-        this.gAS = void 0
+        this.bKS = void 0
+    }
+    ZCS()
+    {
+        return ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.IsDriving ? 2 : 1
+    }
+    e0S()
+    {
+        var e = this.ZCS();
+        this.PlayerInteractType !== e && (this.PlayerInteractType = e; e = (0, PlayerSceneInteractDefine_1.getSceneInteractActionName)(this.TargetInteractType, e); this.InteractPoint?.RefreshKeyAction(e))
     }
 }
 exports.PlayerSceneInteractPointViewAbility = PlayerSceneInteractPointViewAbility;

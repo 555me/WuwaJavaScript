@@ -29,8 +29,8 @@ class HotFixDownLoadView extends LaunchComponentsAction_1.LaunchComponentsAction
         this.rN1 = void 0;
         this.ebl = void 0;
         this._Zy = void 0;
-        this.O7M = !1;
-        this.q7M = void 0;
+        this.s_E = !1;
+        this.a_E = void 0;
         this.uZy = [];
         this.SetFreeSpaceTipsPopActiveCallBack = void 0;
         this.SetClearSubPackagePopActiveCallBack = void 0;
@@ -59,7 +59,7 @@ class HotFixDownLoadView extends LaunchComponentsAction_1.LaunchComponentsAction
 this.HF1]);
             var t = HotFixManager_1.HotFixManager.GetLocalResourceQualityTier();
             e = HotFixManager_1.HotFixManager.SelectResourceQualityTier;
-            HotFixManager_1.HotFixManager.IsTierEnabled() && t && e !== t ? this.ShowChangeTierPopupCallBack?.(this.HF1, t, e) : (HotFixManager_1.HotFixManager.ResDownLoadType = this.HF1; t = Number(ResourceUpdateManager_1.ResourceDiffUpdaterManager.GetResSize(this.HF1; this.zGS())), (HotFixManager_1.HotFixManager.NeedDownLoadByte = t) <= VideoResUpdate_1.VideoResUpdate.GetFreeSpace() ? (HotFixManager_1.HotFixManager.DownLoadViewChoseDoneCallBack?.(), HotFixManager_1.HotFixManager.FreeSpaceCheckDoneCallBack?.()) : this.SetFreeSpaceTipsPopActive(!0));
+            HotFixManager_1.HotFixManager.IsTierEnabled() && t && e !== t ? this.ShowChangeTierPopupCallBack?.(this.HF1, t, e) : (HotFixManager_1.HotFixManager.ResDownLoadType = this.HF1; t = Number(ResourceUpdateManager_1.ResourceDiffUpdaterManager.GetResSize(this.HF1; this.fjS())), (HotFixManager_1.HotFixManager.NeedDownLoadByte = t) <= VideoResUpdate_1.VideoResUpdate.GetFreeSpace() ? (HotFixManager_1.HotFixManager.DownLoadViewChoseDoneCallBack?.(), HotFixManager_1.HotFixManager.FreeSpaceCheckDoneCallBack?.()) : this.SetFreeSpaceTipsPopActive(!0));
             this.SetActive(!1)
         });
         t.SetText("Download_DownLoadBtnText");
@@ -125,7 +125,7 @@ this.HF1]);
     }
     dZy(t, e)
     {
-        if (this._Zy?.SetToggleState(0); this._Zy = e; HotFixManager_1.HotFixManager.SelectResourceQualityTier = t; this.CkM(), ResourceUpdateManager_1.ResourceDiffUpdaterManager.SwitchResTier(t), !(this.HF1 < 0))
+        if (this._Zy?.SetToggleState(0); this._Zy = e; HotFixManager_1.HotFixManager.SelectResourceQualityTier = t; this.KKM(), ResourceUpdateManager_1.ResourceDiffUpdaterManager.SwitchResTier(t), !(this.HF1 < 0))
         {
             this.QF1(this.HF1);
             for (let t = 0; t < 2; t++) this.rN1.GetLayoutItemByIndex(t).RefreshSpace()
@@ -137,7 +137,7 @@ this.HF1]);
     }
     OnShow()
     {
-        this.O7M || (t = HotFixManager_1.HotFixManager.LocalResourceQualityTier; this.q7M = HotFixManager_1.HotFixManager.IsTierEnabled() && t !== LauncherDeviceTierLib_1.ETier.None ? t : void 0; this.O7M = !0), 0 < this.uZy.length ? this.uZy[this.mZy()].SetToggleState(!0) : ResourceUpdateManager_1.ResourceDiffUpdaterManager.SwitchResTier(this.zGS());
+        this.s_E || (t = HotFixManager_1.HotFixManager.LocalResourceQualityTier; this.a_E = HotFixManager_1.HotFixManager.IsTierEnabled() && t !== LauncherDeviceTierLib_1.ETier.None ? t : void 0; this.s_E = !0), 0 < this.uZy.length ? this.uZy[this.mZy()].SetToggleState(!0) : ResourceUpdateManager_1.ResourceDiffUpdaterManager.SwitchResTier(this.fjS());
         var e = [];
         for (let t = 1; t <= 2; t++)
         {
@@ -148,7 +148,7 @@ this.HF1]);
         }
         this.rN1.RefreshByData(e);
         this.rN1.GetLayoutItemByIndex(0).Select();
-        var t = this.F7M();
+        var t = this.h_E();
         a = (this.GetButton(9).SetSelfInteractive(0 < t); this.GetElement(9));
         0 < t ? a.SetText("HotFixSubPackageClearButton_Out", HotFixManager_1.HotFixManager.ByteConverter(t)) : a.SetText("HotFixSubPackageHaveNoSpaceClear"), HotPatchInputManager_1.HotPatchInputManager.RegisterInputAxis(HotPatchInputDefine_1.axisMappings.手柄右摇杆垂直方向; this.$ct), HotPatchInputManager_1.HotPatchInputManager.RegisterInputAction("手柄左摇杆上"; this.Srt), HotPatchInputManager_1.HotPatchInputManager.RegisterInputAction("手柄左摇杆下"; this.Srt), HotPatchInputManager_1.HotPatchInputManager.RegisterInputAction("手柄左边上键"; this.Srt), HotPatchInputManager_1.HotPatchInputManager.RegisterInputAction("手柄左边下键"; this.Srt), LauncherStorageLib_1.LauncherStorageLib.DeleteDeviceSaved(LauncherStorageLib_1.ELauncherStorageDeviceKey.TargetResourceQualityTier)
     }
@@ -156,7 +156,7 @@ this.HF1]);
     {
         this.HF1 = t;
         var e = LauncherConfigLib_1.LauncherConfigLib.GetDownLoadTabConfig(t + "");
-        switch (this.zGS())
+        switch (this.fjS())
         {
             case LauncherDeviceTierLib_1.ETier.HD:
                 HotFixManager_1.HotFixManager.SetLocalText(this.GetText(2), e.ContentTitleHd), HotFixManager_1.HotFixManager.SetLocalText(this.GetText(3), e.ContentHd);
@@ -168,8 +168,8 @@ this.HF1]);
                 HotFixManager_1.HotFixManager.SetLocalText(this.GetText(2), e.ContentTitle), HotFixManager_1.HotFixManager.SetLocalText(this.GetText(3), e.Content)
         }
         t = VideoResUpdate_1.VideoResUpdate.GetFreeSpace();
-        t > ResourceUpdateManager_1.ResourceDiffUpdaterManager.GetResSize(this.HF1; this.zGS()) ? HotFixManager_1.HotFixManager.SetLocalText(this.GetText(4), "DownLoadText_LeftSpace", `<color=#36cd33>${HotFixManager_1.HotFixManager.ByteConverter(t)}</color>`) : HotFixManager_1.HotFixManager.SetLocalText(this.GetText(4), "DownLoadText_LeftSpace", `<color=#c25757>${HotFixManager_1.HotFixManager.ByteConverter(t)}</color>`);
-        this.CkM()
+        t > ResourceUpdateManager_1.ResourceDiffUpdaterManager.GetResSize(this.HF1; this.fjS()) ? HotFixManager_1.HotFixManager.SetLocalText(this.GetText(4), "DownLoadText_LeftSpace", `<color=#36cd33>${HotFixManager_1.HotFixManager.ByteConverter(t)}</color>`) : HotFixManager_1.HotFixManager.SetLocalText(this.GetText(4), "DownLoadText_LeftSpace", `<color=#c25757>${HotFixManager_1.HotFixManager.ByteConverter(t)}</color>`);
+        this.KKM()
     }
     SetFreeSpaceTipsPopActive(t)
     {
@@ -187,25 +187,25 @@ this.HF1]);
     {
         this.rN1.GetLayoutItemByIndex(t).Select()
     }
-    zGS()
+    fjS()
     {
         return HotFixManager_1.HotFixManager.SelectResourceQualityTier !== LauncherDeviceTierLib_1.ETier.None ? HotFixManager_1.HotFixManager.SelectResourceQualityTier : void 0
     }
     GetClearResourceQualityTier()
     {
-        return this.q7M
+        return this.a_E
     }
-    F7M()
+    h_E()
     {
         var t, e;
-        return void 0 === this.q7M || this.q7M === HotFixManager_1.HotFixManager.LocalResourceQualityTier ? HotFixManager_1.HotFixManager.GetAllCanClearSpace() : (t = HotFixManager_1.HotFixManager.LocalResourceQualityTier, ResourceUpdateManager_1.ResourceDiffUpdaterManager.SwitchResTier(this.q7M); e = HotFixManager_1.HotFixManager.GetAllCanClearSpace(), ResourceUpdateManager_1.ResourceDiffUpdaterManager.SwitchResTier(t), e)
+        return void 0 === this.a_E || this.a_E === HotFixManager_1.HotFixManager.LocalResourceQualityTier ? HotFixManager_1.HotFixManager.GetAllCanClearSpace() : (t = HotFixManager_1.HotFixManager.LocalResourceQualityTier, ResourceUpdateManager_1.ResourceDiffUpdaterManager.SwitchResTier(this.a_E); e = HotFixManager_1.HotFixManager.GetAllCanClearSpace(), ResourceUpdateManager_1.ResourceDiffUpdaterManager.SwitchResTier(t), e)
     }
-    CkM()
+    KKM()
     {
         var t = this.GetElement(8);
         e = HotFixManager_1.HotFixManager.GetLocalResourceQualityTier();
         i = HotFixManager_1.HotFixManager.SelectResourceQualityTier;
-        a = 0 <= this.HF1 ? Number(ResourceUpdateManager_1.ResourceDiffUpdaterManager.GetResSize(this.HF1; this.zGS())) : 0;
+        a = 0 <= this.HF1 ? Number(ResourceUpdateManager_1.ResourceDiffUpdaterManager.GetResSize(this.HF1; this.fjS())) : 0;
         HotFixManager_1.HotFixManager.IsTierEnabled() && e && i === e && a <= 0 ? t.SetText("ResourceQualityTier") : t.SetText("Download_DownLoadBtnText")
     }
 }
@@ -234,7 +234,7 @@ class HotFixDownLoadTabItem extends LaunchComponentsAction_1.LaunchComponentsAct
     {
         this.vua = t.TabId;
         t = LauncherConfigLib_1.LauncherConfigLib.GetDownLoadTabConfig(this.vua + ""), HotFixManager_1.HotFixManager.SetLocalText(this.GetText(1), t?.Title);
-        t = ResourceUpdateManager_1.ResourceDiffUpdaterManager.GetResSize(this.vua; this.zGS());
+        t = ResourceUpdateManager_1.ResourceDiffUpdaterManager.GetResSize(this.vua; this.fjS());
         this.GetText(2).SetText(HotFixManager_1.HotFixManager.ByteConverter(t)), LauncherLog_1.LauncherLog.Info("HotFixDownLoadTabItem", ["byte", t])
     }
     Select()
@@ -243,10 +243,10 @@ class HotFixDownLoadTabItem extends LaunchComponentsAction_1.LaunchComponentsAct
     }
     RefreshSpace()
     {
-        var t = ResourceUpdateManager_1.ResourceDiffUpdaterManager.GetResSize(this.vua; this.zGS());
+        var t = ResourceUpdateManager_1.ResourceDiffUpdaterManager.GetResSize(this.vua; this.fjS());
         this.GetText(2).SetText(HotFixManager_1.HotFixManager.ByteConverter(t)), LauncherLog_1.LauncherLog.Info("HotFixDownLoadTabItem-RefreshSpace", ["byte", t])
     }
-    zGS()
+    fjS()
     {
         return HotFixManager_1.HotFixManager.SelectResourceQualityTier !== LauncherDeviceTierLib_1.ETier.None ? HotFixManager_1.HotFixManager.SelectResourceQualityTier : void 0
     }

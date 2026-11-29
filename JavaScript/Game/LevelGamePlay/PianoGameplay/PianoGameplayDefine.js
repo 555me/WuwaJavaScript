@@ -16,28 +16,28 @@ class PianoQteBtnItem
 {
     constructor(e, t, s)
     {
-        this.IcS = "";
-        this.TcS = void 0;
+        this.SfS = "";
+        this.MfS = void 0;
         this.Jgi = !1;
         this.bPe = void 0;
         this.yct = e =>
         {
             "Success" !== e && "Fail" !== e || this.UiItem.SetUIActive(this.Jgi)
         };
-        this.IcS = e;
-        this.TcS = t;
+        this.SfS = e;
+        this.MfS = t;
         this.Jgi = s;
-        this.TcS && this.TcS.SetUIActive(s);
-        this.bPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.TcS);
+        this.MfS && this.MfS.SetUIActive(s);
+        this.bPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.MfS);
         this.bPe.BindSequenceCloseEvent(this.yct)
     }
     get KeyName()
     {
-        return this.IcS
+        return this.SfS
     }
     get UiItem()
     {
-        return this.TcS
+        return this.MfS
     }
     get Visibility()
     {
@@ -47,7 +47,7 @@ class PianoQteBtnItem
     {
         this.bPe?.Clear();
         this.bPe = void 0;
-        this.TcS = void 0
+        this.MfS = void 0
     }
     SetVisibility(e; t = void 0)
     {

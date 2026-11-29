@@ -20,6 +20,7 @@ NpcElementalDetectableComponent_1 = require("../../LevelGamePlay/ElementalCasket
 SceneItemElementalDetectableComponent_1 = require("../../LevelGamePlay/ElementalCasket/ElementalField/Component/SceneItemElementalDetectableComponent");
 SceneItemElementalFieldComponent_1 = require("../../LevelGamePlay/ElementalCasket/ElementalField/Component/SceneItemElementalFieldComponent");
 PlayerElementalCasketComponent_1 = require("../../LevelGamePlay/ElementalCasket/PlayerElementalCasketComponent");
+PathEffectComponent_1 = require("../../LevelGamePlay/PathEffect/PathEffectComponent");
 ProjectorComponent_1 = require("../../LevelGamePlay/ProjectorPuzzle/ProjectorComponent");
 RbBlockComponent_1 = require("../../LevelGamePlay/RollBlock/RbBlockComponent");
 RbFloorComponent_1 = require("../../LevelGamePlay/RollBlock/RbFloorComponent");
@@ -62,6 +63,7 @@ PawnSensoryInfoComponent_1 = require("../Pawn/Component/PawnSensoryInfoComponent
 OptimizationStrategyComponent_1 = require("../Pawn/OptimizationStrategy/OptimizationStrategyComponent");
 PlayerAttributeComponent_1 = require("../Player/Component/PlayerAttributeComponent");
 PlayerBuffComponent_1 = require("../Player/Component/PlayerBuffComponent");
+PlayerConditionalPerceptionComponent_1 = require("../Player/Component/PlayerConditionalPerceptionComponent");
 PlayerFlashLightComponent_1 = require("../Player/Component/PlayerFlashLightComponent");
 PlayerGameplayCueComponent_1 = require("../Player/Component/PlayerGameplayCueComponent");
 PlayerLifeCycleComponent_1 = require("../Player/Component/PlayerLifeCycleComponent");
@@ -250,6 +252,7 @@ CharacterCombatMessageComponent_1 = require("./Common/Component/CharacterCombatM
 CharacterConfigComponent_1 = require("./Common/Component/CharacterConfigComponent");
 CharacterCrowdAiComponent_1 = require("./Common/Component/CharacterCrowdAiComponent");
 CharacterCustomValueComponent_1 = require("./Common/Component/CharacterCustomValueComponent");
+CharacterDivingComponent_1 = require("./Common/Component/CharacterDivingComponent");
 CharacterFightStateComponent_1 = require("./Common/Component/CharacterFightStateComponent");
 CharacterFollowComponent_1 = require("./Common/Component/CharacterFollowComponent");
 CharacterFootEffectComponent_1 = require("./Common/Component/CharacterFootEffectComponent");
@@ -257,8 +260,10 @@ CharacterGaitComponent_1 = require("./Common/Component/CharacterGaitComponent");
 CharacterGlideComponent_1 = require("./Common/Component/CharacterGlideComponent");
 CharacterHitComponent_1 = require("./Common/Component/CharacterHitComponent");
 CharacterHoldingHandsComponent_1 = require("./Common/Component/CharacterHoldingHandsComponent");
+CharacterHoverComponent_1 = require("./Common/Component/CharacterHoverComponent");
 CharacterInputComponent_1 = require("./Common/Component/CharacterInputComponent");
 CharacterInteractivePerformComponent_1 = require("./Common/Component/CharacterInteractivePerformComponent");
+CharacterJetFlightComponent_1 = require("./Common/Component/CharacterJetFlightComponent");
 CharacterLevelShootComponent_1 = require("./Common/Component/CharacterLevelShootComponent");
 CharacterLinkedAnimInstComponent_1 = require("./Common/Component/CharacterLinkedAnimInstComponent");
 CharacterLogicStateSyncComponent_1 = require("./Common/Component/CharacterLogicStateSyncComponent");
@@ -288,6 +293,7 @@ CharacterTrailEffectComponent_1 = require("./Common/Component/CharacterTrailEffe
 CharacterWalkOnAirComponent_1 = require("./Common/Component/CharacterWalkOnAirComponent");
 CharacterWalkOnWaterComponent_1 = require("./Common/Component/CharacterWalkOnWaterComponent");
 CharacterWeaponComponent_1 = require("./Common/Component/CharacterWeaponComponent");
+CombatValComponent_1 = require("./Common/Component/CombatValComponent");
 CreatureDataComponent_1 = require("./Common/Component/CreatureDataComponent");
 DangoPerformComponent_1 = require("./Common/Component/DangoPerformComponent");
 ActorDebugMovementComponent_1 = require("./Common/Component/Debug/ActorDebugMovementComponent");
@@ -368,6 +374,7 @@ RoleSceneInteractComponent_1 = require("./Role/Component/RoleSceneInteractCompon
 RoleStrengthComponent_1 = require("./Role/Component/RoleStrengthComponent");
 RoleTagComponent_1 = require("./Role/Component/RoleTagComponent");
 RoleTeamComponent_1 = require("./Role/Component/RoleTeamComponent");
+MechaPerformComponent_1 = require("./Role/Mecha/Component/MechaPerformComponent");
 SimpleNpcActorComponent_1 = require("./SimpleNpc/Component/SimpleNpcActorComponent");
 SimpleNpcAnimationComponent_1 = require("./SimpleNpc/Component/SimpleNpcAnimationComponent");
 ROLE_PRIORITY = 7;
@@ -385,7 +392,7 @@ class WorldEntityHelper
         return this.InitRoleSubTypeBuildFuncMap();
         this.Nor();
         this.Oor();
-        this.jbS();
+        this.uOS();
         this.xIc();
         this.kor();
         this.u11();
@@ -393,13 +400,14 @@ class WorldEntityHelper
     }
     static InitRoleSubTypeBuildFuncMap()
     {
-        return this.ZGM.set(8, (e, n) => this.GetFlowerExtendComponentRecord(e, n)), !0
+        return this.b9S.set(7, (e, n) => this.GetMechaExtendComponentRecord(e, n));
+        this.b9S.set(8, (e, n) => this.GetFlowerExtendComponentRecord(e, n)), !0
     }
     static Clear()
     {
         return this.ComponentPriority.clear();
         this.For.clear();
-        this.$bS.clear();
+        this.cOS.clear();
         this.DIc.clear();
         this.d11.clear(), !0
     }
@@ -413,16 +421,15 @@ class WorldEntityHelper
             case Protocol_1.Aki.Protocol.kks.Proto_Monster:
                 if (e.Priority = MONSTER_PRIORITY; this.GetMonsterComponentRecord(e)) break;
                 return;
-            case Protocol_1.Aki.Protocol.kks.zAS:
+            case Protocol_1.Aki.Protocol.kks.X4S:
                 e.Priority = ROLE_PRIORITY;
                 var r = n.oys || 0;
                 m = e.ComponentDataMap.get("oI_")?.oI_?.fI_ ?? !1;
-                if (e.ComponentDataMap.get("oI_")?.oI_?.fI_)
+                if (m)
                 {
-                    if (this.GetAutoRoleComponentRecord(e)) break;
-                    return
+                    if (!this.GetAutoRoleComponentRecord(e)) return
                 }
-                if (!this.GetRoleComponentRecord(e)) return;
+                else if (!this.GetRoleComponentRecord(e)) return;
                 if (this.GetExtendRoleComponentRecord(e, r, m)) break;
                 return;
             case Protocol_1.Aki.Protocol.kks.Proto_Vision:
@@ -440,10 +447,10 @@ class WorldEntityHelper
             case Protocol_1.Aki.Protocol.kks.Proto_SceneEntity:
                 if (e.Priority = GLOBAL_PRIORITY; this.GetSceneEntityComponentRecord(e)) break;
                 return;
-            case Protocol_1.Aki.Protocol.kks.sDS:
+            case Protocol_1.Aki.Protocol.kks.oVS:
                 e.Priority = NPC_PRIORITY;
                 r = n.oys || 0;
-                if (this.WbS(e))
+                if (this.dOS(e))
                 {
                     if (!this.GetNpcComponentRecord(e)) return;
                     o = e.ComponentsKey
@@ -495,7 +502,7 @@ class WorldEntityHelper
         if (exports.USE_ENTITY_POOL)
         {
             var n = e.Entity.GetComponent(0);
-            if (n.IsNpc() && !this.KbS(e)) switch (n.GetSubEntityType())
+            if (n.IsNpc() && !this.mOS(e)) switch (n.GetSubEntityType())
             {
                 case 1:
                     this.Hor = n.GetComponentKey();
@@ -659,6 +666,7 @@ class WorldEntityHelper
         if (!e.AddComponent(CharacterDamageComponent_1.CharacterDamageComponent)) return !1;
         if (!e.AddComponent(RoleFrozenComponent_1.RoleFrozenComponent)) return !1;
         if (!e.AddComponent(CharacterShieldComponent_1.CharacterShieldComponent)) return !1;
+        if (!e.AddComponent(CombatValComponent_1.CombatValComponent)) return !1;
         if (!e.AddComponent(RoleTagComponent_1.RoleTagComponent)) return !1;
         if (!e.AddComponent(RoleElementComponent_1.RoleElementComponent)) return !1;
         if (!e.AddComponent(RoleInheritComponent_1.RoleInheritComponent)) return !1;
@@ -700,6 +708,7 @@ class WorldEntityHelper
         if (!e.AddComponent(RoleBreakWeaknessComponent_1.RoleBreakWeaknessComponent)) return !1;
         if (!e.AddComponent(CharacterTimeScaleComponent_1.CharacterTimeScaleComponent)) return !1;
         if (!e.AddComponent(CharacterSwimComponent_1.CharacterSwimComponent)) return !1;
+        if (!e.AddComponent(CharacterDivingComponent_1.CharacterDivingComponent)) return !1;
         if (!e.AddComponent(CharacterFloatingComponent_1.CharacterFloatingComponent)) return !1;
         if (!e.AddComponent(CharacterWalkOnWaterComponent_1.CharacterWalkOnWaterComponent)) return !1;
         if (!e.AddComponent(CharacterWalkOnAirComponent_1.CharacterWalkOnAirComponent)) return !1;
@@ -736,9 +745,13 @@ class WorldEntityHelper
     }
     static GetExtendRoleComponentRecord(e, n, o)
     {
-        for (var [t, r] of this.ZGM)
+        for (var [t, r] of this.b9S)
             if (0 != (n & 1 << t) && !r(e, o)) return !1;
         return !0
+    }
+    static GetMechaExtendComponentRecord(e, n)
+    {
+        return !!(e.AddComponent(MechaPerformComponent_1.MechaPerformComponent) && e.AddComponent(CharacterHoverComponent_1.CharacterHoverComponent) && e.AddComponent(CharacterJetFlightComponent_1.CharacterJetFlightComponent) && e.AddComponent(CharacterConfigComponent_1.CharacterConfigComponent))
     }
     static GetFlowerExtendComponentRecord(e, n)
     {
@@ -757,9 +770,9 @@ class WorldEntityHelper
         if (!e.AddComponent(CharacterGameplayCueComponent_1.CharacterGameplayCueComponent)) return !1;
         if (Info_1.Info.IsBuildDevelopmentOrDebug)
         {
+            if (!e.AddComponent(ActorDebugMovementComponent_1.ActorDebugMovementComponent)) return !1;
             if (!e.AddComponent(CharacterGasDebugComponent_1.CharacterGasDebugComponent)) return !1;
-            if (!e.AddComponent(CharacterStatisticsComponent_1.CharacterStatisticsComponent)) return !1;
-            if (!e.AddComponent(ActorDebugMovementComponent_1.ActorDebugMovementComponent)) return !1
+            if (!e.AddComponent(CharacterStatisticsComponent_1.CharacterStatisticsComponent)) return !1
         }
         if (!e.AddComponent(CharacterUnifiedStateComponent_1.CharacterUnifiedStateComponent)) return !1;
         if (!e.AddComponent(CharacterFightStateComponent_1.CharacterFightStateComponent)) return !1;
@@ -790,6 +803,7 @@ class WorldEntityHelper
         if (!e.AddComponent(CharacterHitComponent_1.CharacterHitComponent)) return !1;
         if (!e.AddComponent(CharacterTimeScaleComponent_1.CharacterTimeScaleComponent)) return !1;
         if (!e.AddComponent(CharacterSwimComponent_1.CharacterSwimComponent)) return !1;
+        if (!e.AddComponent(CharacterDivingComponent_1.CharacterDivingComponent)) return !1;
         if (!e.AddComponent(UeSkeletalTickManageComponent_1.UeSkeletalTickManageComponent)) return !1;
         if (!e.AddComponent(UeMovementTickManageComponent_1.UeMovementTickManageComponent)) return !1;
         if (!e.AddComponent(UeActorTickManageComponent_1.UeActorTickManageComponent)) return !1;
@@ -806,7 +820,7 @@ class WorldEntityHelper
     }
     static GetPlayerComponentRecord(e)
     {
-        return !!(e.AddComponent(CreatureDataComponent_1.CreatureDataComponent) && e.AddComponent(PlayerLifeCycleComponent_1.PlayerLifeCycleComponent) && e.AddComponent(PlayerAttributeComponent_1.PlayerAttributeComponent) && e.AddComponent(SquadPropComponent_1.SquadPropComponent) && e.AddComponent(PlayerTagComponent_1.PlayerTagComponent) && e.AddComponent(PlayerBuffComponent_1.PlayerBuffComponent) && e.AddComponent(PlayerFollowableComponent_1.PlayerFollowableComponent) && e.AddComponent(BaseSkillCdComponent_1.BaseSkillCdComponent) && e.AddComponent(PlayerGameplayCueComponent_1.PlayerGameplayCueComponent) && e.AddComponent(PlayerFlashLightComponent_1.PlayerFlashLightComponent) && e.AddDebugComponent(CharacterGasDebugComponent_1.CharacterGasDebugComponent) && e.AddComponent(EntityCapabilityHostComponent_1.EntityCapabilityHostComponent) && e.AddComponent(PlayerElementalCasketComponent_1.PlayerElementalCasketComponent) && e.AddComponent(PlayerSceneInteractComponent_1.PlayerSceneInteractComponent))
+        return !!(e.AddComponent(CreatureDataComponent_1.CreatureDataComponent) && e.AddComponent(PlayerLifeCycleComponent_1.PlayerLifeCycleComponent) && e.AddComponent(PlayerAttributeComponent_1.PlayerAttributeComponent) && e.AddComponent(SquadPropComponent_1.SquadPropComponent) && e.AddComponent(PlayerTagComponent_1.PlayerTagComponent) && e.AddComponent(PlayerBuffComponent_1.PlayerBuffComponent) && e.AddComponent(PlayerFollowableComponent_1.PlayerFollowableComponent) && e.AddComponent(BaseSkillCdComponent_1.BaseSkillCdComponent) && e.AddComponent(PlayerGameplayCueComponent_1.PlayerGameplayCueComponent) && e.AddComponent(PlayerFlashLightComponent_1.PlayerFlashLightComponent) && e.AddDebugComponent(CharacterGasDebugComponent_1.CharacterGasDebugComponent) && e.AddComponent(EntityCapabilityHostComponent_1.EntityCapabilityHostComponent) && e.AddComponent(PlayerElementalCasketComponent_1.PlayerElementalCasketComponent) && e.AddComponent(PlayerSceneInteractComponent_1.PlayerSceneInteractComponent) && e.AddComponent(PlayerConditionalPerceptionComponent_1.PlayerConditionalPerceptionComponent) && e.AddComponent(PathEffectComponent_1.PathEffectComponent))
     }
     static GetVisionComponentRecord(e)
     {
@@ -1004,7 +1018,7 @@ class WorldEntityHelper
                             if (!e.HasComponent(r) && !e.AddComponent(r)) return !1;
                         o = (0, IComponent_1.getComponent)(n, "ModelComponent");
                         if (o?.CollisionChannelConfig?.OverrideCollisionChannel?.CollisionChannelPreset === IComponent_1.ECollisionChannelPreset.CanBePassedThrough && !e.AddComponent(NpcPawnPassThroughComponent_1.NpcPawnPassThroughComponent)) return !1;
-                        if (!this.UIc(e; this.$bS)) return !1;
+                        if (!this.UIc(e; this.cOS)) return !1;
                         if (GlobalData_1.GlobalData.IsPlayInEditor)
                         {
                             if (!e.AddComponent(UeComponentTickManageComponent_1.UeComponentTickManageComponent)) return !1;
@@ -1166,21 +1180,21 @@ class WorldEntityHelper
         }
         return !0
     }
-    static WbS(e)
+    static dOS(e)
     {
         var n = e.PbEntityInitData?.ComponentsData;
         if (n)
-            for (const t of this.$bS.keys())
+            for (const t of this.cOS.keys())
             {
                 var o = n[t];
                 if (o && !o.Disabled) return !0
             }
         return !1
     }
-    static KbS(e)
+    static mOS(e)
     {
         var n = e.Entity;
-        for (const o of this.$bS.values())
+        for (const o of this.cOS.values())
             for (const t of o)
                 if (void 0 !== n.GetComponent(t.Id)) return !0;
         return !1
@@ -1215,9 +1229,9 @@ class WorldEntityHelper
         this.For.set(2, [CharacterActorComponent_1.CharacterActorComponent, BaseUnifiedStateComponent_1.BaseUnifiedStateComponent, NpcMoveComponent_1.NpcMoveComponent, BaseGravityComponent_1.BaseGravityComponent, NpcPerformComponent_1.NpcPerformComponent, CharacterAnimationComponent_1.CharacterAnimationComponent, NpcPasserbyComponent_1.NpcPasserbyComponent, UeSkeletalTickManageComponent_1.UeSkeletalTickManageComponent, UeMovementTickManageComponent_1.UeMovementTickManageComponent, UeActorTickManageComponent_1.UeActorTickManageComponent, BaseCrowdAiComponent_1.BaseCrowdAiComponent, CharacterTrailEffectComponent_1.CharacterTrailEffectComponent]);
         this.For.set(4, [CharacterActorComponent_1.CharacterActorComponent, CharacterAnimationComponent_1.CharacterAnimationComponent, UeSkeletalTickManageComponent_1.UeSkeletalTickManageComponent, UeActorTickManageComponent_1.UeActorTickManageComponent, DangoPerformComponent_1.DangoPerformComponent]), Info_1.Info.IsBuildDevelopmentOrDebug && (this.For.get(0)?.push(ActorDebugMovementComponent_1.ActorDebugMovementComponent); this.For.get(3)?.push(ActorDebugMovementComponent_1.ActorDebugMovementComponent); this.For.get(2)?.push(ActorDebugMovementComponent_1.ActorDebugMovementComponent))
     }
-    static jbS()
+    static uOS()
     {
-        this.$bS.set("ElementalEffectComponent", [NpcElementalDetectableComponent_1.NpcElementalDetectableComponent])
+        this.cOS.set("ElementalEffectComponent", [NpcElementalDetectableComponent_1.NpcElementalDetectableComponent])
     }
     static xIc()
     {
@@ -1354,9 +1368,10 @@ WorldEntityHelper.Wor = 0n;
 WorldEntityHelper.jor = 0n;
 WorldEntityHelper.w4l = 0n;
 WorldEntityHelper.Cn1 = 0n;
-WorldEntityHelper.ZGM = new Map;
+WorldEntityHelper.b9S = new Map;
 WorldEntityHelper.For = new Map;
-WorldEntityHelper.ComponentPriority = new Map, WorldEntityHelper.$bS = new Map;
+WorldEntityHelper.ComponentPriority = new Map;
+WorldEntityHelper.cOS = new Map;
 WorldEntityHelper.BIc = new Map;
 WorldEntityHelper.DIc = new Map;
 WorldEntityHelper.d11 = new Map;

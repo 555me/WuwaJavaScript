@@ -19,7 +19,7 @@ class LevelConditionHasBuff extends LevelGeneralBase_1.LevelConditionBase
         a = t.CheckGetComponent(193);
         if (!a) return !1;
         let s = 0 < a.GetBuffTotalStackById(l);
-        a = t.CheckGetComponent(212);
+        a = t.CheckGetComponent(214);
         return a && (s ||= 0 < (a.GetFormationBuffComp()?.GetBuffTotalStackById(l) ?? 0)), "Eq" === e.Compare ? s : !s
     }
 }

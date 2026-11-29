@@ -89,7 +89,7 @@ let BaseUnifiedStateComponent = BaseUnifiedStateComponent_1 = class BaseUnifiedS
     OnStart()
     {
         return this.ActorComponent = this.Entity.GetComponent(1);
-        this.TagComponent = this.Entity.GetComponent(227);
+        this.TagComponent = this.Entity.GetComponent(229);
         this.IsInGameInternal = !1;
         this.InitCharState(), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharMovementModeChanged; this.Xrn), !0
     }

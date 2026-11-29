@@ -15,29 +15,29 @@ class MatchThreeTrailEffectView extends UiPanelBase_1.UiPanelBase
     {
         super(...arguments);
         this.Jna = void 0;
-        this.O1M = void 0;
-        this.klM = void 0;
-        this.q1M = void 0;
+        this.NEM = void 0;
+        this.qMM = void 0;
+        this.VEM = void 0;
         this.wBf = void 0;
         this.PBf = void 0;
-        this.F1M = 0;
-        this.N1M = 0;
-        this.V1M = 0;
-        this.H1M = 0;
-        this.j1M = 0;
-        this.$1M = 0;
-        this.SaM = 0;
-        this.MaM = 0;
-        this.ZlM = t => this.RootItem?.SetAnchorOffset(t);
-        this.W1M = t =>
+        this.HEM = 0;
+        this.jEM = 0;
+        this.$EM = 0;
+        this.WEM = 0;
+        this.KEM = 0;
+        this.QEM = 0;
+        this.IyM = 0;
+        this.TyM = 0;
+        this.iEM = t => this.RootItem?.SetAnchorOffset(t);
+        this.XEM = t =>
         {
-            this.K1M(this.F1M + (this.V1M - this.F1M) * this.wBf.GetFloatValue(t); this.N1M + (this.H1M - this.N1M) * this.PBf.GetFloatValue(t))
+            this.YEM(this.HEM + (this.$EM - this.HEM) * this.wBf.GetFloatValue(t); this.jEM + (this.WEM - this.jEM) * this.PBf.GetFloatValue(t))
         };
         this.Eji = () =>
         {
             this.Jna = void 0;
-            var t = this.O1M;
-            this.O1M = void 0, t?.()
+            var t = this.NEM;
+            this.NEM = void 0, t?.()
         }
     }
     SetCurves(t, i)
@@ -47,62 +47,62 @@ class MatchThreeTrailEffectView extends UiPanelBase_1.UiPanelBase
     }
     BindBoard(t, i, s, e)
     {
-        this.j1M = t;
-        this.$1M = i;
-        this.SaM = s;
-        this.MaM = e
+        this.KEM = t;
+        this.QEM = i;
+        this.IyM = s;
+        this.TyM = e
     }
     ResetForReuse(t)
     {
-        this.o1M();
-        this.Q1M(this.j1M + t.Col * this.SaM; this.$1M - t.Row * this.MaM);
+        this.aEM();
+        this.zEM(this.KEM + t.Col * this.IyM; this.QEM - t.Row * this.TyM);
         this.RootItem?.SetUIActive(!0)
     }
     ResetForReuseAt(t)
     {
-        this.o1M();
+        this.aEM();
         t = t.GetLGUISpaceCenterAbsolutePosition();
-        this.Q1M(t.X, t.Y);
+        this.zEM(t.X, t.Y);
         this.RootItem?.SetUIActive(!0)
     }
     RecycleToPool()
     {
-        this.o1M();
+        this.aEM();
         this.RootItem?.SetUIActive(!1)
     }
     async FlyToAsync(t; i = 0)
     {
         var s;
-        return t instanceof UE.UIItem ? (s = t.GetLGUISpaceCenterAbsolutePosition(); this.X1M(s.X, s.Y)) : this.X1M(this.j1M + t.Col * this.SaM; this.$1M - t.Row * this.MaM, i)
+        return t instanceof UE.UIItem ? (s = t.GetLGUISpaceCenterAbsolutePosition(); this.JEM(s.X, s.Y)) : this.JEM(this.KEM + t.Col * this.IyM; this.QEM - t.Row * this.TyM, i)
     }
-    async X1M(t, i; s = 0)
+    async JEM(t, i; s = 0)
     {
-        return this.o1M();
-        this.RootItem ? ([t, i] = this.Y1M(t, i); this.z1M(this.RootItem.GetAnchorOffsetX(); this.RootItem.GetAnchorOffsetY(), t, i, s)) : Promise.resolve()
+        return this.aEM();
+        this.RootItem ? ([t, i] = this.ZEM(t, i); this.eIM(this.RootItem.GetAnchorOffsetX(); this.RootItem.GetAnchorOffsetY(), t, i, s)) : Promise.resolve()
     }
-    async z1M(t, i, s, e, h)
+    async eIM(t, i, s, e, h)
     {
-        h = MatchThreeTrailEffectView.J1M(t, i, s, e) + h;
-        return !(h <= 0) && (this.Jna = this.wBf && this.PBf ? this.Z1M(t, i, s, e, h) : this.e_M(t, i, s, e, h); this.Jna) ? (t = new Promise(t => this.O1M = t); this.Jna.OnCompleteCallBack.Bind(this.Eji), t) : (this.K1M(s, e), Promise.resolve())
+        h = MatchThreeTrailEffectView.tIM(t, i, s, e) + h;
+        return !(h <= 0) && (this.Jna = this.wBf && this.PBf ? this.iIM(t, i, s, e, h) : this.rIM(t, i, s, e, h); this.Jna) ? (t = new Promise(t => this.NEM = t); this.Jna.OnCompleteCallBack.Bind(this.Eji), t) : (this.YEM(s, e), Promise.resolve())
     }
-    e_M(t, i, s, e, h)
+    rIM(t, i, s, e, h)
     {
-        return this.klM ??= (0, puerts_1.toManualReleaseDelegate)(this.ZlM), UE.LTweenBPLibrary.Vector2To(GlobalData_1.GlobalData.World; this.klM, new UE.Vector2D(t, i), new UE.Vector2D(s, e), h / 1e3, 0, 1)
+        return this.qMM ??= (0, puerts_1.toManualReleaseDelegate)(this.iEM), UE.LTweenBPLibrary.Vector2To(GlobalData_1.GlobalData.World; this.qMM, new UE.Vector2D(t, i), new UE.Vector2D(s, e), h / 1e3, 0, 1)
     }
-    Z1M(t, i, s, e, h)
+    iIM(t, i, s, e, h)
     {
-        return this.F1M = t;
-        this.N1M = i;
-        this.V1M = s;
-        this.H1M = e;
-        this.q1M ??= (0, puerts_1.toManualReleaseDelegate)(this.W1M), UE.LTweenBPLibrary.FloatTo(GlobalData_1.GlobalData.World; this.q1M, 0, 1, h / 1e3, 0, 0)
+        return this.HEM = t;
+        this.jEM = i;
+        this.$EM = s;
+        this.WEM = e;
+        this.VEM ??= (0, puerts_1.toManualReleaseDelegate)(this.XEM), UE.LTweenBPLibrary.FloatTo(GlobalData_1.GlobalData.World; this.VEM, 0, 1, h / 1e3, 0, 0)
     }
-    Q1M(t, i)
+    zEM(t, i)
     {
-        var [t, i] = this.Y1M(t, i);
-        this.K1M(t, i)
+        var [t, i] = this.ZEM(t, i);
+        this.YEM(t, i)
     }
-    Y1M(t, i)
+    ZEM(t, i)
     {
         var s = this.RootItem;
         e = s.RelativeLocation;
@@ -110,28 +110,28 @@ class MatchThreeTrailEffectView extends UiPanelBase_1.UiPanelBase
         r = s.GetPivot();
         return [t - (.5 - r.X) * s.GetWidth() - (h?.X ?? 0) - (e.X - s.GetAnchorOffsetX()), i - (.5 - r.Y) * s.GetHeight() - (h?.Y ?? 0) - (e.Y - s.GetAnchorOffsetY())]
     }
-    K1M(t, i)
+    YEM(t, i)
     {
         this.RootItem?.SetAnchorOffset(new UE.Vector2D(t, i))
     }
-    static J1M(t, i, s, e)
+    static tIM(t, i, s, e)
     {
         return Math.trunc((Math.abs(s - t) + Math.abs(e - i)) / MatchThreeGameplayDefine_1.TRAIL_SPEED_PX_PER_SEC * 1e3)
     }
-    o1M()
+    aEM()
     {
         this.Jna?.IsValid() && this.Jna.Kill();
         this.Jna = void 0;
-        var t = this.O1M;
-        this.O1M = void 0, t?.()
+        var t = this.NEM;
+        this.NEM = void 0, t?.()
     }
     OnBeforeDestroy()
     {
-        this.o1M();
-        this.klM && (0, puerts_1.releaseManualReleaseDelegate)(this.ZlM);
-        this.q1M && (0, puerts_1.releaseManualReleaseDelegate)(this.W1M);
-        this.klM = void 0;
-        this.q1M = void 0
+        this.aEM();
+        this.qMM && (0, puerts_1.releaseManualReleaseDelegate)(this.iEM);
+        this.VEM && (0, puerts_1.releaseManualReleaseDelegate)(this.XEM);
+        this.qMM = void 0;
+        this.VEM = void 0
     }
 }
 exports.MatchThreeTrailEffectView = MatchThreeTrailEffectView;

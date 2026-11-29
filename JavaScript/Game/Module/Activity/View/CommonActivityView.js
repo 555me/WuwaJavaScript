@@ -450,7 +450,7 @@ this.i5e.GetItemByIndex(i[i.length - 1])]
     {
         this.t5e = t.GetHelpId();
         this.lqe.SetHelpBtnActive(0 !== this.t5e);
-        this.bel.SetActive(t.LocalConfig.ShowPermanentTips);
+        this.bel.SetActive(t.LocalConfig.ShowPermanentTips), Macro_1.NOT_SHIPPING_ENVIRONMENT && this.W6l(t.Id);
         t = t.LocalConfig.HideTabSidebar;
         this.GetScrollViewWithScrollbar(1).RootUIComp?.SetUIActive(!t);
         this.uup = t;

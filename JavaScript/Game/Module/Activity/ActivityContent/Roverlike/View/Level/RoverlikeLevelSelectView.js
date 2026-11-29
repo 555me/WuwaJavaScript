@@ -45,7 +45,7 @@ class RoverlikeLevelSelectView extends UiViewBase_1.UiViewBase
         {
             this.uFv()
         };
-        this.KtS = () =>
+        this._nS = () =>
         {
             this.uFv()
         };
@@ -118,7 +118,7 @@ this.cDy.CreateThenShowByActorAsync(this.GetItem(15).GetOwner())]);
     }
     OnAddEventListener()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoverlikeEquippedLootChange; this.dDy), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoverlikeLootInfoUpdate; this.KtS), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoverlikeLevelInfoUpdate; this.EPd)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoverlikeEquippedLootChange; this.dDy), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoverlikeLootInfoUpdate; this._nS), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoverlikeLevelInfoUpdate; this.EPd)
     }
     OnStart()
     {
@@ -142,7 +142,7 @@ this.cDy.CreateThenShowByActorAsync(this.GetItem(15).GetOwner())]);
     }
     OnRemoveEventListener()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoverlikeEquippedLootChange; this.dDy), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoverlikeLootInfoUpdate; this.KtS), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoverlikeLevelInfoUpdate; this.EPd)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoverlikeEquippedLootChange; this.dDy), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoverlikeLootInfoUpdate; this._nS), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoverlikeLevelInfoUpdate; this.EPd)
     }
     OnBeforeDestroy()
     {

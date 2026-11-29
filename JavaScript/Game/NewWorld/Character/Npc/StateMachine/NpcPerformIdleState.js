@@ -85,7 +85,7 @@ class NpcPerformIdleState extends NpcPerformBaseState_1.NpcPerformBaseState
             this.Xer = void 0;
             this.etr = !1;
             this.utr();
-            this.Owner.Entity ? this.Owner.Entity.GetComponent(209).AnyIdleLoopMontagePlaying = !1 : Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 27, "[NpcPerformIdleState.OnIdleMontageEnded] Owner Entity is invalid", ["PbDataID";
+            this.Owner.Entity ? this.Owner.Entity.GetComponent(211).AnyIdleLoopMontagePlaying = !1 : Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 27, "[NpcPerformIdleState.OnIdleMontageEnded] Owner Entity is invalid", ["PbDataID";
 this.ConfigId], ["OwnerId";
 this.Owner?.PbDataId], ["montage", t?.GetName()])
         };
@@ -101,23 +101,23 @@ this.Owner?.PbDataId], ["montage", t?.GetName()])
         {
             var t, i;
             this.vtr();
-            this.Owner.Entity.GetComponent(209)?.PauseAi("StalkAlert");
+            this.Owner.Entity.GetComponent(211)?.PauseAi("StalkAlert");
             this.dtr = !0, Global_1.Global.BaseCharacter && (t = Global_1.Global.BaseCharacter.CharacterActorComponent; i = this.Owner.Entity.GetComponent(3), AiContollerLibrary_1.AiControllerLibrary.TurnToTarget(i, t.ActorLocationProxy, ALERT_TURN_SPEED))
         };
         this.Oer = () =>
         {
             this.vtr();
-            this.Owner.Entity.GetComponent(209)?.ResumeAi("StalkAlert");
+            this.Owner.Entity.GetComponent(211)?.ResumeAi("StalkAlert");
             this.dtr = !1
         };
         this.xei = () =>
         {
-            this.vtr(), (this.Owner.Entity?.GetComponent(209))?.ResumeAi("LeaveLogicRange");
+            this.vtr(), (this.Owner.Entity?.GetComponent(211))?.ResumeAi("LeaveLogicRange");
             this.dtr = !1
         };
         this.Mtr = () =>
         {
-            (this.Owner.Entity?.GetComponent(209))?.PauseAi("LeaveLogicRange");
+            (this.Owner.Entity?.GetComponent(211))?.PauseAi("LeaveLogicRange");
             this.dtr = !0
         };
         this.QU0 = () =>
@@ -167,11 +167,11 @@ this.Owner?.PbDataId], ["montage", t?.GetName()])
     {
         this.Etr();
         this.Ore();
-        this.itr || (this._Ll?.RunTask(); this.Owner.Entity.GetComponent(209)?.IsInPlot) || this.dtr || this.gqn?.IsMoving || (this.Ker ? this.Itr(!0) : (this.Fer = this.ttr ? 0 : MathUtils_1.MathUtils.GetRandomRange(INITIAL_IDLE_MONTAGE_CD_MIN, INITIAL_IDLE_MONTAGE_CD_MAX); this.Ver = Time_1.Time.WorldTimeSeconds))
+        this.itr || (this._Ll?.RunTask(); this.Owner.Entity.GetComponent(211)?.IsInPlot) || this.dtr || this.gqn?.IsMoving || (this.Ker ? this.Itr(!0) : (this.Fer = this.ttr ? 0 : MathUtils_1.MathUtils.GetRandomRange(INITIAL_IDLE_MONTAGE_CD_MIN, INITIAL_IDLE_MONTAGE_CD_MAX); this.Ver = Time_1.Time.WorldTimeSeconds))
     }
     OnEnter(t)
     {
-        0 === t ? this.StartFromBornState() : ((t = this.Owner.Entity.GetComponent(209))?.ResumeAi("NpcPerformIdleState"); this.Ore(); this.itr || (this.ker = !0; this.utr(), t?.IsInPlot) || this.dtr || this.InteractRequestWaiting || (this.gqn?.IsMoving ? this.vtr() : this.Ker && this.Itr()))
+        0 === t ? this.StartFromBornState() : ((t = this.Owner.Entity.GetComponent(211))?.ResumeAi("NpcPerformIdleState"); this.Ore(); this.itr || (this.ker = !0; this.utr(), t?.IsInPlot) || this.dtr || this.InteractRequestWaiting || (this.gqn?.IsMoving ? this.vtr() : this.Ker && this.Itr()))
     }
     Ttr()
     {
@@ -179,14 +179,14 @@ this.Owner?.PbDataId], ["montage", t?.GetName()])
     }
     OnUpdate(t)
     {
-        this.itr || (this.XWa(); this.Owner.Entity.GetComponent(209)?.IsInPlot) || this.dtr || this.InteractRequestWaiting || (this.gqn?.IsMoving || this.gqn?.IsMovingToLocation() || this.Ker && this.Xer && this.Xer !== this.Rga.MontagePath ? this.vtr() : this.Xaa || this.Wer || (this.ker ? this.Ttr() && this.Itr() : (this.ttr || Time_1.Time.WorldTimeSeconds > this.Ver + this.Fer) && this.Itr(this.ttr)))
+        this.itr || (this.XWa(); this.Owner.Entity.GetComponent(211)?.IsInPlot) || this.dtr || this.InteractRequestWaiting || (this.gqn?.IsMoving || this.gqn?.IsMovingToLocation() || this.Ker && this.Xer && this.Xer !== this.Rga.MontagePath ? this.vtr() : this.Xaa || this.Wer || (this.ker ? this.Ttr() && this.Itr() : (this.ttr || Time_1.Time.WorldTimeSeconds > this.Ver + this.Fer) && this.Itr(this.ttr)))
     }
     OnExit(t)
     {
         9 !== t && this.vtr();
         this.kre();
-        var i = this.Owner?.Entity?.GetComponent(252);
-        8 === t && "WoodenOxenAndFlowingHorses" === i?.VehicleType || this.Owner.Entity.GetComponent(209)?.PauseAi("NpcPerformIdleState")
+        var i = this.Owner?.Entity?.GetComponent(254);
+        8 === t && "WoodenOxenAndFlowingHorses" === i?.VehicleType || this.Owner.Entity.GetComponent(211)?.PauseAi("NpcPerformIdleState")
     }
     OnDestroy()
     {
@@ -199,19 +199,19 @@ this.Owner?.PbDataId], ["montage", t?.GetName()])
     XWa()
     {
         var t, i, e, s, h;
-        this.rtr && !this.atr && (this.ntr = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.rtr); this.ntr) && (s = this.ntr.Entity.GetComponent(219)?.GetSubEntityInteractLogicController()) && s.IsSceneInteractionLoadCompleted() && (this.atr = !0; t = this.Owner.Entity, s.Possess(t), s.IgnoreCollision(); i = (t = t.GetComponent(2)).CreatureData.GetPbDataId(); e = s.GetSitLocation(); s = s.GetForwardDirection(); h = Rotator_1.Rotator.Create(), s.ToOrientationRotator(h); t.SetActorLocationAndRotation(e.ToUeVector(), h.ToUeRotator(), "Npc椅子交互位置修正", !1), t instanceof CharacterActorComponent_1.CharacterActorComponent && t.SetInputRotator(h); this.TurnActionController?.UpdateDefaultDirect(s), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("AI", 51, "[HandleLeisureInteract] 修正坐下位置和朝向", ["Location", e], ["Rotation", h], ["chairPbDataId";
+        this.rtr && !this.atr && (this.ntr = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.rtr); this.ntr) && (s = this.ntr.Entity.GetComponent(221)?.GetSubEntityInteractLogicController()) && s.IsSceneInteractionLoadCompleted() && (this.atr = !0; t = this.Owner.Entity, s.Possess(t), s.IgnoreCollision(); i = (t = t.GetComponent(2)).CreatureData.GetPbDataId(); e = s.GetSitLocation(); s = s.GetForwardDirection(); h = Rotator_1.Rotator.Create(), s.ToOrientationRotator(h); t.SetActorLocationAndRotation(e.ToUeVector(), h.ToUeRotator(), "Npc椅子交互位置修正", !1), t instanceof CharacterActorComponent_1.CharacterActorComponent && t.SetInputRotator(h); this.TurnActionController?.UpdateDefaultDirect(s), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("AI", 51, "[HandleLeisureInteract] 修正坐下位置和朝向", ["Location", e], ["Rotation", h], ["chairPbDataId";
 this.rtr], ["npcPbDataId", i])
     }
     YWa()
     {
         var t;
-        this.rtr && (this.ntr = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.rtr); this.ntr) && (t = this.ntr.Entity.GetComponent(219)?.GetSubEntityInteractLogicController()) && t.IsSceneInteractionLoadCompleted() && (t.UnPossess(this.Owner.Entity), t.ResetCollision())
+        this.rtr && (this.ntr = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.rtr); this.ntr) && (t = this.ntr.Entity.GetComponent(221)?.GetSubEntityInteractLogicController()) && t.IsSceneInteractionLoadCompleted() && (t.UnPossess(this.Owner.Entity), t.ResetCollision())
     }
     Itr(n = !1)
     {
         if (!this.Xaa && !this.Wer)
         {
-            const r = this.Owner.Entity.GetComponent(209);
+            const r = this.Owner.Entity.GetComponent(211);
             o = this.Ker ? this.Rga : this.Rtr();
             if (o && o.MontagePath && "" !== o.MontagePath && "Empty" !== o.MontagePath)
             {
@@ -303,7 +303,7 @@ this.rtr], ["npcPbDataId", i])
     }
     OnPlayerInteractTurnActionStart()
     {
-        this.Owner.Entity.GetComponent(209)?.PauseAi("PlayerInteractTurnAction");
+        this.Owner.Entity.GetComponent(211)?.PauseAi("PlayerInteractTurnAction");
         this.InteractRequestWaiting = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 51, "[NpcPerformIdleState.OnPlayerInteractTurnActionStart] 开始执行交互转身", ["PbDataID";
 this.ConfigId]);
         this.TurnActionController.TurnToInteractTarget()
@@ -316,7 +316,7 @@ this.ConfigId], ["IsIdleMontage";
 this.Xaa], ["CurrentMontage", t?.MainAnimInstance?.GetCurrentActiveMontage()?.GetName()]); this.Utr());
         this.TurnActionController.OnTurnToDefaultForwardEndHandle = () =>
         {
-            this?.Owner?.Valid && (this.Owner.Entity.GetComponent(209)?.ResumeAi("PlayerInteractTurnAction"); this.TurnActionController.NeedTurn = !1)
+            this?.Owner?.Valid && (this.Owner.Entity.GetComponent(211)?.ResumeAi("PlayerInteractTurnAction"); this.TurnActionController.NeedTurn = !1)
         };
         this.TurnActionController.TurnToDefaultForward();
         this.InteractRequestWaiting = !1;

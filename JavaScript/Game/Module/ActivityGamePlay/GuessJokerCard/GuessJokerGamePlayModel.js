@@ -518,13 +518,13 @@ this.dFe]), e.xXm && e.xXm.Yru)
     Q8g(e)
     {
         var e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e)?.Entity;
-        return !!e && !!(e = e.GetComponent(219)) && !(!(e = e.GetSubEntityInteractLogicController()) || !e.IsSceneInteractionLoadCompleted())
+        return !!e && !!(e = e.GetComponent(221)) && !(!(e = e.GetSubEntityInteractLogicController()) || !e.IsSceneInteractionLoadCompleted())
     }
     GuessJokerDoSitDown(e, t)
     {
         var r, s;
         i = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e)?.Entity;
-        i && (r = i?.GetComponent(102); t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t)?.Entity, r) && t && (s = t.GetComponent(219)?.GetSubEntityInteractLogicController()) && s.IsSceneInteractionLoadCompleted() && (s?.Possess(i), s?.IgnoreCollision(), r.DoSitDownAction(t), (s = i.GetComponent(196)?.MainAnimInstance)?.LogicParams && (s.LogicParams.SitDownType = 1; s.LogicParams.bSitDown = !0); this.EnterNpcPokerState(e))
+        i && (r = i?.GetComponent(102); t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t)?.Entity, r) && t && (s = t.GetComponent(221)?.GetSubEntityInteractLogicController()) && s.IsSceneInteractionLoadCompleted() && (s?.Possess(i), s?.IgnoreCollision(), r.DoSitDownAction(t), (s = i.GetComponent(196)?.MainAnimInstance)?.LogicParams && (s.LogicParams.SitDownType = 1; s.LogicParams.bSitDown = !0); this.EnterNpcPokerState(e))
     }
     GetAllGuessJokerNpcIds()
     {

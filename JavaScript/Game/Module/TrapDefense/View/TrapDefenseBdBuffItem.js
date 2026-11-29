@@ -1,4 +1,14 @@
 "use strict";
+var __decorate = this && this.__decorate || function (t, e, i, s)
+{
+    var o;
+    h = arguments.length;
+    r = h < 3 ? e : null === s ? s = Object.getOwnPropertyDescriptor(e, i) : s;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) r = Reflect.decorate(t, e, i, s);
+    else
+        for (var a = t.length - 1; 0 <= a; a--)(o = t[a]) && (r = (h < 3 ? o(r) : 3 < h ? o(e, i, r) : o(e, i)) || r);
+    return 3 < h && r && Object.defineProperty(e, i, r), r
+};
 Object.defineProperty(exports, "__esModule",
 {
     value: !0
@@ -25,6 +35,10 @@ class TrapDefenseBdBuffItem extends LoopScrollMediumItemGrid_1.LoopScrollMediumI
             this.o1c && (this.o1c = !1; this.UpdateBuffInfo())
         }
     }
+    EditorShowActorLabel()
+    {
+        GlobalData_1.GlobalData.IsPlayInEditor && this.BdBuffData && this.RootItem?.GetOwner()?.SetActorLabel(this.BdBuffData.GetShowActorLabelStr())
+    }
     OnStart()
     {
         this.SetUseFixedAsync(!0);
@@ -33,6 +47,7 @@ class TrapDefenseBdBuffItem extends LoopScrollMediumItemGrid_1.LoopScrollMediumI
     OnRefresh(t)
     {
         this.BdBuffData = t;
+        this.EditorShowActorLabel();
         this.UpdateBuffInfo()
     }
     UpdateBuffInfo()
@@ -75,5 +90,6 @@ class TrapDefenseBdBuffItem extends LoopScrollMediumItemGrid_1.LoopScrollMediumI
         this.OnClickBuffItemCallback?.(this.BdBuffData)
     }
 }
+__decorate([Macro_1.MethodPruner], TrapDefenseBdBuffItem.prototype, "EditorShowActorLabel", null);
 exports.TrapDefenseBdBuffItem = TrapDefenseBdBuffItem;
 //# sourceMappingURL=TrapDefenseBdBuffItem.js.map

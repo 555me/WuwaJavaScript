@@ -61,7 +61,7 @@ class ComposeCarryOnView extends UiViewBase_1.UiViewBase
         this.vNt = void 0;
         this.MNt = void 0;
         this.EGt = void 0;
-        this.bdM = void 0;
+        this.kwM = void 0;
         this.ComposeItemScrollView = void 0;
         this.SNt = void 0;
         this.IGt = void 0;
@@ -149,7 +149,7 @@ class ComposeCarryOnView extends UiViewBase_1.UiViewBase
                 case 4:
                     this.Tjl = i
             }
-            this.bdM.DeselectCurrentGridProxy();
+            this.kwM.DeselectCurrentGridProxy();
             this.jNt(), 0 !== i.length && this.jTi(!0)
         };
         this.jNt = () =>
@@ -157,19 +157,19 @@ class ComposeCarryOnView extends UiViewBase_1.UiViewBase
             switch (ModelManager_1.ModelManager.ComposeModel.CurrentComposeListType)
             {
                 case 1:
-                    this.bdM.RefreshByData(this.aTi);
+                    this.kwM.RefreshByData(this.aTi);
                     break;
                 case 2:
-                    this.bdM.RefreshByData(this.hTi);
+                    this.kwM.RefreshByData(this.hTi);
                     break;
                 case 3:
-                    this.bdM.RefreshByData(this.lTi);
+                    this.kwM.RefreshByData(this.lTi);
                     break;
                 case 5:
-                    this.bdM.RefreshByData(this.ahv);
+                    this.kwM.RefreshByData(this.ahv);
                     break;
                 case 4:
-                    this.bdM.RefreshByExchangeData(this.Tjl, !0, !0)
+                    this.kwM.RefreshByExchangeData(this.Tjl, !0, !0)
             }
         };
         this.qTi = (t = 0) =>
@@ -199,7 +199,7 @@ class ComposeCarryOnView extends UiViewBase_1.UiViewBase
             {
                 this.Rjl = !0;
                 let t = 0;
-                switch (this.bdM.DeselectCurrentGridProxy(), e.MainType)
+                switch (this.kwM.DeselectCurrentGridProxy(), e.MainType)
                 {
                     case 1:
                         this.xuo = ConfigManager_1.ConfigManager.ComposeConfig.GetSynthesisFormulaById(e.ConfigId).ItemId;
@@ -221,8 +221,8 @@ class ComposeCarryOnView extends UiViewBase_1.UiViewBase
                         this.xuo = e.ConfigId;
                         t = this.Tjl.indexOf(e)
                 }
-                i = 4 === e.MainType ? this.bdM.GetGridIndexByConfigId(e.ConfigId) : this.bdM.GetGridIndexByItemIndex(t);
-                i < 0 || !this.bdM.IsGridDisplaying(i) ? this.Rjl = !1 : (e.IsNew && (ModelManager_1.ModelManager.NewFlagModel.RemoveNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.ComposeLevelKey, e.ConfigId); e.IsNew = !1); this.bdM.SelectGridProxy(i); this.bdM.RefreshGridProxy(i); this.RefreshTips(e))
+                i = 4 === e.MainType ? this.kwM.GetGridIndexByConfigId(e.ConfigId) : this.kwM.GetGridIndexByItemIndex(t);
+                i < 0 || !this.kwM.IsGridDisplaying(i) ? this.Rjl = !1 : (e.IsNew && (ModelManager_1.ModelManager.NewFlagModel.RemoveNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.ComposeLevelKey, e.ConfigId); e.IsNew = !1); this.kwM.SelectGridProxy(i); this.kwM.RefreshGridProxy(i); this.RefreshTips(e))
             }
         };
         this.W7t = () =>
@@ -371,7 +371,7 @@ this.jjl]]
             MaxNumber: 0,
             ValueChangeFunction: this.LGt
         });
-        t = (this.WGe.Init(t); this.WGe.SetUiActive(!0); this.WGe.SetNumberSelectTipsVisible(!1); this.WGe.SetAddReduceButtonActive(!0); this.EGt = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(17); this.TGt); this.bdM = new ComposeCarryOnMultiTemplatePanel_1.ComposeCarryOnMultiTemplatePanel(this.GetMultiTemplateScrollViewComponent(1)); this.ComposeItemScrollView = this.bdM; this.bdM.OnItemClick = this.HTi; this.vNt = new FilterEntrance_1.FilterEntrance(this.GetItem(33); this.FNt); this.vNt.SetActive(!1); this.MNt = new SortEntrance_1.SortEntrance(this.GetItem(3); this.FNt); this.MNt.SetSortToggleState(!0); this.SNt = new StarLevelComponent_1.StarLevelComponent(this.GetHorizontalLayout(36)); this.IGt = new MediumItemGrid_1.MediumItemGrid; this.IGt.Initialize(this.GetItem(16).GetOwner()); this.IGt.BindOnCanExecuteChange(() => !1); this.IGt.BindOnExtendToggleClicked(t =>
+        t = (this.WGe.Init(t); this.WGe.SetUiActive(!0); this.WGe.SetNumberSelectTipsVisible(!1); this.WGe.SetAddReduceButtonActive(!0); this.EGt = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(17); this.TGt); this.kwM = new ComposeCarryOnMultiTemplatePanel_1.ComposeCarryOnMultiTemplatePanel(this.GetMultiTemplateScrollViewComponent(1)); this.ComposeItemScrollView = this.kwM; this.kwM.OnItemClick = this.HTi; this.vNt = new FilterEntrance_1.FilterEntrance(this.GetItem(33); this.FNt); this.vNt.SetActive(!1); this.MNt = new SortEntrance_1.SortEntrance(this.GetItem(3); this.FNt); this.MNt.SetSortToggleState(!0); this.SNt = new StarLevelComponent_1.StarLevelComponent(this.GetHorizontalLayout(36)); this.IGt = new MediumItemGrid_1.MediumItemGrid; this.IGt.Initialize(this.GetItem(16).GetOwner()); this.IGt.BindOnCanExecuteChange(() => !1); this.IGt.BindOnExtendToggleClicked(t =>
         {
             t = t.Data;
             ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(t)
@@ -613,24 +613,24 @@ this.yGt, t] = this.xGt(t), ModelManager_1.ModelManager.ComposeModel?.IsInPurifi
                 this.xuo = ConfigManager_1.ConfigManager.ComposeConfig.GetSynthesisFormulaById(e.ConfigId).ItemId;
                 break;
             case 4:
-                i = this.Kti ? this.DdM(this.Tjl) : this.AdM(this.Tjl);
+                i = this.Kti ? this.GwM(this.Tjl) : this.OwM(this.Tjl);
                 e = this.Tjl[i];
                 this.RefreshTips(e);
                 this.xuo = e.ConfigId
         }
-        var s = 4 === ModelManager_1.ModelManager.ComposeModel.CurrentComposeListType ? this.bdM.GetGridIndexByConfigId(this.Tjl[i]?.ConfigId ?? 0) : this.bdM.GetGridIndexByItemIndex(i);
-        this.bdM.DeselectCurrentGridProxy(), t && 0 <= s && this.bdM.ScrollToGridIndex(this.bdM.GetScrollAnchorGridIndex(s)), 0 <= s && this.bdM.SelectGridProxy(s)
+        var s = 4 === ModelManager_1.ModelManager.ComposeModel.CurrentComposeListType ? this.kwM.GetGridIndexByConfigId(this.Tjl[i]?.ConfigId ?? 0) : this.kwM.GetGridIndexByItemIndex(i);
+        this.kwM.DeselectCurrentGridProxy(), t && 0 <= s && this.kwM.ScrollToGridIndex(this.kwM.GetScrollAnchorGridIndex(s)), 0 <= s && this.kwM.SelectGridProxy(s)
     }
-    DdM(t)
+    GwM(t)
     {
         t = t.findIndex(t => t.ConfigId === this.Kti);
         return 0 <= t ? t : 0
     }
-    AdM(t)
+    OwM(t)
     {
         var i = t.findIndex(t => t.ConfigId === this.xuo);
         if (0 <= i) return i;
-        const e = this.bdM.GetFirstItemConfigId();
+        const e = this.kwM.GetFirstItemConfigId();
         i = t.findIndex(t => t.ConfigId === e);
         return 0 <= i ? i : 0
     }
@@ -725,7 +725,7 @@ this.yGt, t] = this.xGt(t), ModelManager_1.ModelManager.ComposeModel?.IsInPurifi
         i = ConfigManager_1.ConfigManager.ItemConfig.GetItemName(i);
         if (this.GetText(6).SetText(i), t)
         {
-            var e = this.UdM(this.fGt) ? [this.fGt] : ModelManager_1.ModelManager.ComposeModel.GetSameGroupItem(this.fGt);
+            var e = this.qwM(this.fGt) ? [this.fGt] : ModelManager_1.ModelManager.ComposeModel.GetSameGroupItem(this.fGt);
             let i = 0;
             for (let t = 0; t < e.length; t++)
                 if (this.fGt === e[t])
@@ -736,7 +736,7 @@ this.yGt, t] = this.xGt(t), ModelManager_1.ModelManager.ComposeModel?.IsInPurifi
             this.D8l = e
         }
     }
-    UdM(t)
+    qwM(t)
     {
         return 4 === t?.MainType && t.IsSingleDirection
     }
@@ -786,7 +786,7 @@ this.yGt, t] = this.xGt(t), ModelManager_1.ModelManager.ComposeModel?.IsInPurifi
             i = this.Igm ? skipViewPrefixMap.get(this.Igm) ?? "ComposeNeedTips" : "ComposeNeedTips", LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(22), i, t, "" + s)
         }
         else this.GetText(22)?.SetUIActive(!1);
-        this.GetText(43)?.SetUIActive(4 === this.fGt.MainType && 0 === this.wjl && !this.UdM(this.fGt))
+        this.GetText(43)?.SetUIActive(4 === this.fGt.MainType && 0 === this.wjl && !this.qwM(this.fGt))
     }
     dal()
     {
@@ -829,8 +829,8 @@ this.yGt, t] = this.xGt(t), ModelManager_1.ModelManager.ComposeModel?.IsInPurifi
             case 4:
                 t = this.G8l(this.Tjl)
         }
-        var i = 4 === ModelManager_1.ModelManager.ComposeModel.CurrentComposeListType ? this.bdM.GetGridIndexByConfigId(this.Tjl[t]?.ConfigId ?? 0) : this.bdM.GetGridIndexByItemIndex(t);
-        0 <= i && (this.bdM.ScrollToGridIndex(i); this.bdM.SelectGridProxy(i, !1); i = this.bdM.GetGridProxy(i)?.GetInnerGrid().GetItemGridExtendToggle()) && UiNavigationNewController_1.UiNavigationNewController.SetNavigationFocusForViewSameGroup(i.RootUIComp)
+        var i = 4 === ModelManager_1.ModelManager.ComposeModel.CurrentComposeListType ? this.kwM.GetGridIndexByConfigId(this.Tjl[t]?.ConfigId ?? 0) : this.kwM.GetGridIndexByItemIndex(t);
+        0 <= i && (this.kwM.ScrollToGridIndex(i); this.kwM.SelectGridProxy(i, !1); i = this.kwM.GetGridProxy(i)?.GetInnerGrid().GetItemGridExtendToggle()) && UiNavigationNewController_1.UiNavigationNewController.SetNavigationFocusForViewSameGroup(i.RootUIComp)
     }
     G8l(i)
     {

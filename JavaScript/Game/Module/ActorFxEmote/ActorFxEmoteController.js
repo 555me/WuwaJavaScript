@@ -28,7 +28,7 @@ class ActorFxEmoteController extends ControllerBase_1.ControllerBase
     {
         var l, i, s, _;
         m = this.exy(e);
-        return m ? (l = o ?? ActorFxEmoteModel_1.DEFAULT_SOCKET_KEY; i = ModelManager_1.ModelManager.ActorFxEmoteModel.GetOrCreateEntityData(e); this.txy(i, m, l); m.GetCueByCueId(t) && this.GcS(i, m, t); _ = m.GetCueByCueId(t); s = {
+        return m ? (l = o ?? ActorFxEmoteModel_1.DEFAULT_SOCKET_KEY; i = ModelManager_1.ModelManager.ActorFxEmoteModel.GetOrCreateEntityData(e); this.txy(i, m, l); m.GetCueByCueId(t) && this.rfS(i, m, t); _ = m.GetCueByCueId(t); s = {
             RelativePositionOverride:
             {
                 X: r.X,
@@ -100,13 +100,13 @@ class ActorFxEmoteController extends ControllerBase_1.ControllerBase
         var r = e.SocketHandles.get(o);
         void 0 !== r && r !== GameplayCueController_1.INVALID_CUE_HANDLE && t.RemoveCueByHandle(r), e.SocketHandles.delete(o)
     }
-    static GcS(e, t, o)
+    static rfS(e, t, o)
     {
         for (var [r, a] of Array.from(e.SocketHandles.entries())) t.GetCueByHandle(a)?.CueConfig.Id === o && (t.RemoveCueByHandle(a), e.SocketHandles.delete(r))
     }
     static exy(e)
     {
-        return EntitySystem_1.EntitySystem.GetComponent(e, 248)
+        return EntitySystem_1.EntitySystem.GetComponent(e, 250)
     }
 }
 exports.ActorFxEmoteController = ActorFxEmoteController, (_a = ActorFxEmoteController).zpe = (e, t) =>

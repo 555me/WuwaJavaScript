@@ -1,4 +1,14 @@
 "use strict";
+var __decorate = this && this.__decorate || function (e, t, r, s)
+{
+    var i;
+    o = arguments.length;
+    l = o < 3 ? t : null === s ? s = Object.getOwnPropertyDescriptor(t, r) : s;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) l = Reflect.decorate(e, t, r, s);
+    else
+        for (var f = e.length - 1; 0 <= f; f--)(i = e[f]) && (l = (o < 3 ? i(l) : 3 < o ? i(t, r, l) : i(t, r)) || l);
+    return 3 < o && l && Object.defineProperty(t, r, l), l
+};
 Object.defineProperty(exports, "__esModule",
 {
     value: !0
@@ -41,6 +51,11 @@ class AddBulletTrigger extends ExtraEffectPassiveEffects_1.PassiveEffects
 this.ActiveHandleId], ["eventType";
 this.EventType])
     }
+    GetDebugEffectString()
+    {
+        return this.GetDebugTriggerString() + "创建子弹 " + this.BulletIds.join(", ")
+    }
 }
+__decorate([Macro_1.MethodPruner], AddBulletTrigger.prototype, "GetDebugEffectString", null);
 exports.AddBulletTrigger = AddBulletTrigger;
 //# sourceMappingURL=ExtraEffectAddBulletTrigger.js.map

@@ -104,7 +104,7 @@ class AiController
     }
     SetAiDesignComp(t)
     {
-        this.CharAiDesignComp !== t && (this.CharAiDesignComp?.Valid && (ModelManager_1.ModelManager.AiModel.RemoveActiveAiController(this); this.AiHateList.UnBindEvents(); this.AiTaunt.Clear(); this.AiPerception?.Clear(!1)); this.CharAiDesignComp = t; this.CharActorComp = void 0; this.pie(), !this.NpcDecision) && this.cY && this.CharActorComp && this.fie === Protocol_1.Aki.Protocol.kks.sDS && (this.NpcDecision = new NpcDecisionController_1.NpcDecisionController; this.NpcDecision.Init(this))
+        this.CharAiDesignComp !== t && (this.CharAiDesignComp?.Valid && (ModelManager_1.ModelManager.AiModel.RemoveActiveAiController(this); this.AiHateList.UnBindEvents(); this.AiTaunt.Clear(); this.AiPerception?.Clear(!1)); this.CharAiDesignComp = t; this.CharActorComp = void 0; this.pie(), !this.NpcDecision) && this.cY && this.CharActorComp && this.fie === Protocol_1.Aki.Protocol.kks.oVS && (this.NpcDecision = new NpcDecisionController_1.NpcDecisionController; this.NpcDecision.Init(this))
     }
     pie()
     {
@@ -218,7 +218,7 @@ this.cY])
         {
             j4n: t,
             W4n: !0
-        })], CombatMessage_1.CombatNet.Send(18641; this.CharAiDesignComp.Entity, o)), void 0 !== e && s && s.IsValid() && s.Callback.Broadcast(!0)
+        })], CombatMessage_1.CombatNet.Send(18207; this.CharAiDesignComp.Entity, o)), void 0 !== e && s && s.IsValid() && s.Callback.Broadcast(!0)
     }
     GetCoolDownReady(t)
     {
@@ -242,7 +242,7 @@ this.cY])
         {
             j4n: t,
             W4n: !1
-        })], CombatMessage_1.CombatNet.Send(18641; this.CharAiDesignComp.Entity, e)))
+        })], CombatMessage_1.CombatNet.Send(18207; this.CharAiDesignComp.Entity, e)))
     }
     InitCooldownTimer(t, i)
     {
@@ -287,7 +287,7 @@ this.CharActorComp?.Actor?.GetName()], ["id", t]) : (this.AiCoolDownEvents.set(t
     {
         var o = Protocol_1.Aki.Protocol.Ai.zXn.create();
         const e = t.GetComponent(0).GetCreatureDataId();
-        o.F4n = MathUtils_1.MathUtils.NumberToLong(e), Net_1.Net.Call(27014, o; t =>
+        o.F4n = MathUtils_1.MathUtils.NumberToLong(e), Net_1.Net.Call(26627, o; t =>
         {
             t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && (Log_1.Log.CheckInfo() && Log_1.Log.Info("AI", 14, "AiControlSwitchRequest返回错误", ["EntityId", e], ["ErrorCode", t.Q4n]), i.ResetSwitchControlState())
         })

@@ -142,7 +142,7 @@ class SeamlessTravelKeepKite
     }
     SetInitData(t, i)
     {
-        var t = t.GetComponent(224);
+        var t = t.GetComponent(226);
         s = t.GetActorInSceneInteraction(KITE_ACTOR_REF_NAME);
         t = t.Owner?.D_GetTransform() ?? t.ActorTransform;
         e = s?.D_GetTransform() ?? t;

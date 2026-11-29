@@ -1,4 +1,14 @@
 "use strict";
+var __decorate = this && this.__decorate || function (e, t, i, s)
+{
+    var r;
+    n = arguments.length;
+    f = n < 3 ? t : null === s ? s = Object.getOwnPropertyDescriptor(t, i) : s;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) f = Reflect.decorate(e, t, i, s);
+    else
+        for (var a = e.length - 1; 0 <= a; a--)(r = e[a]) && (f = (n < 3 ? r(f) : 3 < n ? r(t, i, f) : r(t, i)) || f);
+    return 3 < n && f && Object.defineProperty(t, i, f), f
+};
 Object.defineProperty(exports, "__esModule",
 {
     value: !0
@@ -27,13 +37,13 @@ class ExtraEffectBuffTransfer extends ExtraEffectBase_1.BuffEffect
         this.RecordValidTime = -1;
         this.BuffStack = [];
         this.AbnormalMessageId = 0n;
-        this.OnDamageEvent = (e, t, s, i) =>
+        this.OnDamageEvent = (e, t, i, s) =>
         {
-            i.IsTargetKilled || this.HandleDamageOrKillEvent(e, t, s, i)
+            s.IsTargetKilled || this.HandleDamageOrKillEvent(e, t, i, s)
         };
-        this.OnKillEvent = (e, t, s, i) =>
+        this.OnKillEvent = (e, t, i, s) =>
         {
-            this.HandleDamageOrKillEvent(e, t, s, i)
+            this.HandleDamageOrKillEvent(e, t, i, s)
         }
     }
     InitParameters(e)
@@ -70,63 +80,63 @@ class ExtraEffectBuffTransfer extends ExtraEffectBase_1.BuffEffect
     }
     AddBuff(e, t)
     {
-        var s = t.BuffStack;
+        var i = t.BuffStack;
         if (!t.TransferEntity.has(e.Entity.Id))
         {
-            for (var [i, r] of this.BuffIds.entries()) 0 < s[i] && e.AddIterativeBuff(r; this.Buff, s[i], !0, "buff的82额外效果:Buff转移");
+            for (var [s, r] of this.BuffIds.entries()) 0 < i[s] && e.AddIterativeBuff(r; this.Buff, i[s], !0, "buff的82额外效果:Buff转移");
             t.TransferEntity.add(e.Entity.Id)
         }
     }
     GetBuffStack(e)
     {
         let t = !1;
-        for (var [s, i] of this.BuffIds.entries())
+        for (var [i, s] of this.BuffIds.entries())
         {
-            i = e.GetBuffTotalStackById(i);
-            t = t || 0 < i;
-            this.BuffStack[s] = i
+            s = e.GetBuffTotalStackById(s);
+            t = t || 0 < s;
+            this.BuffStack[i] = s
         }
         return t
     }
     UpdateMaxBuffStack(e, t)
     {
-        var s, i;
+        var i, s;
         r = t.BuffStack;
         let n = !1;
-        for ([s, i] of this.BuffIds.entries())
+        for ([i, s] of this.BuffIds.entries())
         {
-            var a = e.GetBuffTotalStackById(i);
-            a > r[s] && (r[s] = a; n = !0)
+            var f = e.GetBuffTotalStackById(s);
+            f > r[i] && (r[i] = f; n = !0)
         }
         return n
     }
-    HandleDamageOrKillEvent(e, t, s, i)
+    HandleDamageOrKillEvent(e, t, i, s)
     {
         if (this.CheckAuthority())
         {
             const
             {
-                SkillMessageId: a,
-                BulletMessageId: h,
+                SkillMessageId: f,
+                BulletMessageId: a,
                 IsAbnormalDamage: o
-            } = this.GetEffectiveMessageIds(s);
-            if (void 0 !== a && void 0 !== h)
+            } = this.GetEffectiveMessageIds(i);
+            if (void 0 !== f && void 0 !== a)
             {
-                s = t.GetComponent(232);
-                if (s)
+                i = t.GetComponent(234);
+                if (i)
                 {
-                    var r = this.BuffTransferRecords.findIndex(e => e.RecordSkillMessageId === a);
-                    n = this.BuffTransferRecords.findIndex(e => e.TargetSkillMessageId === a);
-                    if (-1 !== n && n === this.BuffTransferRecords.length - 1) this.AddBuff(s; this.BuffTransferRecords[n]);
-                    else if (-1 === r && -1 === n) return !this.KillRecord || Time_1.Time.FlowTime > this.RecordValidTime ? !(this.NextExecutionTime > Time_1.Time.FlowTime) && i.IsTargetKilled && this.GetBuffStack(s) ? (this.KillRecord = {
-                        BulletMessageId: h,
-                        RecordSkillMessageId: a,
+                    var r = this.BuffTransferRecords.findIndex(e => e.RecordSkillMessageId === f);
+                    n = this.BuffTransferRecords.findIndex(e => e.TargetSkillMessageId === f);
+                    if (-1 !== n && n === this.BuffTransferRecords.length - 1) this.AddBuff(i; this.BuffTransferRecords[n]);
+                    else if (-1 === r && -1 === n) return !this.KillRecord || Time_1.Time.FlowTime > this.RecordValidTime ? !(this.NextExecutionTime > Time_1.Time.FlowTime) && s.IsTargetKilled && this.GetBuffStack(i) ? (this.KillRecord = {
+                        BulletMessageId: a,
+                        RecordSkillMessageId: f,
                         BuffStack: [...this.BuffStack],
                         TargetSkillMessageId: 0n,
                         TransferEntity: new Set,
                         IsAbnormalDamage: o,
                         VictimEntityId: t.Id
-                    }, void(this.RecordValidTime = Time_1.Time.FlowTime + this.RecordDuration)) : void 0 : void(this.KillRecord.RecordSkillMessageId === a && this.KillRecord.BulletMessageId === h || o ? i.IsTargetKilled && (this.UpdateMaxBuffStack(s; this.KillRecord) && (this.RecordValidTime = Time_1.Time.FlowTime + this.RecordDuration); this.KillRecord.IsAbnormalDamage = this.KillRecord.IsAbnormalDamage || o) : this.KillRecord.VictimEntityId !== t.Id && (this.AddBuff(s; this.KillRecord); this.NextExecutionTime = Time_1.Time.FlowTime + this.EffectInternal; this.KillRecord.TargetSkillMessageId = a; this.BuffTransferRecords.push(this.KillRecord); this.KillRecord.IsAbnormalDamage && (this.AbnormalMessageId = ModelManager_1.ModelManager.CombatMessageModel.GenMessageId()); this.KillRecord = void 0; this.BuffTransferRecords.length > ExtraEffectBuffTransfer.MaxRecordCount) && this.BuffTransferRecords.shift())
+                    }, void(this.RecordValidTime = Time_1.Time.FlowTime + this.RecordDuration)) : void 0 : void(this.KillRecord.RecordSkillMessageId === f && this.KillRecord.BulletMessageId === a || o ? s.IsTargetKilled && (this.UpdateMaxBuffStack(i; this.KillRecord) && (this.RecordValidTime = Time_1.Time.FlowTime + this.RecordDuration); this.KillRecord.IsAbnormalDamage = this.KillRecord.IsAbnormalDamage || o) : this.KillRecord.VictimEntityId !== t.Id && (this.AddBuff(i; this.KillRecord); this.NextExecutionTime = Time_1.Time.FlowTime + this.EffectInternal; this.KillRecord.TargetSkillMessageId = f; this.BuffTransferRecords.push(this.KillRecord); this.KillRecord.IsAbnormalDamage && (this.AbnormalMessageId = ModelManager_1.ModelManager.CombatMessageModel.GenMessageId()); this.KillRecord = void 0; this.BuffTransferRecords.length > ExtraEffectBuffTransfer.MaxRecordCount) && this.BuffTransferRecords.shift())
                 }
             }
         }
@@ -138,5 +148,11 @@ class ExtraEffectBuffTransfer extends ExtraEffectBase_1.BuffEffect
     }
     OnExecute()
     {}
-}(exports.ExtraEffectBuffTransfer = ExtraEffectBuffTransfer).MaxRecordCount = 5;
+    GetDebugEffectString()
+    {
+        return `buff持有者击杀拥有buff ${this.BuffIds}时记录buff层数,${this.RecordDuration/CommonDefine_1.MILLIONSECOND_PER_SECOND}秒内的下一次技能伤害的所有目标都会叠加buff的层数,每轮循环的CD为` + this.EffectInternal / CommonDefine_1.MILLIONSECOND_PER_SECOND
+    }
+}
+ExtraEffectBuffTransfer.MaxRecordCount = 5, __decorate([Macro_1.MethodPruner], ExtraEffectBuffTransfer.prototype, "GetDebugEffectString", null);
+exports.ExtraEffectBuffTransfer = ExtraEffectBuffTransfer;
 //# sourceMappingURL=ExtraEffectBuffTransfer.js.map

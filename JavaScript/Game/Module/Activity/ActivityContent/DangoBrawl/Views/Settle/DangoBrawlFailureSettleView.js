@@ -22,14 +22,14 @@ class DangoBrawlFailureSettleView extends UiViewBase_1.UiViewBase
     constructor(e)
     {
         super(e);
-        this.seM = void 0;
+        this.lmM = void 0;
         this.jso = void 0;
-        this.gtM = void 0;
+        this.pgM = void 0;
         this.x9l = 0;
         this.ko_ = 0;
         this.T3v = !1;
-        this.ftM = !1;
-        this.eeM = () => new DangoBrawlRetryCountItem_1.DangoBrawlRetryCountItem;
+        this.vgM = !1;
+        this.rmM = () => new DangoBrawlRetryCountItem_1.DangoBrawlRetryCountItem;
         this._5e = () =>
         {
             var e = Object.assign(new DangoBrawlDefine_1.AfterLeaveInstanceDungeonOpenViewParam,
@@ -38,20 +38,20 @@ class DangoBrawlFailureSettleView extends UiViewBase_1.UiViewBase
             });
             ActivityControllerHolder_1.ActivityControllerHolder.ActivityDangoBrawlController.RequestLeaveInstanceDungeon(e)
         };
-        this.CtM = () =>
+        this.ygM = () =>
         {
             var e;
-            ActivityControllerHolder_1.ActivityControllerHolder.ActivityDangoBrawlController.TryLeaveIfActivityClosed() || (this.ftM ? (e = Object.assign(new DangoBrawlDefine_1.AfterLeaveInstanceDungeonOpenViewParam,
+            ActivityControllerHolder_1.ActivityControllerHolder.ActivityDangoBrawlController.TryLeaveIfActivityClosed() || (this.vgM ? (e = Object.assign(new DangoBrawlDefine_1.AfterLeaveInstanceDungeonOpenViewParam,
             {
                 OpenViewName: DangoBrawlDefine_1.EDangoBrawlViewName.RoleSelectView,
                 LevelId: this.x9l
             }), ActivityControllerHolder_1.ActivityControllerHolder.ActivityDangoBrawlController.RequestLeaveInstanceDungeon(e)) : ActivityControllerHolder_1.ActivityControllerHolder.ActivityDangoBrawlController.RestartInstanceDungeon())
         };
-        this.ptM = e =>
+        this.SgM = e =>
         {
-            this.ftM = 1 === e
+            this.vgM = 1 === e
         };
-        this.vtM = e =>
+        this.MgM = e =>
         {
             UiManager_1.UiManager.OpenView("DangoBrawlSettleRoleBagDetailView");
             this.GetExtendToggle(7)?.SetToggleState(0)
@@ -61,17 +61,17 @@ class DangoBrawlFailureSettleView extends UiViewBase_1.UiViewBase
     {
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIHorizontalLayout], [2, UE.UIItem], [3, UE.UIScrollViewWithScrollbarComponent], [4, UE.UIText], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIExtendToggle], [8, UE.UIExtendToggle], [9, UE.UIItem], [10, UE.UIText]];
         this.BtnBindInfo = [[7;
-this.vtM], [8;
-this.ptM]]
+this.MgM], [8;
+this.SgM]]
     }
     async OnBeforeStartAsync()
     {
-        this.seM = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1); this.eeM);
+        this.lmM = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1); this.rmM);
         this.jso = new DangoBrawlSettleButton_1.DangoBrawlFinalSettleButton;
-        this.gtM = new DangoBrawlSettleButton_1.DangoBrawlFinalSettleButton;
+        this.pgM = new DangoBrawlSettleButton_1.DangoBrawlFinalSettleButton;
         this.jso.OnClickCallBack = this._5e;
-        this.gtM.OnClickCallBack = this.CtM, await Promise.all([this.jso.CreateThenShowByActorAsync(this.GetItem(5).GetOwner());
-this.gtM.CreateThenShowByActorAsync(this.GetItem(6).GetOwner())])
+        this.pgM.OnClickCallBack = this.ygM, await Promise.all([this.jso.CreateThenShowByActorAsync(this.GetItem(5).GetOwner());
+this.pgM.CreateThenShowByActorAsync(this.GetItem(6).GetOwner())])
     }
     OnStart()
     {
@@ -81,9 +81,9 @@ this.gtM.CreateThenShowByActorAsync(this.GetItem(6).GetOwner())])
     OnAfterShow()
     {
         super.OnAfterShow();
-        this.ytM()
+        this.EgM()
     }
-    ytM()
+    EgM()
     {
         var e = ModelManager_1.ModelManager.DangoBrawlModel?.GetBattleManager(!1)?.GetDangoId(!0) ?? 0;
         e = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetRoleConfigById(e)?.AudioSettleDefeated;
@@ -113,7 +113,7 @@ this.gtM.CreateThenShowByActorAsync(this.GetItem(6).GetOwner())])
         n = r?.WinCount ?? 0;
         r = r?.PassConditionDesc ?? "", [o, n] = (this.GetText(0)?.SetText(o + "/" + n), i?.GetLevelModeInfo(t) ?? ["", 0]);
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(10), DangoBrawlDefine_1.EDangoBrawlTextKey.SettleTitle, o, n);
-        this.seM?.RefreshByData(DangoBrawlUtil_1.DangoBrawlUtil.BuildRetryHeartList(a, e)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), r)
+        this.lmM?.RefreshByData(DangoBrawlUtil_1.DangoBrawlUtil.BuildRetryHeartList(a, e)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), r)
     }
 }
 exports.DangoBrawlFailureSettleView = DangoBrawlFailureSettleView;

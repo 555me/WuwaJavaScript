@@ -41,7 +41,7 @@ class WorldMapModel extends ModelBase_1.ModelBase
         this.MapScaleMin = -0;
         this.MapScaleMax = -0;
         this.ScaleTier = 0;
-        this.g4M = 0;
+        this.WiE = 0;
         this.OutBoxScale = 0;
         this.zNl = !0;
         this.JNl = !0;
@@ -71,10 +71,10 @@ class WorldMapModel extends ModelBase_1.ModelBase
         this.IsCanAutoPilotTrack = !0;
         this.IsMapRangeVisible = !0;
         this.IsMultiMapVisible = !0;
-        this.MvM = 0;
-        this.EvM = -1;
-        this.IvM = -1;
-        this.TvM = void 0;
+        this.wBM = 0;
+        this.LBM = -1;
+        this.PBM = -1;
+        this.bBM = void 0;
         this.p3o = void 0;
         this.GEr = Info_1.Info.IsPlayInEditor;
         this.iMd = (e, t) =>
@@ -159,7 +159,7 @@ class WorldMapModel extends ModelBase_1.ModelBase
         this.WorldExtraUiCount = 0;
         this.IsCanAutoPilotTrack = !0;
         this.IsMapRangeVisible = !0;
-        this.IsMultiMapVisible = !0, MapLogger_1.MapLogger.Clear(), !(this.g4M = 0)
+        this.IsMultiMapVisible = !0, MapLogger_1.MapLogger.Clear(), !(this.WiE = 0)
     }
     OnLeaveLevel()
     {
@@ -173,7 +173,7 @@ class WorldMapModel extends ModelBase_1.ModelBase
     }
     SetScaleTier(e, t)
     {
-        2 !== e && (this.g4M = 0), e !== this.ScaleTier && (this.ScaleTier = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapScaleTierChanged, e, t))
+        2 !== e && (this.WiE = 0), e !== this.ScaleTier && (this.ScaleTier = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapScaleTierChanged, e, t))
     }
     InitScaleTier(e; t = 0)
     {
@@ -185,19 +185,19 @@ class WorldMapModel extends ModelBase_1.ModelBase
     }
     SetNavigateBoxArea(e, t)
     {
-        this.g4M = e === MapDefine_1.BOX_MAP_ID && 2 === WorldMapModel.GetAreaScaleTier(t) ? WorldMapModel.wvM(t) : 0
+        this.WiE = e === MapDefine_1.BOX_MAP_ID && 2 === WorldMapModel.GetAreaScaleTier(t) ? WorldMapModel.ABM(t) : 0
     }
     GetDisplayAreaList(e)
     {
-        var t = e === MapDefine_1.BOX_MAP_ID && 2 === this.ScaleTier && 0 !== this.g4M ? this.g4M : ModelManager_1.ModelManager.AreaModel.AreaInfo?.AreaId ?? 0;
-        return this.ScaleTier === this.MvM && t === this.EvM && e === this.IvM || (this.MvM = this.ScaleTier; this.EvM = t; this.IvM = e; this.TvM = this.RvM(e, t));
-        this.TvM
+        var t = e === MapDefine_1.BOX_MAP_ID && 2 === this.ScaleTier && 0 !== this.WiE ? this.WiE : ModelManager_1.ModelManager.AreaModel.AreaInfo?.AreaId ?? 0;
+        return this.ScaleTier === this.wBM && t === this.LBM && e === this.PBM || (this.wBM = this.ScaleTier; this.LBM = t; this.PBM = e; this.bBM = this.DBM(e, t));
+        this.bBM
     }
-    RvM(e, t)
+    DBM(e, t)
     {
-        if (WorldMapModel.IsBoxMapId(e)) return 2 === this.ScaleTier && 0 !== t ? [WorldMapModel.wvM(t)] : ConfigManager_1.ConfigManager.WorldMapConfig.GetBoxAreaList(this.ScaleTier)
+        if (WorldMapModel.IsBoxMapId(e)) return 2 === this.ScaleTier && 0 !== t ? [WorldMapModel.ABM(t)] : ConfigManager_1.ConfigManager.WorldMapConfig.GetBoxAreaList(this.ScaleTier)
     }
-    static wvM(e)
+    static ABM(e)
     {
         let t = ConfigManager_1.ConfigManager.AreaConfig.GetAreaInfo(e);
         for (; t;)
@@ -211,13 +211,13 @@ class WorldMapModel extends ModelBase_1.ModelBase
     }
     static GetAreaScaleTier(e)
     {
-        e = WorldMapModel.wvM(e);
+        e = WorldMapModel.ABM(e);
         return ConfigManager_1.ConfigManager.WorldMapConfig.IsOtherBoxArea(e) ? 2 : ConfigManager_1.ConfigManager.WorldMapConfig.IsBoxArea(e) ? 0 : ConfigManager_1.ConfigManager.WorldMapConfig.IsOutBoxArea(e) ? 1 : void 0
     }
     IsAreaInDisplay(e, t)
     {
         e = this.GetDisplayAreaList(e);
-        return void 0 === e || e.includes(WorldMapModel.wvM(t))
+        return void 0 === e || e.includes(WorldMapModel.ABM(t))
     }
     IsPositionInDisplay(e, t)
     {

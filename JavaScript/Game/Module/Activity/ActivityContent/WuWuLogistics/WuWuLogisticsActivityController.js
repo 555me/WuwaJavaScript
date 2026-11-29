@@ -38,11 +38,11 @@ class WuWuLogisticsActivityController extends ActivityControllerBase_1.ActivityC
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(24180; this.hnp), Net_1.Net.Register(29613; this.lnp)
+        Net_1.Net.Register(16402; this.hnp), Net_1.Net.Register(25162; this.lnp)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(24180), Net_1.Net.UnRegister(29613)
+        Net_1.Net.UnRegister(16402), Net_1.Net.UnRegister(25162)
     }
     OnAddEvents()
     {
@@ -77,10 +77,10 @@ class WuWuLogisticsActivityController extends ActivityControllerBase_1.ActivityC
     RequestTaskReward(r)
     {
         var e = Protocol_1.Aki.Protocol.zkC.create();
-        e.BVn = r, Net_1.Net.Call(20996, e; e =>
+        e.BVn = r, Net_1.Net.Call(22373, e; e =>
         {
             if (e)
-                if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20425);
+                if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 15932);
                 else
                 {
                     var t = this.GetActivityData();
@@ -99,9 +99,9 @@ class WuWuLogisticsActivityController extends ActivityControllerBase_1.ActivityC
     RequestTaskPackageReward(t)
     {
         var e = Protocol_1.Aki.Protocol.Rip.create();
-        e.wip = t, Net_1.Net.Call(18557, e; e =>
+        e.wip = t, Net_1.Net.Call(24418, e; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 17971) : (e = ModelManager_1.ModelManager.ActivityModel?.GetActivityById(this.ActivityId)) && ((e = e.GetTaskPackById(t)) && (e.HadReward = !0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WuWuLogisticsTaskUpdate), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.ActivityId), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityViewRefreshCurrent; this.ActivityId)))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25054) : (e = ModelManager_1.ModelManager.ActivityModel?.GetActivityById(this.ActivityId)) && ((e = e.GetTaskPackById(t)) && (e.HadReward = !0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WuWuLogisticsTaskUpdate), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.ActivityId), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityViewRefreshCurrent; this.ActivityId)))
         })
     }
 }

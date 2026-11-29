@@ -141,7 +141,7 @@ class BulletActionRunner
     static InitStat()
     {
         if (BulletConstant_1.BulletConstant.OpenActionStat && !(0 < this.qVo.length))
-            for (let t = 0; t < 20; t++) 6 === t ? this.qVo.push(Stats_1.Stat.Create("BulletActionInitCollision")) : 3 === t ? this.qVo.push(Stats_1.Stat.Create("BulletActionInitMove")) : 7 === t ? this.qVo.push(Stats_1.Stat.Create("BulletActionUpdateEffect")) : 13 === t ? this.qVo.push(Stats_1.Stat.Create("BulletActionDestroyBullet")) : 11 === t ? this.qVo.push(Stats_1.Stat.Create("BulletActionSummonBullet")) : BulletConstant_1.BulletConstant.OpenAllActionStat ? this.qVo.push(Stats_1.Stat.CreateNoFlameGraph("BulletAction" + t)) : this.qVo.push(void 0)
+            for (let t = 0; t < 21; t++) 6 === t ? this.qVo.push(Stats_1.Stat.Create("BulletActionInitCollision")) : 3 === t ? this.qVo.push(Stats_1.Stat.Create("BulletActionInitMove")) : 7 === t ? this.qVo.push(Stats_1.Stat.Create("BulletActionUpdateEffect")) : 13 === t ? this.qVo.push(Stats_1.Stat.Create("BulletActionDestroyBullet")) : 11 === t ? this.qVo.push(Stats_1.Stat.Create("BulletActionSummonBullet")) : BulletConstant_1.BulletConstant.OpenAllActionStat ? this.qVo.push(Stats_1.Stat.CreateNoFlameGraph("BulletAction" + t)) : this.qVo.push(void 0)
     }
 }(exports.BulletActionRunner = BulletActionRunner).BVo = Stats_1.Stat.Create("BulletActionRunner");
 BulletActionRunner.qVo = new Array;

@@ -247,7 +247,7 @@ e.GetClass().GetName()]), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("Reso
         if (c.Start(), !t) return Log_1.Log.CheckError() && Log_1.Log.Error("Resource", 1, "资源加载回调方法为空", ["path", e]), c.Stop(), ResourceSystem.lJ.Stop(), ResourceSystem.InvalidId;
         if (r < 100 || 106 <= r) return Log_1.Log.CheckError() && Log_1.Log.Error("Resource", 1, "资源加载优先级错误", ["path", e], ["priority", r]), c.Stop(), ResourceSystem.lJ.Stop(), ResourceSystem.InvalidId;
         let a = ++ResourceSystem.hJ;
-        const u = void 0;
+        const u = Stats_1.Stat.CreateWithStack("RS.LoadAsyncCallback-" + e, 1);
         m = ResourceSystem.nJ(e, s);
         if (!m) return ResourceSystem.zY.Push(new LoadCallbackTask(a, r, void 0, () =>
         {

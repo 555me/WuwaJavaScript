@@ -16,7 +16,7 @@ class FloatingSubtitleLanguageUtil
 {
     static GetFontSize(e)
     {
-        var t = FloatingSubtitleLanguageUtil.g2M(e);
+        var t = FloatingSubtitleLanguageUtil.EWM(e);
         return 0 < t ? t : e.Size
     }
     static EnableTextAdaptSize(e)
@@ -38,9 +38,9 @@ class FloatingSubtitleLanguageUtil
     }
     static RefreshSpaceMark(e, t, a)
     {
-        return !(!e || a <= 0 || FloatingSubtitleLanguageDiffPreprocessor_1.FloatingSubtitleLanguageDiffPreprocessor.GetLayoutTag() !== FloatingSubtitleLanguageDiffPreprocessor_1.FLOATING_SUBTITLE_VERTICAL_TAG || void 0 === (t = FloatingSubtitleLanguageUtil.w4M(t, a)) || (e.SetRichText(!0); e.SetText(t), 0))
+        return !(!e || a <= 0 || FloatingSubtitleLanguageDiffPreprocessor_1.FloatingSubtitleLanguageDiffPreprocessor.GetLayoutTag() !== FloatingSubtitleLanguageDiffPreprocessor_1.FLOATING_SUBTITLE_VERTICAL_TAG || void 0 === (t = FloatingSubtitleLanguageUtil.irE(t, a)) || (e.SetRichText(!0); e.SetText(t), 0))
     }
-    static w4M(r, i)
+    static irE(r, i)
     {
         if (r && r.includes(SPACE_MARK))
         {
@@ -68,10 +68,10 @@ class FloatingSubtitleLanguageUtil
         a = new Map;
         r = FloatingSubtitle2DAll_1.configFloatingSubtitle2DAll.GetConfigList();
         if (r)
-            for (const i of r) i.SequenceName === e && (t = FloatingSubtitleLanguageUtil.f2M(i), a.set(i.TextKey, 0 < t ? t : 1));
+            for (const i of r) i.SequenceName === e && (t = FloatingSubtitleLanguageUtil.IWM(i), a.set(i.TextKey, 0 < t ? t : 1));
         return a
     }
-    static g2M(e)
+    static EWM(e)
     {
         switch (LanguageSystem_1.LanguageSystem.PackageLanguageType)
         {
@@ -103,7 +103,7 @@ class FloatingSubtitleLanguageUtil
                 return 0
         }
     }
-    static f2M(e)
+    static IWM(e)
     {
         switch (LanguageSystem_1.LanguageSystem.PackageLanguageType)
         {

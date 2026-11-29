@@ -1,4 +1,14 @@
 "use strict";
+var __decorate = this && this.__decorate || function (e, f, t, r)
+{
+    var o;
+    a = arguments.length;
+    i = a < 3 ? f : null === r ? r = Object.getOwnPropertyDescriptor(f, t) : r;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) i = Reflect.decorate(e, f, t, r);
+    else
+        for (var u = e.length - 1; 0 <= u; u--)(o = e[u]) && (i = (a < 3 ? o(i) : 3 < a ? o(f, t, i) : o(f, t)) || i);
+    return 3 < a && i && Object.defineProperty(f, t, i), i
+};
 Object.defineProperty(exports, "__esModule",
 {
     value: !0
@@ -129,12 +139,16 @@ class BuffController extends ControllerBase_1.ControllerBase
         }
         return f
     }
+    static AssignDesc(e, f)
+    {
+        e.Desc = f
+    }
     static AddBuffRef(f)
     {
         this.MQo.Start();
         var e, t;
         r = new BuffTypes_1.BuffDefinition;
-        o = (r.Id = f.Id, Info_1.Info.IsBuildShipping || (r.Desc = ""); r.StackLimitCount = f.StackLimitCount; r.FormationPolicy = f.FormationPolicy; r.StackingType = f.StackingType; r.DefaultStackCount = f.DefaultStackCount; r.StackAppendCount = f.StackAppendCount; r.Probability = f.Probability; r.DurationMagnitude = f.DurationMagnitude; r.DurationPolicy = f.DurationPolicy; r.DurationMagnitude2 = f.DurationMagnitude2; r.DurationCalculationPolicy = f.DurationCalculationPolicy; r.DurationAffectedByBulletTime = f.bDurationAffectedByBulletTime; r.Period = f.Period; r.PeriodicInhibitionPolicy = f.PeriodicInhibitionPolicy; r.ExecutePeriodicOnAdd = f.bExecutePeriodicEffectOnApplication; r.StackDurationRefreshPolicy = f.StackDurationRefreshPolicy; r.StackPeriodResetPolicy = f.StackPeriodResetPolicy; r.StackExpirationRemoveNumber = f.StackExpirationRemoveNumber; r.DenyOverflowAdd = f.bDenyOverflowApplication; r.ClearStackOnOverflow = f.bClearStackOnOverflow, f.bOnlyLocalAdd && (0 === f.GameAttributeID && 0 === f.RelatedAttributeBuffId.length && 0 === f.GrantedTags.length && 0 === f.OverflowEffects.length && 0 === f.RoutineExpirationEffects.length && 0 === f.PrematureExpirationEffects.length && 0 === f.RelatedExtraEffectBuffId.length && 0 === f.ExtraEffectID && 0 === f.BuffAction.length ? r.OnlyLocalAdd = f.bOnlyLocalAdd : CombatLog_1.CombatLog.Error("Buff", void 0, '非"纯特效"Buff，被标记为"仅本地添加"，请检查Buff配置', ["BuffId", f.Id], ["BuffDesc", f.GeDesc])); this.WCC(f));
+        o = (r.Id = f.Id, Info_1.Info.IsBuildShipping || (r.Desc = ""; this.AssignDesc(r, f.GeDesc)); r.StackLimitCount = f.StackLimitCount; r.FormationPolicy = f.FormationPolicy; r.StackingType = f.StackingType; r.DefaultStackCount = f.DefaultStackCount; r.StackAppendCount = f.StackAppendCount; r.Probability = f.Probability; r.DurationMagnitude = f.DurationMagnitude; r.DurationPolicy = f.DurationPolicy; r.DurationMagnitude2 = f.DurationMagnitude2; r.DurationCalculationPolicy = f.DurationCalculationPolicy; r.DurationAffectedByBulletTime = f.bDurationAffectedByBulletTime; r.Period = f.Period; r.PeriodicInhibitionPolicy = f.PeriodicInhibitionPolicy; r.ExecutePeriodicOnAdd = f.bExecutePeriodicEffectOnApplication; r.StackDurationRefreshPolicy = f.StackDurationRefreshPolicy; r.StackPeriodResetPolicy = f.StackPeriodResetPolicy; r.StackExpirationRemoveNumber = f.StackExpirationRemoveNumber; r.DenyOverflowAdd = f.bDenyOverflowApplication; r.ClearStackOnOverflow = f.bClearStackOnOverflow, f.bOnlyLocalAdd && (0 === f.GameAttributeID && 0 === f.RelatedAttributeBuffId.length && 0 === f.GrantedTags.length && 0 === f.RemoveBuffWithTags.length && 0 === f.RemoveBuffWithTags2.length && 0 === f.OverflowEffects.length && 0 === f.RoutineExpirationEffects.length && 0 === f.PrematureExpirationEffects.length && 0 === f.RelatedExtraEffectBuffId.length && 0 === f.ExtraEffectID && 0 === f.BuffAction.length ? r.OnlyLocalAdd = f.bOnlyLocalAdd : CombatLog_1.CombatLog.Error("Buff", void 0, '非"纯特效"Buff，被标记为"仅本地添加"，请检查Buff配置', ["BuffId", f.Id], ["BuffDesc", f.GeDesc])); this.WCC(f));
         for (const C of o) C && 0 < C.GameAttributeID && r.Modifiers.push(
         {
             AttributeId: C.GameAttributeID,
@@ -146,7 +160,7 @@ class BuffController extends ControllerBase_1.ControllerBase
         r.RoutineExpirationEffects = f.RoutineExpirationEffects;
         r.OverflowEffects = f.OverflowEffects;
         r.GameplayCueIds = f.GameplayCueIds;
-        r.DeadRemove = f.DeadRemove, 0 < f.RemoveBuffWithTags.length && (r.RemoveBuffWithTags = f.RemoveBuffWithTags.map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e)).filter(e => void 0 !== e)), 0 < f.GrantedTags.length && (r.GrantedTags = f.GrantedTags.map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e)).filter(e => void 0 !== e)), 0 < f.ApplicationSourceTagRequirements.length && (r.AddInstigatorTagRequirements = f.ApplicationSourceTagRequirements.map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e)).filter(e => void 0 !== e)), 0 < f.ApplicationSourceTagIgnores.length && (r.AddInstigatorTagIgnores = f.ApplicationSourceTagIgnores.map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e)).filter(e => void 0 !== e)), 0 < f.ApplicationTagRequirements.length && (r.AddTagRequirements = f.ApplicationTagRequirements.map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e)).filter(e => void 0 !== e)), 0 < f.ApplicationTagIgnores.length && (r.AddTagIgnores = f.ApplicationTagIgnores.map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e)).filter(e => void 0 !== e)), 0 < f.OngoingTagRequirements.length && (r.ActivateTagRequirements = f.OngoingTagRequirements.map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e)).filter(e => void 0 !== e)), 0 < f.OngoingTagIgnores.length && (r.ActivateTagIgnores = f.OngoingTagIgnores.map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e)).filter(e => void 0 !== e)), 0 < f.RemovalTagRequirements.length && (r.RemoveTagExistAll = f.RemovalTagRequirements.map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e)).filter(e => void 0 !== e)), 0 < f.RemovalTagIgnores.length && (r.RemoveTagIgnores = f.RemovalTagIgnores.map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e)).filter(e => void 0 !== e)), 0 < f.GrantedApplicationImmunityTags.length && (r.ImmuneTags = f.GrantedApplicationImmunityTags.map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e)).filter(e => void 0 !== e)), 0 < f.GrantedApplicationImmunityTagIgnores.length && (r.ImmuneTagIgnores = f.GrantedApplicationImmunityTagIgnores.map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e)).filter(e => void 0 !== e));
+        r.DeadRemove = f.DeadRemove, 0 < f.RemoveBuffWithTags.length && (r.RemoveBuffWithTags = f.RemoveBuffWithTags.map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e)).filter(e => void 0 !== e)), 0 < f.RemoveBuffWithTags2.length && (r.RemoveBuffWithTags2 = f.RemoveBuffWithTags2.map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e)).filter(e => void 0 !== e)), 0 < f.GrantedTags.length && (r.GrantedTags = f.GrantedTags.map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e)).filter(e => void 0 !== e)), 0 < f.ApplicationSourceTagRequirements.length && (r.AddInstigatorTagRequirements = f.ApplicationSourceTagRequirements.map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e)).filter(e => void 0 !== e)), 0 < f.ApplicationSourceTagIgnores.length && (r.AddInstigatorTagIgnores = f.ApplicationSourceTagIgnores.map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e)).filter(e => void 0 !== e)), 0 < f.ApplicationTagRequirements.length && (r.AddTagRequirements = f.ApplicationTagRequirements.map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e)).filter(e => void 0 !== e)), 0 < f.ApplicationTagIgnores.length && (r.AddTagIgnores = f.ApplicationTagIgnores.map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e)).filter(e => void 0 !== e)), 0 < f.OngoingTagRequirements.length && (r.ActivateTagRequirements = f.OngoingTagRequirements.map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e)).filter(e => void 0 !== e)), 0 < f.OngoingTagIgnores.length && (r.ActivateTagIgnores = f.OngoingTagIgnores.map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e)).filter(e => void 0 !== e)), 0 < f.RemovalTagRequirements.length && (r.RemoveTagExistAll = f.RemovalTagRequirements.map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e)).filter(e => void 0 !== e)), 0 < f.RemovalTagIgnores.length && (r.RemoveTagIgnores = f.RemovalTagIgnores.map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e)).filter(e => void 0 !== e)), 0 < f.GrantedApplicationImmunityTags.length && (r.ImmuneTags = f.GrantedApplicationImmunityTags.map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e)).filter(e => void 0 !== e)), 0 < f.GrantedApplicationImmunityTagIgnores.length && (r.ImmuneTagIgnores = f.GrantedApplicationImmunityTagIgnores.map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e)).filter(e => void 0 !== e));
         for ([e, t] of this.vQo(f).entries())
             if (t && this.EQo(t))
             {
@@ -326,6 +340,6 @@ BuffController.C8g = new Set;
 BuffController.CueTimeLimit = new TimeLimit_1.TimeLimit(TIME_LIMIT_MICRO_SECOND);
 BuffController.F2v = "db_buff.db";
 BuffController.O2v = void 0;
-BuffController.MQo = Stats_1.Stat.Create("BuffController.AddBuffRef");
+BuffController.MQo = Stats_1.Stat.Create("BuffController.AddBuffRef"), __decorate([Macro_1.MethodPruner], BuffController, "AssignDesc", null);
 exports.default = BuffController;
 //# sourceMappingURL=CharacterBuffController.js.map

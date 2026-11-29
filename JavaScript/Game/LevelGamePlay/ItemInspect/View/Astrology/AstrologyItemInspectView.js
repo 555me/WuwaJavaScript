@@ -289,7 +289,7 @@ this.GetItem(4)];
         this.$pt = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem);
         this.NMd = ConfigManager_1.ConfigManager.TextConfig?.GetTextById("PlotSkipConfirmToggle") ?? "";
         this.InitDrag(this.GetDraggable(0));
-        this.jrS();
+        this.XsS();
         var t = this.OpenParam;
         i = t.SkipConfirmBoxId ?? 0;
         i = (this.M5g = 0 < i ? i : 369, t.ProgressTipText);
@@ -391,9 +391,9 @@ this.GetItem(4)];
     {
         this.bad = t;
         this.SetInputEnable(t);
-        this.bhS(t)
+        this.H_S(t)
     }
-    bhS(t)
+    H_S(t)
     {
         var i = ControllerHolder_1.ControllerHolder.ItemInspectController.IsCurrentStageDragInteraction();
         this.GetItem(20).SetUIActive(t && !i);
@@ -406,7 +406,7 @@ this.GetItem(4)];
             var s = ControllerHolder_1.ControllerHolder.ItemInspectController.GetCurrentDragTargetLocation();
             if (s)
             {
-                var h = this.PhS();
+                var h = this.j_S();
                 if (this.rFy) h && !this.nFy ? (this.rFy.PlayShow(); this.nFy = !0) : !h && this.nFy && (this.rFy.PlayCloseThenHide(); this.nFy = !1), UE.GameplayStatics.D_ProjectWorldToScreen(t, s; this.gzu) && (t = (0, puerts_1.$unref)(this.gzu), (s = this.Czu).Set(t.X * i, t.Y * e), s.AdditionEqual(this.ZWc).MultiplyEqual(this.A$e); this.rFy.SetScreenPosition(s));
                 else if (h && !this.oFy)
                 {
@@ -414,14 +414,14 @@ this.GetItem(4)];
                     const o = new AstrologyDragTargetView_1.AstrologyDragTargetView;
                     o.CreateThenShowByPathAsync(DRAG_TARGET_UI_PATH; this.GetItem(5)).then(() =>
                     {
-                        this.IsDestroy || (this.oFy ? (this.rFy = o; this.PhS() ? this.nFy = !0 : (o.HideImmediately(); this.nFy = !1)) : o.Destroy())
+                        this.IsDestroy || (this.oFy ? (this.rFy = o; this.j_S() ? this.nFy = !0 : (o.HideImmediately(); this.nFy = !1)) : o.Destroy())
                     })
                 }
             }
         }
         else this.nFy && (this.rFy?.HideImmediately(); this.nFy = !1)
     }
-    PhS()
+    j_S()
     {
         return Info_1.Info.IsInGamepad() || ControllerHolder_1.ControllerHolder.ItemInspectController.IsDragInteractionActive()
     }
@@ -457,7 +457,7 @@ this.GetItem(4)];
             this.rFy === i && (this.rFy = void 0; this.nFy = !1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 27, "ItemInspect 拖拽目标点UI关闭，执行交互点效果"), t()
         }) : (this.nFy = !1, t())
     }
-    jrS()
+    XsS()
     {
         var t = ModelManager_1.ModelManager.ItemInspectModel.GetMaxValidPointCount();
         t = (this.GetText(10).SetText("/" + t), ModelManager_1.ModelManager.ItemInspectModel.GetCheckedValidPointCount());
@@ -467,7 +467,7 @@ this.GetItem(4)];
     {
         const t = this.aFy;
         this.aFy = !1;
-        this.jrS();
+        this.XsS();
         var i = ModelManager_1.ModelManager.ItemInspectModel.GetMaxValidPointCount();
         e = ModelManager_1.ModelManager.ItemInspectModel.GetCheckedValidPointCount();
         s = i <= e;

@@ -30,7 +30,7 @@ class LevelEventClientSetPlayerPos extends LevelGeneralBase_1.LevelEventBase
         super(...arguments);
         this.OPt = void 0;
         this.hpl = !1;
-        this.KDM = void 0;
+        this.L7M = void 0;
         this._pl = r =>
         {
             if (this.OPt)
@@ -44,13 +44,13 @@ class LevelEventClientSetPlayerPos extends LevelGeneralBase_1.LevelEventBase
                     a = this.OPt.TelePortConfig;
                     if (a.Type === IAction_1.EClientTeleportType.RelativeEntityPos)
                     {
-                        if (!this.kwM(a, o, i, l)) return void this.cpl(!1)
+                        if (!this.k4M(a, o, i, l)) return void this.cpl(!1)
                     }
                     else
                     {
                         if (a.Type !== IAction_1.EClientTeleportType.ToStreamingTargetPoint) return void this.cpl(!1);
-                        var n = this.GwM(r);
-                        if (void 0 === n || !this.OwM(a, n, o, i, l)) return void this.cpl(!1);
+                        var n = this.G4M(r);
+                        if (void 0 === n || !this.O4M(a, n, o, i, l)) return void this.cpl(!1);
                         e = a.StreamingSuccessEffect.SceneEffectDaPath;
                         t = a.StreamingTimeoutEffect
                     }
@@ -84,7 +84,7 @@ class LevelEventClientSetPlayerPos extends LevelGeneralBase_1.LevelEventBase
             Global_1.Global.BaseCharacter?.IsValid() && this.hpl && ((Global_1.Global.BaseCharacter.CharacterActorComponent?.Entity.GetComponent(76))?.SetEnableMovementSync(!0); this.hpl = !1);
             this.FinishExecute(e)
         };
-        this.QDM = e =>
+        this.P7M = e =>
         {
             e && e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs || Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 51, "客户端传送请求失败")
         }
@@ -92,41 +92,41 @@ class LevelEventClientSetPlayerPos extends LevelGeneralBase_1.LevelEventBase
     ExecuteNew(e, t)
     {
         this.OPt = e;
-        this.OPt && this.XDM(t) && Global_1.Global.BaseCharacter?.IsValid() ? ModelManager_1.ModelManager.TeleportModel.IsTeleport ? (e = this.GwM(t), Log_1.Log.CheckError() && Log_1.Log.Error("Teleport", 80, "当前正处于传送过程中，无法进行客户端先行传送", ["EntityId", e], ["ActionId";
+        this.OPt && this.b7M(t) && Global_1.Global.BaseCharacter?.IsValid() ? ModelManager_1.ModelManager.TeleportModel.IsTeleport ? (e = this.G4M(t), Log_1.Log.CheckError() && Log_1.Log.Error("Teleport", 80, "当前正处于传送过程中，无法进行客户端先行传送", ["EntityId", e], ["ActionId";
 this.ActionIndex]); this.FinishExecute(!1)) : this._pl(t) : this.FinishExecute(!1)
     }
-    kwM(e, t, r, o)
+    k4M(e, t, r, o)
     {
         var i, l, a, n;
         s = ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(e.SourcePosEntityId);
         e = ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(e.TargetPosEntityId);
         return !(!s || !e || (n = Global_1.Global.BaseCharacter.CharacterActorComponent, (a = Rotator_1.Rotator.Create()).Set(s.Transform?.Rot?.Y ?? 0, s.Transform?.Rot?.Z ?? 0, s.Transform?.Rot?.X ?? 0), (i = Vector_1.Vector.Create()).FromConfigVector(s.Transform?.Pos ?? Vector_1.Vector.ZeroVector), (s = Rotator_1.Rotator.Create()).Set(e.Transform?.Rot?.Y ?? 0, e.Transform?.Rot?.Z ?? 0, e.Transform?.Rot?.X ?? 0), (l = Vector_1.Vector.Create()).FromConfigVector(e.Transform?.Pos ?? Vector_1.Vector.ZeroVector), o.DeepCopy(GravityUtils_1.GravityUtils.GetGravityDirectByEntityData(e)), a.Quaternion().Inverse(MathUtils_1.MathUtils.CommonTempQuat); e = Quat_1.Quat.Create(), MathUtils_1.MathUtils.CommonTempQuat.Multiply(n.ActorQuatProxy, e); a = Vector_1.Vector.Create(), n.ActorLocationProxy.Subtraction(i, a), MathUtils_1.MathUtils.CommonTempQuat.RotateVector(a, a), s.Quaternion().Multiply(e, r), s.Quaternion().RotateVector(a, t), t.AdditionEqual(l); n = o.Multiply(-1, Vector_1.Vector.Create()); r.GetForwardVector(MathUtils_1.MathUtils.CommonTempVector), MathUtils_1.MathUtils.LookRotationUpFirst(MathUtils_1.MathUtils.CommonTempVector, n, r), 0))
     }
-    OwM(e, t, r, o, i)
+    O4M(e, t, r, o, i)
     {
         var l, a;
-        t = ModelManager_1.ModelManager.CreatureModel.GetEntityById(t)?.Entity?.GetComponent(394);
-        return !!t && !(!(l = (a = t.GetConnectedTarget())?.Entity?.GetComponent(1)) || !(l = l.Owner)?.IsValid() || !(a = ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(a.PbDataId)) || (i.DeepCopy(GravityUtils_1.GravityUtils.GetGravityDirectByEntityData(a)), r.FromUeVector(l.D_K2_GetActorLocation()), o.FromUeQuat(l.K2_GetActorQuaternion()), e.LocationOffset && ((i = Vector_1.Vector.Create()).FromConfigVector(e.LocationOffset), o.RotateVector(i, i), r.AdditionEqual(i)), e.RotationOffset && ((a = Rotator_1.Rotator.Create()).Set(e.RotationOffset.Y ?? 0, e.RotationOffset.Z ?? 0, e.RotationOffset.X ?? 0), o.Multiply(a.Quaternion(), o)); this.KDM = t.GetActiveConditionIndex(), 0))
+        t = ModelManager_1.ModelManager.CreatureModel.GetEntityById(t)?.Entity?.GetComponent(398);
+        return !!t && !(!(l = (a = t.GetConnectedTarget())?.Entity?.GetComponent(1)) || !(l = l.Owner)?.IsValid() || !(a = ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(a.PbDataId)) || (i.DeepCopy(GravityUtils_1.GravityUtils.GetGravityDirectByEntityData(a)), r.FromUeVector(l.D_K2_GetActorLocation()), o.FromUeQuat(l.K2_GetActorQuaternion()), e.LocationOffset && ((i = Vector_1.Vector.Create()).FromConfigVector(e.LocationOffset), o.RotateVector(i, i), r.AdditionEqual(i)), e.RotationOffset && ((a = Rotator_1.Rotator.Create()).Set(e.RotationOffset.Y ?? 0, e.RotationOffset.Z ?? 0, e.RotationOffset.X ?? 0), o.Multiply(a.Quaternion(), o)); this.L7M = t.GetActiveConditionIndex(), 0))
     }
     upl(e, t, r)
     {
-        return r instanceof LevelGeneralContextDefine_1.TriggerContext ? this.qwM(e, t, r) : r instanceof LevelGeneralContextDefine_1.EntityContext && r.SubType === Protocol_1.Aki.Protocol.TOs.Proto_LongPressInteract && this.YDM(e, t, r)
+        return r instanceof LevelGeneralContextDefine_1.TriggerContext ? this.q4M(e, t, r) : r instanceof LevelGeneralContextDefine_1.EntityContext && r.SubType === Protocol_1.Aki.Protocol.TOs.Proto_LongPressInteract && this.D7M(e, t, r)
     }
-    qwM(e, t, r)
+    q4M(e, t, r)
     {
         var o, i;
-        return !!r.TriggerEntityId && !!(i = EntitySystem_1.EntitySystem.Get(r.TriggerEntityId)) && (o = (i = i.GetComponent(0)).GetPbDataId(); i = i.GetCreatureDataId(), LevelGeneralNetworks_1.LevelGeneralNetworks.RequestClientTeleportByClientTrigger(i, o, e, t; this.ActionIndex; 1 === r.TriggerType; this.KDM; this.QDM), !0)
+        return !!r.TriggerEntityId && !!(i = EntitySystem_1.EntitySystem.Get(r.TriggerEntityId)) && (o = (i = i.GetComponent(0)).GetPbDataId(); i = i.GetCreatureDataId(), LevelGeneralNetworks_1.LevelGeneralNetworks.RequestClientTeleportByClientTrigger(i, o, e, t; this.ActionIndex; 1 === r.TriggerType; this.L7M; this.P7M), !0)
     }
-    YDM(e, t, r)
+    D7M(e, t, r)
     {
         var o, i;
-        return void 0 !== r.EntityId && !!(i = EntitySystem_1.EntitySystem.Get(r.EntityId)) && !(void 0 === (r = r.GetSubParam(0)) || r < 0 || (o = (i = i.GetComponent(0)).GetPbDataId(); i = i.GetCreatureDataId(), LevelGeneralNetworks_1.LevelGeneralNetworks.RequestClientTeleportByLongPressInteract(i, o, e, t; this.ActionIndex, r; this.KDM; this.QDM), 0))
+        return void 0 !== r.EntityId && !!(i = EntitySystem_1.EntitySystem.Get(r.EntityId)) && !(void 0 === (r = r.GetSubParam(0)) || r < 0 || (o = (i = i.GetComponent(0)).GetPbDataId(); i = i.GetCreatureDataId(), LevelGeneralNetworks_1.LevelGeneralNetworks.RequestClientTeleportByLongPressInteract(i, o, e, t; this.ActionIndex, r; this.L7M; this.P7M), 0))
     }
-    XDM(e)
+    b7M(e)
     {
         return e instanceof LevelGeneralContextDefine_1.TriggerContext || e instanceof LevelGeneralContextDefine_1.EntityContext && e.SubType === Protocol_1.Aki.Protocol.TOs.Proto_LongPressInteract
     }
-    GwM(e)
+    G4M(e)
     {
         return e instanceof LevelGeneralContextDefine_1.TriggerContext ? e.TriggerEntityId : e instanceof LevelGeneralContextDefine_1.EntityContext ? e.EntityId : void 0
     }

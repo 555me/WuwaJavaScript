@@ -18,11 +18,11 @@ class MoraleBattleController extends ControllerBase_1.ControllerBase
 {
     static OnInit()
     {
-        return Net_1.Net.Register(21439; this.pL1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCloseLoadingView; this.jJa), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMoraleIndomitableLevelChanged; this.Myu), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharOnBuffAddShowMoraleBuffTips; this.i2u), !0
+        return Net_1.Net.Register(24721; this.pL1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCloseLoadingView; this.jJa), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMoraleIndomitableLevelChanged; this.Myu), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharOnBuffAddShowMoraleBuffTips; this.i2u), !0
     }
     static OnClear()
     {
-        return Net_1.Net.UnRegister(21439), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCloseLoadingView; this.jJa), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMoraleIndomitableLevelChanged; this.Myu), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharOnBuffAddShowMoraleBuffTips; this.i2u), !0
+        return Net_1.Net.UnRegister(24721), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCloseLoadingView; this.jJa), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMoraleIndomitableLevelChanged; this.Myu), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharOnBuffAddShowMoraleBuffTips; this.i2u), !0
     }
     static OnLeaveLevel()
     {

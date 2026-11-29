@@ -94,11 +94,11 @@ let CharacterSwingComponent = CharacterSwingComponent_1 = class CharacterSwingCo
         return this.Hte = this.Entity.GetComponent(3);
         this.Gce = this.Entity.GetComponent(51);
         this.oRe = this.Entity.GetComponent(196);
-        this.Lie = this.Entity.GetComponent(227), !0
+        this.Lie = this.Entity.GetComponent(229), !0
     }
     OnTick(t)
     {
-        this.IsStartSwing && this.elm && this.Man?.Entity?.GetComponent(224)?.GetIsSceneInteractionLoadCompleted() && (this.Hrm?.IsRole ? this.CbC() : this.pbC(); this.IsStartSwing = !1), 1 !== this.SwingState && 2 !== this.SwingState || !this.Gce?.HasMoveInput || this.ExitLoopSwing()
+        this.IsStartSwing && this.elm && this.Man?.Entity?.GetComponent(226)?.GetIsSceneInteractionLoadCompleted() && (this.Hrm?.IsRole ? this.CbC() : this.pbC(); this.IsStartSwing = !1), 1 !== this.SwingState && 2 !== this.SwingState || !this.Gce?.HasMoveInput || this.ExitLoopSwing()
     }
     StartSwing(t, i; e = !1)
     {
@@ -171,7 +171,7 @@ this.Hte?.CreatureData.GetPbDataId()]); this.$rm() ? (this.ilm(1); this.fbC && t
     }
     $rm()
     {
-        var t = this.Man?.Entity?.GetComponent(224);
+        var t = this.Man?.Entity?.GetComponent(226);
         if (!this.Man || !t) return !1;
         this.Man.Possess(this.Entity);
         this.Man.IgnoreCollision();
@@ -231,20 +231,20 @@ this.Hte?.CreatureData.GetPbDataId()]); this.$rm() ? (this.ilm(1); this.fbC && t
     }
     FTe(t)
     {
-        t = t.GetComponent(224);
+        t = t.GetComponent(226);
         t && t.Entity && this.HTe(t, !0);
         this.Hte.Actor.CapsuleComponent.SetCollisionResponseToChannel(2, 0)
     }
     VTe(t)
     {
-        this.Hte.Actor.CapsuleComponent.SetCollisionResponseToChannel(2, 2), t && (t = t.GetComponent(224)) && t.Entity && this.HTe(t, !1)
+        this.Hte.Actor.CapsuleComponent.SetCollisionResponseToChannel(2, 2), t && (t = t.GetComponent(226)) && t.Entity && this.HTe(t, !1)
     }
     HTe(t, i)
     {
         var e = t.Entity.GetComponent(0)?.GetPbDataId() ?? 0;
         e = ModelManager_1.ModelManager.CreatureModel.GetOwnerEntity(e);
         let s = void 0;
-        s = e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e))?.Valid ? e.Entity.GetComponent(224) : t;
+        s = e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e))?.Valid ? e.Entity.GetComponent(226) : t;
         var e = (0, puerts_1.$ref)(void 0);
         h = (s.Owner.GetAttachedActors(e), (0, puerts_1.$unref)(e));
         r = h.Num();
@@ -328,8 +328,8 @@ this.Hte?.CreatureData.GetPbDataId()], ["newType", CharacterSwingComponent_1.olm
     {
         var i = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t);
         e = i?.Entity;
-        s = e?.GetComponent(219);
-        h = e?.GetComponent(224);
+        s = e?.GetComponent(221);
+        h = e?.GetComponent(226);
         return this.Man = s?.GetSubEntityInteractLogicController(), !!(e && s && h && this.Man) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 43, "[CharacterSwing] 拿到荡秋千椅子", ["ChairEntity", i?.Entity?.Id], ["ChairPbDataId", t]), !0)
     }
     static olm(t)
@@ -352,6 +352,6 @@ this.Hte?.CreatureData.GetPbDataId()], ["newType", CharacterSwingComponent_1.olm
         return ""
     }
 };
-CharacterSwingComponent = CharacterSwingComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(343)], CharacterSwingComponent);
+CharacterSwingComponent = CharacterSwingComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(345)], CharacterSwingComponent);
 exports.CharacterSwingComponent = CharacterSwingComponent;
 //# sourceMappingURL=CharacterSwingComponent.js.map

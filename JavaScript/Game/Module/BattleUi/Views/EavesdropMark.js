@@ -10,12 +10,9 @@ EntitySystem_1 = require("../../../../Core/Entity/EntitySystem");
 Rotator_1 = require("../../../../Core/Utils/Math/Rotator");
 Vector_1 = require("../../../../Core/Utils/Math/Vector");
 CameraController_1 = require("../../../Camera/CameraController");
-EventDefine_1 = require("../../../Common/Event/EventDefine");
-EventSystem_1 = require("../../../Common/Event/EventSystem");
 Global_1 = require("../../../Global");
 GlobalData_1 = require("../../../GlobalData");
 UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase");
-SneakController_1 = require("../../../World/Controller/SneakController");
 LevelSequencePlayer_1 = require("../../Common/LevelSequencePlayer");
 UPDATE_TOLERATION = .1;
 HEAD_OFFSET = 150;
@@ -34,9 +31,9 @@ class EavesdropMark extends UiPanelBase_1.UiPanelBase
     constructor(t, i)
     {
         super();
-        this.E$e = void 0;
         this.A2n = void 0;
         this.U2n = void 0;
+        this.Hte = void 0;
         this.yen = void 0;
         this.JZ = void 0;
         this.R2n = void 0;
@@ -47,6 +44,14 @@ class EavesdropMark extends UiPanelBase_1.UiPanelBase
         this.B2n = 3;
         this.w2n = 3;
         this.$Ha = -1;
+        this.rXt = !1;
+        this.lRS = !1;
+        this._RS = !1;
+        this.uRS = void 0;
+        this.cRS = !0;
+        this.dRS = !1;
+        this.mRS = Vector_1.Vector.Create();
+        this.gRS = Vector_1.Vector.Create();
         this.b2n = (t, i) =>
         {
             i && 0 !== this.B2n && this.PlayChangeToNormalSeq()
@@ -76,18 +81,10 @@ class EavesdropMark extends UiPanelBase_1.UiPanelBase
                     this.k2n();
                     break;
                 case 3:
-                    EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RemoveEavesdropMark; this.A2n)
+                    this.uRS(this.A2n)
             }
             else t === TAKING_START && this.SPe?.PlaySequencePurely(TAKING_LOOP)
-        };
-        this.gYe = () =>
-        {
-            this.SetActive(!0)
-        };
-        this.fYe = () =>
-        {
-            this.SetActive(!1)
-        }, GlobalData_1.GlobalData.World && (this.E$e = t; this.A2n = i; t = EntitySystem_1.EntitySystem.Get(i)) && (this.U2n = t.GetComponent(227); this.U2n.AddTagAddOrRemoveListener(normalTag; this.b2n); this.U2n.AddTagAddOrRemoveListener(startTakingTag; this.q2n); this.U2n.AddTagAddOrRemoveListener(endTag; this.G2n))
+        }, GlobalData_1.GlobalData.World && (this.A2n = t; this.uRS = i; i = EntitySystem_1.EntitySystem.Get(t)) && (this.U2n = i.GetComponent(229); this.Hte = i.GetComponent(3); this.U2n.AddTagAddOrRemoveListener(normalTag; this.b2n); this.U2n.AddTagAddOrRemoveListener(startTakingTag; this.q2n); this.U2n.AddTagAddOrRemoveListener(endTag; this.G2n))
     }
     OnRegisterComponent()
     {
@@ -106,32 +103,38 @@ class EavesdropMark extends UiPanelBase_1.UiPanelBase
         this.P2n?.SetUIActive(!1);
         this.SPe.PlaySequencePurely(NORMAL_START);
         this.B2n = 0;
-        this.yen = this.E$e.GetComponentByClass(UE.SkeletalMeshComponent.StaticClass());
+        this.rXt = !0;
+        this.yen = this.Hte.SkeletalMesh;
         var t = this.F2n();
         this.T_e();
-        this.Swr(), void 0 !== t && SneakController_1.SneakController.IsSneaking && (this.$Ha < t && !this.GetActive() ? this.SetActive(!0) : this.$Ha >= t && this.GetActive() && this.SetActive(!1));
-        this.RootItem.SetUIRelativeScale3D(Vector_1.Vector.Create(.5, .5, .5).ToUeVectorOld(!0))
+        this.Swr();
+        this.dRS = void 0 !== t && t <= this.$Ha;
+        this.Lri();
+        this.RootItem.SetUIRelativeScale3D(Vector_1.Vector.Create(.5, .5, .5).ToUeVectorOld(!0));
+        this.lRS ? (this.lRS = !1; this.PlayFoundSeq()) : this._RS && (this._RS = !1; this.PlayEndSeq())
     }
     Update()
     {
-        var t = this.F2n();
-        this.T_e();
-        this.Swr(), void 0 !== t && SneakController_1.SneakController.IsSneaking && (this.$Ha < t && this.GetActive() ? this.SetActive(!1) : this.$Ha >= t && !this.GetActive() && this.SetActive(!0))
+        var t;
+        this.Hte?.Valid && this.U2n?.Valid && this.yen?.IsValid() ? (t = this.F2n(); this.T_e(); this.Swr(); this.dRS = void 0 !== t && t <= this.$Ha; this.Lri()) : this.SetActive(!1)
     }
     T_e()
     {
         var t = CameraController_1.CameraController.MainModel.CameraRotator;
         i = t.Yaw + 90;
         t = t.Pitch - 90;
-        e = Rotator_1.Rotator.Create(this.RootItem.RelativeRotation);
-        Math.abs(i - this.$1t.Yaw) < UPDATE_TOLERATION && Math.abs(t - this.$1t.Roll) < UPDATE_TOLERATION && e.Equals(this.$1t, UPDATE_TOLERATION) || (this.$1t.Yaw = i; this.$1t.Pitch = 0; this.$1t.Roll = t; this.RootItem?.SetUIRelativeRotation(this.$1t.ToUeRotator()))
+        s = Rotator_1.Rotator.Create(this.RootItem.RelativeRotation);
+        Math.abs(i - this.$1t.Yaw) < UPDATE_TOLERATION && Math.abs(t - this.$1t.Roll) < UPDATE_TOLERATION && s.Equals(this.$1t, UPDATE_TOLERATION) || (this.$1t.Yaw = i; this.$1t.Pitch = 0; this.$1t.Roll = t; this.RootItem?.SetUIRelativeRotation(this.$1t.ToUeRotator()))
     }
     F2n()
     {
         var t = Global_1.Global.BaseCharacter?.CharacterActorComponent?.ActorLocationProxy;
-        i = this.E$e?.D_K2_GetActorLocation();
-        if (t && i) return i = Vector_1.Vector.Create(i).SubtractionEqual(Vector_1.Vector.Create(t));
-        this.R2n?.SetText(Math.round(i.Size() / 100).toString() + " 米"), i.Size();
+        i = this.Hte?.ActorLocationProxy;
+        if (t && i) return this.mRS.DeepCopy(i);
+        this.gRS.DeepCopy(t);
+        this.mRS.SubtractionEqual(this.gRS);
+        i = this.mRS.Size();
+        this.R2n?.SetText(Math.round(i / 100).toString() + " 米"), i;
         this.R2n?.SetText("")
     }
     Swr()
@@ -142,7 +145,7 @@ class EavesdropMark extends UiPanelBase_1.UiPanelBase
     }
     PlayFoundSeq()
     {
-        2 !== this.B2n && (0 === this.B2n ? (this.SPe?.PlaySequencePurely(NORMAL_END); this.w2n = 2) : 1 === this.B2n && (this.SPe?.PlaySequencePurely(TAKING_END); this.w2n = 2))
+        this.rXt ? 2 !== this.B2n && (0 === this.B2n ? (this.SPe?.PlaySequencePurely(NORMAL_END); this.w2n = 2) : 1 === this.B2n && (this.SPe?.PlaySequencePurely(TAKING_END); this.w2n = 2)) : (this.lRS = !0; this._RS = !1)
     }
     N2n()
     {
@@ -158,7 +161,7 @@ class EavesdropMark extends UiPanelBase_1.UiPanelBase
     }
     PlayEndSeq()
     {
-        3 !== this.B2n && (1 === this.B2n ? this.SPe?.PlaySequencePurely(TAKING_END) : 0 === this.B2n && this.SPe?.PlaySequencePurely(NORMAL_END); this.B2n = 3)
+        this.rXt ? 3 !== this.B2n && (1 === this.B2n ? this.SPe?.PlaySequencePurely(TAKING_END) : 0 === this.B2n && this.SPe?.PlaySequencePurely(NORMAL_END); this.B2n = 3) : (this._RS = !0; this.lRS = !1)
     }
     PlayTakingSeq()
     {
@@ -177,12 +180,25 @@ class EavesdropMark extends UiPanelBase_1.UiPanelBase
     Initialize(t, i)
     {
         this.CreateThenShowByResourceIdAsync("UiItem_Eavesdrop", t);
-        this.$Ha = i;
-        this.SetActive(SneakController_1.SneakController.IsSneaking), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SneakStart; this.gYe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SneakEnd; this.fYe)
+        this.$Ha = i
+    }
+    SetGameplayVisible(t)
+    {
+        this.cRS = t;
+        this.Lri()
+    }
+    Lri()
+    {
+        this.SetActive(this.cRS && this.dRS)
     }
     OnBeforeDestroy()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SneakStart; this.gYe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SneakEnd; this.fYe)
+        this.rXt = !1;
+        this.lRS = !1;
+        this._RS = !1;
+        this.U2n?.RemoveTagAddOrRemoveListener(normalTag; this.b2n);
+        this.U2n?.RemoveTagAddOrRemoveListener(startTakingTag; this.q2n);
+        this.U2n?.RemoveTagAddOrRemoveListener(endTag; this.G2n)
     }
     OnEnd()
     {}

@@ -50,11 +50,11 @@ class LevelPlayController extends ControllerWithAssistantBase_1.ControllerWithAs
 {
     static OnRegisterNetEvent()
     {
-        super.OnRegisterNetEvent(), Net_1.Net.Register(28525, LevelPlayController.Opi), Net_1.Net.Register(28089, LevelPlayController.kpi), Net_1.Net.Register(22822, LevelPlayController.hzv), Net_1.Net.Register(19272, LevelPlayController.Fpi), Net_1.Net.Register(27112, LevelPlayController.Vpi), Net_1.Net.Register(28613, LevelPlayController.Hpi), Net_1.Net.Register(25269, LevelPlayController.jpi), Net_1.Net.Register(27910, LevelPlayController.oja)
+        super.OnRegisterNetEvent(), Net_1.Net.Register(16382, LevelPlayController.Opi), Net_1.Net.Register(17969, LevelPlayController.kpi), Net_1.Net.Register(19145, LevelPlayController.hzv), Net_1.Net.Register(29478, LevelPlayController.Fpi), Net_1.Net.Register(22962, LevelPlayController.Vpi), Net_1.Net.Register(19919, LevelPlayController.Hpi), Net_1.Net.Register(29185, LevelPlayController.jpi), Net_1.Net.Register(21919, LevelPlayController.oja)
     }
     static OnUnRegisterNetEvent()
     {
-        super.OnRegisterNetEvent(), Net_1.Net.UnRegister(28525), Net_1.Net.UnRegister(28089), Net_1.Net.UnRegister(22822), Net_1.Net.UnRegister(19272), Net_1.Net.UnRegister(27112), Net_1.Net.UnRegister(28613), Net_1.Net.UnRegister(25269), Net_1.Net.UnRegister(27910)
+        super.OnRegisterNetEvent(), Net_1.Net.UnRegister(16382), Net_1.Net.UnRegister(17969), Net_1.Net.UnRegister(19145), Net_1.Net.UnRegister(29478), Net_1.Net.UnRegister(22962), Net_1.Net.UnRegister(19919), Net_1.Net.UnRegister(29185), Net_1.Net.UnRegister(21919)
     }
     static OnAddEvents()
     {
@@ -186,7 +186,7 @@ class LevelPlayController extends ControllerWithAssistantBase_1.ControllerWithAs
                             const C = LevelPlayController.pcm(o); -
                             1 !== C && (g.SetBtnText(0, ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey("Text_ButtonTextRetry_Text", "")), g.FunctionMap.set(1, () =>
                             {
-                                ModelManager_1.ModelManager.LevelPlayModel.IsInReceiveReward = !1, LevelGeneralNetworks_1.LevelGeneralNetworks.RequestEntityInteractOption(l, C; e => M.Entity?.GetComponent(219)?.GetInteractController()?.HandleInteractResponse(e.Q4n, e.UIs))
+                                ModelManager_1.ModelManager.LevelPlayModel.IsInReceiveReward = !1, LevelGeneralNetworks_1.LevelGeneralNetworks.RequestEntityInteractOption(l, C; e => M.Entity?.GetComponent(221)?.GetInteractController()?.HandleInteractResponse(e.Q4n, e.UIs))
                             })), g.FunctionMap.set(2, () =>
                             {
                                 LevelPlayController.Qpi(L) && LevelPlayController.RequestReceiveReward(l, 1, y)
@@ -223,7 +223,7 @@ class LevelPlayController extends ControllerWithAssistantBase_1.ControllerWithAs
             F4n: MathUtils_1.MathUtils.NumberToLong(e),
             Cal: r
         });
-        ModelManager_1.ModelManager.ActivityRegressModel.LastUnGetRewardLevelPlayId = l.Id, Net_1.Net.Call(20160, e; e =>
+        ModelManager_1.ModelManager.ActivityRegressModel.LastUnGetRewardLevelPlayId = l.Id, Net_1.Net.Call(20456, e; e =>
         {
             ModelManager_1.ModelManager.ActivityRegressModel.LastUnGetRewardLevelPlayId = 0, e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (e = ConfigManager_1.ConfigManager.ErrorCodeConfig.GetTextByErrorId(e.Q4n), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(e)) : l.UpdateCanGetReward(!1)
         })
@@ -260,7 +260,7 @@ class LevelPlayController extends ControllerWithAssistantBase_1.ControllerWithAs
         {
             e = ActorUtils_1.ActorUtils.GetEntityByActor(e);
             if (!e?.Valid || !e.Entity?.Valid) return;
-            var o = e.Entity.CheckGetComponent(227);
+            var o = e.Entity.CheckGetComponent(229);
             if (!o) return;
             for (let e = 0; r = t.GameplayTags.Num(); e < r;
                 ++e)

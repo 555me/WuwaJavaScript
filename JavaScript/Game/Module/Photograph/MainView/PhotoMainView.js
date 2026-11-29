@@ -50,47 +50,47 @@ class PhotoMainView extends UiTickViewBase_1.UiTickViewBase
     {
         super(...arguments);
         this.yil = new PhotoMainViewModel_1.PhotoMainViewModel;
-        this.tbM = new PhotoJoystickOwnerController_1.PhotoJoystickOwnerController;
+        this.T5M = new PhotoJoystickOwnerController_1.PhotoJoystickOwnerController;
         this.iF1 = void 0;
         this.tf0 = void 0;
         this.JAu = void 0;
-        this.pIM = void 0;
-        this.o6M = void 0;
-        this.HCM = void 0;
-        this.jCM = !1;
-        this.qbM = !1;
-        this.FbM = !1;
-        this.$CM = void 0;
-        this.ibM = 0;
-        this.rbM = 0;
+        this.EOM = void 0;
+        this.OaE = void 0;
+        this.QDM = void 0;
+        this.XDM = !1;
+        this.f6M = !1;
+        this.C6M = !1;
+        this.YDM = void 0;
+        this.R5M = 0;
+        this.w5M = 0;
         this.bzt = !1;
         this.idy = 0;
         this.rdy = 0;
         this.edy = 0;
         this.tdy = 0;
-        this.KCM = 0;
+        this.JDM = 0;
         this.cSl = !1;
         this.mSl = !0;
         this.Q_t = Vector2D_1.Vector2D.Create();
-        this.JTM = 0;
-        this.ZTM = 0;
-        this.eRM = !0;
-        this.tRM = 0;
-        this.iRM = 0;
-        this.rRM = 0;
-        this.oRM = 0;
-        this.QCM = 0;
-        this.XCM = !1;
-        this.YCM = !1;
-        this.zCM = t =>
+        this.cNM = 0;
+        this.dNM = 0;
+        this.mNM = !0;
+        this.gNM = 0;
+        this.fNM = 0;
+        this.CNM = 0;
+        this.pNM = 0;
+        this.ZDM = 0;
+        this.eAM = !1;
+        this.tAM = !1;
+        this.iAM = t =>
         {
             ControllerHolder_1.ControllerHolder.PhotographController.OnCameraTiltRollChanged(t)
         };
-        this.JCM = (t, i) =>
+        this.rAM = (t, i) =>
         {
             ControllerHolder_1.ControllerHolder.PhotographController.OnTemplateDepthOfFieldChanged(t, i)
         };
-        this.nRM = () =>
+        this.vNM = () =>
         {
             this.tf0?.OpenLastDetailPanel()
         };
@@ -104,18 +104,18 @@ class PhotoMainView extends UiTickViewBase_1.UiTickViewBase
         };
         this.O8i = (t, i) =>
         {
-            0 === i || !Info_1.Info.IsInGamepad() || this.WCM || (ControllerHolder_1.ControllerHolder.InputDistributeController.InputAxis(InputMappingsDefine_1.axisMappings.PhotoFov, -i); this.JAu?.SyncFovFromCamera())
+            0 === i || !Info_1.Info.IsInGamepad() || this.zDM || (ControllerHolder_1.ControllerHolder.InputDistributeController.InputAxis(InputMappingsDefine_1.axisMappings.PhotoFov, -i); this.JAu?.SyncFovFromCamera())
         };
         this.k8i = (t, i) =>
         {
-            0 === i || !Info_1.Info.IsInGamepad() || this.WCM || (ControllerHolder_1.ControllerHolder.InputDistributeController.InputAxis(InputMappingsDefine_1.axisMappings.PhotoFov, -i); this.JAu?.SyncFovFromCamera())
+            0 === i || !Info_1.Info.IsInGamepad() || this.zDM || (ControllerHolder_1.ControllerHolder.InputDistributeController.InputAxis(InputMappingsDefine_1.axisMappings.PhotoFov, -i); this.JAu?.SyncFovFromCamera())
         };
         this.vWi = (t, i) =>
         {
-            switch (this.tbM.Current)
+            switch (this.T5M.Current)
             {
                 case 2:
-                    this.rbM = i;
+                    this.w5M = i;
                     break;
                 case 0:
                     0 !== i && ControllerHolder_1.ControllerHolder.InputDistributeController.InputAxis(InputMappingsDefine_1.axisMappings.PhotoMoveUp, i)
@@ -123,10 +123,10 @@ class PhotoMainView extends UiTickViewBase_1.UiTickViewBase
         };
         this.MWi = (t, i) =>
         {
-            switch (this.tbM.Current)
+            switch (this.T5M.Current)
             {
                 case 2:
-                    this.ibM = i;
+                    this.R5M = i;
                     break;
                 case 0:
                     0 !== i && ControllerHolder_1.ControllerHolder.InputDistributeController.InputAxis(InputMappingsDefine_1.axisMappings.PhotoMoveRight, i)
@@ -159,33 +159,33 @@ class PhotoMainView extends UiTickViewBase_1.UiTickViewBase
         this.xgt = t =>
         {
             this.bzt = !1;
-            this.cSl || (this.zTM || this.dSl(!0); this.WCM ? this.e0M() : t && (t = t.pointerPosition; t = new UE.Vector2D(t.X, t.Y), ControllerHolder_1.ControllerHolder.PhotographController.FocusAtScreenPosition(t); this.t0M(t)))
+            this.cSl || (this.uNM || this.dSl(!0); this.zDM ? this.nAM() : t && (t = t.pointerPosition; t = new UE.Vector2D(t.X, t.Y), ControllerHolder_1.ControllerHolder.PhotographController.FocusAtScreenPosition(t); this.sAM(t)))
         };
-        this.i0M = t =>
+        this.aAM = t =>
         {
-            t ? this.vIM() : this.GetItem(8)?.SetUIActive(!1)
+            t ? this.IOM() : this.GetItem(8)?.SetUIActive(!1)
         };
-        this.yIM = async t =>
+        this.TOM = async t =>
         {
-            3 === t ? AudioSystem_1.AudioSystem.PostEvent("play_ui_camera_zoom_out") : (t = new CustomPromise_1.CustomPromise; this.pIM = t; this.RootActor?.OnSequencePlayEvent.Bind(this.SIM); this.UiViewSequence?.RemoveSequenceFinishEvent("Switch3"; this.n6M); this.UiViewSequence?.AddSequenceFinishEvent("Switch3"; this.n6M); this.PlayOrReplaySequence("Switch3", !0), await t.Promise; this.pIM === t && (this.pIM = void 0; this.RootActor?.OnSequencePlayEvent.Unbind()))
+            3 === t ? AudioSystem_1.AudioSystem.PostEvent("play_ui_camera_zoom_out") : (t = new CustomPromise_1.CustomPromise; this.EOM = t; this.RootActor?.OnSequencePlayEvent.Bind(this.ROM); this.UiViewSequence?.RemoveSequenceFinishEvent("Switch3"; this.qaE); this.UiViewSequence?.AddSequenceFinishEvent("Switch3"; this.qaE); this.PlayOrReplaySequence("Switch3", !0), await t.Promise; this.EOM === t && (this.EOM = void 0; this.RootActor?.OnSequencePlayEvent.Unbind()))
         };
-        this.s6M = async t =>
+        this.FaE = async t =>
         {
-            3 !== t && this.UiViewSequence?.HasSequenceNameInPlaying("Switch3") && (t = new CustomPromise_1.CustomPromise, await (this.o6M = t).Promise; this.o6M === t) && (this.o6M = void 0)
+            3 !== t && this.UiViewSequence?.HasSequenceNameInPlaying("Switch3") && (t = new CustomPromise_1.CustomPromise, await (this.OaE = t).Promise; this.OaE === t) && (this.OaE = void 0)
         };
-        this.n6M = () =>
+        this.qaE = () =>
         {
-            this.o6M?.SetResult(!0)
+            this.OaE?.SetResult(!0)
         };
-        this.SIM = (t, i) =>
+        this.ROM = (t, i) =>
         {
-            i === SWITCH_MODE_BLACK_SCREEN_EVENT && this.pIM?.SetResult(!0)
+            i === SWITCH_MODE_BLACK_SCREEN_EVENT && this.EOM?.SetResult(!0)
         };
-        this.r0M = () =>
+        this.hAM = () =>
         {
             this.PlayOrReplaySequence("Close1")
         };
-        this.o0M = () =>
+        this.lAM = () =>
         {
             this.PlayOrReplaySequence("BaseStart")
         };
@@ -195,37 +195,37 @@ class PhotoMainView extends UiTickViewBase_1.UiTickViewBase
         };
         this.vWd = t =>
         {
-            t && 0 !== t.scrollAxisValue && (this.KCM += t.scrollAxisValue)
+            t && 0 !== t.scrollAxisValue && (this.JDM += t.scrollAxisValue)
         };
-        this.sRM = (t, i) =>
+        this.yNM = (t, i) =>
         {
-            Info_1.Info.IsInGamepad() && (0 === i ? this.aRM() : 1 !== i || this.j3M(t) || this.hRM())
+            Info_1.Info.IsInGamepad() && (0 === i ? this.SNM() : 1 !== i || this.ciE(t) || this.MNM())
         };
-        this.lRM = (t, i) =>
+        this.ENM = (t, i) =>
         {
-            this.zTM && (this.JTM = i)
+            this.uNM && (this.cNM = i)
         };
-        this._RM = (t, i) =>
+        this.INM = (t, i) =>
         {
-            this.zTM && (this.ZTM = i)
+            this.uNM && (this.dNM = i)
         };
-        this.uRM = () =>
+        this.TNM = () =>
         {
             var t;
-            this.zTM && (t = this.GetButton(12)?.RootUIComp) && (t = this.cRM(t.GetLGUISpaceAbsolutePosition()), ControllerHolder_1.ControllerHolder.PhotographController.FocusAtScreenPosition(t); this.t0M(t))
+            this.uNM && (t = this.GetButton(12)?.RootUIComp) && (t = this.RNM(t.GetLGUISpaceAbsolutePosition()), ControllerHolder_1.ControllerHolder.PhotographController.FocusAtScreenPosition(t); this.sAM(t))
         };
         this.Etl = (t, i) =>
         {
-            2 !== i && (this.hRM(); this.v5M())
+            2 !== i && (this.MNM(); this.CaE())
         };
-        this.n0M = () =>
+        this._AM = () =>
         {
             this.dSl(!1)
         };
         this._dy = t =>
         {
-            this.DAM();
-            this.uOM()
+            this.c9M();
+            this.SXM()
         };
         this.NEl = () =>
         {
@@ -233,82 +233,82 @@ class PhotoMainView extends UiTickViewBase_1.UiTickViewBase
         };
         this.Tvv = (t, i) =>
         {
-            t ? (this.dSl(!1); this.e0M(); this.iF1?.SetUiActive(i); this.XCM = !0; this.v5M(); this.GetItem(8)?.SetUIActive(!1); this.GetItem(7)?.SetUIActive(!1)) : (this.dSl(!0); this.iF1?.SetUiActive(!1); this.XCM = !1; this.v5M(); this.a0M(ControllerHolder_1.ControllerHolder.PhotographController.IsAuxiliaryLineOn()));
-            this.s0M(this.yil.CurrentFrameId)
+            t ? (this.dSl(!1); this.nAM(); this.iF1?.SetUiActive(i); this.eAM = !0; this.CaE(); this.GetItem(8)?.SetUIActive(!1); this.GetItem(7)?.SetUIActive(!1)) : (this.dSl(!0); this.iF1?.SetUiActive(!1); this.eAM = !1; this.CaE(); this.cAM(ControllerHolder_1.ControllerHolder.PhotographController.IsAuxiliaryLineOn()));
+            this.uAM(this.yil.CurrentFrameId)
         };
-        this.a0M = t =>
+        this.cAM = t =>
         {
             this.GetItem(7)?.SetUIActive(t)
         };
-        this.h0M = () =>
+        this.dAM = () =>
         {
             ControllerHolder_1.ControllerHolder.PhotographController.ClosePhotoCamera()
         };
-        this.u0M = t =>
+        this.fAM = t =>
         {
             this.yil.SetStickerId(t.Id);
-            this.HCM ? (this.HCM.SetData(t); this.NbM(!0); this.c0M(this.HCM)) : (this.$CM = t; this.jCM ? this.qbM = !1 : this.d0M())
+            this.QDM ? (this.QDM.SetData(t); this.p6M(!0); this.CAM(this.QDM)) : (this.YDM = t; this.XDM ? this.f6M = !1 : this.pAM())
         };
-        this.c0M = t =>
+        this.CAM = t =>
         {
-            this.HCM === t && this.FbM && this.m0M(!0)
+            this.QDM === t && this.C6M && this.vAM(!0)
         };
-        this.g0M = t =>
+        this.yAM = t =>
         {
-            if (this.HCM === t && this.FbM)
+            if (this.QDM === t && this.C6M)
             {
-                this.m0M(!1);
-                this.NbM(!1);
+                this.vAM(!1);
+                this.p6M(!1);
                 this.yil.SetStickerId(0);
                 for (const i of this.yil.OnStickerRemoved) i()
             }
         };
-        this.VbM = () =>
+        this.v6M = () =>
         {
-            this.HCM && (this.jCM ? this.qbM = !0 : this.g0M(this.HCM))
+            this.QDM && (this.XDM ? this.f6M = !0 : this.yAM(this.QDM))
         };
-        this.f0M = t =>
+        this.SAM = t =>
         {
             this.tf0?.SetStickerEditing(t);
             this.JAu?.SetStickerEditing(t)
         };
-        this.dRM = () =>
+        this.wNM = () =>
         {
-            this.HCM && this.FbM && this.c0M(this.HCM)
+            this.QDM && this.C6M && this.CAM(this.QDM)
         };
-        this.mRM = () =>
+        this.LNM = () =>
         {
-            this.e0M()
+            this.nAM()
         };
-        this.gRM = t =>
+        this.PNM = t =>
         {
-            this.WCM && this.HCM && this.FbM && this.HCM.ChangeScaleByDelta(t * (CommonParamById_1.configCommonParamById.GetFloatConfig("PhotoStickerScaleStep") ?? .01))
+            this.zDM && this.QDM && this.C6M && this.QDM.ChangeScaleByDelta(t * (CommonParamById_1.configCommonParamById.GetFloatConfig("PhotoStickerScaleStep") ?? .01))
         };
-        this.obM = () =>
+        this.L5M = () =>
         {
-            this.tbM.OnNavigationFocusChanged()
+            this.T5M.OnNavigationFocusChanged()
         };
-        this.$PM = (t, i) =>
+        this.u5M = (t, i) =>
         {
             switch (t)
             {
                 case 2:
-                    this.ibM = 0;
-                    this.rbM = 0;
-                    this.HCM?.SetSelected(!1);
+                    this.R5M = 0;
+                    this.w5M = 0;
+                    this.QDM?.SetSelected(!1);
                     for (const e of this.yil.OnStickerSelectedChanged) e(!1);
                     this.GetItem(20)?.SetUIActive(this.mSl);
                     break;
                 case 3:
-                    this.JTM = 0;
-                    this.ZTM = 0;
+                    this.cNM = 0;
+                    this.dNM = 0;
                     this.GetButton(12)?.RootUIComp?.SetUIActive(!1);
                     this.dSl(!0, !0)
             }
             switch (i)
             {
                 case 2:
-                    this.HCM?.SetSelected(!0);
+                    this.QDM?.SetSelected(!0);
                     for (const s of this.yil.OnStickerSelectedChanged) s(!0);
                     this.GetItem(20)?.SetUIActive(!1);
                     break;
@@ -316,66 +316,66 @@ class PhotoMainView extends UiTickViewBase_1.UiTickViewBase
                     this.GetButton(12)?.RootUIComp?.SetUIActive(!0);
                     this.dSl(!1, !0)
             }
-            this.v5M()
+            this.CaE()
         };
-        this.C0M = t =>
+        this.MAM = t =>
         {
-            this.s0M(t)
+            this.uAM(t)
         };
         this.ZL1 = () =>
         {
-            this.eRM = !0;
-            this.s0M(this.yil.CurrentFrameId)
+            this.mNM = !0;
+            this.uAM(this.yil.CurrentFrameId)
         }
     }
-    get WCM()
+    get zDM()
     {
-        return 2 === this.tbM.Current
+        return 2 === this.T5M.Current
     }
-    get zTM()
+    get uNM()
     {
-        return 3 === this.tbM.Current
+        return 3 === this.T5M.Current
     }
     OnRegisterComponent()
     {
         this.ComponentRegisterInfos = [[0, UE.UIDraggableComponent], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UIItem], [9, UE.UIItem], [10, UE.UIItem], [11, UE.UITexture], [12, UE.UIButtonComponent], [13, UE.UIText], [14, UE.UIItem], [15, UE.UIItem], [16, UE.UIItem], [17, UE.UIItem], [18, UE.UIItem], [19, UE.UIItem], [20, UE.UIItem]];
         this.BtnBindInfo = [[12;
-this.uRM]]
+this.TNM]]
     }
     async OnBeforeStartAsync()
     {
-        ControllerHolder_1.ControllerHolder.PhotographController.CurrentJoystickOwner = this.tbM;
-        this.tbM.OnOwnerChanged.add(this.$PM);
-        this.tbM.InitNavigationFocusState(), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Kuro.KuroEnableScreenFilter 1");
+        ControllerHolder_1.ControllerHolder.PhotographController.CurrentJoystickOwner = this.T5M;
+        this.T5M.OnOwnerChanged.add(this.u5M);
+        this.T5M.InitNavigationFocusState(), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Kuro.KuroEnableScreenFilter 1");
         var t = ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
         t = (FormationDataController_1.FormationDataController.AddPlayerTag(t, -1305636340), ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent.EnterPhotoCamera(0, void 0), ControllerHolder_1.ControllerHolder.PhotographController.ApplyModeSetupOptions(0, void 0); this.yil.SetMode(0), ControllerHolder_1.ControllerHolder.PhotographController.CloseBlackScreen(); this.iF1 = new PhotoSaveMarkItem_1.PhotoSaveMarkItem; this.iF1.CreateByActorAsync(this.GetItem(1).GetOwner()));
         i = (this.tf0 = new PhotoLeftPanel_1.PhotoLeftPanel; this.tf0.SetViewModel(this.yil); this.tf0.CreateThenShowByActorAsync(this.GetItem(3).GetOwner()));
         e = (this.JAu = new PhotoRightPanel_1.PhotoRightPanel; this.JAu.SetViewModel(this.yil); this.JAu.CreateThenShowByActorAsync(this.GetItem(4).GetOwner()));
         await Promise.all([t, i, e]);
         this.GetItem(14)?.SetUIActive(!1);
-        this.DAM()
+        this.c9M()
     }
     OnStart()
     {
-        this.yil.OnRequestClose.add(this.h0M);
-        this.yil.OnRequestHideUi.add(this.n0M);
-        this.yil.OnRequestCreateSticker.add(this.u0M);
-        this.yil.OnRequestRemoveSticker.add(this.VbM);
-        this.yil.OnStickerSelectedChanged.add(this.f0M);
-        this.yil.OnFrameSelected.add(this.C0M);
-        this.yil.OnRequestPlaySwitchModeAnim = this.yIM;
-        this.yil.OnRequestWaitSwitchModeAnimEnd = this.s6M;
-        this.yil.OnDetailPanelClosed.add(this.r0M);
-        this.yil.OnDetailPanelOpened.add(this.o0M);
-        this.yil.OnModeChanged.add(this._dy), ControllerHolder_1.ControllerHolder.PhotographController.OnAuxiliaryLineChanged.add(this.a0M), ControllerHolder_1.ControllerHolder.PhotographController.OnRequestOpenLastDetailPanel.add(this.nRM), ControllerHolder_1.ControllerHolder.PhotographController.OnRequestSelectSticker.add(this.dRM), ControllerHolder_1.ControllerHolder.PhotographController.OnRequestDeselectSticker.add(this.mRM), ControllerHolder_1.ControllerHolder.PhotographController.OnRequestChangeStickerScale.add(this.gRM), ControllerHolder_1.ControllerHolder.PhotographController.OnManualFocusChanged.add(this.i0M);
-        this.a0M(ControllerHolder_1.ControllerHolder.PhotographController.IsAuxiliaryLineOn());
+        this.yil.OnRequestClose.add(this.dAM);
+        this.yil.OnRequestHideUi.add(this._AM);
+        this.yil.OnRequestCreateSticker.add(this.fAM);
+        this.yil.OnRequestRemoveSticker.add(this.v6M);
+        this.yil.OnStickerSelectedChanged.add(this.SAM);
+        this.yil.OnFrameSelected.add(this.MAM);
+        this.yil.OnRequestPlaySwitchModeAnim = this.TOM;
+        this.yil.OnRequestWaitSwitchModeAnimEnd = this.FaE;
+        this.yil.OnDetailPanelClosed.add(this.hAM);
+        this.yil.OnDetailPanelOpened.add(this.lAM);
+        this.yil.OnModeChanged.add(this._dy), ControllerHolder_1.ControllerHolder.PhotographController.OnAuxiliaryLineChanged.add(this.cAM), ControllerHolder_1.ControllerHolder.PhotographController.OnRequestOpenLastDetailPanel.add(this.vNM), ControllerHolder_1.ControllerHolder.PhotographController.OnRequestSelectSticker.add(this.wNM), ControllerHolder_1.ControllerHolder.PhotographController.OnRequestDeselectSticker.add(this.LNM), ControllerHolder_1.ControllerHolder.PhotographController.OnRequestChangeStickerScale.add(this.PNM), ControllerHolder_1.ControllerHolder.PhotographController.OnManualFocusChanged.add(this.aAM);
+        this.cAM(ControllerHolder_1.ControllerHolder.PhotographController.IsAuxiliaryLineOn());
         this.GetItem(8)?.SetUIActive(!1);
         var t = ControllerHolder_1.ControllerHolder.PhotographController.GetPhotoCamera();
-        t?.OnTiltRollChanged.add(this.zCM), t?.OnTemplateDepthOfFieldChanged.add(this.JCM)
+        t?.OnTiltRollChanged.add(this.iAM), t?.OnTemplateDepthOfFieldChanged.add(this.rAM)
     }
     OnAfterPlayStartSequence()
     {
-        super.OnAfterPlayStartSequence(), ControllerHolder_1.ControllerHolder.PhotographController.GetManualFocusOn() && this.vIM()
+        super.OnAfterPlayStartSequence(), ControllerHolder_1.ControllerHolder.PhotographController.GetManualFocusOn() && this.IOM()
     }
     OnBeforeShow()
     {
@@ -383,15 +383,15 @@ this.uRM]]
     }
     OnAddEventListener()
     {
-        ControllerHolder_1.ControllerHolder.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiIncrease; this.O8i), ControllerHolder_1.ControllerHolder.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiReduce; this.k8i), ControllerHolder_1.ControllerHolder.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiMoveForward; this.vWi), ControllerHolder_1.ControllerHolder.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiMoveRight; this.MWi), ControllerHolder_1.ControllerHolder.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiLookUp; this.q8i), ControllerHolder_1.ControllerHolder.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiTurn; this.G8i), ControllerHolder_1.ControllerHolder.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiLookInOut; this.lYp), ControllerHolder_1.ControllerHolder.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiCamRotate2; this.tIv), ControllerHolder_1.ControllerHolder.InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.UI键盘Q手柄LB; this.sRM), ControllerHolder_1.ControllerHolder.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.CameraFocusHor; this.lRM), ControllerHolder_1.ControllerHolder.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.CameraFocusVer; this._RM), ControllerHolder_1.ControllerHolder.InputDistributeController.BindTouches([InputMappingsDefine_1.touchIdMappings.Touch1, InputMappingsDefine_1.touchIdMappings.Touch2]; this.Eqt);
+        ControllerHolder_1.ControllerHolder.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiIncrease; this.O8i), ControllerHolder_1.ControllerHolder.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiReduce; this.k8i), ControllerHolder_1.ControllerHolder.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiMoveForward; this.vWi), ControllerHolder_1.ControllerHolder.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiMoveRight; this.MWi), ControllerHolder_1.ControllerHolder.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiLookUp; this.q8i), ControllerHolder_1.ControllerHolder.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiTurn; this.G8i), ControllerHolder_1.ControllerHolder.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiLookInOut; this.lYp), ControllerHolder_1.ControllerHolder.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiCamRotate2; this.tIv), ControllerHolder_1.ControllerHolder.InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.UI键盘Q手柄LB; this.yNM), ControllerHolder_1.ControllerHolder.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.CameraFocusHor; this.ENM), ControllerHolder_1.ControllerHolder.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.CameraFocusVer; this.INM), ControllerHolder_1.ControllerHolder.InputDistributeController.BindTouches([InputMappingsDefine_1.touchIdMappings.Touch1, InputMappingsDefine_1.touchIdMappings.Touch2]; this.Eqt);
         var t = this.GetDraggable(0);
-        t.OnPointerBeginDragCallBack.Bind(this.Pgt), t.OnPointerDownCallBack.Bind(this.Pgt), t.OnPointerDragCallBack.Bind(this.bQi), t.OnPointerEndDragCallBack.Bind(this.xgt), t.OnPointerUpCallBack.Bind(this.xgt), t.OnPointerScrollCallBack.Bind(this.vWd), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhotographViewCaptureMode; this.Tvv), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UIViewPortSizeChanged; this.ZL1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UpdateNavigationListener; this.obM), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OpenView; this.Rvv), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView; this.Lvv), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhotographSetVisible; this.NEl), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerMainTypeChange; this.Etl)
+        t.OnPointerBeginDragCallBack.Bind(this.Pgt), t.OnPointerDownCallBack.Bind(this.Pgt), t.OnPointerDragCallBack.Bind(this.bQi), t.OnPointerEndDragCallBack.Bind(this.xgt), t.OnPointerUpCallBack.Bind(this.xgt), t.OnPointerScrollCallBack.Bind(this.vWd), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhotographViewCaptureMode; this.Tvv), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UIViewPortSizeChanged; this.ZL1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UpdateNavigationListener; this.L5M), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OpenView; this.Rvv), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView; this.Lvv), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhotographSetVisible; this.NEl), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerMainTypeChange; this.Etl)
     }
     OnTick(t)
     {
-        var i = this.yil.FovInputValue + this.KCM;
-        0 !== i && (ControllerHolder_1.ControllerHolder.InputDistributeController.InputAxis(InputMappingsDefine_1.axisMappings.PhotoFov, -i); this.JAu?.SyncFovFromCamera(); this.KCM = 0), 0 !== this.yil.MoveForwardInputValue && ControllerHolder_1.ControllerHolder.InputDistributeController.InputAxis(InputMappingsDefine_1.axisMappings.PhotoMoveForward; this.yil.MoveForwardInputValue), 0 !== this.yil.MoveRightInputValue && ControllerHolder_1.ControllerHolder.InputDistributeController.InputAxis(InputMappingsDefine_1.axisMappings.PhotoMoveRight; this.yil.MoveRightInputValue), 0 !== this.yil.MoveUpInputValue && ControllerHolder_1.ControllerHolder.InputDistributeController.InputAxis(InputMappingsDefine_1.axisMappings.PhotoMoveUp; this.yil.MoveUpInputValue);
-        0 === this.edy && 0 === this.tdy || (ControllerHolder_1.ControllerHolder.InputDistributeController.InputAxis(InputMappingsDefine_1.axisMappings.PhotoPitch; this.edy), ControllerHolder_1.ControllerHolder.InputDistributeController.InputAxis(InputMappingsDefine_1.axisMappings.PhotoYaw; this.tdy); this.edy = 0; this.tdy = 0), !this.zTM || 0 === this.JTM && 0 === this.ZTM || this.fRM(t), !this.WCM || 0 === this.ibM && 0 === this.rbM || this.nbM(t);
+        var i = this.yil.FovInputValue + this.JDM;
+        0 !== i && (ControllerHolder_1.ControllerHolder.InputDistributeController.InputAxis(InputMappingsDefine_1.axisMappings.PhotoFov, -i); this.JAu?.SyncFovFromCamera(); this.JDM = 0), 0 !== this.yil.MoveForwardInputValue && ControllerHolder_1.ControllerHolder.InputDistributeController.InputAxis(InputMappingsDefine_1.axisMappings.PhotoMoveForward; this.yil.MoveForwardInputValue), 0 !== this.yil.MoveRightInputValue && ControllerHolder_1.ControllerHolder.InputDistributeController.InputAxis(InputMappingsDefine_1.axisMappings.PhotoMoveRight; this.yil.MoveRightInputValue), 0 !== this.yil.MoveUpInputValue && ControllerHolder_1.ControllerHolder.InputDistributeController.InputAxis(InputMappingsDefine_1.axisMappings.PhotoMoveUp; this.yil.MoveUpInputValue);
+        0 === this.edy && 0 === this.tdy || (ControllerHolder_1.ControllerHolder.InputDistributeController.InputAxis(InputMappingsDefine_1.axisMappings.PhotoPitch; this.edy), ControllerHolder_1.ControllerHolder.InputDistributeController.InputAxis(InputMappingsDefine_1.axisMappings.PhotoYaw; this.tdy); this.edy = 0; this.tdy = 0), !this.uNM || 0 === this.cNM && 0 === this.dNM || this.bNM(t), !this.zDM || 0 === this.R5M && 0 === this.w5M || this.P5M(t);
         this.tf0?.TickCurrentDetail(t);
         this.tf0?.TickMoveCtrl(t);
         this.IJo()
@@ -402,54 +402,54 @@ this.uRM]]
     }
     OnRemoveEventListener()
     {
-        ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.UiIncrease; this.O8i), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.UiReduce; this.k8i), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.UiMoveForward; this.vWi), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.UiMoveRight; this.MWi), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.UiLookUp; this.q8i), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.UiTurn; this.G8i), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.UiLookInOut; this.lYp), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.UiCamRotate2; this.tIv), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAction(InputMappingsDefine_1.actionMappings.UI键盘Q手柄LB; this.sRM), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.CameraFocusHor; this.lRM), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.CameraFocusVer; this._RM), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindTouches([InputMappingsDefine_1.touchIdMappings.Touch1, InputMappingsDefine_1.touchIdMappings.Touch2]; this.Eqt);
+        ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.UiIncrease; this.O8i), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.UiReduce; this.k8i), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.UiMoveForward; this.vWi), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.UiMoveRight; this.MWi), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.UiLookUp; this.q8i), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.UiTurn; this.G8i), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.UiLookInOut; this.lYp), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.UiCamRotate2; this.tIv), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAction(InputMappingsDefine_1.actionMappings.UI键盘Q手柄LB; this.yNM), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.CameraFocusHor; this.ENM), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.CameraFocusVer; this.INM), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindTouches([InputMappingsDefine_1.touchIdMappings.Touch1, InputMappingsDefine_1.touchIdMappings.Touch2]; this.Eqt);
         var t = this.GetDraggable(0);
-        t.OnPointerBeginDragCallBack.Unbind(), t.OnPointerDownCallBack.Unbind(), t.OnPointerDragCallBack.Unbind(), t.OnPointerEndDragCallBack.Unbind(), t.OnPointerUpCallBack.Unbind(), t.OnPointerScrollCallBack.Unbind(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhotographViewCaptureMode; this.Tvv), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UIViewPortSizeChanged; this.ZL1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UpdateNavigationListener; this.obM), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OpenView; this.Rvv), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView; this.Lvv), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhotographSetVisible; this.NEl), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerMainTypeChange; this.Etl);
+        t.OnPointerBeginDragCallBack.Unbind(), t.OnPointerDownCallBack.Unbind(), t.OnPointerDragCallBack.Unbind(), t.OnPointerEndDragCallBack.Unbind(), t.OnPointerUpCallBack.Unbind(), t.OnPointerScrollCallBack.Unbind(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhotographViewCaptureMode; this.Tvv), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UIViewPortSizeChanged; this.ZL1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UpdateNavigationListener; this.L5M), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OpenView; this.Rvv), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView; this.Lvv), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhotographSetVisible; this.NEl), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerMainTypeChange; this.Etl);
         this.Cdy();
-        this.hRM()
+        this.MNM()
     }
     OnBeforeDestroy()
     {
         super.OnBeforeDestroy();
         var t = ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
-        t = (FormationDataController_1.FormationDataController.RemovePlayerTag(t, -1305636340), ControllerHolder_1.ControllerHolder.PhotographController.ResetPhotoCamera(); this.GetItem(8)?.SetUIActive(!1); this.yil.OnRequestClose.delete(this.h0M); this.yil.OnRequestHideUi.delete(this.n0M); this.yil.OnRequestCreateSticker.delete(this.u0M); this.yil.OnRequestRemoveSticker.delete(this.VbM); this.yil.OnStickerSelectedChanged.delete(this.f0M); this.yil.OnFrameSelected.delete(this.C0M); this.yil.OnRequestPlaySwitchModeAnim = void 0; this.pIM?.SetResult(!0); this.pIM = void 0; this.yil.OnRequestWaitSwitchModeAnimEnd = void 0; this.o6M?.SetResult(!0); this.o6M = void 0; this.yil.OnDetailPanelClosed.delete(this.r0M); this.yil.OnDetailPanelOpened.delete(this.o0M); this.yil.OnModeChanged.delete(this._dy), ControllerHolder_1.ControllerHolder.PhotographController.OnAuxiliaryLineChanged.delete(this.a0M), ControllerHolder_1.ControllerHolder.PhotographController.OnRequestOpenLastDetailPanel.delete(this.nRM), ControllerHolder_1.ControllerHolder.PhotographController.OnRequestSelectSticker.delete(this.dRM), ControllerHolder_1.ControllerHolder.PhotographController.OnRequestDeselectSticker.delete(this.mRM), ControllerHolder_1.ControllerHolder.PhotographController.OnRequestChangeStickerScale.delete(this.gRM), ControllerHolder_1.ControllerHolder.PhotographController.OnManualFocusChanged.delete(this.i0M), ControllerHolder_1.ControllerHolder.PhotographController.GetPhotoCamera());
-        t?.OnTiltRollChanged.delete(this.zCM), t?.OnTemplateDepthOfFieldChanged.delete(this.JCM);
-        this.hRM();
-        this.HCM?.Destroy();
-        this.HCM = void 0;
-        this.FbM = !1;
-        this.e0M();
-        this.tbM.OnOwnerChanged.delete(this.$PM);
+        t = (FormationDataController_1.FormationDataController.RemovePlayerTag(t, -1305636340), ControllerHolder_1.ControllerHolder.PhotographController.ResetPhotoCamera(); this.GetItem(8)?.SetUIActive(!1); this.yil.OnRequestClose.delete(this.dAM); this.yil.OnRequestHideUi.delete(this._AM); this.yil.OnRequestCreateSticker.delete(this.fAM); this.yil.OnRequestRemoveSticker.delete(this.v6M); this.yil.OnStickerSelectedChanged.delete(this.SAM); this.yil.OnFrameSelected.delete(this.MAM); this.yil.OnRequestPlaySwitchModeAnim = void 0; this.EOM?.SetResult(!0); this.EOM = void 0; this.yil.OnRequestWaitSwitchModeAnimEnd = void 0; this.OaE?.SetResult(!0); this.OaE = void 0; this.yil.OnDetailPanelClosed.delete(this.hAM); this.yil.OnDetailPanelOpened.delete(this.lAM); this.yil.OnModeChanged.delete(this._dy), ControllerHolder_1.ControllerHolder.PhotographController.OnAuxiliaryLineChanged.delete(this.cAM), ControllerHolder_1.ControllerHolder.PhotographController.OnRequestOpenLastDetailPanel.delete(this.vNM), ControllerHolder_1.ControllerHolder.PhotographController.OnRequestSelectSticker.delete(this.wNM), ControllerHolder_1.ControllerHolder.PhotographController.OnRequestDeselectSticker.delete(this.LNM), ControllerHolder_1.ControllerHolder.PhotographController.OnRequestChangeStickerScale.delete(this.PNM), ControllerHolder_1.ControllerHolder.PhotographController.OnManualFocusChanged.delete(this.aAM), ControllerHolder_1.ControllerHolder.PhotographController.GetPhotoCamera());
+        t?.OnTiltRollChanged.delete(this.iAM), t?.OnTemplateDepthOfFieldChanged.delete(this.rAM);
+        this.MNM();
+        this.QDM?.Destroy();
+        this.QDM = void 0;
+        this.C6M = !1;
+        this.nAM();
+        this.T5M.OnOwnerChanged.delete(this.u5M);
         ControllerHolder_1.ControllerHolder.PhotographController.CurrentJoystickOwner = void 0, ControllerHolder_1.ControllerHolder.PhotoSnapshotController.ClearSession()
     }
     Cdy()
     {
         this.edy = 0;
         this.tdy = 0;
-        this.KCM = 0;
+        this.JDM = 0;
         this.yil.FovInputValue = 0;
         this.yil.MoveForwardInputValue = 0;
         this.yil.MoveRightInputValue = 0;
         this.yil.MoveUpInputValue = 0;
-        this.ibM = 0;
-        this.rbM = 0, ControllerHolder_1.ControllerHolder.InputDistributeController.InputAxis(InputMappingsDefine_1.axisMappings.PhotoMoveForward, 0), ControllerHolder_1.ControllerHolder.InputDistributeController.InputAxis(InputMappingsDefine_1.axisMappings.PhotoMoveRight, 0), ControllerHolder_1.ControllerHolder.InputDistributeController.InputAxis(InputMappingsDefine_1.axisMappings.PhotoMoveUp, 0), ControllerHolder_1.ControllerHolder.InputDistributeController.InputAxis(InputMappingsDefine_1.axisMappings.PhotoFov, 0)
+        this.R5M = 0;
+        this.w5M = 0, ControllerHolder_1.ControllerHolder.InputDistributeController.InputAxis(InputMappingsDefine_1.axisMappings.PhotoMoveForward, 0), ControllerHolder_1.ControllerHolder.InputDistributeController.InputAxis(InputMappingsDefine_1.axisMappings.PhotoMoveRight, 0), ControllerHolder_1.ControllerHolder.InputDistributeController.InputAxis(InputMappingsDefine_1.axisMappings.PhotoMoveUp, 0), ControllerHolder_1.ControllerHolder.InputDistributeController.InputAxis(InputMappingsDefine_1.axisMappings.PhotoFov, 0)
     }
-    vIM()
+    IOM()
     {
         var t, i;
-        this.XCM || (t = this.GetItem(8)) && (i = UE.WidgetLayoutLibrary.GetViewportSize(GlobalData_1.GlobalData.World); t.SetUIActive(!0); t.SetLGUISpaceAbsolutePosition(this.p0M(new UE.Vector2D(i.X / 2, i.Y / 2))); this.PlayOrReplaySequence("Focus"))
+        this.eAM || (t = this.GetItem(8)) && (i = UE.WidgetLayoutLibrary.GetViewportSize(GlobalData_1.GlobalData.World); t.SetUIActive(!0); t.SetLGUISpaceAbsolutePosition(this.EAM(new UE.Vector2D(i.X / 2, i.Y / 2))); this.PlayOrReplaySequence("Focus"))
     }
-    t0M(t)
+    sAM(t)
     {
         var i;
-        !this.XCM && ControllerHolder_1.ControllerHolder.PhotographController.GetManualFocusOn() && (i = this.GetItem(8)) && (i.SetUIActive(!0); i.SetLGUISpaceAbsolutePosition(this.p0M(t)); t = (i = ControllerHolder_1.ControllerHolder.PhotographController.GetHasFocusPoint()) ? "Success" : "Fail"; this.UiViewSequence?.StopSequenceByKey(i ? "Fail" : "Success"); this.PlayOrReplaySequence(t))
+        !this.eAM && ControllerHolder_1.ControllerHolder.PhotographController.GetManualFocusOn() && (i = this.GetItem(8)) && (i.SetUIActive(!0); i.SetLGUISpaceAbsolutePosition(this.EAM(t)); t = (i = ControllerHolder_1.ControllerHolder.PhotographController.GetHasFocusPoint()) ? "Success" : "Fail"; this.UiViewSequence?.StopSequenceByKey(i ? "Fail" : "Success"); this.PlayOrReplaySequence(t))
     }
-    p0M(t)
+    EAM(t)
     {
         return this.Q_t.Set(t.X, t.Y);
         this.Q_t.FromUeVector2D(UiLayer_1.UiLayer.UiRootItem.GetCanvasScaler().ConvertPositionFromViewportToLGUICanvas(this.Q_t.ToUeVector2D(!0))), new UE.Vector(this.Q_t.X; this.Q_t.Y, 0)
     }
-    cRM(t)
+    RNM(t)
     {
         return this.Q_t.Set(t.X, t.Y);
         this.Q_t.FromUeVector2D(UiLayer_1.UiLayer.UiRootItem.GetCanvasScaler().ConvertPositionFromLGUICanvasToViewport(this.Q_t.ToUeVector2D(!0))), new UE.Vector2D(this.Q_t.X; this.Q_t.Y)
@@ -457,9 +457,9 @@ this.uRM]]
     Egt()
     {
         var t;
-        TouchFingerManager_1.TouchFingerManager.GetTouchFingerCount() <= 1 || ((t = TouchFingerManager_1.TouchFingerManager.GetTouchFingerData(TouchFingerDefine_1.EFingerIndex.One))?.IsTouchEmpty() || t?.IsTouchComponentContainTag(PhotographDefine_1.ignoreTouchTag)) && ((t = TouchFingerManager_1.TouchFingerManager.GetTouchFingerData(TouchFingerDefine_1.EFingerIndex.Two))?.IsTouchEmpty() || t?.IsTouchComponentContainTag(PhotographDefine_1.ignoreTouchTag)) && (t = TouchFingerManager_1.TouchFingerManager.GetFingerExpandCloseValue(TouchFingerDefine_1.EFingerIndex.One, TouchFingerDefine_1.EFingerIndex.Two); t = MathUtils_1.MathUtils.RangeClamp(t, PhotographDefine_1.MIN_TOUCH_MOVE_DIFFERENCE, PhotographDefine_1.MAX_TOUCH_MOVE_DIFFERENCE, -1, 1); this.WCM ? this.gRM(t) : this.JAu?.ChangeFovByDelta(t))
+        TouchFingerManager_1.TouchFingerManager.GetTouchFingerCount() <= 1 || ((t = TouchFingerManager_1.TouchFingerManager.GetTouchFingerData(TouchFingerDefine_1.EFingerIndex.One))?.IsTouchEmpty() || t?.IsTouchComponentContainTag(PhotographDefine_1.ignoreTouchTag)) && ((t = TouchFingerManager_1.TouchFingerManager.GetTouchFingerData(TouchFingerDefine_1.EFingerIndex.Two))?.IsTouchEmpty() || t?.IsTouchComponentContainTag(PhotographDefine_1.ignoreTouchTag)) && (t = TouchFingerManager_1.TouchFingerManager.GetFingerExpandCloseValue(TouchFingerDefine_1.EFingerIndex.One, TouchFingerDefine_1.EFingerIndex.Two); t = MathUtils_1.MathUtils.RangeClamp(t, PhotographDefine_1.MIN_TOUCH_MOVE_DIFFERENCE, PhotographDefine_1.MAX_TOUCH_MOVE_DIFFERENCE, -1, 1); this.zDM ? this.PNM(t) : this.JAu?.ChangeFovByDelta(t))
     }
-    j3M(t)
+    ciE(t)
     {
         t = InputSettingsManager_1.InputSettingsManager.GetActionBinding(t);
         if (t)
@@ -472,39 +472,39 @@ this.uRM]]
         }
         return !1
     }
-    fRM(t)
+    bNM(t)
     {
         var i, e, s;
         h = this.GetButton(12)?.RootUIComp;
-        h && (this.eRM && this.CRM(); s = CommonParamById_1.configCommonParamById.GetFloatConfig("PhotoCursorMoveSpeed") ?? 1; i = h.GetLGUISpaceAbsolutePosition(); e = MathUtils_1.MathUtils.Clamp(i.X + this.JTM * s * t; this.tRM; this.iRM); s = MathUtils_1.MathUtils.Clamp(i.Y + this.ZTM * s * t; this.rRM; this.oRM); h.SetLGUISpaceAbsolutePosition(new UE.Vector(e, s, i.Z)))
+        h && (this.mNM && this.DNM(); s = CommonParamById_1.configCommonParamById.GetFloatConfig("PhotoCursorMoveSpeed") ?? 1; i = h.GetLGUISpaceAbsolutePosition(); e = MathUtils_1.MathUtils.Clamp(i.X + this.cNM * s * t; this.gNM; this.fNM); s = MathUtils_1.MathUtils.Clamp(i.Y + this.dNM * s * t; this.CNM; this.pNM); h.SetLGUISpaceAbsolutePosition(new UE.Vector(e, s, i.Z)))
     }
-    CRM()
+    DNM()
     {
-        this.eRM = !1;
+        this.mNM = !1;
         var t = UE.WidgetLayoutLibrary.GetViewportSize(GlobalData_1.GlobalData.World);
-        i = this.p0M(new UE.Vector2D(0, 0));
-        t = this.p0M(new UE.Vector2D(t.X, t.Y));
-        this.tRM = Math.min(i.X, t.X);
-        this.iRM = Math.max(i.X, t.X);
-        this.rRM = Math.min(i.Y, t.Y);
-        this.oRM = Math.max(i.Y, t.Y)
+        i = this.EAM(new UE.Vector2D(0, 0));
+        t = this.EAM(new UE.Vector2D(t.X, t.Y));
+        this.gNM = Math.min(i.X, t.X);
+        this.fNM = Math.max(i.X, t.X);
+        this.CNM = Math.min(i.Y, t.Y);
+        this.pNM = Math.max(i.Y, t.Y)
     }
-    aRM()
+    SNM()
     {
-        this.tbM.Request(3)
+        this.T5M.Request(3)
     }
-    hRM()
+    MNM()
     {
-        this.tbM.Release(3)
+        this.T5M.Release(3)
     }
     dSl(t; i = !1)
     {
         this.mSl !== t && (this.GetItem(2)?.SetUIActive(t); this.GetItem(14)?.SetUIActive(!t); this.GetItem(20)?.SetUIActive(t || i); this.mSl = t)
     }
-    DAM()
+    c9M()
     {
         var t = this.yil.CurrentMode;
-        i = this.zTM;
+        i = this.uNM;
         e = 0 === t || 3 === t;
         s = 2 === t;
         t = 1 === t;
@@ -515,46 +515,46 @@ this.uRM]]
         this.GetItem(18)?.SetUIActive(t && !i);
         this.GetItem(19)?.SetUIActive(t && i)
     }
-    v5M()
+    CaE()
     {
-        this.HCM?.SetHotKeyVisible(this.FbM && !this.XCM && !this.zTM)
+        this.QDM?.SetHotKeyVisible(this.C6M && !this.eAM && !this.uNM)
     }
-    uOM()
+    SXM()
     {
         var t;
         i = ControllerHolder_1.ControllerHolder.PhotographController.GetPhotoCameraComponent(8);
         !i || (t = i.GetCurrentLightId()) <= 0 || (this.yil.CurrentLightId = t; t = PhotoLightById_1.configPhotoLightById.GetConfig(t); this.yil.CurrentLightDirection = t?.IsDefault ? 0 : Math.trunc(i.GetCurrentLightDirection()))
     }
-    async d0M()
+    async pAM()
     {
-        this.jCM = !0;
+        this.XDM = !0;
         var t = new PhotoStickerItem_1.PhotoStickerItem;
-        t.OnSelectMe = this.c0M;
-        t.OnDeleteMe = this.g0M;
-        t.SetBoundActor(this.GetItem(6).GetOwner()), await (this.HCM = t).CreateThenShowByResourceIdAsync(STICKER_RES_ID; this.GetItem(6));
-        this.jCM = !1;
-        this.$CM && (t.SetData(this.$CM); this.$CM = void 0);
-        this.NbM(!0);
-        this.qbM ? (this.qbM = !1; this.g0M(t)) : this.c0M(this.HCM)
+        t.OnSelectMe = this.CAM;
+        t.OnDeleteMe = this.yAM;
+        t.SetBoundActor(this.GetItem(6).GetOwner()), await (this.QDM = t).CreateThenShowByResourceIdAsync(STICKER_RES_ID; this.GetItem(6));
+        this.XDM = !1;
+        this.YDM && (t.SetData(this.YDM); this.YDM = void 0);
+        this.p6M(!0);
+        this.f6M ? (this.f6M = !1; this.yAM(t)) : this.CAM(this.QDM)
     }
-    NbM(t)
+    p6M(t)
     {
-        this.HCM && (this.FbM = t; this.HCM.SetUiActive(t); this.HCM.SetEditable(t); this.v5M())
+        this.QDM && (this.C6M = t; this.QDM.SetUiActive(t); this.QDM.SetEditable(t); this.CaE())
     }
-    e0M()
+    nAM()
     {
-        this.m0M(!1)
+        this.vAM(!1)
     }
-    m0M(t)
+    vAM(t)
     {
-        t ? this.tbM.Request(2, !0) : this.tbM.Release(2)
+        t ? this.T5M.Request(2, !0) : this.T5M.Release(2)
     }
-    nbM(t)
+    P5M(t)
     {
         var i;
-        this.HCM && (i = CommonParamById_1.configCommonParamById.GetFloatConfig("PhotoStickerMoveSpeed") ?? 1; this.HCM.MoveByDelta(this.ibM * i * t; this.rbM * i * t))
+        this.QDM && (i = CommonParamById_1.configCommonParamById.GetFloatConfig("PhotoStickerMoveSpeed") ?? 1; this.QDM.MoveByDelta(this.R5M * i * t; this.w5M * i * t))
     }
-    s0M(t)
+    uAM(t)
     {
         var i = PhotoFrameById_1.configPhotoFrameById.GetConfig(t);
         if (!i || i.Mode < 0 || 5 < i.Mode) i && Log_1.Log.CheckError() && Log_1.Log.Error("PhotoCamera", 72, "拍照画幅:配表 Mode 非法", ["frameId", t], ["mode", i.Mode]);
@@ -565,81 +565,81 @@ this.uRM]]
             if (0 === t) this.J6_();
             else
             {
-                ++this.QCM;
+                ++this.ZDM;
                 var e = ModelManager_1.ModelManager.FightPhotoModel.CalcFrameRect(i.AspectRatio, i.ScreenRatio);
-                s = (ControllerHolder_1.ControllerHolder.PhotographController.GetPhotoCameraComponent(8)?.ApplyFrame(i, e.WidthRatio, e.HeightRatio, !this.XCM); this.GetItem(10));
+                s = (ControllerHolder_1.ControllerHolder.PhotographController.GetPhotoCameraComponent(8)?.ApplyFrame(i, e.WidthRatio, e.HeightRatio, !this.eAM); this.GetItem(10));
                 s?.SetUIActive(2 === t);
                 2 === t && s && (s.SetWidth(e.WidthPixel); s.SetHeight(e.HeightPixel); s.SetUIRelativeRotation(new UE.Rotator(0, 360 * i.RotationAngle, 0)));
                 const h = this.GetTexture(11);
                 if (5 !== t) h?.SetUIActive(!1);
                 else if (h)
                 {
-                    const r = ++this.QCM;
+                    const r = ++this.ZDM;
                     o = e.WidthPixel * i.LengthRatio;
                     n = e.HeightPixel * i.WidthRatio;
                     _ = 360 * i.RotationAngle;
                     this.SetTextureByPath(i.TexturePath, h, void 0; t =>
                     {
-                        t && r === this.QCM && (h.SetWidth(o); h.SetHeight(n); h.SetUIRelativeRotation(new UE.Rotator(0, _, 0)); h.SetUIActive(!0))
+                        t && r === this.ZDM && (h.SetWidth(o); h.SetHeight(n); h.SetUIRelativeRotation(new UE.Rotator(0, _, 0)); h.SetUIActive(!0))
                     })
                 }
-                this.YCM = !0
+                this.tAM = !0
             }
         }
     }
     J6_()
     {
         this.yil.ResetFrameId();
-        this.YCM && (this.YCM = !1, ControllerHolder_1.ControllerHolder.PhotographController.GetPhotoCameraComponent(8)?.ResetFrame(), ++this.QCM; this.GetItem(10)?.SetUIActive(!1); this.GetTexture(11)?.SetUIActive(!1))
+        this.tAM && (this.tAM = !1, ControllerHolder_1.ControllerHolder.PhotographController.GetPhotoCameraComponent(8)?.ResetFrame(), ++this.ZDM; this.GetItem(10)?.SetUIActive(!1); this.GetTexture(11)?.SetUIActive(!1))
     }
     IJo()
     {
         var t, i, e, s, h, r, o, n, _, l;
         a = this.GetText(13);
-        a && (t = !Info_1.Info.IsBuildShipping && ControllerHolder_1.ControllerHolder.PhotographController.ShowPhotoDebugInfo; a.SetUIActive(t), t) && (t = ConfigManager_1.ConfigManager.PhotographConfig.GetPhotoModeConfigByType(this.yil.CurrentMode); i = ModelManager_1.ModelManager.MenuModel.FilterSettingIdCache; e = FilterSettingById_1.configFilterSettingById.GetConfig(i); s = PhotoLightById_1.configPhotoLightById.GetConfig(this.yil.CurrentLightId); h = PhotoWindDirectionById_1.configPhotoWindDirectionById.GetConfig(this.yil.CurrentWindId); o = (r = ControllerHolder_1.ControllerHolder.PhotographController.GetPhotoCameraComponent(8))?.GetCurrentWeatherId() ?? 0; n = ModelManager_1.ModelManager.AreaModel.AreaInfo; _ = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Entity?.GetComponent(227); l = ControllerHolder_1.ControllerHolder.PhotographController.GetPhotoCameraComponent(0)?.GetLensState(); a.SetText(`拍照调试信息(引擎下默认打开)
+        a && (t = !Info_1.Info.IsBuildShipping && ControllerHolder_1.ControllerHolder.PhotographController.ShowPhotoDebugInfo; a.SetUIActive(t), t) && (t = ConfigManager_1.ConfigManager.PhotographConfig.GetPhotoModeConfigByType(this.yil.CurrentMode); i = ModelManager_1.ModelManager.MenuModel.FilterSettingIdCache; e = FilterSettingById_1.configFilterSettingById.GetConfig(i); s = PhotoLightById_1.configPhotoLightById.GetConfig(this.yil.CurrentLightId); h = PhotoWindDirectionById_1.configPhotoWindDirectionById.GetConfig(this.yil.CurrentWindId); o = (r = ControllerHolder_1.ControllerHolder.PhotographController.GetPhotoCameraComponent(8))?.GetCurrentWeatherId() ?? 0; n = ModelManager_1.ModelManager.AreaModel.AreaInfo; _ = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Entity?.GetComponent(229); l = ControllerHolder_1.ControllerHolder.PhotographController.GetPhotoCameraComponent(0)?.GetLensState(); a.SetText(`拍照调试信息(引擎下默认打开)
 输入GM ShowPhotoDebugInfo#0 可关闭
-模式:${this.iAM(t?.Name)},FOV:${ControllerHolder_1.ControllerHolder.PhotographController.GetPhotoCamera()?.VirtualCamera.Fov.toFixed(1)??"-"}
-${this.cOM(l)}
-滤镜:${this.iAM(e?.NameTextId)}(${this.rAM(this.oAM(i))}),强度:${this.nAM(i)}
-灯光:${this.iAM(s?.Name)}(${this.rAM(this.sAM(s))}),方向:${this.yil.CurrentLightDirection}
+模式:${this.G7M(t?.Name)},FOV:${ControllerHolder_1.ControllerHolder.PhotographController.GetPhotoCamera()?.VirtualCamera.Fov.toFixed(1)??"-"}
+${this.MXM(l)}
+滤镜:${this.G7M(e?.NameTextId)}(${this.O7M(this.q7M(i))}),强度:${this.F7M(i)}
+灯光:${this.G7M(s?.Name)}(${this.O7M(this.N7M(s))}),方向:${this.yil.CurrentLightDirection}
 时间(拍照停留):${r?.GetPhotoTime().toFixed(1)??"-"},真实时间:${ModelManager_1.ModelManager.TimeOfDayModel.GameTime.HourMinuteString}
-天气(PPV盒子):${this.aAM(o)}(${this.rAM(0<o)}),天气Id:${o},大世界天气Id:${ModelManager_1.ModelManager.WeatherModel.CurrentWeatherId},天气禁用:${ModelManager_1.ModelManager.WeatherModel.GetWorldWeatherActor().IsWeatherForbidden}
+天气(PPV盒子):${this.V7M(o)}(${this.O7M(0<o)}),天气Id:${o},大世界天气Id:${ModelManager_1.ModelManager.WeatherModel.CurrentWeatherId},天气禁用:${ModelManager_1.ModelManager.WeatherModel.GetWorldWeatherActor().IsWeatherForbidden}
 区域Id:${n?.AreaId??"-"},天气库Id:${n?.WeatherGroupId??"-"}
-植被风向:${this.iAM(h?.Name)}(${this.rAM(this.hAM(h))}),强度:${this.yil.CurrentWindStrength}
+植被风向:${this.G7M(h?.Name)}(${this.O7M(this.H7M(h))}),强度:${this.yil.CurrentWindStrength}
 禁用休闲动作:` + (_?.HasTag(698343876) ?? !1)))
     }
-    cOM(t)
+    MXM(t)
     {
         return t ? `偏移:前后 ${t.MoveOffsetX.toFixed(1)},左右 ${t.MoveOffsetY.toFixed(1)},上下 ${t.MoveOffsetZ.toFixed(1)}
 旋转:俯仰 ${t.Pitch.toFixed(1)},偏航 ${t.Yaw.toFixed(1)},翻滚 ` + t.Roll.toFixed(1) : `偏移:前后 -,左右 -,上下 -
 旋转:俯仰 -,偏航 -,翻滚 -`
     }
-    oAM(t)
+    q7M(t)
     {
         return ModelManager_1.ModelManager.MenuModel.FilterChangedMap.get(t) ?? !1
     }
-    nAM(t)
+    F7M(t)
     {
         t = ModelManager_1.ModelManager.MenuModel.FilterSettingValuesCache.get(t);
         return !t || t.length <= 2 ? 0 : Math.round(100 * t[2])
     }
-    sAM(t)
+    N7M(t)
     {
         return !(!t || t.IsDefault) && this.yil.CurrentLightDirection !== t.Direction
     }
-    hAM(t)
+    H7M(t)
     {
         return !(!t || t.IsDefault) && this.yil.CurrentWindStrength !== t.DefaultStrength
     }
-    aAM(t)
+    V7M(t)
     {
-        return 0 === t ? this.iAM(PhotoWeatherById_1.configPhotoWeatherById.GetConfig(0)?.Name) : (t = WeatherById_1.configWeatherById.GetConfig(t)) ? this.iAM(PhotoWeatherById_1.configPhotoWeatherById.GetConfig(t.PhotoWeatherType)?.Name) : ""
+        return 0 === t ? this.G7M(PhotoWeatherById_1.configPhotoWeatherById.GetConfig(0)?.Name) : (t = WeatherById_1.configWeatherById.GetConfig(t)) ? this.G7M(PhotoWeatherById_1.configPhotoWeatherById.GetConfig(t.PhotoWeatherType)?.Name) : ""
     }
-    rAM(t)
+    O7M(t)
     {
         return t ? "已修改" : "默认"
     }
-    iAM(t)
+    G7M(t)
     {
         return t ? MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t) ?? t : ""
     }

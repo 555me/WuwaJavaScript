@@ -81,7 +81,8 @@ let CharacterTimeScaleComponent = class CharacterTimeScaleComponent extends Pawn
             Actor: s
         }), n < AudioDefine_1.ENTITY_TIMESCALE_PAUSE_THRESHOLD && this.LastAkTimeScale >= AudioDefine_1.ENTITY_TIMESCALE_PAUSE_THRESHOLD ? AudioSystem_1.AudioSystem.PostEvent("time_scale_pause", s) : n >= AudioDefine_1.ENTITY_TIMESCALE_PAUSE_THRESHOLD && this.LastAkTimeScale < AudioDefine_1.ENTITY_TIMESCALE_PAUSE_THRESHOLD && AudioSystem_1.AudioSystem.PostEvent("time_scale_resume", s));
         this.LastAkTimeScale = n;
-        this.LastAkCompTimeScale = r, t !== this.TimeScaleInternal && (this.TimeScaleInternal = t, EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.CharBeHitTimeScale, t, i); this.Entity.SetTimeDilation(this.TimeDilation))
+        this.LastAkCompTimeScale = r, t !== this.TimeScaleInternal && (CombatLog_1.CombatLog.Debug("Skill"; this.Entity, "实体流速变化", ["newScale", t], ["oldScale";
+this.TimeScaleInternal], ["sourceType", i]); this.TimeScaleInternal = t, EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.CharBeHitTimeScale, t, i); this.Entity.SetTimeDilation(this.TimeDilation))
     }
     SetMoveSyncTimeScale(e)
     {
@@ -98,6 +99,6 @@ let CharacterTimeScaleComponent = class CharacterTimeScaleComponent extends Pawn
         t ? t.RemoveTimeScale(e) : super.RemoveTimeScale(e)
     }
 };
-CharacterTimeScaleComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(198)], CharacterTimeScaleComponent);
+CharacterTimeScaleComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(201)], CharacterTimeScaleComponent);
 exports.CharacterTimeScaleComponent = CharacterTimeScaleComponent;
 //# sourceMappingURL=CharacterTimeScaleComponent.js.map

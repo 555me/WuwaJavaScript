@@ -69,17 +69,17 @@ class QuestReviewController extends ControllerBase_1.ControllerBase
     }
     static JJ1()
     {
-        Net_1.Net.Register(25208; this.eZ1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.EnterGameSuccess; this.TJt)
+        Net_1.Net.Register(16455; this.eZ1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.EnterGameSuccess; this.TJt)
     }
     static ZJ1()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.EnterGameSuccess; this.TJt), Net_1.Net.UnRegister(25208)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.EnterGameSuccess; this.TJt), Net_1.Net.UnRegister(16455)
     }
     static async RequestQuestReviewData()
     {
         var e = new Protocol_1.Aki.Protocol.eJ1;
-        e = await Net_1.Net.CallAsync(23616, e);
-        e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25121)
+        e = await Net_1.Net.CallAsync(17910, e);
+        e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20134)
     }
     static SetBurnFinish()
     {

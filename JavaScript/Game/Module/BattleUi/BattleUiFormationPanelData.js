@@ -5,7 +5,8 @@ Object.defineProperty(exports, "__esModule",
 });
 exports.BattleUiFormationPanelData = exports.FormationItemData = void 0;
 const Log_1 = require("../../../Core/Common/Log");
-CommonParamById_1 = require("../../../Core/Define/ConfigCommon/CommonParamById");
+EventDefine_1 = require("../../Common/Event/EventDefine");
+EventSystem_1 = require("../../Common/Event/EventSystem");
 ControllerHolder_1 = require("../../Manager/ControllerHolder");
 ModelManager_1 = require("../../Manager/ModelManager");
 InputMappingsDefine_1 = require("../../Ui/InputDistribute/InputMappingsDefine");
@@ -28,93 +29,142 @@ class BattleUiFormationPanelData
         this.HIt = void 0;
         this.Nk_ = new Map;
         this.PositionItemMap = new Map;
-        this.DataSource = 1
+        this.OverrideItemMap = new Map;
+        this.H6M = (e, t, i) =>
+        {
+            var r;
+            e = ModelManager_1.ModelManager.CreatureModel.GetEntity(e)?.Entity?.GetComponent(0);
+            e && ModelManager_1.ModelManager.CreatureModel.GetPlayerId() !== (r = e.GetPlayerId()) && (this.j6M(r; e.GetRoleId()); t = ModelManager_1.ModelManager.CreatureModel.GetEntity(t ?? 0)?.Entity?.GetComponent(0)) && (t = this.GetRolePosition(r; t.GetRoleId()); this.$6M(t, r; e.GetRoleId(); e.GetSkinId(); e.GetCreatureDataId()))
+        };
+        this.rZe = (e, t) =>
+        {
+            var e = e.Entity.GetComponent(0);
+            t = t?.Entity?.GetComponent(0);
+            i = e.GetPlayerId();
+            e.IsMecha() ? this.W6M(i; e.GetRoleId(); e.GetSkinId(); e.GetCreatureDataId()) : !0 === t?.IsMecha() && this.j6M(i; t.GetRoleId())
+        }
     }
     Init()
-    {}
+    {
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnOtherChangeRole; this.rZe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMechaChangeDriver; this.H6M)
+    }
     Clear()
     {
-        this.PositionItemMap.clear()
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnOtherChangeRole; this.rZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMechaChangeDriver; this.H6M);
+        this.PositionItemMap.clear();
+        this.OverrideItemMap.clear()
+    }
+    RoleIsMecha(e)
+    {
+        return ModelManager_1.ModelManager.SceneTeamModel.GetTeamItem(e,
+        {
+            ParamType: 0,
+            IncludeMecha: !0
+        })?.IsMecha() ?? !1
+    }
+    RoleIsUsing(e, t)
+    {
+        return ModelManager_1.ModelManager.SceneTeamModel.GetTeamPlayerData(e)?.GetCurrentGroup()?.GetCurrentRole()?.RoleId === t
     }
     UpdateFormationPanelData()
     {
         this.PositionItemMap.clear();
+        this.OverrideItemMap.clear();
         var e = ModelManager_1.ModelManager.PlayerInfoModel.GetId() ?? 0;
         t = !ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance();
+        i = [];
         for (const M of ModelManager_1.ModelManager.GameModeModel.IsMulti ? ModelManager_1.ModelManager.OnlineModel.GetAllWorldTeamPlayer() : [e])
         {
-            var a = M === e;
-            o = ModelManager_1.ModelManager.SceneTeamModel.GetTeamPlayerData(M);
-            if (o)
+            var r = M === e;
+            n = ModelManager_1.ModelManager.SceneTeamModel.GetTeamPlayerData(M);
+            if (n)
             {
-                let e = 1;
-                var r = o.GetCurrentGroupType();
-                r = (!ModelManager_1.ModelManager.GameModeModel.IsMulti && 2 === r && this.MBM(o) && (e = 2); this.DataSource = e; o.GetGroup(e)?.GetRoleList());
-                if (r)
-                    if (a)
-                        for (const f of r)
+                n = n.GetGroup(1)?.GetRoleList();
+                if (n)
+                    if (r)
+                        for (const v of n)
                         {
-                            var n = f.RoleId;
-                            i = ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinIdByRoleId(n);
-                            this.PAl(M, n, i, f.CreatureDataId)
+                            var a;
+                            o = v.RoleId;
+                            this.RoleIsMecha(o) || (a = ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinIdByRoleId(o); this.PAl(M, o, a, v.CreatureDataId))
                         }
                 else
                 {
                     var s = ModelManager_1.ModelManager.OnlineModel.GetWorldTeamPlayerFightInfo(M);
-                    for (const m of r)
+                    for (const _ of n)
                     {
-                        var l = m.RoleId;
-                        p = s?.GetRoleInfoByConfigId(l);
+                        var h = _.RoleId;
+                        l = s?.GetRoleInfoByConfigId(h);
                         let e = 0;
-                        if (p) e = p?.RoleSkinId ?? 0;
+                        if (l) e = l?.RoleSkinId ?? 0;
                         else
                         {
-                            p = m.CreatureDataId;
-                            if (!p) return;
-                            e = ModelManager_1.ModelManager.CreatureModel.GetEntity(p)?.Entity?.GetComponent(0)?.GetSkinId() ?? 0
+                            l = _.CreatureDataId;
+                            if (!l) return;
+                            e = ModelManager_1.ModelManager.CreatureModel.GetEntity(l)?.Entity?.GetComponent(0)?.GetSkinId() ?? 0
                         }
-                        this.PAl(M, l, e, m.CreatureDataId)
+                        this.RoleIsMecha(_.RoleId) ? i.push([M, h, e, _.CreatureDataId]) : this.PAl(M, h, e, _.CreatureDataId)
                     }
                 }
             }
-            else if (!a && t)
+            else if (!r && t)
             {
-                o = ModelManager_1.ModelManager.OnlineModel.GetWorldTeamPlayerFightInfo(M)?.RoleInfos;
-                if (o)
-                    for (const u of o) this.PAl(M, u.RoleId, u.RoleSkinId)
+                n = ModelManager_1.ModelManager.OnlineModel.GetWorldTeamPlayerFightInfo(M)?.RoleInfos;
+                if (n)
+                    for (const d of n) this.RoleIsMecha(d.RoleId) ? i.push([M, d.RoleId, d.RoleSkinId, void 0]) : this.PAl(M, d.RoleId, d.RoleSkinId)
             }
         }
+        for (const p of i) this.W6M(p[0], p[1], p[2], p[3])
     }
-    MBM(e)
+    W6M(e, t, i; r = void 0)
     {
-        var t = CommonParamById_1.configCommonParamById.GetIntArrayConfig("PhantomTeamShowRoleIds");
-        if (t && 0 !== t.length)
+        var n;
+        this.RoleIsUsing(e, t) && (n = ModelManager_1.ModelManager.SceneTeamModel.GetTeamItem(t,
         {
-            var a = new Set(t);
-            t = e.GetGroup(2)?.GetRoleList();
-            if (t)
-                for (const o of t)
-                    if (a.has(o.RoleId)) return !0
-        }
-        return !1
+            IncludeMecha: !0,
+            OwnerPlayerId: e,
+            ParamType: 0
+        })) && void 0 !== (n = (n.EntityHandle?.Entity?.GetComponent(402))?.GetDriverRoleId()) && (n = this.GetRolePosition(e, n); this.$6M(n, e, t, i, r))
     }
-    PAl(e, t, a; o = void 0)
+    PAl(e, t, i; r = void 0)
     {
-        var r = this.PositionItemMap.size + 1;
-        n = new FormationItemData;
-        n.PlayerId = e;
-        n.RoleId = t;
-        n.RoleSkinId = a, void 0 !== o && (n.CreatureDataId = o);
-        this.PositionItemMap.set(r, n)
+        var n = this.PositionItemMap.size + 1;
+        a = new FormationItemData;
+        a.PlayerId = e;
+        a.RoleId = t;
+        a.RoleSkinId = i, void 0 !== r && (a.CreatureDataId = r);
+        this.PositionItemMap.set(n, a)
     }
-    GetItemData(e)
+    $6M(e, t, i, r; n = void 0)
     {
-        return this.PositionItemMap.get(e)
+        var a = new FormationItemData;
+        a.PlayerId = t;
+        a.RoleId = i;
+        a.RoleSkinId = r, void 0 !== n && (a.CreatureDataId = n);
+        this.OverrideItemMap.set(e, a)
+    }
+    j6M(e, t)
+    {
+        this.OverrideItemMap.delete(this.GetOverrideRolePosition(e, t))
+    }
+    GetItemData(e, t)
+    {
+        var i;
+        return void 0 !== t ? 0 < (i = this.GetOverrideRolePosition(e, t)) ? this.OverrideItemMap.get(i) : (i = this.GetRolePosition(e, t); this.PositionItemMap.get(i)) : this.OverrideItemMap.get(e) || this.PositionItemMap.get(e)
     }
     GetRolePosition(e, t)
     {
-        for (var [a, o] of this.PositionItemMap)
-            if (o.PlayerId === e && o.RoleId === t) return a;
+        var i, r;
+        n = this.GetOverrideRolePosition(e, t);
+        if (0 < n) return n;
+        for ([i, r] of this.PositionItemMap)
+            if (r.PlayerId === e && r.RoleId === t) return i;
+        return 0
+    }
+    GetOverrideRolePosition(e, t)
+    {
+        for (var [i, r] of this.OverrideItemMap)
+            if (r.PlayerId === e && r.RoleId === t) return i;
         return 0
     }
     GetActionNames()

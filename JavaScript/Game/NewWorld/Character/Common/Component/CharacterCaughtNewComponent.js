@@ -59,7 +59,7 @@ class CaughtTriggerInfo
         this.BulletEntity = void 0;
         this.BulletActorComponent = void 0;
         this.Handle = void 0;
-        this.UIM = 0
+        this.OOM = 0
     }
     Init(t, i, e, s, h)
     {
@@ -68,24 +68,24 @@ class CaughtTriggerInfo
         this.AYo = i;
         this.TriggerInfo = this.AYo.TriggerInfo;
         t = BulletUtil_1.BulletUtil.CreateBulletFromAN(e.Actor; this.TriggerInfo.BulletId, e.ActorTransform, h, !1, s.CaughtTriggerAnsMessageId);
-        this.UIM = t;
+        this.OOM = t;
         this.BulletEntity = ModelManager_1.ModelManager.BulletModel?.GetBulletEntityById(t);
         this.BulletActorComponent = this.BulletEntity?.GetComponent(188);
         this.BulletEntity ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 116, "bug追踪  初始化CaughtTriggerInfo， 创建抓取子弹", ["DebugBulletId";
-this.UIM], ["caught id";
+this.OOM], ["caught id";
 this.CaughtId], ["BulletEntity";
 this.BulletEntity]); this.BulletEntity.GetBulletInfo().AddTagId(1481010069); this.Handle = t =>
         {
             var i = t?.Target;
-            this.BulletEntity && i?.Valid && this.BulletEntity.Id === t.BulletEntityId && ((t = i.GetComponent(0)).GetEntityType() !== Protocol_1.Aki.Protocol.kks.zAS && t.GetEntityType() !== Protocol_1.Aki.Protocol.kks.Proto_Monster || s.TryCaught(this, i))
+            this.BulletEntity && i?.Valid && this.BulletEntity.Id === t.BulletEntityId && ((t = i.GetComponent(0)).GetEntityType() !== Protocol_1.Aki.Protocol.kks.X4S && t.GetEntityType() !== Protocol_1.Aki.Protocol.kks.Proto_Monster || s.TryCaught(this, i))
         }, EventSystem_1.EventSystem.AddWithTarget(this.Jh, EventDefine_1.EEventName.CharHitLocal; this.Handle)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 116, "bug追踪 初始化CaughtTriggerInfo时异常，没有抓取子弹Entity", ["DebugBulletId";
-this.UIM], ["caught id";
+this.OOM], ["caught id";
 this.CaughtId])
     }
     Clear()
     {
         this.BulletEntity ? (EventSystem_1.EventSystem.RemoveWithTarget(this.Jh, EventDefine_1.EEventName.CharHitLocal; this.Handle), ControllerHolder_1.ControllerHolder.BulletController.DestroyBullet(this.BulletEntity.Id, !1)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 116, "bug追踪 清理CaughtTriggerInfo时异常，没有抓取子弹Entity", ["DebugBulletId";
-this.UIM], ["caught id";
+this.OOM], ["caught id";
 this.CaughtId]);
         this.Index = 0;
         this.CaughtId = "";
@@ -94,7 +94,7 @@ this.CaughtId]);
         this.BulletEntity = void 0;
         this.BulletActorComponent = void 0;
         this.Handle = void 0;
-        this.UIM = 0
+        this.OOM = 0
     }
 }
 exports.CaughtTriggerInfo = CaughtTriggerInfo;
@@ -161,7 +161,7 @@ let CharacterCaughtNewComponent = class CharacterCaughtNewComponent extends Enti
         this.hWl = !1;
         this.PendingCaughtList = new Map;
         this.lWl = new Map;
-        this.APM = 0;
+        this.w8M = 0;
         this.wmo = 0;
         this.CaughtTriggerAnsMessageId = void 0;
         this.CaughtBindingAnsMessageId = void 0;
@@ -179,7 +179,7 @@ let CharacterCaughtNewComponent = class CharacterCaughtNewComponent extends Enti
     }
     OnInit()
     {
-        return this.Xte = this.Entity.GetComponent(227);
+        return this.Xte = this.Entity.GetComponent(229);
         this.m1t = this.Entity.GetComponent(193), !0
     }
     OnStart()
@@ -199,9 +199,9 @@ let CharacterCaughtNewComponent = class CharacterCaughtNewComponent extends Enti
     {
         this.v4r();
         this.Xte?.Valid && (this.Xte.RemoveTag(665255436); this.Xte.RemoveTag(-648310348); this.Xte.RemoveTag(-1697149502));
-        this.UPM("组件结束清理抓取搁置");
-        this.BPM("组件结束清理远端抓取搁置");
-        this.xPM("组件结束清理自身输入限制");
+        this.L8M("组件结束清理抓取搁置");
+        this.P8M("组件结束清理远端抓取搁置");
+        this.b8M("组件结束清理自身输入限制");
         this.i4r && this.i4r.EndTask();
         this.i4r = void 0;
         for (var [, t] of this.s4r) t.Clear();
@@ -226,14 +226,14 @@ let CharacterCaughtNewComponent = class CharacterCaughtNewComponent extends Enti
             var e, s, h, a, o, r;
             n = [];
             for ([e, s] of this.PendingCaughtList) s && (1 < s[2] ? (n.push(e), CombatLog_1.CombatLog.Info("Caught"; this.Entity, "超时移除抓取搁置", ["caught id", e])) : s[2] += i, (h = s[0]?.GetComponent(59))?.aWl) && IS_DEBUG && (a = this.a4r.get(e)) && a.BulletActorComponent && (o = (r = a.BulletActorComponent.Owner).D_K2_GetActorLocation(); this.c1u(r, o, e.toString(), 8, new UE.LinearColor(1, 1, 0, 1)); r = h.d1u(a.BindingInfo.TargetBoneName, 0)?.GetLocation(); this.c1u(h.Hte?.Actor, r, `id:${a.CaughtId.toString()},caught bone:` + a.BindingInfo.TargetBoneName, 4, new UE.LinearColor(0, 1, 1, 1)));
-            for (const d of n) this.kPM(d, "超时移除抓取搁置")
+            for (const d of n) this.D8M(d, "超时移除抓取搁置")
         }
         if (0 < this.lWl.size)
         {
             var _, g, C, l, u, m;
             v = [];
             for ([_, g] of this.lWl) g && (1 < g[2] ? (v.push(_), CombatLog_1.CombatLog.Info("Caught"; this.Entity, "超时移除远端抓取搁置", ["caught id", _])) : g[2] += i, (C = g[0]?.GetComponent(59))?.aWl) && IS_DEBUG && (l = this.a4r.get(_)) && l.BulletActorComponent && (u = (m = l.BulletActorComponent.Owner).D_K2_GetActorLocation(); this.c1u(m, u, _.toString(), 8, new UE.LinearColor(1, 0, 1, 1)); m = C.d1u(l.BindingInfo.TargetBoneName, 0)?.GetLocation(); this.c1u(C.Hte?.Actor, m, `id:${l.CaughtId.toString()},caught bone:` + l.BindingInfo.TargetBoneName, 4, new UE.LinearColor(0, 1, 1, 1)));
-            for (const c of v) this.GPM(c, "超时移除远端抓取搁置")
+            for (const c of v) this.A8M(c, "超时移除远端抓取搁置")
         }
         this.aWl && !this.XZu && this.CorrectPosition()
     }
@@ -249,7 +249,7 @@ let CharacterCaughtNewComponent = class CharacterCaughtNewComponent extends Enti
     {
         switch (this.Entity.GetComponent(0).GetEntityType())
         {
-            case Protocol_1.Aki.Protocol.kks.zAS:
+            case Protocol_1.Aki.Protocol.kks.X4S:
             case Protocol_1.Aki.Protocol.kks.Proto_Monster:
                 this.r4r = this.t4r?.CaughtLevel;
                 break;
@@ -261,7 +261,7 @@ let CharacterCaughtNewComponent = class CharacterCaughtNewComponent extends Enti
     {
         if (!i) return !0;
         if (0 === i.Num()) return !0;
-        var e = t.GetComponent(227);
+        var e = t.GetComponent(229);
         for (let t = 0; t < i.Num(); t++)
         {
             var s = i.Get(t);
@@ -368,7 +368,7 @@ this.Entity.Id])
         }
         var h, a;
         e = this.Xte;
-        s = i.GetComponent(227);
+        s = i.GetComponent(229);
         o = i.GetComponent(59);
         return s.HasTag(-648310348) || !this.M4r(t.TriggerInfo.CaughtTargetTag, i) || !this.E4r(t.TriggerInfo.CaughtAimTarget, i.Id) || s.HasTag(943579542) ? 2 : (i = s.HasTag(501201e3); a = s.HasTag(-1800191060); h = e.HasTag(1105662407), !(i && a && h) && (a = !e.HasTag(1074116140) && o.A4r(this.Entity), i || s.HasTag(627353781) || a || t.TriggerInfo.CaughtLevel < o.r4r) ? 1 : 0)
     }
@@ -392,7 +392,7 @@ this.Entity.Id])
                     this.CaughtTarget(e, i)
                 }
                 else CombatLog_1.CombatLog.Info("Caught"; this.Entity, "抓取目标至搁置", ["target EntityId", i.Id], ["target CreatureDataId", ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(i.Id)], ["CaughtId", t.CaughtId]);
-                this.OPM(t.CaughtId, i);
+                this.U8M(t.CaughtId, i);
                 GlobalData_1.GlobalData.BpEventManager.CaughtEntity.Broadcast(this.Entity.Id, i.Id, t.CaughtId, 0);
                 this.Entity.GetComponent(132)?.SetTakeOverTick(!0);
                 break;
@@ -416,8 +416,8 @@ this.Entity.Id])
             this.wmo = e;
             var h = new CaughtBindingInfo(s, h; this.Hte, this; this.wmo);
             a = (this.a4r.set(s, h); this.PendingCaughtList.get(s));
-            a = (CombatLog_1.CombatLog.Info("Caught"; this.Entity, "创建抓取绑定信息", ["CaughtId", s], ["target EntityId", a?.[0].Id]), a && (this.kPM(s, "抓取搁置进入被抓取"); this.CaughtTarget(h, a[0])); this.lWl.get(s));
-            a && (CombatLog_1.CombatLog.Info("Caught"; this.Entity, "抓取远端搁置目标", ["id", s], ["remote id", a[0].Id]); this.GPM(s, "远端抓取搁置进入被抓取"), a[0].GetComponent(59).P4r(h; this.Entity, !0))
+            a = (CombatLog_1.CombatLog.Info("Caught"; this.Entity, "创建抓取绑定信息", ["CaughtId", s], ["target EntityId", a?.[0].Id]), a && (this.D8M(s, "抓取搁置进入被抓取"); this.CaughtTarget(h, a[0])); this.lWl.get(s));
+            a && (CombatLog_1.CombatLog.Info("Caught"; this.Entity, "抓取远端搁置目标", ["id", s], ["remote id", a[0].Id]); this.A8M(s, "远端抓取搁置进入被抓取"), a[0].GetComponent(59).P4r(h; this.Entity, !0))
         }
     }
     CaughtTarget(i, t)
@@ -459,14 +459,14 @@ this.Entity.Id])
         e.YVn = Protocol_1.Aki.Protocol.L4s.create();
         e.YVn.Zjn = MathUtils_1.MathUtils.NumberToLong(t.GetComponent(0).GetCreatureDataId());
         e.YVn._Wn = MathUtils_1.MathUtils.BigIntToLong(BigInt(i.CaughtId));
-        e.YVn.uWn = !1, CombatMessage_1.CombatNet.Send(16870; this.Entity, e)
+        e.YVn.uWn = !1, CombatMessage_1.CombatNet.Send(16829; this.Entity, e)
     }
     Vh1(t, i)
     {
         CombatLog_1.CombatLog.Info("Caught"; this.Entity, "远端被抓取");
         var e = i.GetComponent(59);
         s = e.a4r.get(t);
-        e.sWl && s ? this.P4r(s, i, !0) : (CombatLog_1.CombatLog.Info("Caught"; this.Entity, "远端被抓取至搁置", ["CaughtId", t], ["InCaught", e.sWl], ["bindingInfo", !!s]), e.qPM(t; this.Entity))
+        e.sWl && s ? this.P4r(s, i, !0) : (CombatLog_1.CombatLog.Info("Caught"; this.Entity, "远端被抓取至搁置", ["CaughtId", t], ["InCaught", e.sWl], ["bindingInfo", !!s]), e.B8M(t; this.Entity))
     }
     P4r(t, i; e = !1)
     {
@@ -501,7 +501,7 @@ this.Hte?.ActorVelocity]), t.Targets.push(this.Entity);
         CombatLog_1.CombatLog.Info("Caught"; this.Entity, "结束被抓取");
         var t = this.hWl;
         this.EndBeCaughtInternal(), t || ((t = Protocol_1.Aki.Protocol.Le_.create()).YVn = Protocol_1.Aki.Protocol.L4s.create(); t.YVn.uWn = !0, CombatLog_1.CombatLog.Info("Caught"; this.Entity, "此对象结束被抓取,若联机通知远端", ["CaughtId";
-this.o4r?.CaughtId]), CombatMessage_1.CombatNet.Send(16870; this.Entity, t))
+this.o4r?.CaughtId]), CombatMessage_1.CombatNet.Send(16829; this.Entity, t))
     }
     EndBeCaughtHandle()
     {
@@ -600,9 +600,11 @@ this.n5t], ["StartTrace", s], ["EndTrace", t.ActorLocation], ["ScaledHalfHeight"
         {
             var i = i.GetBulletInfo();
             e = i.BulletDataMain?.Data.移动设置.骨骼名字;
-            i.BulletDataMain?.Data.移动设置.骨骼网格体名字, i.BulletDataMain?.Data.移动设置.子弹跟随类型;
+            s = i.BulletDataMain?.Data.移动设置.骨骼网格体名字;
+            h = i.BulletDataMain?.Data.移动设置.子弹跟随类型;
+            CombatLog_1.CombatLog.Debug("Caught"; this.Entity, "抓取绑定子弹与来源的关系", ["来源", i.Attacker], ["插槽名字", e], ["骨骼网格体名字", s], ["子弹跟随类型", h]);
             let t = void 0;
-            (t = i.Attacker && e ? SkillUtils_1.SkillUtils.GetTargetSocketTransform(i.Attacker, e.toString(), 0, "抓取") : t) && (i = t.GetLocation(); e = t.GetRotation().Rotator(), UE.KismetSystemLibrary.D_DrawDebugCoordinateSystem(GlobalData_1.GlobalData.World, i, e, 64, 16, 4))
+            (t = i.Attacker && e ? SkillUtils_1.SkillUtils.GetTargetSocketTransform(i.Attacker, e.toString(), 0, "抓取") : t) && (s = t.GetLocation(); h = t.GetRotation().Rotator(), UE.KismetSystemLibrary.D_DrawDebugCoordinateSystem(GlobalData_1.GlobalData.World, s, h, 64, 16, 4))
         }
     }
     c1u(t, i, e, s, h)
@@ -611,65 +613,65 @@ this.n5t], ["StartTrace", s], ["EndTrace", t.ActorLocation], ["ScaledHalfHeight"
         s = i && new UE.Vector(i.X, i.Y, i.Z);
         UE.KismetSystemLibrary.DrawDebugString(GlobalData_1.GlobalData.World, s, e, t, h, 16)
     }
-    OPM(t, i)
+    U8M(t, i)
     {
         var e = this.PendingCaughtList.get(t);
         if (e)
         {
             e = e[0];
             if (e?.Id === i.Id) return void this.PendingCaughtList.set(t, [i, Time_1.Time.NowSeconds, 0]);
-            e?.GetComponent(59)?.FPM("替换抓取搁置目标")
+            e?.GetComponent(59)?.x8M("替换抓取搁置目标")
         }
-        i.GetComponent(59)?.NPM("抓取目标至搁置");
+        i.GetComponent(59)?.k8M("抓取目标至搁置");
         this.PendingCaughtList.set(t, [i, Time_1.Time.NowSeconds, 0])
     }
-    kPM(t, i)
+    D8M(t, i)
     {
         var e = this.PendingCaughtList.get(t);
-        e && (this.PendingCaughtList.delete(t), e[0]?.GetComponent(59)?.FPM(i))
+        e && (this.PendingCaughtList.delete(t), e[0]?.GetComponent(59)?.x8M(i))
     }
-    UPM(t)
+    L8M(t)
     {
-        for (const i of [...this.PendingCaughtList.keys()]) this.kPM(i, t)
+        for (const i of [...this.PendingCaughtList.keys()]) this.D8M(i, t)
     }
-    qPM(t, i)
+    B8M(t, i)
     {
         var e = this.lWl.get(t);
         if (e)
         {
             e = e[0];
             if (e?.Id === i.Id) return void this.lWl.set(t, [i, Time_1.Time.NowSeconds, 0]);
-            e?.GetComponent(59)?.FPM("替换远端抓取搁置目标")
+            e?.GetComponent(59)?.x8M("替换远端抓取搁置目标")
         }
-        i.GetComponent(59)?.NPM("远端被抓取至搁置");
+        i.GetComponent(59)?.k8M("远端被抓取至搁置");
         this.lWl.set(t, [i, Time_1.Time.NowSeconds, 0])
     }
-    GPM(t, i)
+    A8M(t, i)
     {
         var e = this.lWl.get(t);
-        e && (this.lWl.delete(t), e[0]?.GetComponent(59)?.FPM(i))
+        e && (this.lWl.delete(t), e[0]?.GetComponent(59)?.x8M(i))
     }
-    BPM(t)
+    P8M(t)
     {
-        for (const i of [...this.lWl.keys()]) this.GPM(i, t)
+        for (const i of [...this.lWl.keys()]) this.A8M(i, t)
     }
-    NPM(t)
+    k8M(t)
     {
-        this.APM++, 1 < this.APM || (this.xLS(1), CombatLog_1.CombatLog.Info("Caught"; this.Entity, "抓取添加输入限制Tag", ["reason", t], ["count";
-this.APM]))
+        this.w8M++, 1 < this.w8M || (this.ckS(1), CombatLog_1.CombatLog.Info("Caught"; this.Entity, "抓取添加输入限制Tag", ["reason", t], ["count";
+this.w8M]))
     }
-    FPM(t)
+    x8M(t)
     {
-        this.APM <= 0 ? (this.APM = 0, CombatLog_1.CombatLog.Warn("Caught"; this.Entity, "抓取输入限制Tag重复释放", ["reason", t])) : (this.APM--, 0 < this.APM || (this.xLS(-1), CombatLog_1.CombatLog.Info("Caught"; this.Entity, "抓取移除输入限制Tag", ["reason", t], ["count";
-this.APM])))
+        this.w8M <= 0 ? (this.w8M = 0, CombatLog_1.CombatLog.Warn("Caught"; this.Entity, "抓取输入限制Tag重复释放", ["reason", t])) : (this.w8M--, 0 < this.w8M || (this.ckS(-1), CombatLog_1.CombatLog.Info("Caught"; this.Entity, "抓取移除输入限制Tag", ["reason", t], ["count";
+this.w8M])))
     }
-    xPM(t)
+    b8M(t)
     {
-        this.APM <= 0 ? this.APM = 0 : (this.APM = 0; this.xLS(-1), CombatLog_1.CombatLog.Info("Caught"; this.Entity, "抓取清理输入限制Tag", ["reason", t]))
+        this.w8M <= 0 ? this.w8M = 0 : (this.w8M = 0; this.ckS(-1), CombatLog_1.CombatLog.Info("Caught"; this.Entity, "抓取清理输入限制Tag", ["reason", t]))
     }
-    xLS(t)
+    ckS(t)
     {
-        var i = this.Xte ?? this.Entity.GetComponent(227);
+        var i = this.Xte ?? this.Entity.GetComponent(229);
         if (i)
             for (const e of playerInputLimitTagList) i.TagContainer.UpdateExactTag(1, e, t)
     }

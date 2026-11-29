@@ -29,7 +29,7 @@ class SearchReferenceTool
 {
     constructor(e)
     {
-        this.sfS = e;
+        this.WvS = e;
         this.Definition = {
             Name: "search_reference",
             Description: "搜索对象引用关系：返回 Refs（直接引用列表）与 Chains（父子链结构）。默认 RefType=all（双向），Depth=1；超量结果会按 MaxRefs/MaxChains 截断并提示。",
@@ -89,7 +89,7 @@ class SearchReferenceTool
     {
         var r, s, t, i, a, n, T, o, _, c, R;
         l = String(e.Uid ?? "");
-        return l ? (r = String(e.RefType ?? "all"), refTypes.includes(r) ? (r = r; s = (0, AiToolUtils_1.clampNumber)(e.Depth, REF_DEPTH_DEFAULT, 1, REF_DEPTH_LIMIT); t = (0, AiToolUtils_1.clampNumber)(e.MaxRefs, REF_MAX_REFS_DEFAULT, 1, REF_MAX_REFS_LIMIT); i = (0, AiToolUtils_1.clampNumber)(e.MaxChains, REF_MAX_CHAINS_DEFAULT, 1, REF_MAX_CHAINS_LIMIT); e = Array.isArray(e.IncludeTypes) ? e.IncludeTypes.map(e => String(e)) : void 0; n = resolveRelationFlag(r); a = this.sfS.GetRefs(l, n, s, e); n = this.sfS.GetRefChains(l, n); T = a.slice(0, t); o = n.slice(0, i); _ = a.length > T.length; c = n.length > o.length; R = {
+        return l ? (r = String(e.RefType ?? "all"), refTypes.includes(r) ? (r = r; s = (0, AiToolUtils_1.clampNumber)(e.Depth, REF_DEPTH_DEFAULT, 1, REF_DEPTH_LIMIT); t = (0, AiToolUtils_1.clampNumber)(e.MaxRefs, REF_MAX_REFS_DEFAULT, 1, REF_MAX_REFS_LIMIT); i = (0, AiToolUtils_1.clampNumber)(e.MaxChains, REF_MAX_CHAINS_DEFAULT, 1, REF_MAX_CHAINS_LIMIT); e = Array.isArray(e.IncludeTypes) ? e.IncludeTypes.map(e => String(e)) : void 0; n = resolveRelationFlag(r); a = this.WvS.GetRefs(l, n, s, e); n = this.WvS.GetRefChains(l, n); T = a.slice(0, t); o = n.slice(0, i); _ = a.length > T.length; c = n.length > o.length; R = {
             CenterUid: l,
             RefType: r,
             Depth: s,

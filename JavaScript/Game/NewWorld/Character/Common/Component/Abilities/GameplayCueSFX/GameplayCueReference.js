@@ -55,7 +55,7 @@ class GameplayCueReference extends GameplayCueBase_1.GameplayCueBase
     }
     GDf()
     {
-        if (0 === this.kDf) return this.EntityHandle.Entity?.GetComponent(252)?.VehicleEntity?.GetComponent(248)
+        if (0 === this.kDf) return this.EntityHandle.Entity?.GetComponent(254)?.VehicleEntity?.GetComponent(250)
     }
 }
 exports.GameplayCueReference = GameplayCueReference;

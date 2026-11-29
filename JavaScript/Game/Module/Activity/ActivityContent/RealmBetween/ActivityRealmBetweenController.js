@@ -29,11 +29,11 @@ class ActivityRealmBetweenController extends ActivityControllerBase_1.ActivityCo
     {}
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(25055; this.xl0)
+        Net_1.Net.Register(25215; this.xl0)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(25055)
+        Net_1.Net.UnRegister(25215)
     }
     OnAddEvents()
     {
@@ -68,18 +68,18 @@ class ActivityRealmBetweenController extends ActivityControllerBase_1.ActivityCo
     static RequestRealmBetweenLevelUp(t)
     {
         var e = Protocol_1.Aki.Protocol.BJp.create();
-        Net_1.Net.Call(27479, e; e =>
+        Net_1.Net.Call(29359, e; e =>
         {
-            e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27232), t?.(!1)) : (e = ActivityRealmBetweenController.GetRealmBetweenData()) ? (e.TravelLevel++, t?.(!0), e.RefreshActivityRedDotState(), ActivityRealmBetweenController.eVl(e)) : t?.(!1) : t?.(!1)
+            e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 15138), t?.(!1)) : (e = ActivityRealmBetweenController.GetRealmBetweenData()) ? (e.TravelLevel++, t?.(!0), e.RefreshActivityRedDotState(), ActivityRealmBetweenController.eVl(e)) : t?.(!1) : t?.(!1)
         })
     }
     static RequestMultiRealmBetweenTaskReward(n)
     {
         var e;
-        n && 0 !== n.length && ((e = Protocol_1.Aki.Protocol.qJp.create()).B6n = n, Net_1.Net.Call(19830, e; e =>
+        n && 0 !== n.length && ((e = Protocol_1.Aki.Protocol.qJp.create()).B6n = n, Net_1.Net.Call(15361, e; e =>
         {
             if (e)
-                if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 26868);
+                if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27641);
                 else
                 {
                     const t = ActivityRealmBetweenController.GetRealmBetweenData();
@@ -93,9 +93,9 @@ class ActivityRealmBetweenController extends ActivityControllerBase_1.ActivityCo
     static RequestTakeTaskFinalReward()
     {
         var e = Protocol_1.Aki.Protocol.DJp.create();
-        Net_1.Net.Call(15385, e; e =>
+        Net_1.Net.Call(16733, e; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18737) : (e = ActivityRealmBetweenController.GetRealmBetweenData()) && (e.TaskFinalRewardData.IsReceived = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, e.Id), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RealmBetweenTaskRefresh)))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 17091) : (e = ActivityRealmBetweenController.GetRealmBetweenData()) && (e.TaskFinalRewardData.IsReceived = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, e.Id), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RealmBetweenTaskRefresh)))
         })
     }
     static eVl(e)
@@ -105,10 +105,10 @@ class ActivityRealmBetweenController extends ActivityControllerBase_1.ActivityCo
     static RequestMultiMotorChallengeReward(n)
     {
         var e;
-        n && 0 !== n.length && ((e = Protocol_1.Aki.Protocol.OJp.create()).B6n = n, Net_1.Net.Call(27266, e; e =>
+        n && 0 !== n.length && ((e = Protocol_1.Aki.Protocol.OJp.create()).B6n = n, Net_1.Net.Call(17034, e; e =>
         {
             if (e)
-                if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20454);
+                if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23948);
                 else
                 {
                     const t = ActivityRealmBetweenController.GetRealmBetweenData();

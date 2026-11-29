@@ -73,8 +73,8 @@ let SceneItemConveyorBeltComponent = SceneItemConveyorBeltComponent_1 = class Sc
             e = e.Entity;
             const i = e.GetComponent(1);
             var o = i?.CreatureData.GetEntityType();
-            if (o === Protocol_1.Aki.Protocol.kks.zAS)(this.kdn = t) ? (this.qdn = e.GetComponent(197); this.Gdn = e.GetComponent(118); this.qdn.DeltaConveyBeltSpeed = this.iun.ToUeVector()) : (this.qdn.DeltaConveyBeltSpeed = void 0; this.qdn = void 0; this.Gdn = void 0);
-            else if (o === Protocol_1.Aki.Protocol.kks.sDS || o === Protocol_1.Aki.Protocol.kks.Proto_Monster || o === Protocol_1.Aki.Protocol.kks.Proto_Animal || o === Protocol_1.Aki.Protocol.kks.Proto_Vision)
+            if (o === Protocol_1.Aki.Protocol.kks.X4S)(this.kdn = t) ? (this.qdn = e.GetComponent(197); this.Gdn = e.GetComponent(118); this.qdn.DeltaConveyBeltSpeed = this.iun.ToUeVector()) : (this.qdn.DeltaConveyBeltSpeed = void 0; this.qdn = void 0; this.Gdn = void 0);
+            else if (o === Protocol_1.Aki.Protocol.kks.oVS || o === Protocol_1.Aki.Protocol.kks.Proto_Monster || o === Protocol_1.Aki.Protocol.kks.Proto_Animal || o === Protocol_1.Aki.Protocol.kks.Proto_Vision)
             {
                 var s = e.GetComponent(51);
                 s && (n = this.Odn.get(s), t ? n || this.Odn.set(s, -1) : n && this.Odn.delete(s))

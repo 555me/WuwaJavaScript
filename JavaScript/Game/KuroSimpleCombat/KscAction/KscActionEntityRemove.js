@@ -18,7 +18,8 @@ class KscActionEntityRemove extends KscActionBase_1.KscActionBase
     async RunContent()
     {
         var t = this.KscCtrl.CurSubModel.GetLogicProxy(this.EntityId);
-        void 0 !== t && (this.RemoveReason ? this.KscCtrl.RemoveEntityImpl(t; this.RemoveReason) : this.KscCtrl.RemoveEntityImplByReasonType(t; this.RemoveReasonType));
+        void 0 !== t ? this.RemoveReason ? this.KscCtrl.RemoveEntityImpl(t; this.RemoveReason) : this.KscCtrl.RemoveEntityImplByReasonType(t; this.RemoveReasonType) : this.Debug("Common", "移除战斗实体时找不到Id", ["creatureId";
+this.EntityId]);
         this.SetResult(), await this.Promise?.Promise
     }
 }

@@ -53,9 +53,9 @@ class TsAnimNotifyStateEnterVehicleFixOffset extends TsAnimNotifyStateBase_1.def
         var s = r.Entity;
         a = NpcVehicleRiderController_1.NpcVehicleRiderController.GetEnterVehicleDirection(s.Id);
         if (void 0 === a) return !1;
-        var n = s.GetComponent(209)?.EnterVehiclePerformMap.get(a);
+        var n = s.GetComponent(211)?.EnterVehiclePerformMap.get(a);
         if (!n) return !1;
-        var f = s.GetComponent(252)?.VehicleEntity?.GetComponent(3);
+        var f = s.GetComponent(254)?.VehicleEntity?.GetComponent(3);
         if (!f?.Valid) return !1;
         TsAnimNotifyStateEnterVehicleFixOffset.Initialize();
         var o = f.ActorQuatProxy;

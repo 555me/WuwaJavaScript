@@ -25,11 +25,11 @@ class NpcFlowLogic extends CharacterFlowLogic_1.CharacterFlowLogic
     constructor()
     {
         super(...arguments);
-        this.qDM = AudioSystem_1.INVALID_AUDIO_EVENT_VALUE;
-        this.FDM = 0;
-        this.NDM = void 0;
+        this.y7M = AudioSystem_1.INVALID_AUDIO_EVENT_VALUE;
+        this.S7M = 0;
+        this.M7M = void 0;
         this.Ivo = void 0;
-        this.VDM = 0;
+        this.E7M = 0;
         this.xer = !1;
         this.wer = void 0;
         this.lei = (i, t, e) =>
@@ -61,7 +61,7 @@ class NpcFlowLogic extends CharacterFlowLogic_1.CharacterFlowLogic
     {
         if (!i) return !1;
         this.MZi(t?.TalkAkEvent);
-        this.xer = !1, t.Montage && i.GetComponent(206)?.TryPlayMontage(t.Montage.ActionMontage.Path);
+        this.xer = !1, t.Montage && i.GetComponent(208)?.TryPlayMontage(t.Montage.ActionMontage.Path);
         var e = t.PlayVoice ? PlotAudioById_1.configPlotAudioById.GetConfig(t.TidTalk) : void 0;
         if (e) this.Ber(e, t, i);
         else
@@ -69,7 +69,7 @@ class NpcFlowLogic extends CharacterFlowLogic_1.CharacterFlowLogic
             if (t.UniversalTone)
             {
                 var e = t.UniversalTone.UniversalToneId;
-                o = t.UniversalTone.TimberId || i.GetComponent(206)?.GetTimberId();
+                o = t.UniversalTone.TimberId || i.GetComponent(208)?.GetTimberId();
                 if (o && e)
                 {
                     var r = InterjectionByTimberIdAndUniversalToneId_1.configInterjectionByTimberIdAndUniversalToneId.GetConfig(o, e);
@@ -90,52 +90,52 @@ class NpcFlowLogic extends CharacterFlowLogic_1.CharacterFlowLogic
     Ber(i, t, e)
     {
         var o = ExternalSourceSettingById_1.configExternalSourceSettingById.GetConfig(i.ExternalSourceSetting);
-        this.HDM(e, t, i.TailTime < 0 ? ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.BubbleAudioEndDelay : i.TailTime);
-        const r = this.FDM;
-        this.qDM = this.jDM((0, AudioSystem_1.parseAudioEventPath)(o.BubbleEvent),
+        this.I7M(e, t, i.TailTime < 0 ? ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.BubbleAudioEndDelay : i.TailTime);
+        const r = this.S7M;
+        this.y7M = this.T7M((0, AudioSystem_1.parseAudioEventPath)(o.BubbleEvent),
         {
             ExternalSourceName: o.BubbleSrc,
             ExternalSourceMediaName: PlotAudioModel_1.PlotAudioModel.GetExternalSourcesMediaName(i),
             CallbackMask: 8,
             CallbackHandler: (i, t) =>
             {
-                this.$DM(r, i, t)
+                this.R7M(r, i, t)
             }
         })
     }
     ber(i, t, e)
     {
-        this.HDM(e, t);
-        const o = this.FDM;
-        this.qDM = this.jDM((0, AudioSystem_1.parseAudioEventPath)(i.AkEvent),
+        this.I7M(e, t);
+        const o = this.S7M;
+        this.y7M = this.T7M((0, AudioSystem_1.parseAudioEventPath)(i.AkEvent),
         {
             CallbackMask: 8,
             CallbackHandler: (i, t) =>
             {
-                this.$DM(o, i, t)
+                this.R7M(o, i, t)
             }
         })
     }
-    HDM(i, t; e = 0)
+    I7M(i, t; e = 0)
     {
         this.xer = !0;
         this.WaitSecondsRemain = LOAD_AUDIO_TIME;
-        this.FDM += 1;
-        this.NDM = i;
+        this.S7M += 1;
+        this.M7M = i;
         this.Ivo = t;
-        this.VDM = e
+        this.E7M = e
     }
-    $DM(i, t, e)
+    R7M(i, t, e)
     {
-        i === this.FDM && 3 === t && (i = e.Duration; this.lei(i + this.VDM; this.NDM; this.Ivo))
+        i === this.S7M && 3 === t && (i = e.Duration; this.lei(i + this.E7M; this.M7M; this.Ivo))
     }
-    jDM(i, t)
+    T7M(i, t)
     {
         var e;
         o = this.ActorComp?.Owner;
-        return o?.IsValid() ? (e = this.WDM(o)) ? AudioSystem_1.AudioSystem.PostEvent(i, e, t) : AudioSystem_1.AudioSystem.PostEvent(i, o, t) : AudioSystem_1.INVALID_AUDIO_EVENT_VALUE
+        return o?.IsValid() ? (e = this.w7M(o)) ? AudioSystem_1.AudioSystem.PostEvent(i, e, t) : AudioSystem_1.AudioSystem.PostEvent(i, o, t) : AudioSystem_1.INVALID_AUDIO_EVENT_VALUE
     }
-    WDM(i)
+    w7M(i)
     {
         i = AudioSystem_1.AudioSystem.GetAkComponent(i);
         if (i?.IsValid()) return i.bEnableOcclusion = this.IsAudioOccludedByScene, i
@@ -147,16 +147,16 @@ class NpcFlowLogic extends CharacterFlowLogic_1.CharacterFlowLogic
     }
     Tick(i)
     {
-        !this.EnableUpdate || this.IsWaitForDialogueUi || (this.WaitSecondsRemain -= i; this.WaitSecondsRemain <= 0 && (this.xer ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Level", 27, "冒泡音频加载超时"); this.ClearAudio(); this.lei(0; this.NDM; this.Ivo)) : this.IsExecuteFlowEnd ? this.IsPause ? this.EnableUpdate = !1 : this.StartFlow() : this.PlayTalk(this.CurrentTalkId + 1)))
+        !this.EnableUpdate || this.IsWaitForDialogueUi || (this.WaitSecondsRemain -= i; this.WaitSecondsRemain <= 0 && (this.xer ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Level", 27, "冒泡音频加载超时"); this.ClearAudio(); this.lei(0; this.M7M; this.Ivo)) : this.IsExecuteFlowEnd ? this.IsPause ? this.EnableUpdate = !1 : this.StartFlow() : this.PlayTalk(this.CurrentTalkId + 1)))
     }
     ClearAudio()
     {
         this.xer = !1;
-        this.FDM += 1;
-        this.qDM !== AudioSystem_1.INVALID_AUDIO_EVENT_VALUE && (AudioSystem_1.AudioSystem.ExecuteAction(this.qDM, 0,
+        this.S7M += 1;
+        this.y7M !== AudioSystem_1.INVALID_AUDIO_EVENT_VALUE && (AudioSystem_1.AudioSystem.ExecuteAction(this.y7M, 0,
         {
             TransitionDuration: BREAK_TIME
-        }); this.qDM = AudioSystem_1.INVALID_AUDIO_EVENT_VALUE)
+        }); this.y7M = AudioSystem_1.INVALID_AUDIO_EVENT_VALUE)
     }
 }
 exports.NpcFlowLogic = NpcFlowLogic;

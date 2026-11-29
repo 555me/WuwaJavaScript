@@ -9,15 +9,15 @@ class DangoBrawlStickyUtil
 {
     static PickReplaceCandidate(t, e, i)
     {
-        return this.TjS(t, i) ?? this.TjS(e, i)
+        return this.LnM(t, i) ?? this.LnM(e, i)
     }
-    static TjS(t, e)
+    static LnM(t, e)
     {
         let i;
-        for (const r of t ?? []) e && r.MyTemplateType === DangoBrawlDefine_1.EDangoBrawlTemplateType.Item || i && !this.rAS(r, i) || (i = r);
+        for (const r of t ?? []) e && r.MyTemplateType === DangoBrawlDefine_1.EDangoBrawlTemplateType.Item || i && !this.dKS(r, i) || (i = r);
         return i
     }
-    static rAS(t, e)
+    static dKS(t, e)
     {
         return t.MyPanelPosList.length !== e.MyPanelPosList.length ? t.MyPanelPosList.length > e.MyPanelPosList.length : t.MyLeftTopPos.RowIndex !== e.MyLeftTopPos.RowIndex ? t.MyLeftTopPos.RowIndex < e.MyLeftTopPos.RowIndex : t.MyLeftTopPos.ColIndex < e.MyLeftTopPos.ColIndex
     }

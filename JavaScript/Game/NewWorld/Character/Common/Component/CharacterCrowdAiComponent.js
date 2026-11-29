@@ -35,8 +35,8 @@ let CharacterCrowdAiComponent = class CharacterCrowdAiComponent extends BaseCrow
         this.MaxRadiusChangeTime = CrowdAiController_1.DEFAULT_ROLE_BOID_CHANGE_TIME;
         this.OnChangeRole = (t, e) =>
         {
-            t = t.Entity?.GetComponent(353);
-            e = e?.Entity?.GetComponent(353);
+            t = t.Entity?.GetComponent(355);
+            e = e?.Entity?.GetComponent(355);
             e && t && (t.CurRadius = e.CurRadius; t.MinRadius = e.MinRadius; t.MaxRadius = e.MaxRadius; t.MaxRadiusChangeTime = e.MaxRadiusChangeTime)
         }
     }
@@ -68,6 +68,6 @@ let CharacterCrowdAiComponent = class CharacterCrowdAiComponent extends BaseCrow
         this.BoidComponent && (MathUtils_1.MathUtils.CommonTempVector.DeepCopy(this.ActorComp.ActorLocationProxy), MathUtils_1.MathUtils.CommonTempVector.SubtractionEqual(this.ActorComp.LastActorLocation), GravityUtils_1.GravityUtils.ConvertToPlanarVectorForActor(this.ActorComp, MathUtils_1.MathUtils.CommonTempVector), MathUtils_1.MathUtils.CommonTempVector.SizeSquared() > t * t * STOP_MOVE_MAX_SPEED_SQUARED ? this.CurRadius = this.MinRadius : (e = (this.MaxRadius - this.MinRadius) / this.MaxRadiusChangeTime; this.CurRadius = Math.min(this.CurRadius + t * e; this.MaxRadius)); this.BoidComponent.Radius = this.CurRadius)
     }
 };
-CharacterCrowdAiComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(353)], CharacterCrowdAiComponent);
+CharacterCrowdAiComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(355)], CharacterCrowdAiComponent);
 exports.CharacterCrowdAiComponent = CharacterCrowdAiComponent;
 //# sourceMappingURL=CharacterCrowdAiComponent.js.map

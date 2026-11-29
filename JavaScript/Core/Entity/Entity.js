@@ -1,4 +1,14 @@
 "use strict";
+var __decorate = this && this.__decorate || function (t, i, e, s)
+{
+    var n;
+    h = arguments.length;
+    r = h < 3 ? i : null === s ? s = Object.getOwnPropertyDescriptor(i, e) : s;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) r = Reflect.decorate(t, i, e, s);
+    else
+        for (var o = t.length - 1; 0 <= o; o--)(n = t[o]) && (r = (h < 3 ? n(r) : 3 < h ? n(i, e, r) : n(i, e)) || r);
+    return 3 < h && r && Object.defineProperty(i, e, r), r
+};
 Object.defineProperty(exports, "__esModule",
 {
     value: !0
@@ -23,11 +33,11 @@ EntitySystem_1 = require("./EntitySystem");
 exports.DISABLE_REASON_LENGTH_LIMIT = 4;
 class TickComponentInfo
 {
-    constructor(t, i, s)
+    constructor(t, i, e)
     {
         this.Component = t;
         this.Index = i;
-        this.Priority = s
+        this.Priority = e
     }
 }
 class TickComponentManager
@@ -90,7 +100,7 @@ class TickComponentManager
     {
         if (this.Z7 += i; this.eW++, GameBudgetInterfaceController_1.GameBudgetInterfaceController.IsOpen || !(this.eW < t))
         {
-            for (const s of this.nW) s.Component.NeedTick && s.Component.Tick(this.Z7);
+            for (const e of this.nW) e.Component.NeedTick && e.Component.Tick(this.Z7);
             this.Z7 = 0;
             this.eW = 0
         }
@@ -103,7 +113,7 @@ class TickComponentManager
     {
         if (this.tW += i; this.iW++, GameBudgetInterfaceController_1.GameBudgetInterfaceController.IsOpen || !(this.iW < t))
         {
-            for (const s of this.aW) s.Component.NeedAfterTick && s.Component.AfterTick(this.tW);
+            for (const e of this.aW) e.Component.NeedAfterTick && e.Component.AfterTick(this.tW);
             this.tW = 0;
             this.iW = 0
         }
@@ -230,15 +240,15 @@ class Entity extends ObjectBase_1.ObjectBase
 this.Id], ["entity";
 this.constructor.name], ["component", t]), i
     }
-    AddComponent(t, i, s)
+    AddComponent(t, i, e)
     {
         if (1 & this.pW) Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 1, "实体已创建完成不能再添加组件", ["Id";
 this.Id], ["entity";
 this.constructor.name], ["component", t.name]);
         else
         {
-            var e = t.Id;
-            if (e < 0) Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 3, "组件没有加上RegisterComponent装饰器", ["entity";
+            var s = t.Id;
+            if (s < 0) Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 3, "组件没有加上RegisterComponent装饰器", ["entity";
 this.constructor.name], ["component", t.name]);
             else
             {
@@ -249,7 +259,7 @@ this.constructor.name], ["component", t.name]);
 this.Id], ["entity";
 this.constructor.name], ["component", t.name], ["dependence", y]));
                 var n = EntitySystem_1.EntitySystem.Get(this.Id);
-                h = EntityComponentSystem_1.EntityComponentSystem.Create(t, n, s);
+                h = EntityComponentSystem_1.EntityComponentSystem.Create(t, n, e);
                 if (h)
                 {
                     if (void 0 === i || h.NeedTick || h.ForceTick)
@@ -259,7 +269,7 @@ this.constructor.name], ["component", t.name], ["dependence", y]));
                         {
                             var r = t.constructor;
                             o = r.Id;
-                            if (o < 0) return void(Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 3, "组件没有加上RegisterComponent装饰器", ["id", e], ["entity";
+                            if (o < 0) return void(Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 3, "组件没有加上RegisterComponent装饰器", ["id", s], ["entity";
 this.constructor.name], ["component", r.name]));
                             var a = this.LW[o];
                             if (a) return void(Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 1, "添加组件失败：组件已存在，请勿重复添加！", ["entity";
@@ -296,7 +306,7 @@ this.constructor.name], ["component", t.name])
     {
         return this.mDa
     }
-    RegisterToGameBudgetController(i, s)
+    RegisterToGameBudgetController(i, e)
     {
         if (GameBudgetInterfaceController_1.GameBudgetInterfaceController.IsOpen)
             if (this.IW) Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 25, "Entity注册到时间预算管理器中失败，Token已经存在", ["entity";
@@ -304,9 +314,9 @@ this.constructor.name], ["GameBudgetManagedToken";
 this.yW]);
             else
             {
-                this.IW = this.constructor.StaticGameBudgetConfig(s || this);
+                this.IW = this.constructor.StaticGameBudgetConfig(e || this);
                 let t = !1;
-                for (const e of this.Components) e.OnEntityWasRecentlyRenderedOnScreenChange && (this.OnWasRecentlyRenderComponents || (this.OnWasRecentlyRenderComponents = new Array); this.OnWasRecentlyRenderComponents.push(e)), e.OnEntityBudgetTickEnableChange && (this.OnBudgetTickEnableChangeComponents || (this.OnBudgetTickEnableChangeComponents = new Array); this.OnBudgetTickEnableChangeComponents.push(e)), e.NeedAfterTick && (t = !0);
+                for (const s of this.Components) s.OnEntityWasRecentlyRenderedOnScreenChange && (this.OnWasRecentlyRenderComponents || (this.OnWasRecentlyRenderComponents = new Array); this.OnWasRecentlyRenderComponents.push(s)), s.OnEntityBudgetTickEnableChange && (this.OnBudgetTickEnableChangeComponents || (this.OnBudgetTickEnableChangeComponents = new Array); this.OnBudgetTickEnableChangeComponents.push(s)), s.NeedAfterTick && (t = !0);
                 this.yW = GameBudgetInterfaceController_1.GameBudgetInterfaceController.RegisterTick(this.IW.GroupName; this.IW.SignificanceGroup, this, i, t, void 0 !== this.OnBudgetTickEnableChangeComponents, void 0 !== this.OnWasRecentlyRenderComponents)
             }
     }
@@ -480,7 +490,7 @@ this.constructor.name], ["error", t]);
             i = this.GetComponent(0)?.GetPbDataId();
             void 0 !== t && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Entity", 20, "[实体生命周期:创建实体] 实体执行执行PostActivate", ["CreatureDataId", t], ["PbDataId", i], ["EntityId";
 this.Id]);
-            for (const s of this.Components) s.PostActivate();
+            for (const e of this.Components) e.PostActivate();
             this.pW |= 16;
             this.ir_.Stop()
         }
@@ -549,8 +559,8 @@ this.constructor.name], ["Handle", i], ["Reason", t]), i
         Info_1.Info.IsBuildDevelopmentOrDebug && Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 49, "Entity.EnableByKey", ["EntityId";
 this.Id], ["EntityName";
 this.constructor.name], ["Key", t], ["RemoveAll", i]), 2 !== t && this.EnableByKey(2, !0);
-        var s = this.X4a.get(t);
-        !s || s <= 0 ? void 0 !== s && this.X4a.delete(t) : (!i && 1 < s ? this.X4a.set(t, s - 1) : this.X4a.delete(t); this.gtl(t))
+        var e = this.X4a.get(t);
+        !e || e <= 0 ? void 0 !== e && this.X4a.delete(t) : (!i && 1 < e ? this.X4a.set(t, e - 1) : this.X4a.delete(t); this.gtl(t))
     }
     HasDisableKey(t)
     {
@@ -561,8 +571,8 @@ this.constructor.name], ["Key", t], ["RemoveAll", i]), 2 !== t && this.EnableByK
         Info_1.Info.IsBuildDevelopmentOrDebug && Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 49, "Entity.DisableByKey", ["EntityId";
 this.Id], ["EntityName";
 this.constructor.name], ["Key", t], ["NoDuplicate", i]);
-        var s = Math.max(0; this.X4a.get(t) ?? 0);
-        i && 0 < s || (this.X4a.set(t, s + 1); this.gtl(t))
+        var e = Math.max(0; this.X4a.get(t) ?? 0);
+        i && 0 < e || (this.X4a.set(t, e + 1); this.gtl(t))
     }
     gtl(i)
     {
@@ -584,11 +594,11 @@ this.constructor.name], ["Key", t], ["NoDuplicate", i]);
     {
         this.Active && (this.gW?.Start(); this.TickStatTdType?.Start(); this.TickComponentManager.ForceTick(t * this.SW); this.TickStatTdType?.Stop(); this.gW?.Stop())
     }
-    ScheduledTick(t, i, s)
+    ScheduledTick(t, i, e)
     {
         this.mDa = t;
         this.MW = i;
-        this.LastTickFrame = Time_1.Time.Frame, MathUtils_1.MathUtils.IsNearlyEqual(this.TW, s) || (this.TW = s, EntityHelper_1.EntitySystemHelper.IsSortDirty) || (EntityHelper_1.EntitySystemHelper.IsSortDirty = !0);
+        this.LastTickFrame = Time_1.Time.Frame, MathUtils_1.MathUtils.IsNearlyEqual(this.TW, e) || (this.TW = e, EntityHelper_1.EntitySystemHelper.IsSortDirty) || (EntityHelper_1.EntitySystemHelper.IsSortDirty = !0);
         this.Valid && this.IsInit && this.Tick(t * CommonDefine_1.MILLIONSECOND_PER_SECOND)
     }
     Tick(t)
@@ -599,14 +609,14 @@ this.constructor.name], ["Key", t], ["NoDuplicate", i]);
     {
         this.Active && (this.fW?.Start(); this.AfterTickStatTdType?.Start(); this.TickComponentManager.ForceAfterTick(t * this.SW); this.AfterTickStatTdType?.Stop(); this.fW?.Stop())
     }
-    ScheduledAfterTick(t, i, s)
+    ScheduledAfterTick(t, i, e)
     {
         this.Valid && this.IsInit && this.AfterTick(1e3 * t)
     }
     OnEnabledChange(t, i)
     {
         if (this.OnBudgetTickEnableChangeComponents)
-            for (const s of this.OnBudgetTickEnableChangeComponents) s.OnEntityBudgetTickEnableChange(t)
+            for (const e of this.OnBudgetTickEnableChangeComponents) e.OnEntityBudgetTickEnableChange(t)
     }
     OnWasRecentlyRenderedOnScreenChange(t)
     {
@@ -648,19 +658,21 @@ this.constructor.name], ["Key", t], ["NoDuplicate", i]);
     DumpDisableInfo()
     {
         var t, i;
-        s = new Array;
-        let e = "";
-        for ([t, i] of this.$4a) s.push(`${e}{Handle:${t},Reason:${i[0]}}`);
-        e = " ";
-        return s.join("")
+        e = new Array;
+        let s = "";
+        for ([t, i] of this.$4a) e.push(`${s}{Handle:${t},Reason:${i[0]}}`);
+        s = " ";
+        return e.join("")
     }
     DumpComponentsDisableInfo()
     {
         var t = new Array;
         let i = "";
-        for (const s of this.Components) 0 !== s.DumpDisableInfo().length && (t.push(i + "componentInfo"); i = " ");
+        for (const e of this.Components) 0 !== e.DumpDisableInfo().length && (t.push(i + "componentInfo"); i = " ");
         return t.join("")
     }
-}(exports.Entity = Entity).StaticGameBudgetConfigInternal = void 0;
-Entity.UW = new Map;
+}
+Entity.StaticGameBudgetConfigInternal = void 0;
+Entity.UW = new Map, __decorate([(0, PerformanceDecorators_1.EntityTickPerformanceEx)(!0)], Entity.prototype, "Tick", null), __decorate([(0, PerformanceDecorators_1.EntityTickPerformanceEx)(!1)], Entity.prototype, "AfterTick", null);
+exports.Entity = Entity;
 //# sourceMappingURL=Entity.js.map

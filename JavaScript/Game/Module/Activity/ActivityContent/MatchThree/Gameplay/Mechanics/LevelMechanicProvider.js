@@ -35,8 +35,8 @@ class LevelMechanicProvider
                         case 3:
                         case 4:
                             var M = 3 === i.Type ? 3 : 2;
-                            _ = new LevelMechanic_1.RecycleSpecialPieceMechanic(r, h, M; this.LyM(M), i.Tip);
-                            3 == M ? t = this.PyM(e, t, _) : c = this.PyM(e, c, _);
+                            _ = new LevelMechanic_1.RecycleSpecialPieceMechanic(r, h, M; this.AxM(M), i.Tip);
+                            3 == M ? t = this.UxM(e, t, _) : c = this.UxM(e, c, _);
                             break;
                         default:
                             Log_1.Log.CheckError() && Log_1.Log.Error("MatchThree", 88, "未知关卡机制类型 EnvType", ["Id", r], ["EnvType", i.Type])
@@ -49,12 +49,12 @@ class LevelMechanicProvider
         else Log_1.Log.CheckError() && Log_1.Log.Error("MatchThree", 88, "关卡机制缺失: MatchThreeGameplay", ["Id", e]);
         return a
     }
-    static PyM(e, a, t)
+    static UxM(e, a, t)
     {
         var c;
         return a ? (a = (c = t.MountRound < a.MountRound ? t : a) === t ? a : t, Log_1.Log.CheckError() && Log_1.Log.Error("MatchThree", 97, "[SelectEarliestRecycleMechanic] 同类型持续天气重复配置，忽略非最早挂载项", ["Level", e], ["TargetType", t.TargetType], ["KeptEnvId", c.EnvId], ["KeptMountRound", c.MountRound], ["IgnoredEnvId", a.EnvId], ["IgnoredMountRound", a.MountRound]), c) : t
     }
-    static LyM(e)
+    static AxM(e)
     {
         return 3 === e ? [new IMechanicContext_1.CellZone(1, 5, 1, 6), new IMechanicContext_1.CellZone(0, MatchThreeGameplayDefine_1.ROWS - 1, 0, MatchThreeGameplayDefine_1.COLS - 1)] : [new IMechanicContext_1.CellZone(0, 1, 1, 6), new IMechanicContext_1.CellZone(0, 3, 0, MatchThreeGameplayDefine_1.COLS - 1), new IMechanicContext_1.CellZone(0, 5, 0, MatchThreeGameplayDefine_1.COLS - 1)]
     }

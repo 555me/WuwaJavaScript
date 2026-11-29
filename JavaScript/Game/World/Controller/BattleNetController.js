@@ -21,7 +21,7 @@ class BattleNetController
         this.C0r = e;
         var r;
         e = ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(t);
-        return ModelManager_1.ModelManager.CreatureModel.GetEntity(e) ? ((r = Protocol_1.Aki.Protocol.ocs.create()).s5n = MathUtils_1.MathUtils.NumberToLong(e), !(!(r = await Net_1.Net.CallAsync(15300, r)) || 0 !== r.G9n && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Level", 30, "幻象收复失败", ["ErrCode", r.G9n]), 1))) : (Log_1.Log.CheckError() && Log_1.Log.Error("World", 30, "[CreatureController.RequestCaptureEntity] 请求幻象收复失败, Entity为空。", ["CreatureDataId", e], ["EntityId", t]), !1)
+        return ModelManager_1.ModelManager.CreatureModel.GetEntity(e) ? ((r = Protocol_1.Aki.Protocol.ocs.create()).s5n = MathUtils_1.MathUtils.NumberToLong(e), !(!(r = await Net_1.Net.CallAsync(23856, r)) || 0 !== r.G9n && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Level", 30, "幻象收复失败", ["ErrCode", r.G9n]), 1))) : (Log_1.Log.CheckError() && Log_1.Log.Error("World", 30, "[CreatureController.RequestCaptureEntity] 请求幻象收复失败, Entity为空。", ["CreatureDataId", e], ["EntityId", t]), !1)
     }
     static async RequestBatchCaptureEntity(e)
     {
@@ -36,7 +36,7 @@ class BattleNetController
             var a = ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(_);
             ModelManager_1.ModelManager.CreatureModel.GetEntity(a) ? (r.set(a, _), o.BVn.push(MathUtils_1.MathUtils.NumberToLong(a))) : Log_1.Log.CheckError() && Log_1.Log.Error("World", 98, "[CreatureController.RequestBatchCaptureEntity] 客户端 请求幻象收复失败, Entity为空。", ["CreatureDataId", a], ["entityIds", e])
         }
-        var l = await Net_1.Net.CallAsync(28951, o);
+        var l = await Net_1.Net.CallAsync(24816, o);
         i = [];
         if (l && 0 === l.G9n)
             for (let t = 0; t < l?.BVn.length; t++)
@@ -55,7 +55,7 @@ class BattleNetController
         var e = Protocol_1.Aki.Protocol.Z$p.create();
         e.ORs = ModelManager_1.ModelManager.CreatureModel.GetWorldOwner();
         for (const a of t) e.PSs.push(MathUtils_1.MathUtils.NumberToLong(a));
-        var r = await Net_1.Net.CallAsync(20492, e);
+        var r = await Net_1.Net.CallAsync(25923, e);
         o = [];
         if (r && 0 === r.G9n)
             for (const l of r.PSs) o.push(MathUtils_1.MathUtils.LongToNumber(l));

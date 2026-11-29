@@ -167,10 +167,10 @@ class SequenceQteHandleBase
         this.bMv = new Set;
         this.PMv = new Map;
         this.ResultSpineCheckList = new Set;
-        this.N4S = new Set;
-        this.V4S = new Map;
-        this.H4S = new Set;
-        this.j4S = new Set;
+        this.FzS = new Set;
+        this.NzS = new Map;
+        this.VzS = new Set;
+        this.HzS = new Set;
         this.OnQteSucceed = t =>
         {
             AudioSystem_1.AudioSystem.PostEvent(EVENT_SUCCESS);
@@ -186,31 +186,31 @@ class SequenceQteHandleBase
         {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "[PlotQte] Spine结束回调", ["name", t], ["ResultSpineCheckList";
 this.ResultSpineCheckList]);
-            this.ResultSpineCheckList.delete(t) && 0 === this.ResultSpineCheckList.size && 0 === this.H4S.size && this.CheckFinish()
+            this.ResultSpineCheckList.delete(t) && 0 === this.ResultSpineCheckList.size && 0 === this.VzS.size && this.CheckFinish()
         };
-        this.$4S = t =>
+        this.jzS = t =>
         {
-            this.W4S(t, "Complete")
+            this.$zS(t, "Complete")
         };
-        this.K4S = t =>
+        this.WzS = t =>
         {
-            this.W4S(t, "Interrupt")
+            this.$zS(t, "Interrupt")
         };
-        this.Q4S = t =>
+        this.KzS = t =>
         {
-            this.W4S(t, "End")
+            this.$zS(t, "End")
         };
-        this.X4S = t =>
+        this.QzS = t =>
         {
-            this.W4S(t, "Dispose")
+            this.$zS(t, "Dispose")
         };
         i.SuccessCallback = this.OnQteSucceed;
         i.FailCallback = this.OnQteFailed
     }
     SetEventSpineComponents(t)
     {
-        this.N4S.clear();
-        for (const i of t) ObjectUtils_1.ObjectUtils.IsValid(i) && this.N4S.add(i)
+        this.FzS.clear();
+        for (const i of t) ObjectUtils_1.ObjectUtils.IsValid(i) && this.FzS.add(i)
     }
     OnSequenceAnimFinished()
     {
@@ -229,9 +229,9 @@ this.ResultSpineCheckList]);
     OnFinish()
     {
         this.ResultSpineCheckList.clear();
-        this.Y4S(this.IsForceStop);
-        this.N4S.clear();
-        this.j4S.clear();
+        this.XzS(this.IsForceStop);
+        this.FzS.clear();
+        this.HzS.clear();
         this.QteManager.ResetPlayRate();
         this.SpineInfo && (this.View?.RegisterCallback(void 0); this.View = void 0)
     }
@@ -250,7 +250,7 @@ this.ResultSpineCheckList]);
     }
     OnTick(i)
     {
-        var t = this.z4S();
+        var t = this.YzS();
         if (this.NeedTick)
         {
             let t = i;
@@ -273,11 +273,11 @@ this.ResultSpineCheckList]);
         this.CacheProgress > this.LastProgress ? this.QteManager.ForwardSequenceAnim(this.Context.QteId; this.CacheProgress; this.SequenceQteEndRange) : this.CacheProgress < this.LastProgress && (this.MarkSequenceQtePending = !0; this.QteManager.BackwardSequenceAnim(this.Context.QteId; this.CacheProgress; this.SequenceQteStartRange));
         this.IsUpdateWithProgress && this.IsProgressQte && (t <= 0 || (t = Math.abs(this.CacheProgress - this.LastProgress) * this.SectionLength / ModelManager_1.ModelManager.SequenceModel.CurFrameRate * CommonDefine_1.MILLIONSECOND_PER_SECOND / t; this.QteManager.SetPlayRate(t)))
     }
-    W4S(i, t)
+    $zS(i, t)
     {
         var s;
-        i && (s = Array.from(this.V4S.values()).find(t => t.Track === i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "[FlowSequence][PlotQte] EventSpineAnim Track结束回调", ["Event", t], ["SpineName", s?.AnimationName], ["Duration", s?.Duration], ["Component", s?.Component], ["IsPending";
-this.H4S.has(i)]), ObjectUtils_1.ObjectUtils.IsValid(i) && this.J4S(i); this.H4S.delete(i)) && 0 === this.ResultSpineCheckList.size && 0 === this.H4S.size && this.CheckFinish()
+        i && (s = Array.from(this.NzS.values()).find(t => t.Track === i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "[FlowSequence][PlotQte] EventSpineAnim Track结束回调", ["Event", t], ["SpineName", s?.AnimationName], ["Duration", s?.Duration], ["Component", s?.Component], ["IsPending";
+this.VzS.has(i)]), ObjectUtils_1.ObjectUtils.IsValid(i) && this.zzS(i); this.VzS.delete(i)) && 0 === this.ResultSpineCheckList.size && 0 === this.VzS.size && this.CheckFinish()
     }
     OnCommonQteFinished()
     {
@@ -308,7 +308,7 @@ this.H4S.has(i)]), ObjectUtils_1.ObjectUtils.IsValid(i) && this.J4S(i); this.H4S
         {
             i.IsActive(this.CacheProgress) && i.Spines.forEach(t =>
             {
-                t.Name && (this.bMv.has(t.Name) || (this.View?.PlaySonUiSpine(t.Name, t.NeedLoop, !0, i.BlendInTime); this.Z4S(t.Name, t.NeedLoop ?? !1, !0, i.BlendInTime); this.bMv.add(t.Name)); this.PMv.set(t.Name, i); this.View?.UpdateSpineForQteByName(t.Name; i.GetSpineProgress(this.CacheProgress)); this.eVS(t.Name; i.GetSpineProgress(this.CacheProgress)))
+                t.Name && (this.bMv.has(t.Name) || (this.View?.PlaySonUiSpine(t.Name, t.NeedLoop, !0, i.BlendInTime); this.JzS(t.Name, t.NeedLoop ?? !1, !0, i.BlendInTime); this.bMv.add(t.Name)); this.PMv.set(t.Name, i); this.View?.UpdateSpineForQteByName(t.Name; i.GetSpineProgress(this.CacheProgress)); this.ZzS(t.Name; i.GetSpineProgress(this.CacheProgress)))
             })
         });
         this.HasPlayProgressSpine = 0 < this.bMv.size
@@ -319,7 +319,7 @@ this.H4S.has(i)]), ObjectUtils_1.ObjectUtils.IsValid(i) && this.J4S(i); this.H4S
         this.HasPlayStartSpine || (this.SpineInfo?.StartLoopSpines?.forEach(t =>
         {
             this.View?.PlaySonUiSpine(t.Name, t.NeedLoop, !1, 0);
-            this.Z4S(t.Name, t.NeedLoop ?? !1, !1, 0)
+            this.JzS(t.Name, t.NeedLoop ?? !1, !1, 0)
         }); this.HasPlayStartSpine = !0)
     }
     DMv()
@@ -331,7 +331,7 @@ this.H4S.has(i)]), ObjectUtils_1.ObjectUtils.IsValid(i) && this.J4S(i); this.H4S
         for (const s of Array.from(this.bMv))
         {
             var i;
-            t.has(s) || (i = this.PMv.get(s); this.View?.CloseSpineAnimation(s, i?.BlendOutTime ?? 0); this.tVS(s, i?.BlendOutTime ?? 0); this.bMv.delete(s); this.PMv.delete(s))
+            t.has(s) || (i = this.PMv.get(s); this.View?.CloseSpineAnimation(s, i?.BlendOutTime ?? 0); this.eJS(s, i?.BlendOutTime ?? 0); this.bMv.delete(s); this.PMv.delete(s))
         }
     }
     CloseSpine(t; i = 0)
@@ -339,7 +339,7 @@ this.H4S.has(i)]), ObjectUtils_1.ObjectUtils.IsValid(i) && this.J4S(i); this.H4S
         t?.forEach(t =>
         {
             this.View?.CloseSpineAnimation(t.Name, i);
-            this.tVS(t.Name, i)
+            this.eJS(t.Name, i)
         })
     }
     CloseAllSpine()
@@ -354,73 +354,73 @@ this.H4S.has(i)]), ObjectUtils_1.ObjectUtils.IsValid(i) && this.J4S(i); this.H4S
     {
         i && (i === this.SpineInfo && this.CloseProgressSpine(), (t ? i.GetSuccessResultSpine() : i.GetFailResultSpine())?.forEach(t =>
         {
-            t.Name && (this.View && (this.View.RegisterCallback(this.OnSpineFinishedCallback) && i.WaitEndSpineFinish && !t.NeedLoop && this.ResultSpineCheckList.add(t.Name), !this.View.PlaySonUiSpine(t.Name, t.NeedLoop, !1, 0)) && this.ResultSpineCheckList.delete(t.Name); this.Z4S(t.Name, t.NeedLoop ?? !1, !1, 0, i.WaitEndSpineFinish && !t.NeedLoop))
+            t.Name && (this.View && (this.View.RegisterCallback(this.OnSpineFinishedCallback) && i.WaitEndSpineFinish && !t.NeedLoop && this.ResultSpineCheckList.add(t.Name), !this.View.PlaySonUiSpine(t.Name, t.NeedLoop, !1, 0)) && this.ResultSpineCheckList.delete(t.Name); this.JzS(t.Name, t.NeedLoop ?? !1, !1, 0, i.WaitEndSpineFinish && !t.NeedLoop))
         }), 0 < this.ResultSpineCheckList.size) && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "[PlotQte] 播放结果Spine，等待回调", ["IsSuccess", t], ["ResultSpineCheckList";
 this.ResultSpineCheckList])
     }
-    Z4S(i, s, e, h; o = !1)
+    JzS(i, s, e, h; o = !1)
     {
         if (i)
         {
             let t = 0;
-            for (const r of Array.from(this.N4S))
+            for (const r of Array.from(this.FzS))
             {
                 var n;
-                ObjectUtils_1.ObjectUtils.IsValid(r) ? r.HasAnimation(i) ? (this.iVS(r), (n = r.SetAnimation(0, i, s))?.isValidAnimation() && (n.SetMixDuration(h); n.SetTimeScale(e ? 0 : 1); this.V4S.set(r,
+                ObjectUtils_1.ObjectUtils.IsValid(r) ? r.HasAnimation(i) ? (this.tJS(r), (n = r.SetAnimation(0, i, s))?.isValidAnimation() && (n.SetMixDuration(h); n.SetTimeScale(e ? 0 : 1); this.NzS.set(r,
                 {
                     Component: r,
                     Track: n,
                     AnimationName: i,
                     IsFrozen: e,
                     Duration: n.getAnimationDuration()
-                }), o && (this.H4S.add(n), n.AnimationComplete.Add(this.$4S), n.AnimationInterrupt.Add(this.K4S), n.AnimationEnd.Add(this.Q4S), n.AnimationDispose.Add(this.X4S)), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Plot", 27, "[FlowSequence][PlotQte] EventSpineAnim Track开始播放", ["SpineName", i], ["Duration", n.getAnimationDuration()], ["Component", r], ["IsLoop", s], ["IsFrozen", e], ["TimeScale", e ? 0 : 1], ["WaitForFinish", o])) : t++ : (this.N4S.delete(r); this.iVS(r))
+                }), o && (this.VzS.add(n), n.AnimationComplete.Add(this.jzS), n.AnimationInterrupt.Add(this.WzS), n.AnimationEnd.Add(this.KzS), n.AnimationDispose.Add(this.QzS)), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Plot", 27, "[FlowSequence][PlotQte] EventSpineAnim Track开始播放", ["SpineName", i], ["Duration", n.getAnimationDuration()], ["Component", r], ["IsLoop", s], ["IsFrozen", e], ["TimeScale", e ? 0 : 1], ["WaitForFinish", o])) : t++ : (this.FzS.delete(r); this.tJS(r))
             }
-            0 < t && !this.j4S.has(i) && (this.j4S.add(i), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Plot", 27, "[FlowSequence][PlotQte] EventSpineAnim组件缺少动画", ["SpineName", i], ["ComponentCount", t])
+            0 < t && !this.HzS.has(i) && (this.HzS.add(i), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Plot", 27, "[FlowSequence][PlotQte] EventSpineAnim组件缺少动画", ["SpineName", i], ["ComponentCount", t])
         }
     }
-    eVS(t, i)
+    ZzS(t, i)
     {
-        for (const e of Array.from(this.V4S.values()))
+        for (const e of Array.from(this.NzS.values()))
         {
             var s;
             e.AnimationName === t && e.IsFrozen && ObjectUtils_1.ObjectUtils.IsValid(e.Component) && ObjectUtils_1.ObjectUtils.IsValid(e.Track) && e.Track.isValidAnimation() && (s = e.Duration * i, e.Track.SetTrackTime(s), e.Track.SetMixTime(s))
         }
     }
-    tVS(t, i)
+    eJS(t, i)
     {
         if (t)
-            for (const e of Array.from(this.V4S.values()))
+            for (const e of Array.from(this.NzS.values()))
             {
                 var s;
-                e.AnimationName === t && (s = e.Component; this.iVS(s), ObjectUtils_1.ObjectUtils.IsValid(s)) && s.SetEmptyAnimation(0, i)
+                e.AnimationName === t && (s = e.Component; this.tJS(s), ObjectUtils_1.ObjectUtils.IsValid(s)) && s.SetEmptyAnimation(0, i)
             }
     }
-    Y4S(t)
+    XzS(t)
     {
-        for (const s of Array.from(this.V4S.values()))
+        for (const s of Array.from(this.NzS.values()))
         {
             var i = s.Component;
-            this.iVS(i), t && ObjectUtils_1.ObjectUtils.IsValid(i) && i.SetEmptyAnimation(0, 0)
+            this.tJS(i), t && ObjectUtils_1.ObjectUtils.IsValid(i) && i.SetEmptyAnimation(0, 0)
         }
-        this.V4S.clear();
-        this.H4S.clear()
+        this.NzS.clear();
+        this.VzS.clear()
     }
-    iVS(t)
+    tJS(t)
     {
-        var i = this.V4S.get(t);
-        i && (this.V4S.delete(t), ObjectUtils_1.ObjectUtils.IsValid(i.Track) && this.J4S(i.Track); this.H4S.delete(i.Track))
+        var i = this.NzS.get(t);
+        i && (this.NzS.delete(t), ObjectUtils_1.ObjectUtils.IsValid(i.Track) && this.zzS(i.Track); this.VzS.delete(i.Track))
     }
-    J4S(t)
+    zzS(t)
     {
-        t.AnimationComplete.Remove(this.$4S), t.AnimationInterrupt.Remove(this.K4S), t.AnimationEnd.Remove(this.Q4S), t.AnimationDispose.Remove(this.X4S)
+        t.AnimationComplete.Remove(this.jzS), t.AnimationInterrupt.Remove(this.WzS), t.AnimationEnd.Remove(this.KzS), t.AnimationDispose.Remove(this.QzS)
     }
-    z4S()
+    YzS()
     {
         let t = !1;
-        for (const s of Array.from(this.V4S.values()))
+        for (const s of Array.from(this.NzS.values()))
         {
             var i;
-            ObjectUtils_1.ObjectUtils.IsValid(s.Component) && ObjectUtils_1.ObjectUtils.IsValid(s.Track) && s.Track.isValidAnimation() || (i = this.H4S.has(s.Track), t ||= i, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "[FlowSequence][PlotQte] EventSpineAnim Track失效", ["SpineName", s.AnimationName], ["Duration", s.Duration], ["Component", s.Component], ["WasPending", i]); this.iVS(s.Component); this.N4S.delete(s.Component))
+            ObjectUtils_1.ObjectUtils.IsValid(s.Component) && ObjectUtils_1.ObjectUtils.IsValid(s.Track) && s.Track.isValidAnimation() || (i = this.VzS.has(s.Track), t ||= i, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "[FlowSequence][PlotQte] EventSpineAnim Track失效", ["SpineName", s.AnimationName], ["Duration", s.Duration], ["Component", s.Component], ["WasPending", i]); this.tJS(s.Component); this.FzS.delete(s.Component))
         }
         return t
     }
@@ -430,7 +430,7 @@ this.ResultSpineCheckList])
     }
     IsSequenceQteFinished()
     {
-        return !!this.IsForceStop || 0 === this.ResultSpineCheckList.size && 0 === this.H4S.size && !!this.CheckProgressFinish() && !this.MarkSequenceQtePending && !this.Context.IsPending()
+        return !!this.IsForceStop || 0 === this.ResultSpineCheckList.size && 0 === this.VzS.size && !!this.CheckProgressFinish() && !this.MarkSequenceQtePending && !this.Context.IsPending()
     }
     CheckProgressFinish()
     {

@@ -21,12 +21,12 @@ class TsAnimNotifyStateChangeSlot extends TsAnimNotifyStateBase_1.default
     K2_NotifyBegin(t, e, s)
     {
         t = t.GetOwner();
-        return t instanceof TsBaseCharacter_1.default && ((t.GetEntityNoBlueprint()?.GetComponent(246))?.SetSubMeshAttach(this.ComponentName; this.SwitchToSlotName; this.SlotTransform), !0)
+        return t instanceof TsBaseCharacter_1.default && ((t.GetEntityNoBlueprint()?.GetComponent(248))?.SetSubMeshAttach(this.ComponentName; this.SwitchToSlotName; this.SlotTransform), !0)
     }
     K2_NotifyEnd(t, e)
     {
         t = t.GetOwner();
-        return t instanceof TsBaseCharacter_1.default && ((t.GetEntityNoBlueprint()?.GetComponent(246))?.ResetSubMeshAttach(this.ComponentName), !0)
+        return t instanceof TsBaseCharacter_1.default && ((t.GetEntityNoBlueprint()?.GetComponent(248))?.ResetSubMeshAttach(this.ComponentName), !0)
     }
     GetNotifyName()
     {

@@ -14,10 +14,10 @@ class DangoBrawlBattleBuffDetailTogItem extends GridProxyAbstract_1.GridProxyAbs
     {
         super(...arguments);
         this.OnClickType = void 0;
-        this.YMM = 1;
+        this.eGM = 1;
         this.j3v = t =>
         {
-            1 === t && this.OnClickType?.(this.YMM)
+            1 === t && this.OnClickType?.(this.eGM)
         };
         this.gke = () =>
         {
@@ -38,7 +38,7 @@ this.j3v]]
     }
     Refresh(t, e, i)
     {
-        t = 1 === (this.YMM = t) ? DangoBrawlDefine_1.EDangoBrawlTextKey.BuffNormal : DangoBrawlDefine_1.EDangoBrawlTextKey.DeBuffNormal;
+        t = 1 === (this.eGM = t) ? DangoBrawlDefine_1.EDangoBrawlTextKey.BuffNormal : DangoBrawlDefine_1.EDangoBrawlTextKey.DeBuffNormal;
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), t)
     }
     OnSelected(t)

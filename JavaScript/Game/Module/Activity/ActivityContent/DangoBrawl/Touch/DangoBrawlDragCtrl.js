@@ -30,19 +30,19 @@ class DangoBrawlDragCtrl
     {
         this.Pe = void 0;
         this.nx = void 0;
-        this.ZHS = void 0;
+        this.inM = void 0;
         this._1y = void 0;
         this.YQv = void 0;
         this.u1y = void 0;
-        this.P7S = void 0;
+        this.UiM = void 0;
         this.b1v = void 0;
         this.Pe = i;
         this.nx = t;
-        this.ZHS = o;
+        this.inM = o;
         this._1y = s;
         this.YQv = e;
         this.u1y = n;
-        this.P7S = r
+        this.UiM = r
     }
     get IsDragging()
     {
@@ -61,22 +61,22 @@ class DangoBrawlDragCtrl
         var s, o;
         n = t.MyUid;
         r = t.MyConfigId;
-        n <= 0 || r <= 0 ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("DangoBrawl", 109, `[DragCtrl] BeginDrag 非法入参 uid=${n} configId=${r} source=` + i) : this.P7S.Current.AllowInteract(r) && (void 0 !== this.b1v ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("DangoBrawl", 109, `[DragCtrl] BeginDrag 重入，已存在 Session（uid=${n} source=${i}）`) : (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlDragWillBegin, i, n); this.nx.ClearSelection(); this._1y.IsBlocking() ? (this._1y.IsBlockingOwnedBy(i, n) && this.ResumeBlockingSession(e), void 0 === this.b1v && DangoBrawlViewManager_1.DangoBrawlViewManager.TryBlockIfHolding()) : void 0 === (s = this.ZHS.Get(i)) ? Log_1.Log.CheckError() && Log_1.Log.Error("DangoBrawl", 109, `[DragCtrl] BeginDrag 取不到源适配器 source=${i} uid=` + n) : void 0 === (o = await s.Build(t)) ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("DangoBrawl", 109, `[DragCtrl] BeginDrag adapter.Build 返回 null source=${i} uid=${n} configId=` + r) : (n = o.Visual; this.b1v = new DragSession(s, n, t), t.OnDragSourceBegin(), n.MoveTo(DangoBrawlUtil_1.DangoBrawlUtil.PointerToLgui(e)); this.b1v.LastPointerPos = e; this.ejS(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlDragBegin, i, r))))
+        n <= 0 || r <= 0 ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("DangoBrawl", 109, `[DragCtrl] BeginDrag 非法入参 uid=${n} configId=${r} source=` + i) : this.UiM.Current.AllowInteract(r) && (void 0 !== this.b1v ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("DangoBrawl", 109, `[DragCtrl] BeginDrag 重入，已存在 Session（uid=${n} source=${i}）`) : (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlDragWillBegin, i, n); this.nx.ClearSelection(); this._1y.IsBlocking() ? (this._1y.IsBlockingOwnedBy(i, n) && this.ResumeBlockingSession(e), void 0 === this.b1v && DangoBrawlViewManager_1.DangoBrawlViewManager.TryBlockIfHolding()) : void 0 === (s = this.inM.Get(i)) ? Log_1.Log.CheckError() && Log_1.Log.Error("DangoBrawl", 109, `[DragCtrl] BeginDrag 取不到源适配器 source=${i} uid=` + n) : void 0 === (o = await s.Build(t)) ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("DangoBrawl", 109, `[DragCtrl] BeginDrag adapter.Build 返回 null source=${i} uid=${n} configId=` + r) : (n = o.Visual; this.b1v = new DragSession(s, n, t), t.OnDragSourceBegin(), n.MoveTo(DangoBrawlUtil_1.DangoBrawlUtil.PointerToLgui(e)); this.b1v.LastPointerPos = e; this.rnM(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlDragBegin, i, r))))
     }
     UpdateDrag(i)
     {
-        void 0 !== this.b1v && (this.b1v.LastPointerPos = i; this.b1v.Visual.MoveTo(DangoBrawlUtil_1.DangoBrawlUtil.PointerToLgui(i)); this.ejS(i))
+        void 0 !== this.b1v && (this.b1v.LastPointerPos = i; this.b1v.Visual.MoveTo(DangoBrawlUtil_1.DangoBrawlUtil.PointerToLgui(i)); this.rnM(i))
     }
     async EndDrag(i)
     {
         var t, e, s;
         o = this.b1v;
-        void 0 !== o && (this.b1v = void 0; t = this.YQv.Resolve(o.Visual, i); e = this.ZQv(o.Visual), (s = await this.P7S.Current.CommitStrategy.Commit(o.Adapter, o.Visual, t, e)) === DangoBrawlDefine_1.EPlaceResult.Holding ? (this._1y.EnterHolding(o.Adapter, o.Visual, e, t, o.SourceView); this.M1y(o.Visual, DangoBrawlUtil_1.DangoBrawlUtil.PointerToLgui(i)), void 0 !== t && this.u1y.Update(o.Visual, t)) : (s !== DangoBrawlDefine_1.EPlaceResult.Success && o.Adapter.Cancel(o.Visual, e), o.SourceView?.OnDragSourceEnd(); this.u1y.Clear(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlDragEnd))), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlDragEndAnyWay)
+        void 0 !== o && (this.b1v = void 0; t = this.YQv.Resolve(o.Visual, i); e = this.ZQv(o.Visual), (s = await this.UiM.Current.CommitStrategy.Commit(o.Adapter, o.Visual, t, e)) === DangoBrawlDefine_1.EPlaceResult.Holding ? (this._1y.EnterHolding(o.Adapter, o.Visual, e, t, o.SourceView); this.M1y(o.Visual, DangoBrawlUtil_1.DangoBrawlUtil.PointerToLgui(i)), void 0 !== t && this.u1y.Update(o.Visual, t)) : (s !== DangoBrawlDefine_1.EPlaceResult.Success && o.Adapter.Cancel(o.Visual, e), o.SourceView?.OnDragSourceEnd(); this.u1y.Clear(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlDragEnd))), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlDragEndAnyWay)
     }
     ResumeBlockingSession(i)
     {
         var t, e;
-        void 0 === this.b1v && this._1y.IsBlocking() && (void 0 === (t = this._1y.GetPayLoad())?.SourceView ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("DangoBrawl", 109, `[DragCtrl] ResumeBlockingSession no-op：SourceView 为 undefined（payLoad=${void 0===t?"undefined":"非undefined"} uid=${t?.Visual.SourceUid??-1}）`) : (e = t.SourceView, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlDragWillBegin, t.Visual.Source, t.Visual.SourceUid); this.b1v = new DragSession(t.Adapter, t.Visual, e), e.OnDragSourceBegin(), t.Visual.MoveTo(DangoBrawlUtil_1.DangoBrawlUtil.PointerToLgui(i)); this.b1v.LastPointerPos = i; this.ejS(i); this._1y.ExitBlocking(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlDragBegin, t.Visual.Source, t.Visual.ConfigId)))
+        void 0 === this.b1v && this._1y.IsBlocking() && (void 0 === (t = this._1y.GetPayLoad())?.SourceView ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("DangoBrawl", 109, `[DragCtrl] ResumeBlockingSession no-op：SourceView 为 undefined（payLoad=${void 0===t?"undefined":"非undefined"} uid=${t?.Visual.SourceUid??-1}）`) : (e = t.SourceView, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlDragWillBegin, t.Visual.Source, t.Visual.SourceUid); this.b1v = new DragSession(t.Adapter, t.Visual, e), e.OnDragSourceBegin(), t.Visual.MoveTo(DangoBrawlUtil_1.DangoBrawlUtil.PointerToLgui(i)); this.b1v.LastPointerPos = i; this.rnM(i); this._1y.ExitBlocking(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlDragBegin, t.Visual.Source, t.Visual.ConfigId)))
     }
     IsHoveringBlockingItem()
     {
@@ -96,9 +96,9 @@ class DangoBrawlDragCtrl
     }
     RepositionAfterRotate()
     {
-        void 0 !== this.b1v && (this.b1v.Visual.MoveTo(DangoBrawlUtil_1.DangoBrawlUtil.PointerToLgui(this.b1v.LastPointerPos)); this.ejS(this.b1v.LastPointerPos))
+        void 0 !== this.b1v && (this.b1v.Visual.MoveTo(DangoBrawlUtil_1.DangoBrawlUtil.PointerToLgui(this.b1v.LastPointerPos)); this.rnM(this.b1v.LastPointerPos))
     }
-    ejS(i)
+    rnM(i)
     {
         void 0 !== this.b1v && this.u1y.UpdateFromPointer(this.b1v.Visual, i)
     }

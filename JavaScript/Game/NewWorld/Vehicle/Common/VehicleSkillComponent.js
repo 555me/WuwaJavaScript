@@ -32,11 +32,11 @@ let VehicleSkillComponent = class VehicleSkillComponent extends BaseSkillCompone
     }
     static get Dependencies()
     {
-        return [257]
+        return [259]
     }
     OnInit()
     {
-        return !!super.OnInit() && (this.oRe = this.Entity.GetComponent(258); this.Gce = this.Entity.GetComponent(259); this.fBf = this.ActorComp, !0)
+        return !!super.OnInit() && (this.oRe = this.Entity.GetComponent(260); this.Gce = this.Entity.GetComponent(261); this.fBf = this.ActorComp, !0)
     }
     GetMainAnimInstance()
     {

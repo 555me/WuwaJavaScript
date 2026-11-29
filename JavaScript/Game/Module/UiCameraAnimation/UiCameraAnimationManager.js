@@ -47,7 +47,7 @@ class UiCameraAnimationManager
         this.LoadingViewManualFocusDistance = CommonParamById_1.configCommonParamById.GetFloatConfig("LoadingViewManualFocusDistance");
         this.LoadingViewAperture = CommonParamById_1.configCommonParamById.GetFloatConfig("LoadingViewAperture");
         this.nPo();
-        this.Sxd()
+        this.Sxd(), Macro_1.NOT_SHIPPING_ENVIRONMENT && (this.UiCameraDebugTool = new UiCameraDebugTool_1.UiCameraDebugTool; this.UiCameraDebugTool.Init())
     }
     static Clear()
     {

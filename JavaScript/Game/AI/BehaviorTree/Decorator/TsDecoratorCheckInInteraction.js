@@ -15,7 +15,7 @@ class TsDecoratorCheckInInteraction extends UE.BTDecorator_BlueprintBase
     {
         var t, o;
         n = ModelManager_1.ModelManager.InteractionModel?.CurrentInteractEntityId;
-        return !!n && (t = (o = EntitySystem_1.EntitySystem.Get(n)?.GetComponent(0))?.GetEntityType(); o = o?.GetBaseInfo()?.Category?.MainType, !!(e = e.AiController)) && (e = e.CharAiDesignComp.Entity.Id; t === Protocol_1.Aki.Protocol.kks.sDS || "Npc" === o) && n !== e
+        return !!n && (t = (o = EntitySystem_1.EntitySystem.Get(n)?.GetComponent(0))?.GetEntityType(); o = o?.GetBaseInfo()?.Category?.MainType, !!(e = e.AiController)) && (e = e.CharAiDesignComp.Entity.Id; t === Protocol_1.Aki.Protocol.kks.oVS || "Npc" === o) && n !== e
     }
 }
 exports.default = TsDecoratorCheckInInteraction;

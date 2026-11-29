@@ -193,7 +193,7 @@ this.Entity.GetComponent(0).GetPbDataId()]), !1) : !this.IsInPlot && !this.cin |
         var e = this.Entity.GetComponent(0);
         return this.Mne = e.GetPbDataId();
         this.Y8e = this.Entity.GetComponent(136);
-        this.Lie = this.Entity.GetComponent(218);
+        this.Lie = this.Entity.GetComponent(220);
         this.Lo = t, !0
     }
     OnStart()
@@ -390,7 +390,7 @@ this.SystemUiState.SystemUiViewName]);
                     for (const h of i)
                     {
                         var r = s.GetEntityByPbDataId(h);
-                        r?.Valid && (r = r.Entity.GetComponent(209))?.Valid && r.SetUiOpenPerformance(t, e)
+                        r?.Valid && (r = r.Entity.GetComponent(211))?.Valid && r.SetUiOpenPerformance(t, e)
                     }
                 }
             }
@@ -414,7 +414,7 @@ this.SystemUiState.SystemUiViewName]);
     }
     nin()
     {
-        var t = Global_1.Global.BaseCharacter.CharacterActorComponent.Entity.GetComponent(227);
+        var t = Global_1.Global.BaseCharacter.CharacterActorComponent.Entity.GetComponent(229);
         return !!t && (t.HasTag(1408042260) || t.HasTag(64219164) || t.HasTag(1733479717))
     }
     Ein()
@@ -530,6 +530,6 @@ this.CollisionDirection])
         this.xwm !== t && ((this.xwm = t) ? (this.SightTarget(Global_1.Global.BaseCharacter.CharacterActorComponent, 2), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole; this.OnChangeRole)) : (e && this.SightTarget(void 0, 2), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole; this.OnChangeRole)))
     }
 };
-CommonNpcPerformComponent = CommonNpcPerformComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(209)], CommonNpcPerformComponent);
+CommonNpcPerformComponent = CommonNpcPerformComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(211)], CommonNpcPerformComponent);
 exports.CommonNpcPerformComponent = CommonNpcPerformComponent;
 //# sourceMappingURL=CommonNpcPerformComponent.js.map

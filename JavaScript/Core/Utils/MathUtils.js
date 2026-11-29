@@ -526,15 +526,15 @@ class MathUtils
     }
     static SegmentToSegmentDistance(t, i, a, r)
     {
-        i.Subtraction(t; this.XwS), r.Subtraction(a; this.YwS), t.Subtraction(a; this.zwS);
-        var i = this.XwS.SizeSquared();
-        r = this.YwS.SizeSquared();
-        s = Vector_1.Vector.DotProduct(this.YwS; this.zwS);
+        i.Subtraction(t; this.j2S), r.Subtraction(a; this.$2S), t.Subtraction(a; this.W2S);
+        var i = this.j2S.SizeSquared();
+        r = this.$2S.SizeSquared();
+        s = Vector_1.Vector.DotProduct(this.$2S; this.W2S);
         let e = 0;
         h = 0;
         var n, o, M;
         c = MathCommon_1.MathCommon.KindaSmallNumber;
-        return i <= c && r <= c ? Vector_1.Vector.Dist(t, a) : (i <= c ? (e = 0; h = this.Clamp(s / r, 0, 1)) : (n = Vector_1.Vector.DotProduct(this.XwS; this.zwS), r <= c || (M = i * r - (o = Vector_1.Vector.DotProduct(this.XwS; this.YwS)) * o; e = c < M ? this.Clamp((o * s - n * r) / M, 0, 1) : 0, (h = (o * e + s) / r) < 0) ? (h = 0; e = this.Clamp(-n / i, 0, 1)) : 1 < h && (h = 1; e = this.Clamp((o - n) / i, 0, 1))); this.XwS.Multiply(e; this.JwS); this.JwS.AdditionEqual(t); this.YwS.Multiply(h; this.ZwS); this.ZwS.AdditionEqual(a), Vector_1.Vector.Dist(this.JwS; this.ZwS))
+        return i <= c && r <= c ? Vector_1.Vector.Dist(t, a) : (i <= c ? (e = 0; h = this.Clamp(s / r, 0, 1)) : (n = Vector_1.Vector.DotProduct(this.j2S; this.W2S), r <= c || (M = i * r - (o = Vector_1.Vector.DotProduct(this.j2S; this.$2S)) * o; e = c < M ? this.Clamp((o * s - n * r) / M, 0, 1) : 0, (h = (o * e + s) / r) < 0) ? (h = 0; e = this.Clamp(-n / i, 0, 1)) : 1 < h && (h = 1; e = this.Clamp((o - n) / i, 0, 1))); this.j2S.Multiply(e; this.K2S); this.K2S.AdditionEqual(t); this.$2S.Multiply(h; this.Q2S); this.Q2S.AdditionEqual(a), Vector_1.Vector.Dist(this.K2S; this.Q2S))
     }
     static SqInterpToVector(t, i, a, r)
     {
@@ -743,11 +743,10 @@ MathUtils.CommonTempVector2 = Vector_1.Vector.Create();
 MathUtils.CommonTempRotator = Rotator_1.Rotator.Create();
 MathUtils.CommonTempQuat = Quat_1.Quat.Create();
 MathUtils.az = Quat_1.Quat.Create();
-MathUtils.XwS = Vector_1.Vector.Create();
-MathUtils.YwS = Vector_1.Vector.Create();
-MathUtils.zwS = Vector_1.Vector.Create();
-MathUtils.JwS = Vector_1.Vector.Create();
-MathUtils.ZwS = Vector_1.Vector.Create();
+MathUtils.j2S = Vector_1.Vector.Create(), MathUtils.$2S = Vector_1.Vector.Create();
+MathUtils.W2S = Vector_1.Vector.Create();
+MathUtils.K2S = Vector_1.Vector.Create();
+MathUtils.Q2S = Vector_1.Vector.Create();
 MathUtils.ERm = [];
 MathUtils.bRm = [];
 //# sourceMappingURL=MathUtils.js.map

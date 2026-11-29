@@ -52,7 +52,7 @@ let SceneItemReferenceComponent = SceneItemReferenceComponent_1 = class SceneIte
         this.ILr = new Map;
         this.rMn = void 0;
         this.Ewy = new Map;
-        this.ymS = !1;
+        this.W0S = !1;
         this.$zp = new Set;
         this.Xvn = new Set;
         this.MTd = [];
@@ -145,7 +145,7 @@ this.MTd.length]); this.UU_(0).OnActorRemove(); this.rMn?.RemoveVolume(e.toStrin
     }
     static get Dependencies()
     {
-        return [224, 218]
+        return [226, 220]
     }
     OnInitData(e)
     {
@@ -159,8 +159,8 @@ this.MTd.length]); this.UU_(0).OnActorRemove(); this.rMn?.RemoveVolume(e.toStrin
     OnStart()
     {
         this.aln = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetSubsystem(GlobalData_1.GlobalData.World, UE.KuroActorSubsystem.StaticClass());
-        this.Hte = this.Entity.GetComponent(224);
-        this.Xte = this.Entity.GetComponent(218);
+        this.Hte = this.Entity.GetComponent(226);
+        this.Xte = this.Entity.GetComponent(220);
         this.EIe = this.Entity.GetComponent(0);
         this.wWa = this.mBe.StateTagId === this.BWa;
         this.VQc();
@@ -192,7 +192,7 @@ this.MTd.length]); this.UU_(0).OnActorRemove(); this.rMn?.RemoveVolume(e.toStrin
         this.rMn && (this.rMn.Destroy(); this.rMn = void 0);
         for (const e of this.Ewy.values()) e.Destroy();
         return this.Ewy.clear();
-        this.SmS();
+        this.K0S();
         this.aln?.IsValid() && (this.aln.OnAddToSubsystem.Remove(this.hMn); this.aln.OnRemoveFromSubsystem.Remove(this.lMn)), !0
     }
     OnTick(e)
@@ -246,7 +246,7 @@ this.Xvn]); this.jzp)
         var e = this.Lo?.RefactorActorRef2Entities;
         if (e && 0 !== e.length)
         {
-            this.MmS();
+            this.Q0S();
             for (const s of e)
             {
                 var t = s.EntityIds ?? [];
@@ -267,15 +267,15 @@ this.Entity.Id], ["EntityIds", t])
             }
         }
     }
-    MmS()
+    Q0S()
     {
         var e;
-        this.ymS || (e = ModelManager_1.ModelManager.ElementalCasketModel) && (this.ymS = !0, e.AddPlayerElementalFieldBlockHolder(this.Entity.Id); e = ControllerHolder_1.ControllerHolder.ElementalCasketController.GetPlayerElementalCasketComponent()) && e.AddAbilities([5])
+        this.W0S || (e = ModelManager_1.ModelManager.ElementalCasketModel) && (this.W0S = !0, e.AddPlayerElementalFieldBlockHolder(this.Entity.Id); e = ControllerHolder_1.ControllerHolder.ElementalCasketController.GetPlayerElementalCasketComponent()) && e.AddAbilities([5])
     }
-    SmS()
+    K0S()
     {
         var e;
-        this.ymS && (this.ymS = !1; e = ModelManager_1.ModelManager.ElementalCasketModel) && e.RemovePlayerElementalFieldBlockHolder(this.Entity.Id) && (e = ControllerHolder_1.ControllerHolder.ElementalCasketController.GetPlayerElementalCasketComponent()) && e.RemoveAbilities([5])
+        this.W0S && (this.W0S = !1; e = ModelManager_1.ModelManager.ElementalCasketModel) && e.RemovePlayerElementalFieldBlockHolder(this.Entity.Id) && (e = ControllerHolder_1.ControllerHolder.ElementalCasketController.GetPlayerElementalCasketComponent()) && e.RemoveAbilities([5])
     }
     Twy(e)
     {

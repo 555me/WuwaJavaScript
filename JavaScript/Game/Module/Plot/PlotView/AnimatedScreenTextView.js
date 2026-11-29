@@ -23,61 +23,61 @@ class AnimatedScreenTextView extends UiTickViewBase_1.UiTickViewBase
     {
         super(...arguments);
         this.OPt = void 0;
-        this.aOS = void 0;
+        this.e$S = void 0;
         this.xC0 = void 0;
         this.y5r = void 0;
-        this.B6M = new PianoSubtitleAnimPlayer_1.PianoSubtitleAnimPlayer;
-        this.x6M = 0;
-        this.k6M = 0;
+        this.l1E = new PianoSubtitleAnimPlayer_1.PianoSubtitleAnimPlayer;
+        this._1E = 0;
+        this.u1E = 0;
         this.KC0 = void 0;
-        this.O3S = -1;
-        this.r7M = !1;
-        this.V3S = !1;
-        this.U6M = !1;
+        this.uYS = -1;
+        this.A1E = !1;
+        this.gYS = !1;
+        this.h1E = !1;
         this.kQ_ = !1;
-        this.j3S = void 0;
-        this.N3S = 0;
-        this.xDM = !1;
-        this.X3S = () =>
+        this.CYS = void 0;
+        this.mYS = 0;
+        this.k$M = !1;
+        this.MYS = () =>
         {
             var t, i, s;
-            this.aOS && this.OPt && (t = this.RootItem?.GetWidth() ?? 0; i = this.RootItem?.GetHeight() ?? 0, t <= 0 || i <= 0 || (void 0 !== (s = this.OPt.Position).X && this.aOS.SetAnchorOffsetX(t * s.X), void 0 !== s.Y && this.aOS.SetAnchorOffsetY(i * s.Y), (s = this.OPt.TextBoxSize).X && 0 < s.X && this.aOS.SetWidth(t * s.X), s.Y && 0 < s.Y && this.aOS.SetHeight(i * s.Y)))
+            this.e$S && this.OPt && (t = this.RootItem?.GetWidth() ?? 0; i = this.RootItem?.GetHeight() ?? 0, t <= 0 || i <= 0 || (void 0 !== (s = this.OPt.Position).X && this.e$S.SetAnchorOffsetX(t * s.X), void 0 !== s.Y && this.e$S.SetAnchorOffsetY(i * s.Y), (s = this.OPt.TextBoxSize).X && 0 < s.X && this.e$S.SetWidth(t * s.X), s.Y && 0 < s.Y && this.e$S.SetHeight(i * s.Y)))
         };
-        this.K3S = () =>
+        this.yYS = () =>
         {
-            this.kQ_ || (this.O3S++; this.KC0 = this.OPt.TalkItems[this.O3S]; this.KC0 ? (this.aOS.SetText(""); this.U6M = !0; this.V3S = !0; this.y5r.TryPlayTalkAudioByTalkItem(this.KC0) || this.wvo()) : this.o7M())
+            this.kQ_ || (this.uYS++; this.KC0 = this.OPt.TalkItems[this.uYS]; this.KC0 ? (this.e$S.SetText(""); this.h1E = !0; this.gYS = !0; this.y5r.TryPlayTalkAudioByTalkItem(this.KC0) || this.wvo()) : this.U1E())
         };
-        this.q6M = () =>
+        this.m1E = () =>
         {
-            this.r7M && (this.r7M = !1; this.F6M())
+            this.A1E && (this.A1E = !1; this.g1E())
         };
         this.Rlg = () =>
         {
-            this.U6M && this.j6M()
+            this.h1E && this.v1E()
         };
         this.wvo = () =>
         {
-            this.V3S && (this.V3S = !1; this.U6M ? this.j6M() : this.F6M())
+            this.gYS && (this.gYS = !1; this.h1E ? this.v1E() : this.g1E())
         };
-        this.N6M = () =>
+        this.f1E = () =>
         {
-            this.V6M(), !this.kQ_ && this.KC0 && this.B6M.PlayOut(this.k6M; this.n7M)
+            this.C1E(), !this.kQ_ && this.KC0 && this.l1E.PlayOut(this.u1E; this.B1E)
         };
-        this.n7M = () =>
+        this.B1E = () =>
         {
-            this.s7M();
-            this.K3S()
+            this.x1E();
+            this.yYS()
         };
-        this.s7M = () =>
+        this.x1E = () =>
         {
-            this.xDM = !1;
+            this.k$M = !1;
             this.KC0 = void 0;
-            this.aOS?.SetUIActive(!1)
+            this.e$S?.SetUIActive(!1)
         };
-        this.kDM = (t, i) =>
+        this.G$M = (t, i) =>
         {
-            var s = !0 === this.j3S?.Valid();
-            this.V6M(), t ? this.N3S = i : this.OPt && (this.N3S = 1e3 * this.OPt.DisplayDuration), (s || this.xDM) && this.F6M()
+            var s = !0 === this.CYS?.Valid();
+            this.C1E(), t ? this.mYS = i : this.OPt && (this.mYS = 1e3 * this.OPt.DisplayDuration), (s || this.k$M) && this.g1E()
         }
     }
     OnRegisterComponent()
@@ -86,11 +86,11 @@ class AnimatedScreenTextView extends UiTickViewBase_1.UiTickViewBase
     }
     OnStart()
     {
-        this.aOS = this.GetText(0);
-        this.aOS?.SetUIActive(!1);
+        this.e$S = this.GetText(0);
+        this.e$S?.SetUIActive(!1);
         this.RootItem?.SetRaycastTarget(!1);
         var t = this.OpenParam;
-        t && this.aOS ? (this.aOS.SetRaycastTarget(!1); this.aOS.SetAnchorHAlign(1); this.aOS.SetAnchorVAlign(3); this.aOS.SetOverflowType(3); this.aOS.bBestFit = !0; this.RootItem?.SetAnchorAlign(4, 4); this.RootItem?.SetStretchLeft(0); this.RootItem?.SetStretchRight(0); this.RootItem?.SetStretchTop(0); this.RootItem?.SetStretchBottom(0); this.B6M.Init(this.aOS; this.GetItem(1); this.GetItem(2); this.GetItem(3); this.GetItem(4)); this.a7M(); this.y5r = new PlotTextAudioComponent_1.PlotTextAudioComponent; this.y5r.Init(
+        t && this.e$S ? (this.e$S.SetRaycastTarget(!1); this.e$S.SetAnchorHAlign(1); this.e$S.SetAnchorVAlign(3); this.e$S.SetOverflowType(3); this.e$S.bBestFit = !0; this.RootItem?.SetAnchorAlign(4, 4); this.RootItem?.SetStretchLeft(0); this.RootItem?.SetStretchRight(0); this.RootItem?.SetStretchTop(0); this.RootItem?.SetStretchBottom(0); this.l1E.Init(this.e$S; this.GetItem(1); this.GetItem(2); this.GetItem(3); this.GetItem(4)); this.k1E(); this.y5r = new PlotTextAudioComponent_1.PlotTextAudioComponent; this.y5r.Init(
         {
             OnAudioStartDelegate: this.Rlg,
             OnAudioEndDelegate: this.wvo,
@@ -99,57 +99,57 @@ class AnimatedScreenTextView extends UiTickViewBase_1.UiTickViewBase
     }
     TryRestart(t)
     {
-        return !(!this.IsShow || this.kQ_ || this.WaitToDestroy || this.ClosePromise || (this.O6M(); this._wy(t); this.X3S(); this.O3S = -1; this.K3S(), 0))
+        return !(!this.IsShow || this.kQ_ || this.WaitToDestroy || this.ClosePromise || (this.d1E(); this._wy(t); this.MYS(); this.uYS = -1; this.yYS(), 0))
     }
     _wy(t)
     {
         this.OPt = t;
-        this.x6M = t.FadeInEffect ?? 0;
-        this.k6M = t.FadeOutEffect ?? 0;
-        this.aOS.SetFontSize(t.FontSize), ControllerHolder_1.ControllerHolder.AnimatedScreenTextController.UiTextDebugEnable ? this.N3S = ControllerHolder_1.ControllerHolder.AnimatedScreenTextController.UiTextDebugFixedDuration ?? 0 : this.N3S = 1e3 * t.DisplayDuration
+        this._1E = t.FadeInEffect ?? 0;
+        this.u1E = t.FadeOutEffect ?? 0;
+        this.e$S.SetFontSize(t.FontSize), ControllerHolder_1.ControllerHolder.AnimatedScreenTextController.UiTextDebugEnable ? this.mYS = ControllerHolder_1.ControllerHolder.AnimatedScreenTextController.UiTextDebugFixedDuration ?? 0 : this.mYS = 1e3 * t.DisplayDuration
     }
-    a7M()
+    k1E()
     {
-        var t = this.aOS.GetOwner();
+        var t = this.e$S.GetOwner();
         i = t?.GetComponentByClass(UE.UIEffectTextAnimation.StaticClass());
         t = t?.GetComponentByClass(UE.LGUIPlayTweenComponent.StaticClass());
         i && t?.GetPlayTween() && (this.xC0 = new PlotTextWriterComponent_1.PlotTextWriterComponent; this.xC0.Init(
         {
-            TextComponent: this.aOS,
+            TextComponent: this.e$S,
             TextAnimComp: i,
             TweenComp: t,
-            OnAnimCompleteDelegate: this.q6M
+            OnAnimCompleteDelegate: this.m1E
         }))
     }
     OnBeforeShow()
     {
-        this.WaitToDestroy || this.ClosePromise || (this.OPt && this.aOS ? (this.aOS.SetUIActive(!1); this.X3S(); this.K3S()) : this.CloseMe())
+        this.WaitToDestroy || this.ClosePromise || (this.OPt && this.e$S ? (this.e$S.SetUIActive(!1); this.MYS(); this.yYS()) : this.CloseMe())
     }
     OnAddEventListener()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UIViewPortSizeChanged; this.X3S), EventSystem_1.EventSystem.AddWithTarget(ControllerHolder_1.ControllerHolder.AnimatedScreenTextController, EventDefine_1.EEventName.OnUiTextEnableUseDebugFixedDuration; this.kDM)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UIViewPortSizeChanged; this.MYS), EventSystem_1.EventSystem.AddWithTarget(ControllerHolder_1.ControllerHolder.AnimatedScreenTextController, EventDefine_1.EEventName.OnUiTextEnableUseDebugFixedDuration; this.G$M)
     }
     OnRemoveEventListener()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UIViewPortSizeChanged; this.X3S), EventSystem_1.EventSystem.RemoveWithTarget(ControllerHolder_1.ControllerHolder.AnimatedScreenTextController, EventDefine_1.EEventName.OnUiTextEnableUseDebugFixedDuration; this.kDM)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UIViewPortSizeChanged; this.MYS), EventSystem_1.EventSystem.RemoveWithTarget(ControllerHolder_1.ControllerHolder.AnimatedScreenTextController, EventDefine_1.EEventName.OnUiTextEnableUseDebugFixedDuration; this.G$M)
     }
     OnTick(t)
     {
-        Info_1.Info.IsBuildShipping || this.GDM()
+        Info_1.Info.IsBuildShipping || this.O$M()
     }
-    j6M()
+    v1E()
     {
-        this.U6M = !1, LguiUtil_1.LguiUtil.SetLocalTextNew(this.aOS; this.KC0.TidTalk ?? "");
-        this.aOS.SetUIActive(!0);
-        this.r7M = !0;
-        this.B6M.HasFadeIn(this.x6M) ? this.B6M.PlayIn(this.x6M; this.q6M) : this.xC0 ? this.xC0.Play() : (this.B6M.ShowImmediately(); this.q6M())
+        this.h1E = !1, LguiUtil_1.LguiUtil.SetLocalTextNew(this.e$S; this.KC0.TidTalk ?? "");
+        this.e$S.SetUIActive(!0);
+        this.A1E = !0;
+        this.l1E.HasFadeIn(this._1E) ? this.l1E.PlayIn(this._1E; this.m1E) : this.xC0 ? this.xC0.Play() : (this.l1E.ShowImmediately(); this.m1E())
     }
-    F6M()
+    g1E()
     {
         var t;
-        this.kQ_ || !this.KC0 || this.r7M || this.V3S || this.j3S || ((t = this.N3S) < 0 ? this.xDM = !0 : (this.xDM = !1; this.j3S = t < TimerSystem_1.MIN_TIME ? TimerSystem_1.TimerSystem.Next(this.N6M) : TimerSystem_1.TimerSystem.Delay(this.N6M, t)))
+        this.kQ_ || !this.KC0 || this.A1E || this.gYS || this.CYS || ((t = this.mYS) < 0 ? this.k$M = !0 : (this.k$M = !1; this.CYS = t < TimerSystem_1.MIN_TIME ? TimerSystem_1.TimerSystem.Next(this.f1E) : TimerSystem_1.TimerSystem.Delay(this.f1E, t)))
     }
-    o7M()
+    U1E()
     {
         this.kQ_ = !0;
         var t = this.OPt.OnFinished;
@@ -158,41 +158,41 @@ class AnimatedScreenTextView extends UiTickViewBase_1.UiTickViewBase
     OnBeforeHide()
     {
         this.kQ_ = !0;
-        this.O6M()
+        this.d1E()
     }
     OnBeforeDestroy()
     {
         this.xC0?.Clear();
         this.xC0 = void 0;
         this.y5r = void 0;
-        this.B6M.Clear();
+        this.l1E.Clear();
         this.OPt = void 0;
-        this.aOS = void 0
+        this.e$S = void 0
     }
-    O6M()
+    d1E()
     {
-        this.Q6M();
-        this.B6M.Stop();
-        this.s7M()
+        this.E1E();
+        this.l1E.Stop();
+        this.x1E()
     }
-    Q6M()
+    E1E()
     {
-        this.U6M = !1;
-        this.r7M = !1;
-        this.V3S = !1;
-        this.V6M();
+        this.h1E = !1;
+        this.A1E = !1;
+        this.gYS = !1;
+        this.C1E();
         this.xC0?.Stop();
         this.y5r?.StopAudio()
     }
-    V6M()
+    C1E()
     {
-        this.j3S?.Valid() && TimerSystem_1.TimerSystem.Remove(this.j3S);
-        this.j3S = void 0
+        this.CYS?.Valid() && TimerSystem_1.TimerSystem.Remove(this.CYS);
+        this.CYS = void 0
     }
-    GDM()
+    O$M()
     {
         var t, i, s, e, h;
-        ControllerHolder_1.ControllerHolder.AnimatedScreenTextController.UiTextDebugShowWidthHeightRatio && this.aOS?.bIsUIActive && (t = GlobalData_1.GlobalData.World.GetWorld()) && (e = this.RootItem.GetWidth(); h = this.RootItem.GetHeight(); i = this.aOS.GetWidth() / e; s = this.aOS.GetHeight() / h; e = this.aOS.GetAnchorOffsetX() / e; h = this.aOS.GetAnchorOffsetY() / h, UE.KismetSystemLibrary.PrintString(t, `当前UI字幕宽高比: [${i}:${s}]
+        ControllerHolder_1.ControllerHolder.AnimatedScreenTextController.UiTextDebugShowWidthHeightRatio && this.e$S?.bIsUIActive && (t = GlobalData_1.GlobalData.World.GetWorld()) && (e = this.RootItem.GetWidth(); h = this.RootItem.GetHeight(); i = this.e$S.GetWidth() / e; s = this.e$S.GetHeight() / h; e = this.e$S.GetAnchorOffsetX() / e; h = this.e$S.GetAnchorOffsetY() / h, UE.KismetSystemLibrary.PrintString(t, `当前UI字幕宽高比: [${i}:${s}]
  当前UI字幕位置比例: [${e}:${h}]`, !0, !0, new UE.LinearColor(0, 1, 0, 1), 5))
     }
 }

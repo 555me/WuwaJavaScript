@@ -197,7 +197,7 @@ this.jbe]]
         else
         {
             var s = new(PayShopDefine_1.payShopTagTypeToExtraConstructor.get(t) ?? PayShopTagItem_1.PayShopTagItem);
-            t = (this.B71.set(t, s); this.$dM(t));
+            t = (this.B71.set(t, s); this.zwM(t));
             if (t)
             {
                 e = e ? this.GetItem(12) : this.GetItem(11);
@@ -211,7 +211,7 @@ this.jbe]]
             }
         }
     }
-    $dM(t)
+    zwM(t)
     {
         return 12 === t ? ActivityControllerHolder_1.ActivityControllerHolder.TotalTopUpController?.GetCurrentTagResourcesId() ?? "" : PayShopDefine_1.payShopTagTypeToResourceId[t]
     }

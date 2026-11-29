@@ -60,7 +60,7 @@ this.Entity.Id]); this._30(); this.Jp0.SetState("关卡.Common.状态.激活"); 
     }
     hPy(r)
     {
-        var t = this.Jp0.EntityHandle?.Entity?.GetComponent(224)?.GetActorInSceneInteraction("StaticMesh");
+        var t = this.Jp0.EntityHandle?.Entity?.GetComponent(226)?.GetActorInSceneInteraction("StaticMesh");
         t?.IsValid() && t.SetActorEnableCollision(r)
     }
     OnRollbackRestore()

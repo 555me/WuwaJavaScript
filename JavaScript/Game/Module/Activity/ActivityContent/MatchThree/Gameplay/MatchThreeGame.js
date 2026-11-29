@@ -21,13 +21,13 @@ class MatchThreeGame
         this.YQv = t;
         this.Goals = e;
         this.MaxTurns = i;
-        this.YnM = h;
+        this.ZpM = h;
         this.Stats = s;
-        this.trM = r;
-        this.znM = o;
-        this.JnM = 0;
-        this.ZnM = [];
-        this.esM = [];
+        this.oCM = r;
+        this.evM = o;
+        this.tvM = 0;
+        this.ivM = [];
+        this.rvM = [];
         this.State = 0;
         this.InputLocked = !1;
         this.LastTurnCostDelta = 0;
@@ -35,26 +35,26 @@ class MatchThreeGame
         this.OnWin = new Set;
         this.OnLose = new Set;
         this.OnSegmentPlay = new Set;
-        this.tsM = t =>
+        this.ovM = t =>
         {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("MatchThree", 88, "[HandleGoalAchieved] 目标达成", ["Goal", t.constructor.name], ["Current", t.Current], ["AchievedGoals";
-this.JnM + 1], ["GoalCount";
+this.tvM + 1], ["GoalCount";
 this.Goals.length]);
-            this.JnM++
+            this.tvM++
         };
         this.RemainingTurns = i;
         this.YQv.OnSegmentPlay = t =>
         {
-            this.isM(t)
+            this.nvM(t)
         };
-        this.YQv.AllGoalsAchieved = () => this.rsM();
-        this.YQv.IsFinalTurn = t => this.osM(t);
+        this.YQv.AllGoalsAchieved = () => this.svM();
+        this.YQv.IsFinalTurn = t => this.avM(t);
         this.YQv.RefreshValidMove();
-        for (const a of this.Goals) a.Achieved.add(this.tsM)
+        for (const a of this.Goals) a.Achieved.add(this.ovM)
     }
     get Score()
     {
-        return this.YnM.Score
+        return this.ZpM.Score
     }
     get IsResolveAborted()
     {
@@ -86,7 +86,7 @@ this.Goals.length]);
     }
     get CanRewind()
     {
-        return 0 < this.ZnM.length && 3 !== this.State && 4 !== this.State
+        return 0 < this.ivM.length && 3 !== this.State && 4 !== this.State
     }
     get CanLowerGoalDifficulty()
     {
@@ -94,7 +94,7 @@ this.Goals.length]);
     }
     ClearedCountOf(t)
     {
-        return this.YnM.ClearedCountOf(t)
+        return this.ZpM.ClearedCountOf(t)
     }
     CollectSkillPoints(t, e)
     {
@@ -110,17 +110,17 @@ this.Goals.length]);
             if (l.Apply(h.Board)) return s = LevelGoalsProvider_1.LevelGoalsProvider.GetLevelGoals(t);
             o = [r = new ResultKeeper_1.ResultKeeper, ...s];
             a = LevelMechanicProvider_1.LevelMechanicProvider.GetLevelMechanics(t);
-            i = new GameRandom_1.GameRandom(0 !== i ? i : MatchThreeGame.nsM());
+            i = new GameRandom_1.GameRandom(0 !== i ? i : MatchThreeGame.hvM());
             n = new MatchThreeStatsKeeper_1.MatchThreeStatsKeeper, o.push(n);
-            l = new GameplayResolver_1.GameplayResolver(l, MatchThreeGame.ssM(e), o, a, h.ExchangeEnergy, h.FillRules, i, n), Log_1.Log.CheckDebug() && Log_1.Log.Debug("MatchThree", 88, "[Create] 建局装配完成", ["Level", t], ["RoleId", e], ["BoardId", h.Board], ["Seed", i.Seed], ["TurnCount", h.TurnCount], ["ExchangeEnergy", h.ExchangeEnergy], ["GoalCount", s.length], ["MechanicCount", a.length], ["FillRuleCount", h.FillRules?.length ?? 0]), new MatchThreeGame(l, s, h.TurnCount, r, n, i, h.Board)
+            l = new GameplayResolver_1.GameplayResolver(l, MatchThreeGame.lvM(e), o, a, h.ExchangeEnergy, h.FillRules, i, n), Log_1.Log.CheckDebug() && Log_1.Log.Debug("MatchThree", 88, "[Create] 建局装配完成", ["Level", t], ["RoleId", e], ["BoardId", h.Board], ["Seed", i.Seed], ["TurnCount", h.TurnCount], ["ExchangeEnergy", h.ExchangeEnergy], ["GoalCount", s.length], ["MechanicCount", a.length], ["FillRuleCount", h.FillRules?.length ?? 0]), new MatchThreeGame(l, s, h.TurnCount, r, n, i, h.Board)
         }
         else Log_1.Log.CheckError() && Log_1.Log.Error("MatchThree", 88, "局内配置缺失: MatchThreeGameplay", ["Id", t])
     }
-    static nsM()
+    static hvM()
     {
         return 0 | Date.now()
     }
-    static ssM(t)
+    static lvM(t)
     {
         var e = [];
         if (!(t <= 0))
@@ -154,29 +154,29 @@ this.State]);
     {
         if (this.InputLocked) return Log_1.Log.CheckError() && Log_1.Log.Error("MatchThree", 88, "[Reset] 解算未结束，拒绝重开", ["State";
 this.State]), !1;
-        if (this.trM.Reseed(0 !== t ? t : MatchThreeGame.nsM()), !this.Board.Apply(this.znM)) return !1;
+        if (this.oCM.Reseed(0 !== t ? t : MatchThreeGame.hvM()), !this.Board.Apply(this.evM)) return !1;
         this.YQv.Reset();
         this.YQv.RefreshValidMove();
-        this.YnM.Reset();
+        this.ZpM.Reset();
         this.Stats.Reset();
         for (const e of this.Goals) e.Reset();
-        return this.JnM = 0;
+        return this.tvM = 0;
         this.RemainingTurns = this.MaxTurns;
         this.LastTurnCostDelta = 0;
         this.LastSwapAccepted = !1;
-        this.ZnM.length = 0;
+        this.ivM.length = 0;
         this.State = 0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("MatchThree", 88, "[Reset] 局内重开完成（重放锚点）", ["Seed";
-this.trM.Seed], ["BoardId";
-this.znM], ["RemainingTurns";
+this.oCM.Seed], ["BoardId";
+this.evM], ["RemainingTurns";
 this.RemainingTurns], ["GoalCount";
 this.Goals.length]), !0
     }
     async RewindAsync(t)
     {
-        this.esM.length = 0;
-        this.esM.push(...this.ZnM);
-        var e = Math.max(0; this.esM.length - Math.max(1, t));
-        t = this.trM.Seed;
+        this.rvM.length = 0;
+        this.rvM.push(...this.ivM);
+        var e = Math.max(0; this.rvM.length - Math.max(1, t));
+        t = this.oCM.Seed;
         i = [...this.OnWin];
         h = [...this.OnLose];
         s = [...this.OnSegmentPlay];
@@ -187,7 +187,7 @@ this.Goals.length]), !0
         try
         {
             if (!this.Reset(t)) return !1;
-            for (let t = 0; t < e; t++) await this.OnPlayerSwapInput(this.esM[t].A; this.esM[t].B)
+            for (let t = 0; t < e; t++) await this.OnPlayerSwapInput(this.rvM[t].A; this.rvM[t].B)
         }
         finally
         {
@@ -197,11 +197,11 @@ this.Goals.length]), !0
             for (const a of s) this.OnSegmentPlay.add(a)
         }
         return Log_1.Log.CheckDebug() && Log_1.Log.Debug("MatchThree", 88, "[RewindAsync] 回退完成", ["Seed", t], ["原回合数";
-this.esM.length], ["目标回合数", e], ["实到回合数";
-this.ZnM.length], ["RngCalls";
-this.trM.Calls]);
-        this.ZnM.length !== e && Log_1.Log.CheckError() && Log_1.Log.Error("MatchThree", 88, "[RewindAsync] 重放分叉，盘面与原局不一致", ["Seed", t], ["目标回合数", e], ["实到回合数";
-this.ZnM.length]), !0
+this.rvM.length], ["目标回合数", e], ["实到回合数";
+this.ivM.length], ["RngCalls";
+this.oCM.Calls]);
+        this.ivM.length !== e && Log_1.Log.CheckError() && Log_1.Log.Error("MatchThree", 88, "[RewindAsync] 重放分叉，盘面与原局不一致", ["Seed", t], ["目标回合数", e], ["实到回合数";
+this.ivM.length]), !0
     }
     LowerGoalDifficulty()
     {
@@ -223,18 +223,18 @@ this.State]);
             this.State = 1;
             this.Stats.BeginTurn(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("MatchThree", 88, "[OnPlayerSwapInput] 输入受理（重放锚点）", ["已完成回合";
 this.Round], ["Swap", `(${e.Row},${e.Col})-(${i.Row},${i.Col})`], ["RngCalls";
-this.trM.Calls]);
+this.oCM.Calls]);
             try
             {
                 var t = await this.YQv.RunExchangeAsync(e, i);
                 this.YQv.IsAborted ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("MatchThree", 88, "[OnPlayerSwapInput] 解算链已作废，跳过本回合结算", ["State";
 this.State]) : void 0 === t ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("MatchThree", 88, "[OnPlayerSwapInput] 无效交换，不计回合不扣步", ["RemainingTurns";
-this.RemainingTurns]); this.State = 0) : (this.State = 2; this.LastSwapAccepted = !0; this.ZnM.push(
+this.RemainingTurns]); this.State = 0) : (this.State = 2; this.LastSwapAccepted = !0; this.ivM.push(
                 {
                     A: e,
                     B: i
                 }); this.Stats.CountTurnGrade(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("MatchThree", 88, "[OnPlayerSwapInput] 解算完成，进入结算", ["TurnCostDelta", t], ["RemainingTurns";
-this.RemainingTurns]); this.asM(t); 2 === this.State && (this.State = 0))
+this.RemainingTurns]); this._vM(t); 2 === this.State && (this.State = 0))
             }
             catch (t)
             {
@@ -246,26 +246,26 @@ this.State], ["Exception", String(t)]), 1 !== this.State && 2 !== this.State || 
                 this.InputLocked = !1, Log_1.Log.CheckDebug() && Log_1.Log.Debug("MatchThree", 88, "[OnPlayerSwapInput] 本次输入处理结束", ["State";
 this.State], ["RemainingTurns";
 this.RemainingTurns], ["AchievedGoals";
-this.JnM], ["RngCalls";
-this.trM.Calls])
+this.tvM], ["RngCalls";
+this.oCM.Calls])
             }
         }
     }
-    asM(t)
+    _vM(t)
     {
         if (3 !== this.State && 4 !== this.State)
-            if (this.LastTurnCostDelta = t; this.rsM())
+            if (this.LastTurnCostDelta = t; this.svM())
             {
                 this.State = 3, Log_1.Log.CheckDebug() && Log_1.Log.Debug("MatchThree", 88, "[SettleOutcome] 全目标达成，胜利", ["AchievedGoals";
-this.JnM], ["GoalCount";
+this.tvM], ["GoalCount";
 this.Goals.length]);
                 for (const e of this.OnWin) e()
             }
         else if (this.RemainingTurns = Math.max(0; this.RemainingTurns - (1 + t)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("MatchThree", 88, "[SettleOutcome] 扣步结算", ["TurnCostDelta", t], ["RemainingTurns";
 this.RemainingTurns], ["AchievedGoals";
-this.JnM], ["GoalCount";
+this.tvM], ["GoalCount";
 this.Goals.length]), !(0 < this.RemainingTurns) || this.YQv.IsDeadlocked)
-            if (this.hsM())
+            if (this.uvM())
             {
                 this.State = 4, Log_1.Log.CheckDebug() && Log_1.Log.Debug("MatchThree", 88, "[SettleOutcome] 局终且有未达成目标，失败", ["RemainingTurns";
 this.RemainingTurns], ["Deadlocked";
@@ -281,19 +281,19 @@ this.YQv.IsDeadlocked]);
             for (const h of this.OnWin) h()
         }
     }
-    rsM()
+    svM()
     {
-        return 0 < this.Goals.length && this.JnM >= this.Goals.length
+        return 0 < this.Goals.length && this.tvM >= this.Goals.length
     }
-    osM(t)
+    avM(t)
     {
         return this.RemainingTurns - (1 + t) <= 0
     }
-    hsM()
+    uvM()
     {
         return this.Goals.some(t => !t.IsAchieved)
     }
-    isM(t)
+    nvM(t)
     {
         for (const e of this.OnSegmentPlay) e(t)
     }
@@ -302,7 +302,7 @@ this.YQv.IsDeadlocked]);
         this.YQv.OnSegmentPlay = void 0;
         this.YQv.AllGoalsAchieved = void 0;
         this.YQv.IsFinalTurn = void 0;
-        for (const t of this.Goals) t.Achieved.delete(this.tsM);
+        for (const t of this.Goals) t.Achieved.delete(this.ovM);
         this.OnWin.clear();
         this.OnLose.clear();
         this.OnSegmentPlay.clear()

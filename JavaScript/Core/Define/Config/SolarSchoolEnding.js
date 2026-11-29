@@ -40,9 +40,9 @@ class SolarSchoolEnding
     {
         return this.iconfemale()
     }
-    get IconQuality()
+    get Icon()
     {
-        return this.iconquality()
+        return this.icon()
     }
     get Desc()
     {
@@ -106,7 +106,7 @@ class SolarSchoolEnding
         i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    iconquality(t)
+    icon(t)
     {
         var i = this.J7.__offset(this.z7, 18);
         i = i ? this.J7.__string(this.z7 + i, t) : null;

@@ -13,7 +13,7 @@ class LevelConditionSelfState extends LevelGeneralBase_1.LevelConditionBase
     {
         if (!e) return !1;
         let l = void 0;
-        return r && (l = ActorUtils_1.ActorUtils.GetEntityByActor(r)), !!(l = t && 1 === t.Type ? ModelManager_1.ModelManager.CreatureModel.GetEntityById(t.EntityId) : l)?.Valid && !!(r = l.Entity.GetComponent(218)) && (t = r.ContainsTagByName(e.State), "Eq" === e.Compare ? t : !t)
+        return r && (l = ActorUtils_1.ActorUtils.GetEntityByActor(r)), !!(l = t && 1 === t.Type ? ModelManager_1.ModelManager.CreatureModel.GetEntityById(t.EntityId) : l)?.Valid && !!(r = l.Entity.GetComponent(220)) && (t = r.ContainsTagByName(e.State), "Eq" === e.Compare ? t : !t)
     }
 }
 exports.LevelConditionSelfState = LevelConditionSelfState;

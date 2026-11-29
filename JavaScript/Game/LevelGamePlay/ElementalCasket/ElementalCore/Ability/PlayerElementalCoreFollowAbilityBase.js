@@ -19,7 +19,7 @@ class PlayerElementalCoreFollowAbilityBase extends LevelEntityAbilityBase_1.Leve
     }
     OnAddAbility(t)
     {
-        return void 0 !== t.GetComponent(383)
+        return void 0 !== t.GetComponent(385)
     }
     OnActivated(t)
     {}

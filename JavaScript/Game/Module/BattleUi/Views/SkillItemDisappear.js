@@ -16,15 +16,15 @@ class SkillItemDisappear extends UiPanelBase_1.UiPanelBase
         super();
         this.$pt = void 0;
         this.Uai = !1;
-        this.SvS = void 0;
-        this.MvS = void 0;
-        this.EvS = void 0;
+        this.yIS = void 0;
+        this.SIS = void 0;
+        this.MIS = void 0;
         this.xst = void 0;
-        this.IvS = !1;
+        this.EIS = !1;
         this.frt = void 0;
         this._cr = i =>
         {
-            i === DISAPPEAR_ANIMATION_NAME && this.MvS?.()
+            i === DISAPPEAR_ANIMATION_NAME && this.SIS?.()
         };
         this.xst = s;
         this.CreateByResourceIdAsync("UiItem_FightSkill_WaterBox", i)
@@ -38,20 +38,20 @@ class SkillItemDisappear extends UiPanelBase_1.UiPanelBase
         this.$pt = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem);
         this.$pt.BindOnEndSequenceEvent(this._cr);
         this.Uai = !0;
-        this.TvS();
-        this.IvS || this.RvS()
+        this.IIS();
+        this.EIS || this.TIS()
     }
     OnBeforeDestroy()
     {
         void 0 !== this.frt && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.frt); this.frt = void 0);
-        this.IvS = !1;
+        this.EIS = !1;
         this.$pt?.Clear();
         this.$pt = void 0;
-        this.MvS = void 0;
-        this.EvS = void 0;
-        this.SvS = void 0, super.OnBeforeDestroy()
+        this.SIS = void 0;
+        this.MIS = void 0;
+        this.yIS = void 0, super.OnBeforeDestroy()
     }
-    TvS()
+    IIS()
     {
         if (this.xst)
         {
@@ -60,38 +60,38 @@ class SkillItemDisappear extends UiPanelBase_1.UiPanelBase
             if (t)
             {
                 t.SetUIActive(!1);
-                let s = !(this.IvS = !0);
+                let s = !(this.EIS = !0);
                 i = ResourceSystem_1.ResourceSystem.LoadAsync(i, UE.Texture; i =>
                 {
                     s = !0;
-                    this.IvS = !1;
+                    this.EIS = !1;
                     this.frt = void 0;
-                    this.IsDestroyOrDestroying || (t.IsValid() && (i?.IsValid() && t.SetTexture(i); t.SetUIActive(!0)); this.RvS())
+                    this.IsDestroyOrDestroying || (t.IsValid() && (i?.IsValid() && t.SetTexture(i); t.SetUIActive(!0)); this.TIS())
                 }, 103);
                 s || i === ResourceSystem_1.ResourceSystem.InvalidId || (this.frt = i)
             }
         }
     }
-    RvS()
+    TIS()
     {
         var i;
-        void 0 !== this.SvS && (i = this.SvS; this.SvS = void 0; this.LvS(i))
+        void 0 !== this.yIS && (i = this.yIS; this.yIS = void 0; this.RIS(i))
     }
     SetOnDisappearFinishedCallback(i)
     {
-        this.MvS = i
+        this.SIS = i
     }
     SetOnDisappearStartCallback(i)
     {
-        this.EvS = i
+        this.MIS = i
     }
     SetDisappear(i)
     {
-        !this.Uai || this.IvS ? this.SvS = i : this.LvS(i)
+        !this.Uai || this.EIS ? this.yIS = i : this.RIS(i)
     }
-    LvS(i)
+    RIS(i)
     {
-        i ? (this.SetUiActive(!0); this.EvS?.(); this.$pt?.PlayOrReplaySequenceByName(DISAPPEAR_ANIMATION_NAME)) : (this.$pt?.StopSequenceByKey(DISAPPEAR_ANIMATION_NAME, !1, !1); this.SetUiActive(!1))
+        i ? (this.SetUiActive(!0); this.MIS?.(); this.$pt?.PlayOrReplaySequenceByName(DISAPPEAR_ANIMATION_NAME)) : (this.$pt?.StopSequenceByKey(DISAPPEAR_ANIMATION_NAME, !1, !1); this.SetUiActive(!1))
     }
 }
 exports.SkillItemDisappear = SkillItemDisappear;

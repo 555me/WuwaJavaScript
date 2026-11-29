@@ -113,7 +113,7 @@ class LevelEventSetNpcGroupPerform extends LevelGeneralBase_1.LevelEventBase
         this.jye.Set(t.RelativeOffset[0], t.RelativeOffset[1], t.RelativeOffset[2]);
         const o = ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(e.Target);
         a = o?.Entity?.GetComponent(1);
-        var i = o?.Entity?.GetComponent(219);
+        var i = o?.Entity?.GetComponent(221);
         return !!(o && a && i) && (EventSystem_1.EventSystem.HasWithTarget(o, EventDefine_1.EEventName.RemoveEntity; this.zpe) || EventSystem_1.EventSystem.AddWithTarget(o, EventDefine_1.EEventName.RemoveEntity; this.zpe), (Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity.GetComponent(32))?.AddCustomSetCollision(a, !0), i.AddWaitNpcTurnCompleteCallback(() =>
         {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 43, "[LevelEventSetNpcGroupPerform] 进行NPC组合表演", ["configId", t.Id], ["PerformType", r], ["RoleId", t.RoleId], ["GroupPerformMark", e.GroupPerformMark], ["RelativeOffset", t.RelativeOffset]);

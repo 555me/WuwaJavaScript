@@ -39,7 +39,7 @@ class AiBlueprintAssetProvider
 {
     constructor(e)
     {
-        this.AQM = e?.AssetOps ?? buildDefaultAssetOps()
+        this.x0E = e?.AssetOps ?? buildDefaultAssetOps()
     }
     ResolveTargetPath(e, t)
     {
@@ -52,17 +52,17 @@ class AiBlueprintAssetProvider
     }
     Exists(e)
     {
-        return this.AQM.DoesAssetExist((0, AssetPathUtil_1.normalizeAssetPath)(e))
+        return this.x0E.DoesAssetExist((0, AssetPathUtil_1.normalizeAssetPath)(e))
     }
     Duplicate(e, t)
     {
         e = (0, AssetPathUtil_1.normalizeAssetPath)(e);
-        if (!this.AQM.DoesAssetExist(e)) return fail("SOURCE_NOT_FOUND", "来源资产不存在: " + e);
-        if (this.AQM.DoesAssetExist(t)) return fail("TARGET_ALREADY_EXISTS", "目标资产已存在: " + t);
+        if (!this.x0E.DoesAssetExist(e)) return fail("SOURCE_NOT_FOUND", "来源资产不存在: " + e);
+        if (this.x0E.DoesAssetExist(t)) return fail("TARGET_ALREADY_EXISTS", "目标资产已存在: " + t);
         try
         {
-            var r = this.AQM.DuplicateAsset(e, t);
-            return r ? this.AQM.SaveLoadedAsset(r) ?
+            var r = this.x0E.DuplicateAsset(e, t);
+            return r ? this.x0E.SaveLoadedAsset(r) ?
             {
                 Ok: !0,
                 Result: t
@@ -75,10 +75,10 @@ class AiBlueprintAssetProvider
     }
     Delete(e)
     {
-        if (!this.AQM.DoesAssetExist(e)) return fail("TARGET_NOT_FOUND", "目标资产不存在: " + e);
+        if (!this.x0E.DoesAssetExist(e)) return fail("TARGET_NOT_FOUND", "目标资产不存在: " + e);
         try
         {
-            return this.AQM.DeleteAsset(e) ?
+            return this.x0E.DeleteAsset(e) ?
             {
                 Ok: !0,
                 Result: e

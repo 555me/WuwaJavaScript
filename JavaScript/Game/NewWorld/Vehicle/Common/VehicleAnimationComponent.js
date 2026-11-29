@@ -90,7 +90,7 @@ let VehicleAnimationComponent = VehicleAnimationComponent_1 = class VehicleAnima
     }
     static get Dependencies()
     {
-        return [257, 0]
+        return [259, 0]
     }
     get MainAnimInstance()
     {
@@ -111,8 +111,8 @@ let VehicleAnimationComponent = VehicleAnimationComponent_1 = class VehicleAnima
     }
     OnStart()
     {
-        return this.ActorComp = this.Entity.CheckGetComponent(257);
-        this.ActorComp.Actor?.Mesh ? (this.Actor = this.ActorComp.Actor; this.Mesh = this.Actor.Mesh; this.MoveComp = this.Entity.GetComponent(259); this.PerformComp = this.Entity.GetComponent(261), Info_1.Info.EnableForceTick || (this.AnimationComp = this.Actor.GetComponentByClass(UE.KuroCharacterAnimationComponent.StaticClass()); this.AnimationComp?.IsValid() || (this.AnimationComp = this.Actor.AddComponentByClass(UE.KuroCharacterAnimationComponent.StaticClass(), !1, new UE.Transform, !1)); this.AnimationComp.SetComponentTickEnabled(!0)); this.GetAnimInstanceFromMesh(), !!this.MainAnimInstanceInternal && (this.IsPlayer = !1; this.DefaultVisibilityBasedAnimTickOption = 3; this.Grn(); this.pie(); this.AddEvents(); this.Mesh.DoesSocketExist(VehicleAnimationComponent_1.CameraPosition) ? (this.CameraPositionType = 0; this.CameraPositionOffset.FromUeVector(this.Mesh.D_GetSocketTransform(VehicleAnimationComponent_1.CameraPosition, 1).GetLocation())) : this.Mesh.DoesSocketExist(VehicleAnimationComponent_1.SeatProp01) ? (this.CameraPositionType = 1; this.CameraPositionOffset.FromUeVector(this.Mesh.D_GetSocketTransform(VehicleAnimationComponent_1.SeatProp01, 1).GetLocation())) : this.CameraPositionType = 2, !0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 6, "模型仍未初始化", ["Entity";
+        return this.ActorComp = this.Entity.CheckGetComponent(259);
+        this.ActorComp.Actor?.Mesh ? (this.Actor = this.ActorComp.Actor; this.Mesh = this.Actor.Mesh; this.MoveComp = this.Entity.GetComponent(261); this.PerformComp = this.Entity.GetComponent(263), Info_1.Info.EnableForceTick || (this.AnimationComp = this.Actor.GetComponentByClass(UE.KuroCharacterAnimationComponent.StaticClass()); this.AnimationComp?.IsValid() || (this.AnimationComp = this.Actor.AddComponentByClass(UE.KuroCharacterAnimationComponent.StaticClass(), !1, new UE.Transform, !1)); this.AnimationComp.SetComponentTickEnabled(!0)); this.GetAnimInstanceFromMesh(), !!this.MainAnimInstanceInternal && (this.IsPlayer = !1; this.DefaultVisibilityBasedAnimTickOption = 3; this.Grn(); this.pie(); this.AddEvents(); this.Mesh.DoesSocketExist(VehicleAnimationComponent_1.CameraPosition) ? (this.CameraPositionType = 0; this.CameraPositionOffset.FromUeVector(this.Mesh.D_GetSocketTransform(VehicleAnimationComponent_1.CameraPosition, 1).GetLocation())) : this.Mesh.DoesSocketExist(VehicleAnimationComponent_1.SeatProp01) ? (this.CameraPositionType = 1; this.CameraPositionOffset.FromUeVector(this.Mesh.D_GetSocketTransform(VehicleAnimationComponent_1.SeatProp01, 1).GetLocation())) : this.CameraPositionType = 2, !0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 6, "模型仍未初始化", ["Entity";
 this.Entity.Id]), !1)
     }
     pie()
@@ -437,6 +437,6 @@ this.ActorComp?.Actor.GetName()], ["timeLength", i]) : (Info_1.Info.EnableForceT
 };
 VehicleAnimationComponent.CameraPosition = new UE.FName("CameraPosition");
 VehicleAnimationComponent.SeatProp01 = new UE.FName("SeatProp01");
-VehicleAnimationComponent = VehicleAnimationComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(258)], VehicleAnimationComponent);
+VehicleAnimationComponent = VehicleAnimationComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(260)], VehicleAnimationComponent);
 exports.VehicleAnimationComponent = VehicleAnimationComponent;
 //# sourceMappingURL=VehicleAnimationComponent.js.map

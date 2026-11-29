@@ -140,12 +140,12 @@ this.TsInnerRadius], ["SearchRadius", s]);
                                 {
                                     if (E)
                                     {
-                                        if (!D.GetComponent(227)?.HasTag(n)) continue
+                                        if (!D.GetComponent(229)?.HasTag(n)) continue
                                     }
                                     else
                                     {
                                         var R = D.GetComponent(0);
-                                        if (D.GetComponent(227)?.HasTag(IGNORE_TAG)) continue;
+                                        if (D.GetComponent(229)?.HasTag(IGNORE_TAG)) continue;
                                         if (13 !== this.TsTargetCamp && R?.GetEntityCamp() !== this.TsTargetCamp) continue;
                                         if (!R?.IsMonster()) continue
                                     }

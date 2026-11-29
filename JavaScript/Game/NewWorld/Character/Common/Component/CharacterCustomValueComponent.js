@@ -305,6 +305,6 @@ this.Entity.GetComponent(1)?.Owner?.GetName()])
     }
 };
 CharacterCustomValueComponent.Q4_ = new Map;
-CharacterCustomValueComponent = CharacterCustomValueComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(322)], CharacterCustomValueComponent);
+CharacterCustomValueComponent = CharacterCustomValueComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(324)], CharacterCustomValueComponent);
 exports.CharacterCustomValueComponent = CharacterCustomValueComponent;
 //# sourceMappingURL=CharacterCustomValueComponent.js.map

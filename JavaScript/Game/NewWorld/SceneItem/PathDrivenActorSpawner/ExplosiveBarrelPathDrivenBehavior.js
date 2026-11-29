@@ -32,7 +32,7 @@ class ExplosiveBarrelPathDrivenBehavior
         this.N8p = (e, t) =>
         {
             var i = Global_1.Global.BaseCharacter?.CharacterActorComponent?.Owner;
-            r = Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity.GetComponent(253)?.VehicleEntity?.GetComponent(257)?.Actor;
+            r = Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity.GetComponent(255)?.VehicleEntity?.GetComponent(259)?.Actor;
             e?.IsValid() && t?.IsValid() && t !== e && (t === i || t === r) && this.F8p?.RequestFinish(0)
         }
     }

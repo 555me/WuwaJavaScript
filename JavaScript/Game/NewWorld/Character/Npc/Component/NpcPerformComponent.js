@@ -55,7 +55,7 @@ let NpcPerformComponent = class NpcPerformComponent extends BasePerformComponent
         this.IsMultiAnimState = !1;
         this.IsNoTransitionSwitch = !1;
         this.IsAnimStateSwitching = !1;
-        this.WyS = new Set;
+        this.mLS = new Set;
         this.VisibleDitherEvent = void 0;
         this.OverrideShowRange = 0;
         this.IsForceInShowRange = !1;
@@ -65,49 +65,49 @@ let NpcPerformComponent = class NpcPerformComponent extends BasePerformComponent
         this.IsNpcIgnoreCameraHideInternal = !1;
         this.CueHandles = new Set;
         this.MaterialController = void 0;
-        this.G5M = void 0;
-        this.O5M = void 0;
-        this.q5M = TickSystem_1.TickSystem.InvalidId;
-        this.B7M = void 0;
-        this.N5M = 0;
-        this.V5M = (0, puerts_1.$ref)(UE.NewArray(UE.BuiltinName));
-        this.H5M = (0, puerts_1.$ref)(UE.NewArray(UE.KuroNpcFootprintEventData));
-        this.j5M = new UE.KuroNpcFootprintEventData;
-        this.$5M = Vector_1.Vector.Create();
-        this.W5M = Vector_1.Vector.Create();
+        this.KaE = void 0;
+        this.QaE = void 0;
+        this.XaE = TickSystem_1.TickSystem.InvalidId;
+        this.n_E = void 0;
+        this.zaE = 0;
+        this.JaE = (0, puerts_1.$ref)(UE.NewArray(UE.BuiltinName));
+        this.ZaE = (0, puerts_1.$ref)(UE.NewArray(UE.KuroNpcFootprintEventData));
+        this.ehE = new UE.KuroNpcFootprintEventData;
+        this.thE = Vector_1.Vector.Create();
+        this.ihE = Vector_1.Vector.Create();
         this.IsPendingDestroy = !1;
         this.IsUseFixLocation = !1;
         this.DestroyVisibleDitherEvent = () =>
         {
             this.VisibleDitherEvent && (EnvironmentalPerceptionController_1.EnvironmentalPerceptionController.DestroyPlayerPerceptionEvent(this.VisibleDitherEvent); this.VisibleDitherEvent = void 0)
         };
-        this.K5M = () =>
+        this.rhE = () =>
         {
             if (this.Active)
             {
-                var t = this.G5M;
+                var t = this.KaE;
                 e = this.AnimComp?.MainAnimInstance;
                 if (t && e)
                 {
-                    e.GetActiveCurveNames(0; this.V5M);
-                    var i = (0, puerts_1.$unref)(this.V5M);
-                    r = (0, puerts_1.$unref)(this.H5M);
+                    e.GetActiveCurveNames(0; this.JaE);
+                    var i = (0, puerts_1.$unref)(this.JaE);
+                    r = (0, puerts_1.$unref)(this.ZaE);
                     s = (r.Empty(), t.BoneTranslationCurves);
-                    o = this.N5M;
+                    o = this.zaE;
                     for (let t = 0; t < s.Num();
                         ++t)
                     {
                         var n = s.Get(t);
-                        i.Contains(n.CurveName) && e.GetCurveValue(n.CurveName) < o && this.Q5M(t, n.SourceBoneName, r)
+                        i.Contains(n.CurveName) && e.GetCurveValue(n.CurveName) < o && this.ohE(t, n.SourceBoneName, r)
                     }
-                    0 < r.Num() && GlobalData_1.GlobalData.BpEventManager.触发NPC脚印事件.Broadcast(this.B7M; this.H5M)
+                    0 < r.Num() && GlobalData_1.GlobalData.BpEventManager.触发NPC脚印事件.Broadcast(this.n_E; this.ZaE)
                 }
             }
         }
     }
     get IsForceUpdateSourceAnimation()
     {
-        return 0 < this.WyS.size
+        return 0 < this.mLS.size
     }
     get IsNpcIgnoreCameraHide()
     {
@@ -142,10 +142,10 @@ let NpcPerformComponent = class NpcPerformComponent extends BasePerformComponent
     }
     OnEnd()
     {
-        this.X5M();
+        this.nhE();
         this.MaterialController?.Dispose();
         this.DestroyVisibleDitherEvent();
-        var t = this.Entity.GetComponent(248);
+        var t = this.Entity.GetComponent(250);
         for (const e of this.CueHandles) t?.RemoveCueByHandle(e);
         return this.CueHandles.clear(), super.OnEnd(), !0
     }
@@ -236,7 +236,7 @@ this.ActorComp?.CreatureData.GetCreatureDataId()], ["Reason", e]), i.EnterDisapp
             Context: "[NpcPerformComponent.FixNpcOnInitLocation]"
         });
         this.ActorComp.SetActorLocation(MathUtils_1.MathUtils.CommonTempVector.ToUeVector(), "NPC待机表演使用固定位置", !1);
-        var t = this.Entity.GetComponent(201);
+        var t = this.Entity.GetComponent(203);
         e = this.Entity.GetComponent(131);
         t?.Disable("NPC待机表演使用固定位置"), e?.Disable("NPC待机表演使用固定位置")
     }
@@ -283,47 +283,47 @@ this.GetAnimStateName(e)], ["IsNoTransition", !!t.IsNoTransition], ["Context", t
                     Context: "默认出生动画状态"
                 }), e?.DefaultPerform?.BuffEffectIds)
             {
-                var i = this.Entity.GetComponent(248);
+                var i = this.Entity.GetComponent(250);
                 for (const r of e.DefaultPerform.BuffEffectIds) this.CueHandles.add(i.AddCue(r))
             }
             if (e?.NpcSpecialMarks)
-                for (const s of e.NpcSpecialMarks) s.Type === IComponent_1.ESpecialNpcMarkType.IgnoreCameraHideNpc ? this.IsNpcIgnoreCameraHideInternal = !0 : s.Type === IComponent_1.ESpecialNpcMarkType.TriggerBlueprintFootprintEvent && s.ConfigDa && this.Y5M(s.ConfigDa)
+                for (const s of e.NpcSpecialMarks) s.Type === IComponent_1.ESpecialNpcMarkType.IgnoreCameraHideNpc ? this.IsNpcIgnoreCameraHideInternal = !0 : s.Type === IComponent_1.ESpecialNpcMarkType.TriggerBlueprintFootprintEvent && s.ConfigDa && this.shE(s.ConfigDa)
         }
     }
-    Y5M(t)
+    shE(t)
     {
         var e, i;
         r = ResourceSystem_1.ResourceSystem.Load(t, UE.KuroSkeletonAnimCurveExportConfig);
-        r ? (e = r.SceneBattleInteractConfig.ToAssetPathName(), (i = ResourceSystem_1.ResourceSystem.Load(e, UE.BP_SceneBattleInteract_C)) ? (this.G5M = r; this.B7M = i; this.N5M = 0 < r.FootprintTriggerHeight ? r.FootprintTriggerHeight : this.ActorComp.DefaultRadius * DEFAULT_FOOTPRINT_HEIGHT_RADIUS_RATIO; this.O5M = UE.NewObject(UE.TraceLineElement.StaticClass()); this.O5M.bIsSingle = !0; this.O5M.bTraceComplex = !1; this.O5M.bIgnoreSelf = !0; this.O5M.WorldContextObject = this.Owner; this.O5M.SetTraceTypeQuery(QueryTypeDefine_1.KuroTraceTypeQuery.IkGround); i = TickSystem_1.TickSystem.Add(this.K5M, "NpcPerformComponent.BlueprintFootprintEvent", 5); this.q5M = i.Id) : Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 43, "加载NPC脚印事件场景交互DA失败", ["EntityId";
+        r ? (e = r.SceneBattleInteractConfig.ToAssetPathName(), (i = ResourceSystem_1.ResourceSystem.Load(e, UE.BP_SceneBattleInteract_C)) ? (this.KaE = r; this.n_E = i; this.zaE = 0 < r.FootprintTriggerHeight ? r.FootprintTriggerHeight : this.ActorComp.DefaultRadius * DEFAULT_FOOTPRINT_HEIGHT_RADIUS_RATIO; this.QaE = UE.NewObject(UE.TraceLineElement.StaticClass()); this.QaE.bIsSingle = !0; this.QaE.bTraceComplex = !1; this.QaE.bIgnoreSelf = !0; this.QaE.WorldContextObject = this.Owner; this.QaE.SetTraceTypeQuery(QueryTypeDefine_1.KuroTraceTypeQuery.IkGround); i = TickSystem_1.TickSystem.Add(this.rhE, "NpcPerformComponent.BlueprintFootprintEvent", 5); this.XaE = i.Id) : Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 43, "加载NPC脚印事件场景交互DA失败", ["EntityId";
 this.Entity.Id], ["ConfigPath", e])) : Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 43, "加载NPC脚印事件配置DA失败", ["EntityId";
 this.Entity.Id], ["ConfigPath", t])
     }
-    Q5M(t, e, i)
+    ohE(t, e, i)
     {
         var r = this.ActorComp.ScaledRadius * DEFAULT_FOOTPRINT_HEIGHT_RADIUS_RATIO;
-        e = this.AnimComp.GetBoneWorldLocation(e; this.$5M);
-        s = (this.ActorComp.ActorUpProxy.Multiply(-r; this.W5M); this.W5M.AdditionEqual(e); this.O5M);
-        o = (TraceElementCommon_1.TraceElementCommon.SetStartLocation(s, e), TraceElementCommon_1.TraceElementCommon.SetEndLocation(s; this.W5M), TraceElementCommon_1.TraceElementCommon.LineTrace(s, BLUEPRINT_FOOTPRINT_TRACE_PROFILE));
+        e = this.AnimComp.GetBoneWorldLocation(e; this.thE);
+        s = (this.ActorComp.ActorUpProxy.Multiply(-r; this.ihE); this.ihE.AdditionEqual(e); this.QaE);
+        o = (TraceElementCommon_1.TraceElementCommon.SetStartLocation(s, e), TraceElementCommon_1.TraceElementCommon.SetEndLocation(s; this.ihE), TraceElementCommon_1.TraceElementCommon.LineTrace(s, BLUEPRINT_FOOTPRINT_TRACE_PROFILE));
         n = s.HitResult;
-        o && n?.bBlockingHit ? (o = n.DistanceArray.Get(0), s.ClearCacheData(), r <= o || ((n = this.j5M).BonePartIndex = t; n.BoneLocation = e.ToUeVector(); n.GroundHeight = o, i.Add(n))) : s.ClearCacheData()
+        o && n?.bBlockingHit ? (o = n.DistanceArray.Get(0), s.ClearCacheData(), r <= o || ((n = this.ehE).BonePartIndex = t; n.BoneLocation = e.ToUeVector(); n.GroundHeight = o, i.Add(n))) : s.ClearCacheData()
     }
-    X5M()
+    nhE()
     {
-        this.q5M !== TickSystem_1.TickSystem.InvalidId && (TickSystem_1.TickSystem.Remove(this.q5M); this.q5M = TickSystem_1.TickSystem.InvalidId);
-        this.O5M?.Dispose(), (this.O5M = void 0, puerts_1.$unref)(this.H5M).Empty();
-        this.G5M = void 0;
-        this.B7M = void 0;
-        this.N5M = 0
+        this.XaE !== TickSystem_1.TickSystem.InvalidId && (TickSystem_1.TickSystem.Remove(this.XaE); this.XaE = TickSystem_1.TickSystem.InvalidId);
+        this.QaE?.Dispose(), (this.QaE = void 0, puerts_1.$unref)(this.ZaE).Empty();
+        this.KaE = void 0;
+        this.n_E = void 0;
+        this.zaE = 0
     }
     EnableForceUpdateSourceAnimation(t)
     {
-        this.WyS.add(t)
+        this.mLS.add(t)
     }
     DisableForceUpdateSourceAnimation(t)
     {
-        this.WyS.delete(t)
+        this.mLS.delete(t)
     }
 };
-NpcPerformComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(208)], NpcPerformComponent);
+NpcPerformComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(210)], NpcPerformComponent);
 exports.NpcPerformComponent = NpcPerformComponent;
 //# sourceMappingURL=NpcPerformComponent.js.map

@@ -32,13 +32,13 @@ class CalabashSkinController extends UiControllerBase_1.UiControllerBase
     }
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(18523; e =>
+        Net_1.Net.Register(24662; e =>
         {
             ModelManager_1.ModelManager.CalabashSkinModel.NotifyAddUnlockSkinData(e.bBs), ControllerHolder_1.ControllerHolder.InventoryController.AddCalabashSkinItemData(e.bBs)
-        }), Net_1.Net.Register(22784; e =>
+        }), Net_1.Net.Register(26705; e =>
         {
             ModelManager_1.ModelManager.CalabashSkinModel.NotifyCurrentEquippedSkinId(e.Z7n)
-        }), Net_1.Net.Register(25793; e =>
+        }), Net_1.Net.Register(19946; e =>
         {
             var r = MathUtils_1.MathUtils.LongToNumber(e.F4n);
             t = e.dUd?.cUd ?? 0;
@@ -50,23 +50,23 @@ class CalabashSkinController extends UiControllerBase_1.UiControllerBase
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(18523), Net_1.Net.UnRegister(22784), Net_1.Net.UnRegister(25793)
+        Net_1.Net.UnRegister(24662), Net_1.Net.UnRegister(26705), Net_1.Net.UnRegister(19946)
     }
     static RBd()
     {
         var e = Protocol_1.Aki.Protocol.aUd.create();
-        Net_1.Net.Call(20817, e; e =>
+        Net_1.Net.Call(19709, e; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18646) : (ModelManager_1.ModelManager.CalabashSkinModel.NotifyCalabashSkinData(e.mUd, e.fUd), ControllerHolder_1.ControllerHolder.InventoryController.InitCalabashSkinItemData(e.fUd)))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24727) : (ModelManager_1.ModelManager.CalabashSkinModel.NotifyCalabashSkinData(e.mUd, e.fUd), ControllerHolder_1.ControllerHolder.InventoryController.InitCalabashSkinItemData(e.fUd)))
         })
     }
     static async RequestCalabashSkinTakeOn(e)
     {
         const r = new CustomPromise_1.CustomPromise;
         var t = Protocol_1.Aki.Protocol.nUd.create();
-        return t.Z7n = e, Net_1.Net.Call(27489, t; e =>
+        return t.Z7n = e, Net_1.Net.Call(16591, t; e =>
         {
-            e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28468); r.SetResult(!1)) : (ModelManager_1.ModelManager.CalabashSkinModel.NotifyCurrentEquippedSkinId(e.Z7n); r.SetResult(!0)) : r.SetResult(!1)
+            e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21152); r.SetResult(!1)) : (ModelManager_1.ModelManager.CalabashSkinModel.NotifyCurrentEquippedSkinId(e.Z7n); r.SetResult(!0)) : r.SetResult(!1)
         }), r.Promise
     }
     static SelectedCalabashSkinChange(e, r, o; t = CalabashSkinDefine_1.DEFAULT_CALABASH_SKIN_CASE)

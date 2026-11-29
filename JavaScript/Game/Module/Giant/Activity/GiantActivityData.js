@@ -13,8 +13,8 @@ class GiantActivityData extends ActivityData_1.ActivityBaseData
     PhraseEx(t)
     {
         var i;
-        t = t.XeS;
-        void 0 !== t && void 0 !== (i = ModelManager_1.ModelManager.GiantModel) && (i.SetActivityId(this.Id); i.SetGotRewardIds(t.JeS); i.SetInteractedNodeIds(t.BrS); i.SetTotalStableValue(t.zeS))
+        t = t.btS;
+        void 0 !== t && void 0 !== (i = ModelManager_1.ModelManager.GiantModel) && (i.SetActivityId(this.Id); i.SetGotRewardIds(t.DtS); i.SetInteractedNodeIds(t.FsS); i.SetTotalStableValue(t.PtS))
     }
     GetExDataRedPointShowState()
     {

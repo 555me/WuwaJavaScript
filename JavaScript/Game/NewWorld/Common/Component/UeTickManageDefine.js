@@ -10,23 +10,23 @@ class UeTickManageDefine
 {
     static RegisterConfigChanged(e)
     {
-        this.A3S.add(e)
+        this.rzS.add(e)
     }
     static UnregisterConfigChanged(e)
     {
-        this.A3S.delete(e)
+        this.rzS.delete(e)
     }
-    static D3S()
+    static ozS()
     {
-        for (const e of this.A3S) e()
+        for (const e of this.rzS) e()
     }
     static get MovementPredictMode()
     {
-        return this.U3S
+        return this.nzS
     }
     static set MovementPredictMode(e)
     {
-        this.U3S !== e && ((this.U3S = e) ? UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "a.EnableKuroPredictMotion 3") : UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "a.EnableKuroPredictMotion 0"); this.D3S())
+        this.nzS !== e && ((this.nzS = e) ? UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "a.EnableKuroPredictMotion 3") : UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "a.EnableKuroPredictMotion 0"); this.ozS())
     }
     static get EnabledMovementParallel()
     {
@@ -42,15 +42,15 @@ class UeTickManageDefine
     }
     static set EnabledNewSkelTickTiming(e)
     {
-        this.ftc !== e && (this.ftc = e; this.D3S())
+        this.ftc !== e && (this.ftc = e; this.ozS())
     }
     static get EnabledKuroParallel()
     {
-        return this.rM1 && !this.U3S
+        return this.rM1 && !this.nzS
     }
     static set EnabledKuroParallel(e)
     {
-        this.rM1 !== e && (this.rM1 = e; this.D3S())
+        this.rM1 !== e && (this.rM1 = e; this.ozS())
     }
     static get EnabledKawaiiParallel()
     {
@@ -58,15 +58,15 @@ class UeTickManageDefine
     }
     static set EnabledKawaiiParallel(e)
     {
-        this.yU1 !== e && (this.yU1 = e; this.D3S())
+        this.yU1 !== e && (this.yU1 = e; this.ozS())
     }
     static get EnabledFacingUpdateOnAddMove()
     {
-        return this.x3S
+        return this.szS
     }
     static set EnabledFacingUpdateOnAddMove(e)
     {
-        this.x3S = e
+        this.szS = e
     }
     static get MainRoleParallel()
     {
@@ -78,13 +78,13 @@ class UeTickManageDefine
         this.dGl = e;
         this.gU = !0
     }
-}(exports.UeTickManageDefine = UeTickManageDefine).A3S = new Set;
-UeTickManageDefine.U3S = !1;
+}(exports.UeTickManageDefine = UeTickManageDefine).rzS = new Set;
+UeTickManageDefine.nzS = !1;
 UeTickManageDefine.dtc = !0;
 UeTickManageDefine.ftc = !0;
 UeTickManageDefine.rM1 = !0;
 UeTickManageDefine.yU1 = !1;
-UeTickManageDefine.x3S = !1;
+UeTickManageDefine.szS = !1;
 UeTickManageDefine.gU = !1;
 UeTickManageDefine.dGl = !1;
 //# sourceMappingURL=UeTickManageDefine.js.map

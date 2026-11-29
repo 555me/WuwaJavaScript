@@ -35,11 +35,11 @@ class BuffItemControl extends UiControllerBase_1.UiControllerBase
     }
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(19426, BuffItemControl.B0t), Net_1.Net.Register(15200, BuffItemControl.b0t)
+        Net_1.Net.Register(24700, BuffItemControl.B0t), Net_1.Net.Register(27882, BuffItemControl.b0t)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(19426), Net_1.Net.UnRegister(15200)
+        Net_1.Net.UnRegister(24700), Net_1.Net.UnRegister(27882)
     }
     static RequestUseBuffItem(e, g, r)
     {
@@ -47,7 +47,7 @@ class BuffItemControl extends UiControllerBase_1.UiControllerBase
         t.L8n = e;
         t.D8n = g;
         t.Q6n = r, Log_1.Log.CheckInfo() && Log_1.Log.Info("BuffItem", 38, "[Inventory]客户端请求使用Buff道具", ["massage", t]);
-        Net_1.Net.Call(17824, t; r =>
+        Net_1.Net.Call(16971, t; r =>
         {
             if (r.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs)
             {

@@ -1,4 +1,14 @@
 "use strict";
+var __decorate = this && this.__decorate || function (t, e, i, o)
+{
+    var a;
+    s = arguments.length;
+    r = s < 3 ? e : null === o ? o = Object.getOwnPropertyDescriptor(e, i) : o;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) r = Reflect.decorate(t, e, i, o);
+    else
+        for (var n = t.length - 1; 0 <= n; n--)(a = t[n]) && (r = (s < 3 ? a(r) : 3 < s ? a(e, i, r) : a(e, i)) || r);
+    return 3 < s && r && Object.defineProperty(e, i, r), r
+};
 Object.defineProperty(exports, "__esModule",
 {
     value: !0
@@ -89,7 +99,7 @@ class ActivityDangoMonopolyData extends ActivityData_1.ActivityBaseData
     {
         return !!this.IsRedDotDiceTask() || !!this.IsRoundReward() || !!this.IsCanUseDice()
     }
-    OnInit(e)
+    OnInit(t)
     {
         this.gVc();
         this.CVc();
@@ -98,23 +108,23 @@ class ActivityDangoMonopolyData extends ActivityData_1.ActivityBaseData
     }
     gVc()
     {
-        var e = this.GetDangoMonopolyInfo();
-        e && (this.DangoMonopolyInstanceId = e.InstId)
+        var t = this.GetDangoMonopolyInfo();
+        t && (this.DangoMonopolyInstanceId = t.InstId)
     }
     CVc()
     {
-        this.GetDangoMonopolyBoardList().forEach((e, t) =>
+        this.GetDangoMonopolyBoardList().forEach((t, e) =>
         {
-            t = DangoMonopolyBoardData_1.DangoMonopolyBoardData.Create(e, t);
-            t.SetActivityData(this);
-            this.BoardList.push(t);
-            this.BoardMap.set(e.BoardId, t)
+            e = DangoMonopolyBoardData_1.DangoMonopolyBoardData.Create(t, e);
+            e.SetActivityData(this);
+            this.BoardList.push(e);
+            this.BoardMap.set(t.BoardId, e)
         })
     }
     pVc()
     {
-        var e = this.GetDangoMonopolyInfo();
-        e && (e = 0 === ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender() ? e.FeMaleDangoId : e.MaleDangoId; this.Dango = DangoManager_1.DangoManager.GetDangoData(e))
+        var t = this.GetDangoMonopolyInfo();
+        t && (t = 0 === ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender() ? t.FeMaleDangoId : t.MaleDangoId; this.Dango = DangoManager_1.DangoManager.GetDangoData(t))
     }
     GetDangoId()
     {
@@ -122,30 +132,30 @@ class ActivityDangoMonopolyData extends ActivityData_1.ActivityBaseData
     }
     GetMoveDangoId()
     {
-        var e;
-        t = this.GetDangoId();
-        return this.CurrentBoardData && this.RunningGridData && (e = this.RunningGridData.GetPosition(); e = this.CurrentBoardData.GridList.slice(0, e).reverse().find(e => e.IsExistDango())) ? e.Id : t
+        var t;
+        e = this.GetDangoId();
+        return this.CurrentBoardData && this.RunningGridData && (t = this.RunningGridData.GetPosition(); t = this.CurrentBoardData.GridList.slice(0, t).reverse().find(t => t.IsExistDango())) ? t.Id : e
     }
-    PhraseEx(e)
+    PhraseEx(t)
     {
-        e = e.fPc;
-        if (e)
+        t = t.fPc;
+        if (t)
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 70, "Data PhraseEx", ["", e]);
-            this.UpdateRewardGridId(e.p6c);
-            this.UpdateCurrentBoard(e.cS_);
-            this.CurrentBoardData?.UpdateUnlockTime(e.O11);
-            this.IsDangoMoveProcess || this.UpdateCurrentGrid(e.gPc);
-            this.AllUpdateTask(e.CJ_);
-            this.UpdateTaskEndTime(e.WUc);
-            this.UpdateBoardReward(e.CPc);
-            for (var [t, i] of Object.entries(e.fv1 ?? []))
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 70, "Data PhraseEx", ["", t]);
+            this.UpdateRewardGridId(t.p6c);
+            this.UpdateCurrentBoard(t.cS_);
+            this.CurrentBoardData?.UpdateUnlockTime(t.O11);
+            this.IsDangoMoveProcess || this.UpdateCurrentGrid(t.gPc);
+            this.AllUpdateTask(t.CJ_);
+            this.UpdateTaskEndTime(t.WUc);
+            this.UpdateBoardReward(t.CPc);
+            for (var [e, i] of Object.entries(t.fv1 ?? []))
             {
                 var o, a;
-                r = this.BoardMap.get(Number(t));
-                r?.UpdateRollDiceTimes(Number(i.B11)), r?.ClearRecordTriggerBuff();
-                for ([o, a] of Object.entries(i.k11 ?? [])) r?.UpdateRecordTriggerBuff(Number(o), Number(a));
-                r?.ClearOwnedBuffIdList(), r?.OwnedBuffIdList.push(...i.Z3c ?? [])
+                s = this.BoardMap.get(Number(e));
+                s?.UpdateRollDiceTimes(Number(i.B11)), s?.ClearRecordTriggerBuff();
+                for ([o, a] of Object.entries(i.k11 ?? [])) s?.UpdateRecordTriggerBuff(Number(o), Number(a));
+                s?.ClearOwnedBuffIdList(), s?.OwnedBuffIdList.push(...i.Z3c ?? [])
             }
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotUpdateDangoMonopolyNum), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotUpdateDangoMonopolyRound), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotUpdateDangoMonopolyTask)
         }
@@ -156,8 +166,8 @@ class ActivityDangoMonopolyData extends ActivityData_1.ActivityBaseData
     }
     IsDiceTaskReward()
     {
-        for (var [, e] of this.TaskIdMap)
-            if (e.TaskState === Protocol_1.Aki.Protocol.IPc.IDS) return !0;
+        for (var [, t] of this.TaskIdMap)
+            if (t.TaskState === Protocol_1.Aki.Protocol.IPc.MVS) return !0;
         return !1
     }
     IsDiceTaskNewTask()
@@ -182,19 +192,19 @@ class ActivityDangoMonopolyData extends ActivityData_1.ActivityBaseData
     }
     IsRoundReward()
     {
-        return this.BoardList.some(e => e.IsCanReceiveReward())
+        return this.BoardList.some(t => t.IsCanReceiveReward())
     }
     IsAllGetRoundReward()
     {
-        return this.BoardList.every(e => e.IsRewarded)
+        return this.BoardList.every(t => t.IsRewarded)
     }
     IsExistGridReward()
     {
         return this.RewardedGridId < this.GetCurrentGridId()
     }
-    UpdateRewardGridId(e)
+    UpdateRewardGridId(t)
     {
-        this.RewardedGridId = e
+        this.RewardedGridId = t
     }
     GetDiceNum()
     {
@@ -206,27 +216,28 @@ class ActivityDangoMonopolyData extends ActivityData_1.ActivityBaseData
     }
     GetDangoMonopolyBoardList()
     {
-        var e = this.GetDangoMonopolyInfo()?.BoardGroupId;
-        return e ? ConfigManager_1.ConfigManager.ActivityDangoMonopolyConfig.GetBoardList(e) : []
+        var t = this.GetDangoMonopolyInfo()?.BoardGroupId;
+        return t ? ConfigManager_1.ConfigManager.ActivityDangoMonopolyConfig.GetBoardList(t) : []
     }
-    UpdateCurrentBoard(e)
+    UpdateCurrentBoard(t)
     {
-        this.CurrentBoardData = this.BoardMap.get(e)
+        this.CurrentBoardData = this.BoardMap.get(t)
     }
-    UpdateCurrentGrid(e)
+    UpdateCurrentGrid(t)
     {
-        this.CurrentGridData = this.CurrentBoardData?.GridMap.get(e);
-        this.UpdateRunningGrid(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 70, "更新当前格子", ["id", e], ["position";
+        this.CurrentGridData = this.CurrentBoardData?.GridMap.get(t);
+        this.UpdateRunningGrid(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 70, "更新当前格子", ["id", t], ["position";
 this.CurrentGridData?.GetPosition()])
     }
-    UpdateRunningGrid(e)
+    UpdateRunningGrid(t)
     {
-        this.RunningGridData = this.CurrentBoardData?.GridMap.get(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 70, "更新进行中格子", ["id", e], ["position";
-this.RunningGridData?.GetPosition()])
+        this.RunningGridData = this.CurrentBoardData?.GridMap.get(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 70, "更新进行中格子", ["id", t], ["position";
+this.RunningGridData?.GetPosition()]);
+        this.RunningGridData?.LogInfo()
     }
-    UpdateTargetGrid(e)
+    UpdateTargetGrid(t)
     {
-        this.TargetGridData = this.CurrentBoardData?.GridMap.get(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 70, "更新目标格子", ["id", e], ["position";
+        this.TargetGridData = this.CurrentBoardData?.GridMap.get(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 70, "更新目标格子", ["id", t], ["position";
 this.TargetGridData?.GetPosition()])
     }
     async MoveDangoEnd()
@@ -241,7 +252,7 @@ this.TargetGridData?.GetPosition()])
     }
     GetFinishedRoundNum()
     {
-        return this.BoardList.filter(e => e.IsFinish()).length
+        return this.BoardList.filter(t => t.IsFinish()).length
     }
     IsFinishAllRound()
     {
@@ -267,130 +278,130 @@ this.TargetGridData?.GetPosition()])
     {
         return ActivityManager_1.ActivityManager.GetActivityController(this.Type)
     }
-    AllUpdateTask(e)
+    AllUpdateTask(t)
     {
-        this.TaskIdMap.forEach(e =>
+        this.TaskIdMap.forEach(t =>
         {
-            e.Recycle()
+            t.Recycle()
         });
         this.TaskIdMap.clear();
-        this.TaskTypeMap.clear(), e.forEach(e =>
+        this.TaskTypeMap.clear(), t.forEach(t =>
         {
-            this.CreateTaskData(e.gps)?.ProtoUpdateData(e)
+            this.CreateTaskData(t.gps)?.ProtoUpdateData(t)
         });
         this.SortTaskList(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DangoMonopolyTaskUpdate, 0)
     }
-    CreateTaskData(e)
+    CreateTaskData(t)
     {
-        return this.TaskIdMap.has(e) ? this.TaskIdMap.get(e) : (e = ConfigManager_1.ConfigManager.ActivityDangoMonopolyConfig?.GetTask(e)) ? (e = DangoMonopolyTaskData_1.DangoMonopolyTaskData.Create(e); this.TaskTypeMap.has(e.TaskType) ? this.TaskTypeMap.get(e.TaskType).push(e) : this.TaskTypeMap.set(e.TaskType, [e]); this.TaskIdMap.set(e.Id, e), e) : void 0
+        return this.TaskIdMap.has(t) ? this.TaskIdMap.get(t) : (t = ConfigManager_1.ConfigManager.ActivityDangoMonopolyConfig?.GetTask(t)) ? (t = DangoMonopolyTaskData_1.DangoMonopolyTaskData.Create(t); this.TaskTypeMap.has(t.TaskType) ? this.TaskTypeMap.get(t.TaskType).push(t) : this.TaskTypeMap.set(t.TaskType, [t]); this.TaskIdMap.set(t.Id, t), t) : void 0
     }
     SortTaskList()
     {
-        this.TaskTypeMap.forEach(e =>
+        this.TaskTypeMap.forEach(t =>
         {
-            e.sort((e, t) => e.GetSortResult(t))
+            t.sort((t, e) => t.GetSortResult(e))
         })
     }
-    UpdateTask(e)
+    UpdateTask(t)
     {
-        e.forEach(e =>
+        t.forEach(t =>
         {
-            this.TaskIdMap.get(e.gps)?.ProtoUpdateData(e)
+            this.TaskIdMap.get(t.gps)?.ProtoUpdateData(t)
         });
         this.SortTaskList()
     }
-    UpdateTaskEndTime(e)
+    UpdateTaskEndTime(t)
     {
-        for (var [t, i] of Object.entries(e))
+        for (var [e, i] of Object.entries(t))
         {
-            t = this.TaskTypeMap.get(Number(t));
+            e = this.TaskTypeMap.get(Number(e));
             const o = MathUtils_1.MathUtils.LongToNumber(i);
-            t && t.forEach(e =>
+            e && e.forEach(t =>
             {
-                e.SetEndTime(o)
+                t.SetEndTime(o)
             })
         }
     }
-    UpdateBoardReward(e)
+    UpdateBoardReward(t)
     {
-        e.forEach(e =>
+        t.forEach(t =>
         {
-            this.BoardMap.get(e)?.SetRewarded(!0)
+            this.BoardMap.get(t)?.SetRewarded(!0)
         })
     }
-    ProtoDiceResponse(e)
+    ProtoDiceResponse(t)
     {
         this.IsCanApplySpeed = !0;
         this.ApplySpeed();
-        var t;
-        i = e.Mqc?.Eqc ?? 0, [o, a, r] = this.GetMoveStepByData(e.Mqc, e.Sqc);
+        var e;
+        i = t.Mqc?.Eqc ?? 0, [o, a, s] = this.GetMoveStepByData(t.Mqc, t.Sqc);
         a = this.CurrentBoardData?.InitStartMoveDango(a) ?? 0;
-        this.BuffIsWhenMoveFire(i) && this.CurrentGridData && (t = this.CurrentGridData.Index + r; t = this.CurrentBoardData?.GridList[t]) && t.UpdateMoveFinishBuffId(i);
+        this.BuffIsWhenMoveFire(i) && this.CurrentGridData && (e = this.CurrentGridData.Index + s; e = this.CurrentBoardData?.GridList[e]) && e.UpdateMoveFinishBuffId(i);
         this.CurrentBoardData?.AddRecordTriggerBuff(i);
         this.CurrentBoardData?.AddRollDiceTimes(), UiManager_1.UiManager.OpenView("DangoMonopolyRollDiceView",
         {
             BoardId: this.CurrentBoardData.Id,
-            DiceResult: r,
+            DiceResult: s,
             TriggerBuffId: i,
             TriggerBuffResult: o
-        }), a !== e.q11 && Log_1.Log.CheckError() && Log_1.Log.Error("DangoMonopoly", 70, "掷骰子结果不一致", ["client", a], ["server", e.q11], ["response", e])
+        }), a !== t.q11 && Log_1.Log.CheckError() && Log_1.Log.Error("DangoMonopoly", 70, "掷骰子结果不一致", ["client", a], ["server", t.q11], ["response", t])
     }
-    GetMoveStepByData(e; t = 0)
+    GetMoveStepByData(t; e = 0)
     {
-        var i = e?.Mqc;
-        if (!i?.length) return [0, t, t];
-        var e = e.Eqc;
-        o = ConfigManager_1.ConfigManager.ActivityDangoMonopolyConfig?.GetProperty(e);
-        if (!o) return [0, t, t];
+        var i = t?.Mqc;
+        if (!i?.length) return [0, e, e];
+        var t = t.Eqc;
+        o = ConfigManager_1.ConfigManager.ActivityDangoMonopolyConfig?.GetProperty(t);
+        if (!o) return [0, e, e];
         var o = o.PropertyInfo[0];
         a = i[0] ?? 0;
-        switch (Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 70, "投掷结果特性", ["Id", e], ["Type", o]), o)
+        switch (Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 70, "投掷结果特性", ["Id", t], ["Type", o]), o)
         {
             case 4:
-                return [a, a, t];
+                return [a, a, e];
             case 6:
-                return [t * Math.max(0, a - 1), t * a, t];
+                return [e * Math.max(0, a - 1), e * a, e];
             case 5:
             case 7:
                 return [0, a, a];
             default:
-                return [a, t + a, t]
+                return [a, e + a, e]
         }
     }
-    ProtoTaskUpdateNotify(e)
+    ProtoTaskUpdateNotify(t)
     {
-        this.UpdateTask(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotUpdateDangoMonopolyTask);
+        this.UpdateTask(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotUpdateDangoMonopolyTask);
         this.UU_().RefreshActivityRedDot(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DangoMonopolyTaskUpdate, 0)
     }
-    ProtoTaskAddNotify(e)
+    ProtoTaskAddNotify(t)
     {
-        e.forEach(e =>
+        t.forEach(t =>
         {
-            this.CreateTaskData(e.gps)?.ProtoUpdateData(e)
+            this.CreateTaskData(t.gps)?.ProtoUpdateData(t)
         });
         this.SortTaskList(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotUpdateDangoMonopolyTask);
         this.UU_().RefreshActivityRedDot(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DangoMonopolyTaskUpdate, 1)
     }
-    ProtoTaskRemoveNotify(e)
+    ProtoTaskRemoveNotify(t)
     {
-        e.forEach(t =>
+        t.forEach(e =>
         {
-            var e, i;
-            o = this.TaskIdMap.get(t);
-            o && (this.TaskIdMap.delete(t); this.TaskLookedSet.delete(t), void 0 === (i = (e = this.TaskTypeMap.get(o.TaskType))?.findIndex(e => e.Id === t)) || -1 === i || (e.splice(i, 1), e.length) || this.TaskTypeMap.delete(o.TaskType))
+            var t, i;
+            o = this.TaskIdMap.get(e);
+            o && (this.TaskIdMap.delete(e); this.TaskLookedSet.delete(e), void 0 === (i = (t = this.TaskTypeMap.get(o.TaskType))?.findIndex(t => t.Id === e)) || -1 === i || (t.splice(i, 1), t.length) || this.TaskTypeMap.delete(o.TaskType))
         });
         this.SortTaskList(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotUpdateDangoMonopolyTask);
         this.UU_().RefreshActivityRedDot(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DangoMonopolyTaskUpdate, 2)
     }
-    ProtoSceneGridInfoNotify(e)
+    ProtoSceneGridInfoNotify(t)
     {
         this.GridToEntityIdMap.clear();
-        this.MainRoleDangoEntityId = MathUtils_1.MathUtils.LongToNumber(e.y6c);
-        var t, i;
-        e = e.wBc;
-        for ([t, i] of Object.entries(e))
+        this.MainRoleDangoEntityId = MathUtils_1.MathUtils.LongToNumber(t.y6c);
+        var e, i;
+        t = t.wBc;
+        for ([e, i] of Object.entries(t))
         {
-            var o = Number(t);
+            var o = Number(e);
             a = MathUtils_1.MathUtils.LongToNumber(i);
             this.GridToEntityIdMap.set(o, a)
         }
@@ -400,19 +411,19 @@ this.TargetGridData?.GetPosition()])
     {
         this.IsBoardEntityInit = !1, await this.BoardInitPromise?.Promise;
         this.BoardInitPromise = new CustomPromise_1.CustomPromise;
-        const e = new CustomPromise_1.CustomPromise;
-        var t = ConfigManager_1.ConfigManager.ActivityDangoMonopolyConfig.GetBattleConfigPath();
-        t = (ControllerHolder_1.ControllerHolder.DangoGlobalController.InitGlobalConfig(t, () =>
+        const t = new CustomPromise_1.CustomPromise;
+        var e = ConfigManager_1.ConfigManager.ActivityDangoMonopolyConfig.GetBattleConfigPath();
+        e = (ControllerHolder_1.ControllerHolder.DangoGlobalController.InitGlobalConfig(e, () =>
         {
-            e.SetResult()
-        }), await e.Promise; this.GetBoardDangoChessList());
+            t.SetResult()
+        }), await t.Promise; this.GetBoardDangoChessList());
         const i = [];
-        this.ChessPointParamsMap.clear(), ConfigManager_1.ConfigManager.ActivityDangoMonopolyConfig.GetGridPoint(this.Id).forEach(e =>
+        this.ChessPointParamsMap.clear(), ConfigManager_1.ConfigManager.ActivityDangoMonopolyConfig.GetGridPoint(this.Id).forEach(t =>
         {
-            var t = this.GetChessBoardPointParams(e);
-            i.push(t);
-            this.ChessPointParamsMap.set(e.Id, t)
-        }), await ControllerHolder_1.ControllerHolder.ChessController.InitChessGameAsync(i, t; this.CurrentBoardData.GetEndGridId()), await NormalLoadingViewGlobalData_1.NormalLoadingViewGlobalData.FinishPromise?.Promise, await this.InitBoardGridUiInfoMap();
+            var e = this.GetChessBoardPointParams(t);
+            i.push(e);
+            this.ChessPointParamsMap.set(t.Id, e)
+        }), await ControllerHolder_1.ControllerHolder.ChessController.InitChessGameAsync(i, e; this.CurrentBoardData.GetEndGridId()), await NormalLoadingViewGlobalData_1.NormalLoadingViewGlobalData.FinishPromise?.Promise, await this.InitBoardGridUiInfoMap();
         this.BoardInitPromise?.SetResult();
         this.BoardInitPromise = void 0;
         this.IsBoardEntityInit = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DangoMonopolyEnterNextRound)
@@ -424,123 +435,123 @@ this.TargetGridData?.GetPosition()])
     }
     GetBoardDangoChessList()
     {
-        const t = [];
-        (this.CurrentBoardData?.GridList.filter(e => e.IsExistDango()))?.reverse()?.forEach(e =>
+        const e = [];
+        (this.CurrentBoardData?.GridList.filter(t => t.IsExistDango()))?.reverse()?.forEach(t =>
         {
-            e = {
-                Id: e.Id,
-                CreatureDataId: this.GridToEntityIdMap.get(e.Id) ?? 0,
-                InitPointId: e.GetDangoRunningGridId()
+            t = {
+                Id: t.Id,
+                CreatureDataId: this.GridToEntityIdMap.get(t.Id) ?? 0,
+                InitPointId: t.GetDangoRunningGridId()
             };
-            t.push(e)
+            e.push(t)
         });
-        var e = this.GetDangoId();
+        var t = this.GetDangoId();
         i = this.MainRoleDangoEntityId;
-        return t.push(
+        return e.push(
         {
-            Id: e,
+            Id: t,
             CreatureDataId: i,
             InitPointId: this.GetRunningGridId()
-        }), t
+        }), e
     }
-    GetChessBoardPointParams(e)
+    GetChessBoardPointParams(t)
     {
-        var t = ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(e.EntityId)?.Transform;
-        i = t?.Pos.X ?? 0;
-        o = t?.Pos.Y ?? 0;
-        a = t?.Pos.Z ?? 0;
-        r = t?.Rot?.Y ?? 0;
-        s = t?.Rot?.Z ?? 0;
-        t = t?.Rot?.X ?? 0;
+        var e = ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(t.EntityId)?.Transform;
+        i = e?.Pos.X ?? 0;
+        o = e?.Pos.Y ?? 0;
+        a = e?.Pos.Z ?? 0;
+        s = e?.Rot?.Y ?? 0;
+        r = e?.Rot?.Z ?? 0;
+        e = e?.Rot?.X ?? 0;
         return {
-            Id: e.Id,
+            Id: t.Id,
             Location: Vector_1.Vector.Create(i, o, a),
-            Rotation: Rotator_1.Rotator.Create(r, s, t),
-            SortIndex: e.SortId
+            Rotation: Rotator_1.Rotator.Create(s, r, e),
+            SortIndex: t.SortId
         }
     }
     async InitBoardGridUiInfoMap()
     {
         await this.BoardGridUiInfoPromise;
         this.ClearBoardGridUiInfoMap();
-        var e = this.CurrentBoardData?.GridList;
-        if (e)
+        var t = this.CurrentBoardData?.GridList;
+        if (t)
         {
-            e = e.filter(e => e.IsExistItem());
+            t = t.filter(t => t.IsExistItem());
             const i = [];
-            e.forEach(e =>
+            t.forEach(t =>
             {
-                var t = new DangoMonopolyGridInfoPanel_1.DangoMonopolyGridInfoPanel;
-                i.push(t.Init(e, this));
-                this.BoardGridUiInfoMap.set(e.Id, t)
+                var e = new DangoMonopolyGridInfoPanel_1.DangoMonopolyGridInfoPanel;
+                i.push(e.Init(t, this));
+                this.BoardGridUiInfoMap.set(t.Id, e)
             });
-            this.BoardGridUiInfoPromise = Promise.all(i), (await this.BoardGridUiInfoPromise).forEach(e =>
+            this.BoardGridUiInfoPromise = Promise.all(i), (await this.BoardGridUiInfoPromise).forEach(t =>
             {
-                e.UpdateHeight()
+                t.UpdateHeight()
             });
             this.BoardGridUiInfoPromise = void 0
         }
     }
-    async UpdateBoardGridUiInfoShow(t)
+    async UpdateBoardGridUiInfoShow(e)
     {
         await this.BoardGridUiInfoPromise;
-        this.BoardGridUiInfoMap.forEach(e =>
+        this.BoardGridUiInfoMap.forEach(t =>
         {
-            e.SetActive(t)
+            t.SetActive(e)
         })
     }
-    GetGridEntityInfoAddHeight(e, t)
+    GetGridEntityInfoAddHeight(t, e)
     {
-        return this.GetRunningGridId() === e && 0 < (e = this.GetMainRoleDangoHeight()) ? e : this.Fa1 + t
+        return this.GetRunningGridId() === t && 0 < (t = this.GetMainRoleDangoHeight()) ? t : this.Fa1 + e
     }
     GetMainRoleDangoHeight()
     {
-        var e;
-        t = this.MainRoleDangoEntityId;
-        t = ModelManager_1.ModelManager.CreatureModel.GetEntity(t);
-        return t?.Valid && t.IsInit && t.Entity ? (e = (t = t.Entity.GetComponent(1)?.SkeletalMesh?.Bounds)?.BoxExtent.Z ?? 0, (t?.Origin.Z ?? 0) + 2 * e) : 0
+        var t;
+        e = this.MainRoleDangoEntityId;
+        e = ModelManager_1.ModelManager.CreatureModel.GetEntity(e);
+        return e?.Valid && e.IsInit && e.Entity ? (t = (e = e.Entity.GetComponent(1)?.SkeletalMesh?.Bounds)?.BoxExtent.Z ?? 0, (e?.Origin.Z ?? 0) + 2 * t) : 0
     }
     ClearBoardGridUiInfoMap()
     {
-        this.BoardGridUiInfoMap.forEach(e =>
+        this.BoardGridUiInfoMap.forEach(t =>
         {
-            e.Destroy()
+            t.Destroy()
         });
         this.BoardGridUiInfoMap.clear()
     }
-    LookAtDango(e; t = 0)
+    LookAtDango(t; e = 0)
     {
         var i;
         o = ModelManager_1.ModelManager.DangoGlobalModel.Config;
-        o && 5 === ModelManager_1.ModelManager.CameraModel.MainModel.CameraMode && (e = e ?? this.GetMoveDangoId(); e = this.GridToEntityIdMap.get(e) ?? this.MainRoleDangoEntityId, (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(e))?.Valid) && e.IsInit && e.Entity && (e = e.Entity.GetComponent(2)?.ActorLocationProxy) && (i = ControllerHolder_1.ControllerHolder.CameraController.MainModel.FreeCamera.DisplayComponent.CameraActor)?.IsValid() && (Vector_1.Vector.Create().FromUeVector(i.D_K2_GetActorLocation()); i = o.BeforeMoveCameraArmLength, ControllerHolder_1.ControllerHolder.CameraController.MainModel.FreeCamera.LogicComponent.ApplyCameraBlend(e, void 0, i, t, o.BeforeMoveCameraCurve, o.BeforeMoveCameraFov, void 0))
+        o && 5 === ModelManager_1.ModelManager.CameraModel.MainModel.CameraMode && (t = t ?? this.GetMoveDangoId(); t = this.GridToEntityIdMap.get(t) ?? this.MainRoleDangoEntityId, (t = ModelManager_1.ModelManager.CreatureModel.GetEntity(t))?.Valid) && t.IsInit && t.Entity && (t = t.Entity.GetComponent(2)?.ActorLocationProxy) && (i = ControllerHolder_1.ControllerHolder.CameraController.MainModel.FreeCamera.DisplayComponent.CameraActor)?.IsValid() && (Vector_1.Vector.Create().FromUeVector(i.D_K2_GetActorLocation()); i = o.BeforeMoveCameraArmLength, ControllerHolder_1.ControllerHolder.CameraController.MainModel.FreeCamera.LogicComponent.ApplyCameraBlend(t, void 0, i, e, o.BeforeMoveCameraCurve, o.BeforeMoveCameraFov, void 0))
     }
-    SetIsDangoMoveProcess(e)
+    SetIsDangoMoveProcess(t)
     {
-        this.IsDangoMoveProcess = e
+        this.IsDangoMoveProcess = t
     }
     RequestUseDice()
     {
         return !!this.IsCanUseDice() && (this.SetIsDangoMoveProcess(!0), ConfigManager_1.ConfigManager.ActivityDangoMonopolyConfig?.SetPushHintState(!0); this.UU_().RequestDice(), !0)
     }
-    RequestReceiveTask(e; t = !1)
+    RequestReceiveTask(t; e = !1)
     {
-        var i = this.TaskIdMap.get(e);
+        var i = this.TaskIdMap.get(t);
         if (i?.IsCanReceive())
         {
             const o = [];
-            t ? this.TaskTypeMap.get(i.TaskType)?.filter(e => e.IsCanReceive()).forEach(e => o.push(e.Id)) : o.push(e);
+            e ? this.TaskTypeMap.get(i.TaskType)?.filter(t => t.IsCanReceive()).forEach(t => o.push(t.Id)) : o.push(t);
             this.UU_().RequestReceiveTaskReward(o)
         }
     }
-    RequestReceiveBoard(e; t = !1)
+    RequestReceiveBoard(t; e = !1)
     {
         const i = [];
-        t ? this.BoardList.filter(e => e.IsCanReceiveReward()).forEach(e => i.push(e.Id)) : i.push(e);
+        e ? this.BoardList.filter(t => t.IsCanReceiveReward()).forEach(t => i.push(t.Id)) : i.push(t);
         this.UU_().RequestReceiveBoardReward(i)
     }
-    ProtoReceiveBoardRewardResponse(e)
+    ProtoReceiveBoardRewardResponse(t)
     {
-        this.UpdateBoardReward(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DangoMonopolyBoardRewardUpdate)
+        this.UpdateBoardReward(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DangoMonopolyBoardRewardUpdate)
     }
     async RequestReceiveGrid()
     {
@@ -552,10 +563,10 @@ this.TargetGridData?.GetPosition()])
     }
     RequestEnterDangoMonopoly()
     {
-        var e = Protocol_1.Aki.Protocol.nBc.create();
-        e = (e.w6n = this.Id; ModelManager_1.ModelManager.InstanceDungeonModel.InstanceEnterContentText.nBc = e; this.DangoMonopolyInstanceId);
-        t = ModelManager_1.ModelManager.RoleModel.GetRoleSystemRoleList().slice(0, 3);
-        ControllerHolder_1.ControllerHolder.InstanceDungeonController.PrewarTeamFightRequest(e, t, 0, 0)
+        var t = Protocol_1.Aki.Protocol.nBc.create();
+        t = (t.w6n = this.Id; ModelManager_1.ModelManager.InstanceDungeonModel.InstanceEnterContentText.nBc = t; this.DangoMonopolyInstanceId);
+        e = ModelManager_1.ModelManager.RoleModel.GetRoleSystemRoleList().slice(0, 3);
+        ControllerHolder_1.ControllerHolder.InstanceDungeonController.PrewarTeamFightRequest(t, e, 0, 0)
     }
     async CheckEnterNextRound()
     {
@@ -565,12 +576,12 @@ this.TargetGridData?.GetPosition()])
     {
         ModelManager_1.ModelManager.ChessModel.ClearAll(), await this.UU_().RequestEnterNextBoard()
     }
-    ProtoEnterNextBoardResponse(e)
+    ProtoEnterNextBoardResponse(t)
     {
-        this.UpdateCurrentBoard(e.cS_);
-        this.CurrentBoardData?.UpdateUnlockTime(e.O11);
-        e = this.CurrentBoardData?.GetStartGridId() ?? 0;
-        this.UpdateCurrentGrid(e);
+        this.UpdateCurrentBoard(t.cS_);
+        this.CurrentBoardData?.UpdateUnlockTime(t.O11);
+        t = this.CurrentBoardData?.GetStartGridId() ?? 0;
+        this.UpdateCurrentGrid(t);
         this.UpdateRewardGridId(0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotUpdateDangoMonopolyNum), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotUpdateDangoMonopolyRound), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotUpdateDangoMonopolyTask)
     }
     OpenViewDiceTask()
@@ -584,31 +595,31 @@ this.TargetGridData?.GetPosition()])
     {
         UiManager_1.UiManager.OpenView("DangoMonopolyMainView")
     }
-    OpenViewDangoMonopolyTransition(e)
+    OpenViewDangoMonopolyTransition(t)
     {
         UiManager_1.UiManager.OpenView("DangoMonopolyTransitionView",
         {
-            TransitionCallback: e
+            TransitionCallback: t
         })
     }
-    OpenViewDangoTips(e; t = 0)
+    OpenViewDangoTips(t; e = 0)
     {
-        var i = ConfigManager_1.ConfigManager.ActivityDangoMonopolyConfig?.GetProperty(e);
-        o = i?.Title ?? e.toString();
+        var i = ConfigManager_1.ConfigManager.ActivityDangoMonopolyConfig?.GetProperty(t);
+        o = i?.Title ?? t.toString();
         o = ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(o, o);
         a = DangoMonopolyDefine_1.dangoMonopolyTextKey.DangoMonopolyBuffTips;
         a = ConfigManager_1.ConfigManager.TextConfig.GetMultiText(a, o);
-        o = (this.BoardMap.get(t) ?? this.CurrentBoardData)?.GetDangoIdByBuffId(e) ?? 0;
+        o = (this.BoardMap.get(e) ?? this.CurrentBoardData)?.GetDangoIdByBuffId(t) ?? 0;
         o = DangoManager_1.DangoManager.GetDangoData(o)?.IconAttack;
         this.CheckOpenDangoTips(
         {
             Text: a,
             Icon: o
-        }), Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 70, "添加展示特性", ["Id", e], ["Type", i?.PropertyInfo[0]], ["BoardId", t])
+        }), Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 70, "添加展示特性", ["Id", t], ["Type", i?.PropertyInfo[0]], ["BoardId", e])
     }
-    async CheckOpenDangoTips(e)
+    async CheckOpenDangoTips(t)
     {
-        this.DangoTipsList.push(e), await this.DangoTipsPromise?.Promise, UiManager_1.UiManager.IsViewOpen("DangoMonopolyTipsView") || (this.DangoTipsPromise = new CustomPromise_1.CustomPromise, UiManager_1.UiManager.OpenView("DangoMonopolyTipsView",
+        this.DangoTipsList.push(t), await this.DangoTipsPromise?.Promise, UiManager_1.UiManager.IsViewOpen("DangoMonopolyTipsView") || (this.DangoTipsPromise = new CustomPromise_1.CustomPromise, UiManager_1.UiManager.OpenView("DangoMonopolyTipsView",
         {
             TipsTextList: this.DangoTipsList,
             ShowTime: DangoMonopolyDefine_1.DANGO_MONOPOLY_TIPS_SHOW_TIME
@@ -617,9 +628,9 @@ this.TargetGridData?.GetPosition()])
             this.DangoTipsPromise?.SetResult()
         }), await this.DangoTipsPromise?.Promise; this.DangoTipsPromise = void 0)
     }
-    yVc(e)
+    yVc(t)
     {
-        switch (e)
+        switch (t)
         {
             case 0:
                 return ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(DangoMonopolyDefine_1.dangoMonopolyTextKey.DailyTask, DangoMonopolyDefine_1.dangoMonopolyTextKey.DailyTask);
@@ -631,20 +642,20 @@ this.TargetGridData?.GetPosition()])
     }
     vVc()
     {
-        var e, t;
+        var t, e;
         i = [];
-        for ([e, t] of this.TaskTypeMap) i.push(
+        for ([t, e] of this.TaskTypeMap) i.push(
         {
-            TaskType: e,
-            TaskList: t,
-            TaskTypeName: this.yVc(e),
-            EndTime: t[0]?.EndTime ?? 0
+            TaskType: t,
+            TaskList: e,
+            TaskTypeName: this.yVc(t),
+            EndTime: e[0]?.EndTime ?? 0
         });
         return i
     }
-    ln1(e)
+    ln1(t)
     {
-        UE.GameplayStatics.SetGlobalTimeDilation(GlobalData_1.GlobalData.World, e ?? this.Speed)
+        UE.GameplayStatics.SetGlobalTimeDilation(GlobalData_1.GlobalData.World, t ?? this.Speed)
     }
     ResetSpeed()
     {
@@ -654,19 +665,19 @@ this.TargetGridData?.GetPosition()])
     {
         return !!this.IsCanApplySpeed && (this.ln1(), !0)
     }
-    SetActivitySpeed(e)
+    SetActivitySpeed(t)
     {
-        e = e ? this.SVc(e) : this.MVc();
-        this.Speed = e;
+        t = t ? this.SVc(t) : this.MVc();
+        this.Speed = t;
         this.ApplySpeed()
     }
-    SaveSpeedToLocal(e)
+    SaveSpeedToLocal(t)
     {
-        LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.DangoMonopolySpeed, e ?? this.Speed)
+        LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.DangoMonopolySpeed, t ?? this.Speed)
     }
-    SaveLastEnterBoardIdToLocal(e)
+    SaveLastEnterBoardIdToLocal(t)
     {
-        LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.DangoMonopolyLastEnterBoard, e ?? this.LastEnterBoardId)
+        LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.DangoMonopolyLastEnterBoard, t ?? this.LastEnterBoardId)
     }
     ReadLocalSpeed()
     {
@@ -693,33 +704,33 @@ this.TargetGridData?.GetPosition()])
     {
         this.TaskLookedSet = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.DangoMonopolyNewTask) ?? new Set
     }
-    AddNewTaskIdList(e)
+    AddNewTaskIdList(t)
     {
-        e = e.filter(e => !this.TaskLookedSet.has(e));
-        if (e.length <= 0) return !1;
-        for (const t of e) this.TaskLookedSet.add(t);
+        t = t.filter(t => !this.TaskLookedSet.has(t));
+        if (t.length <= 0) return !1;
+        for (const e of t) this.TaskLookedSet.add(e);
         return this.SaveNewTaskToLocal(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotUpdateDangoMonopolyTask);
         this.UU_().RefreshActivityRedDot(), !0
     }
-    SVc(t)
+    SVc(e)
     {
-        return this.DangoMonopolyRangeSpeed.find(e => e === t) ?? 1
+        return this.DangoMonopolyRangeSpeed.find(t => t === e) ?? 1
     }
     MVc()
     {
-        var e = this.DangoMonopolyRangeSpeed.findIndex(e => e === this.Speed);
-        return -1 === e ? 1 : e + 1 >= this.DangoMonopolyRangeSpeed.length ? this.DangoMonopolyRangeSpeed[0] : this.DangoMonopolyRangeSpeed[e + 1]
+        var t = this.DangoMonopolyRangeSpeed.findIndex(t => t === this.Speed);
+        return -1 === t ? 1 : t + 1 >= this.DangoMonopolyRangeSpeed.length ? this.DangoMonopolyRangeSpeed[0] : this.DangoMonopolyRangeSpeed[t + 1]
     }
     GetSumGridProgress()
     {
-        const t = {
+        const e = {
             Finish: 0,
             Total: 0
         };
-        return this.BoardList.forEach(e =>
+        return this.BoardList.forEach(t =>
         {
-            t.Finish += e.GetFinishGridNum(), t.Total += e.GridList.length
-        }), t.Finish / t.Total
+            e.Finish += t.GetFinishGridNum(), e.Total += t.GridList.length
+        }), e.Finish / e.Total
     }
     GetSpeedStr()
     {
@@ -733,21 +744,21 @@ this.TargetGridData?.GetPosition()])
     {
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DangoMonopolyStartShowProcess), ControllerHolder_1.ControllerHolder.CameraController.MainModel.FreeCamera?.LogicComponent?.ResetToInit(), await this.ShowRoundWelcome(), AudioSystem_1.AudioSystem.PostEvent("play_ui_fx_spl_rsnt_weapon_cam_in"), await this.MoveCameraToMainDango(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DangoMonopolyEndShowProcess)
     }
-    IsShowRoundWelcome(e = !0)
+    IsShowRoundWelcome(t = !0)
     {
-        return !(1 < this.GetCurrentGridPosition() || this.LastEnterBoardId === this.CurrentBoardData.Id || (e && (this.LastEnterBoardId = this.CurrentBoardData.Id), 0))
+        return !(1 < this.GetCurrentGridPosition() || this.LastEnterBoardId === this.CurrentBoardData.Id || (t && (this.LastEnterBoardId = this.CurrentBoardData.Id), 0))
     }
     async ShowRoundWelcome()
     {
         await this.DangoWelcomePromise?.Promise;
-        var e = this.CurrentBoardData.Id;
-        t = DangoMonopolyDefine_1.dangoMonopolyTextKey.DangoMonopolyRoundSum;
+        var t = this.CurrentBoardData.Id;
+        e = DangoMonopolyDefine_1.dangoMonopolyTextKey.DangoMonopolyRoundSum;
         i = this.GetCurrentBoardPosition();
-        t = ConfigManager_1.ConfigManager.TextConfig.GetMultiText(t, i.toString());
+        e = ConfigManager_1.ConfigManager.TextConfig.GetMultiText(e, i.toString());
         this.DangoWelcomePromise = new CustomPromise_1.CustomPromise, UiManager_1.UiManager.OpenView("DangoMonopolyRoundShowView",
         {
-            BoardId: e,
-            TipsText: t,
+            BoardId: t,
+            TipsText: e,
             ShowTime: 5e3,
             Promise: this.DangoWelcomePromise
         }), await this.DangoWelcomePromise?.Promise
@@ -755,33 +766,33 @@ this.TargetGridData?.GetPosition()])
     async MoveCameraToMainDango()
     {
         await this.MoveCameraPromise?.Promise;
-        var e = this.GetMoveDangoId();
-        e = this.GridToEntityIdMap.get(e) ?? this.MainRoleDangoEntityId;
-        e = ModelManager_1.ModelManager.CreatureModel?.GetEntity(e)?.Entity?.GetComponent(1)?.ActorLocationProxy;
-        e && (UiLayer_1.UiLayer.SetShowNormalMaskLayer(!0); this.MoveCameraPromise = new CustomPromise_1.CustomPromise, ControllerHolder_1.ControllerHolder.DangoGlobalController.ApplyDangoBeforeMoveCamera(e, () =>
+        var t = this.GetMoveDangoId();
+        t = this.GridToEntityIdMap.get(t) ?? this.MainRoleDangoEntityId;
+        t = ModelManager_1.ModelManager.CreatureModel?.GetEntity(t)?.Entity?.GetComponent(1)?.ActorLocationProxy;
+        t && (UiLayer_1.UiLayer.SetShowNormalMaskLayer(!0); this.MoveCameraPromise = new CustomPromise_1.CustomPromise, ControllerHolder_1.ControllerHolder.DangoGlobalController.ApplyDangoBeforeMoveCamera(t, () =>
         {
             this.MoveCameraPromise?.SetResult()
         }), await this.MoveCameraPromise?.Promise; this.MoveCameraPromise = void 0, UiLayer_1.UiLayer.SetShowNormalMaskLayer(!1))
     }
     async MoveCameraToOverview()
     {
-        var e;
-        t = ModelManager_1.ModelManager.DangoGlobalModel.Config;
-        t && (await this.MoveCameraPromise?.Promise; this.MoveCameraPromise = new CustomPromise_1.CustomPromise; e = t.BeforeMoveCameraBlendTimeFar; t = t.BeforeMoveCameraCurve, UiLayer_1.UiLayer.SetShowNormalMaskLayer(!0), ControllerHolder_1.ControllerHolder.CameraController.MainModel.FreeCamera?.LogicComponent?.ResetToInit(e, t, () =>
+        var t;
+        e = ModelManager_1.ModelManager.DangoGlobalModel.Config;
+        e && (await this.MoveCameraPromise?.Promise; this.MoveCameraPromise = new CustomPromise_1.CustomPromise; t = e.BeforeMoveCameraBlendTimeFar; e = e.BeforeMoveCameraCurve, UiLayer_1.UiLayer.SetShowNormalMaskLayer(!0), ControllerHolder_1.ControllerHolder.CameraController.MainModel.FreeCamera?.LogicComponent?.ResetToInit(t, e, () =>
         {
             this.MoveCameraPromise?.SetResult()
         }), await this.MoveCameraPromise.Promise; this.MoveCameraPromise = void 0, UiLayer_1.UiLayer.SetShowNormalMaskLayer(!1))
     }
-    GetBuffShowType(e)
+    GetBuffShowType(t)
     {
-        if (e <= 0) return 0;
-        var t = ConfigManager_1.ConfigManager.ActivityDangoMonopolyConfig?.GetProperty(e);
-        e = t?.PropertyInfo[0];
-        if (!e) return 0;
-        switch (e)
+        if (t <= 0) return 0;
+        var e = ConfigManager_1.ConfigManager.ActivityDangoMonopolyConfig?.GetProperty(t);
+        t = e?.PropertyInfo[0];
+        if (!t) return 0;
+        switch (t)
         {
             case 3:
-                return t?.PropertyInfo[4] ?? 1;
+                return e?.PropertyInfo[4] ?? 1;
             case 7:
             case 5:
                 return 0;
@@ -790,55 +801,55 @@ this.TargetGridData?.GetPosition()])
         }
         return 1
     }
-    BuffIsWhenMoveFire(e)
+    BuffIsWhenMoveFire(t)
     {
-        return 2 === this.GetBuffShowType(e)
+        return 2 === this.GetBuffShowType(t)
     }
-    BuffIsAfterRollDiceFire(e)
+    BuffIsAfterRollDiceFire(t)
     {
-        return 1 === this.GetBuffShowType(e)
+        return 1 === this.GetBuffShowType(t)
     }
-    BuffIsImplicit(e)
+    BuffIsImplicit(t)
     {
-        return 0 === this.GetBuffShowType(e)
+        return 0 === this.GetBuffShowType(t)
     }
-    GetItemShowList(e)
+    GetItemShowList(t)
     {
-        var t = [];
+        var e = [];
         const i = new Map;
         o = new Map;
-        return e.forEach(e =>
+        return t.forEach(t =>
         {
-            e.IsDouble && (i.has(e.Id) ? i.get(e.Id).Count += e.Num : i.set(e.Id, new RewardItemData_1.RewardItemData(e.Id, e.Num, e.UniqueId, 2))), o.has(e.Id) ? o.get(e.Id).Count += e.Num : o.set(e.Id, new RewardItemData_1.RewardItemData(e.Id, e.Num, e.UniqueId))
-        }), t.push(...i.values(), ...o.values()), t.sort((e, t) =>
+            t.IsDouble && (i.has(t.Id) ? i.get(t.Id).Count += t.Num : i.set(t.Id, new RewardItemData_1.RewardItemData(t.Id, t.Num, t.UniqueId, 2))), o.has(t.Id) ? o.get(t.Id).Count += t.Num : o.set(t.Id, new RewardItemData_1.RewardItemData(t.Id, t.Num, t.UniqueId))
+        }), e.push(...i.values(), ...o.values()), e.sort((t, e) =>
         {
-            var i = e.GetDropItemType();
-            o = t.GetDropItemType();
-            return i !== o ? o - i : e.ConfigId - t.ConfigId
-        }), t
+            var i = t.GetDropItemType();
+            o = e.GetDropItemType();
+            return i !== o ? o - i : t.ConfigId - e.ConfigId
+        }), e
     }
-    ProtoRewardNotify(e)
+    ProtoRewardNotify(t)
     {
-        var t = e.x9n;
-        ControllerHolder_1.ControllerHolder.ItemRewardController.GetRewardViewReasonArray().includes(t) && (e = e.Jp1.map(e => (
+        var e = t.x9n;
+        ControllerHolder_1.ControllerHolder.ItemRewardController.GetRewardViewReasonArray().includes(e) && (t = t.Jp1.map(t => (
         {
-            Id: e.L8n,
-            Num: e.UVn,
-            IsDouble: 1 < e.zp1,
+            Id: t.L8n,
+            Num: t.UVn,
+            IsDouble: 1 < t.zp1,
             UniqueId: 0
-        })); e = this.GetItemShowList(e); t = ConfigManager_1.ConfigManager.ItemRewardConfig.GetRewardViewFromSourceConfig(t)?.RewardViewId ?? 0, ItemRewardController_1.ItemRewardController.OpenCommonRewardView(t, e))
+        })); t = this.GetItemShowList(t); e = ConfigManager_1.ConfigManager.ItemRewardConfig.GetRewardViewFromSourceConfig(e)?.RewardViewId ?? 0, ItemRewardController_1.ItemRewardController.OpenCommonRewardView(e, t))
     }
     IsInTheDungeon()
     {
-        var e = ModelManager_1.ModelManager.CreatureModel.GetInstanceId();
-        return 35 === ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e)?.InstSubType
+        var t = ModelManager_1.ModelManager.CreatureModel.GetInstanceId();
+        return 35 === ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(t)?.InstSubType
     }
     GetBoardRemainTimeStr()
     {
-        var e = DangoMonopolyDefine_1.dangoMonopolyTextKey.DangoMonopolyBoardLockTips;
-        t = this.GetBoardUnlockRemainTime();
-        t = TimeUtil_1.TimeUtil.GetRemainTimeDataFormat3(t);
-        return ConfigManager_1.ConfigManager.TextConfig.GetMultiText(e, t.CountDownText)
+        var t = DangoMonopolyDefine_1.dangoMonopolyTextKey.DangoMonopolyBoardLockTips;
+        e = this.GetBoardUnlockRemainTime();
+        e = TimeUtil_1.TimeUtil.GetRemainTimeDataFormat3(e);
+        return ConfigManager_1.ConfigManager.TextConfig.GetMultiText(t, e.CountDownText)
     }
     RecordKismetSetting()
     {
@@ -861,6 +872,37 @@ this.TargetGridData?.GetPosition()])
         this.IsCanApplySpeed = !1;
         this.IsDangoMoveProcess && (this.SetIsDangoMoveProcess(!1); this.UpdateCurrentGrid(this.TargetGridData?.Id ?? 0))
     }
+    LogInfo()
+    {
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 70, "团子大富翁Data信息", ["活动Id";
+this.Id], ["当前棋盘Id";
+this.CurrentBoardData?.Id], ["上次进入的棋盘Id";
+this.LastEnterBoardId], ["格子Id";
+this.RunningGridData?.Id], ["格子位置";
+this.RunningGridData?.GetPosition()], ["主角团子Id";
+this.Dango?.Id], ["主角团子实体id";
+this.MainRoleDangoEntityId], ["移动的团子Id";
+this.GetMoveDangoId()], ["副本Id";
+this.DangoMonopolyInstanceId], ["活动倍速";
+this.Speed], ["当前轮次";
+this.GetCurrentBoardPosition()], ["总轮次";
+this.GetTotalRoundNum()], ["完成轮次";
+this.GetFinishedRoundNum()], ["是否完成所有轮次";
+this.IsFinishAllRound()], ["棋盘是否锁定";
+this.IsRunningBoardLock()], ["棋盘剩余时间";
+this.GetBoardUnlockRemainTime()], ["是否可以加速";
+this.IsCanApplySpeed], ["是否可以投掷";
+this.IsCanUseDice()], ["骰子数量";
+this.GetDiceNum()], ["已领取的格子Id";
+this.RewardedGridId], ["是否可以领取格子奖励";
+this.IsExistGridReward()], ["是否可以领取轮次奖励";
+this.IsRoundReward()], ["轮次奖励是否都领取完毕";
+this.IsAllGetRoundReward()], ["是否可以领取任务奖励";
+this.IsDiceTaskReward()], ["骰子任务是否有新任务未查看";
+this.IsDiceTaskNewTask()], ["本地记录的任务Id列表", Array.from(this.TaskLookedSet)], ["是否需要展示轮次欢迎";
+this.IsShowRoundWelcome(!1)])
+    }
 }
+__decorate([Macro_1.MethodPruner], ActivityDangoMonopolyData.prototype, "LogInfo", null);
 exports.ActivityDangoMonopolyData = ActivityDangoMonopolyData;
 //# sourceMappingURL=ActivityDangoMonopolyData.js.map

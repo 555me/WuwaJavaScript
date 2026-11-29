@@ -14,7 +14,7 @@ class CreateMarkViewParams
     }
 }
 exports.CreateMarkViewParams = CreateMarkViewParams;
-exports.permanentUpdateTypeSet = new Set([11, 22, 17, 31]);
+exports.permanentUpdateTypeSet = new Set([11, 22, 17, 31, 52]);
 exports.canOutOfBoundUpdateTypeSet = new Set([11]);
 exports.permanentShowInGravityLayerTypeSet = new Set([11, 22, 23, 17, 18, 16, 21]);
 exports.allFloorShowMarkTypeSet = new Set([9, 16, 17]);

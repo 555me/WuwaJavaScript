@@ -198,7 +198,7 @@ this.eTt]]
     {
         if (!(this.CurShowTime + FACTOR_INTERVAL > Time_1.Time.Now))
         {
-            var t = ModelManager_1.ModelManager.CreatureModel.GetEntity(this.EntityId)?.Entity?.GetComponent(227);
+            var t = ModelManager_1.ModelManager.CreatureModel.GetEntity(this.EntityId)?.Entity?.GetComponent(229);
             if (t)
             {
                 var i = [];

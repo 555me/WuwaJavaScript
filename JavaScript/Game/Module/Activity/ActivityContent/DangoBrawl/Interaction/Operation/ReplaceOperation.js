@@ -47,7 +47,7 @@ class ReplaceOperation
     }
     async Execute(e)
     {
-        return ReplaceOperation.s7S()
+        return ReplaceOperation._iM()
     }
     CanExecute(e)
     {
@@ -56,20 +56,20 @@ class ReplaceOperation
         o = ReplaceOperation.bly;
         return void 0 !== r && void 0 !== o && !(void 0 === (r = o.GetPayLoad()) || !ReplaceOperation.Vly(r)) && (o = ReplaceOperation.wTv?.Data.BagpackData; a = ReplaceOperation.wTv?.Data.BenchData, void 0 !== o) && void 0 !== a && (a = r.LastTarget.Bag, DangoBrawlPlaceUtil_1.DangoBrawlPlaceUtil.EvaluatePrimaryMode(o, r.Visual, a.LeftTopPos, a.Rotate) !== DangoBrawlPlaceUtil_1.EDangoBrawlPlaceMode.Cannot)
     }
-    static async s7S()
+    static async _iM()
     {
         var e, a, r;
         o = ReplaceOperation.wTv;
         t = ReplaceOperation.nx;
         i = ReplaceOperation.bly;
-        return void 0 !== o && void 0 !== t && void 0 !== i && (void 0 === (t = i.GetPayLoad()) || !ReplaceOperation.Vly(t) || (e = o.Data.BagpackData; a = o.Data.BenchData, void 0 === e) || void 0 === a || void 0 === (a = ReplaceOperation.a7S(t, e, a, !0)) ? (o.CancelBlockingInAny(), !1) : o.IsLayerMode ? ((r = await ReplaceOperation.h7S(i, t, e, a)) || ReplaceOperation.CVa?.Audit("replace-layered-failed"), r) : ((r = await ReplaceOperation.$ly(o, i, t, e, a)) || ReplaceOperation.CVa?.Audit("replace-failed"), r))
+        return void 0 !== o && void 0 !== t && void 0 !== i && (void 0 === (t = i.GetPayLoad()) || !ReplaceOperation.Vly(t) || (e = o.Data.BagpackData; a = o.Data.BenchData, void 0 === e) || void 0 === a || void 0 === (a = ReplaceOperation.uiM(t, e, a, !0)) ? (o.CancelBlockingInAny(), !1) : o.IsLayerMode ? ((r = await ReplaceOperation.ciM(i, t, e, a)) || ReplaceOperation.CVa?.Audit("replace-layered-failed"), r) : ((r = await ReplaceOperation.$ly(o, i, t, e, a)) || ReplaceOperation.CVa?.Audit("replace-failed"), r))
     }
     static Vly(e)
     {
         e = e.LastTarget;
         return void 0 !== e && e.Kind === DangoBrawlDefine_1.EDragTargetKind.Bag && void 0 !== e.Bag
     }
-    static a7S(e, a, r, o)
+    static uiM(e, a, r, o)
     {
         var t = e.LastTarget.Bag;
         e = e.Visual;
@@ -89,7 +89,7 @@ class ReplaceOperation
         }
         o && ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText("越界，无法替换")
     }
-    static async h7S(e, a, r, o)
+    static async ciM(e, a, r, o)
     {
         if (void 0 === ReplaceOperation.wTv) return !1;
         var t = ReplaceOperation.wTv?.Data.BenchData;

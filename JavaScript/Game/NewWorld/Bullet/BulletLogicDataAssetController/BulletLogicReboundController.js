@@ -43,11 +43,12 @@ class BulletLogicReboundController extends BulletLogicController_1.BulletLogicCo
             });
             this.LogicController.CameraModified && CameraController_1.CameraController.MainModel.FightCamera.GetComponent(5).ApplyCameraModify(void 0; this.LogicController.CameraModified.持续时间; this.LogicController.CameraModified.淡入时间; this.LogicController.CameraModified.淡出时间; this.LogicController.CameraModified.摄像机配置, void 0);
             var r, l;
-            o = this.LogicController.BulletRowName.Num();
-            i = this.a7o.ContextId;
-            for (let t = 0; t < o; t++)
+            i = this.LogicController.BulletRowName.Num();
+            o = this.a7o.ContextId;
+            for (let t = 0; t < i; t++)
             {
                 var s = this.LogicController.BulletRowName.Get(t);
+                u = BulletUtil_1.BulletUtil.CollectParentsId(this.a7o);
                 s = BulletController_1.BulletController.CreateBulletCustomTarget(this.a7o.Attacker, s; this.n$t.ActorTransform,
                 {
                     SyncType: 1,
@@ -56,9 +57,9 @@ class BulletLogicReboundController extends BulletLogicController_1.BulletLogicCo
                     SkillContextId: this.a7o.BulletInitParams.SkillContextId,
                     Source: Protocol_1.Aki.Protocol.E4s.Proto_ReboundSource,
                     BattleContext: this.a7o.BulletInitParams.BattleContext,
-                    ParentIds: void 0
-                }, i);
-                s?.Valid && (s = s.GetBulletInfo()).BulletDataMain.Render.HandOverParentEffect && BulletStaticFunction_1.BulletStaticFunction.HandOverEffects(this.a7o, s)
+                    ParentIds: u
+                }, o);
+                s?.Valid && (u = s.GetBulletInfo()).BulletDataMain.Render.HandOverParentEffect && BulletStaticFunction_1.BulletStaticFunction.HandOverEffects(this.a7o, u)
             }
             this.LogicController.DestroyOtherBullet && BulletController_1.BulletController.DestroyBullet(t.BulletEntityId, !1)
         }

@@ -10,12 +10,12 @@ class GameplayCueSkinDamage extends GameplayCueBase_1.GameplayCueBase
     OnCreate()
     {
         var e;
-        a = this.EntityHandle.Entity?.GetComponent(233);
+        a = this.EntityHandle.Entity?.GetComponent(235);
         a && (a.CuePath = this.GetPath(); e = this.IsIgnoreEnableSetting(); a.IsCueIgnoreEnableSetting = e, a.ApplySkinDamage(a.CuePath, e, "GameplayCueSkinDamage生成"))
     }
     OnDestroy()
     {
-        var e = this.EntityHandle.Entity?.GetComponent(233);
+        var e = this.EntityHandle.Entity?.GetComponent(235);
         e && e.ResetCueSkinDamage()
     }
     IsIgnoreEnableSetting()

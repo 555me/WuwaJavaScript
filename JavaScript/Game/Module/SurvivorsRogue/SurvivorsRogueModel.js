@@ -1,4 +1,14 @@
 "use strict";
+var __decorate = this && this.__decorate || function (e, t, i, r)
+{
+    var o;
+    s = arguments.length;
+    a = s < 3 ? t : null === r ? r = Object.getOwnPropertyDescriptor(t, i) : r;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) a = Reflect.decorate(e, t, i, r);
+    else
+        for (var n = e.length - 1; 0 <= n; n--)(o = e[n]) && (a = (s < 3 ? o(a) : 3 < s ? o(t, i, a) : o(t, i)) || a);
+    return 3 < s && a && Object.defineProperty(t, i, a), a
+};
 Object.defineProperty(exports, "__esModule",
 {
     value: !0
@@ -146,6 +156,10 @@ this.ComboDurationAdditionCfg])
     {
         if (this.IsActivityOn()) return ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetSurvivorsActivityConfigByActivityId(this.XSd)
     }
+    GetDebugMode()
+    {
+        return this.mmu
+    }
     SetDebugMode(e)
     {
         this.mmu = e
@@ -201,5 +215,6 @@ this.ComboDurationAdditionCfg])
         }), i
     }
 }
+__decorate([Macro_1.MethodPruner], SurvivorsRogueModel.prototype, "GetDebugMode", null);
 exports.SurvivorsRogueModel = SurvivorsRogueModel;
 //# sourceMappingURL=SurvivorsRogueModel.js.map

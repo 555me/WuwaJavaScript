@@ -1,4 +1,14 @@
 "use strict";
+var __decorate = this && this.__decorate || function (t, e, i, s)
+{
+    var a;
+    h = arguments.length;
+    r = h < 3 ? e : null === s ? s = Object.getOwnPropertyDescriptor(e, i) : s;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) r = Reflect.decorate(t, e, i, s);
+    else
+        for (var o = t.length - 1; 0 <= o; o--)(a = t[o]) && (r = (h < 3 ? a(r) : 3 < h ? a(e, i, r) : a(e, i)) || r);
+    return 3 < h && r && Object.defineProperty(e, i, r), r
+};
 Object.defineProperty(exports, "__esModule",
 {
     value: !0
@@ -49,6 +59,10 @@ class TrapDefenseBdSumBuffDescPanel extends UiPanelBase_1.UiPanelBase
         this.BtnBindInfo = [[11;
 this.OnClickToggleRoot]]
     }
+    EditorShowActorLabel()
+    {
+        GlobalData_1.GlobalData.IsPlayInEditor && this.BdBuffData && this.RootItem?.GetOwner()?.SetActorLabel(this.BdBuffData.GetShowActorLabelStr())
+    }
     async OnBeforeStartAsync()
     {
         await super.OnBeforeStartAsync()
@@ -73,7 +87,8 @@ this.OnClickToggleRoot]]
         this.BdBuffData = t;
         this.i8u();
         this.B9u(e ?? t.BdBuffConfig);
-        this.UpdateBdIcon()
+        this.UpdateBdIcon();
+        this.EditorShowActorLabel()
     }
     B9u(t)
     {
@@ -223,5 +238,6 @@ this.OnClickToggleRoot]]
         this.SetRecommendQualityLight(t, e)
     }
 }
+__decorate([Macro_1.MethodPruner], TrapDefenseBdSumBuffDescPanel.prototype, "EditorShowActorLabel", null);
 exports.TrapDefenseBdSumBuffDescPanel = TrapDefenseBdSumBuffDescPanel;
 //# sourceMappingURL=TrapDefenseBdSumBuffDescPanel.js.map

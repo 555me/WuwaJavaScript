@@ -16,49 +16,49 @@ class DangoBrawlEventInfoPanel extends UiPanelBase_1.UiPanelBase
     constructor()
     {
         super(...arguments);
-        this.QJS = void 0;
+        this.zcM = void 0;
         this.RS = !1;
-        this.x$S = void 0;
-        this.XJS = [];
+        this.OsM = void 0;
+        this.JcM = [];
         this.btu = () =>
         {
-            DangoBrawlEventInfoPanel.YJS() && !this.RS && (this.J$S(); this.QJS?.ShowTips(!1))
+            DangoBrawlEventInfoPanel.ZcM() && !this.RS && (this.taM(); this.zcM?.ShowTips(!1))
         };
         this.Rtu = () =>
         {
-            DangoBrawlEventInfoPanel.YJS() && !this.RS && this.zJS()
+            DangoBrawlEventInfoPanel.ZcM() && !this.RS && this.edM()
         };
-        this.JJS = () =>
+        this.tdM = () =>
         {
-            this.J$S();
-            this.RS ? (this.RS = !1; this.QJS?.Hide()) : (this.RS = !0; this.QJS?.ShowTips(!0))
+            this.taM();
+            this.RS ? (this.RS = !1; this.zcM?.Hide()) : (this.RS = !0; this.zcM?.ShowTips(!0))
         };
-        this.ZJS = () =>
+        this.idM = () =>
         {
             this.RS = !1;
-            this.J$S()
+            this.taM()
         }
     }
     OnRegisterComponent()
     {
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UITexture], [2, UE.UITexture], [3, UE.UIItem]];
         this.BtnBindInfo = [[0;
-this.JJS]]
+this.tdM]]
     }
     async OnBeforeStartAsync()
     {
-        this.QJS = new DangoBrawlEventTips_1.DangoBrawlEventTips, await this.QJS.CreateByActorAsync(this.GetItem(3).GetOwner());
-        this.QJS.SetUiActive(!1);
-        this.QJS.SetKeepOpenItem(this.GetButton(0)?.GetRootComponent());
-        this.QJS.OnTipsClosed = this.ZJS;
+        this.zcM = new DangoBrawlEventTips_1.DangoBrawlEventTips, await this.zcM.CreateByActorAsync(this.GetItem(3).GetOwner());
+        this.zcM.SetUiActive(!1);
+        this.zcM.SetKeepOpenItem(this.GetButton(0)?.GetRootComponent());
+        this.zcM.OnTipsClosed = this.idM;
         var i = this.GetButton(0);
         i?.OnPointEnterCallBack.Bind(this.btu), i?.OnPointExitCallBack.Bind(this.Rtu)
     }
     OnBeforeDestroy()
     {
-        this.J$S();
+        this.taM();
         var i = this.GetButton(0);
-        i?.OnPointEnterCallBack.Unbind(), i?.OnPointExitCallBack.Unbind(), void 0 !== this.QJS && (this.QJS.OnTipsClosed = void 0)
+        i?.OnPointEnterCallBack.Unbind(), i?.OnPointExitCallBack.Unbind(), void 0 !== this.zcM && (this.zcM.OnTipsClosed = void 0)
     }
     async Refresh(i)
     {
@@ -75,41 +75,41 @@ this.JJS]]
         }
         await Promise.all(h);
         var i = r.length;
-        o = (this.XJS.splice(0); this.XJS.push(...r), 0 < i);
+        o = (this.JcM.splice(0); this.JcM.push(...r), 0 < i);
         t = (t.SetUIActive(o), i > DangoBrawlDefine_1.DangoBrawlConst.MinEventCount);
         s.SetUIActive(t);
-        this.QJS.Refresh([...r])
+        this.zcM.Refresh([...r])
     }
     GetLatestEventIconAbsPos(i)
     {
-        if (0 !== this.XJS.length && this.XJS[this.XJS.length - 1] === i)
+        if (0 !== this.JcM.length && this.JcM[this.JcM.length - 1] === i)
         {
-            const t = this.XJS.length - 1;
+            const t = this.JcM.length - 1;
             i = 0 == (i = t) ? this.GetTexture(1) : 1 == i ? this.GetTexture(2) : void 0;
             if (void 0 !== i && i.IsValid()) return [i.GetLGUISpaceAbsolutePosition(), t]
         }
     }
     HideTips()
     {
-        this.J$S(), !(this.RS = !1) === this.QJS?.GetActive() && this.QJS.Hide()
+        this.taM(), !(this.RS = !1) === this.zcM?.GetActive() && this.zcM.Hide()
     }
-    static YJS()
+    static ZcM()
     {
         return !Info_1.Info.IsMobileInputModel()
     }
-    zJS()
+    edM()
     {
-        this.J$S();
-        this.x$S = TimerSystem_1.TimerSystem.Delay(() =>
+        this.taM();
+        this.OsM = TimerSystem_1.TimerSystem.Delay(() =>
         {
-            this.x$S = void 0;
-            this.RS || this.QJS?.Hide()
+            this.OsM = void 0;
+            this.RS || this.zcM?.Hide()
         }, DangoBrawlDefine_1.DangoBrawlConst.TipsHoverHideDelayMs)
     }
-    J$S()
+    taM()
     {
-        this.x$S?.Remove();
-        this.x$S = void 0
+        this.OsM?.Remove();
+        this.OsM = void 0
     }
 }
 exports.DangoBrawlEventInfoPanel = DangoBrawlEventInfoPanel;

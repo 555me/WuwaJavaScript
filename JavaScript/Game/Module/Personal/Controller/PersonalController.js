@@ -29,7 +29,7 @@ class PersonalController extends UiControllerBase_1.UiControllerBase
     static c3l()
     {
         var e = new Protocol_1.Aki.Protocol.E0_;
-        Net_1.Net.Call(18199, e; e =>
+        Net_1.Net.Call(17806, e; e =>
         {
             e && (ModelManager_1.ModelManager.PersonalModel.InitPlayerHeadData(e.FE_); e = Protocol_1.Aki.Protocol.I0_.encode(e).finish().slice().buffer, EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.TsSyncHeadInfo, e))
         })
@@ -37,68 +37,68 @@ class PersonalController extends UiControllerBase_1.UiControllerBase
     static SendBirthdayInitRequest(t)
     {
         var e = Protocol_1.Aki.Protocol.SYn.create();
-        e.ZVn = t, Net_1.Net.Call(21136, e; e =>
+        e.ZVn = t, Net_1.Net.Call(25236, e; e =>
         {
-            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.PersonalModel.SetBirthday(t), ModelManager_1.ModelManager.BirthdayModel.ResetBirthday()) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29356))
+            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.PersonalModel.SetBirthday(t), ModelManager_1.ModelManager.BirthdayModel.ResetBirthday()) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20352))
         })
     }
     static SendBirthdayShowSetRequest(t)
     {
         var e = Protocol_1.Aki.Protocol.wYn.create();
-        e.$7n = t, Net_1.Net.Call(27980, e; e =>
+        e.$7n = t, Net_1.Net.Call(28508, e; e =>
         {
-            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? ModelManager_1.ModelManager.PersonalModel.SetBirthdayDisplay(t) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29672))
+            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? ModelManager_1.ModelManager.PersonalModel.SetBirthdayDisplay(t) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16850))
         })
     }
     static SendRoleShowListUpdateRequest(t)
     {
         var e = Protocol_1.Aki.Protocol.yYn.create();
-        e.Y7n = t, Net_1.Net.Call(27889, e; e =>
+        e.Y7n = t, Net_1.Net.Call(15938, e; e =>
         {
-            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? ModelManager_1.ModelManager.PersonalModel.UpdateRoleShowList(t) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23280))
+            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? ModelManager_1.ModelManager.PersonalModel.UpdateRoleShowList(t) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27565))
         })
     }
     static async SendRoleShowListUpdateRequestAsync(e)
     {
         var t = Protocol_1.Aki.Protocol.yYn.create();
-        t = (t.Y7n = e, await Net_1.Net.CallAsync(27889, t));
+        t = (t.Y7n = e, await Net_1.Net.CallAsync(15938, t));
         if (t)
         {
             if (t.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs) return ModelManager_1.ModelManager.PersonalModel.UpdateRoleShowList(e), !0;
-            ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 23280)
+            ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 27565)
         }
         return !1
     }
     static SendChangeCardRequest(t)
     {
         var e = Protocol_1.Aki.Protocol.RYn.create();
-        e.J7n = t, Net_1.Net.Call(23459, e; e =>
+        e.J7n = t, Net_1.Net.Call(27541, e; e =>
         {
-            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? ModelManager_1.ModelManager.PersonalModel.SetCurCardId(t) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29040))
+            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? ModelManager_1.ModelManager.PersonalModel.SetCurCardId(t) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25227))
         })
     }
     static SendReadCardRequest(t)
     {
         var e = Protocol_1.Aki.Protocol.AYn.create();
-        e.J7n = t, Net_1.Net.Call(15318, e; e =>
+        e.J7n = t, Net_1.Net.Call(26893, e; e =>
         {
-            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? ModelManager_1.ModelManager.PersonalModel.UpdateCardUnlockList(t, !0) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19779))
+            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? ModelManager_1.ModelManager.PersonalModel.UpdateCardUnlockList(t, !0) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24698))
         })
     }
     static SendModifySignatureRequest(t)
     {
         var e = Protocol_1.Aki.Protocol.uYn.create();
-        e.zVn = t, Net_1.Net.Call(16561, e; e =>
+        e.zVn = t, Net_1.Net.Call(27790, e; e =>
         {
-            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? ModelManager_1.ModelManager.PersonalModel.SetSignature(t) : e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ContainsDirtyWord || e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrRoleInvalidNameLength ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("NotElegantName") : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18895))
+            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? ModelManager_1.ModelManager.PersonalModel.SetSignature(t) : e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ContainsDirtyWord || e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrRoleInvalidNameLength ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("NotElegantName") : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18865))
         })
     }
     static SendChangeHeadPhotoRequest(t)
     {
         var e = Protocol_1.Aki.Protocol.dYn.create();
-        e.z7n = t, Net_1.Net.Call(26439, e; e =>
+        e.z7n = t, Net_1.Net.Call(17662, e; e =>
         {
-            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? ModelManager_1.ModelManager.PersonalModel.SetHeadPhotoId(t) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28817))
+            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? ModelManager_1.ModelManager.PersonalModel.SetHeadPhotoId(t) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27101))
         })
     }
     static CheckCardIsUsing(e)
@@ -107,45 +107,45 @@ class PersonalController extends UiControllerBase_1.UiControllerBase
     }
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(22072; e =>
+        Net_1.Net.Register(20091; e =>
         {
             ModelManager_1.ModelManager.PersonalModel.AddCardUnlockList(e.J7n, !1)
-        }), Net_1.Net.Register(24865; e =>
+        }), Net_1.Net.Register(19421; e =>
         {
             ModelManager_1.ModelManager.PersonalModel.SetHeadPhotoId(e.dSs)
-        }), Net_1.Net.Register(27858; e =>
+        }), Net_1.Net.Register(25652; e =>
         {
             ModelManager_1.ModelManager.PersonalModel.SetRoleShowList(e.MSs)
-        }), Net_1.Net.Register(28884; e =>
+        }), Net_1.Net.Register(16356; e =>
         {
             ModelManager_1.ModelManager.PersonalModel.SetSignature(e.zVn)
-        }), Net_1.Net.Register(26559; e =>
+        }), Net_1.Net.Register(24712; e =>
         {
             ModelManager_1.ModelManager.PlayerInfoModel.SetPlayerName(e.H8n), ModelManager_1.ModelManager.PersonalModel.SetModifyNameInfo(e.Zha, StringUtils_1.EMPTY_STRING)
-        }), Net_1.Net.Register(29216; e =>
+        }), Net_1.Net.Register(27749; e =>
         {
             ModelManager_1.ModelManager.PersonalModel.UpdatePlayerHeadData(e.NE_)
-        }), Net_1.Net.Register(19561; e =>
+        }), Net_1.Net.Register(17507; e =>
         {
             ModelManager_1.ModelManager.PersonalModel.SetDressedPlayerTitle(e.tnc, e.inc)
-        }), Net_1.Net.Register(24894; e =>
+        }), Net_1.Net.Register(21818; e =>
         {
             ModelManager_1.ModelManager.PersonalModel.UpdateUnDressedPlayerTitleList(e.rnc)
-        }), Net_1.Net.Register(20253; e =>
+        }), Net_1.Net.Register(25635; e =>
         {
             ModelManager_1.ModelManager.PersonalModel.InitPlayerTitleData(e.onc, e.WoC)
         })
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(22072), Net_1.Net.UnRegister(24865), Net_1.Net.UnRegister(27858), Net_1.Net.UnRegister(28884), Net_1.Net.UnRegister(26559), Net_1.Net.UnRegister(29216), Net_1.Net.UnRegister(19561), Net_1.Net.UnRegister(24894), Net_1.Net.UnRegister(20253)
+        Net_1.Net.UnRegister(20091), Net_1.Net.UnRegister(19421), Net_1.Net.UnRegister(25652), Net_1.Net.UnRegister(16356), Net_1.Net.UnRegister(24712), Net_1.Net.UnRegister(27749), Net_1.Net.UnRegister(17507), Net_1.Net.UnRegister(21818), Net_1.Net.UnRegister(25635)
     }
     static SendChangePlayerTitleRequest(e)
     {
         var t = Protocol_1.Aki.Protocol.Zoc.create();
-        t.tnc = e, Net_1.Net.Call(28211, t; e =>
+        t.tnc = e, Net_1.Net.Call(24573, t; e =>
         {
-            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23826)
+            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27392)
         })
     }
     static TryOpenTitleGetView()
@@ -164,18 +164,18 @@ exports.PersonalController = PersonalController, (_a = PersonalController).xkt =
 PersonalController.RequestModifySignature = async e =>
 {
     var t = Protocol_1.Aki.Protocol.uYn.create();
-    t = (t.zVn = e, await Net_1.Net.CallAsync(16561, t));
-    return t.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? ModelManager_1.ModelManager.PersonalModel.SetSignature(e) : t.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ContainsDirtyWord || t.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrRoleInvalidNameLength ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("NotElegantName") : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 18895), t.Q4n
+    t = (t.zVn = e, await Net_1.Net.CallAsync(27790, t));
+    return t.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? ModelManager_1.ModelManager.PersonalModel.SetSignature(e) : t.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ContainsDirtyWord || t.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrRoleInvalidNameLength ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("NotElegantName") : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 18865), t.Q4n
 };
 PersonalController.RequestModifyName = async e =>
 {
     var t = Protocol_1.Aki.Protocol.lYn.create();
-    e = (t.H8n = e, await Net_1.Net.CallAsync(18421, t));
-    return e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? ModelManager_1.ModelManager.PersonalModel.SetModifyNameInfo(e.Zha, e.ela) : e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ContainsDirtyWord || e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrRoleInvalidNameLength ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("NotElegantName") : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28817), e.Q4n
+    e = (t.H8n = e, await Net_1.Net.CallAsync(27655, t));
+    return e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? ModelManager_1.ModelManager.PersonalModel.SetModifyNameInfo(e.Zha, e.ela) : e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ContainsDirtyWord || e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrRoleInvalidNameLength ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("NotElegantName") : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27101), e.Q4n
 };
 PersonalController.Wac = (e, t) =>
 {
-    10082 === e && t && (e = Protocol_1.Aki.Protocol.zoc.create(), Net_1.Net.Call(25420, e; e =>
+    10082 === e && t && (e = Protocol_1.Aki.Protocol.zoc.create(), Net_1.Net.Call(25052, e; e =>
     {
         e && ModelManager_1.ModelManager.PersonalModel.InitPlayerTitleData(e.onc, e.WoC)
     }))

@@ -46,13 +46,13 @@ class TotalTopUp37VideoFullScreenView extends UiViewBase_1.UiViewBase
     }
     OnStart()
     {
-        this.NuM()
+        this.jTM()
     }
-    NuM()
+    jTM()
     {
-        this.pDe?.ResourcePath && 2 === Info_1.Info.PlatformType && this.VuM()
+        this.pDe?.ResourcePath && 2 === Info_1.Info.PlatformType && this.$TM()
     }
-    async VuM()
+    async $TM()
     {
         var e = ConfigManager_1.ConfigManager.UiResourceConfig?.GetResourcePath(VIDEO_MATERIAL_ID);
         await this.SetTextureCustomMaterialAsync(e ?? ""; this.GetTexture(1))

@@ -9,10 +9,10 @@ class BtRemoveNodeTool
 {
     constructor(e, t, s, o)
     {
-        this.KgS = e;
-        this.rfS = t;
-        this.ofS = s;
-        this.QgS = o;
+        this.UvS = e;
+        this.HvS = t;
+        this.jvS = s;
+        this.xvS = o;
         this.Definition = {
             Name: "bt_remove_node",
             Description: "从行为树删除节点",
@@ -46,15 +46,15 @@ class BtRemoveNodeTool
     {
         var s, o, r;
         i = String(e.Uid ?? "");
-        c = this.KgS.GetObjectData(i);
-        return c?.Tree?.Root ? (r = c.Tree.Root, (s = this.ofS.FindNode(r, Number(e.NodeId))) ? (o = this.rfS.CreateSnapshot(i, "bt_remove_node"), t.SnapshotStack.push(o); t = this.ofS.RemoveNode(r, Number(e.NodeId)); r = {
+        c = this.UvS.GetObjectData(i);
+        return c?.Tree?.Root ? (r = c.Tree.Root, (s = this.jvS.FindNode(r, Number(e.NodeId))) ? (o = this.HvS.CreateSnapshot(i, "bt_remove_node"), t.SnapshotStack.push(o); t = this.jvS.RemoveNode(r, Number(e.NodeId)); r = {
             ...c,
             Tree:
             {
                 ...c.Tree,
                 Root: t
             }
-        }; this.rfS.SaveObject(r, i), "error" === (c = (0, AiToolUtils_1.validateObjectAfterChange)(i; this.KgS; this.QgS)).Result ? (this.rfS.RestoreSnapshot(o),
+        }; this.HvS.SaveObject(r, i), "error" === (c = (0, AiToolUtils_1.validateObjectAfterChange)(i; this.UvS; this.xvS)).Result ? (this.HvS.RestoreSnapshot(o),
         {
             Success: !1,
             Error:
@@ -68,7 +68,7 @@ class BtRemoveNodeTool
             Success: !0,
             Data:
             {
-                RemovedNode: this.ofS.SerializeToView(s, !0),
+                RemovedNode: this.jvS.SerializeToView(s, !0),
                 Validation: c,
                 SnapshotId: o.OperationId
             },

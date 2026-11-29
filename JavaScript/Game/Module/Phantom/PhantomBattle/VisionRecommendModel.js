@@ -27,7 +27,7 @@ class VisionFetterRecommendInfo
         this.Wwu = 0;
         this.Qwu = [];
         this.Oty = [];
-        this.EiS = []
+        this.oiS = []
     }
     GetRecommendFetterGroupId()
     {
@@ -64,7 +64,7 @@ class VisionFetterRecommendInfo
     }
     GetMainPhantomList()
     {
-        return this.EiS
+        return this.oiS
     }
     Phrase(t)
     {
@@ -72,11 +72,11 @@ class VisionFetterRecommendInfo
         this.bo_ = t.PGs;
         this.Wwu = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetFetterGroupById(this.HHa).FetterType;
         this.Fty(t);
-        this.IiS(t)
+        this.niS(t)
     }
-    IiS(t)
+    niS(t)
     {
-        this.EiS.length = 0;
+        this.oiS.length = 0;
         t = t.fam;
         if (t && 0 !== t.length)
         {
@@ -84,9 +84,9 @@ class VisionFetterRecommendInfo
             {
                 var e = new MainPhantomRecommendInfo;
                 e.Phrase(r);
-                this.EiS.push(e)
+                this.oiS.push(e)
             }
-            this.EiS.sort((t, e) => e.GetUsage() - t.GetUsage())
+            this.oiS.sort((t, e) => e.GetUsage() - t.GetUsage())
         }
     }
     Fty(t)

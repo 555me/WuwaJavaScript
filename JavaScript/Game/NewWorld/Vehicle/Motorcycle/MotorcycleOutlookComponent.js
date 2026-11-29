@@ -74,18 +74,18 @@ let MotorcycleOutlookComponent = class MotorcycleOutlookComponent extends BaseOu
         this.AddRenderMesh = t =>
         {
             var o = this.Entity.GetComponent(3);
-            o = (o && t.MeshComp && o.Actor.CharRenderingComponent.AddComponent(t.MeshComp.GetName(), t.MeshComp); this.Entity.GetComponent(274));
+            o = (o && t.MeshComp && o.Actor.CharRenderingComponent.AddComponent(t.MeshComp.GetName(), t.MeshComp); this.Entity.GetComponent(276));
             o && t.MeshComp && o.VehicleOwner.CharRenderingComponent.AddComponent(t.MeshComp.GetName(), t.MeshComp)
         }
     }
     OnStart()
     {
-        var t = this.Entity.GetComponent(257);
-        return this.TagComp = this.Entity.GetComponent(227), t && (this.SkelMeshComp = t.Actor.Mesh; this.CharRenderComp = t.Actor.CharRenderingComponent, Log_1.Log.CheckInfo() && Log_1.Log.Info("Decoration", 6, "[Decoration][Motor] EquipMotor OnStart"); this.C$0(); this.EquipMotor(t.CreatureData.MotorOutlookInfo)), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenEntered; this.gAC), !0
+        var t = this.Entity.GetComponent(259);
+        return this.TagComp = this.Entity.GetComponent(229), t && (this.SkelMeshComp = t.Actor.Mesh; this.CharRenderComp = t.Actor.CharRenderingComponent, Log_1.Log.CheckInfo() && Log_1.Log.Info("Decoration", 6, "[Decoration][Motor] EquipMotor OnStart"); this.C$0(); this.EquipMotor(t.CreatureData.MotorOutlookInfo)), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenEntered; this.gAC), !0
     }
     C$0()
     {
-        var t = this.Entity.GetComponent(257);
+        var t = this.Entity.GetComponent(259);
         if (t?.CreatureData.MotorOutlookInfo)
         {
             var o = MotorFrameById_1.configMotorFrameById.GetConfig(t.CreatureData.MotorOutlookInfo.bvg);
@@ -117,7 +117,7 @@ this.f$0]))
     }
     GetSkinId()
     {
-        return this.Entity.GetComponent(257)?.CreatureData.GetSkinId() ?? 0
+        return this.Entity.GetComponent(259)?.CreatureData.GetSkinId() ?? 0
     }
     EquipMotorSticker(t)
     {
@@ -147,6 +147,6 @@ this.f$0]))
         0 < this.w4C.size ? Log_1.Log.CheckError() && Log_1.Log.Error("Test", 6, "[Decoration][Motor] 不可以隐藏翱翔翼", ["tags", JSON.stringify(this.w4C)]) : (this.dAC && (TimerSystem_1.TimerSystem.Remove(this.dAC); this.dAC = void 0); this.SoarWingDecoration?.SetVisible(!1, "Motorcycle.DisableSoarWing"))
     }
 };
-MotorcycleOutlookComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(281)], MotorcycleOutlookComponent);
+MotorcycleOutlookComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(283)], MotorcycleOutlookComponent);
 exports.MotorcycleOutlookComponent = MotorcycleOutlookComponent;
 //# sourceMappingURL=MotorcycleOutlookComponent.js.map

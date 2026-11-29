@@ -81,7 +81,7 @@ class DangoBrawlBenchData
     }
     HasCapacityFor(e)
     {
-        return this.dgt.size + e <= DangoBrawlBenchData.n8S
+        return this.dgt.size + e <= DangoBrawlBenchData.ltM
     }
-}(exports.DangoBrawlBenchData = DangoBrawlBenchData).n8S = 999;
+}(exports.DangoBrawlBenchData = DangoBrawlBenchData).ltM = 999;
 //# sourceMappingURL=DangoBrawlBenchData.js.map

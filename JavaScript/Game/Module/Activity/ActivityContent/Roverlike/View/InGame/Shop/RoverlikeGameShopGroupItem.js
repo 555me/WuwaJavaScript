@@ -16,7 +16,7 @@ class RoverlikeGameShopGroupItem extends GridProxyAbstract_1.GridProxyAbstract
         super(...arguments);
         this.s4e = void 0;
         this.WUv = void 0;
-        this.edS = void 0;
+        this.BfS = void 0;
         this.KUv = () =>
         {
             var e = new RoverlikeGameShopGrid_1.RoverlikeGameShopGrid;
@@ -33,7 +33,7 @@ class RoverlikeGameShopGroupItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     BindOnGridsRefreshed(e)
     {
-        this.edS = e
+        this.BfS = e
     }
     OnRegisterComponent()
     {
@@ -49,7 +49,7 @@ class RoverlikeGameShopGroupItem extends GridProxyAbstract_1.GridProxyAbstract
         const r = e.GroupType;
         this.s4e.RefreshByData(e.Grids, () =>
         {
-            this.edS?.(r)
+            this.BfS?.(r)
         })
     }
     GetKey(e, i)
@@ -67,7 +67,7 @@ class RoverlikeGameShopGroupItem extends GridProxyAbstract_1.GridProxyAbstract
     OnBeforeDestroy()
     {
         this.WUv = void 0;
-        this.edS = void 0
+        this.BfS = void 0
     }
 }
 exports.RoverlikeGameShopGroupItem = RoverlikeGameShopGroupItem;

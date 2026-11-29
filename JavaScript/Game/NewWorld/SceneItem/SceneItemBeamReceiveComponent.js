@@ -54,7 +54,7 @@ this.Lo.ReceiveTarget]))
         this.zmn = e =>
         {
             var t = this.EIe.GetEntityOnlineInteractType();
-            LevelGamePlayController_1.LevelGamePlayController.MultiplayerLimitTypeCheck(t) && 1 !== this.$mn && (this.ywC = e, (t = this.ywC?.Entity?.GetComponent(237)) && (this.rmC = t); this.SwC ? (this.MwC() && this.EwC(), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.BeamCastActorChange; this.IwC) || EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.BeamCastActorChange; this.IwC)) : this.EwC())
+            LevelGamePlayController_1.LevelGamePlayController.MultiplayerLimitTypeCheck(t) && 1 !== this.$mn && (this.ywC = e, (t = this.ywC?.Entity?.GetComponent(239)) && (this.rmC = t); this.SwC ? (this.MwC() && this.EwC(), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.BeamCastActorChange; this.IwC) || EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.BeamCastActorChange; this.IwC)) : this.EwC())
         };
         this.IwC = () =>
         {
@@ -80,8 +80,8 @@ this.EIe?.GetPbDataId()]), !1)
     }
     OnActivate()
     {
-        this.Hte = this.Entity.GetComponent(224);
-        this.Lie = this.Entity.GetComponent(218);
+        this.Hte = this.Entity.GetComponent(226);
+        this.Lie = this.Entity.GetComponent(220);
         this.Hte.GetIsSceneInteractionLoadCompleted() ? this.Rnn() : EventSystem_1.EventSystem.OnceWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionShowCompleted; this.Rnn), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.BeamCastStart; this.zmn), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.BeamCastStop; this.idn)
     }
     OnEnd()
@@ -139,7 +139,7 @@ this.EIe?.GetPbDataId()]), !1)
     {
         var e = Protocol_1.Aki.Protocol.Cgs.create();
         e.F4n = this.EIe.GetCreatureDataId();
-        e.c6n = t, Net_1.Net.Call(22992, e; e =>
+        e.c6n = t, Net_1.Net.Call(19603, e; e =>
         {
             e?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 40, "[BeamReceiveComp] 请求执行光线接收行为出错", ["PbDataId";
 this.EIe?.GetPbDataId()], ["CreatureDataId";
@@ -177,6 +177,6 @@ this.EIe?.GetCreatureDataId()], ["EntityBeamReceiveType", t], ["Response", e])
         return 0 !== this.$mn
     }
 };
-SceneItemBeamReceiveComponent = SceneItemBeamReceiveComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(235)], SceneItemBeamReceiveComponent);
+SceneItemBeamReceiveComponent = SceneItemBeamReceiveComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(237)], SceneItemBeamReceiveComponent);
 exports.SceneItemBeamReceiveComponent = SceneItemBeamReceiveComponent;
 //# sourceMappingURL=SceneItemBeamReceiveComponent.js.map

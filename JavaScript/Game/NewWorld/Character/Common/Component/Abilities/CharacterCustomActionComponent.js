@@ -330,12 +330,12 @@ class CustomSetPlayerControl extends CustomActionBase
     {
         super();
         this.h6g = t;
-        this.PLS = i;
+        this.hkS = i;
         this.Callback = s
     }
     OnRunAction()
     {
-        this.Finish(this.PLS(this.h6g))
+        this.Finish(this.hkS(this.h6g))
     }
 }
 exports.CustomSetPlayerControl = CustomSetPlayerControl;
@@ -345,7 +345,7 @@ let CharacterCustomActionComponent = class CharacterCustomActionComponent extend
     {
         super(...arguments);
         this.pLe = "[CharacterCustomActionComponent] Input Limited Action";
-        this.ALS = 0;
+        this.lkS = 0;
         this.Hte = void 0;
         this.Gce = void 0;
         this.oRe = void 0;
@@ -354,8 +354,8 @@ let CharacterCustomActionComponent = class CharacterCustomActionComponent extend
         this.Nce = void 0;
         this.Lie = void 0;
         this.Vwm = new Queue_1.Queue;
-        this.PLS = t => t ? (this.ALS++, 1 < this.ALS || !!this.DLS() || (this.ALS = 0, !1)) : this.ALS <= 0 ? (this.ALS = 0, Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 43, "[CustomAction][SetPlayerControl] 禁控计数重复释放", ["EntityId";
-this.Hte?.Entity.Id]), !1) : (this.ALS--, 0 < this.ALS || this.ULS())
+        this.hkS = t => t ? (this.lkS++, 1 < this.lkS || !!this._kS() || (this.lkS = 0, !1)) : this.lkS <= 0 ? (this.lkS = 0, Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 43, "[CustomAction][SetPlayerControl] 禁控计数重复释放", ["EntityId";
+this.Hte?.Entity.Id]), !1) : (this.lkS--, 0 < this.lkS || this.ukS())
     }
     OnStart()
     {
@@ -365,7 +365,7 @@ this.Hte?.Entity.Id]), !1) : (this.ALS--, 0 < this.ALS || this.ULS())
         this.cBe = this.Entity.GetComponent(46);
         this.mBe = this.Entity.GetComponent(194);
         this.Nce = this.Entity.GetComponent(71);
-        this.Lie = this.Entity.GetComponent(227), !0
+        this.Lie = this.Entity.GetComponent(229), !0
     }
     OnTick(t)
     {
@@ -387,21 +387,21 @@ this.Hte?.Entity.Id]), !1) : (this.ALS--, 0 < this.ALS || this.ULS())
     }
     OnEnd()
     {
-        return 0 < this.ALS && (this.ALS = 0; this.ULS()), !0
+        return 0 < this.lkS && (this.lkS = 0; this.ukS()), !0
     }
-    ULS()
+    ukS()
     {
         return this.Nce?.ClearMoveVectorCache();
         this.Nce?.SetActive(!0);
-        this.xLS(-1), ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 43, "[CustomAction][SetPlayerControl] RegainActivity", ["EntityId";
+        this.ckS(-1), ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 43, "[CustomAction][SetPlayerControl] RegainActivity", ["EntityId";
 this.Hte?.Entity.Id]), !0
     }
-    DLS()
+    _kS()
     {
-        return EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ForceReleaseInput; this.pLe), !(!this.mBe || !this.Hte || (this.mBe.DirectionState === CharacterUnifiedStateTypes_1.ECharDirectionState.AimDirection ? this.mBe.ExitAimStatus() : this.mBe.SetDirectionState(this.mBe.DirectionState); this.cBe?.CurrentSkill && this.cBe.EndOwnerAndFollowSkills(); this.Hte.ClearInput(); this.Nce?.ClearMoveVectorCache(); this.Nce?.SetActive(!1); this.xLS(1), ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 43, "[CustomAction][SetPlayerControl] StopActivity", ["EntityId";
+        return EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ForceReleaseInput; this.pLe), !(!this.mBe || !this.Hte || (this.mBe.DirectionState === CharacterUnifiedStateTypes_1.ECharDirectionState.AimDirection ? this.mBe.ExitAimStatus() : this.mBe.SetDirectionState(this.mBe.DirectionState); this.cBe?.CurrentSkill && this.cBe.EndOwnerAndFollowSkills(); this.Hte.ClearInput(); this.Nce?.ClearMoveVectorCache(); this.Nce?.SetActive(!1); this.ckS(1), ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 43, "[CustomAction][SetPlayerControl] StopActivity", ["EntityId";
 this.Hte.Entity.Id]), 0))
     }
-    xLS(t)
+    ckS(t)
     {
         for (const i of playerInputLimitTagList) this.Lie?.TagContainer.UpdateExactTag(1, i, t)
     }
@@ -428,12 +428,12 @@ this.Hte.Entity.Id]), 0))
     }
     AddCustomSetPlayerControl(t, i)
     {
-        t = new CustomSetPlayerControl(t; this.PLS, i);
+        t = new CustomSetPlayerControl(t; this.hkS, i);
         this.Vwm.Push(t)
     }
     SetPlayerControlImmediately(t, i)
     {
-        new CustomSetPlayerControl(t; this.PLS, i).RunAction()
+        new CustomSetPlayerControl(t; this.hkS, i).RunAction()
     }
     AddCustomWaitMontageEnd(t, i, s)
     {

@@ -30,110 +30,110 @@ class MatchThreePresenter
 {
     constructor(t)
     {
-        this.lsM = t;
+        this.cvM = t;
         this.Yzt = void 0;
-        this._sM = [];
-        this.usM = 0;
-        this.csM = 0;
-        this.dsM = !1;
-        this.msM = void 0;
-        this.gsM = 0;
-        this.fsM = [];
-        this.AbM = !1;
-        this.UbM = !1;
-        this.Z2M = !1;
-        this.ekM = !1;
-        this.tkM = 0;
-        this.ikM = 0;
-        this.rkM = void 0;
-        this.okM = void 0;
-        this.nkM = !1;
-        this.wyM = 0;
-        this.CsM = Array.from(
+        this.dvM = [];
+        this.mvM = 0;
+        this.gvM = 0;
+        this.fvM = !1;
+        this.CvM = void 0;
+        this.pvM = 0;
+        this.vvM = [];
+        this.e6M = !1;
+        this.t6M = !1;
+        this.PKM = !1;
+        this.bKM = !1;
+        this.DKM = 0;
+        this.AKM = 0;
+        this.UKM = void 0;
+        this.BKM = void 0;
+        this.xKM = !1;
+        this.DxM = 0;
+        this.yvM = Array.from(
         {
             length: MatchThreeGameplayDefine_1.COLS
         }, () => []);
-        this.psM = [];
-        this.vsM = new Array(MatchThreeGameplayDefine_1.COLS);
-        this.ysM = new Array(MatchThreeGameplayDefine_1.COLS).fill(0);
-        this.SsM = [];
-        this.MsM = [];
-        this.EsM = [];
-        this.DRM = !1;
-        this.IsM = [];
-        this.TsM = new Array(MatchThreeGameplayDefine_1.ROWS * MatchThreeGameplayDefine_1.COLS).fill(-1);
-        this.RsM = new Array(MatchThreeGameplayDefine_1.ROWS * MatchThreeGameplayDefine_1.COLS).fill(-1);
-        this.wsM = [];
-        this.LsM = new Array(MatchThreeGameplayDefine_1.ROWS * MatchThreeGameplayDefine_1.COLS).fill(-1);
-        this.dUM = [];
-        this.mUM = [];
-        this.bsM = new Array(MatchThreeGameplayDefine_1.ROWS * MatchThreeGameplayDefine_1.COLS).fill(-1);
-        this.DsM = [];
-        this.gUM = [];
-        this.AsM = new Array(MatchThreeGameplayDefine_1.ROWS * MatchThreeGameplayDefine_1.COLS);
-        this.fUM = new Array(MatchThreeGameplayDefine_1.ROWS * MatchThreeGameplayDefine_1.COLS);
-        this.CUM = void 0;
-        this.FIM = !1;
-        this.UsM = 0;
-        this.BsM = t =>
+        this.SvM = [];
+        this.MvM = new Array(MatchThreeGameplayDefine_1.COLS);
+        this.EvM = new Array(MatchThreeGameplayDefine_1.COLS).fill(0);
+        this.IvM = [];
+        this.TvM = [];
+        this.RvM = [];
+        this.S3M = !1;
+        this.wvM = [];
+        this.LvM = new Array(MatchThreeGameplayDefine_1.ROWS * MatchThreeGameplayDefine_1.COLS).fill(-1);
+        this.PvM = new Array(MatchThreeGameplayDefine_1.ROWS * MatchThreeGameplayDefine_1.COLS).fill(-1);
+        this.bvM = [];
+        this.DvM = new Array(MatchThreeGameplayDefine_1.ROWS * MatchThreeGameplayDefine_1.COLS).fill(-1);
+        this.yHM = [];
+        this.SHM = [];
+        this.UvM = new Array(MatchThreeGameplayDefine_1.ROWS * MatchThreeGameplayDefine_1.COLS).fill(-1);
+        this.BvM = [];
+        this.MHM = [];
+        this.xvM = new Array(MatchThreeGameplayDefine_1.ROWS * MatchThreeGameplayDefine_1.COLS);
+        this.EHM = new Array(MatchThreeGameplayDefine_1.ROWS * MatchThreeGameplayDefine_1.COLS);
+        this.IHM = void 0;
+        this.$OM = !1;
+        this.kvM = 0;
+        this.GvM = t =>
         {
-            var i = this.lsM.Energy;
-            this.usM += i - this.csM - t;
-            this.csM = i;
-            this.lsM.CollectSkillPoints(this._sM; this.Energy);
+            var i = this.cvM.Energy;
+            this.mvM += i - this.gvM - t;
+            this.gvM = i;
+            this.cvM.CollectSkillPoints(this.dvM; this.Energy);
             this.Yzt?.RefreshGoalProgress()
         };
-        this.skM = (t, i) =>
+        this.kKM = (t, i) =>
         {
-            0 === this.tkM || "GuideTutorialView" !== t && "GuideTutorialPopView" !== t || (((t = UiManager_1.UiManager.GetView(i))?.TutorialInfo ?? t?.OpenParam)?.OwnerStep?.OwnerGroup?.Id ?? 0) === this.tkM && (this.ikM = i, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("MatchThree", 97, "[OnInitialTutorialViewOpened] 开场引导图文界面已打开", ["LevelId", ControllerHolder_1.ControllerHolder.MatchThreeController.Context?.LevelId ?? 0], ["GuideGroupId";
-this.tkM], ["TutorialViewId", i])
+            0 === this.DKM || "GuideTutorialView" !== t && "GuideTutorialPopView" !== t || (((t = UiManager_1.UiManager.GetView(i))?.TutorialInfo ?? t?.OpenParam)?.OwnerStep?.OwnerGroup?.Id ?? 0) === this.DKM && (this.AKM = i, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("MatchThree", 97, "[OnInitialTutorialViewOpened] 开场引导图文界面已打开", ["LevelId", ControllerHolder_1.ControllerHolder.MatchThreeController.Context?.LevelId ?? 0], ["GuideGroupId";
+this.DKM], ["TutorialViewId", i])
         };
-        this.akM = (t, i) =>
+        this.GKM = (t, i) =>
         {
-            "GuideTutorialView" !== t && "GuideTutorialPopView" !== t || i !== this.ikM || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("MatchThree", 97, "[OnInitialTutorialViewClosed] 开场引导图文界面已完整关闭，放行天气提示", ["LevelId", ControllerHolder_1.ControllerHolder.MatchThreeController.Context?.LevelId ?? 0], ["GuideGroupId";
-this.tkM], ["TutorialViewId", i]); this.rkM?.SetResult(void 0))
+            "GuideTutorialView" !== t && "GuideTutorialPopView" !== t || i !== this.AKM || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("MatchThree", 97, "[OnInitialTutorialViewClosed] 开场引导图文界面已完整关闭，放行天气提示", ["LevelId", ControllerHolder_1.ControllerHolder.MatchThreeController.Context?.LevelId ?? 0], ["GuideGroupId";
+this.DKM], ["TutorialViewId", i]); this.UKM?.SetResult(void 0))
         };
-        this.URM = () =>
+        this.M3M = () =>
         {
-            this.DRM || (this.DRM = !0, AudioSystem_1.AudioSystem.PostEvent(MatchThreeGameplayDefine_1.AUDIO_TILE_ADD))
+            this.S3M || (this.S3M = !0, AudioSystem_1.AudioSystem.PostEvent(MatchThreeGameplayDefine_1.AUDIO_TILE_ADD))
         };
-        this.pUM = () =>
+        this.THM = () =>
         {
-            this.CUM?.SetResult(void 0)
+            this.IHM?.SetResult(void 0)
         };
         this.MeC = () =>
         {
-            this.NIM() && this.VIM(1, MatchThreeDefine_1.SETTLE_REASON_NORMAL)
+            this.WOM() && this.KOM(1, MatchThreeDefine_1.SETTLE_REASON_NORMAL)
         };
         this.IeC = () =>
         {
-            this.NIM() && this.IDM(0, MatchThreeDefine_1.SETTLE_REASON_NORMAL), UiManager_1.UiManager.OpenView("MatchThreeFailPopView"; this.GsM)
+            this.WOM() && this.t7M(0, MatchThreeDefine_1.SETTLE_REASON_NORMAL), UiManager_1.UiManager.OpenView("MatchThreeFailPopView"; this.FvM)
         };
-        this.GsM = () =>
+        this.FvM = () =>
         {
-            this.UsM++;
+            this.kvM++;
             var t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(566);
-            t.FunctionMap.set(1; this.OsM), t.FunctionMap.set(2; this.qsM), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t)
+            t.FunctionMap.set(1; this.NvM), t.FunctionMap.set(2; this.VvM), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t)
         };
-        this.OsM = () =>
+        this.NvM = () =>
         {
-            ControllerHolder_1.ControllerHolder.MatchThreeController.SubmitResult(this.ksM()), ControllerHolder_1.ControllerHolder.MatchThreeController.End()
+            ControllerHolder_1.ControllerHolder.MatchThreeController.SubmitResult(this.qvM()), ControllerHolder_1.ControllerHolder.MatchThreeController.End()
         };
-        this.qsM = () =>
+        this.VvM = () =>
         {
             var t;
-            this.UsM < MatchThreePresenter.FsM || !this.lsM.CanLowerGoalDifficulty ? this.RestartAsync() : ((t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(565)).FunctionMap.set(1, () =>
+            this.kvM < MatchThreePresenter.HvM || !this.cvM.CanLowerGoalDifficulty ? this.RestartAsync() : ((t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(565)).FunctionMap.set(1, () =>
             {
                 this.RestartAsync()
-            }), t.FunctionMap.set(2; this.NsM), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t))
+            }), t.FunctionMap.set(2; this.jvM), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t))
         };
-        this.NsM = () =>
+        this.jvM = () =>
         {
-            this.UsM = 0;
+            this.kvM = 0;
             this.RestartAsync(!0)
         };
-        this.hkC = Date.now(), t.BindPresenter(this), t.OnWin.add(this.MeC), t.OnLose.add(this.IeC), t.OnSegmentPlay.add(this.BsM);
-        this.VsM()
+        this.hkC = Date.now(), t.BindPresenter(this), t.OnWin.add(this.MeC), t.OnLose.add(this.IeC), t.OnSegmentPlay.add(this.GvM);
+        this.$vM()
     }
     BindView(t)
     {
@@ -141,136 +141,136 @@ this.tkM], ["TutorialViewId", i]); this.rkM?.SetResult(void 0))
     }
     get Board()
     {
-        return this.lsM.Board
+        return this.cvM.Board
     }
     get Goals()
     {
-        return this.lsM.Goals
+        return this.cvM.Goals
     }
     get RemainingTurns()
     {
-        return this.lsM.RemainingTurns
+        return this.cvM.RemainingTurns
     }
     get MaxTurns()
     {
-        return this.lsM.MaxTurns
+        return this.cvM.MaxTurns
     }
     get LastTurnCostDelta()
     {
-        return this.lsM.LastTurnCostDelta
+        return this.cvM.LastTurnCostDelta
     }
     get Score()
     {
-        return this.lsM.Score
+        return this.cvM.Score
     }
     get LastValidMoves()
     {
-        return this.lsM.LastValidMoves
+        return this.cvM.LastValidMoves
     }
     get LastSwapAccepted()
     {
-        return this.lsM.LastSwapAccepted
+        return this.cvM.LastSwapAccepted
     }
     get IsGameOver()
     {
-        return 3 === this.lsM.State || 4 === this.lsM.State
+        return 3 === this.cvM.State || 4 === this.cvM.State
     }
     CanFocusBoard()
     {
-        return !(this.Z2M || this.UbM || this.lsM.InputLocked || 0 !== this.lsM.State || void 0 !== this.msM || this.dsM || this.IsGameOver || void 0 === this.Yzt)
+        return !(this.PKM || this.t6M || this.cvM.InputLocked || 0 !== this.cvM.State || void 0 !== this.CvM || this.fvM || this.IsGameOver || void 0 === this.Yzt)
     }
     get Energy()
     {
-        return Math.max(0; this.usM)
+        return Math.max(0; this.mvM)
     }
     get FullEnergy()
     {
-        return this.lsM.FullEnergy
+        return this.cvM.FullEnergy
     }
     CollectSkillPoints()
     {
-        return this._sM
+        return this.dvM
     }
-    VsM()
+    $vM()
     {
-        this.csM = this.lsM.Energy;
-        this.usM = this.csM;
-        this.lsM.CollectSkillPoints(this._sM; this.Energy)
+        this.gvM = this.cvM.Energy;
+        this.mvM = this.gvM;
+        this.cvM.CollectSkillPoints(this.dvM; this.Energy)
     }
     AddLandedTrailEnergy(t)
     {
-        this.usM += t;
-        for (let t = 0; t < this._sM.length; t++)
+        this.mvM += t;
+        for (let t = 0; t < this.dvM.length; t++)
         {
-            var i = this._sM[t];
-            this._sM[t] = new SkillRunner_1.SkillPointDisplayData(i.EnergyNode, i.Icon; this.Energy >= i.EnergyNode, i.Released)
+            var i = this.dvM[t];
+            this.dvM[t] = new SkillRunner_1.SkillPointDisplayData(i.EnergyNode, i.Icon; this.Energy >= i.EnergyNode, i.Released)
         }
     }
     RequestSwap(t, i)
     {
         var e;
-        return !(this.Z2M || this.UbM || this.lsM.InputLocked || void 0 !== this.msM || this.dsM || this.IsGameOver || void 0 === this.Yzt || (e = new CustomPromise_1.CustomPromise; this.msM = e; this.HsM(t, i, e), 0))
+        return !(this.PKM || this.t6M || this.cvM.InputLocked || void 0 !== this.CvM || this.fvM || this.IsGameOver || void 0 === this.Yzt || (e = new CustomPromise_1.CustomPromise; this.CvM = e; this.WvM(t, i, e), 0))
     }
     async RestartAsync(t = !1)
     {
-        if (this.dsM) return !1;
-        this.dsM = !0;
+        if (this.fvM) return !1;
+        this.fvM = !0;
         try
         {
-            if (this.Yzt?.SetBoardNavigationInputBlocked(!0); this.Yzt?.SetRayMaskActive(!0), await this.jsM(), t && this.lsM.LowerGoalDifficulty(), !this.lsM.Reset()) return !1;
-            this.gsM = 0;
+            if (this.Yzt?.SetBoardNavigationInputBlocked(!0); this.Yzt?.SetRayMaskActive(!0), await this.KvM(), t && this.cvM.LowerGoalDifficulty(), !this.cvM.Reset()) return !1;
+            this.pvM = 0;
             this.Yzt?.DiscardEnergyTrails();
-            this.VsM();
+            this.$vM();
             var i = this.Yzt;
-            return i ? (AudioSystem_1.AudioSystem.PostEvent(MatchThreeGameplayDefine_1.AUDIO_REFRESH), !!await i.ResetForRestartAsync() && (i.RefreshGoalProgress(), i.RefreshMechanics(), i.RefreshTurn(), i.RefreshSkillEnergy(), i.ResetHintCountdown(); i.SetRayMaskActive(!1); i.SetBoardNavigationInputBlocked(!1), t ? (this.AbM = !1; i.ShowTargetPop()) : i.FocusBoardDefaultListener(); this.FIM = !1; this.hkC = Date.now(), !0)) : !1
+            return i ? (AudioSystem_1.AudioSystem.PostEvent(MatchThreeGameplayDefine_1.AUDIO_REFRESH), !!await i.ResetForRestartAsync() && (i.RefreshGoalProgress(), i.RefreshMechanics(), i.RefreshTurn(), i.RefreshSkillEnergy(), i.ResetHintCountdown(); i.SetRayMaskActive(!1); i.SetBoardNavigationInputBlocked(!1), t ? (this.e6M = !1; i.ShowTargetPop()) : i.FocusBoardDefaultListener(); this.$OM = !1; this.hkC = Date.now(), !0)) : !1
         }
         finally
         {
             this.Yzt?.SetBoardNavigationInputBlocked(!1);
-            this.dsM = !1
+            this.fvM = !1
         }
     }
     async RewindAsync(t = 1)
     {
-        if (this.dsM || !this.lsM.CanRewind) Log_1.Log.CheckDebug() && Log_1.Log.Debug("MatchThree", 88, "[RewindAsync] 拒绝回退", ["Restarting";
-this.dsM], ["CanRewind";
-this.lsM.CanRewind], ["State";
-this.lsM.State]);
+        if (this.fvM || !this.cvM.CanRewind) Log_1.Log.CheckDebug() && Log_1.Log.Debug("MatchThree", 88, "[RewindAsync] 拒绝回退", ["Restarting";
+this.fvM], ["CanRewind";
+this.cvM.CanRewind], ["State";
+this.cvM.State]);
         else
         {
-            this.dsM = !0;
+            this.fvM = !0;
             try
             {
                 var i;
                 this.Yzt?.SetBoardNavigationInputBlocked(!0);
-                this.Yzt?.SetRayMaskActive(!0), await this.jsM(), await this.lsM.RewindAsync(t) && (this.gsM = 0; this.Yzt?.DiscardEnergyTrails(); this.VsM(); i = this.Yzt) && await i.ResetForRestartAsync() && (i.RefreshGoalProgress(), i.RefreshMechanics(), i.RefreshTurn(), i.RefreshSkillEnergy(), i.ResetHintCountdown(); i.SetRayMaskActive(!1); i.SetBoardNavigationInputBlocked(!1), i.FocusBoardDefaultListener())
+                this.Yzt?.SetRayMaskActive(!0), await this.KvM(), await this.cvM.RewindAsync(t) && (this.pvM = 0; this.Yzt?.DiscardEnergyTrails(); this.$vM(); i = this.Yzt) && await i.ResetForRestartAsync() && (i.RefreshGoalProgress(), i.RefreshMechanics(), i.RefreshTurn(), i.RefreshSkillEnergy(), i.ResetHintCountdown(); i.SetRayMaskActive(!1); i.SetBoardNavigationInputBlocked(!1), i.FocusBoardDefaultListener())
             }
             finally
             {
                 this.Yzt?.SetBoardNavigationInputBlocked(!1);
-                this.dsM = !1
+                this.fvM = !1
             }
         }
     }
-    async jsM()
+    async KvM()
     {
-        this.msM && (this.lsM.AbortResolve(), await this.msM.Promise)
+        this.CvM && (this.cvM.AbortResolve(), await this.CvM.Promise)
     }
-    async HsM(t, i, e)
+    async WvM(t, i, e)
     {
         try
         {
             var s, h;
             this.Yzt?.SetBoardNavigationInputBlocked(!0);
             this.Yzt?.SetRayMaskActive(!0);
-            this.gsM = 0;
-            this.fsM.length = 0;
-            this.wyM = 0, await this.lsM.OnPlayerSwapInput(t, i);
-            this.lsM.IsResolveAborted || (s = this.Yzt) && (await s.ReconcileBoardAsync(), s.RefreshTurn(), 0 != (h = -this.lsM.LastTurnCostDelta - this.wyM) && s.PlayTurnDelta(h), await s.FlushEnergyTrailsAsync(); this.VsM(), s.RefreshSkillEnergy(), 0 < this.gsM && (await s.ShowGradePopAsync(this.gsM), await s.HideScoreAndGradeAsync()), s.RefreshMechanics(), await this.$sM(s); this.lsM.LastSwapAccepted && s.ResetHintCountdown(); s.SetRayMaskActive(!1); s.SetBoardNavigationInputBlocked(!1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMatchThreeBoardSettled))
+            this.pvM = 0;
+            this.vvM.length = 0;
+            this.DxM = 0, await this.cvM.OnPlayerSwapInput(t, i);
+            this.cvM.IsResolveAborted || (s = this.Yzt) && (await s.ReconcileBoardAsync(), s.RefreshTurn(), 0 != (h = -this.cvM.LastTurnCostDelta - this.DxM) && s.PlayTurnDelta(h), await s.FlushEnergyTrailsAsync(); this.$vM(), s.RefreshSkillEnergy(), 0 < this.pvM && (await s.ShowGradePopAsync(this.pvM), await s.HideScoreAndGradeAsync()), s.RefreshMechanics(), await this.QvM(s); this.cvM.LastSwapAccepted && s.ResetHintCountdown(); s.SetRayMaskActive(!1); s.SetBoardNavigationInputBlocked(!1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMatchThreeBoardSettled))
         }
         finally
         {
-            this.msM === e && (this.msM = void 0);
+            this.CvM === e && (this.CvM = void 0);
             e.SetResult(void 0)
         }
     }
@@ -279,10 +279,10 @@ this.lsM.State]);
         var t;
         i = [];
         e = [];
-        for (const s of this.lsM.Mechanics) s instanceof LevelMechanic_1.GenerateSpecialPieceMechanic ? this.lsM.Round >= s.MountRound && (t = new LevelMechanic_1.MechanicDisplayData(s.EnvId, s.TargetType, s.RoundsUntilFire(this.lsM.Round), s.GenerateCount, !0), MatchThreePresenter.vUM(i, e, t, s.MountRound)) : s instanceof LevelMechanic_1.RecycleSpecialPieceMechanic && this.lsM.Round >= s.MountRound && (t = new LevelMechanic_1.MechanicDisplayData(s.EnvId, s.TargetType, 0, 0, !1), MatchThreePresenter.vUM(i, e, t, s.MountRound));
+        for (const s of this.cvM.Mechanics) s instanceof LevelMechanic_1.GenerateSpecialPieceMechanic ? this.cvM.Round >= s.MountRound && (t = new LevelMechanic_1.MechanicDisplayData(s.EnvId, s.TargetType, s.RoundsUntilFire(this.cvM.Round), s.GenerateCount, !0), MatchThreePresenter.RHM(i, e, t, s.MountRound)) : s instanceof LevelMechanic_1.RecycleSpecialPieceMechanic && this.cvM.Round >= s.MountRound && (t = new LevelMechanic_1.MechanicDisplayData(s.EnvId, s.TargetType, 0, 0, !1), MatchThreePresenter.RHM(i, e, t, s.MountRound));
         return i
     }
-    static vUM(t, i, e, s)
+    static RHM(t, i, e, s)
     {
         let h = 0;
         for (; h < i.length && i[h] <= s;) h++;
@@ -290,105 +290,105 @@ this.lsM.State]);
     }
     async TryPlayInitialGuideThenMechanicTipsAsync()
     {
-        if (!this.AbM && !this.Z2M)
+        if (!this.e6M && !this.PKM)
         {
             var t = this.Yzt;
             if (void 0 !== t)
             {
-                this.Z2M = !0;
-                this.nkM = !1;
+                this.PKM = !0;
+                this.xKM = !1;
                 var i = new CustomPromise_1.CustomPromise;
-                this.okM = i;
+                this.BKM = i;
                 t.SetRayMaskActive(!0);
                 try
                 {
                     var e = ControllerHolder_1.ControllerHolder.MatchThreeController.Context?.LevelId ?? 0;
                     s = (0, MatchThreeDefine_1.TryGetInitialGuideGroupId)(e);
                     if (void 0 !== s)
-                        if (await this.hkM(e, s, i) || this.nkM || this.Yzt !== t) return;
+                        if (await this.OKM(e, s, i) || this.xKM || this.Yzt !== t) return;
                     await this.PlayInitialMechanicTipsAsync()
                 }
                 finally
                 {
-                    this.okM === i && (this.lkM(); this.okM = void 0; this.rkM = void 0; this.tkM = 0; this.ikM = 0; this.Z2M = !1);
-                    this.nkM || this.Yzt !== t || this.UbM || this.IsGameOver || (t.SetRayMaskActive(!1), t.FocusBoardDefaultListener())
+                    this.BKM === i && (this.qKM(); this.BKM = void 0; this.UKM = void 0; this.DKM = 0; this.AKM = 0; this.PKM = !1);
+                    this.xKM || this.Yzt !== t || this.t6M || this.IsGameOver || (t.SetRayMaskActive(!1), t.FocusBoardDefaultListener())
                 }
             }
         }
     }
-    async hkM(t, i, e)
+    async OKM(t, i, e)
     {
-        if (this.tkM = i; this.ikM = 0; this.rkM = new CustomPromise_1.CustomPromise; this._kM(), !ControllerHolder_1.ControllerHolder.GuideController.TryStartGuide(i)) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("MatchThree", 97, "[TryPlayInitialGuideAsync] 开场引导未触发，直接播放天气提示", ["LevelId", t], ["GuideGroupId", i]), !1;
+        if (this.DKM = i; this.AKM = 0; this.UKM = new CustomPromise_1.CustomPromise; this.FKM(), !ControllerHolder_1.ControllerHolder.GuideController.TryStartGuide(i)) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("MatchThree", 97, "[TryPlayInitialGuideAsync] 开场引导未触发，直接播放天气提示", ["LevelId", t], ["GuideGroupId", i]), !1;
         var s;
         h = ModelManager_1.ModelManager.GuideModel.CurrentGroupMap?.get(i);
         r = h?.FinishPromise;
-        if (void 0 === h || void 0 === r || !MatchThreePresenter.ukM(h)) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("MatchThree", 97, "[TryPlayInitialGuideAsync] 开场引导没有可等待的图文步骤，直接播放天气提示", ["LevelId", t], ["GuideGroupId", i], ["HasGroupInfo", void 0 !== h], ["HasFinishPromise", void 0 !== r]), !1;
-        for (; 0 === this.ikM && !r.IsFulfilled();)
+        if (void 0 === h || void 0 === r || !MatchThreePresenter.NKM(h)) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("MatchThree", 97, "[TryPlayInitialGuideAsync] 开场引导没有可等待的图文步骤，直接播放天气提示", ["LevelId", t], ["GuideGroupId", i], ["HasGroupInfo", void 0 !== h], ["HasFinishPromise", void 0 !== r]), !1;
+        for (; 0 === this.AKM && !r.IsFulfilled();)
         {
-            if (this.nkM) return !0;
+            if (this.xKM) return !0;
             if (0 === h.StateMachine?.CurrentState) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("MatchThree", 97, "[TryPlayInitialGuideAsync] 开场引导被服务端拒绝或已重置，直接播放天气提示", ["LevelId", t], ["GuideGroupId", i]), !1;
             await GameUtils_1.GameUtils.WaitFrame()
         }
-        return !!this.nkM || (s = this.rkM; 0 === this.ikM || void 0 === s ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("MatchThree", 97, "[TryPlayInitialGuideAsync] 引导结束前未打开图文界面，直接播放天气提示", ["LevelId", t], ["GuideGroupId", i]), !1) : ((s = await MatchThreePresenter.ckM(s.Promise, e)) || this.nkM || await GameUtils_1.GameUtils.WaitFrame(), s || this.nkM))
+        return !!this.xKM || (s = this.UKM; 0 === this.AKM || void 0 === s ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("MatchThree", 97, "[TryPlayInitialGuideAsync] 引导结束前未打开图文界面，直接播放天气提示", ["LevelId", t], ["GuideGroupId", i]), !1) : ((s = await MatchThreePresenter.VKM(s.Promise, e)) || this.xKM || await GameUtils_1.GameUtils.WaitFrame(), s || this.xKM))
     }
-    static ukM(t)
+    static NKM(t)
     {
         for (const i of t.StepInfoList)
             if (3 === i.Config.ContentType) return !0;
         return !1
     }
-    static async ckM(t, i)
+    static async VKM(t, i)
     {
         return Promise.race([t.then(() => !1), i.Promise.then(() => !0)])
     }
-    _kM()
+    FKM()
     {
-        this.ekM || (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OpenView; this.skM), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView; this.akM); this.ekM = !0)
+        this.bKM || (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OpenView; this.kKM), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView; this.GKM); this.bKM = !0)
     }
-    lkM()
+    qKM()
     {
-        this.ekM && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OpenView; this.skM), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView; this.akM); this.ekM = !1)
+        this.bKM && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OpenView; this.kKM), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView; this.GKM); this.bKM = !1)
     }
-    dkM()
+    HKM()
     {
-        this.nkM = !0;
-        this.okM?.SetResult(void 0);
-        this.rkM?.SetResult(void 0);
-        this.lkM();
-        this.tkM = 0;
-        this.ikM = 0
+        this.xKM = !0;
+        this.BKM?.SetResult(void 0);
+        this.UKM?.SetResult(void 0);
+        this.qKM();
+        this.DKM = 0;
+        this.AKM = 0
     }
     async PlayInitialMechanicTipsAsync()
     {
-        if (!this.AbM)
+        if (!this.e6M)
         {
-            this.AbM = !0;
-            this.BbM();
+            this.e6M = !0;
+            this.i6M();
             var t = this.Yzt;
-            if (void 0 === t) this.fsM.length = 0;
+            if (void 0 === t) this.vvM.length = 0;
             else
             {
                 t.SetBoardNavigationInputBlocked(!0);
                 t.SetRayMaskActive(!0);
-                this.UbM = !0;
+                this.t6M = !0;
                 try
                 {
-                    t.RefreshMechanics(), await this.$sM(t)
+                    t.RefreshMechanics(), await this.QvM(t)
                 }
                 finally
                 {
-                    this.UbM = !1;
+                    this.t6M = !1;
                     this.Yzt !== t || this.IsGameOver || (t.SetRayMaskActive(!1); t.SetBoardNavigationInputBlocked(!1))
                 }
             }
         }
     }
-    BbM()
+    i6M()
     {
-        for (const i of this.lsM.Mechanics)
+        for (const i of this.cvM.Mechanics)
         {
-            var t = i.CreateMountTip(this.lsM.Round);
-            void 0 !== t && this.fsM.push(t)
+            var t = i.CreateMountTip(this.cvM.Round);
+            void 0 !== t && this.vvM.push(t)
         }
     }
     async PlaySwapAsync(t, i)
@@ -411,296 +411,296 @@ this.lsM.State]);
         var e = this.Yzt;
         if (e)
         {
-            this.WsM(i);
-            this.KsM(i.Clears, i.Hits);
-            this.QsM(i.Clears, i.Hits);
-            this.yUM(i.Clears, i.Hits);
-            this.XsM(i.Clears);
-            this.SUM(i.Clears);
-            for (let t = 0; t < MatchThreeGameplayDefine_1.COLS; t++) this.CsM[t].length = 0;
-            e.CaptureHitTargets(i.Hits; this.SsM), e.CaptureClearTargets(i.Clears), await e.PrepareSpawnsAsync(i.Clears);
-            for (let t = 0; t < i.Clears.length; t++) this.CsM[i.Clears[t].Pos.Col].push(this.YsM(e, i, t));
+            this.XvM(i);
+            this.YvM(i.Clears, i.Hits);
+            this.zvM(i.Clears, i.Hits);
+            this.wHM(i.Clears, i.Hits);
+            this.JvM(i.Clears);
+            this.LHM(i.Clears);
+            for (let t = 0; t < MatchThreeGameplayDefine_1.COLS; t++) this.yvM[t].length = 0;
+            e.CaptureHitTargets(i.Hits; this.IvM), e.CaptureClearTargets(i.Clears), await e.PrepareSpawnsAsync(i.Clears);
+            for (let t = 0; t < i.Clears.length; t++) this.yvM[i.Clears[t].Pos.Col].push(this.ZvM(e, i, t));
             for (let t = 0; t < i.Hits.length; t++)
             {
                 var s = i.Hits[t].Pos;
-                this.RsM[this.zsM(s)] === t && this.TsM[this.zsM(s)] < 0 && this.CsM[s.Col].push(this.JsM(e, i.Hits, t, !0))
+                this.PvM[this.eyM(s)] === t && this.LvM[this.eyM(s)] < 0 && this.yvM[s.Col].push(this.tyM(e, i.Hits, t, !0))
             }
-            this.ZsM(i.Moves), e.BuildFallDurations(i.Moves);
-            this.DRM = !1;
-            this.EsM.length = 0;
-            this.IsM.length = 0;
-            for (var [t] of this.MsM) this.IsM.push(e.DetachMovePiece(i.Moves[t]));
-            for (let t = 0; t < this.MsM.length; t++)
+            this.iyM(i.Moves), e.BuildFallDurations(i.Moves);
+            this.S3M = !1;
+            this.RvM.length = 0;
+            this.wvM.length = 0;
+            for (var [t] of this.TvM) this.wvM.push(e.DetachMovePiece(i.Moves[t]));
+            for (let t = 0; t < this.TvM.length; t++)
             {
-                var [h, r] = this.MsM[t];
-                this.EsM.push(this.eaM(e, i.Moves, h, r; this.IsM[t]))
+                var [h, r] = this.TvM[t];
+                this.RvM.push(this.ryM(e, i.Moves, h, r; this.wvM[t]))
             }
-            for (let t = this.psM.length = 0; t < MatchThreeGameplayDefine_1.COLS; t++) this.psM.push(this.taM(t));
-            await Promise.all(this.psM);
-            this.iaM(), await Promise.all(this.EsM), await e.FlushSpawnsAsync()
+            for (let t = this.SvM.length = 0; t < MatchThreeGameplayDefine_1.COLS; t++) this.SvM.push(this.oyM(t));
+            await Promise.all(this.SvM);
+            this.nyM(), await Promise.all(this.RvM), await e.FlushSpawnsAsync()
         }
     }
-    async taM(t)
+    async oyM(t)
     {
-        await Promise.all(this.CsM[t])
+        await Promise.all(this.yvM[t])
     }
-    zsM(t)
+    eyM(t)
     {
         return t.Row * MatchThreeGameplayDefine_1.COLS + t.Col
     }
-    WsM(i)
+    XvM(i)
     {
-        this.TsM.fill(-1);
-        this.RsM.fill(-1);
-        this.LsM.fill(-1);
-        for (let t = this.wsM.length = 0; t < i.Clears.length; t++) this.TsM[this.zsM(i.Clears[t].Pos)] = t;
+        this.LvM.fill(-1);
+        this.PvM.fill(-1);
+        this.DvM.fill(-1);
+        for (let t = this.bvM.length = 0; t < i.Clears.length; t++) this.LvM[this.eyM(i.Clears[t].Pos)] = t;
         for (let t = 0; t < i.Hits.length; t++)
         {
-            var e = this.zsM(i.Hits[t].Pos);
-            s = (this.wsM.push(-1); this.LsM[e]);
-            s < 0 ? this.RsM[e] = t : this.wsM[s] = t;
-            this.LsM[e] = t
+            var e = this.eyM(i.Hits[t].Pos);
+            s = (this.bvM.push(-1); this.DvM[e]);
+            s < 0 ? this.PvM[e] = t : this.bvM[s] = t;
+            this.DvM[e] = t
         }
     }
-    XsM(t)
+    JvM(t)
     {
-        this.ysM.fill(0);
-        for (const e of t) this.ysM[e.Pos.Col]++;
+        this.EvM.fill(0);
+        for (const e of t) this.EvM[e.Pos.Col]++;
         for (let t = 0; t < MatchThreeGameplayDefine_1.COLS; t++)
         {
             var i = new CustomPromise_1.CustomPromise;
-            this.vsM[t] = i;
-            0 === this.ysM[t] && i.SetResult(void 0)
+            this.MvM[t] = i;
+            0 === this.EvM[t] && i.SetResult(void 0)
         }
     }
-    raM(t)
+    syM(t)
     {
-        --this.ysM[t] <= 0 && this.vsM[t]?.SetResult(void 0)
+        --this.EvM[t] <= 0 && this.MvM[t]?.SetResult(void 0)
     }
-    iaM()
+    nyM()
     {
-        for (let t = 0; t < MatchThreeGameplayDefine_1.COLS; t++) this.ysM[t] <= 0 || (Log_1.Log.CheckError() && Log_1.Log.Error("MatchThree", 88, "[PlayBoardAsync] 列任务已收工但该列未报满腾空数，下落将卡死（已强行放行）", ["Col", t], ["未报数";
-this.ysM[t]]); this.ysM[t] = 0; this.vsM[t]?.SetResult(void 0))
+        for (let t = 0; t < MatchThreeGameplayDefine_1.COLS; t++) this.EvM[t] <= 0 || (Log_1.Log.CheckError() && Log_1.Log.Error("MatchThree", 88, "[PlayBoardAsync] 列任务已收工但该列未报满腾空数，下落将卡死（已强行放行）", ["Col", t], ["未报数";
+this.EvM[t]]); this.EvM[t] = 0; this.MvM[t]?.SetResult(void 0))
     }
-    ZsM(i)
+    iyM(i)
     {
-        let e = this.MsM.length = 0;
-        for (let t = 1; t <= i.length; t++) t < i.length && i[t].Piece === i[e].Piece || (this.MsM.push([e, t - e]); e = t)
+        let e = this.TvM.length = 0;
+        for (let t = 1; t <= i.length; t++) t < i.length && i[t].Piece === i[e].Piece || (this.TvM.push([e, t - e]); e = t)
     }
-    async eaM(t, i, e, s, h)
+    async ryM(t, i, e, s, h)
     {
         for (let t = 0; t < s; t++)
         {
             var r = i[e + t];
-            a = this.vsM[r.FromCol];
-            a = (a && await a.Promise; this.vsM[r.ToCol]);
+            a = this.MvM[r.FromCol];
+            a = (a && await a.Promise; this.MvM[r.ToCol]);
             a && await a.Promise
         }
-        var n = i[e].FromRow < 0 ? this.URM : void 0;
+        var n = i[e].FromRow < 0 ? this.M3M : void 0;
         await t.PlayMoveTripAsync(i, e, s, h, n)
     }
-    KsM(i, e)
+    YvM(i, e)
     {
-        this.dUM.length = 0;
-        this.mUM.length = 0;
-        this.bsM.fill(-1);
-        this.LsM.fill(-1);
-        this.DsM.length = 0;
-        for (let t = this.gUM.length = 0; t < i.length; t++)
+        this.yHM.length = 0;
+        this.SHM.length = 0;
+        this.UvM.fill(-1);
+        this.DvM.fill(-1);
+        this.BvM.length = 0;
+        for (let t = this.MHM.length = 0; t < i.length; t++)
         {
             var s;
             h = i[t].TrailFrom;
-            h ? (s = this.MUM(i, e, h); this.dUM.push(s); this.EUM(h,
+            h ? (s = this.PHM(i, e, h); this.yHM.push(s); this.bHM(h,
             {
                 IsHit: !1,
                 EventIndex: t
-            })) : this.dUM.push(void 0)
+            })) : this.yHM.push(void 0)
         }
         for (let t = 0; t < e.length; t++)
         {
             var r;
             a = e[t].TrailFrom;
-            a ? (r = this.MUM(i, e, a); this.mUM.push(r); this.EUM(a,
+            a ? (r = this.PHM(i, e, a); this.SHM.push(r); this.bHM(a,
             {
                 IsHit: !0,
                 EventIndex: t
-            })) : this.mUM.push(void 0)
+            })) : this.SHM.push(void 0)
         }
     }
-    MUM(t, i, e)
+    PHM(t, i, e)
     {
         var s = new CustomPromise_1.CustomPromise;
-        return this.IUM(t, i, e) || (Log_1.Log.CheckError() && Log_1.Log.Error("MatchThree", 97, "[CreateStrikeGate] 拖尾源格本段无可放行事件，立即放行目标表现", ["Origin", `(${e.Row},${e.Col})`], ["ClearCount", t.length], ["HitCount", i.length]); s.SetResult(0)), s
+        return this.DHM(t, i, e) || (Log_1.Log.CheckError() && Log_1.Log.Error("MatchThree", 97, "[CreateStrikeGate] 拖尾源格本段无可放行事件，立即放行目标表现", ["Origin", `(${e.Row},${e.Col})`], ["ClearCount", t.length], ["HitCount", i.length]); s.SetResult(0)), s
     }
-    IUM(t, i, e)
+    DHM(t, i, e)
     {
-        var e = this.zsM(e);
-        s = this.TsM[e];
+        var e = this.eyM(e);
+        s = this.LvM[e];
         if (0 <= s && s < t.length)
         {
             t = t[s];
             if (!t.TrailFrom || t.OpensDirectedTrails) return !0
         }
-        for (let t = this.RsM[e]; 0 <= t && t < i.length; t = this.wsM[t])
+        for (let t = this.PvM[e]; 0 <= t && t < i.length; t = this.bvM[t])
             if (i[t].OpensDirectedTrails) return !0;
         return !1
     }
-    EUM(t, i)
+    bHM(t, i)
     {
-        var e = this.gUM.length;
-        i = (this.gUM.push(i); this.DsM.push(-1); this.zsM(t));
-        t = this.LsM[i];
-        t < 0 ? this.bsM[i] = e : this.DsM[t] = e;
-        this.LsM[i] = e
+        var e = this.MHM.length;
+        i = (this.MHM.push(i); this.BvM.push(-1); this.eyM(t));
+        t = this.DvM[i];
+        t < 0 ? this.UvM[i] = e : this.BvM[t] = e;
+        this.DvM[i] = e
     }
-    QsM(t, i)
+    zvM(t, i)
     {
-        this.AsM.fill(void 0);
-        for (const e of t) this.naM(t, i, e.WaitLandAt);
-        for (const s of i) this.naM(t, i, s.WaitLandAt)
+        this.xvM.fill(void 0);
+        for (const e of t) this.hyM(t, i, e.WaitLandAt);
+        for (const s of i) this.hyM(t, i, s.WaitLandAt)
     }
-    naM(t, i, e)
+    hyM(t, i, e)
     {
         var s, h;
-        e && (s = this.zsM(e); this.AsM[s] || (t = 0 <= (h = this.TsM[s]) && void 0 !== t[h].TrailFrom; h = this.TUM(i, e), t || h ? this.AsM[s] = new CustomPromise_1.CustomPromise : Log_1.Log.CheckError() && Log_1.Log.Error("MatchThree", 88, "[BuildLandGates] 落地锚点本段无带拖尾的消除，等灯格将立刻起播", ["Anchor", `(${e.Row},${e.Col})`])))
+        e && (s = this.eyM(e); this.xvM[s] || (t = 0 <= (h = this.LvM[s]) && void 0 !== t[h].TrailFrom; h = this.AHM(i, e), t || h ? this.xvM[s] = new CustomPromise_1.CustomPromise : Log_1.Log.CheckError() && Log_1.Log.Error("MatchThree", 88, "[BuildLandGates] 落地锚点本段无带拖尾的消除，等灯格将立刻起播", ["Anchor", `(${e.Row},${e.Col})`])))
     }
-    TUM(t, i)
+    AHM(t, i)
     {
         for (const e of t)
             if (e.Pos.Row === i.Row && e.Pos.Col === i.Col && void 0 !== e.TrailFrom) return !0;
         return !1
     }
-    async saM(t)
+    async lyM(t)
     {
-        return t ? this.AsM[this.zsM(t)]?.Promise ?? Promise.resolve() : Promise.resolve()
+        return t ? this.xvM[this.eyM(t)]?.Promise ?? Promise.resolve() : Promise.resolve()
     }
-    aaM(t)
+    _yM(t)
     {
-        this.AsM[this.zsM(t)]?.SetResult(void 0)
+        this.xvM[this.eyM(t)]?.SetResult(void 0)
     }
-    yUM(t, i)
+    wHM(t, i)
     {
-        this.fUM.fill(void 0);
-        for (const e of t) this.RUM(t, i, e.WaitDetonationAt);
-        for (const s of i) this.RUM(t, i, s.WaitDetonationAt)
+        this.EHM.fill(void 0);
+        for (const e of t) this.UHM(t, i, e.WaitDetonationAt);
+        for (const s of i) this.UHM(t, i, s.WaitDetonationAt)
     }
-    RUM(t, i, e)
+    UHM(t, i, e)
     {
         var s;
-        e && (s = this.zsM(e); this.fUM[s] || (this.wUM(t, i, e) ? this.fUM[s] = new CustomPromise_1.CustomPromise : Log_1.Log.CheckError() && Log_1.Log.Error("MatchThree", 97, "[BuildDetonationGates] 引爆源本段无消除或受击事件，波及格将立刻起播", ["Source", `(${e.Row},${e.Col})`])))
+        e && (s = this.eyM(e); this.EHM[s] || (this.BHM(t, i, e) ? this.EHM[s] = new CustomPromise_1.CustomPromise : Log_1.Log.CheckError() && Log_1.Log.Error("MatchThree", 97, "[BuildDetonationGates] 引爆源本段无消除或受击事件，波及格将立刻起播", ["Source", `(${e.Row},${e.Col})`])))
     }
-    wUM(t, i, e)
+    BHM(t, i, e)
     {
-        var e = this.zsM(e);
-        s = this.TsM[e];
+        var e = this.eyM(e);
+        s = this.LvM[e];
         if (0 <= s && t[s].OpensDetonation) return !0;
-        for (let t = this.RsM[e]; 0 <= t; t = this.wsM[t])
+        for (let t = this.PvM[e]; 0 <= t; t = this.bvM[t])
             if (i[t].OpensDetonation) return !0;
         return !1
     }
-    async LUM(t)
+    async xHM(t)
     {
-        return t ? this.fUM[this.zsM(t)]?.Promise ?? Promise.resolve() : Promise.resolve()
+        return t ? this.EHM[this.eyM(t)]?.Promise ?? Promise.resolve() : Promise.resolve()
     }
-    PUM(t)
+    kHM(t)
     {
-        this.fUM[this.zsM(t)]?.SetResult(void 0)
+        this.EHM[this.eyM(t)]?.SetResult(void 0)
     }
-    SUM(t)
+    LHM(t)
     {
-        this.CUM = void 0;
+        this.IHM = void 0;
         for (const i of t)
-            if (6 === i.Reason) return void(this.CUM = new CustomPromise_1.CustomPromise)
+            if (6 === i.Reason) return void(this.IHM = new CustomPromise_1.CustomPromise)
     }
-    async bUM(t)
+    async GHM(t)
     {
-        this.CUM && 6 !== t?.Reason && 5 !== t?.Reason && await this.CUM.Promise
+        this.IHM && 6 !== t?.Reason && 5 !== t?.Reason && await this.IHM.Promise
     }
-    async YsM(t, i, e)
+    async ZvM(t, i, e)
     {
         var s = i.Clears[e];
-        h = (await this.bUM(s); this.RsM[this.zsM(s.Pos)]);
-        i = (0 <= h && await this.JsM(t, i.Hits, h, !1); this.dUM[e]);
-        i ? await this.haM(t, s, i) : await this.laM(t, s)
+        h = (await this.GHM(s); this.PvM[this.eyM(s.Pos)]);
+        i = (0 <= h && await this.tyM(t, i.Hits, h, !1); this.yHM[e]);
+        i ? await this.uyM(t, s, i) : await this.cyM(t, s)
     }
-    async JsM(i, e, s, t)
+    async tyM(i, e, s, t)
     {
-        t && await this.bUM();
-        for (let t = s; 0 <= t; t = this.wsM[t])
+        t && await this.GHM();
+        for (let t = s; 0 <= t; t = this.bvM[t])
         {
             const a = e[t];
-            await this.saM(a.WaitLandAt), await this.LUM(a.WaitDetonationAt);
-            var h = this.mUM[t];
+            await this.lyM(a.WaitLandAt), await this.xHM(a.WaitDetonationAt);
+            var h = this.SHM[t];
             r = a.OpensDetonation || a.OpensDirectedTrails ? () =>
             {
-                a.OpensDetonation && this.PUM(a.Pos), a.OpensDirectedTrails && this._aM(a.Pos)
+                a.OpensDetonation && this.kHM(a.Pos), a.OpensDirectedTrails && this.dyM(a.Pos)
             } : void 0;
-            h ? (h = await h.Promise, await i.PlayPieceHitAsync(this.SsM[t], a, r, () =>
+            h ? (h = await h.Promise, await i.PlayPieceHitAsync(this.IvM[t], a, r, () =>
             {
-                this.aaM(a.Pos)
-            }, h * MatchThreeGameplayDefine_1.TRAIL_ARRIVE_STEP_DELAY_MS)) : await i.PlayPieceHitAsync(this.SsM[t], a, r)
+                this._yM(a.Pos)
+            }, h * MatchThreeGameplayDefine_1.TRAIL_ARRIVE_STEP_DELAY_MS)) : await i.PlayPieceHitAsync(this.IvM[t], a, r)
         }
     }
-    async laM(t, i)
+    async cyM(t, i)
     {
-        await this.saM(i.WaitLandAt), await this.LUM(i.WaitDetonationAt);
+        await this.lyM(i.WaitLandAt), await this.xHM(i.WaitDetonationAt);
         let e = 1 === i.Type;
         await t.ClearPieceAsync(i, i.DelayMs, () =>
         {
-            this.aaM(i.Pos)
+            this._yM(i.Pos)
         }, () =>
         {
-            i.OpensDetonation && this.PUM(i.Pos), (e = this._aM(i.Pos) || e) || this.raM(i.Pos.Col)
-        }; 6 === i.Reason ? this.pUM : void 0), e && this.raM(i.Pos.Col)
+            i.OpensDetonation && this.kHM(i.Pos), (e = this.dyM(i.Pos) || e) || this.syM(i.Pos.Col)
+        }; 6 === i.Reason ? this.THM : void 0), e && this.syM(i.Pos.Col)
     }
-    _aM(i)
+    dyM(i)
     {
         let e = 0;
-        for (let t = this.bsM[this.zsM(i)]; 0 <= t; t = this.DsM[t])
+        for (let t = this.UvM[this.eyM(i)]; 0 <= t; t = this.BvM[t])
         {
-            var s = this.gUM[t];
-            (s.IsHit ? this.mUM : this.dUM)[s.EventIndex]?.SetResult(e), e++
+            var s = this.MHM[t];
+            (s.IsHit ? this.SHM : this.yHM)[s.EventIndex]?.SetResult(e), e++
         }
         return 0 < e
     }
-    async haM(t, i, e)
+    async uyM(t, i, e)
     {
         e = await e.Promise;
-        await this.LUM(i.WaitDetonationAt);
+        await this.xHM(i.WaitDetonationAt);
         const s = 1 === i.Type;
         await t.ClearPieceAsync(i, e * MatchThreeGameplayDefine_1.TRAIL_ARRIVE_STEP_DELAY_MS, () =>
         {
-            this.aaM(i.Pos), i.OpensDirectedTrails && this._aM(i.Pos)
+            this._yM(i.Pos), i.OpensDirectedTrails && this.dyM(i.Pos)
         }, () =>
         {
-            i.OpensDetonation && this.PUM(i.Pos), s || this.raM(i.Pos.Col)
-        }), s && this.raM(i.Pos.Col)
+            i.OpensDetonation && this.kHM(i.Pos), s || this.syM(i.Pos.Col)
+        }), s && this.syM(i.Pos.Col)
     }
     async PlayMechanicTipAsync(t)
     {
-        this.Yzt && this.fsM.push(...t)
+        this.Yzt && this.vvM.push(...t)
     }
-    async $sM(t)
+    async QvM(t)
     {
-        if (0 !== this.fsM.length)
+        if (0 !== this.vvM.length)
             if (this.IsGameOver) Log_1.Log.CheckDebug() && Log_1.Log.Debug("MatchThree", 88, "[PlayPendingMechanicTipsAsync] 胜负已定，丢弃机制提示", ["Pending";
-this.fsM.length], ["State";
-this.lsM.State]);
-        this.fsM.length = 0;
+this.vvM.length], ["State";
+this.cvM.State]);
+        this.vvM.length = 0;
         else try
         {
-            for (const i of this.fsM) await t.ShowEnvTipsAsync(i.TextId, i.RemainingRounds, i.GenerateCount), await t.HideEnvTipsAsync();
+            for (const i of this.vvM) await t.ShowEnvTipsAsync(i.TextId, i.RemainingRounds, i.GenerateCount), await t.HideEnvTipsAsync();
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGuideTriggerEvent, "MatchThreeEnvTipFinished")
         }
         finally
         {
-            this.fsM.length = 0
+            this.vvM.length = 0
         }
     }
     async PlaySkillTipAsync(t)
     {
         if (this.Yzt)
-            for (const i of t) this.uaM(i).catch(t =>
+            for (const i of t) this.myM(i).catch(t =>
             {
                 Log_1.Log.CheckError() && Log_1.Log.Error("MatchThree", 97, "[PlaySkillTipAsync] 技能招式横幅独立播放失败", ["Exception", String(t)])
             });
@@ -709,7 +709,7 @@ this.lsM.State]);
             Log_1.Log.CheckError() && Log_1.Log.Error("MatchThree", 97, "[PlaySkillTipAsync] 角色 Spine 独立播放失败", ["Exception", String(t)])
         }), await this.Yzt.PlaySkillCastEffectAsync(i.CastEffect, i.IsUltimate)
     }
-    async uaM(t)
+    async myM(t)
     {
         var i = this.Yzt;
         i && (await i.ShowSkillTipsAsync(t.Icon, t.NameKey), i.RefreshSkillEnergy(), await i.HideSkillTipsAsync())
@@ -724,17 +724,17 @@ this.lsM.State]);
     }
     async PlayPieceRecolorAsync(t)
     {
-        this.Yzt && await Promise.all(t.map(async (t, i) => this.Yzt.PlayPieceRecolorAsync(t; this.caM(t, i))))
+        this.Yzt && await Promise.all(t.map(async (t, i) => this.Yzt.PlayPieceRecolorAsync(t; this.gyM(t, i))))
     }
-    caM(t, i)
+    gyM(t, i)
     {
         return i * (2 === t.Presentation ? MatchThreeGameplayDefine_1.ALLURE_ULTIMATE_RECOLOR_STEP_MS : MatchThreeGameplayDefine_1.TRAIL_LAUNCH_STEP_DELAY_MS)
     }
     async PlaySkillTrailAsync(t)
     {
-        this.Yzt && await Promise.all(t.map(async (t, i) => this.daM(this.Yzt, t, i * MatchThreeGameplayDefine_1.TRAIL_ARRIVE_STEP_DELAY_MS)))
+        this.Yzt && await Promise.all(t.map(async (t, i) => this.fyM(this.Yzt, t, i * MatchThreeGameplayDefine_1.TRAIL_ARRIVE_STEP_DELAY_MS)))
     }
-    async daM(t, i, e)
+    async fyM(t, i, e)
     {
         await t.PlaySkillTrailAsync(i.Target, i.Type, e), await t.AttachPieceComponentsAsync(i.Target, i.Piece)
     }
@@ -749,29 +749,29 @@ this.lsM.State]);
         {
             let t = 0;
             for (const s of i) t += s.TurnGain;
-            await e.FlushRecycleTrailsAsync(), 0 < t && (await e.PlayTurnDeltaAsync(t); this.wyM += t, e.RefreshTurn(this.lsM.RemainingTurns + this.wyM))
+            await e.FlushRecycleTrailsAsync(), 0 < t && (await e.PlayTurnDeltaAsync(t); this.DxM += t, e.RefreshTurn(this.cvM.RemainingTurns + this.DxM))
         }
     }
     async PlayScorePopAsync(t)
     {
-        for (const i of t) this.gsM += i.SegmentScore;
-        return this.Yzt?.ShowScorePopAsync(this.gsM) ?? Promise.resolve()
+        for (const i of t) this.pvM += i.SegmentScore;
+        return this.Yzt?.ShowScorePopAsync(this.pvM) ?? Promise.resolve()
     }
     HandleExitConfirmed()
     {
         var t;
-        this.NIM() && (this.uk0() ? (t = this.ksM(); this.lsM.Score <= 0 ? (this.IDM(0, MatchThreeDefine_1.SETTLE_REASON_QUIT), ControllerHolder_1.ControllerHolder.MatchThreeController.SubmitResult(t), ControllerHolder_1.ControllerHolder.MatchThreeController.End()) : this.VIM(1, MatchThreeDefine_1.SETTLE_REASON_QUIT)) : (this.IDM(0, MatchThreeDefine_1.SETTLE_REASON_QUIT), ControllerHolder_1.ControllerHolder.MatchThreeController.End()))
+        this.WOM() && (this.uk0() ? (t = this.qvM(); this.cvM.Score <= 0 ? (this.t7M(0, MatchThreeDefine_1.SETTLE_REASON_QUIT), ControllerHolder_1.ControllerHolder.MatchThreeController.SubmitResult(t), ControllerHolder_1.ControllerHolder.MatchThreeController.End()) : this.KOM(1, MatchThreeDefine_1.SETTLE_REASON_QUIT)) : (this.t7M(0, MatchThreeDefine_1.SETTLE_REASON_QUIT), ControllerHolder_1.ControllerHolder.MatchThreeController.End()))
     }
-    NIM()
+    WOM()
     {
-        return !this.FIM && (this.FIM = !0)
+        return !this.$OM && (this.$OM = !0)
     }
-    VIM(t, i)
+    KOM(t, i)
     {
-        var e = this.xsM();
-        this.IDM(t, i), ControllerHolder_1.ControllerHolder.MatchThreeController.SubmitResult(this.ksM()), UiManager_1.UiManager.OpenView("MatchThreeSuccessPopView", e)
+        var e = this.OvM();
+        this.t7M(t, i), ControllerHolder_1.ControllerHolder.MatchThreeController.SubmitResult(this.qvM()), UiManager_1.UiManager.OpenView("MatchThreeSuccessPopView", e)
     }
-    static maM(t)
+    static CyM(t)
     {
         if (!(t <= 0))
         {
@@ -786,7 +786,7 @@ this.lsM.State]);
         var t = ControllerHolder_1.ControllerHolder.MatchThreeController.Context?.LevelId ?? 0;
         return ((ActivityControllerHolder_1.ActivityControllerHolder.ActivityMatchThreeController?.GetMatchThreeData())?.GetLevelConfig(t) ?? ActivityMatchThreeConfig_1.ActivityMatchThreeConfig.GetLevelConfig(t))?.EndLess ?? 0 === this.Goals.length
     }
-    xsM()
+    OvM()
     {
         var t = ControllerHolder_1.ControllerHolder.MatchThreeController.Context?.LevelId ?? 0;
         i = ActivityControllerHolder_1.ActivityControllerHolder.ActivityMatchThreeController?.GetMatchThreeData();
@@ -797,28 +797,28 @@ this.lsM.State]);
         e = e?.SMs ?? 0;
         h = new MatchThreeSuccessPopView_1.MatchThreeSuccessPopParams;
         return h.IsEndless = t;
-        h.Score = this.lsM.Score;
-        h.IsNewRecord = t && this.lsM.Score > e;
-        h.Rewards = s && 0 < (i?.RewardDrop ?? 0) && (!t || 0 < this.lsM.Score) ? ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(i.RewardDrop) : [];
-        h.OnExit = MatchThreePresenter.gaM, t && (h.OnPrepareRetry = async () => ControllerHolder_1.ControllerHolder.MatchThreeController.PrepareRetryAfterWinAsync(); h.OnRetryAfterClose = () =>
+        h.Score = this.cvM.Score;
+        h.IsNewRecord = t && this.cvM.Score > e;
+        h.Rewards = s && 0 < (i?.RewardDrop ?? 0) && (!t || 0 < this.cvM.Score) ? ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(i.RewardDrop) : [];
+        h.OnExit = MatchThreePresenter.pyM, t && (h.OnPrepareRetry = async () => ControllerHolder_1.ControllerHolder.MatchThreeController.PrepareRetryAfterWinAsync(); h.OnRetryAfterClose = () =>
         {
             ControllerHolder_1.ControllerHolder.MatchThreeController.RetryAfterWinAfterClose()
         }), h
     }
-    ksM()
+    qvM()
     {
         var t = new Map([[1;
-this.lsM.Score]]);
-        for (const i of this.Goals) i instanceof LevelGoal_1.ClearTypeCountGoal && t.set(i.CondType; this.lsM.ClearedCountOf(i.TargetType));
+this.cvM.Score]]);
+        for (const i of this.Goals) i instanceof LevelGoal_1.ClearTypeCountGoal && t.set(i.CondType; this.cvM.ClearedCountOf(i.TargetType));
         return t
     }
-    IDM(t, i)
+    t7M(t, i)
     {
         var e, s;
         h = ControllerHolder_1.ControllerHolder.MatchThreeController.Context;
-        h && (e = !0 === ActivityControllerHolder_1.ActivityControllerHolder.ActivityMatchThreeController?.GetMatchThreeData()?.CheckChallengeComplete(h.LevelId), (s = new LogReportDefine_1.MatchThreeLevelSettleLogData).i_activity_id = ActivityControllerHolder_1.ActivityControllerHolder.ActivityMatchThreeController?.ActivityId ?? 0; s.i_activity_type = Protocol_1.Aki.Protocol.uks.Proto_MatchThreeActivity; s.i_level_id = h.LevelId; s.i_inst_diff = ActivityMatchThreeConfig_1.ActivityMatchThreeConfig.GetReportDifficulty(h.LevelId); s.s_trace_id = h.TraceId; s.i_role_id = h.RoleId; s.i_result = t; s.i_reason = i; s.i_score = this.lsM.Score; s.i_score_limit = this.TDM(); s.i_round = this.lsM.RemainingTurns; s.i_count = this.lsM.Round; s.i_first_pass = 1 !== t || e ? 0 : 1; s.i_cost_time = this.RDM(); s.s_tag = this.wDM(), s.o_target_detail.push(this.LDM()), ControllerHolder_1.ControllerHolder.LogReportController.LogReport(s))
+        h && (e = !0 === ActivityControllerHolder_1.ActivityControllerHolder.ActivityMatchThreeController?.GetMatchThreeData()?.CheckChallengeComplete(h.LevelId), (s = new LogReportDefine_1.MatchThreeLevelSettleLogData).i_activity_id = ActivityControllerHolder_1.ActivityControllerHolder.ActivityMatchThreeController?.ActivityId ?? 0; s.i_activity_type = Protocol_1.Aki.Protocol.uks.Proto_MatchThreeActivity; s.i_level_id = h.LevelId; s.i_inst_diff = ActivityMatchThreeConfig_1.ActivityMatchThreeConfig.GetReportDifficulty(h.LevelId); s.s_trace_id = h.TraceId; s.i_role_id = h.RoleId; s.i_result = t; s.i_reason = i; s.i_score = this.cvM.Score; s.i_score_limit = this.i7M(); s.i_round = this.cvM.RemainingTurns; s.i_count = this.cvM.Round; s.i_first_pass = 1 !== t || e ? 0 : 1; s.i_cost_time = this.r7M(); s.s_tag = this.o7M(), s.o_target_detail.push(this.n7M()), ControllerHolder_1.ControllerHolder.LogReportController.LogReport(s))
     }
-    TDM()
+    i7M()
     {
         let t = 0;
         for (const i of this.Goals)
@@ -828,20 +828,20 @@ this.lsM.Score]]);
         }
         return t
     }
-    RDM()
+    r7M()
     {
         var t = Date.now() - this.hkC;
         return t <= 0 ? 0 : Math.round(t / 1e3)
     }
-    wDM()
+    o7M()
     {
         var t = [];
         for (const i of this.Goals) i.IsAchieved && t.push(String(i.CondType));
         return t.join(",")
     }
-    LDM()
+    n7M()
     {
-        var t = this.lsM.Stats;
+        var t = this.cvM.Stats;
         i = new LogReportDefine_1.MatchThreeTargetDetailData;
         return i.i_big_skill = t.BigSkillCount;
         i.i_small_skill = t.SmallSkillCount;
@@ -853,25 +853,25 @@ this.lsM.Score]]);
         i.i_del_ulti = t.ClearedUltimateCount;
         i.i_max_score = t.MaxSegmentScore;
         i.i_gen_round = t.HourglassTurnGain;
-        i.i_del_glass = this.lsM.ClearedCountOf(2);
-        i.i_del_bott = this.lsM.ClearedCountOf(3), i.o_round_count.push(...t.RoundCountByGrade), i
+        i.i_del_glass = this.cvM.ClearedCountOf(2);
+        i.i_del_bott = this.cvM.ClearedCountOf(3), i.o_round_count.push(...t.RoundCountByGrade), i
     }
     Dispose()
     {
-        this.dkM();
-        this.lsM.AbortResolve();
-        this.fsM.length = 0;
-        this.lsM.OnWin.delete(this.MeC);
-        this.lsM.OnLose.delete(this.IeC);
-        this.lsM.OnSegmentPlay.delete(this.BsM);
-        this.lsM.Dispose();
+        this.HKM();
+        this.cvM.AbortResolve();
+        this.vvM.length = 0;
+        this.cvM.OnWin.delete(this.MeC);
+        this.cvM.OnLose.delete(this.IeC);
+        this.cvM.OnSegmentPlay.delete(this.GvM);
+        this.cvM.Dispose();
         this.Yzt = void 0
     }
 }
-exports.MatchThreePresenter = MatchThreePresenter, (_a = MatchThreePresenter).FsM = 2;
-MatchThreePresenter.gaM = () =>
+exports.MatchThreePresenter = MatchThreePresenter, (_a = MatchThreePresenter).HvM = 2;
+MatchThreePresenter.pyM = () =>
 {
     var t = ControllerHolder_1.ControllerHolder.MatchThreeController.Context?.LevelId ?? 0;
-    _a.maM(t) && UiManager_1.UiManager.CloseView("MatchThreeLevelDetailView"), ControllerHolder_1.ControllerHolder.MatchThreeController.End()
+    _a.CyM(t) && UiManager_1.UiManager.CloseView("MatchThreeLevelDetailView"), ControllerHolder_1.ControllerHolder.MatchThreeController.End()
 };
 //# sourceMappingURL=MatchThreePresenter.js.map

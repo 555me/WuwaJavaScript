@@ -7,7 +7,7 @@ __decorate = this && this.__decorate || function (t, e, i, o)
     h = s < 3 ? e : null === o ? o = Object.getOwnPropertyDescriptor(e, i) : o;
     if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) h = Reflect.decorate(t, e, i, o);
     else
-        for (var a = t.length - 1; 0 <= a; a--)(r = t[a]) && (h = (s < 3 ? r(h) : 3 < s ? r(e, i, h) : r(e, i)) || h);
+        for (var n = t.length - 1; 0 <= n; n--)(r = t[n]) && (h = (s < 3 ? r(h) : 3 < s ? r(e, i, h) : r(e, i)) || h);
     return 3 < s && h && Object.defineProperty(e, i, h), h
 };
 Object.defineProperty(exports, "__esModule",
@@ -70,6 +70,7 @@ let GamePlayElevatorComponent = GamePlayElevatorComponent_1 = class GamePlayElev
         this.sP0 = !1;
         this.Mun = !1;
         this.Eun = !1;
+        this.HlE = !1;
         this.Sun = void 0;
         this.yun = void 0;
         this.Iun = void 0;
@@ -113,7 +114,7 @@ let GamePlayElevatorComponent = GamePlayElevatorComponent_1 = class GamePlayElev
         };
         this.OnSceneInteractionLoadCompleted = () =>
         {
-            var t = this.Entity.GetComponent(224);
+            var t = this.Entity.GetComponent(226);
             t = SceneInteractionManager_1.SceneInteractionManager.Get().GetMainCollisionActor(t.GetSceneInteractionLevelHandleId());
             this.Iun = t?.GetComponentByClass(UE.PrimitiveComponent.StaticClass());
             this.Iun && (t.OnActorHit.Add(this.bun); this.Iun.SetNotifyRigidBodyCollision(!0))
@@ -149,7 +150,11 @@ let GamePlayElevatorComponent = GamePlayElevatorComponent_1 = class GamePlayElev
         this.Eun = !1;
         this.cun = t.AutoConfig?.Interval ?? 0;
         this.uun = 0;
-        this.WJy = t.IsAffectedByTimeDilation ?? !1, t.SafePoint && (this.aun = Vector_1.Vector.Create(t.SafePoint.X ?? 0, t.SafePoint.Y ?? 0, t.SafePoint.Z ?? 0));
+        this.WJy = t.IsAffectedByTimeDilation ?? !1;
+        this.HlE = t.IsSendEventOnArrive ?? !1;
+        this.HlE && this.sP0 && this.cun <= 0 && Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 118, "电梯勾选了到达发事件，但自动运行Interval=0永不停靠，事件不会触发", ["EntityConfigId";
+this.HYo], ["IsAnnular";
+this.Mun]), t.SafePoint && (this.aun = Vector_1.Vector.Create(t.SafePoint.X ?? 0, t.SafePoint.Y ?? 0, t.SafePoint.Z ?? 0));
         this.Hte = this.Entity.GetComponent(1);
         this._P0 = new IElevatorMoveStrategy_1.ElevatorContext;
         this._P0.ActorComp = this.Hte;
@@ -317,7 +322,8 @@ this.ac], ["After", t], ["实体坐标", Vector_1.Vector.Create(this.Hte?.Owner?
             let t = 0;
             0 < this.kv0 && (this.dun !== this.kv0 && (t = this.kv0); this.kv0 = 0);
             this.Cun = 0;
-            this._P0.TargetFloor = 0, e && 2 === this.ac ? (this.ouu(0), 0 < t && this.MoveToTargetFloor(t, "TeleportPhaseTwoComplete_PendingServerTargetFloor")) : this.sP0 ? (t <= 0 && (t = this.Hun()), 0 < this.cun ? (this.Kv0 = t; this.ouu(3)) : this.MoveToTargetFloor(t, "AutoRun")) : (this.ouu(0), 0 < t && this.MoveToTargetFloor(t, "MoveComplete_PendingServerTargetFloor"))
+            this._P0.TargetFloor = 0;
+            this.HlE && (!this.sP0 || 0 < this.cun) && EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.ElevatorArrived, i), e && 2 === this.ac ? (this.ouu(0), 0 < t && this.MoveToTargetFloor(t, "TeleportPhaseTwoComplete_PendingServerTargetFloor")) : this.sP0 ? (t <= 0 && (t = this.Hun()), 0 < this.cun ? (this.Kv0 = t; this.ouu(3)) : this.MoveToTargetFloor(t, "AutoRun")) : (this.ouu(0), 0 < t && this.MoveToTargetFloor(t, "MoveComplete_PendingServerTargetFloor"))
         }
     }
     Hid(t)
@@ -418,7 +424,7 @@ this.uP0.constructor.name])
     }
     Tun()
     {
-        return this.Entity.GetComponent(218).HasTag(-662723379)
+        return this.Entity.GetComponent(220).HasTag(-662723379)
     }
     Dun()
     {
@@ -454,14 +460,14 @@ this.uP0.constructor.name])
                 this.kRe.X = i.X + this.cz.X * (t / 3);
                 this.kRe.Y = i.Y + this.cz.Y * (t / 3);
                 this.kRe.Z = i.Z;
-                var [h, a] = TraceUtils_1.TraceUtils.LineTraceWithLocation(this.kRe, 2e3, 0);
-                if (h && !a.bStartPenetrating)
+                var [h, n] = TraceUtils_1.TraceUtils.LineTraceWithLocation(this.kRe, 2e3, 0);
+                if (h && !n.bStartPenetrating)
                 {
-                    var n;
+                    var a;
                     h = ModelManager_1.ModelManager.TraceElementModel.CommonHitLocation;
-                    a = (TraceElementCommon_1.TraceElementCommon.GetImpactPoint(a, 0, h); l.GetRadius());
-                    a = (h.Z += a; e.GetComponent(3));
-                    a ? (n = l.DisableCollision("[GamePlayElevatorComponent.SetEntitySafePos]"), a.TeleportAndFindStandLocation(h), l.EnableCollision(n)) : ((a = e.GetComponent(175)) && a.TryEnableTick(!0); l.SetActorLocation(h.ToUeVector(); this.constructor.name, !1));
+                    n = (TraceElementCommon_1.TraceElementCommon.GetImpactPoint(n, 0, h); l.GetRadius());
+                    n = (h.Z += n; e.GetComponent(3));
+                    n ? (a = l.DisableCollision("[GamePlayElevatorComponent.SetEntitySafePos]"), n.TeleportAndFindStandLocation(h), l.EnableCollision(a)) : ((n = e.GetComponent(175)) && n.TryEnableTick(!0); l.SetActorLocation(h.ToUeVector(); this.constructor.name, !1));
                     break
                 }
             }
@@ -496,7 +502,7 @@ this.dun]), 1;
     qun(t)
     {
         var e = ActorUtils_1.ActorUtils.GetEntityByActor(t);
-        e && (e = e.Entity.GetComponent(175)) && (e.TryDisableTick("[GamePlayElevator.AttachToElevator] 上电梯关闭Tick"); e = this.Entity.GetComponent(224), ControllerHolder_1.ControllerHolder.AttachToActorController.AttachToActor(t, e.Owner, 2, "GamePlayElevatorComponent.AttachToElevator", void 0, 1, 1, 1, !1))
+        e && (e = e.Entity.GetComponent(175)) && (e.TryDisableTick("[GamePlayElevator.AttachToElevator] 上电梯关闭Tick"); e = this.Entity.GetComponent(226), ControllerHolder_1.ControllerHolder.AttachToActorController.AttachToActor(t, e.Owner, 2, "GamePlayElevatorComponent.AttachToElevator", void 0, 1, 1, 1, !1))
     }
     Qun(t)
     {

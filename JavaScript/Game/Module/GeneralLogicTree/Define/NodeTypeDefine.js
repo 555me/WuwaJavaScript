@@ -18,6 +18,7 @@ CompareDemoActorVarChildQuestNode_1 = require("../BehaviorNode/ChildQuestNode/Co
 DeliverBehaviorNode_1 = require("../BehaviorNode/ChildQuestNode/DeliverBehaviorNode");
 EntityPhotoBehaviorNode_1 = require("../BehaviorNode/ChildQuestNode/EntityPhotoBehaviorNode");
 FinishArcadeGameplayNode_1 = require("../BehaviorNode/ChildQuestNode/FinishArcadeGameplayNode");
+FinishJellyfishReturnNode_1 = require("../BehaviorNode/ChildQuestNode/FinishJellyfishReturnNode");
 GuideFinishBehaviorNode_1 = require("../BehaviorNode/ChildQuestNode/GuideFinishBehaviorNode");
 InteractBehaviorNode_1 = require("../BehaviorNode/ChildQuestNode/InteractBehaviorNode");
 KillBehaviorNode_1 = require("../BehaviorNode/ChildQuestNode/KillBehaviorNode");
@@ -142,7 +143,7 @@ exports.childQuestNodeType = {
     [IQuest_1.EChildQuest.FinishKuroSimpleCombatKillMonster]: new NodeTypeData(KuroSimpleCombatKillMonsterNode_1.KuroSimpleCombatKillMonsterNode),
     [IQuest_1.EChildQuest.CrossSceneSyncKillMonster]: new NodeTypeData(ServerAchieveChildQuestNode_1.ServerAchieveChildQuestNode),
     [IQuest_1.EChildQuest.PlaybackShowTimeline]: new NodeTypeData(ServerAchieveChildQuestNode_1.ServerAchieveChildQuestNode),
-    [IQuest_1.EChildQuest.FinishJellyfishReturn]: new NodeTypeData(ServerAchieveChildQuestNode_1.ServerAchieveChildQuestNode),
+    [IQuest_1.EChildQuest.FinishJellyfishReturn]: new NodeTypeData(FinishJellyfishReturnNode_1.FinishJellyfishReturnNode),
     [IQuest_1.EChildQuest.FinishRoleTower]: new NodeTypeData(ServerAchieveChildQuestNode_1.ServerAchieveChildQuestNode)
 };
 exports.newNodeObj = newNodeObj;

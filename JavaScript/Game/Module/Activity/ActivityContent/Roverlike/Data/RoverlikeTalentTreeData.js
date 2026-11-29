@@ -244,14 +244,14 @@ class RoverlikeTalentTreeData
         let t = void 0;
         e = void 0;
         i = void 0;
-        for (const s of this.NodeList) s.IsMaxLevel || (s.IsServerUnlocked ? (this.lIS(e, s) && (e = s); this.IsTalentCanUnlock(s) && this.lIS(t, s) && (t = s)) : this._IS(i, s) && (i = s));
+        for (const s of this.NodeList) s.IsMaxLevel || (s.IsServerUnlocked ? (this.QDS(e, s) && (e = s); this.IsTalentCanUnlock(s) && this.QDS(t, s) && (t = s)) : this.XDS(i, s) && (i = s));
         return t ?? e ?? i ?? (0 < this.NodeList.length ? this.NodeList[this.NodeList.length - 1] : void 0)
     }
-    lIS(t, e)
+    QDS(t, e)
     {
         return !t || (e.Row !== t.Row ? e.Row > t.Row : e.Index < t.Index)
     }
-    _IS(t, e)
+    XDS(t, e)
     {
         return !t || (e.Row !== t.Row ? e.Row < t.Row : e.Index < t.Index)
     }

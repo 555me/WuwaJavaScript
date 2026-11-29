@@ -42,14 +42,14 @@ class PhoneMsgModel extends ModelBase_1.ModelBase
         this.CurrentUsingChatBgId = 0;
         this.CurrentUsingChatThemeId = 0;
         this.CurrentUsingChatCharmId = 0;
-        this.gIM = "";
+        this.yOM = "";
         this.PAf = new Set;
         this.AAf = new Set;
-        this.YdM = new Set;
-        this.zdM = new Set;
+        this.iLM = new Set;
+        this.rLM = new Set;
         this.Hq0 = void 0;
         this.jq0 = void 0;
-        this.UqM = void 0;
+        this.lJM = void 0;
         this.CurrentToBeNotifiedMsgArray = new Array;
         this.CurrentToBeNotifiedMsgInSmallHeadQueue = [];
         this.CurrentShowingMsgIdInSmallHead = 0;
@@ -71,8 +71,8 @@ class PhoneMsgModel extends ModelBase_1.ModelBase
     }
     GetEmptyTexturePath()
     {
-        return this.gIM || (this.gIM = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("T_CommonNone_UI"));
-        this.gIM
+        return this.yOM || (this.yOM = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("T_CommonNone_UI"));
+        this.yOM
     }
     get IsUsingDefaultChatBg()
     {
@@ -91,8 +91,8 @@ class PhoneMsgModel extends ModelBase_1.ModelBase
             t = Math.floor(i / 10);
             this.jq0.has(e) ? this.jq0.get(e).add(t) : this.jq0.set(e, new Set([t]))
         }
-        this.UqM = ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_PhoneMsgLastOpenBigPanelTime);
-        this.nS0 = this.UqM?.Get() ?? 0;
+        this.lJM = ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_PhoneMsgLastOpenBigPanelTime);
+        this.nS0 = this.lJM?.Get() ?? 0;
         this.RHy()
     }
     RHy()
@@ -168,11 +168,11 @@ class PhoneMsgModel extends ModelBase_1.ModelBase
     }
     SetUnLockChatThemeIds(e)
     {
-        for (const t of e) this.YdM.add(t)
+        for (const t of e) this.iLM.add(t)
     }
     SetUnLockChatCharmIds(e)
     {
-        for (const t of e) this.zdM.add(t)
+        for (const t of e) this.rLM.add(t)
     }
     OnPhoneMsgDialogAndBgAddNotify(e)
     {
@@ -208,11 +208,11 @@ class PhoneMsgModel extends ModelBase_1.ModelBase
     }
     IsChatThemeUnlocked(e)
     {
-        return this.YdM.has(e)
+        return this.iLM.has(e)
     }
     IsChatCharmUnlocked(e)
     {
-        return this.zdM.has(e)
+        return this.rLM.has(e)
     }
     IsChatShowHasRedDotById(e)
     {
@@ -438,7 +438,7 @@ class PhoneMsgModel extends ModelBase_1.ModelBase
     SetLastOpenBigPanelTime(e)
     {
         e = Math.floor(e / CommonDefine_1.MILLIONSECOND_PER_SECOND);
-        e > this.nS0 && (this.nS0 = e; this.UqM?.Set(e))
+        e > this.nS0 && (this.nS0 = e; this.lJM?.Set(e))
     }
     SetLatestShortMsgTime(e)
     {

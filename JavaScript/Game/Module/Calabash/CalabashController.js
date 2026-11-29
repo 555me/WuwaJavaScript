@@ -102,27 +102,27 @@ class CalabashController extends UiControllerBase_1.UiControllerBase
     }
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(29927; this.Fft), Net_1.Net.Register(20523; this.Vft), Net_1.Net.Register(17081; this.Hft), Net_1.Net.Register(19440; this.jft), Net_1.Net.Register(28896; this.PhantomDirectRefiningWeeklyResetNotify)
+        Net_1.Net.Register(26231; this.Fft), Net_1.Net.Register(19232; this.Vft), Net_1.Net.Register(19704; this.Hft), Net_1.Net.Register(29235; this.jft), Net_1.Net.Register(17696; this.PhantomDirectRefiningWeeklyResetNotify)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(29927), Net_1.Net.UnRegister(20523), Net_1.Net.UnRegister(17081), Net_1.Net.UnRegister(19440), Net_1.Net.UnRegister(28896)
+        Net_1.Net.UnRegister(26231), Net_1.Net.UnRegister(19232), Net_1.Net.UnRegister(19704), Net_1.Net.UnRegister(29235), Net_1.Net.UnRegister(17696)
     }
     static RequestMultiCalabashLevelReward(e)
     {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Calabash", 10, "请求领取幻象等级奖励");
         var o = Protocol_1.Aki.Protocol.C8u.create();
-        o.F6n = e, Net_1.Net.Call(17463, o; e =>
+        o.F6n = e, Net_1.Net.Call(24758, o; e =>
         {
-            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 17527)
+            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25936)
         })
     }
-    static lMS(e)
+    static TwS(e)
     {
         var o = [];
         for (const t of e)
         {
-            var a = Protocol_1.Aki.Protocol.gtS.create();
+            var a = Protocol_1.Aki.Protocol.jeS.create();
             a.b9n = t.IncId;
             a.m9n = PhantomStackUtil_1.PhantomStackUtil.GetUnitCount(t), o.push(a)
         }
@@ -131,26 +131,26 @@ class CalabashController extends UiControllerBase_1.UiControllerBase
     static RequestPhantomRefiningRequest(e)
     {
         var o = Protocol_1.Aki.Protocol.Gls.create();
-        o.dtS = CalabashController.lMS(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Phantom", 96, "[声骸堆叠] 单次回收请求", ["request", o]), Net_1.Net.Call(27747, o; e =>
+        o.HeS = CalabashController.TwS(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Phantom", 96, "[声骸堆叠] 单次回收请求", ["request", o]), Net_1.Net.Call(18241, o; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27651) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnVisionRecoveryResult, e))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23831) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnVisionRecoveryResult, e))
         })
     }
     static PhantomBatchDirectRefiningRequest(e)
     {
         var o = Protocol_1.Aki.Protocol.dyg.create();
-        o.dtS = CalabashController.lMS(e);
-        o.Cyg = ModelManager_1.ModelManager.CalabashModel.DirectionalFusionTargetFetterGroup, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Phantom", 96, "[声骸堆叠] 定向融合回收请求", ["request", o]), Net_1.Net.Call(29456, o; e =>
+        o.HeS = CalabashController.TwS(e);
+        o.Cyg = ModelManager_1.ModelManager.CalabashModel.DirectionalFusionTargetFetterGroup, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Phantom", 96, "[声骸堆叠] 定向融合回收请求", ["request", o]), Net_1.Net.Call(21585, o; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28755) : (ModelManager_1.ModelManager.CalabashModel.DirectionalFusionTime = e.gyg, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnVisionRecoveryBatchResult, e)))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25536) : (ModelManager_1.ModelManager.CalabashModel.DirectionalFusionTime = e.gyg, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnVisionRecoveryBatchResult, e)))
         })
     }
     static RequestBatchRefiningRequest(e)
     {
         var o = Protocol_1.Aki.Protocol.$m_.create();
-        o.dtS = CalabashController.lMS(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Phantom", 96, "[声骸堆叠] 批量回收请求", ["request", o]), Net_1.Net.Call(27203, o; e =>
+        o.HeS = CalabashController.TwS(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Phantom", 96, "[声骸堆叠] 批量回收请求", ["request", o]), Net_1.Net.Call(27681, o; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18643) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnVisionRecoveryBatchResult, e))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25267) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnVisionRecoveryBatchResult, e))
         })
     }
     static JumpToCalabashCollectTabView(e)
@@ -180,23 +180,23 @@ class CalabashController extends UiControllerBase_1.UiControllerBase
     {
         var a = Protocol_1.Aki.Protocol.Jrc.create();
         a.b9n = e;
-        a.zrc = o, Log_1.Log.CheckInfo() && Log_1.Log.Info("Calabash", 76, "RequestPhantomPolishRequest", ["id", e], ["propItemId", o]), Net_1.Net.Call(25622, a; e =>
+        a.zrc = o, Log_1.Log.CheckInfo() && Log_1.Log.Info("Calabash", 76, "RequestPhantomPolishRequest", ["id", e], ["propItemId", o]), Net_1.Net.Call(29975, a; e =>
         {
             if (e && e.xPs)
             {
-                if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) return e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrPhantomPkgFull ? void ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeScrollingTipsView(e.Q4n, []) : void ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25461);
-                (e._tS || e.ctS) && InventoryController_1.InventoryController.ApplyPhantomStackSplitAndMerge(e._tS ? [e._tS] : void 0, e.ctS ? [e.ctS] : void 0, "PhantomPolish"), ModelManager_1.ModelManager.InventoryModel.UpdatePhantomItemData(e.xPs, "PhantomPolish"), ModelManager_1.ModelManager.PhantomBattleModel.UpdatePhantomBattleData(e.xPs), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnVisionRefineResult, e)
+                if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) return e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrPhantomPkgFull ? void ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeScrollingTipsView(e.Q4n, []) : void ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19231);
+                (e.FeS || e.VeS) && InventoryController_1.InventoryController.ApplyPhantomStackSplitAndMerge(e.FeS ? [e.FeS] : void 0, e.VeS ? [e.VeS] : void 0, "PhantomPolish"), ModelManager_1.ModelManager.InventoryModel.UpdatePhantomItemData(e.xPs, "PhantomPolish"), ModelManager_1.ModelManager.PhantomBattleModel.UpdatePhantomBattleData(e.xPs), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnVisionRefineResult, e)
             }
         })
     }
     static async RequestPhantomBatchPolishRequest(e, o)
     {
         var a = Protocol_1.Aki.Protocol.SSg.create();
-        e = (a.dtS = CalabashController.lMS(e); a.zrc = o, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Phantom", 96, "[声骸堆叠] 批量洗练请求", ["request", a]), await Net_1.Net.CallAsync(17121, a));
+        e = (a.HeS = CalabashController.TwS(e); a.zrc = o, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Phantom", 96, "[声骸堆叠] 批量洗练请求", ["request", a]), await Net_1.Net.CallAsync(20797, a));
         if (void 0 !== e)
         {
-            if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) return e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrPhantomPkgFull ? void ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeScrollingTipsView(e.Q4n, []) : void ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21024);
-            InventoryController_1.InventoryController.ApplyPhantomStackSplitAndMerge(e.utS, e.ctS, "PhantomBatchPolish");
+            if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) return e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrPhantomPkgFull ? void ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeScrollingTipsView(e.Q4n, []) : void ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28353);
+            InventoryController_1.InventoryController.ApplyPhantomStackSplitAndMerge(e.NeS, e.VeS, "PhantomBatchPolish");
             for (const t of e.RSg) ModelManager_1.ModelManager.InventoryModel.UpdatePhantomItemData(t, "PhantomBatchPolish"), ModelManager_1.ModelManager.PhantomBattleModel.UpdatePhantomBattleData(t);
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnVisionRefineBatchMainResult, e)
         }
@@ -204,14 +204,14 @@ class CalabashController extends UiControllerBase_1.UiControllerBase
     static async RequestPhantomVicePolishRequest(e, o)
     {
         var a = Protocol_1.Aki.Protocol.ESg.create();
-        e = (a.b9n = e; a.LSg = o, await Net_1.Net.CallAsync(21223, a));
-        void 0 !== e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25546) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Calabash", 65, "RequestPhantomVicePolishRequest", ["response", e]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnVisionRefineSubPreviewResult, e)))
+        e = (a.b9n = e; a.LSg = o, await Net_1.Net.CallAsync(21516, a));
+        void 0 !== e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23904) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Calabash", 65, "RequestPhantomVicePolishRequest", ["response", e]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnVisionRefineSubPreviewResult, e)))
     }
     static async RequestPhantomVicePolishAckRequest(e, o)
     {
         var a = Protocol_1.Aki.Protocol.TSg.create();
-        e = (a.b9n = e; a.wSg = o, await Net_1.Net.CallAsync(26021, a));
-        void 0 !== e && void 0 !== e.xPs && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22940) : (ModelManager_1.ModelManager.InventoryModel.UpdatePhantomItemData(e.xPs, "PhantomVicePolishAck"), ModelManager_1.ModelManager.PhantomBattleModel.UpdatePhantomBattleData(e.xPs), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Calabash", 65, "RequestPhantomVicePolishAckRequest", ["response", e], ["ack", o]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnVisionRefineSubResult, e, o)))
+        e = (a.b9n = e; a.wSg = o, await Net_1.Net.CallAsync(19970, a));
+        void 0 !== e && void 0 !== e.xPs && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22960) : (ModelManager_1.ModelManager.InventoryModel.UpdatePhantomItemData(e.xPs, "PhantomVicePolishAck"), ModelManager_1.ModelManager.PhantomBattleModel.UpdatePhantomBattleData(e.xPs), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Calabash", 65, "RequestPhantomVicePolishAckRequest", ["response", e], ["ack", o]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnVisionRefineSubResult, e, o)))
     }
 }
 exports.CalabashController = CalabashController, (_a = CalabashController).Oft = () =>

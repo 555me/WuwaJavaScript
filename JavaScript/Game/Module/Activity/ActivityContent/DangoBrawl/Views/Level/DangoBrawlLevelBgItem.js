@@ -21,31 +21,31 @@ class DangoBrawlLevelBgItem extends UiPanelBase_1.UiPanelBase
     constructor()
     {
         super(...arguments);
-        this.FJS = "";
-        this.NJS = "";
-        this.VJS = "";
-        this.XZS = "";
+        this.HcM = "";
+        this.jcM = "";
+        this.$cM = "";
+        this.JdM = "";
         this.v$e = !1;
-        this.YZS = void 0;
+        this.ZdM = void 0;
         this.U4C = void 0;
         this.D4C = void 0;
         this.$pt = void 0;
-        this.PZS = 0;
-        this.bZS = void 0;
-        this.DZS = !1;
-        this.AZS = "";
-        this.zZS = i =>
+        this.AdM = 0;
+        this.UdM = void 0;
+        this.BdM = !1;
+        this.xdM = "";
+        this.emM = i =>
         {
-            i === this.YZS && (this.YZS = void 0) !== (i = this.GetSpine(EBgItemComponent.RoleSpine)) && i.IsValid() && this.XZS && i.SetAnimation(0; this.XZS, !0)
+            i === this.ZdM && (this.ZdM = void 0) !== (i = this.GetSpine(EBgItemComponent.RoleSpine)) && i.IsValid() && this.JdM && i.SetAnimation(0; this.JdM, !0)
         }
     }
     get SpineAnimPlayDelay()
     {
-        return this.PZS
+        return this.AdM
     }
     set SpineAnimPlayDelay(i)
     {
-        this.PZS = i < 0 ? 0 : i
+        this.AdM = i < 0 ? 0 : i
     }
     OnRegisterComponent()
     {
@@ -57,10 +57,10 @@ class DangoBrawlLevelBgItem extends UiPanelBase_1.UiPanelBase
     }
     OnBeforeDestroy()
     {
-        this.xZS();
-        this.HJS();
-        this.kZS();
-        this.JZS();
+        this.OdM();
+        this.WcM();
+        this.qdM();
+        this.tmM();
         this.$pt?.Clear();
         this.$pt = void 0
     }
@@ -81,67 +81,67 @@ class DangoBrawlLevelBgItem extends UiPanelBase_1.UiPanelBase
     {
         var h = new UiAsyncTask_1.UiAsyncTask("DangoBrawlLevelBgItem", async () =>
         {
-            await this.$JS(i, e, t, s)
+            await this.QcM(i, e, t, s)
         });
         this.RunAsyncTask(h)
     }
-    async $JS(e, t, s, h)
+    async QcM(e, t, s, h)
     {
         if (e && t)
         {
-            this.VJS = s;
-            this.XZS = h;
+            this.$cM = s;
+            this.JdM = h;
             let i;
-            if (e === this.FJS && t === this.NJS) i = !0;
+            if (e === this.HcM && t === this.jcM) i = !0;
             else
             {
                 if (this.v$e) return;
                 this.v$e = !0;
                 try
                 {
-                    i = await this.WJS(e, t)
+                    i = await this.XcM(e, t)
                 }
                 finally
                 {
                     this.v$e = !1
                 }
             }
-            i && (this.WZS(this.VJS); this.DZS) && (s = this.AZS; this.xZS(); this.VZS(s))
+            i && (this.XdM(this.$cM); this.BdM) && (s = this.xdM; this.OdM(); this.$dM(s))
         }
     }
     PlaySequenceThenSpine(i; e = 0)
     {
         this.SpineAnimPlayDelay = e;
-        this.AZS = i;
-        this.v$e || !this.FJS ? this.DZS = !0 : (this.xZS(); this.VZS(i))
+        this.xdM = i;
+        this.v$e || !this.HcM ? this.BdM = !0 : (this.OdM(); this.$dM(i))
     }
-    VZS(i)
+    $dM(i)
     {
-        this.WZS(this.VJS), i && this.PlaySequence(i);
-        this.ZZS()
+        this.XdM(this.$cM), i && this.PlaySequence(i);
+        this.imM()
     }
-    ZZS()
+    imM()
     {
-        this.kZS();
-        this.bZS = TimerSystem_1.TimerSystem.Delay(i =>
+        this.qdM();
+        this.UdM = TimerSystem_1.TimerSystem.Delay(i =>
         {
-            this.bZS = void 0;
-            this.KZS()
-        }, 1e3 * this.PZS)
+            this.UdM = void 0;
+            this.YdM()
+        }, 1e3 * this.AdM)
     }
-    kZS()
+    qdM()
     {
-        this.bZS?.Remove();
-        this.bZS = void 0
+        this.UdM?.Remove();
+        this.UdM = void 0
     }
-    xZS()
+    OdM()
     {
-        this.DZS = !1;
-        this.AZS = ""
+        this.BdM = !1;
+        this.xdM = ""
     }
-    async WJS(i, e)
+    async XcM(i, e)
     {
-        this.HJS();
+        this.WcM();
         this.U4C = new LoadAsyncPromise_1.LoadAsyncPromise(i, UE.SpineAtlasAsset);
         this.D4C = new LoadAsyncPromise_1.LoadAsyncPromise(e, UE.SpineSkeletonDataAsset);
         var t = await Promise.all([this.U4C.Promise;
@@ -149,33 +149,33 @@ this.D4C.Promise]);
         s = t[0];
         t = t[1];
         h = this.GetSpine(EBgItemComponent.RoleSpine);
-        return !(void 0 === s || void 0 === t || void 0 === h || !h.IsValid() || (h.Atlas = s; h.SkeletonData = t; this.FJS = i; this.NJS = e; this.U4C = void 0; this.D4C = void 0))
+        return !(void 0 === s || void 0 === t || void 0 === h || !h.IsValid() || (h.Atlas = s; h.SkeletonData = t; this.HcM = i; this.jcM = e; this.U4C = void 0; this.D4C = void 0))
     }
-    HJS()
+    WcM()
     {
         this.U4C?.CancelAsyncLoad();
         this.D4C?.CancelAsyncLoad();
         this.U4C = void 0;
         this.D4C = void 0
     }
-    WZS(i)
+    XdM(i)
     {
-        this.JZS();
+        this.tmM();
         var e = this.GetSpine(EBgItemComponent.RoleSpine);
-        void 0 !== e && e.IsValid() && (e.AnimationComplete.Clear(), (i = i || this.XZS) ? ((i = e.SetAnimation(0, i, !1))?.SetTrackTime(0), i?.SetTimeScale(0); this.YZS = i) : e.ClearTracks())
+        void 0 !== e && e.IsValid() && (e.AnimationComplete.Clear(), (i = i || this.JdM) ? ((i = e.SetAnimation(0, i, !1))?.SetTrackTime(0), i?.SetTimeScale(0); this.ZdM = i) : e.ClearTracks())
     }
-    KZS()
+    YdM()
     {
-        this.v$e || (void 0 !== this.YZS && this.VJS && this.XZS ? (this.YZS.SetTimeScale(1); this.YZS.AnimationComplete.Clear(); this.YZS.AnimationComplete.Add(this.zZS)) : this.QZS(this.VJS; this.XZS))
+        this.v$e || (void 0 !== this.ZdM && this.$cM && this.JdM ? (this.ZdM.SetTimeScale(1); this.ZdM.AnimationComplete.Clear(); this.ZdM.AnimationComplete.Add(this.emM)) : this.zdM(this.$cM; this.JdM))
     }
-    QZS(i, e)
+    zdM(i, e)
     {
         var t, s;
-        this.v$e || void 0 !== (t = this.GetSpine(EBgItemComponent.RoleSpine)) && t.IsValid() && (this.JZS(), t.AnimationComplete.Clear(), i ? e ? (s = t.SetAnimation(0, i, !1), (this.YZS = s)?.AnimationComplete.Add(this.zZS)) : t.SetAnimation(0, i, !0) : e && t.SetAnimation(0, e, !0))
+        this.v$e || void 0 !== (t = this.GetSpine(EBgItemComponent.RoleSpine)) && t.IsValid() && (this.tmM(), t.AnimationComplete.Clear(), i ? e ? (s = t.SetAnimation(0, i, !1), (this.ZdM = s)?.AnimationComplete.Add(this.emM)) : t.SetAnimation(0, i, !0) : e && t.SetAnimation(0, e, !0))
     }
-    JZS()
+    tmM()
     {
-        this.YZS = void 0
+        this.ZdM = void 0
     }
 }
 exports.DangoBrawlLevelBgItem = DangoBrawlLevelBgItem;

@@ -19,13 +19,13 @@ class TsAnimNotifyStateWaterfallMove extends TsAnimNotifyStateBase_1.default
         if (!i) return !1;
         if (!(i instanceof TsBaseVehicle_1.default)) return !1;
         e = i.VehicleActorComponent?.Entity;
-        const r = e?.GetComponent(271);
+        const r = e?.GetComponent(273);
         if (!r?.IsWaterfallMove) return !1;
-        var a = e?.GetComponent(265);
+        var a = e?.GetComponent(267);
         a?.RemoveTag(-1782915173), a?.AddTag(-360496329);
-        (e?.GetComponent(258))?.ConsumeRootMotion(), r.WaterfallHideVehicleAndPassenger(!0, "贡多拉攀瀑入水");
+        (e?.GetComponent(260))?.ConsumeRootMotion(), r.WaterfallHideVehicleAndPassenger(!0, "贡多拉攀瀑入水");
         a = Rotator_1.Rotator.Create();
-        return r.WaterfallDirect.Rotation(a), r.IsWaterfallDynamicGravity || (e?.GetComponent(257)).SetActorRotation(a.ToUeRotator(), "攀瀑进入二阶段设置旋转", !1), (e?.GetComponent(259)).MoveAlongPath(
+        return r.WaterfallDirect.Rotation(a), r.IsWaterfallDynamicGravity || (e?.GetComponent(259)).SetActorRotation(a.ToUeRotator(), "攀瀑进入二阶段设置旋转", !1), (e?.GetComponent(261)).MoveAlongPath(
         {
             SplineId: r.WaterfallSplineId,
             SimulateRotation: !1,
@@ -40,7 +40,7 @@ class TsAnimNotifyStateWaterfallMove extends TsAnimNotifyStateBase_1.default
     K2_NotifyEnd(e, t)
     {
         var e = e.GetOwner();
-        return !!e && e instanceof TsBaseVehicle_1.default && !!(e = (e.VehicleActorComponent?.Entity)?.GetComponent(271))?.IsWaterfallMove && (e.EndWaterfallMove(), !0)
+        return !!e && e instanceof TsBaseVehicle_1.default && !!(e = (e.VehicleActorComponent?.Entity)?.GetComponent(273))?.IsWaterfallMove && (e.EndWaterfallMove(), !0)
     }
     GetNotifyName()
     {

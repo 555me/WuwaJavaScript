@@ -49,13 +49,13 @@ let SceneItemTimeTrackControlComponent = SceneItemTimeTrackControlComponent_1 = 
     }
     OnStart()
     {
-        return this.Hte = this.Entity.GetComponent(224);
-        this.Lie = this.Entity.GetComponent(227);
+        return this.Hte = this.Entity.GetComponent(226);
+        this.Lie = this.Entity.GetComponent(229);
         this.mBe = this.Entity.GetComponent(151), !0
     }
     OnActivate()
     {
-        var e = this.Entity.GetComponent(219);
+        var e = this.Entity.GetComponent(221);
         if (e)
         {
             var t = e.GetInteractController();

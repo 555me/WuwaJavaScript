@@ -52,7 +52,7 @@ class InstanceGameplayModeController extends ControllerBase_1.ControllerBase
         var e, t;
         n = ModelManager_1.ModelManager.CreatureModel.GetAllEntities();
         if (n)
-            for (const r of n) r.Valid && r.EntityType === Protocol_1.Aki.Protocol.kks.zAS && (e = r.Entity) && (t = r.CreatureDataId, e.DisableByKey(5, !0), ModelManager_1.ModelManager.InstanceGameplayModeModel.DisabledCreatureSet.add(t));
+            for (const r of n) r.Valid && r.EntityType === Protocol_1.Aki.Protocol.kks.X4S && (e = r.Entity) && (t = r.CreatureDataId, e.DisableByKey(5, !0), ModelManager_1.ModelManager.InstanceGameplayModeModel.DisabledCreatureSet.add(t));
         EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.CreateEntity; this.Jpe) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CreateEntity; this.Jpe), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.RemoveEntity; this.zpe) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RemoveEntity; this.zpe)
     }
 }
@@ -64,10 +64,10 @@ exports.InstanceGameplayModeController = InstanceGameplayModeController, (_a = I
 InstanceGameplayModeController.Jpe = (e, t) =>
 {
     var n;
-    t.EntityType === Protocol_1.Aki.Protocol.kks.zAS && (n = t.Entity)?.Valid && (n.DisableByKey(5, !0), ModelManager_1.ModelManager.InstanceGameplayModeModel.DisabledCreatureSet.add(t.CreatureDataId))
+    t.EntityType === Protocol_1.Aki.Protocol.kks.X4S && (n = t.Entity)?.Valid && (n.DisableByKey(5, !0), ModelManager_1.ModelManager.InstanceGameplayModeModel.DisabledCreatureSet.add(t.CreatureDataId))
 };
 InstanceGameplayModeController.zpe = (e, t) =>
 {
-    t.EntityType === Protocol_1.Aki.Protocol.kks.zAS && ModelManager_1.ModelManager.InstanceGameplayModeModel.DisabledCreatureSet.delete(t.CreatureDataId)
+    t.EntityType === Protocol_1.Aki.Protocol.kks.X4S && ModelManager_1.ModelManager.InstanceGameplayModeModel.DisabledCreatureSet.delete(t.CreatureDataId)
 };
 //# sourceMappingURL=InstanceGameplayModeController.js.map

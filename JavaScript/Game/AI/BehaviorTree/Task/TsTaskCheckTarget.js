@@ -161,7 +161,7 @@ s.GetClass().GetName()]);
             TsTaskCheckTarget.SwapAndClearTmpTargets();
             for (const a of TsTaskCheckTarget.TmpTargets2)
             {
-                var r = a.Entity.GetComponent(227);
+                var r = a.Entity.GetComponent(229);
                 if (r?.Valid)
                 {
                     let s = !0;

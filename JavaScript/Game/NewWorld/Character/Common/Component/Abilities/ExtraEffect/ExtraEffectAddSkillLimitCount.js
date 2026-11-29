@@ -22,7 +22,7 @@ class ExtraEffectAddSkillLimitCount extends ExtraEffectBase_1.BuffEffect
         {
             for (const e of BaseBuffComponent_1.BaseBuffComponent.GetNewOrRemoveTeamEntityIds(this.WQo, !0))
             {
-                var t = ModelManager_1.ModelManager.CharacterModel?.GetHandle(e)?.Entity?.CheckGetComponent(230);
+                var t = ModelManager_1.ModelManager.CharacterModel?.GetHandle(e)?.Entity?.CheckGetComponent(232);
                 for (let e = 0; e < this.NXo.length; e++)
                 {
                     var s = Number(this.NXo[e]);
@@ -31,7 +31,7 @@ class ExtraEffectAddSkillLimitCount extends ExtraEffectBase_1.BuffEffect
             }
             for (const o of BaseBuffComponent_1.BaseBuffComponent.GetNewOrRemoveTeamEntityIds(this.WQo, !1))
             {
-                var r = ModelManager_1.ModelManager.CharacterModel?.GetHandle(o)?.Entity?.CheckGetComponent(230);
+                var r = ModelManager_1.ModelManager.CharacterModel?.GetHandle(o)?.Entity?.CheckGetComponent(232);
                 for (let e = 0; e < this.NXo.length; e++)
                 {
                     var i = Number(this.NXo[e]);
@@ -50,8 +50,8 @@ class ExtraEffectAddSkillLimitCount extends ExtraEffectBase_1.BuffEffect
     }
     OnCreated()
     {
-        var e = this.FXo().CheckGetComponent(232);
-        for (const s of e?.GetTargetComponents(230) ?? [])
+        var e = this.FXo().CheckGetComponent(234);
+        for (const s of e?.GetTargetComponents(232) ?? [])
             for (let e = 0; e < this.NXo.length; e++)
             {
                 var t = Number(this.NXo[e]);
@@ -61,8 +61,8 @@ class ExtraEffectAddSkillLimitCount extends ExtraEffectBase_1.BuffEffect
     }
     OnRemoved()
     {
-        var e = this.FXo().CheckGetComponent(232);
-        for (const s of e?.GetTargetComponents(230) ?? [])
+        var e = this.FXo().CheckGetComponent(234);
+        for (const s of e?.GetTargetComponents(232) ?? [])
             for (let e = 0; e < this.NXo.length; e++)
             {
                 var t = Number(this.NXo[e]);

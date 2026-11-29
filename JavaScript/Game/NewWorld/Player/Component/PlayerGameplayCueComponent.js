@@ -49,6 +49,6 @@ let PlayerGameplayCueComponent = class PlayerGameplayCueComponent extends BaseGa
         return ModelManager_1.ModelManager.CreatureModel.GetEntity(e ?? 0)
     }
 };
-PlayerGameplayCueComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(249)], PlayerGameplayCueComponent);
+PlayerGameplayCueComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(251)], PlayerGameplayCueComponent);
 exports.PlayerGameplayCueComponent = PlayerGameplayCueComponent;
 //# sourceMappingURL=PlayerGameplayCueComponent.js.map

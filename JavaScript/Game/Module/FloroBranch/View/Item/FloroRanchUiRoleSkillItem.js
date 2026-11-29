@@ -30,7 +30,9 @@ class FloroRanchUiRoleSkillItem extends FloroRanchUiItemBase_1.FloroRanchUiItemB
 this._Cu]]
     }
     async OnBeforeStartAsync()
-    {}
+    {
+        Macro_1.NOT_SHIPPING_ENVIRONMENT && ModelManager_1.ModelManager.FloroRanchGamePlayModel.ShowEntityDebugInfo && (this.qKu = new FloroRanchEntityDebugInfoItem_1.FloroRanchEntityDebugInfoItem, await this.qKu.CreateThenShowByPathAsync(FloroRanchDefine_1.FLORO_RANCH_DEBUG_INFO_ITEM_PATH; this.RootItem); this.qKu.Refresh(void 0))
+    }
     async PlayShowAnim()
     {
         await this.RefreshItem();
@@ -69,7 +71,7 @@ this._Cu]]
         this.GetButton(3).SetSelfInteractive(t);
         this.GetUiNiagara(6).SetUIActive(t);
         this.GetText(2).SetText(e.CanUseCount.toString());
-        this.SetTextureShowUntilLoaded(i.Icon; this.GetTexture(4)), await Promise.resolve()
+        this.SetTextureShowUntilLoaded(i.Icon; this.GetTexture(4)), Macro_1.NOT_SHIPPING_ENVIRONMENT && ModelManager_1.ModelManager.FloroRanchGamePlayModel.ShowEntityDebugInfo && this.qKu?.Refresh(this.Entity), await Promise.resolve()
     }
     GetRewardPopTransform()
     {

@@ -129,7 +129,7 @@ class SkillButtonVehicleEntityData extends SkillButtonEntityDataBase_1.SkillButt
             var s = this.CustomHandleSkillButtonMapping?.Get(i);
             if (s)
                 for (const h of s)
-                    for (const o of h.CustomHandleList) this.lmS(o, h, t, i)
+                    for (const o of h.CustomHandleList) this.YCS(o, h, t, i)
         };
         this.Hvp = (t, i) =>
         {
@@ -160,7 +160,7 @@ class SkillButtonVehicleEntityData extends SkillButtonEntityDataBase_1.SkillButt
         i = t.Entity;
         t = i.GetComponent(0).GetTemplateId();
         this.AttributeComponent = i.GetComponent(191);
-        this.GameplayTagComponent = i.GetComponent(227);
+        this.GameplayTagComponent = i.GetComponent(229);
         this.SkillComponent = i.GetComponent(46);
         i = ConfigManager_1.ConfigManager.SkillButtonConfig.GetAllSkillVehicleButtonConfig(t);
         if (this.SkillButtonConfigList = i)
@@ -234,7 +234,7 @@ class SkillButtonVehicleEntityData extends SkillButtonEntityDataBase_1.SkillButt
     {
         this.wXe && (TimerSystem_1.TimerSystem.Has(this.wXe) && TimerSystem_1.TimerSystem.Remove(this.wXe); this.wXe = void 0; this.EnableChanged.clear(); this.VisibleChanged.clear(); this.SkillIdChanged.clear(); this.SkillIconChanged.clear(); this.DynamicEffectChanged.clear(); this.CustomHdChanged.clear(); this.Vvp.clear(); this.SkillCdChanged.clear(); this.AttributeChanged.clear())
     }
-    lmS(t, i, s, h)
+    YCS(t, i, s, h)
     {
         var o;
         t.RefreshByTagChanged(), t.SkillCdModifyMark && (this.SkillCdChanged.add(i); this.EnableNextTick()), t.EnableModifyMark && (o = i.IsEnable(), i.RefreshIsEnable(), o !== i.IsEnable()) && (this.EnableChanged.add(i); this.EnableNextTick()), t.CustomHdModifyMark && (7 === t.CustomHdMarkFrom && i.UpdateHoldRingFxRestoreTime(h, 0 < s); this.CustomHdChanged.add([i, t.CustomHdMarkFrom, s]); this.EnableNextTick()), t.ClearModifyMark()

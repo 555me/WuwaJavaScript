@@ -1,4 +1,14 @@
 "use strict";
+var __decorate = this && this.__decorate || function (t, i, e, r)
+{
+    var a;
+    o = arguments.length;
+    l = o < 3 ? i : null === r ? r = Object.getOwnPropertyDescriptor(i, e) : r;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) l = Reflect.decorate(t, i, e, r);
+    else
+        for (var s = t.length - 1; 0 <= s; s--)(a = t[s]) && (l = (o < 3 ? a(l) : 3 < o ? a(i, e, l) : a(i, e)) || l);
+    return 3 < o && l && Object.defineProperty(i, e, l), l
+};
 Object.defineProperty(exports, "__esModule",
 {
     value: !0
@@ -99,7 +109,7 @@ class SkillBehaviorCondition
     }
     static dZo(t, i)
     {
-        i = i.Entity.GetComponent(227);
+        i = i.Entity.GetComponent(229);
         i = t.AnyTag ? i.HasAnyTag(GameplayTagUtils_1.GameplayTagUtils.ConvertFromUeContainer(t.TagToCheck)) : i.HasAllTag(GameplayTagUtils_1.GameplayTagUtils.ConvertFromUeContainer(t.TagToCheck));
         return t.Reverse ? !i : i
     }
@@ -135,5 +145,6 @@ class SkillBehaviorCondition
         return r && (r.get(InputEnums_1.EInputAxis.MoveForward) || r.get(InputEnums_1.EInputAxis.MoveRight)) && (e = !0), t.Reverse ? !e : e
     }
 }
+__decorate([(0, Stats_1.statDecorator)("SkillBehaviorCondition.Satisfy")], SkillBehaviorCondition, "Satisfy", null);
 exports.SkillBehaviorCondition = SkillBehaviorCondition;
 //# sourceMappingURL=SkillBehaviorCondition.js.map

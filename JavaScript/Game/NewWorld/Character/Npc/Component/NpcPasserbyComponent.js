@@ -1,13 +1,13 @@
 "use strict";
-var __decorate = this && this.__decorate || function (t, e, i, s)
+var __decorate = this && this.__decorate || function (t, i, e, s)
 {
     var h;
     o = arguments.length;
-    r = o < 3 ? e : null === s ? s = Object.getOwnPropertyDescriptor(e, i) : s;
-    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) r = Reflect.decorate(t, e, i, s);
+    r = o < 3 ? i : null === s ? s = Object.getOwnPropertyDescriptor(i, e) : s;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) r = Reflect.decorate(t, i, e, s);
     else
-        for (var n = t.length - 1; 0 <= n; n--)(h = t[n]) && (r = (o < 3 ? h(r) : 3 < o ? h(e, i, r) : h(e, i)) || r);
-    return 3 < o && r && Object.defineProperty(e, i, r), r
+        for (var n = t.length - 1; 0 <= n; n--)(h = t[n]) && (r = (o < 3 ? h(r) : 3 < o ? h(i, e, r) : h(i, e)) || r);
+    return 3 < o && r && Object.defineProperty(i, e, r), r
 };
 Object.defineProperty(exports, "__esModule",
 {
@@ -20,6 +20,8 @@ Protocol_1 = require("../../../../../Core/Define/Net/Protocol");
 EntityComponent_1 = require("../../../../../Core/Entity/EntityComponent");
 RegisterComponent_1 = require("../../../../../Core/Entity/RegisterComponent");
 Net_1 = require("../../../../../Core/Net/Net");
+MathCommon_1 = require("../../../../../Core/Utils/Math/MathCommon");
+Rotator_1 = require("../../../../../Core/Utils/Math/Rotator");
 ResourceSystem_1 = require("../../../../../Core/Resource/ResourceSystem");
 Vector_1 = require("../../../../../Core/Utils/Math/Vector");
 MathUtils_1 = require("../../../../../Core/Utils/MathUtils");
@@ -54,38 +56,83 @@ let NpcPasserbyComponent = class NpcPasserbyComponent extends EntityComponent_1.
         this.tu = void 0;
         this.jnr = void 0;
         this.JLe = void 0;
-        this.oKM = void 0;
-        this.nKM = 0;
-        this.sKM = 0;
-        this.aKM = 0;
-        this.hKM = !1;
-        this.lKM = !1;
-        this._KM = "";
-        this.uKM = !1;
-        this.cKM = !1;
-        this.dKM = "";
-        this.mKM = "";
+        this.blE = void 0;
+        this.DlE = void 0;
+        this.AlE = !1;
+        this.UlE = !1;
+        this.BlE = void 0;
+        this.xlE = 0;
+        this.DuE = void 0;
+        this.qfE = void 0;
+        this.FfE = 0;
+        this.NfE = 0;
+        this.VfE = 0;
+        this.HfE = !1;
+        this.jfE = !1;
+        this.$fE = "";
+        this.WfE = !1;
+        this.KfE = !1;
+        this.QfE = "";
+        this.XfE = "";
         this.ph_ = void 0;
-        this.t3M = !1;
+        this.XeE = !1;
         this.Ktn = Vector_1.Vector.Create();
         this._f1 = DEFAULT_EXCEPTION_COUNTER_TIME;
         this.cf1 = !1;
-        this.gKM = t =>
+        this.klE = i =>
         {
-            this.fKM(t)
+            this.GlE();
+            this.AlE = !1;
+            var e = this.blE?.NpcLiftConfig?.FloorSplines;
+            if (e)
+            {
+                let t = void 0;
+                for (const h of e)
+                    if (h.Floor === i)
+                    {
+                        t = h;
+                        break
+                    } if (Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 118, "行人NPC电梯到站选样条", ["EntityId";
+this.Entity.Id], ["PbDataId";
+this.Hte.CreatureData.GetPbDataId()], ["CreatureDataId";
+this.Hte.CreatureData.GetCreatureDataId()], ["LiftEntityId";
+this.blE?.NpcLiftConfig?.LiftEntityId ?? 0], ["ArrivedFloor", i], ["FloorSplineCount", e.length], ["FloorSplineTable", e.map(t => t.Floor + "->" + t.SplineEntityId).join(",")], ["MatchedSplineId", t?.SplineEntityId ?? 0]), t)
+                {
+                    e = t.MoveState;
+                    if (e)
+                    {
+                        this.tu = e.MoveState;
+                        let t = !1;
+                        e.UseAbpMappingSpeed && (s = this.bDC(this.tu)) && (this.jnr = s; t = !0), t || (this.jnr = e.MoveSpeed)
+                    }
+                    this.Htn = t.SplineEntityId;
+                    var s = this.OlE(this.Htn);
+                    this.TryMoveAlongPath(s)
+                }
+                else Log_1.Log.CheckWarn() && Log_1.Log.Warn("NPC", 118, "行人NPC停靠楼层没有配置下梯样条，请求销毁", ["PbDataId";
+this.Hte.CreatureData.GetPbDataId()], ["Floor", i]);
+                this.SendMessage()
+            }
+            else Log_1.Log.CheckWarn() && Log_1.Log.Warn("NPC", 118, "行人NPC乘电梯配置没有楼层样条，请求销毁", ["PbDataId";
+this.Hte.CreatureData.GetPbDataId()], ["Floor", i]);
+            this.SendMessage()
         };
-        this.CKM = t =>
+        this.YfE = t =>
         {
-            t === this.nKM && (this.nKM = 0, !this.lKM) && this.ph_?.IsVisibleToPlayer && this.nFM()
+            this.zfE(t)
         };
-        this.pKM = () =>
+        this.JfE = t =>
         {
-            this.lKM || (this.lKM = !0; this.vKM("NpcPasserbyComponent 进入销毁"); this.SKM("NpcPasserbyComponent 进入销毁"); this.aKM = this.yKM(this.mKM, "销毁"))
+            t === this.FfE && (this.FfE = 0, !this.jfE) && this.ph_?.IsVisibleToPlayer && this.sZM()
+        };
+        this.ZfE = () =>
+        {
+            this.jfE || (this.jfE = !0; this.eCE("NpcPasserbyComponent 进入销毁"); this.tCE("NpcPasserbyComponent 进入销毁"); this.VfE = this.iCE(this.XfE, "销毁"))
         }
     }
     OnCreate(t)
     {
-        return this.t3M = !1;
+        return this.XeE = !1;
         this.Hte = this.Entity.CheckGetComponent(2);
         this.oRe = this.Entity.GetComponent(196);
         this.Gce = this.Entity.GetComponent(51), !(!this.Hte || !this.Gce)
@@ -93,88 +140,185 @@ let NpcPasserbyComponent = class NpcPasserbyComponent extends EntityComponent_1.
     OnStart()
     {
         var t = this.Hte.CreatureData;
-        e = t.ComponentDataMap.get(NPC_PB)?.Gys;
-        if (!e) return Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 43, "特效NPC没有NpcPb相关配置数据", ["PbDataId";
+        i = t.ComponentDataMap.get(NPC_PB)?.Gys;
+        if (!i) return Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 43, "特效NPC没有NpcPb相关配置数据", ["PbDataId";
 t.GetPbDataId()]), !1;
-        this.Htn = e.dTs;
-        this.jtn = e.Ejn;
-        e = ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(this.jtn);
+        this.Htn = i.dTs;
+        this.jtn = this.qlE(i.Ejn);
+        var e = ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(this.jtn);
         if (!e) return Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 51, "特效NPC没有行人生成器相关配置数据", ["GeneratorEntityId";
 this.jtn]), !1;
-        var i = (0, IComponent_1.getComponent)(e.ComponentsData, "PasserbyNpcSpawnComponent");
-        if (!i) return Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 51, "获取行人NPC生成器配置失败", ["PbDataId";
+        var s = (0, IComponent_1.getComponent)(e.ComponentsData, "PasserbyNpcSpawnComponent");
+        if (!s) return Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 51, "获取行人NPC生成器配置失败", ["PbDataId";
 t.GetPbDataId()], ["GeneratorId", e?.Id]), !1;
-        t = i.MoveConfig;
-        if ("Spline" !== t?.Type || !t.Routes) return !1;
-        for (const h of t.Routes)
-            if (this.Htn === h.SplineEntityId)
-            {
-                if (this.szo = !!h.IsLoop, h.MoveState)
+        t = s.MoveConfig;
+        if ("NPCLift" === t?.Type)
+        {
+            if (!this.FlE(t, i)) return !1;
+            this.DuE = this.Hte.DisableCollision("[NpcPasserbyComponent.OnStart] 乘电梯，出生点不参与碰撞")
+        }
+        else
+        {
+            if ("Spline" !== t?.Type || !t.Routes) return !1;
+            for (const o of t.Routes)
+                if (this.Htn === o.SplineEntityId)
                 {
-                    if (this.tu = h.MoveState.MoveState, h.MoveState?.UseAbpMappingSpeed)
+                    if (this.szo = !!o.IsLoop, o.MoveState)
                     {
-                        var s = this.bDC(this.tu);
-                        if (s)
+                        if (this.tu = o.MoveState.MoveState, o.MoveState?.UseAbpMappingSpeed)
                         {
-                            this.jnr = s;
-                            break
+                            var h = this.bDC(this.tu);
+                            if (h)
+                            {
+                                this.jnr = h;
+                                break
+                            }
                         }
+                        this.jnr = o.MoveState.MoveSpeed
                     }
-                    this.jnr = h.MoveState.MoveSpeed
+                    break
                 }
-                break
-            } this.cKM = !1;
-        this.oKM = void 0;
-        this._KM = i.NpcMaterialDa ?? "";
-        this.dKM = i.BornPerformance?.EffectGroupDa ?? "";
-        this.mKM = i.DestroyPerformance?.EffectGroupDa ?? "";
-        this._KM && (this.oKM = ResourceSystem_1.ResourceSystem.Load(this._KM, UE.Object));
-        this.oKM?.IsA(UE.EffectModelGroup_C.StaticClass()) && (this.cKM = !0);
-        this.ph_ = this.Entity.GetComponent(208), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.NpcVisibleChanged; this.gKM), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.NpcVisibleChanged; this.gKM), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.NpcPendingDestroy; this.pKM), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.NpcPendingDestroy; this.pKM);
+        }
+        this.KfE = !1;
+        this.qfE = void 0;
+        this.$fE = s.NpcMaterialDa ?? "";
+        this.QfE = s.BornPerformance?.EffectGroupDa ?? "";
+        this.XfE = s.DestroyPerformance?.EffectGroupDa ?? "";
+        this.$fE && (this.qfE = ResourceSystem_1.ResourceSystem.Load(this.$fE, UE.Object));
+        this.qfE?.IsA(UE.EffectModelGroup_C.StaticClass()) && (this.KfE = !0);
+        this.ph_ = this.Entity.GetComponent(210), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.NpcVisibleChanged; this.YfE), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.NpcVisibleChanged; this.YfE), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.NpcPendingDestroy; this.ZfE), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.NpcPendingDestroy; this.ZfE);
         e = this.Hte.Actor.CharacterMovement;
         return e.KuroSetPredictionDataMaxMoveDeltaTime(1);
         e.MaxSimulationTimeStep = 1, !0
     }
+    qlE(t)
+    {
+        return 0 !== t ? t : (t = this.Hte.CreatureData.GetOwnerIncId()) <= 0 ? 0 : ModelManager_1.ModelManager.CreatureModel.GetEntity(t)?.PbDataId ?? 0
+    }
+    FlE(t, i)
+    {
+        var e = t.NpcLiftConfig;
+        if (!e) return Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 118, "行人NPC乘电梯配置为空", ["PbDataId";
+this.Hte.CreatureData.GetPbDataId()]), !1;
+        this.blE = t;
+        this.szo = !1;
+        t = i.hsE;
+        i = t?.lsE, i && (this.BlE = Vector_1.Vector.Create(i.X, i.Y, i.Z));
+        this.xlE = t?._sE ?? 0;
+        i = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e.LiftEntityId);
+        return i?.Valid ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 118, "行人NPC绑定电梯", ["EntityId";
+this.Entity.Id], ["PbDataId";
+this.Hte.CreatureData.GetPbDataId()], ["CreatureDataId";
+this.Hte.CreatureData.GetCreatureDataId()], ["LiftEntityId", e.LiftEntityId], ["StandOffset";
+this.BlE ? `(${this.BlE.X},${this.BlE.Y},${this.BlE.Z})` : "null"], ["StandYaw";
+this.xlE]); this.DlE = i; this.AlE = !0) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("NPC", 118, "行人NPC找不到配置的电梯实体，请求销毁", ["PbDataId";
+this.Hte.CreatureData.GetPbDataId()], ["LiftEntityId", e.LiftEntityId]); this.SendMessage(), !1)
+    }
     OnActivate()
     {
-        this.fKM(this.ph_?.IsVisibleToPlayer ?? !1);
-        this.TryMoveAlongPath()
+        this.zfE(this.ph_?.IsVisibleToPlayer ?? !1);
+        this.AlE ? this.VlE() : this.TryMoveAlongPath()
+    }
+    OnPostActivate()
+    {
+        this.AlE && this.NlE();
+        this.AuE()
+    }
+    OnEnd()
+    {
+        return this.GlE();
+        this.AuE(), !0
+    }
+    NlE()
+    {
+        var t, i;
+        e = this.DlE?.Entity;
+        e && (e = e.GetComponent(1)) && (t = e.ActorLocationProxy; e = e.ActorRotationProxy.Yaw; i = this.BlE; i = Vector_1.Vector.Create(i?.X ?? 0, i?.Y ?? 0, i?.Z ?? 0), 0 !== e && i.RotateAngleAxis(e, Vector_1.Vector.UpVectorProxy, i); t = Vector_1.Vector.Create(t.X + i.X, t.Y + i.Y, t.Z + i.Z), (i = this.Entity.GetComponent(3)) ? i.TeleportAndFindStandLocation(t) : this.Hte.SetActorLocation(t.ToUeVector(), "NpcPasserbyComponent.AttachToStandPos", !1), 0 !== this.xlE) && this.Hte.SetActorRotation(Rotator_1.Rotator.Create(0, e + this.xlE, 0).ToUeRotator(), "NpcPasserbyComponent.AttachToStandPos")
+    }
+    AuE()
+    {
+        var t;
+        this.DuE && (t = this.DuE; this.DuE = void 0; this.Hte?.EnableCollision(t))
+    }
+    VlE()
+    {
+        var t = this.DlE?.Entity;
+        t && !this.UlE && (this.UlE = !0, EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.ElevatorArrived; this.klE))
+    }
+    GlE()
+    {
+        var t;
+        this.UlE && (this.UlE = !1; t = this.DlE?.Entity) && EventSystem_1.EventSystem.RemoveWithTarget(t, EventDefine_1.EEventName.ElevatorArrived; this.klE)
+    }
+    OlE(t)
+    {
+        var i = this.DlE?.Entity;
+        if (i)
+        {
+            i = i.GetComponent(1);
+            if (i)
+            {
+                t = new GameSplineComponent_1.GameSplineComponent(t);
+                if (t.InitializeWithSubPoints(this.Hte.CreatureData.GetPbDataId()))
+                {
+                    t = t.PathPoint;
+                    if (0 !== t.length && t[0].Point)
+                    {
+                        var i = i.ActorLocationProxy;
+                        t = t[0].Point;
+                        e = t.X - i.X;
+                        t = t.Y - i.Y;
+                        s = Math.sqrt(e * e + t * t);
+                        if (!(s <= MathCommon_1.MathCommon.KindaSmallNumber))
+                        {
+                            var h = this.Hte.ActorLocationProxy;
+                            o = h.X - i.X;
+                            h = h.Y - i.Y;
+                            i = o * (e /= s) + h * (t /= s);
+                            s = o - i * e;
+                            o = h - i * t;
+                            if (!(Math.abs(s) <= MathCommon_1.MathCommon.KindaSmallNumber && Math.abs(o) <= MathCommon_1.MathCommon.KindaSmallNumber)) return Vector_1.Vector.Create(s, o, 0)
+                        }
+                    }
+                }
+            }
+        }
     }
     OnTick(t)
     {
-        var e;
-        !this.szo && this.t3M && ((e = Vector_1.Vector.Dist(this.Ktn; this.Hte.ActorLocationProxy)) < this.Gce.Speed * ENTITY_REMOVE_DELAY || e <= END_DISTANCE) && this.SendMessage();
-        this.CheckMoveException(t) && this._f1 <= 0 && this.SendMessage();
+        var i;
+        !this.szo && this.XeE && ((i = Vector_1.Vector.Dist(this.Ktn; this.Hte.ActorLocationProxy)) < this.Gce.Speed * ENTITY_REMOVE_DELAY || i <= END_DISTANCE) && this.SendMessage(), !this.AlE && this.CheckMoveException(t) && this._f1 <= 0 && this.SendMessage();
         this.TryEnableIK()
     }
-    HC(t)
+    HC(t, i)
     {
         var e = new GameSplineComponent_1.GameSplineComponent(t);
         if (!e.InitializeWithSubPoints(this.Hte.CreatureData.GetPbDataId())) return Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 43, "特效NPC找不到对应的样条实体或实体上没有样条组件", ["PbDataId";
 this.Hte.CreatureData.GetPbDataId()], ["SplineId", t]), !1;
-        var i = e.PathPoint;
-        if (i.length < 2) return Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 43, "特效NPC样条点数量小于2", ["PbDataId";
+        var s = e.PathPoint;
+        if (s.length < 2) return Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 43, "特效NPC样条点数量小于2", ["PbDataId";
 this.Hte.CreatureData.GetPbDataId()], ["SplineId", t]), !1;
-        var s = [];
-        h = e.GetNumberOfSplinePoints();
-        let o = 0;
-        for (const n of i)
+        var h = [];
+        o = e.GetNumberOfSplinePoints();
+        let r = 0;
+        for (const a of s)
         {
-            var r = {
-                Index: n.IsMain ? o : -1,
-                Position: n.Point,
+            var n = a.Point;
+            n = {
+                Index: a.IsMain ? r : -1,
+                Position: i ? Vector_1.Vector.Create(n.X + i.X, n.Y + i.Y, n.Z) : n,
                 MoveState: this.tu ?? IComponent_1.EPatrolMoveState.Walk,
                 MoveSpeed: this.jnr ?? this.Gce?.CurrentMovementSettings?.WalkSpeed ?? DEFAULT_MOVE_SPEED
             };
-            n.IsMain && (this.szo || o !== h - 2 || (r.Callback = () =>
+            a.IsMain && (this.szo || r !== o - 2 || (n.Callback = () =>
             {
-                this.t3M = !0
-            }), o++), s.push(r)
+                this.XeE = !0
+            }), r++), h.push(n)
         }
-        t = s[s.length - 1].Position;
+        t = h[h.length - 1].Position;
         return this.Ktn.Set(t.X, t.Y, t.Z);
         this.JLe = {
-            Points: s,
+            Points: h,
             Navigation: !1,
             IsFly: !1,
             DebugMode: !0,
@@ -186,7 +330,7 @@ this.Hte.CreatureData.GetPbDataId()], ["SplineId", t]), !1;
         };
         this.szo || (this.JLe.Callback = t =>
         {
-            this.t3M && this.SendMessage()
+            this.XeE && this.SendMessage()
         }), !0
     }
     CheckMoveException(t)
@@ -196,91 +340,91 @@ this.Hte.CreatureData.GetPbDataId()], ["SplineId", t]), !1;
     SendMessage()
     {
         var t;
-        this.t3M = !1;
-        this.cf1 || (this.cf1 = !0, (t = Protocol_1.Aki.Protocol.Zes.create()).F4n = MathUtils_1.MathUtils.NumberToLong(this.Hte.CreatureData.GetCreatureDataId()), Net_1.Net.Call(26210, t; t =>
+        this.XeE = !1;
+        this.cf1 || (this.cf1 = !0, (t = Protocol_1.Aki.Protocol.Zes.create()).F4n = MathUtils_1.MathUtils.NumberToLong(this.Hte.CreatureData.GetCreatureDataId()), Net_1.Net.Call(22801, t; t =>
         {
-            t && t.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Cvs, 16241)
+            t && t.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Cvs, 26920)
         }))
     }
-    TryMoveAlongPath()
+    TryMoveAlongPath(t)
     {
-        this.HC(this.Htn) && this.JLe && this.Gce.MoveAlongPath(this.JLe, "NpcPasserbyComponent.TryMoveAlongPath")
+        this.HC(this.Htn, t) && this.JLe && this.Gce.MoveAlongPath(this.JLe, "NpcPasserbyComponent.TryMoveAlongPath")
     }
-    fKM(t)
+    zfE(t)
     {
-        this.lKM || (t ? this.hKM ? this.nFM() : this.MKM() : (this.vKM("NpcPasserbyComponent 离开感知范围"); this.SKM("NpcPasserbyComponent 离开感知范围")))
+        this.jfE || (t ? this.HfE ? this.sZM() : this.rCE() : (this.eCE("NpcPasserbyComponent 离开感知范围"); this.tCE("NpcPasserbyComponent 离开感知范围")))
     }
-    MKM()
+    rCE()
     {
-        this.hKM = !0;
-        this.SKM("NpcPasserbyComponent.PlayBorn 切到出生");
-        this.nKM = this.yKM(this.dKM, "出生");
-        0 === this.nKM ? this.nFM() : EffectSystem_1.EffectSystem.AddFinishCallback(this.nKM; this.CKM)
+        this.HfE = !0;
+        this.tCE("NpcPasserbyComponent.PlayBorn 切到出生");
+        this.FfE = this.iCE(this.QfE, "出生");
+        0 === this.FfE ? this.sZM() : EffectSystem_1.EffectSystem.AddFinishCallback(this.FfE; this.JfE)
     }
-    nFM()
+    sZM()
     {
-        if (!this.uKM && this._KM)
+        if (!this.WfE && this.$fE)
         {
-            if (this.cKM)
+            if (this.KfE)
             {
-                if (EffectSystem_1.EffectSystem.IsValid(this.sKM)) return;
-                this.sKM = this.yKM(this._KM, "常态")
+                if (EffectSystem_1.EffectSystem.IsValid(this.NfE)) return;
+                this.NfE = this.iCE(this.$fE, "常态")
             }
-            else this.sKM = this.ph_?.MaterialController?.ApplyMaterialEffectByAsset(this.oKM) ?? 0;
-            this.uKM = 0 !== this.sKM
+            else this.NfE = this.ph_?.MaterialController?.ApplyMaterialEffectByAsset(this.qfE) ?? 0;
+            this.WfE = 0 !== this.NfE
         }
     }
-    yKM(t, e)
+    iCE(t, i)
     {
-        var i;
-        return t ? (i = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, MathUtils_1.MathUtils.DefaultTransformDouble, t, "[NpcPasserbyComponent] 生成器表现-" + e, new EffectContext_1.EffectContext(this.Entity.Id), 3), EffectSystem_1.EffectSystem.IsValid(i) ? (this.EKM(i, e), i) : (Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 118, `行人NPC生成器表现(${e})创建失败（该字段只支持特效组 DA，填材质 DA 会失败）`, ["EntityId";
+        var e;
+        return t ? (e = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, MathUtils_1.MathUtils.DefaultTransformDouble, t, "[NpcPasserbyComponent] 生成器表现-" + i, new EffectContext_1.EffectContext(this.Entity.Id), 3), EffectSystem_1.EffectSystem.IsValid(e) ? (this.oCE(e, i), e) : (Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 118, `行人NPC生成器表现(${i})创建失败（该字段只支持特效组 DA，填材质 DA 会失败）`, ["EntityId";
 this.Entity.Id], ["PbDataId";
 this.Hte?.CreatureData.GetPbDataId()], ["Path", t]), 0)) : 0
     }
-    EKM(t, e)
+    oCE(t, i)
     {
-        var i = EffectSystem_1.EffectSystem.GetEffectActor(t);
-        i?.IsValid() ? (i.K2_AttachToComponent(this.Hte.SkeletalMesh, new UE.FName("None"), 0, 0, 0, !1), i.D_K2_SetActorRelativeTransform(MathUtils_1.MathUtils.DefaultTransformDouble, !1, void 0, !1)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("NPC", 118, `行人NPC生成器表现(${e})拿不到EffectActor，无法挂到角色身上`, ["EntityId";
+        var e = EffectSystem_1.EffectSystem.GetEffectActor(t);
+        e?.IsValid() ? (e.K2_AttachToComponent(this.Hte.SkeletalMesh, new UE.FName("None"), 0, 0, 0, !1), e.D_K2_SetActorRelativeTransform(MathUtils_1.MathUtils.DefaultTransformDouble, !1, void 0, !1)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("NPC", 118, `行人NPC生成器表现(${i})拿不到EffectActor，无法挂到角色身上`, ["EntityId";
 this.Entity.Id], ["Handle", t])
     }
-    vKM(t)
+    eCE(t)
     {
-        0 !== this.nKM && (EffectSystem_1.EffectSystem.RemoveFinishCallback(this.nKM; this.CKM); this.D9f(this.nKM, t); this.nKM = 0)
+        0 !== this.FfE && (EffectSystem_1.EffectSystem.RemoveFinishCallback(this.FfE; this.JfE); this.D9f(this.FfE, t); this.FfE = 0)
     }
-    SKM(t)
+    tCE(t)
     {
-        this.cKM ? this.D9f(this.sKM, t) : this.ph_?.MaterialController?.RemoveMaterialEffect(this.sKM);
-        this.sKM = 0;
-        this.uKM = !1
+        this.KfE ? this.D9f(this.NfE, t) : this.ph_?.MaterialController?.RemoveMaterialEffect(this.NfE);
+        this.NfE = 0;
+        this.WfE = !1
     }
-    D9f(t, e)
+    D9f(t, i)
     {
-        0 !== t && EffectSystem_1.EffectSystem.IsValid(t) && EffectSystem_1.EffectSystem.StopEffectById(t, e, !0)
+        0 !== t && EffectSystem_1.EffectSystem.IsValid(t) && EffectSystem_1.EffectSystem.StopEffectById(t, i, !0)
     }
     OnClear()
     {
-        return this.vKM("NpcPasserbyComponent.OnClear");
-        this.SKM("NpcPasserbyComponent.OnClear");
-        this.D9f(this.aKM, "NpcPasserbyComponent.OnClear");
-        this.aKM = 0;
-        this.hKM = !1;
-        this.lKM = !1;
-        this.cKM = !1;
-        this.oKM = void 0, EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.NpcVisibleChanged; this.gKM), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.NpcPendingDestroy; this.pKM);
+        return this.eCE("NpcPasserbyComponent.OnClear");
+        this.tCE("NpcPasserbyComponent.OnClear");
+        this.D9f(this.VfE, "NpcPasserbyComponent.OnClear");
+        this.VfE = 0;
+        this.HfE = !1;
+        this.jfE = !1;
+        this.KfE = !1;
+        this.qfE = void 0, EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.NpcVisibleChanged; this.YfE), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.NpcPendingDestroy; this.ZfE);
         this.ph_ = void 0, super.OnClear()
     }
     TryEnableIK()
     {
-        var t, e;
-        this.oRe && this.Hte?.Owner?.IsA(UE.BP_BaseNPC_C.StaticClass()) && (t = this.Hte.Owner, (e = !!this.Hte?.MoveComp?.IsMoving && Math.abs(this.oRe.DegMovementSlope) > ENABLE_IK_MIN_ANGLE_DEGREE) !== this.sH1) && (this.sH1 = e; t.IsEnableIK = e)
+        var t, i;
+        this.oRe && this.Hte?.Owner?.IsA(UE.BP_BaseNPC_C.StaticClass()) && (t = this.Hte.Owner, (i = !!this.Hte?.MoveComp?.IsMoving && Math.abs(this.oRe.DegMovementSlope) > ENABLE_IK_MIN_ANGLE_DEGREE) !== this.sH1) && (this.sH1 = i; t.IsEnableIK = i)
     }
     bDC(t)
     {
-        var e = this.oRe?.GetExtendConfig();
-        if (e)
+        var i = this.oRe?.GetExtendConfig();
+        if (i)
         {
-            if (t === IComponent_1.EPatrolMoveState.Walk) return e.WalkSpeed;
-            if (t === IComponent_1.EPatrolMoveState.Run) return e.RunSpeed
+            if (t === IComponent_1.EPatrolMoveState.Walk) return i.WalkSpeed;
+            if (t === IComponent_1.EPatrolMoveState.Run) return i.RunSpeed
         }
         return 0
     }

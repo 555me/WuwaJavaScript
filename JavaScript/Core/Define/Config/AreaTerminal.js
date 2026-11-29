@@ -80,6 +80,10 @@ class AreaTerminal
     {
         return this.rewardpreview()
     }
+    get GamePlayHints()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.gameplayhintsLength(); this.gameplayhints, this)
+    }
     __init(t, i)
     {
         return this.z7 = t;
@@ -209,6 +213,21 @@ class AreaTerminal
     {
         var t = this.J7.__offset(this.z7, 36);
         return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    GetGameplayhintsAt(t)
+    {
+        return this.gameplayhints(t)
+    }
+    gameplayhints(t, i)
+    {
+        var s = this.J7.__offset(this.z7, 38);
+        s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+    }
+    gameplayhintsLength()
+    {
+        var t = this.J7.__offset(this.z7, 38);
+        return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
 }
 exports.AreaTerminal = AreaTerminal;

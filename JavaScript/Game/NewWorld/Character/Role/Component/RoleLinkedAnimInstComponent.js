@@ -73,11 +73,11 @@ this.AnimComp?.Actor?.GetName() ?? "None"]); e = this.AnimComp?.Actor?.Mesh) && 
     }
     static get Dependencies()
     {
-        return [3, 227, 196]
+        return [3, 229, 196]
     }
     OnStart()
     {
-        if (super.OnStart(); this.TagComp = this.Entity.GetComponent(227); this.MorphComp = this.Entity.GetComponent(323), !RoleLinkedAnimInstComponent_1.cXm)
+        if (super.OnStart(); this.TagComp = this.Entity.GetComponent(229); this.MorphComp = this.Entity.GetComponent(325), !RoleLinkedAnimInstComponent_1.cXm)
         {
             RoleLinkedAnimInstComponent_1.cXm = !0;
             RoleLinkedAnimInstComponent_1.PreloadMap = new Map;

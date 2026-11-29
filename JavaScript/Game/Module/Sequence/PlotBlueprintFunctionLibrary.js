@@ -153,6 +153,8 @@ class PlotBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     {
         SequenceController_1.SequenceController.AdditionSeqEnd()
     }
+    static OpenPlotNameView(e, t)
+    {}
     static OpenMultiTextCaption(e, r)
     {
         e ? r <= 0 ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 75, "OpenMultiTextCaption未配置有效duration，不打开字幕", ["duration", r]) : (e = {
@@ -202,7 +204,7 @@ class PlotBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     }
     static TriggerTagToInteractingGravityMachine(e)
     {
-        var t = ModelManager_1.ModelManager.GravityFlipModel.GravityFlipEntity?.GetComponent(227);
+        var t = ModelManager_1.ModelManager.GravityFlipModel.GravityFlipEntity?.GetComponent(229);
         e = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e.TagName);
         t?.HasTag(e) && t?.RemoveTag(e), t?.AddTag(e)
     }

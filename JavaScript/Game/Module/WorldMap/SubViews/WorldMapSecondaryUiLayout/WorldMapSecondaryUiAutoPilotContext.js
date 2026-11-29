@@ -48,7 +48,7 @@ class WorldMapSecondaryUiAutoPilotContext
         this.HandleQuickGotoAutoPilot = () =>
         {
             var t = ModelManager_1.ModelManager.AutoPilotModel?.GetFindPathResult();
-            t ? ((ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity)?.GetComponent(252)?.IsDriver ? ControllerHolder_1.ControllerHolder.TeleportController.TeleportPlayerInVehicle(
+            t ? ((ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity)?.GetComponent(254)?.IsDriver ? ControllerHolder_1.ControllerHolder.TeleportController.TeleportPlayerInVehicle(
             {
                 ClientReason: "QuickGotoAutoPilot",
                 TargetPosition: t.StartPoint.ToUeVector(),

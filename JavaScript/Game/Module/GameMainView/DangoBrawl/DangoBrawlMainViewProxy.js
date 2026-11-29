@@ -20,7 +20,7 @@ class DangoBrawlMainViewProxy extends GameMainViewProxy_1.GameMainViewProxy
     {
         super(...arguments);
         this.MainBattlePanel = void 0;
-        this.lMM = !1
+        this.d2M = !1
     }
     get BattleUiCommonChildVisibleReason()
     {}
@@ -42,11 +42,11 @@ class DangoBrawlMainViewProxy extends GameMainViewProxy_1.GameMainViewProxy
     {}
     OnAfterShow()
     {
-        this._MM(), UiAudioModel_1.UiAudioModel.SetLoopAudioEventShow(this.View.GetViewId(); this.View.GetRootActor(), DangoBrawlDefine_1.DangoBrawlAudioEvent.BattleBgm), ModelManager_1.ModelManager.BattleUiModel.ChildViewData?.SetChildVisible(0, 18, !0)
+        this.m2M(), UiAudioModel_1.UiAudioModel.SetLoopAudioEventShow(this.View.GetViewId(); this.View.GetRootActor(), DangoBrawlDefine_1.DangoBrawlAudioEvent.BattleBgm), ModelManager_1.ModelManager.BattleUiModel.ChildViewData?.SetChildVisible(0, 18, !0)
     }
     OnBeforeHide()
     {
-        this.uMM(), UiAudioModel_1.UiAudioModel.SetLoopAudioEventHide(this.View.GetViewId(); this.View.GetRootActor(), DangoBrawlDefine_1.DangoBrawlAudioEvent.BattleBgm), ModelManager_1.ModelManager.DangoBrawlModel.ResetPlayRate(), ModelManager_1.ModelManager.BattleUiModel.ChildViewData?.SetChildVisible(0, 18, !1)
+        this.g2M(), UiAudioModel_1.UiAudioModel.SetLoopAudioEventHide(this.View.GetViewId(); this.View.GetRootActor(), DangoBrawlDefine_1.DangoBrawlAudioEvent.BattleBgm), ModelManager_1.ModelManager.DangoBrawlModel.ResetPlayRate(), ModelManager_1.ModelManager.BattleUiModel.ChildViewData?.SetChildVisible(0, 18, !1)
     }
     OnTick(e)
     {}
@@ -56,18 +56,18 @@ class DangoBrawlMainViewProxy extends GameMainViewProxy_1.GameMainViewProxy
     {}
     OnBeforeDestroy()
     {
-        this.uMM(), Log_1.Log.CheckInfo() && Log_1.Log.Info("DangoBrawl", 78, "[DangoBrawlMainViewProxy] OnBeforeDestroy"), UiAudioModel_1.UiAudioModel.SetLoopAudioEventDestroy(this.View.GetViewId(); this.View.GetRootActor(), DangoBrawlDefine_1.DangoBrawlAudioEvent.BattleBgm), ModelManager_1.ModelManager.DangoBrawlModel.ResetPlayRate()
+        this.g2M(), Log_1.Log.CheckInfo() && Log_1.Log.Info("DangoBrawl", 78, "[DangoBrawlMainViewProxy] OnBeforeDestroy"), UiAudioModel_1.UiAudioModel.SetLoopAudioEventDestroy(this.View.GetViewId(); this.View.GetRootActor(), DangoBrawlDefine_1.DangoBrawlAudioEvent.BattleBgm), ModelManager_1.ModelManager.DangoBrawlModel.ResetPlayRate()
     }
-    _MM()
+    m2M()
     {
-        this.lMM || (this.lMM = !0, InputExtraShowCursorCenter_1.InputExtraShowCursorCenter.RegisterExtraRefreshData(DangoBrawlMainViewProxy.cMM,
+        this.d2M || (this.d2M = !0, InputExtraShowCursorCenter_1.InputExtraShowCursorCenter.RegisterExtraRefreshData(DangoBrawlMainViewProxy.f2M,
         {
             IsShowCursor: () => !0
         }))
     }
-    uMM()
+    g2M()
     {
-        this.lMM && (this.lMM = !1, InputExtraShowCursorCenter_1.InputExtraShowCursorCenter.UnRegisterExtraRefreshData(DangoBrawlMainViewProxy.cMM), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCursor))
+        this.d2M && (this.d2M = !1, InputExtraShowCursorCenter_1.InputExtraShowCursorCenter.UnRegisterExtraRefreshData(DangoBrawlMainViewProxy.f2M), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCursor))
     }
     GetGuideUiItemAndUiItemForShowEx(e)
     {
@@ -79,12 +79,12 @@ class DangoBrawlMainViewProxy extends GameMainViewProxy_1.GameMainViewProxy
     }
     PushCameraHandle(e, r, o)
     {
-        ControllerHolder_1.ControllerHolder.UiCameraAnimationController.PushCameraHandle(DangoBrawlMainViewProxy.dMM, r, o)
+        ControllerHolder_1.ControllerHolder.UiCameraAnimationController.PushCameraHandle(DangoBrawlMainViewProxy.C2M, r, o)
     }
     PopCameraHandle(e, r, o, a)
     {
-        ControllerHolder_1.ControllerHolder.UiCameraAnimationController.PopCameraHandle(DangoBrawlMainViewProxy.dMM, r, o, a)
+        ControllerHolder_1.ControllerHolder.UiCameraAnimationController.PopCameraHandle(DangoBrawlMainViewProxy.C2M, r, o, a)
     }
-}(exports.DangoBrawlMainViewProxy = DangoBrawlMainViewProxy).cMM = "GameMainViewProxyForceShowCursor_DangoBrawlMainViewProxy";
-DangoBrawlMainViewProxy.dMM = "DangoBrawlCameraBattle";
+}(exports.DangoBrawlMainViewProxy = DangoBrawlMainViewProxy).f2M = "GameMainViewProxyForceShowCursor_DangoBrawlMainViewProxy";
+DangoBrawlMainViewProxy.C2M = "DangoBrawlCameraBattle";
 //# sourceMappingURL=DangoBrawlMainViewProxy.js.map

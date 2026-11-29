@@ -24,8 +24,8 @@ class PerformTurn extends PerformActionBase_1.PerformActionBase
         {
             this.Mj_ = void 0;
             var t = this.PerformComp.Entity.GetComponent(3);
-            if (this.Param.TargetLocation) return 1 === NpcTurnToLookAtUtils_1.NpcTurnToLookAtUtils.TurnToTargetOrLookAtForSmallAngle(this.PerformComp.Entity, t; this.Param.TargetLocation; this.Param.TurnSpeed ?? 0; this.Param.ContainZ; this.Param.MinTurnTimeSeconds; this.Param.UseLookAtForThisTurn; this.Param.SightTarget) ? void this.FinishExecute() : void this.GfS();
-            this.Param.Direction ? (AiContollerLibrary_1.AiControllerLibrary.TurnToDirect(t; this.Param.Direction; this.Param.TurnSpeed ?? 0; this.Param.ContainZ; this.Param.MinTurnTimeSeconds); this.GfS()) : this.FinishExecute()
+            if (this.Param.TargetLocation) return 1 === NpcTurnToLookAtUtils_1.NpcTurnToLookAtUtils.TurnToTargetOrLookAtForSmallAngle(this.PerformComp.Entity, t; this.Param.TargetLocation; this.Param.TurnSpeed ?? 0; this.Param.ContainZ; this.Param.MinTurnTimeSeconds; this.Param.UseLookAtForThisTurn; this.Param.SightTarget) ? void this.FinishExecute() : void this.wyS();
+            this.Param.Direction ? (AiContollerLibrary_1.AiControllerLibrary.TurnToDirect(t; this.Param.Direction; this.Param.TurnSpeed ?? 0; this.Param.ContainZ; this.Param.MinTurnTimeSeconds); this.wyS()) : this.FinishExecute()
         };
         this.Ij_ = () =>
         {
@@ -50,7 +50,7 @@ class PerformTurn extends PerformActionBase_1.PerformActionBase
         this.Mj_?.Remove();
         this.Mj_ = void 0
     }
-    GfS()
+    wyS()
     {
         this.Jh = this.PerformComp.Entity, EventSystem_1.EventSystem.AddWithTarget(this.Jh, EventDefine_1.EEventName.CharTurnEnd; this.Ij_);
         this.Sj_ = TimerSystem_1.TimerSystem.Delay(this.Ij_, TURN_MAX_TIME)

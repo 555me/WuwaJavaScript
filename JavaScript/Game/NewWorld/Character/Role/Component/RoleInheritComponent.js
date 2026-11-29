@@ -35,9 +35,10 @@ let RoleInheritComponent = class RoleInheritComponent extends EntityComponent_1.
     }
     static StateInherit(e, t, o, n)
     {
+        var i;
         e && t && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 20, "换人进入StateInherit"), e.u1t.GetRemoveState() ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 49, "换人StateInherit时Last已在销毁流程") : (e.m1t.TriggerEvents(5, t.m1t,
         {}), t.m1t.TriggerEvents(4, e.m1t,
-        {}); this.non(e, t)), Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 20, "换人进入RoleOnStateInherit"), EventSystem_1.EventSystem.EmitWithTarget(t.Entity, EventDefine_1.EEventName.RoleOnStateInherit, e.Entity; 1 === o || n || (t.Entity.GetComponent(227)?.HasAnyTag([-1388400236, 1144073280]) ?? !1)))
+        {}); this.non(e, t)), Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 20, "换人进入RoleOnStateInherit"); i = t.Entity.GetComponent(229)?.HasAnyTag([-1388400236, 1404875959, 1144073280]) ?? !1; o = 1 === o || n || i; n = e.u1t?.GetSubEntityType() === t.u1t?.GetSubEntityType(), EventSystem_1.EventSystem.EmitWithTarget(t.Entity, EventDefine_1.EEventName.RoleOnStateInherit, e.Entity, o || !n))
     }
     static non(t, o)
     {

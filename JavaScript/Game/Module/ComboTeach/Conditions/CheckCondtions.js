@@ -148,7 +148,7 @@ class CheckTagAddCondition extends BaseCheckCondition
         if (this.SuccessParamsArray)
         {
             var e = Global_1.Global.BaseCharacter.GetEntityIdNoBlueprint();
-            i = EntitySystem_1.EntitySystem.Get(e)?.GetComponent(227);
+            i = EntitySystem_1.EntitySystem.Get(e)?.GetComponent(229);
             if (i)
                 for (const o of this.SuccessParamsArray)
                 {
@@ -204,7 +204,7 @@ class CheckTagNotHaveCondition extends BaseCheckCondition
     CheckFail(t)
     {
         var e;
-        return !!this.ParamsArray && (e = Global_1.Global.BaseCharacter.GetEntityIdNoBlueprint(), !(EntitySystem_1.EntitySystem.Get(e)?.GetComponent(227))?.HasTag(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(this.ParamsArray[0])))
+        return !!this.ParamsArray && (e = Global_1.Global.BaseCharacter.GetEntityIdNoBlueprint(), !(EntitySystem_1.EntitySystem.Get(e)?.GetComponent(229))?.HasTag(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(this.ParamsArray[0])))
     }
     CheckSuccess(t)
     {
@@ -214,7 +214,7 @@ class CheckTagNotHaveCondition extends BaseCheckCondition
             e = EntitySystem_1.EntitySystem.Get(e);
             if (e)
             {
-                var i = e?.GetComponent(227);
+                var i = e?.GetComponent(229);
                 if (i)
                     for (const s of this.SuccessParamsArray)
                         if (!i.HasTag(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(s[0]))) return !0
@@ -280,7 +280,7 @@ class CheckNotInSkillCondition extends BaseCheckCondition
     Check(t)
     {
         var e = Global_1.Global.BaseCharacter.GetEntityIdNoBlueprint();
-        return !(EntitySystem_1.EntitySystem.Get(e)?.GetComponent(227))?.HasTag(-1371021686)
+        return !(EntitySystem_1.EntitySystem.Get(e)?.GetComponent(229))?.HasTag(-1371021686)
     }
 }
 exports.CheckNotInSkillCondition = CheckNotInSkillCondition;
@@ -295,7 +295,7 @@ class CheckIsInJumpCondition extends BaseCheckCondition
     Check(t)
     {
         var e = Global_1.Global.BaseCharacter.GetEntityIdNoBlueprint();
-        e = EntitySystem_1.EntitySystem.Get(e)?.GetComponent(227);
+        e = EntitySystem_1.EntitySystem.Get(e)?.GetComponent(229);
         i = 0 < ModelManager_1.ModelManager.ComboTeachingModel.BeforeJumpTime;
         e = e?.HasTag(-1898186757);
         return !i && (e ?? !1)

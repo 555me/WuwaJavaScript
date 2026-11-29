@@ -31,7 +31,7 @@ let CharacterLinkedAnimInstComponent = class CharacterLinkedAnimInstComponent ex
     }
     static get Dependencies()
     {
-        return [3, 227, 196]
+        return [3, 229, 196]
     }
     OnStart()
     {

@@ -17,11 +17,11 @@ class PhantomInteractController extends UiControllerBase_1.UiControllerBase
 {
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(23244, PhantomInteractController.oMf), Net_1.Net.Register(29193, PhantomInteractController.nMf)
+        Net_1.Net.Register(24854, PhantomInteractController.oMf), Net_1.Net.Register(28279, PhantomInteractController.nMf)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(23244), Net_1.Net.UnRegister(29193)
+        Net_1.Net.UnRegister(24854), Net_1.Net.UnRegister(28279)
     }
     static OpenPhantomVisionSummonView(e, t)
     {
@@ -41,7 +41,7 @@ class PhantomInteractController extends UiControllerBase_1.UiControllerBase
         var t, n;
         o = ModelManager_1.ModelManager.PhantomInteractModel;
         r = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Entity;
-        r && (t = r.GetComponent(46); n = r.GetComponent(230), t) && n && (n = PhantomUtil_1.PhantomUtil.BeforeVisionSkillExecute(r, e); o.SetSummonMonsterId(e), t.BeginSkillAsync(InputDefine_1.SKILL_ID_SHOW_VISION, n))
+        r && (t = r.GetComponent(46); n = r.GetComponent(232), t) && n && (n = PhantomUtil_1.PhantomUtil.BeforeVisionSkillExecute(r, e); o.SetSummonMonsterId(e), t.BeginSkillAsync(InputDefine_1.SKILL_ID_SHOW_VISION, n))
     }
     static UpdateEquippedPhantom()
     {
@@ -52,7 +52,7 @@ class PhantomInteractController extends UiControllerBase_1.UiControllerBase
             var o = t.InteractInfoData.EquippedVisionData[e];
             n.hvf[e] = o.MonsterId
         }
-        Net_1.Net.CallAsync(21354, n)
+        Net_1.Net.CallAsync(22676, n)
     }
     static UpdateEquippedPhantomSkin(e, t)
     {
@@ -61,7 +61,7 @@ class PhantomInteractController extends UiControllerBase_1.UiControllerBase
         {
             TIs: e,
             Z7n: t
-        }], Net_1.Net.CallAsync(21448, n)
+        }], Net_1.Net.CallAsync(25654, n)
     }
 }(exports.PhantomInteractController = PhantomInteractController).oMf = e =>
 {

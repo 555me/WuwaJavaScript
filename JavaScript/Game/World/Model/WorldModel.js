@@ -51,9 +51,9 @@ class WorldEnvironmentInfo
     RequestUpdateVoxelEnv()
     {
         var e;
-        this.UTl === this.ServerCaveMode || Time_1.Time.Now - this.pk < VOXEL_ENV_REQUEST_INTERVAL || ((e = Protocol_1.Aki.Protocol.Rp_.create()).DTl = this.UTl, Net_1.Net.Call(27177, e; e =>
+        this.UTl === this.ServerCaveMode || Time_1.Time.Now - this.pk < VOXEL_ENV_REQUEST_INTERVAL || ((e = Protocol_1.Aki.Protocol.Rp_.create()).DTl = this.UTl, Net_1.Net.Call(17852, e; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 15604) : this.ServerCaveMode = e.DTl)
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22161) : this.ServerCaveMode = e.DTl)
         }); this.pk = Time_1.Time.Now)
     }
     IsEqual(e)

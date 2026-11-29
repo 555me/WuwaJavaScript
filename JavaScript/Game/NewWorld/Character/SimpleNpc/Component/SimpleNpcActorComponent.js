@@ -77,7 +77,7 @@ this.CreatureData.GetPbDataId()]), !1)
         super.OnStart();
         var t;
         e = this.Actor;
-        return this.DebugMovementComp = this.Entity.GetComponent(33), e ? (Info_1.Info.IsBuildShipping || ((t = GlobalData_1.GlobalData.BpFightManager).添加Debug的对象(this.Actor), t.AddDebugEntity(this.Entity.Id, UE.KismetSystemLibrary.GetObjectName(this.Actor))); e.SetPrimitiveEntityType(RenderConfig_1.RenderConfig.GetEntityRenderPriority(!1, Protocol_1.Aki.Protocol.kks.sDS)), GlobalData_1.GlobalData.IsPlayInEditor && (t = e.TsCharacterDebugComponent) && (t.DebugCreatureId = this.CreatureDataInternal.GetOwnerId(); t.DebugEntityId = this.Entity.Id), CameraController_1.CameraController.LoadCharacterCameraConfig(e.DtCameraConfig), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 3, "[CharacterActorComponent.OnInit] 加载actor失败。", ["EntityId";
+        return this.DebugMovementComp = this.Entity.GetComponent(33), e ? (Info_1.Info.IsBuildShipping || ((t = GlobalData_1.GlobalData.BpFightManager).添加Debug的对象(this.Actor), t.AddDebugEntity(this.Entity.Id, UE.KismetSystemLibrary.GetObjectName(this.Actor))); e.SetPrimitiveEntityType(RenderConfig_1.RenderConfig.GetEntityRenderPriority(!1, Protocol_1.Aki.Protocol.kks.oVS)), GlobalData_1.GlobalData.IsPlayInEditor && (t = e.TsCharacterDebugComponent) && (t.DebugCreatureId = this.CreatureDataInternal.GetOwnerId(); t.DebugEntityId = this.Entity.Id), CameraController_1.CameraController.LoadCharacterCameraConfig(e.DtCameraConfig), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 3, "[CharacterActorComponent.OnInit] 加载actor失败。", ["EntityId";
 this.Entity.Id], ["CreatureDataId";
 this.CreatureDataInternal.GetCreatureDataId()], ["PlayerId";
 this.CreatureDataInternal.GetPlayerId()], ["PbDataId";
@@ -144,6 +144,6 @@ this.CreatureData.GetPbDataId()]), !1)
         BlackboardController_1.BlackboardController.SetVectorValueByEntity(this.Entity.Id, INIT_LOCATION_KEY, t.X, t.Y, t.Z)
     }
 };
-SimpleNpcActorComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(216)], SimpleNpcActorComponent);
+SimpleNpcActorComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(218)], SimpleNpcActorComponent);
 exports.SimpleNpcActorComponent = SimpleNpcActorComponent;
 //# sourceMappingURL=SimpleNpcActorComponent.js.map

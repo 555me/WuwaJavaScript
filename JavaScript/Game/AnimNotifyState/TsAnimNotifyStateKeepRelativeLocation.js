@@ -40,7 +40,7 @@ class TsAnimNotifyStateKeepRelativeLocation extends TsAnimNotifyStateBase_1.defa
         if (!(t instanceof TsBaseCharacter_1.default)) return !1;
         var a = t.CharacterActorComponent;
         if (!a?.Valid || !a?.IsAutonomousProxy) return !1;
-        var a = a.Entity.GetComponent(351)?.GetEcologyAttachTarget();
+        var a = a.Entity.GetComponent(353)?.GetEcologyAttachTarget();
         o = a?.Entity;
         if (!a?.Valid || !o?.Valid) return !1;
         if (!o.GetComponent(3)?.Valid) return !1;
@@ -53,7 +53,7 @@ class TsAnimNotifyStateKeepRelativeLocation extends TsAnimNotifyStateBase_1.defa
     {
         var a, o, s;
         t = t.GetOwner();
-        return t instanceof TsBaseCharacter_1.default && !(!(a = t.CharacterActorComponent)?.Valid || !a.IsAutonomousProxy || void 0 === (t = TsAnimNotifyStateKeepRelativeLocation.CacheMap?.get(t)) || (o = (s = a.Entity.GetComponent(351)?.GetEcologyAttachTarget())?.Entity, !s?.Valid) || !o?.Valid || !(s = o.GetComponent(3))?.Valid || (this.KeepRelativeLocation(a, s, t, i), 0))
+        return t instanceof TsBaseCharacter_1.default && !(!(a = t.CharacterActorComponent)?.Valid || !a.IsAutonomousProxy || void 0 === (t = TsAnimNotifyStateKeepRelativeLocation.CacheMap?.get(t)) || (o = (s = a.Entity.GetComponent(353)?.GetEcologyAttachTarget())?.Entity, !s?.Valid) || !o?.Valid || !(s = o.GetComponent(3))?.Valid || (this.KeepRelativeLocation(a, s, t, i), 0))
     }
     K2_NotifyEnd(t, e)
     {

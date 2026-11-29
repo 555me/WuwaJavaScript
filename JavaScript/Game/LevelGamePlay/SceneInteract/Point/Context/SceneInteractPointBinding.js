@@ -58,18 +58,18 @@ class SplineLandingBinding
     constructor(t, i)
     {
         this.SplineEntityId = t;
-        this.kPS = i;
+        this.KWS = i;
         this.zie = void 0;
-        this.GPS = !1;
+        this.QWS = !1;
         this.dAa = !1
     }
     TryGetSplineComponent()
     {
-        if (!this.dAa) return this.GPS ? this.zie?.IsValid() ? this.zie : void 0 : (this.GPS = !0, 0 !== this.SplineEntityId && (this.zie = ModelManager_1.ModelManager.GameSplineModel.LoadAndGetSplineComponent(this.SplineEntityId; this.kPS, 0); this.zie?.IsValid()) ? this.zie : void 0)
+        if (!this.dAa) return this.QWS ? this.zie?.IsValid() ? this.zie : void 0 : (this.QWS = !0, 0 !== this.SplineEntityId && (this.zie = ModelManager_1.ModelManager.GameSplineModel.LoadAndGetSplineComponent(this.SplineEntityId; this.KWS, 0); this.zie?.IsValid()) ? this.zie : void 0)
     }
     Dispose()
     {
-        this.dAa || (this.dAa = !0; this.GPS && 0 !== this.SplineEntityId && ModelManager_1.ModelManager.GameSplineModel?.ReleaseSpline(this.SplineEntityId; this.kPS, 0); this.zie = void 0; this.GPS = !1)
+        this.dAa || (this.dAa = !0; this.QWS && 0 !== this.SplineEntityId && ModelManager_1.ModelManager.GameSplineModel?.ReleaseSpline(this.SplineEntityId; this.KWS, 0); this.zie = void 0; this.QWS = !1)
     }
 }
 exports.SplineLandingBinding = SplineLandingBinding;

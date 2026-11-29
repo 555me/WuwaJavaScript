@@ -61,7 +61,7 @@ class UnopenedAreaPullback
     vBe()
     {
         this.sBe = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 43, "开始执行拉回移动操作,禁用玩家输入");
-        var e = this.dBe?.Entity?.GetComponent(253)?.IsOnVehicle ?? !1;
+        var e = this.dBe?.Entity?.GetComponent(255)?.IsOnVehicle ?? !1;
         this.SBe(!0, e);
         this.yBe(!1);
         this.IBe(), e || this.fBe(this.dBe)
@@ -128,9 +128,9 @@ this._Be]), !0)
     }
     UBe()
     {
-        Net_1.Net.Call(17532, Protocol_1.Aki.Protocol.ECs.create(); e =>
+        Net_1.Net.Call(29247, Protocol_1.Aki.Protocol.ECs.create(); e =>
         {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrPlayerIsTeleportCanNotDoTeleport && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23277)
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrPlayerIsTeleportCanNotDoTeleport && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24386)
         })
     }
     TBe(e)
@@ -161,7 +161,7 @@ this._Be]), !0)
     }
     ABe(e, t)
     {
-        var i = this.Hte.Entity.GetComponent(227);
+        var i = this.Hte.Entity.GetComponent(229);
         0 === e || i?.HasTag(-2100129479) ? this.Hte.Actor.KuroSetMovementMode(
         {
             Mode: 1,
@@ -197,7 +197,7 @@ this._Be]), !0)
     gBe(e, t)
     {
         var i;
-        e && e.Valid && (t && ((i = e.Entity.GetComponent(227))?.AddTag(-1697149502), i?.AddTag(-541178966), i?.AddTag(-542518289)), t || ((i = e.Entity.GetComponent(227))?.RemoveTag(-1697149502), i?.RemoveTag(-541178966), i?.RemoveTag(-542518289)))
+        e && e.Valid && (t && ((i = e.Entity.GetComponent(229))?.AddTag(-1697149502), i?.AddTag(-541178966), i?.AddTag(-542518289)), t || ((i = e.Entity.GetComponent(229))?.RemoveTag(-1697149502), i?.RemoveTag(-541178966), i?.RemoveTag(-542518289)))
     }
     get GetInPullback()
     {

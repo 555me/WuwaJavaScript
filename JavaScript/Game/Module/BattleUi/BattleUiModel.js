@@ -400,7 +400,7 @@ class BattleUiModel extends ModelBase_1.ModelBase
     HXe()
     {
         var t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
-        for (const s of ModelManager_1.ModelManager.SceneTeamModel.GetTeamEntities()) s === t ? this.vXe = this.FXe(s, !0) : this.FXe(s, !1);
+        for (const s of ModelManager_1.ModelManager.SceneTeamModel.GetTeamEntities(!1, !0)) s === t ? this.vXe = this.FXe(s, !0) : this.FXe(s, !1);
         var e = this.FormationPanelData?.PositionItemMap?.values();
         if (e)
             for (const a of e)

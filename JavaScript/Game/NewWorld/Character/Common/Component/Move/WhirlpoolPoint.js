@@ -17,6 +17,9 @@ class WhirlpoolPoint
         this.H6 = 0;
         this.r1t = -1;
         this.dzo = 0;
+        this._3S = void 0;
+        this.u3S = !1;
+        this.c3S = 0;
         this.Hhf = !0;
         this.jhf = 0
     }
@@ -40,7 +43,7 @@ class WhirlpoolPoint
     {
         return this.xe
     }
-    Begin(t, i, s, h; e = -1; r = 0; n = !0; o = 0)
+    Begin(t, i, s, h; e = -1; r = 0; o = !0; n = 0; c = void 0; u = 0)
     {
         this.xe = t;
         this.J7o = i;
@@ -50,8 +53,11 @@ class WhirlpoolPoint
         this.H6 = 0;
         this.r1t = e;
         this.dzo = r;
-        this.Hhf = n;
-        this.jhf = o
+        this.Hhf = o;
+        this.jhf = n;
+        this._3S = c;
+        this.u3S = c?.IsValid() ?? !1;
+        this.c3S = u
     }
     UpdateLocation(t)
     {
@@ -70,11 +76,15 @@ class WhirlpoolPoint
         return this.xe = 0;
         this.J7o = 0;
         this.WI = !1;
-        this.H6 = 0, !(this.r1t = 0)
+        this.H6 = 0;
+        this.r1t = 0;
+        this._3S = void 0;
+        this.u3S = !1, !(this.c3S = 0)
     }
     GetAlpha()
     {
         var t = this.H6 / this.J7o;
+        if (this.u3S) return this._3S.GetFloatValue(t);
         switch (this.dzo)
         {
             case 1:
@@ -89,6 +99,10 @@ class WhirlpoolPoint
     GetNeedTagId()
     {
         return this.jhf
+    }
+    GetArcHeight()
+    {
+        return this.c3S
     }
 }(exports.WhirlpoolPoint = WhirlpoolPoint).Czo = 0;
 //# sourceMappingURL=WhirlpoolPoint.js.map

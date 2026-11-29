@@ -46,7 +46,7 @@ class InputBehaviorCondition
             for (let t = 0; t < i.Num(); t++)
             {
                 var s = i.Get(t);
-                0 === s.ConditionType && (o.Results[t] = this.MxS(s, e))
+                0 === s.ConditionType && (o.Results[t] = this.s4S(s, e))
             }
             return o
         }
@@ -60,23 +60,23 @@ class InputBehaviorCondition
         {
             var u = a.Get(r);
             let t = !1;
-            t = 0 === u.ConditionType ? e.Results[r] : this.ExS(u, i, n, e, r), o ? e.Results[r] = t : t || (s = !1)
+            t = 0 === u.ConditionType ? e.Results[r] : this.a4S(u, i, n, e, r), o ? e.Results[r] = t : t || (s = !1)
         }
         var t = o ? !0 === e.FormulaSolver?.EvaluateByConditions(e.Results) : s;
         if (t)
             for (const r of e.PendingHoldConsumptions) e.HoldTriggeredPressIds[r.ConditionIndex] = r.PressId;
         return e.PendingHoldConsumptions.length = 0, t
     }
-    static ExS(t, r, e, i; n = 0)
+    static a4S(t, r, e, i; n = 0)
     {
         switch (t.ConditionType)
         {
             case 1:
-                return this.IxS(t, e);
+                return this.h4S(t, e);
             case 2:
-                return this.TxS(t, e);
+                return this.l4S(t, e);
             case 3:
-                return this.RxS(t, e, i, n);
+                return this._4S(t, e, i, n);
             case 4:
                 return this.dZo(t, r);
             case 5:
@@ -87,22 +87,22 @@ class InputBehaviorCondition
                 return !1
         }
     }
-    static MxS(t, r)
+    static s4S(t, r)
     {
         t = InputBehaviorInputHandler_1.InputBehaviorInputHandler.GetInputAction(t.InputType);
         return void 0 !== t && !!ModelManager_1.ModelManager.BattleInputModel?.GetInputEnable(t) && !(!(r = r.Entity.GetComponent(71)) || r.GetInputFilter().BlockAction(t) || InputController_1.InputController.IsKeyDown(t))
     }
-    static IxS(t, r)
+    static h4S(t, r)
     {
         t = InputBehaviorInputHandler_1.InputBehaviorInputHandler.GetInputAction(t.InputType);
         return void 0 !== t && !0 === r?.PressedActions.has(t)
     }
-    static TxS(r, t)
+    static l4S(r, t)
     {
         const e = InputBehaviorInputHandler_1.InputBehaviorInputHandler.GetInputAction(r.InputType);
-        return !(void 0 === e || !t) && t.ReleaseEvents.some(t => t.Action === e && this.LxS(r, t.ElapsedSinceAnsBegin))
+        return !(void 0 === e || !t) && t.ReleaseEvents.some(t => t.Action === e && this.u4S(r, t.ElapsedSinceAnsBegin))
     }
-    static RxS(t, r, e; i = 0)
+    static _4S(t, r, e; i = 0)
     {
         const n = InputBehaviorInputHandler_1.InputBehaviorInputHandler.GetInputAction(t.InputType);
         return !(void 0 === n || !r || !e) && ((t = !!(r = r.HoldStates.find(t => t.Action === n)) && (!t.bRequirePressInNotify || r.PressedInNotify) && (t.HoldDuration <= 0 || r.HoldDuration >= t.HoldDuration) && e.HoldTriggeredPressIds[i] !== r.PressId) && e.PendingHoldConsumptions.push(
@@ -111,7 +111,7 @@ class InputBehaviorCondition
             PressId: r.PressId
         }), t)
     }
-    static LxS(t, r)
+    static u4S(t, r)
     {
         var e = t.MinReleaseTime <= 0 || r >= t.MinReleaseTime;
         r = t.MaxReleaseTime <= t.MinReleaseTime || r <= t.MaxReleaseTime;
@@ -120,7 +120,7 @@ class InputBehaviorCondition
     static dZo(t, r)
     {
         var e;
-        r = r.Entity.GetComponent(227);
+        r = r.Entity.GetComponent(229);
         return !!r && (e = GameplayTagUtils_1.GameplayTagUtils.ConvertFromUeContainer(t.TagsToCheck); r = t.bAnyTag ? r.HasAnyTag(e) : r.HasAllTag(e), t.bReverse ? !r : r)
     }
     static CZo(t, r)

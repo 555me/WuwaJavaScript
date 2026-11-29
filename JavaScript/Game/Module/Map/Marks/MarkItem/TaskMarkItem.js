@@ -187,21 +187,21 @@ class TaskMarkItem extends ServerMarkItem_1.ServerMarkItem
     }
     CheckCanShowView()
     {
-        return !this.bqM() && (this.BtType !== Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest && this.BtType !== Protocol_1.Aki.Protocol.hps.Proto_BtTypeRecall ? this.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeLevelPlay && this.InstanceDungeonId === HonamiStoryDefine_1.HONAMI_DUNGEON_ID || (this.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeInst ? 1 === ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(this.InstanceDungeonId)?.DungeonMapTrackSwitch : 1 === this.MapType) : !(!this.Ywg && this.Tree?.GetBlackBoard()?.IsBindingLevelPlayTrack || "number" == typeof this.TrackTarget && !ModelManager_1.ModelManager.CreatureModel.CheckEntityVisible(this.TrackTarget) || !this.CanShowInDistance && !this.IsTracked))
+        return !this.sJM() && (this.BtType !== Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest && this.BtType !== Protocol_1.Aki.Protocol.hps.Proto_BtTypeRecall ? this.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeLevelPlay && this.InstanceDungeonId === HonamiStoryDefine_1.HONAMI_DUNGEON_ID || (this.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeInst ? 1 === ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(this.InstanceDungeonId)?.DungeonMapTrackSwitch : 1 === this.MapType) : !(!this.Ywg && this.Tree?.GetBlackBoard()?.IsBindingLevelPlayTrack || "number" == typeof this.TrackTarget && !ModelManager_1.ModelManager.CreatureModel.CheckEntityVisible(this.TrackTarget) || !this.CanShowInDistance && !this.IsTracked))
     }
     IsTempMapMarkShow()
     {
-        return !this.bqM() && super.IsTempMapMarkShow()
+        return !this.sJM() && super.IsTempMapMarkShow()
     }
     IsTracking()
     {
-        if (this.bqM()) return !1;
+        if (this.sJM()) return !1;
         var t = this.TreeConfigId;
         e = this.NodeId;
         let i = !1;
         return i = 0 !== e && 2 === this.MapType ? 0 !== (e = (ConfigManager_1.ConfigManager.InstanceDungeonConfig?.GetConfig(this.InstanceDungeonId ?? 0))?.RelatedQuestId ?? 0) ? ModelManager_1.ModelManager.QuestNewModel.IsTrackingQuest(e) : ModelManager_1.ModelManager.QuestNewModel.IsTrackingQuest(t) : ModelManager_1.ModelManager.TrackModel.IsTracking(this.TrackSource; this.MarkId)
     }
-    bqM()
+    sJM()
     {
         return this.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest && ModelManager_1.ModelManager.RecallQuestModel.IsInRecallInstance()
     }

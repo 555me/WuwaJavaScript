@@ -50,16 +50,16 @@ class CommonH5Controller extends ActivityControllerBase_1.ActivityControllerBase
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(28624; this.g5c)
+        Net_1.Net.Register(29757; this.g5c)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(28624)
+        Net_1.Net.UnRegister(29757)
     }
     yuf()
     {
         var e = new Protocol_1.Aki.Protocol.d4f;
-        Net_1.Net.Call(22263, e; e =>
+        Net_1.Net.Call(26720, e; e =>
         {})
     }
     mIi(t)

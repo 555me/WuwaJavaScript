@@ -41,7 +41,7 @@ class LevelEventAddInputTag extends LevelGeneralBase_1.LevelEventBase
                     break;
                 case IAction_1.ELimitPlayOperation.AllowMoveNew:
                     ControllerHolder_1.ControllerHolder.InputController.SetMoveControlEnabled(n.Type.Forward, n.Type.Back, n.Type.Left, n.Type.Right);
-                    e = "FightInputRoot.FightInput.AxisInput.MoveInput", o?.Valid && (o.GetComponent(227)?.AddTag(477750727), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Test", 30, "[LevelEventAddInputTag.ExecuteNew] AddTag 禁止冲刺");
+                    e = "FightInputRoot.FightInput.AxisInput.MoveInput", o?.Valid && (o.GetComponent(229)?.AddTag(477750727), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Test", 30, "[LevelEventAddInputTag.ExecuteNew] AddTag 禁止冲刺");
                     break;
                 case IAction_1.ELimitPlayOperation.AllowUi:
                     e = "UiInputRoot";

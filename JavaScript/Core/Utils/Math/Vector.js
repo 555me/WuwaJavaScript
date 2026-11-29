@@ -11,9 +11,9 @@ Quat_1 = require("./Quat");
 VECTOR_POOL_MAX_CAPACITY = 50;
 class Vector
 {
-    constructor(t, r, h)
+    constructor(t, r, e)
     {
-        this.Tuple = [t ?? 0, r ?? 0, h ?? 0];
+        this.Tuple = [t ?? 0, r ?? 0, e ?? 0];
         this.hz = void 0;
         this.zvl = void 0
     }
@@ -69,10 +69,10 @@ class Vector
         var r = this.Tuple;
         r[0] = t.X ?? 0, r[1] = t.Y ?? 0, r[2] = t.Z ?? 0
     }
-    static Create(t, r, h)
+    static Create(t, r, e)
     {
         var i = new Vector;
-        return "number" == typeof t || void 0 === t ? i.Set(t || 0, r || 0, h || 0) : t && i.FromUeVector(t), i
+        return "number" == typeof t || void 0 === t ? i.Set(t || 0, r || 0, e || 0) : t && i.FromUeVector(t), i
     }
     DotProduct(t)
     {
@@ -86,18 +86,18 @@ class Vector
     }
     CrossProduct(t, r)
     {
-        var h = this.Tuple;
+        var e = this.Tuple;
         t = t.Tuple;
         r = r.Tuple;
-[r[0], r[1], r[2]] = [h[1] * t[2] - h[2] * t[1], h[2] * t[0] - h[0] * t[2], h[0] * t[1] - h[1] * t[0]]
+[r[0], r[1], r[2]] = [e[1] * t[2] - e[2] * t[1], e[2] * t[0] - e[0] * t[2], e[0] * t[1] - e[1] * t[0]]
     }
     CrossProductEqual(t)
     {
         return this.CrossProduct(t, this), this
     }
-    static CrossProduct(t, r, h)
+    static CrossProduct(t, r, e)
     {
-        t.CrossProduct(r, h)
+        t.CrossProduct(r, e)
     }
     DeepCopy(t)
     {
@@ -124,33 +124,33 @@ class Vector
     DivisionEqual(t)
     {
         var r;
-        h = this.Tuple;
-        return "number" == typeof t ? (h[0] *= r = 1 / t, h[1] *= r, h[2] *= r) : (r = t.Tuple, h[0] /= r[0], h[1] /= r[1], h[2] /= r[2]), this
+        e = this.Tuple;
+        return "number" == typeof t ? (e[0] *= r = 1 / t, e[1] *= r, e[2] *= r) : (r = t.Tuple, e[0] /= r[0], e[1] /= r[1], e[2] /= r[2]), this
     }
     Addition(t, r)
     {
-        var h = this.Tuple;
+        var e = this.Tuple;
         i = r.Tuple;
-        return "number" == typeof t ? (i[0] = h[0] + t, i[1] = h[1] + t, i[2] = h[2] + t) : (t = t.Tuple, i[0] = h[0] + t[0], i[1] = h[1] + t[1], i[2] = h[2] + t[2]), r
+        return "number" == typeof t ? (i[0] = e[0] + t, i[1] = e[1] + t, i[2] = e[2] + t) : (t = t.Tuple, i[0] = e[0] + t[0], i[1] = e[1] + t[1], i[2] = e[2] + t[2]), r
     }
     Subtraction(t, r)
     {
-        var h = this.Tuple;
+        var e = this.Tuple;
         i = r.Tuple;
-        return "number" == typeof t ? (i[0] = h[0] - t, i[1] = h[1] - t, i[2] = h[2] - t) : (t = t.Tuple, i[0] = h[0] - t[0], i[1] = h[1] - t[1], i[2] = h[2] - t[2]), r
+        return "number" == typeof t ? (i[0] = e[0] - t, i[1] = e[1] - t, i[2] = e[2] - t) : (t = t.Tuple, i[0] = e[0] - t[0], i[1] = e[1] - t[1], i[2] = e[2] - t[2]), r
     }
     Multiply(t, r)
     {
-        var h = this.Tuple;
+        var e = this.Tuple;
         i = r.Tuple;
-        return "number" == typeof t ? (i[0] = h[0] * t, i[1] = h[1] * t, i[2] = h[2] * t) : (t = t.Tuple, i[0] = h[0] * t[0], i[1] = h[1] * t[1], i[2] = h[2] * t[2]), r
+        return "number" == typeof t ? (i[0] = e[0] * t, i[1] = e[1] * t, i[2] = e[2] * t) : (t = t.Tuple, i[0] = e[0] * t[0], i[1] = e[1] * t[1], i[2] = e[2] * t[2]), r
     }
     Division(t, r)
     {
-        var h;
+        var e;
         i = this.Tuple;
         a = r.Tuple;
-        return "number" == typeof t ? (a[0] = i[0] * (h = 1 / t), a[1] = i[1] * h, a[2] = i[2] * h) : (h = t.Tuple, a[0] = i[0] / h[0], a[1] = i[1] / h[1], a[2] = i[2] / h[2]), r
+        return "number" == typeof t ? (a[0] = i[0] * (e = 1 / t), a[1] = i[1] * e, a[2] = i[2] * e) : (e = t.Tuple, a[0] = i[0] / e[0], a[1] = i[1] / e[1], a[2] = i[2] / e[2]), r
     }
     Equality(t)
     {
@@ -166,9 +166,9 @@ class Vector
     }
     Equals(t; r = MathCommon_1.MathCommon.KindaSmallNumber)
     {
-        var h = this.Tuple;
+        var e = this.Tuple;
         t = t.Tuple;
-        return Math.abs(h[0] - t[0]) <= r && Math.abs(h[1] - t[1]) <= r && Math.abs(h[2] - t[2]) <= r
+        return Math.abs(e[0] - t[0]) <= r && Math.abs(e[1] - t[1]) <= r && Math.abs(e[2] - t[2]) <= r
     }
     AllComponentsEqual(t = MathCommon_1.MathCommon.KindaSmallNumber)
     {
@@ -223,10 +223,10 @@ class Vector
                 this.Tuple[2] = r
         }
     }
-    Set(t, r, h)
+    Set(t, r, e)
     {
         var i = this.Tuple;
-        i[0] = t, i[1] = r, i[2] = h;
+        i[0] = t, i[1] = r, i[2] = e;
         this.hz && this.ToUeVectorOld();
         this.zvl && this.ToUeVector()
     }
@@ -252,17 +252,17 @@ class Vector
     }
     ComponentMin(t, r)
     {
-        var h = this.Tuple;
+        var e = this.Tuple;
         t = t.Tuple;
         r = r.Tuple;
-        r[0] = Math.min(h[0], t[0]), r[1] = Math.min(h[1], t[1]), r[2] = Math.min(h[2], t[2])
+        r[0] = Math.min(e[0], t[0]), r[1] = Math.min(e[1], t[1]), r[2] = Math.min(e[2], t[2])
     }
     ComponentMax(t, r)
     {
-        var h = this.Tuple;
+        var e = this.Tuple;
         t = t.Tuple;
         r = r.Tuple;
-        r[0] = Math.max(h[0], t[0]), r[1] = Math.max(h[1], t[1]), r[2] = Math.max(h[2], t[2])
+        r[0] = Math.max(e[0], t[0]), r[1] = Math.max(e[1], t[1]), r[2] = Math.max(e[2], t[2])
     }
     GetAbs(t)
     {
@@ -320,26 +320,26 @@ class Vector
     {
         var r = this.Tuple;
         t = t.Tuple;
-        h = 1 / this.Size2D();
-        t[0] = r[0] * h, t[1] = r[1] * h, t[2] = 0
+        e = 1 / this.Size2D();
+        t[0] = r[0] * e, t[1] = r[1] * e, t[2] = 0
     }
     GetSafeNormal(t; r = MathCommon_1.MathCommon.SmallNumber)
     {
-        var h = this.SizeSquared();
-        1 === h ? t.DeepCopy(this) : h < r ? t.Reset() : (r = 1 / Math.sqrt(h); this.Multiply(r, t))
+        var e = this.SizeSquared();
+        1 === e ? t.DeepCopy(this) : e < r ? t.Reset() : (r = 1 / Math.sqrt(e); this.Multiply(r, t))
     }
     GetSafeNormal2D(t; r = MathCommon_1.MathCommon.SmallNumber)
     {
-        var h = this.Tuple;
+        var e = this.Tuple;
         i = t.Tuple;
         a = this.SizeSquared2D();
-        1 === a ? t.DeepCopy(this) : a < r ? t.Reset() : (r = 1 / Math.sqrt(a), i[0] = h[0] * r, i[1] = h[1] * r), i[2] = 0
+        1 === a ? t.DeepCopy(this) : a < r ? t.Reset() : (r = 1 / Math.sqrt(a), i[0] = e[0] * r, i[1] = e[1] * r), i[2] = 0
     }
     ToDirectionAndLength(t)
     {
         var r;
-        h = this.Size();
-        return h > MathCommon_1.MathCommon.SmallNumber ? (r = 1 / h, t.MultiplyEqual(this).MultiplyEqual(r)) : t.Reset(), h
+        e = this.Size();
+        return e > MathCommon_1.MathCommon.SmallNumber ? (r = 1 / e, t.MultiplyEqual(this).MultiplyEqual(r)) : t.Reset(), e
     }
     GetSignVector(t)
     {
@@ -351,54 +351,54 @@ class Vector
     {
         var r = this.Tuple;
         t = t.Tuple;
-        h = 1 / r[2];
-        t[0] = r[0] * h, t[1] = r[1] * h, t[2] = 1
+        e = 1 / r[2];
+        t[0] = r[0] * e, t[1] = r[1] * e, t[2] = 1
     }
     GridSnap(t, r)
     {
-        var h = this.Tuple;
+        var e = this.Tuple;
         r = r.Tuple;
-        r[0] = t ? Math.floor((h[0] + .5 * t) / t) * t : r[0], r[1] = t ? Math.floor((h[1] + .5 * t) / t) * t : r[0], r[2] = t ? Math.floor((h[2] + .5 * t) / t) * t : r[0]
+        r[0] = t ? Math.floor((e[0] + .5 * t) / t) * t : r[0], r[1] = t ? Math.floor((e[1] + .5 * t) / t) * t : r[0], r[2] = t ? Math.floor((e[2] + .5 * t) / t) * t : r[0]
     }
     BoundToCube(t, r)
     {
-        var h = this.Tuple;
+        var e = this.Tuple;
         r = r.Tuple;
-        r[0] = MathCommon_1.MathCommon.Clamp(h[0], -t, t), r[1] = MathCommon_1.MathCommon.Clamp(h[1], -t, t), r[2] = MathCommon_1.MathCommon.Clamp(h[2], -t, t)
+        r[0] = MathCommon_1.MathCommon.Clamp(e[0], -t, t), r[1] = MathCommon_1.MathCommon.Clamp(e[1], -t, t), r[2] = MathCommon_1.MathCommon.Clamp(e[2], -t, t)
     }
-    BoundToBox(t, r, h)
+    BoundToBox(t, r, e)
     {
         var i = this.Tuple;
-        h = h.Tuple;
+        e = e.Tuple;
         t = t.Tuple;
         r = r.Tuple;
-        h[0] = MathCommon_1.MathCommon.Clamp(i[0], t[0], r[0]), h[1] = MathCommon_1.MathCommon.Clamp(i[1], t[1], r[1]), h[2] = MathCommon_1.MathCommon.Clamp(i[2], t[2], r[2])
+        e[0] = MathCommon_1.MathCommon.Clamp(i[0], t[0], r[0]), e[1] = MathCommon_1.MathCommon.Clamp(i[1], t[1], r[1]), e[2] = MathCommon_1.MathCommon.Clamp(i[2], t[2], r[2])
     }
-    GetClampedToSize(t, r, h)
+    GetClampedToSize(t, r, e)
     {
         var i = this.Size();
-        i > MathCommon_1.MathCommon.SmallNumber ? this.Division(i, h) : h.Reset();
-        i = MathCommon_1.MathCommon.Clamp(i, t, r), h.MultiplyEqual(i)
+        i > MathCommon_1.MathCommon.SmallNumber ? this.Division(i, e) : e.Reset();
+        i = MathCommon_1.MathCommon.Clamp(i, t, r), e.MultiplyEqual(i)
     }
-    GetClampedToSize2D(t, r, h)
+    GetClampedToSize2D(t, r, e)
     {
         var i = this.Tuple;
-        a = h.Tuple;
+        a = e.Tuple;
         o = this.Size2D();
-        o > MathCommon_1.MathCommon.SmallNumber ? h.DivisionEqual(this).DivisionEqual(o) : h.Reset();
+        o > MathCommon_1.MathCommon.SmallNumber ? e.DivisionEqual(this).DivisionEqual(o) : e.Reset();
         o = MathCommon_1.MathCommon.Clamp(o, t, r), a[0] = a[0] * o, a[1] = a[1] * o, a[2] = i[2]
     }
     GetClampedToMaxSize(t, r)
     {
-        var h;
-        t < MathCommon_1.MathCommon.KindaSmallNumber ? r.Reset() : (h = this.SizeSquared()) > Math.pow(t, 2) ? (t = t / Math.sqrt(h); this.Multiply(t, r)) : r.DeepCopy(this)
+        var e;
+        t < MathCommon_1.MathCommon.KindaSmallNumber ? r.Reset() : (e = this.SizeSquared()) > Math.pow(t, 2) ? (t = t / Math.sqrt(e); this.Multiply(t, r)) : r.DeepCopy(this)
     }
     GetClampedToMaxSize2D(t, r)
     {
-        var h;
+        var e;
         i = this.Tuple;
         a = r.Tuple;
-        a[2] = i[2], t < MathCommon_1.MathCommon.KindaSmallNumber ? a[0] = a[1] = 0 : (h = this.SizeSquared2D()) > Math.pow(t, 2) ? (t = +t / Math.sqrt(h), a[0] = i[0] * t, a[1] = i[1] * t) : r.DeepCopy(this)
+        a[2] = i[2], t < MathCommon_1.MathCommon.KindaSmallNumber ? a[0] = a[1] = 0 : (e = this.SizeSquared2D()) > Math.pow(t, 2) ? (t = +t / Math.sqrt(e), a[0] = i[0] * t, a[1] = i[1] * t) : r.DeepCopy(this)
     }
     AddBounded(t; r = MathCommon_1.MathCommon.MaxInt16)
     {
@@ -417,58 +417,58 @@ class Vector
     }
     MirrorByVector(t, r)
     {
-        var h = this.DotProduct(t);
-        t.MultiplyEqual(-2 * h), r.AdditionEqual(this)
+        var e = this.DotProduct(t);
+        t.MultiplyEqual(-2 * e), r.AdditionEqual(this)
     }
     MirrorByPlane(t, r)
     {
-        var h = this.Tuple;
+        var e = this.Tuple;
         i = t.Tuple;
-        h = h[0] * i[0] + h[1] * i[1] + h[2] * i[2] - t.W;
-        t.Multiply(-2 * h, r), r.AdditionEqual(this)
+        e = e[0] * i[0] + e[1] * i[1] + e[2] * i[2] - t.W;
+        t.Multiply(-2 * e, r), r.AdditionEqual(this)
     }
-    RotateAngleAxis(t, r, h)
+    RotateAngleAxis(t, r, e)
     {
         var i = this.Tuple;
         r = r.Tuple;
-        h = h.Tuple;
+        e = e.Tuple;
         t = t * MathCommon_1.MathCommon.DegToRad;
         a = Math.sin(t);
         t = Math.cos(t);
         o = r[0] * r[0];
-        e = r[1] * r[1];
+        h = r[1] * r[1];
         s = r[2] * r[2];
-        n = r[0] * r[1];
-        c = r[1] * r[2];
+        c = r[0] * r[1];
+        n = r[1] * r[2];
         M = r[2] * r[0];
         m = r[0] * a;
         u = r[1] * a;
         r = r[2] * a;
         a = 1 - t;
-        C = i[0];
-        V = i[1];
+        V = i[0];
+        C = i[1];
         i = i[2];
-        h[0] = (a * o + t) * C + (a * n - r) * V + (a * M + u) * i, h[1] = (a * n + r) * C + (a * e + t) * V + (a * c - m) * i, h[2] = (a * M - u) * C + (a * c + m) * V + (a * s + t) * i
+        e[0] = (a * o + t) * V + (a * c - r) * C + (a * M + u) * i, e[1] = (a * c + r) * V + (a * h + t) * C + (a * n - m) * i, e[2] = (a * M - u) * V + (a * n + m) * C + (a * s + t) * i
     }
     CosineAngle2D(t; r = MathCommon_1.MathCommon.KindaSmallNumber)
     {
-        var h;
+        var e;
         i = this.Tuple[0];
         a = this.Tuple[1];
         o = t.Tuple[0];
         t = t.Tuple[1];
-        e = i * i + a * a;
-        return e <= r || (h = o * o + t * t) <= r ? 0 : (i * o + a * t) / Math.sqrt(e * h)
+        h = i * i + a * a;
+        return h <= r || (e = o * o + t * t) <= r ? 0 : (i * o + a * t) / Math.sqrt(h * e)
     }
     ProjectOnTo(t, r)
     {
-        var h = this.DotProduct(t) / t.SizeSquared();
-        t.Multiply(h, r)
+        var e = this.DotProduct(t) / t.SizeSquared();
+        t.Multiply(e, r)
     }
     ProjectOnToNormal(t, r)
     {
-        var h = this.DotProduct(t);
-        t.Multiply(h, r)
+        var e = this.DotProduct(t);
+        t.Multiply(e, r)
     }
     ToOrientationRotator(t)
     {
@@ -479,15 +479,15 @@ class Vector
     ToOrientationQuat(t)
     {
         var r = Math.atan2(this.Tuple[1]; this.Tuple[0]);
-        h = Math.atan2(this.Tuple[2]; this.Size2D());
-        i = Math.sin(.5 * h);
-        h = Math.cos(.5 * h);
+        e = Math.atan2(this.Tuple[2]; this.Size2D());
+        i = Math.sin(.5 * e);
+        e = Math.cos(.5 * e);
         a = Math.sin(.5 * r);
         r = Math.cos(.5 * r);
         t.X = i * a;
         t.Y = -i * r;
-        t.Z = h * a;
-        t.W = h * r
+        t.Z = e * a;
+        t.W = e * r
     }
     Rotation(t)
     {
@@ -495,17 +495,17 @@ class Vector
     }
     FindBestAxisVectors(t, r)
     {
-        var h = this.Tuple;
+        var e = this.Tuple;
         i = t.Tuple;
-        a = Math.abs(h[0]);
-        o = Math.abs(h[1]);
-        e = Math.abs(h[2]);
-        a = (a < e && o < e ? (i[0] = 1, i[1] = i[2] = 0) : (i[0] = i[1] = 0, i[2] = 1); this.DotProduct(t));
-        o = i[0] - h[0] * a;
-        e = i[1] - h[1] * a;
-        h = i[2] - h[2] * a;
-        a = o * o + e * e + h * h;
-        1 == a ? (i[0] = o, i[1] = e, i[2] = h) : a < MathCommon_1.MathCommon.SmallNumber ? t.Reset() : (a = 1 / Math.sqrt(a), i[0] = o * a, i[1] = e * a, i[2] = h * a), t.CrossProduct(this, r)
+        a = Math.abs(e[0]);
+        o = Math.abs(e[1]);
+        h = Math.abs(e[2]);
+        a = (a < h && o < h ? (i[0] = 1, i[1] = i[2] = 0) : (i[0] = i[1] = 0, i[2] = 1); this.DotProduct(t));
+        o = i[0] - e[0] * a;
+        h = i[1] - e[1] * a;
+        e = i[2] - e[2] * a;
+        a = o * o + h * h + e * e;
+        1 == a ? (i[0] = o, i[1] = h, i[2] = e) : a < MathCommon_1.MathCommon.SmallNumber ? t.Reset() : (a = 1 / Math.sqrt(a), i[0] = o * a, i[1] = h * a, i[2] = e * a), t.CrossProduct(this, r)
     }
     UnwindEuler()
     {
@@ -520,11 +520,11 @@ class Vector
     UnitCartesianToSpherical(t)
     {
         var r = this.Tuple;
-        h = r[0];
+        e = r[0];
         i = r[1];
         r = r[2];
         t.X = Math.acos(r / this.Size());
-        t.Y = Math.atan2(i, h)
+        t.Y = Math.atan2(i, e)
     }
     HeadingAngle()
     {
@@ -533,44 +533,44 @@ class Vector
         t = Math.abs(t[1]) < MathCommon_1.MathCommon.KindaSmallNumber ? 0 : t[1];
         return 0 === r && 0 === t ? 0 : Math.atan2(t, r)
     }
-    static CreateOrthonormalBasis(t, r, h)
+    static CreateOrthonormalBasis(t, r, e)
     {
         var i = t.Tuple;
         a = r.Tuple;
-        o = h.Tuple;
-        e = t.DotProduct(h) / h.SizeSquared();
-        s = r.DotProduct(h) / h.SizeSquared();
-        i = (i[0] -= e * o[0], i[1] -= e * o[1], i[2] -= e * o[2], a[0] -= s * o[0], a[1] -= s * o[1], a[2] -= s * o[2], MathCommon_1.MathCommon.Delta * MathCommon_1.MathCommon.Delta);
-        t.SizeSquared() < i && r.CrossProduct(h, t), r.SizeSquared() < i && t.CrossProduct(h, r), t.Normalize(), r.Normalize(), h.Normalize()
+        o = e.Tuple;
+        h = t.DotProduct(e) / e.SizeSquared();
+        s = r.DotProduct(e) / e.SizeSquared();
+        i = (i[0] -= h * o[0], i[1] -= h * o[1], i[2] -= h * o[2], a[0] -= s * o[0], a[1] -= s * o[1], a[2] -= s * o[2], MathCommon_1.MathCommon.Delta * MathCommon_1.MathCommon.Delta);
+        t.SizeSquared() < i && r.CrossProduct(e, t), r.SizeSquared() < i && t.CrossProduct(e, r), t.Normalize(), r.Normalize(), e.Normalize()
     }
     static PointsAreSame(t, r)
     {
         return this.PointsAreNear(t, r, MathCommon_1.MathCommon.ThreshPointAreSame)
     }
-    static PointsAreNear(t, r, h)
+    static PointsAreNear(t, r, e)
     {
         t = t.Tuple;
         r = r.Tuple;
-        return Math.abs(t[0] - r[0]) < h && Math.abs(t[1] - r[1]) < h && Math.abs(t[2] - r[2]) < h
+        return Math.abs(t[0] - r[0]) < e && Math.abs(t[1] - r[1]) < e && Math.abs(t[2] - r[2]) < e
     }
-    static PointPlaneDist(t, r, h)
+    static PointPlaneDist(t, r, e)
     {
         var t = t.Tuple;
         r = r.Tuple;
-        h = h.Tuple;
+        e = e.Tuple;
         i = t[0] - r[0];
         a = t[1] - r[1];
         t = t[2] - r[2];
-        return i * h[0] + a * h[1] + t * h[2]
+        return i * e[0] + a * e[1] + t * e[2]
     }
     static PointPlaneProject(...t)
     {
-        var r, h, i, a, o, e, s, n, c, M;
-        t.length < 3 || 5 < t.length || (r = t[0]; i = (h = t[t.length - 1]).Tuple; 3 === t.length ? (c = t[1]; a = this.DotProduct(r, c) - c.W, c.Multiply(-a, h), h.AdditionEqual(r)) : 4 === t.length ? (c = t[1]; a = t[2]; c = this.PointPlaneDist(r, c, a), a.Multiply(-c, h), h.AdditionEqual(r)) : 5 === t.length && (c = (a = t[1]).Tuple; M = t[2].Tuple; t = t[3].Tuple; o = M[0] - c[0]; e = M[1] - c[1]; M = M[2] - c[2]; s = t[0] - c[0]; n = t[1] - c[1]; t = t[0] - c[2], i[0] = e * t - M * n, i[1] = M * s - o * t, i[2] = o * n - e * s; M = this.DotProduct(a; c = h); t = this.DotProduct(r, c) - M, c.Multiply(-t, h), h.AdditionEqual(r)))
+        var r, e, i, a, o, h, s, c, n, M;
+        t.length < 3 || 5 < t.length || (r = t[0]; i = (e = t[t.length - 1]).Tuple; 3 === t.length ? (n = t[1]; a = this.DotProduct(r, n) - n.W, n.Multiply(-a, e), e.AdditionEqual(r)) : 4 === t.length ? (n = t[1]; a = t[2]; n = this.PointPlaneDist(r, n, a), a.Multiply(-n, e), e.AdditionEqual(r)) : 5 === t.length && (n = (a = t[1]).Tuple; M = t[2].Tuple; t = t[3].Tuple; o = M[0] - n[0]; h = M[1] - n[1]; M = M[2] - n[2]; s = t[0] - n[0]; c = t[1] - n[1]; t = t[0] - n[2], i[0] = h * t - M * c, i[1] = M * s - o * t, i[2] = o * c - h * s; M = this.DotProduct(a; n = e); t = this.DotProduct(r, n) - M, n.Multiply(-t, e), e.AdditionEqual(r)))
     }
-    static VectorPlaneProject(t, r, h)
+    static VectorPlaneProject(t, r, e)
     {
-        t.ProjectOnToNormal(r, h), h.UnaryNegation(h), h.AdditionEqual(t)
+        t.ProjectOnToNormal(r, e), e.UnaryNegation(e), e.AdditionEqual(t)
     }
     static DistSquaredXY(t, r)
     {
@@ -610,30 +610,30 @@ class Vector
         r = r.Tuple;
         return Math.abs(t[0] * r[0]) + Math.abs(t[1] * r[1]) + Math.abs(t[2] * r[2])
     }
-    static Parallel(t, r; h = MathCommon_1.MathCommon.ThreshNormalsAreParallel)
+    static Parallel(t, r; e = MathCommon_1.MathCommon.ThreshNormalsAreParallel)
     {
         t = this.DotProduct(t, r);
-        return Math.abs(t) >= h
+        return Math.abs(t) >= e
     }
-    static Coincident(t, r; h = MathCommon_1.MathCommon.ThreshNormalsAreParallel)
+    static Coincident(t, r; e = MathCommon_1.MathCommon.ThreshNormalsAreParallel)
     {
-        return h <= this.DotProduct(t, r)
+        return e <= this.DotProduct(t, r)
     }
-    static Orthogonal(t, r; h = MathCommon_1.MathCommon.ThreshNormalsAreOrthogonal)
+    static Orthogonal(t, r; e = MathCommon_1.MathCommon.ThreshNormalsAreOrthogonal)
     {
         t = this.DotProduct(t, r);
-        return Math.abs(t) <= h
+        return Math.abs(t) <= e
     }
-    static Coplanar(t, r, h, i; a = MathCommon_1.MathCommon.ThreshNormalsAreParallel)
+    static Coplanar(t, r, e, i; a = MathCommon_1.MathCommon.ThreshNormalsAreParallel)
     {
-        return !(!this.Parallel(r, i, a) || Math.abs(this.PointPlaneDist(t, h, r)) > MathCommon_1.MathCommon.ThreshPointOnPlane)
+        return !(!this.Parallel(r, i, a) || Math.abs(this.PointPlaneDist(t, e, r)) > MathCommon_1.MathCommon.ThreshPointOnPlane)
     }
-    static Triple(t, r, h)
+    static Triple(t, r, e)
     {
         t = t.Tuple;
         r = r.Tuple;
-        h = h.Tuple;
-        return t[0] * (r[1] * h[2] - r[2] * h[1]) + t[1] * (r[2] * h[0] - r[0] * h[2]) + t[2] * (r[0] * h[1] - r[1] * h[0])
+        e = e.Tuple;
+        return t[0] * (r[1] * e[2] - r[2] * e[1]) + t[1] * (r[2] * e[0] - r[0] * e[2]) + t[2] * (r[0] * e[1] - r[1] * e[0])
     }
     static RadiansToDegrees(t, r)
     {
@@ -664,76 +664,76 @@ class Vector
     }
     SineAngle2D(t; r = MathCommon_1.MathCommon.KindaSmallNumber)
     {
-        var h = this.Tuple;
+        var e = this.Tuple;
         t = t.Tuple;
-        let i = h[0];
-        a = h[1];
+        let i = e[0];
+        a = e[1];
         o = t[0];
-        e = t[1];
-        h = i * i + a * a, r < h && (t = 1 / Math.sqrt(h), i *= t, a *= t);
-        h = o * o + e * e;
-        return r < h && (t = 1 / Math.sqrt(h), o *= t, e *= t), i * e - a * o
+        h = t[1];
+        e = i * i + a * a, r < e && (t = 1 / Math.sqrt(e), i *= t, a *= t);
+        e = o * o + h * h;
+        return r < e && (t = 1 / Math.sqrt(e), o *= t, h *= t), i * h - a * o
     }
-    static VectorBlendEaseIn(t, r, h, i, a)
+    static VectorBlendEaseIn(t, r, e, i, a)
     {
         var t = t.Tuple;
         r = r.Tuple;
         a = a.Tuple;
         o = t[0];
-        e = t[1];
+        h = t[1];
         t = t[2];
         s = r[0] - o;
-        n = r[1] - e;
+        c = r[1] - h;
         r = r[2] - t;
-        h = MathCommon_1.MathCommon.Lerp(0, 1, Math.pow(h, i));
-        a[0] = o + s * h, a[1] = e + n * h, a[2] = t + r * h
+        e = MathCommon_1.MathCommon.Lerp(0, 1, Math.pow(e, i));
+        a[0] = o + s * e, a[1] = h + c * e, a[2] = t + r * e
     }
-    static DirectLerp(t, r, h, i)
+    static DirectLerp(t, r, e, i)
     {
         var a = Quat_1.Quat.Create();
-        Quat_1.Quat.FindBetween(t, r, a), Quat_1.Quat.Slerp(Quat_1.Quat.IdentityProxy, a, h, a), a.RotateVector(t, i)
+        Quat_1.Quat.FindBetween(t, r, a), Quat_1.Quat.Slerp(Quat_1.Quat.IdentityProxy, a, e, a), a.RotateVector(t, i)
     }
-    static DirectLerpWithAngle(t, r, h, i)
+    static DirectLerpWithAngle(t, r, e, i)
     {
         var a;
         o = Vector.DotProduct(t, r);
         o = Math.acos(o) * MathCommon_1.MathCommon.RadToDeg;
-        o < h ? i.DeepCopy(r) : (a = Quat_1.Quat.Create(), Quat_1.Quat.FindBetween(t, r, a), Quat_1.Quat.Slerp(Quat_1.Quat.IdentityProxy, a, h / o, a), a.RotateVector(t, i))
+        o < e ? i.DeepCopy(r) : (a = Quat_1.Quat.Create(), Quat_1.Quat.FindBetween(t, r, a), Quat_1.Quat.Slerp(Quat_1.Quat.IdentityProxy, a, e / o, a), a.RotateVector(t, i))
     }
-    static Lerp(t, r, h, i)
+    static Lerp(t, r, e, i)
     {
-        h = MathCommon_1.MathCommon.Clamp(h, 0, 1);
+        e = MathCommon_1.MathCommon.Clamp(e, 0, 1);
         r.Subtraction(t; this.dHo);
-        this.dHo.MultiplyEqual(h);
+        this.dHo.MultiplyEqual(e);
         this.dHo.Addition(t, i)
     }
-    static LerpSin(t, r, h, i)
+    static LerpSin(t, r, e, i)
     {
         t = t.Tuple;
         r = r.Tuple;
-        h = MathCommon_1.MathCommon.Clamp(h, 0, 1);
-        i.Set(MathCommon_1.MathCommon.LerpSin(t[0], r[0], h), MathCommon_1.MathCommon.LerpSin(t[1], r[1], h), MathCommon_1.MathCommon.LerpSin(t[2], r[2], h))
+        e = MathCommon_1.MathCommon.Clamp(e, 0, 1);
+        i.Set(MathCommon_1.MathCommon.LerpSin(t[0], r[0], e), MathCommon_1.MathCommon.LerpSin(t[1], r[1], e), MathCommon_1.MathCommon.LerpSin(t[2], r[2], e))
     }
-    static LerpCubic(t, r, h, i, a, o)
+    static LerpCubic(t, r, e, i, a, o)
     {
-        var e = a * a;
-        s = e * a;
-        n = 2 * s - 3 * e + 1;
-        a = s - 2 * e + a;
-        c = -2 * s + 3 * e;
-        s = s - e;
+        var h = a * a;
+        s = h * a;
+        c = 2 * s - 3 * h + 1;
+        a = s - 2 * h + a;
+        n = -2 * s + 3 * h;
+        s = s - h;
         this.dHo.DeepCopy(t);
-        this.dHo.MultiplyEqual(n), o.DeepCopy(this.dHo);
+        this.dHo.MultiplyEqual(c), o.DeepCopy(this.dHo);
         this.dHo.DeepCopy(r);
         this.dHo.MultiplyEqual(a), o.AdditionEqual(this.dHo);
         this.dHo.DeepCopy(i);
         this.dHo.MultiplyEqual(s), o.AdditionEqual(this.dHo);
-        this.dHo.DeepCopy(h);
-        this.dHo.MultiplyEqual(c), o.AdditionEqual(this.dHo)
+        this.dHo.DeepCopy(e);
+        this.dHo.MultiplyEqual(n), o.AdditionEqual(this.dHo)
     }
-    static LerpCubicDerivative(t, r, h, i, a, o)
+    static LerpCubicDerivative(t, r, e, i, a, o)
     {
-        var e = a * a;
+        var h = a * a;
         this.dHo.DeepCopy(t);
         this.dHo.MultiplyEqual(6);
         this.Tz.DeepCopy(this.dHo);
@@ -743,7 +743,7 @@ class Vector
         this.dHo.DeepCopy(i);
         this.dHo.MultiplyEqual(3);
         this.Tz.AdditionEqual(this.dHo);
-        this.dHo.DeepCopy(h);
+        this.dHo.DeepCopy(e);
         this.dHo.MultiplyEqual(-6);
         this.Tz.AdditionEqual(this.dHo);
         this.dHo.DeepCopy(t);
@@ -755,10 +755,10 @@ class Vector
         this.dHo.DeepCopy(i);
         this.dHo.MultiplyEqual(-2);
         this.fHo.AdditionEqual(this.dHo);
-        this.dHo.DeepCopy(h);
+        this.dHo.DeepCopy(e);
         this.dHo.MultiplyEqual(6);
         this.fHo.AdditionEqual(this.dHo);
-        this.Tz.MultiplyEqual(e);
+        this.Tz.MultiplyEqual(h);
         this.fHo.MultiplyEqual(a), o.DeepCopy(r), o.AdditionEqual(this.Tz), o.AdditionEqual(this.fHo)
     }
     static VectorCopy(t, r)
@@ -813,5 +813,104 @@ Vector.YAxisVectorDouble = Vector.YAxisVectorProxy.ToUeVector();
 Vector.ZAxisVectorDouble = Vector.ZAxisVectorProxy.ToUeVector();
 Vector.dHo = Vector.Create();
 Vector.Tz = Vector.Create();
-Vector.fHo = Vector.Create();
+Vector.fHo = Vector.Create(), Macro_1.NOT_SHIPPING_ENVIRONMENT && (Object.defineProperty(Vector.ZeroVectorProxy.Tuple, "0",
+{
+    writable: !1
+}), Object.defineProperty(Vector.ZeroVectorProxy.Tuple, "1",
+{
+    writable: !1
+}), Object.defineProperty(Vector.ZeroVectorProxy.Tuple, "2",
+{
+    writable: !1
+}), Object.defineProperty(Vector.OneVectorProxy.Tuple, "0",
+{
+    writable: !1
+}), Object.defineProperty(Vector.OneVectorProxy.Tuple, "1",
+{
+    writable: !1
+}), Object.defineProperty(Vector.OneVectorProxy.Tuple, "2",
+{
+    writable: !1
+}), Object.defineProperty(Vector.UpVectorProxy.Tuple, "0",
+{
+    writable: !1
+}), Object.defineProperty(Vector.UpVectorProxy.Tuple, "1",
+{
+    writable: !1
+}), Object.defineProperty(Vector.UpVectorProxy.Tuple, "2",
+{
+    writable: !1
+}), Object.defineProperty(Vector.DownVectorProxy.Tuple, "0",
+{
+    writable: !1
+}), Object.defineProperty(Vector.DownVectorProxy.Tuple, "1",
+{
+    writable: !1
+}), Object.defineProperty(Vector.DownVectorProxy.Tuple, "2",
+{
+    writable: !1
+}), Object.defineProperty(Vector.ForwardVectorProxy.Tuple, "0",
+{
+    writable: !1
+}), Object.defineProperty(Vector.ForwardVectorProxy.Tuple, "1",
+{
+    writable: !1
+}), Object.defineProperty(Vector.ForwardVectorProxy.Tuple, "2",
+{
+    writable: !1
+}), Object.defineProperty(Vector.BackwardVectorProxy.Tuple, "0",
+{
+    writable: !1
+}), Object.defineProperty(Vector.BackwardVectorProxy.Tuple, "1",
+{
+    writable: !1
+}), Object.defineProperty(Vector.BackwardVectorProxy.Tuple, "2",
+{
+    writable: !1
+}), Object.defineProperty(Vector.RightVectorProxy.Tuple, "0",
+{
+    writable: !1
+}), Object.defineProperty(Vector.RightVectorProxy.Tuple, "1",
+{
+    writable: !1
+}), Object.defineProperty(Vector.RightVectorProxy.Tuple, "2",
+{
+    writable: !1
+}), Object.defineProperty(Vector.LeftVectorProxy.Tuple, "0",
+{
+    writable: !1
+}), Object.defineProperty(Vector.LeftVectorProxy.Tuple, "1",
+{
+    writable: !1
+}), Object.defineProperty(Vector.LeftVectorProxy.Tuple, "2",
+{
+    writable: !1
+}), Object.defineProperty(Vector.XAxisVectorProxy.Tuple, "0",
+{
+    writable: !1
+}), Object.defineProperty(Vector.XAxisVectorProxy.Tuple, "1",
+{
+    writable: !1
+}), Object.defineProperty(Vector.XAxisVectorProxy.Tuple, "2",
+{
+    writable: !1
+}), Object.defineProperty(Vector.YAxisVectorProxy.Tuple, "0",
+{
+    writable: !1
+}), Object.defineProperty(Vector.YAxisVectorProxy.Tuple, "1",
+{
+    writable: !1
+}), Object.defineProperty(Vector.YAxisVectorProxy.Tuple, "2",
+{
+    writable: !1
+}), Object.defineProperty(Vector.ZAxisVectorProxy.Tuple, "0",
+{
+    writable: !1
+}), Object.defineProperty(Vector.ZAxisVectorProxy.Tuple, "1",
+{
+    writable: !1
+}), Object.defineProperty(Vector.ZAxisVectorProxy.Tuple, "2",
+{
+    writable: !1
+}));
 //# sourceMappingURL=Vector.js.map

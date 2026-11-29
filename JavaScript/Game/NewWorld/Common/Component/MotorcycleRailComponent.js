@@ -69,7 +69,7 @@ let MotorcycleRailComponent = MotorcycleRailComponent_1 = class MotorcycleRailCo
     }
     OnInit()
     {
-        return this.Hte = this.Entity.GetComponent(224);
+        return this.Hte = this.Entity.GetComponent(226);
         this.zie = ModelManager_1.ModelManager.GameSplineModel?.LoadAndGetSplineComponent(this.EIe.GetPbDataId(); this.Entity.Id, 1), !(!this.zie?.IsValid() || (this.Hnr = ModelManager_1.ModelManager.GameSplineModel?.GetSplineActorBySplineId(this.EIe.GetPbDataId()), !this.Hnr?.IsValid()) || this.Hnr.SplineData?.Type !== IComponent_1.ESplineType.MotorSlide)
     }
     OnStart()
@@ -177,6 +177,6 @@ let MotorcycleRailComponent = MotorcycleRailComponent_1 = class MotorcycleRailCo
     }
 };
 MotorcycleRailComponent.AllRailsThatPlayerInRange = new Set;
-MotorcycleRailComponent = MotorcycleRailComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(360)], MotorcycleRailComponent);
+MotorcycleRailComponent = MotorcycleRailComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(362)], MotorcycleRailComponent);
 exports.MotorcycleRailComponent = MotorcycleRailComponent;
 //# sourceMappingURL=MotorcycleRailComponent.js.map

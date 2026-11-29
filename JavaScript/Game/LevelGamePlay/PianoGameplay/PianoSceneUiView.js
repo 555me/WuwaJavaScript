@@ -25,45 +25,45 @@ class PianoSceneUiView extends SceneUiView_1.SceneUiView
         this.KC0 = void 0;
         this.xC0 = void 0;
         this.y5r = void 0;
-        this.BxS = void 0;
-        this.kxS = void 0;
+        this.Z6S = void 0;
+        this.e8S = void 0;
         this.OQt = void 0;
         this._R0 = void 0;
-        this.O3S = 0;
-        this.V3S = !1;
-        this.U6M = !1;
-        this.H3S = !1;
-        this.G6M = !1;
-        this.j3S = void 0;
-        this.N3S = 0;
+        this.uYS = 0;
+        this.gYS = !1;
+        this.h1E = !1;
+        this.fYS = !1;
+        this.c1E = !1;
+        this.CYS = void 0;
+        this.mYS = 0;
         this.ACt = !1;
-        this.x6M = 0;
-        this.k6M = 0;
-        this.B6M = new PianoSubtitleAnimPlayer_1.PianoSubtitleAnimPlayer;
-        this.$6M = void 0;
-        this.OxS = () =>
+        this._1E = 0;
+        this.u1E = 0;
+        this.l1E = new PianoSubtitleAnimPlayer_1.PianoSubtitleAnimPlayer;
+        this.y1E = void 0;
+        this.i8S = () =>
         {
-            this.V3S && (this.y5r?.StopAudio(); this.wvo())
+            this.gYS && (this.y5r?.StopAudio(); this.wvo())
         };
         this.Rlg = () =>
         {
-            this.U6M && this.j6M()
+            this.h1E && this.v1E()
         };
         this.wvo = () =>
         {
-            this.V3S && (this.V3S = !1; this.U6M ? this.j6M() : this.F6M())
+            this.gYS && (this.gYS = !1; this.h1E ? this.v1E() : this.g1E())
         };
-        this.q6M = () =>
+        this.m1E = () =>
         {
-            this.H3S && (this.H3S = !1; this.F6M())
+            this.fYS && (this.fYS = !1; this.g1E())
         };
-        this.N6M = () =>
+        this.f1E = () =>
         {
-            this.V6M(), !this.KC0 || this.G6M || !this.ACt && this.O3S === this._R0.TalkItems.length - 1 || (this.G6M = !0; this.B6M.PlayOut(this.k6M; this.H6M))
+            this.C1E(), !this.KC0 || this.c1E || !this.ACt && this.uYS === this._R0.TalkItems.length - 1 || (this.c1E = !0; this.l1E.PlayOut(this.u1E; this.p1E))
         };
-        this.H6M = () =>
+        this.p1E = () =>
         {
-            this.G6M && (this.G6M = !1; this.$6M ? (this.KC0 = void 0; this.$6M.SetResult(!0)) : this.K3S())
+            this.c1E && (this.c1E = !1; this.y1E ? (this.KC0 = void 0; this.y1E.SetResult(!0)) : this.yYS())
         }
     }
     OnRegisterComponent()
@@ -72,86 +72,86 @@ class PianoSceneUiView extends SceneUiView_1.SceneUiView
     }
     OnStart()
     {
-        this.B6M.Init(this.GetText(0); this.GetItem(1); this.GetItem(2); this.GetItem(3); this.GetItem(4))
+        this.l1E.Init(this.GetText(0); this.GetItem(1); this.GetItem(2); this.GetItem(3); this.GetItem(4))
     }
     OnBeforeShow()
     {
-        if (this.BxS = this.GetText(0); this.BxS)
-            if (this.kxS = this.GetOpenParamMap(); this.x6M = Number(this.kxS?.get("FadeInEffect") ?? 0); this.k6M = Number(this.kxS?.get("FadeOutEffect") ?? 0); this.qxS(); this.Ibm())
+        if (this.Z6S = this.GetText(0); this.Z6S)
+            if (this.e8S = this.GetOpenParamMap(); this._1E = Number(this.e8S?.get("FadeInEffect") ?? 0); this.u1E = Number(this.e8S?.get("FadeOutEffect") ?? 0); this.r8S(); this.Ibm())
             {
                 let i = !1;
                 var t;
-                this.kxS?.get("OwnerId") && (t = Number(this.kxS.get("OwnerId")), isNaN(t) || (t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t)) && t.Entity && (this.OQt = t; i = !0, EventSystem_1.EventSystem.AddWithTarget(this.OQt.Entity, EventDefine_1.EEventName.OnSceneTextVoiceClose; this.OxS))), i || Log_1.Log.CheckWarn() && Log_1.Log.Warn("PianoGameplay", 94, "[PianoSceneUiView] 缺少Owner", ["TalkId";
+                this.e8S?.get("OwnerId") && (t = Number(this.e8S.get("OwnerId")), isNaN(t) || (t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t)) && t.Entity && (this.OQt = t; i = !0, EventSystem_1.EventSystem.AddWithTarget(this.OQt.Entity, EventDefine_1.EEventName.OnSceneTextVoiceClose; this.i8S))), i || Log_1.Log.CheckWarn() && Log_1.Log.Warn("PianoGameplay", 94, "[PianoSceneUiView] 缺少Owner", ["TalkId";
 this.KC0?.Id]);
                 this.eQt();
-                this.K3S()
+                this.yYS()
             }
         else Log_1.Log.CheckError() && Log_1.Log.Error("PianoGameplay", 94, "[PianoSceneUiView] TalkItem获取失败", ["TalkId";
 this.KC0?.Id]);
         else Log_1.Log.CheckError() && Log_1.Log.Error("PianoGameplay", 94, "[PianoSceneUiView] 文本组件缺失", ["TalkId";
 this.KC0?.Id])
     }
-    W6M()
+    S1E()
     {
-        this.OQt && this.OQt.Entity && (EventSystem_1.EventSystem.HasWithTarget(this.OQt.Entity, EventDefine_1.EEventName.OnSceneTextVoiceClose; this.OxS) && EventSystem_1.EventSystem.RemoveWithTarget(this.OQt.Entity, EventDefine_1.EEventName.OnSceneTextVoiceClose; this.OxS); this.OQt = void 0)
+        this.OQt && this.OQt.Entity && (EventSystem_1.EventSystem.HasWithTarget(this.OQt.Entity, EventDefine_1.EEventName.OnSceneTextVoiceClose; this.i8S) && EventSystem_1.EventSystem.RemoveWithTarget(this.OQt.Entity, EventDefine_1.EEventName.OnSceneTextVoiceClose; this.i8S); this.OQt = void 0)
     }
     async OnBeforeHideAsync()
     {
         var i;
-        this.W6M();
-        this.WaitToDestroy || this.U6M ? this.K6M() : (this.Q6M(); this.KC0 && (i = new CustomPromise_1.CustomPromise; this.$6M = i; this.G6M || (this.G6M = !0; this.B6M.PlayOut(this.k6M; this.H6M)), await i.Promise; this.$6M = void 0))
+        this.S1E();
+        this.WaitToDestroy || this.h1E ? this.M1E() : (this.E1E(); this.KC0 && (i = new CustomPromise_1.CustomPromise; this.y1E = i; this.c1E || (this.c1E = !0; this.l1E.PlayOut(this.u1E; this.p1E)), await i.Promise; this.y1E = void 0))
     }
     OnBeforeDestroy()
     {
         this.xC0?.Clear();
         this.xC0 = void 0;
         this.y5r = void 0;
-        this.B6M.Clear()
+        this.l1E.Clear()
     }
-    K6M()
+    M1E()
     {
-        this.Q6M();
-        this.G6M = !1;
+        this.E1E();
+        this.c1E = !1;
         this.KC0 = void 0;
-        this.B6M.Stop();
-        this.$6M?.SetResult(!1);
-        this.$6M = void 0
+        this.l1E.Stop();
+        this.y1E?.SetResult(!1);
+        this.y1E = void 0
     }
-    Q6M()
+    E1E()
     {
-        this.U6M = !1;
-        this.H3S = !1;
-        this.V3S = !1;
-        this.V6M();
+        this.h1E = !1;
+        this.fYS = !1;
+        this.gYS = !1;
+        this.C1E();
         this.xC0?.Stop();
         this.y5r?.StopAudio()
     }
-    V6M()
+    C1E()
     {
-        this.j3S?.Valid() && TimerSystem_1.TimerSystem.Remove(this.j3S);
-        this.j3S = void 0
+        this.CYS?.Valid() && TimerSystem_1.TimerSystem.Remove(this.CYS);
+        this.CYS = void 0
     }
     Ibm()
     {
-        var i = this.kxS?.get("FlowListName");
-        t = Number(this.kxS?.get("FlowId"));
-        e = Number(this.kxS?.get("StateId"));
+        var i = this.e8S?.get("FlowListName");
+        t = Number(this.e8S?.get("FlowId"));
+        e = Number(this.e8S?.get("StateId"));
         if (!i || isNaN(t) || isNaN(e)) return Log_1.Log.CheckError() && Log_1.Log.Error("PianoGameplay", 94, "[PianoSceneUiView] 获取FlowListName、FlowId、StateId失败", ["FlowListName", i], ["FlowId", t], ["StateId", e]), !1;
         var s = ConfigManager_1.ConfigManager.FlowConfig.GetFlowStateActions(i, t, e);
         if (!s) return Log_1.Log.CheckError() && Log_1.Log.Error("PianoGameplay", 94, "[PianoSceneUiView] 获取TalkItem失败", ["FlowListName", i], ["FlowId", t], ["StateId", e]), !1;
         let h = void 0;
         for (const o of s) "ShowTalk" === o.Name && (h = o.Params);
-        return h ? (this._R0 = h; this.O3S = -1, 0 < (h.TalkItems?.length ?? 0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("PianoGameplay", 94, "[PianoSceneUiView] 获取ShowTalk失败", ["FlowListName", i], ["FlowId", t], ["StateId", e]), !1)
+        return h ? (this._R0 = h; this.uYS = -1, 0 < (h.TalkItems?.length ?? 0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("PianoGameplay", 94, "[PianoSceneUiView] 获取ShowTalk失败", ["FlowListName", i], ["FlowId", t], ["StateId", e]), !1)
     }
     eQt()
     {
         var i, t;
-        this.B6M.HasFadeIn(this.x6M) || this.xC0 || (i = (t = this.BxS?.GetOwner())?.GetComponentByClass(UE.UIEffectTextAnimation.StaticClass()); t = t?.GetComponentByClass(UE.LGUIPlayTweenComponent.StaticClass()), i && t?.GetPlayTween() ? (this.xC0 = new PlotTextWriterComponent_1.PlotTextWriterComponent; this.xC0.Init(
+        this.l1E.HasFadeIn(this._1E) || this.xC0 || (i = (t = this.Z6S?.GetOwner())?.GetComponentByClass(UE.UIEffectTextAnimation.StaticClass()); t = t?.GetComponentByClass(UE.LGUIPlayTweenComponent.StaticClass()), i && t?.GetPlayTween() ? (this.xC0 = new PlotTextWriterComponent_1.PlotTextWriterComponent; this.xC0.Init(
         {
-            TextComponent: this.BxS,
+            TextComponent: this.Z6S,
             TextAnimComp: i,
             TweenComp: t,
-            OnAnimCompleteDelegate: this.q6M
+            OnAnimCompleteDelegate: this.m1E
         })) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("PianoGameplay", 94, "[PianoSceneUiView] 文本打字机不可用，直接显示字幕", ["TalkId";
 this.KC0?.Id]));
         this.y5r || (this.y5r = new PlotTextAudioComponent_1.PlotTextAudioComponent; this.y5r.Init(
@@ -161,25 +161,25 @@ this.KC0?.Id]));
             OnAudioLoadTimeoutDelegate: this.wvo
         }))
     }
-    qxS()
+    r8S()
     {
         var i;
-        this.BxS && this.kxS && (this.kxS?.get("FontSize") && (i = Number(this.kxS.get("FontSize")), isNaN(i) || this.BxS.SetFontSize(parseInt(this.kxS.get("FontSize")))); this.kxS?.get("BoxWidth") && (i = Number(this.kxS.get("BoxWidth")), isNaN(i) || this.BxS.SetWidth(i)); this.kxS?.get("BoxHeight") && (i = Number(this.kxS.get("BoxHeight")), isNaN(i) || this.BxS.SetHeight(i)), void 0 !== this.kxS.get("Duration") && (i = Number(this.kxS.get("Duration")), isNaN(i) || (this.N3S = 1e3 * i)); this.ACt = "true" === this.kxS.get("AutoHide"); this.BxS.SetOverflowType(3); this.BxS.bBestFit = !0)
+        this.Z6S && this.e8S && (this.e8S?.get("FontSize") && (i = Number(this.e8S.get("FontSize")), isNaN(i) || this.Z6S.SetFontSize(parseInt(this.e8S.get("FontSize")))); this.e8S?.get("BoxWidth") && (i = Number(this.e8S.get("BoxWidth")), isNaN(i) || this.Z6S.SetWidth(i)); this.e8S?.get("BoxHeight") && (i = Number(this.e8S.get("BoxHeight")), isNaN(i) || this.Z6S.SetHeight(i)), void 0 !== this.e8S.get("Duration") && (i = Number(this.e8S.get("Duration")), isNaN(i) || (this.mYS = 1e3 * i)); this.ACt = "true" === this.e8S.get("AutoHide"); this.Z6S.SetOverflowType(3); this.Z6S.bBestFit = !0)
     }
-    K3S()
+    yYS()
     {
         var i = this._R0?.TalkItems;
-        i && (this.O3S++; this.O3S >= i.length ? (this.KC0 = void 0; this.ACt && this.RootItem?.SetUIActive(!1)) : (this.KC0 = i[this.O3S]; this.BxS.SetText(""); this.U6M = !0; this.V3S = !0; this.y5r.TryPlayTalkAudioByTalkItem(this.KC0) || this.wvo()))
+        i && (this.uYS++; this.uYS >= i.length ? (this.KC0 = void 0; this.ACt && this.RootItem?.SetUIActive(!1)) : (this.KC0 = i[this.uYS]; this.Z6S.SetText(""); this.h1E = !0; this.gYS = !0; this.y5r.TryPlayTalkAudioByTalkItem(this.KC0) || this.wvo()))
     }
-    j6M()
+    v1E()
     {
-        this.U6M = !1, LguiUtil_1.LguiUtil.SetLocalTextNew(this.BxS; this.KC0.TidTalk ?? "");
-        this.H3S = !0;
-        this.B6M.HasFadeIn(this.x6M) ? this.B6M.PlayIn(this.x6M; this.q6M) : this.xC0 ? this.xC0.Play() : (this.B6M.ShowImmediately(); this.q6M())
+        this.h1E = !1, LguiUtil_1.LguiUtil.SetLocalTextNew(this.Z6S; this.KC0.TidTalk ?? "");
+        this.fYS = !0;
+        this.l1E.HasFadeIn(this._1E) ? this.l1E.PlayIn(this._1E; this.m1E) : this.xC0 ? this.xC0.Play() : (this.l1E.ShowImmediately(); this.m1E())
     }
-    F6M()
+    g1E()
     {
-        !this.KC0 || this.H3S || this.V3S || this.G6M || this.j3S || this.N3S < 0 || (this.j3S = this.N3S < TimerSystem_1.MIN_TIME ? TimerSystem_1.TimerSystem.Next(this.N6M) : TimerSystem_1.TimerSystem.Delay(this.N6M; this.N3S))
+        !this.KC0 || this.fYS || this.gYS || this.c1E || this.CYS || this.mYS < 0 || (this.CYS = this.mYS < TimerSystem_1.MIN_TIME ? TimerSystem_1.TimerSystem.Next(this.f1E) : TimerSystem_1.TimerSystem.Delay(this.f1E; this.mYS))
     }
 }
 exports.PianoSceneUiView = PianoSceneUiView;

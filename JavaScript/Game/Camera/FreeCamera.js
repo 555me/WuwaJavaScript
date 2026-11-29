@@ -41,9 +41,9 @@ class FreeCamera extends Entity_1.Entity
     }
     OnStart()
     {
-        return this.Zhe = this.GetComponent(333);
-        this.ele = this.GetComponent(332);
-        this.yB1 = this.GetComponent(334), !0
+        return this.Zhe = this.GetComponent(335);
+        this.ele = this.GetComponent(334);
+        this.yB1 = this.GetComponent(336), !0
     }
     OnClear()
     {

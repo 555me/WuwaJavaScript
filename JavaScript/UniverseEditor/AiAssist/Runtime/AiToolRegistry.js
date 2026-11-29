@@ -20,7 +20,7 @@ class AiToolRegistry
 {
     constructor()
     {
-        this.NgS = new Map, (0, Service_1.getInstantiationService)().InvokeFunction(r =>
+        this.LvS = new Map, (0, Service_1.getInstantiationService)().InvokeFunction(r =>
         {
             for (const e of [r.Get(IAiSearchToolsProvider_1.IAiSearchToolsProvider);
 r.Get(IAiReadToolsProvider_1.IAiReadToolsProvider);
@@ -36,16 +36,16 @@ r.Get(IAiAppearanceBlueprintToolsProvider_1.IAiAppearanceBlueprintToolsProvider)
     }
     Register(r)
     {
-        if (this.NgS.has(r.Definition.Name)) throw new Error(`AiToolRegistry: Tool ${r.Definition.Name} 已注册`);
-        this.NgS.set(r.Definition.Name, r)
+        if (this.LvS.has(r.Definition.Name)) throw new Error(`AiToolRegistry: Tool ${r.Definition.Name} 已注册`);
+        this.LvS.set(r.Definition.Name, r)
     }
     GetAllDefinitions()
     {
-        return Array.from(this.NgS.values()).map(r => r.Definition)
+        return Array.from(this.LvS.values()).map(r => r.Definition)
     }
     async Execute(r)
     {
-        var e = this.NgS.get(r.ToolName);
+        var e = this.LvS.get(r.ToolName);
         if (!e) return {
             Success: !1,
             Error:
@@ -54,8 +54,8 @@ r.Get(IAiAppearanceBlueprintToolsProvider_1.IAiAppearanceBlueprintToolsProvider)
                 Message: `Tool ${r.ToolName} 不存在`
             }
         };
-        var o = this.VgS(e, r.Parameters);
-        i = this.HgS(e, o);
+        var o = this.wvS(e, r.Parameters);
+        i = this.bvS(e, o);
         if (i) return {
             Success: !1,
             Error:
@@ -106,7 +106,7 @@ r.Get(IAiAppearanceBlueprintToolsProvider_1.IAiAppearanceBlueprintToolsProvider)
             SnapshotStack: []
         }
     }
-    HgS(r, e)
+    bvS(r, e)
     {
         var o, i;
         r = r.Definition.Parameters;
@@ -118,7 +118,7 @@ r.Get(IAiAppearanceBlueprintToolsProvider_1.IAiAppearanceBlueprintToolsProvider)
             if (void 0 !== t && (i.Enum && !i.Enum.includes(t))) return `参数 ${o} 不在允许范围内`
         }
     }
-    VgS(r, e)
+    wvS(r, e)
     {
         var o, i;
         t = {
@@ -127,19 +127,19 @@ r.Get(IAiAppearanceBlueprintToolsProvider_1.IAiAppearanceBlueprintToolsProvider)
         for ([o, i] of Object.entries(r.Definition.Parameters.Properties))
         {
             var s = t[o];
-            void 0 !== s && (t[o] = this.jgS(s, i))
+            void 0 !== s && (t[o] = this.PvS(s, i))
         }
         return t
     }
-    jgS(r, e)
+    PvS(r, e)
     {
         switch (e.Type)
         {
             case "any":
                 return r;
             case "array":
-                var o = this.$gS(r);
-                return Array.isArray(o) ? o.map(r => this.jgS(r, e.Items)) : r;
+                var o = this.DvS(r);
+                return Array.isArray(o) ? o.map(r => this.PvS(r, e.Items)) : r;
             case "boolean":
                 if ("string" == typeof r)
                 {
@@ -151,7 +151,7 @@ r.Get(IAiAppearanceBlueprintToolsProvider_1.IAiAppearanceBlueprintToolsProvider)
             case "number":
                 return "string" != typeof r || "" === r.trim() ? r : (o = Number(r), Number.isFinite(o) ? o : r);
             case "object":
-                o = this.$gS(r);
+                o = this.DvS(r);
                 return void 0 === o || "object" != typeof o || Array.isArray(o) ? r : o;
             case "string":
                 return "number" == typeof r || "boolean" == typeof r ? String(r) : r;
@@ -159,7 +159,7 @@ r.Get(IAiAppearanceBlueprintToolsProvider_1.IAiAppearanceBlueprintToolsProvider)
                 return r
         }
     }
-    $gS(r)
+    DvS(r)
     {
         if ("string" != typeof r) return r;
         try

@@ -8,8 +8,8 @@ class ReadBehaviorTreeTool
 {
     constructor(e, r)
     {
-        this.KgS = e;
-        this.ofS = r;
+        this.UvS = e;
+        this.jvS = r;
         this.Definition = {
             Name: "read_behavior_tree",
             Description: "读取对象行为树",
@@ -37,17 +37,17 @@ class ReadBehaviorTreeTool
     Execute(e)
     {
         var r = String(e.Uid ?? "");
-        t = this.ofS.GetTree(r);
+        t = this.jvS.GetTree(r);
         return t ?
         {
             Success: !0,
             Data:
             {
                 Uid: r,
-                ObjectType: this.KgS.GetObjectType(r),
+                ObjectType: this.UvS.GetObjectType(r),
                 Vars: t.Vars,
-                Root: this.ofS.SerializeToView(t.Root, e.IncludeActions),
-                NodeCount: this.ofS.GetNodeCount(t.Root)
+                Root: this.jvS.SerializeToView(t.Root, e.IncludeActions),
+                NodeCount: this.jvS.GetNodeCount(t.Root)
             }
         } :
         {

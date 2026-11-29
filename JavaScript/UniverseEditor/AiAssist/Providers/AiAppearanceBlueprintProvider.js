@@ -84,24 +84,24 @@ let AiAppearanceBlueprintProvider = class AiAppearanceBlueprintProvider
 {
     constructor(e, t, r)
     {
-        this.wQM = e;
+        this.b0E = e;
         this.bo = t;
-        this.LQM = r?.ModelConfigOps ?? buildDefaultModelConfigOps();
-        this.PQM = r?.TemplateOps ?? buildDefaultTemplateOps()
+        this.D0E = r?.ModelConfigOps ?? buildDefaultModelConfigOps();
+        this.A0E = r?.TemplateOps ?? buildDefaultTemplateOps()
     }
     async Duplicate(e, t)
     {
-        return Promise.resolve(this.bQM(e, t))
+        return Promise.resolve(this.U0E(e, t))
     }
     async UpdateByModel(e, t)
     {
-        e = this.DQM(e);
+        e = this.B0E(e);
         if (!e.Ok) return e;
         e = e.Result;
-        if (!this.wQM.Exists(e)) return fail("TARGET_NOT_FOUND", "目标外观蓝图不存在: " + e);
+        if (!this.b0E.Exists(e)) return fail("TARGET_NOT_FOUND", "目标外观蓝图不存在: " + e);
         try
         {
-            var r = await this.LQM.FixTemplateBpByModelId(t, e);
+            var r = await this.D0E.FixTemplateBpByModelId(t, e);
             return void 0 === r ? fail("FIX_FAILED", `按模型 ${t} 重建外观蓝图失败: ${e}（路径不能包含中文和特殊字符）`) : ok(
             {
                 BpPath: e,
@@ -116,15 +116,15 @@ let AiAppearanceBlueprintProvider = class AiAppearanceBlueprintProvider
     }
     async UpdateByPrefab(e, t)
     {
-        e = this.DQM(e);
+        e = this.B0E(e);
         if (!e.Ok) return e;
         var e = e.Result;
         r = (0, AssetPathUtil_1.normalizeAssetPath)(t.PrefabPath);
-        if (!this.wQM.Exists(e)) return fail("TARGET_NOT_FOUND", "目标外观蓝图不存在: " + e);
-        if (!this.wQM.Exists(r)) return fail("SOURCE_NOT_FOUND", "来源预制体不存在: " + r);
+        if (!this.b0E.Exists(e)) return fail("TARGET_NOT_FOUND", "目标外观蓝图不存在: " + e);
+        if (!this.b0E.Exists(r)) return fail("SOURCE_NOT_FOUND", "来源预制体不存在: " + r);
         try
         {
-            return await this.LQM.FixModelBpByPrefab(e,
+            return await this.D0E.FixModelBpByPrefab(e,
             {
                 ...t,
                 PrefabPath: r
@@ -142,11 +142,11 @@ let AiAppearanceBlueprintProvider = class AiAppearanceBlueprintProvider
     Delete(e, t)
     {
         var r, i;
-        e = this.DQM(e);
-        return e.Ok ? (r = e.Result; this.wQM.Exists(r) ? 0 < (i = this.ListReferencingTemplates(r)).length && !t ? fail("REFERENCED_BY_TEMPLATES", `外观蓝图被 ${i.length} 个实体模板引用，需 Force=true 强制删除`,
+        e = this.B0E(e);
+        return e.Ok ? (r = e.Result; this.b0E.Exists(r) ? 0 < (i = this.ListReferencingTemplates(r)).length && !t ? fail("REFERENCED_BY_TEMPLATES", `外观蓝图被 ${i.length} 个实体模板引用，需 Force=true 强制删除`,
         {
             ReferencingTemplates: i
-        }) : (t = this.wQM.Delete(r)).Ok ? ok(
+        }) : (t = this.b0E.Delete(r)).Ok ? ok(
         {
             BpPath: t.Result,
             Rebuilt: !1,
@@ -157,19 +157,19 @@ let AiAppearanceBlueprintProvider = class AiAppearanceBlueprintProvider
     {
         var t = (0, AssetPathUtil_1.normalizeAssetPath)(e).toLowerCase();
         r = [];
-        for (const i of this.PQM.ListReferencingBpPaths())(0, AssetPathUtil_1.normalizeAssetPath)(i.BpPath).toLowerCase() === t && r.push(i.BpType);
+        for (const i of this.A0E.ListReferencingBpPaths())(0, AssetPathUtil_1.normalizeAssetPath)(i.BpPath).toLowerCase() === t && r.push(i.BpType);
         return r
     }
-    bQM(e, t)
+    U0E(e, t)
     {
-        t = this.DQM(t);
-        return t.Ok ? (e = this.wQM.Duplicate(e ?? ModelConfigManager_1.APPEARANCE_BP_TEMPLATE_MESH, t.Result)).Ok ? ok(
+        t = this.B0E(t);
+        return t.Ok ? (e = this.b0E.Duplicate(e ?? ModelConfigManager_1.APPEARANCE_BP_TEMPLATE_MESH, t.Result)).Ok ? ok(
         {
             BpPath: e.Result,
             Rebuilt: !0
         }) : e : t
     }
-    DQM(e)
+    B0E(e)
     {
         return this.bo.IsInPie() ?
         {
@@ -179,7 +179,7 @@ let AiAppearanceBlueprintProvider = class AiAppearanceBlueprintProvider
                 Code: "IN_PIE",
                 Message: "当前处于 PIE 运行态，不能操作外观蓝图"
             }
-        } : this.wQM.ResolveTargetPath(e, APPEARANCE_BP_ALLOWED_ROOT)
+        } : this.b0E.ResolveTargetPath(e, APPEARANCE_BP_ALLOWED_ROOT)
     }
 };
 AiAppearanceBlueprintProvider = __decorate([__param(0, IAiBlueprintAssetService_1.IAiBlueprintAssetService), __param(1, IAiEditorContextService_1.IAiEditorContextService)], AiAppearanceBlueprintProvider);

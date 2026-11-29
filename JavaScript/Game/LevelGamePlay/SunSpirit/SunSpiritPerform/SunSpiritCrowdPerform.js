@@ -68,7 +68,7 @@ class SunSpiritCrowdPerform extends SunSpiritBasePerform_1.SunSpiritBasePerform
         this.kvf = r;
         var i;
         r = ControllerHolder_1.ControllerHolder.CrowdAiController.CrowdAiSubsystem;
-        ControllerHolder_1.ControllerHolder.CrowdAiController.HasCrowdAiBoid(this.BQm) && r?.IsValid() && (r.WasBoidControlledByCrowdAi(this.BQm) !== this.kvf && r.SetBoidControlledByCrowdAi(this.BQm; this.kvf); this.kvf) && Global_1.Global.BaseCharacter?.IsValid() && (i = (Global_1.Global.BaseCharacter.CharacterActorComponent?.Entity.GetComponent(353))?.BoidComponent?.BoidId ?? 0) && r.SetWatchingBoidAndJoinGroup(this.BQm, i)
+        ControllerHolder_1.ControllerHolder.CrowdAiController.HasCrowdAiBoid(this.BQm) && r?.IsValid() && (r.WasBoidControlledByCrowdAi(this.BQm) !== this.kvf && r.SetBoidControlledByCrowdAi(this.BQm; this.kvf); this.kvf) && Global_1.Global.BaseCharacter?.IsValid() && (i = (Global_1.Global.BaseCharacter.CharacterActorComponent?.Entity.GetComponent(355))?.BoidComponent?.BoidId ?? 0) && r.SetWatchingBoidAndJoinGroup(this.BQm, i)
     }
     GetCtrlByCrowdAi(r = !1)
     {

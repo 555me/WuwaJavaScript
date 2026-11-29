@@ -442,11 +442,15 @@ this.GetPbDataId()]), 0
     }
     IsRole()
     {
-        return this.fie === Protocol_1.Aki.Protocol.kks.zAS
+        return this.fie === Protocol_1.Aki.Protocol.kks.X4S
+    }
+    IsMecha()
+    {
+        return this.fie === Protocol_1.Aki.Protocol.kks.X4S && 0 != (128 & this.QQr)
     }
     IsAutoRole()
     {
-        return this.fie === Protocol_1.Aki.Protocol.kks.zAS && this.zZa
+        return this.fie === Protocol_1.Aki.Protocol.kks.X4S && this.zZa
     }
     IsPlayer()
     {
@@ -458,7 +462,7 @@ this.GetPbDataId()]), 0
     }
     IsNpc()
     {
-        return this.fie === Protocol_1.Aki.Protocol.kks.sDS
+        return this.fie === Protocol_1.Aki.Protocol.kks.oVS
     }
     IsVision()
     {
@@ -756,7 +760,7 @@ this.hd1])
     }
     GetModelId()
     {
-        if (this.GetEntityType() === Protocol_1.Aki.Protocol.kks.zAS)
+        if (this.GetEntityType() === Protocol_1.Aki.Protocol.kks.X4S)
         {
             if (this.zZa)
             {
@@ -837,7 +841,7 @@ this.GetPbDataId()]), 0)
     {
         if (this.t4r) return this.t4r;
         let t = "";
-        this.fie === Protocol_1.Aki.Protocol.kks.zAS ? (e = this.GetRoleConfig(); t = e.EntityProperty.toString()) : (e = this.GetBaseInfo())?.EntityPropertyId ? t = e.EntityPropertyId.toString() : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 29, "[清理CDT_EntityConfig]该实体没有对应的Pb表信息EntityPropertyId", ["CreatureDataId";
+        this.fie === Protocol_1.Aki.Protocol.kks.X4S ? (e = this.GetRoleConfig(); t = e.EntityProperty.toString()) : (e = this.GetBaseInfo())?.EntityPropertyId ? t = e.EntityPropertyId.toString() : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 29, "[清理CDT_EntityConfig]该实体没有对应的Pb表信息EntityPropertyId", ["CreatureDataId";
 this.GetCreatureDataId()], ["TidName";
 this.GetEntityTidName()], ["PbDataId";
 this.GetPbDataId()]);
@@ -882,7 +886,7 @@ this.GetPbDataId()]);
         this.SetPlayerId(0);
         this.SetVisible(!1);
         this.Yre.Clear();
-        this.fie = Protocol_1.Aki.Protocol.kks.zAS;
+        this.fie = Protocol_1.Aki.Protocol.kks.X4S;
         this.nXr = void 0
     }
     GetPbDataId()
@@ -910,7 +914,7 @@ this.wDe])
     SetPbDataByProtocol(t)
     {
         var e = t;
-        if (this.wDe = e.v9n; this.vH = e.LEs; this.mXr = e.iys; this.SetOwnerIncId(MathUtils_1.MathUtils.LongToNumber(e.JE_)); this.XQr === Protocol_1.Aki.Protocol.rLs.JAS) this.SetRoleId(t.v9n);
+        if (this.wDe = e.v9n; this.vH = e.LEs; this.mXr = e.iys; this.SetOwnerIncId(MathUtils_1.MathUtils.LongToNumber(e.JE_)); this.XQr === Protocol_1.Aki.Protocol.rLs.Y4S) this.SetRoleId(t.v9n);
         else if (this.XQr !== Protocol_1.Aki.Protocol.rLs.Proto_OldEntity)
         {
             if (!this.dXr) return Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 3, "[CreatureDataComponent.SetPbDataByProtocol] PbEntityInitData数据为空。", ["EntityConfigType";
@@ -1259,7 +1263,7 @@ this.nGl]) : (this.nGl = 0; this.BIl = 0)
         this.mXr = !0;
         var t = Protocol_1.Aki.Protocol.kes.create();
         t.F4n = MathUtils_1.MathUtils.NumberToLong(this.Wpo);
-        t.JWn = !0, Net_1.Net.Call(26177, t, () =>
+        t.JWn = !0, Net_1.Net.Call(28463, t, () =>
         {})
     }
     IsRealMonster()

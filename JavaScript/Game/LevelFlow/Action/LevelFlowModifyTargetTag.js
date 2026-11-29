@@ -29,7 +29,7 @@ class LevelFlowModifyTargetTag extends LevelFlowActionBase_1.LevelFlowActionBase
         var e = ModelManager_1.ModelManager.CreatureModel.GetEntityById(this.E0);
         if (e?.Valid && e.Entity?.Valid)
         {
-            var o = e.Entity.CheckGetComponent(227);
+            var o = e.Entity.CheckGetComponent(229);
             if (o)
             {
                 if (this.bpm)

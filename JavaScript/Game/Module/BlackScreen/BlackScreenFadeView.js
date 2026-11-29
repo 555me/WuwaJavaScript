@@ -38,7 +38,7 @@ class BlackScreenFadeView extends UiPanelBase_1.UiPanelBase
         this.Iii = 0;
         this.$Cl = 0;
         this.a1e = !0;
-        this.JmS = 0;
+        this.ApS = 0;
         this.m0t = TickSystem_1.TickSystem.InvalidId;
         this.d0t = TickSystem_1.TickSystem.InvalidId;
         this.C0t = new BlackScreenViewData_1.BlackScreenViewData;
@@ -51,7 +51,7 @@ class BlackScreenFadeView extends UiPanelBase_1.UiPanelBase
         this.p0t = () =>
         {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("BlackScreen", 46, "开始显示黑屏"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnBlackFadeScreenStart);
-            this.JmS = 0;
+            this.ApS = 0;
             this.v0t(this.m0t);
             this.SetActive(!0);
             this.yAl();
@@ -82,7 +82,7 @@ class BlackScreenFadeView extends UiPanelBase_1.UiPanelBase
         {
             this.ZCl(ModelManager_1.ModelManager.PlotModel.BlackScreenNowAspect)
         };
-        this.lWM = e =>
+        this.bgE = e =>
         {
             this.ZCl(ModelManager_1.ModelManager.PlotModel.BlackScreenNowAspect)
         }
@@ -97,20 +97,20 @@ class BlackScreenFadeView extends UiPanelBase_1.UiPanelBase
         this.C0t.RegisterStateDelegate(4; this.M0t);
         this.g0t = this.GetTexture(1);
         this.XCl = this.GetTexture(0), LguiUtil_1.LguiUtil.SetActorIsPermanent(this.RootActor, !0, !0);
-        this.C0t.TriggerCurrentStateDelegate(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UIViewPortSizeChanged; this.$ug), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MovieModeAspectOffsetUpdate; this.lWM)
+        this.C0t.TriggerCurrentStateDelegate(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UIViewPortSizeChanged; this.$ug), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MovieModeAspectOffsetUpdate; this.bgE)
     }
     OnBeforeDestroy()
     {
         ModelManager_1.ModelManager.LevelLoadingModel.CameraFadeShowPromise = void 0;
         ModelManager_1.ModelManager.LevelLoadingModel.CameraFadeHidePromise = void 0;
         this.a1e = !0;
-        this.JmS = 0;
+        this.ApS = 0;
         this.c0t = 0;
         this.u0t = 0;
         this.g0t = void 0;
         this.XCl = void 0;
         this.S0t(this.m0t);
-        this.S0t(this.d0t), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UIViewPortSizeChanged; this.$ug), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MovieModeAspectOffsetUpdate; this.lWM)
+        this.S0t(this.d0t), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UIViewPortSizeChanged; this.$ug), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MovieModeAspectOffsetUpdate; this.bgE)
     }
     yAl()
     {
@@ -188,7 +188,7 @@ class BlackScreenFadeView extends UiPanelBase_1.UiPanelBase
     y0t()
     {
         let e = this.T0t();
-        this.a1e && (e = Math.max(e; this.JmS); this.JmS = e);
+        this.a1e && (e = Math.max(e; this.ApS); this.ApS = e);
         this.XCl?.SetAlpha(e);
         this.g0t?.SetAlpha(e)
     }

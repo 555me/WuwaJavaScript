@@ -53,7 +53,7 @@ let RoleStrengthComponent = class RoleStrengthComponent extends EntityComponent_
         };
         this.Qhc = () =>
         {
-            this.HBr.PositionState !== CharacterUnifiedStateTypes_1.ECharPositionState.Water || this.Xte?.HasTag(400631093) || ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Id !== this.Entity.Id || FormationAttributeController_1.FormationAttributeController.GetValue(1) < exports.STRENGTH_TOLERANCE && this.Entity.CheckGetComponent(213)?.Drowning()
+            this.HBr.PositionState !== CharacterUnifiedStateTypes_1.ECharPositionState.Water || this.Xte?.HasTag(400631093) || ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Id !== this.Entity.Id || FormationAttributeController_1.FormationAttributeController.GetValue(1) < exports.STRENGTH_TOLERANCE && this.Entity.CheckGetComponent(215)?.Drowning()
         };
         this.QTl = (t, e) =>
         {
@@ -95,7 +95,7 @@ let RoleStrengthComponent = class RoleStrengthComponent extends EntityComponent_
     {
         return this.Hte = this.Entity.CheckGetComponent(3);
         this.$zo = this.Entity.CheckGetComponent(193);
-        this.Xte = this.Entity.CheckGetComponent(227);
+        this.Xte = this.Entity.CheckGetComponent(229);
         this.HBr = this.Entity.CheckGetComponent(194);
         this.u1t = this.Entity.CheckGetComponent(0);
         this.Crn = -1;

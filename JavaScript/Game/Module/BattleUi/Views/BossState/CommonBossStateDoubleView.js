@@ -51,11 +51,11 @@ class CommonBossStateDoubleView extends BossStateViewBase_1.BossStateViewBase
         {
             e && (this.F3y(e) ? this.N3y() : this.V3y(e) && this.H3y())
         };
-        this.OcS = () =>
+        this.tfS = () =>
         {
             this.O8f?.SetVisible(!1, CLOSE_LOCKED_ANIM_TIME)
         };
-        this.qcS = () =>
+        this.ifS = () =>
         {
             this.G8f?.SetVisible(!1, CLOSE_LOCKED_ANIM_TIME)
         };
@@ -155,13 +155,13 @@ class CommonBossStateDoubleView extends BossStateViewBase_1.BossStateViewBase
     {
         var [t, e] = this.JMf();
         t && e && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AddEntity; this.Ecu);
-        this.YMf && e ? (this.KMf?.Activate(e), EventSystem_1.EventSystem.AddWithTarget(e, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf; this.qcS); this.Dst()) : !this.YMf && t && (this.QMf?.Activate(t), EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf; this.OcS); this.Dst())
+        this.YMf && e ? (this.KMf?.Activate(e), EventSystem_1.EventSystem.AddWithTarget(e, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf; this.ifS); this.Dst()) : !this.YMf && t && (this.QMf?.Activate(t), EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf; this.tfS); this.Dst())
     }
     H3y()
     {
         var [t, e] = this.JMf();
         i = (t && e && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AddEntity; this.Ecu); this.XMf && this.YMf || !this.XMf && !this.YMf);
-        i && e ? (this.KMf?.Activate(e), EventSystem_1.EventSystem.AddWithTarget(e, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf; this.qcS); this.Dst()) : !i && t && (this.QMf?.Activate(t), EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf; this.OcS); this.Dst())
+        i && e ? (this.KMf?.Activate(e), EventSystem_1.EventSystem.AddWithTarget(e, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf; this.ifS); this.Dst()) : !i && t && (this.QMf?.Activate(t), EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf; this.tfS); this.Dst())
     }
     F3y(t)
     {
@@ -179,13 +179,13 @@ class CommonBossStateDoubleView extends BossStateViewBase_1.BossStateViewBase
     OnActivate()
     {
         var t, e;
-        this.CheckEntityValid() && (super.OnActivate(), EventSystem_1.EventSystem.HasWithTarget(SceneTeamEvent_1.SceneTeam.Local, EventDefine_1.EEventName.CharSetShowTarget; this.OnCharSetShowTarget) || (EventSystem_1.EventSystem.AddWithTarget(SceneTeamEvent_1.SceneTeam.Local, EventDefine_1.EEventName.CharSetShowTarget; this.OnCharSetShowTarget), EventSystem_1.EventSystem.AddWithTarget(SceneTeamEvent_1.SceneTeam.Local, EventDefine_1.EEventName.CharEndShowTarget; this.OnCharSetShowTarget)), [t, e] = this.JMf(), t && (this.QMf?.Activate(t), EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf; this.OcS)), e && (this.KMf?.Activate(e), EventSystem_1.EventSystem.AddWithTarget(e, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf; this.qcS)); this.Dst())
+        this.CheckEntityValid() && (super.OnActivate(), EventSystem_1.EventSystem.HasWithTarget(SceneTeamEvent_1.SceneTeam.Local, EventDefine_1.EEventName.CharSetShowTarget; this.OnCharSetShowTarget) || (EventSystem_1.EventSystem.AddWithTarget(SceneTeamEvent_1.SceneTeam.Local, EventDefine_1.EEventName.CharSetShowTarget; this.OnCharSetShowTarget), EventSystem_1.EventSystem.AddWithTarget(SceneTeamEvent_1.SceneTeam.Local, EventDefine_1.EEventName.CharEndShowTarget; this.OnCharSetShowTarget)), [t, e] = this.JMf(), t && (this.QMf?.Activate(t), EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf; this.tfS)), e && (this.KMf?.Activate(e), EventSystem_1.EventSystem.AddWithTarget(e, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf; this.ifS)); this.Dst())
     }
     OnDeactivate()
     {
         this.zMf = !0, super.OnDeactivate(), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.AddEntity; this.Ecu) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AddEntity; this.Ecu);
         var [t, e] = this.JMf();
-        t && (this.QMf?.Deactivate(t), EventSystem_1.EventSystem.RemoveWithTarget(t, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf; this.OcS)), e && (this.KMf?.Deactivate(e), EventSystem_1.EventSystem.RemoveWithTarget(e, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf; this.qcS));
+        t && (this.QMf?.Deactivate(t), EventSystem_1.EventSystem.RemoveWithTarget(t, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf; this.tfS)), e && (this.KMf?.Deactivate(e), EventSystem_1.EventSystem.RemoveWithTarget(e, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf; this.ifS));
         this.Destroy();
         this.zMf = !1
     }

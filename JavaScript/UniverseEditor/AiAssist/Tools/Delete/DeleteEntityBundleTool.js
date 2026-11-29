@@ -11,7 +11,7 @@ class DeleteEntityBundleTool
 {
     constructor(e, t)
     {
-        this.tfS = e;
+        this.NvS = e;
         this.Definition = {
             Name: "delete_entity_bundle",
             Description: "删除一个实体包（EntityBundle / Prefab）。优先使用 Uid，亦可显式传 BundleId。",
@@ -39,7 +39,7 @@ class DeleteEntityBundleTool
                 Description: "删除结果 { Uid, BundleId }"
             }
         };
-        this.fgS = t ?? EntityBundleManager_1.EntityBundleManager.Instance
+        this.ivS = t ?? EntityBundleManager_1.EntityBundleManager.Instance
     }
     Execute(e, t)
     {
@@ -65,7 +65,7 @@ class DeleteEntityBundleTool
                 Message: "需要提供 Uid 或 BundleId"
             }
         };
-        if (!this.fgS.GetBundle(i)) return {
+        if (!this.ivS.GetBundle(i)) return {
             Success: !1,
             Error:
             {
@@ -75,7 +75,7 @@ class DeleteEntityBundleTool
         };
         try
         {
-            this.tfS.DeleteEntityBundle(i)
+            this.NvS.DeleteEntityBundle(i)
         }
         catch (e)
         {

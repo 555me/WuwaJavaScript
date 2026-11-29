@@ -78,7 +78,7 @@ class BattleEntityChildView extends BattleChildView_1.BattleChildView
     }
     ListenForTagCountChanged(e, i, s)
     {
-        e = e.GetComponent(227);
+        e = e.GetComponent(229);
         if (e)
         {
             let t = void 0;
@@ -97,7 +97,7 @@ class BattleEntityChildView extends BattleChildView_1.BattleChildView
     }
     ListenForTagSignificantChanged(t, e, i)
     {
-        var t = t.GetComponent(227);
+        var t = t.GetComponent(229);
         t && (t = t.ListenForTagAddOrRemove(e, i); this.i$e.push(t))
     }
     ListenForTagAddNewOrRemovedWithTag(t, e, i, s)

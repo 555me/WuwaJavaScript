@@ -1,4 +1,14 @@
 "use strict";
+var __decorate = this && this.__decorate || function (t, i, s, e)
+{
+    var n;
+    h = arguments.length;
+    r = h < 3 ? i : null === e ? e = Object.getOwnPropertyDescriptor(i, s) : e;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) r = Reflect.decorate(t, i, s, e);
+    else
+        for (var o = t.length - 1; 0 <= o; o--)(n = t[o]) && (r = (h < 3 ? n(r) : 3 < h ? n(i, s, r) : n(i, s)) || r);
+    return 3 < h && r && Object.defineProperty(i, s, r), r
+};
 Object.defineProperty(exports, "__esModule",
 {
     value: !0
@@ -354,9 +364,9 @@ this.constructor.name], ["error", t])
     {
         var t, i;
         s = new Array;
-        let n = "";
-        for ([t, i] of this.$4a) s.push(`${n}{Component:${this.constructor.name},Handle:${t},Reason:${i}}`);
-        n = " ";
+        let e = "";
+        for ([t, i] of this.$4a) s.push(`${e}{Component:${this.constructor.name},Handle:${t},Reason:${i}}`);
+        e = " ";
         return s.join("")
     }
     AddUnResetProperty(...t)
@@ -364,6 +374,8 @@ this.constructor.name], ["error", t])
         this.UnResetPropertySet || (this.UnResetPropertySet = new Set);
         for (const i of t) this.UnResetPropertySet.has(i) || this.UnResetPropertySet.add(i)
     }
-}(exports.EntityComponent = EntityComponent).Id = -1;
-EntityComponent.UW = new Map;
+}
+EntityComponent.Id = -1;
+EntityComponent.UW = new Map, __decorate([(0, PerformanceDecorators_1.EntityComponentTickPerformanceEx)(!0)], EntityComponent.prototype, "Tick", null), __decorate([(0, PerformanceDecorators_1.EntityComponentTickPerformanceEx)(!1)], EntityComponent.prototype, "AfterTick", null);
+exports.EntityComponent = EntityComponent;
 //# sourceMappingURL=EntityComponent.js.map

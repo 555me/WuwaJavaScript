@@ -17,31 +17,35 @@ class FollowShooterInputLayer extends InputLayer_1.InputLayer
         super(...arguments);
         this.orl = void 0;
         this.Aia = void 0;
+        this.TsS = void 0;
         this.nrl = new Set;
         this.YY_ = new Array;
         this.zY_ = new Set;
-        this.JY_ = (t, s) =>
+        this.JY_ = (t, e) =>
         {
             t = blockInputTagToActionMap.get(t);
-            t && (s ? this.zY_.add(t) : this.zY_.delete(t))
+            t && (e ? this.zY_.add(t) : this.zY_.delete(t))
         }
     }
     Start(t)
     {
-        t = (this.orl = t).Entity;
-        const s = t.GetComponent(3)?.Actor;
-        s && s.InputComponentClass && ResourceSystem_1.ResourceSystem.LoadAsync(s.InputComponentClass.AssetPathName?.toString(), UE.Class; t =>
+        this.orl = t;
+        this.TsS = t.GetFollowProcessor();
+        t = t.Entity;
+        const e = t.GetComponent(3)?.Actor;
+        e && e.InputComponentClass && ResourceSystem_1.ResourceSystem.LoadAsync(e.InputComponentClass.AssetPathName?.toString(), UE.Class; t =>
         {
-            this.Aia = s.AddComponentByClass(t, !1, MathUtils_1.MathUtils.DefaultTransform, !1);
-            this.Aia.OwnerActor = s
+            this.Aia = e.AddComponentByClass(t, !1, MathUtils_1.MathUtils.DefaultTransform, !1);
+            this.Aia.OwnerActor = e;
+            this.TsS.SetBpInputComp(this.Aia)
         });
-        var e = t.GetComponent(227);
-        if (e)
-            for (var [i, n] of blockInputTagToActionMap)
+        var s = t.GetComponent(229);
+        if (s)
+            for (var [i, r] of blockInputTagToActionMap)
             {
-                e.HasTag(i) && this.zY_.add(n);
-                n = e.ListenForTagAddOrRemove(i; this.JY_);
-                n && this.YY_.push(n)
+                s.HasTag(i) && this.zY_.add(r);
+                r = s.ListenForTagAddOrRemove(i; this.JY_);
+                r && this.YY_.push(r)
             }
     }
     RegisterInputAction(t)
@@ -62,94 +66,40 @@ class FollowShooterInputLayer extends InputLayer_1.InputLayer
     {
         return 6
     }
-    GetBpInputComp(t, s)
+    GetBpInputComp(t, e)
     {
-        return void 0 !== t && void 0 !== s ? this.srl(t, s) ? this.Aia : void 0 : this.Aia && this.orl?.Active ? this.Aia : void 0
+        return void 0 !== t && void 0 !== e ? this.srl(t, e) ? this.Aia : void 0 : this.Aia && this.orl?.Active ? this.Aia : void 0
     }
-    HandlePress(s, e)
+    HandlePress(t, e)
     {
-        if (this.srl(s, 1))
-        {
-            let t = void 0;
-            switch (s)
+        if (this.srl(t, 1)) return t = this.TsS.HandlePress(t, e);
+        this.orl.ExecuteCommand(t);
+        FollowShooterInputLayer.GetSwallowCommand()
+    }
+    HandleHold(t, e)
+    {
+        if (this.srl(t, 3)) return t = this.TsS.HandleHold(t, e);
+        this.orl.ExecuteCommand(t);
+        FollowShooterInputLayer.GetSwallowCommand()
+    }
+    HandleRelease(t, e)
+    {
+        if (this.srl(t, 2)) return t = this.TsS.HandleRelease(t, e);
+        this.orl.ExecuteCommand(t);
+        FollowShooterInputLayer.GetSwallowCommand()
+    }
+    srl(t, e)
+    {
+        if (!this.Aia) return !1;
+        if (!this.orl?.Active) return !1;
+        if (this.zY_.has(t)) return !1;
+        let s = !1;
+        for (var [i, r] of this.nrl)
+            if (i === t && r === e)
             {
-                case InputEnums_1.EInputAction.攻击:
-                    t = this.Aia.攻击按下(e);
-                    break;
-                case InputEnums_1.EInputAction.技能1:
-                    t = this.Aia.技能1按下(e);
-                    break;
-                case InputEnums_1.EInputAction.幻象1:
-                    t = this.Aia.幻象1按下(e);
-                    break;
-                case InputEnums_1.EInputAction.幻象2:
-                    t = this.Aia.幻象2按下(e);
-                    break;
-                case InputEnums_1.EInputAction.大招:
-                    t = this.Aia.大招按下(e)
-            }
-            return this.orl.ExecuteCommand(t);
-            FollowShooterInputLayer.GetSwallowCommand()
-        }
-    }
-    HandleHold(s, e)
-    {
-        if (this.srl(s, 3))
-        {
-            let t = void 0;
-            switch (s)
-            {
-                case InputEnums_1.EInputAction.攻击:
-                    t = this.Aia.攻击长按(e);
-                    break;
-                case InputEnums_1.EInputAction.技能1:
-                    t = this.Aia.技能1长按(e);
-                    break;
-                case InputEnums_1.EInputAction.幻象1:
-                    t = this.Aia.幻象1长按(e);
-                    break;
-                case InputEnums_1.EInputAction.幻象2:
-                    t = this.Aia.幻象2长按(e);
-                    break;
-                case InputEnums_1.EInputAction.大招:
-                    t = this.Aia.大招长按(e)
-            }
-            return this.orl.ExecuteCommand(t);
-            FollowShooterInputLayer.GetSwallowCommand()
-        }
-    }
-    HandleRelease(s, e)
-    {
-        if (this.srl(s, 2))
-        {
-            let t = void 0;
-            switch (s)
-            {
-                case InputEnums_1.EInputAction.攻击:
-                    t = this.Aia.攻击抬起(e);
-                    break;
-                case InputEnums_1.EInputAction.技能1:
-                    t = this.Aia.技能1抬起(e);
-                    break;
-                case InputEnums_1.EInputAction.幻象1:
-                    t = this.Aia.幻象1抬起(e);
-                    break;
-                case InputEnums_1.EInputAction.幻象2:
-                    t = this.Aia.幻象2抬起(e);
-                    break;
-                case InputEnums_1.EInputAction.大招:
-                    t = this.Aia.大招抬起(e)
-            }
-            return this.orl.ExecuteCommand(t);
-            FollowShooterInputLayer.GetSwallowCommand()
-        }
-    }
-    srl(t, s)
-    {
-        if (this.Aia && this.orl?.Active && !this.zY_.has(t))
-            for (var [e, i] of this.nrl)
-                if (e === t && i === s) return !0;
-        return !1
+                s = !0;
+                break
+            } return !!s && !!this.TsS.IsNeedInput(t, e)
     }
 }
 exports.FollowShooterInputLayer = FollowShooterInputLayer;

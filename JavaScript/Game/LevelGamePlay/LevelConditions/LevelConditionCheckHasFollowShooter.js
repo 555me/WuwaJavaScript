@@ -13,7 +13,7 @@ class LevelConditionCheckHasFollowShooter extends LevelGeneralBase_1.LevelCondit
     CheckNew(e)
     {
         var o;
-        return !!e && (o = ModelManager_1.ModelManager.CreatureModel.GetPlayerId(), (o = ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(o)?.GetComponent(247)?.GetFollowerCreatureDataId(Protocol_1.Aki.Protocol.Summon.tJs.Proto_EPlayerFollowerAuxiliary)) && (o = ModelManager_1.ModelManager.CreatureModel.GetEntity(o))?.Valid ? (o.Entity?.GetComponent(0))?.SummonCfgId === e.Id === e.Has : !1 === e.Has)
+        return !!e && (o = ModelManager_1.ModelManager.CreatureModel.GetPlayerId(), (o = ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(o)?.GetComponent(249)?.GetFollowerCreatureDataId(Protocol_1.Aki.Protocol.Summon.tJs.Proto_EPlayerFollowerAuxiliary)) && (o = ModelManager_1.ModelManager.CreatureModel.GetEntity(o))?.Valid ? (o.Entity?.GetComponent(0))?.SummonCfgId === e.Id === e.Has : !1 === e.Has)
     }
 }
 exports.LevelConditionCheckHasFollowShooter = LevelConditionCheckHasFollowShooter;

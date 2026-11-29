@@ -40,6 +40,7 @@ this.N8e]]
     }
     async OnBeforeStartAsync()
     {
+        Macro_1.NOT_SHIPPING_ENVIRONMENT && ModelManager_1.ModelManager.FloroRanchGamePlayModel.ShowEntityDebugInfo && (this.qKu = new FloroRanchEntityDebugInfoItem_1.FloroRanchEntityDebugInfoItem, await this.qKu.CreateThenShowByPathAsync(FloroRanchDefine_1.FLORO_RANCH_DEBUG_INFO_ITEM_PATH; this.RootItem); this.qKu.Refresh(void 0));
         this.ToyLevelItem = new FloroRanchToyLevelItem_1.FloroRanchToyLevelItem, await this.ToyLevelItem.CreateByActorAsync(this.GetItem(16).GetOwner())
     }
     async RefreshItem()
@@ -51,7 +52,7 @@ this.N8e]]
         s = (this.SetSpriteByPath(s.GetRaritySmallBg(); this.GetSprite(1), !0); t.GetIsUnique());
         e = e?.Count ?? 1;
         s = (s || this.GetText(6).SetText(e.toString()); this.GetItem(5).SetUIActive(!s && 1 < e), await this.SetTextureAsync(t.GetIcon(); this.GetTexture(2)), ModelManager_1.ModelManager.FloroRanchGamePlayModel.GetCurrentActivityData()?.IsToyUnlocked(t.Id) ?? !0);
-        e = (this.GetSprite(7).SetUIActive(!s); t.GetToyRaceData());
+        e = (this.GetSprite(7).SetUIActive(!s), Macro_1.NOT_SHIPPING_ENVIRONMENT && ModelManager_1.ModelManager.FloroRanchGamePlayModel.ShowEntityDebugInfo && this.qKu?.Refresh(this.Entity); t.GetToyRaceData());
         s = (this.GetItem(14)?.SetUIActive(!!e), e && this.SetTextureShowUntilLoaded(e.SmallIcon; this.GetTexture(15)), i.Level);
         0 < s ? (this.GetItem(16).SetUIActive(!0); this.ToyLevelItem.Refresh(s)) : this.ToyLevelItem.SetActive(!1)
     }

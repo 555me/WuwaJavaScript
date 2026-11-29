@@ -40,6 +40,7 @@ class TsTaskWander extends TsTaskAbortImmediatelyBase_1.default
         this.ShowMaterialDa = void 0;
         this.HideMaterialDa = void 0;
         this.Debug = !1;
+        this.DisableAiSense = !0;
         this.SelectedTargetLocation = Vector_1.Vector.Create();
         this.FoundPath = !1;
         this.NavigationPath = void 0;
@@ -65,6 +66,7 @@ class TsTaskWander extends TsTaskAbortImmediatelyBase_1.default
         this.TsShowMaterialDa = "";
         this.TsHideMaterialDa = "";
         this.TsDebug = !1;
+        this.TsDisableAiSense = !0;
         this.CacheVector = Vector_1.Vector.Create()
     }
     Constructor()
@@ -95,11 +97,12 @@ class TsTaskWander extends TsTaskAbortImmediatelyBase_1.default
         this.TsShowMaterialDa = "";
         this.TsHideMaterialDa = "";
         this.TsDebug = !1;
+        this.TsDisableAiSense = !0;
         this.CacheVector = Vector_1.Vector.Create()
     }
     InitTsVariables()
     {
-        this.IsInitTsVariables && !GlobalData_1.GlobalData.IsPlayInEditor || (this.IsInitTsVariables = !0; this.TsRandomRadius = this.RandomRadius; this.TsMinWanderDistance = this.MinWanderDistance; this.TsMaxNavigationMillisecond = this.MaxNavigationMillisecond; this.TsMoveStateForWanderOrReset = this.MoveStateForWanderOrReset; this.TsMaxStopTime = this.MaxStopTime; this.TsBlinkTime = this.BlinkTime; this.TsUsePatrolPointPriority = this.UsePatrolPointPriority; this.TsShowEffectDa = this.ShowEffectDa ? this.ShowEffectDa.AssetPathName.toString() : ""; this.TsShowEffectDa = this.TsShowEffectDa === NONE_PATH ? "" : this.TsShowEffectDa; this.TsHideEffectDa = this.HideEffectDa ? this.HideEffectDa.AssetPathName.toString() : ""; this.TsHideEffectDa = this.TsHideEffectDa === NONE_PATH ? "" : this.TsHideEffectDa; this.TsShowMaterialDa = this.ShowMaterialDa ? this.ShowMaterialDa.AssetPathName.toString() : NONE_PATH; this.TsHideMaterialDa = this.HideMaterialDa ? this.HideMaterialDa.AssetPathName.toString() : NONE_PATH; this.TsDebug = this.Debug; this.SelectedTargetLocation = Vector_1.Vector.Create(); this.CacheVector = Vector_1.Vector.Create())
+        this.IsInitTsVariables && !GlobalData_1.GlobalData.IsPlayInEditor || (this.IsInitTsVariables = !0; this.TsRandomRadius = this.RandomRadius; this.TsMinWanderDistance = this.MinWanderDistance; this.TsMaxNavigationMillisecond = this.MaxNavigationMillisecond; this.TsMoveStateForWanderOrReset = this.MoveStateForWanderOrReset; this.TsMaxStopTime = this.MaxStopTime; this.TsBlinkTime = this.BlinkTime; this.TsUsePatrolPointPriority = this.UsePatrolPointPriority; this.TsShowEffectDa = this.ShowEffectDa ? this.ShowEffectDa.AssetPathName.toString() : ""; this.TsShowEffectDa = this.TsShowEffectDa === NONE_PATH ? "" : this.TsShowEffectDa; this.TsHideEffectDa = this.HideEffectDa ? this.HideEffectDa.AssetPathName.toString() : ""; this.TsHideEffectDa = this.TsHideEffectDa === NONE_PATH ? "" : this.TsHideEffectDa; this.TsShowMaterialDa = this.ShowMaterialDa ? this.ShowMaterialDa.AssetPathName.toString() : NONE_PATH; this.TsHideMaterialDa = this.HideMaterialDa ? this.HideMaterialDa.AssetPathName.toString() : NONE_PATH; this.TsDebug = this.Debug; this.TsDisableAiSense = this.DisableAiSense; this.SelectedTargetLocation = Vector_1.Vector.Create(); this.CacheVector = Vector_1.Vector.Create())
     }
     ReceiveExecuteAI(t, i)
     {
@@ -139,7 +142,7 @@ t.GetClass().GetName()]))
                 case SKILL_STATE:
                     this.UseSkill(r, h)
             }
-            this.SetAiSceneEnable(s, !1)
+            this.TsDisableAiSense && this.SetAiSceneEnable(s, !1)
         }
         else Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "[TsTaskWander]错误的Controller类型", ["Type";
 t.GetClass().GetName()]);
@@ -173,7 +176,7 @@ t.GetClass().GetName()]); this.BlinkMoveBegin(e, !0))))) : this.Finish(!1) : thi
     OnClear()
     {
         var t;
-        this.AIOwner instanceof TsAiController_1.default && (AiContollerLibrary_1.AiControllerLibrary.ClearInput(this.AIOwner); this.SetAiSceneEnable(this.AIOwner.AiController, !0); this.InBlink && (this.AIOwner.AiController.CharActorComp.Actor.SetActorEnableCollision(!0), Log_1.Log.CheckInfo()) && Log_1.Log.Info("BehaviorTree", 58, "[TsTaskWander]AiWander[OnClear]怪物闪烁导致Actor碰撞为True", ["Actor:";
+        this.AIOwner instanceof TsAiController_1.default && (AiContollerLibrary_1.AiControllerLibrary.ClearInput(this.AIOwner); this.TsDisableAiSense && this.SetAiSceneEnable(this.AIOwner.AiController, !0); this.InBlink && (this.AIOwner.AiController.CharActorComp.Actor.SetActorEnableCollision(!0), Log_1.Log.CheckInfo()) && Log_1.Log.Info("BehaviorTree", 58, "[TsTaskWander]AiWander[OnClear]怪物闪烁导致Actor碰撞为True", ["Actor:";
 this.AIOwner.AiController.CharActorComp.Actor.GetName()]); this.HideMaterialData && 0 <= this.HideMaterialData && (this.AIOwner.AiController.CharActorComp.Actor.CharRenderingComponent.RemoveMaterialControllerData(this.HideMaterialData); this.AIOwner.AiController.CharActorComp.Actor.CharRenderingComponent.ResetAllRenderingState()); this.ShowMaterialData && 0 <= this.ShowMaterialData && (this.AIOwner.AiController.CharActorComp.Actor.CharRenderingComponent.RemoveMaterialControllerData(this.ShowMaterialData); this.AIOwner.AiController.CharActorComp.Actor.CharRenderingComponent.ResetAllRenderingState()); this.TsMoveStateForWanderOrReset || (t = this.AIOwner.AiController.CharActorComp.Entity, EventSystem_1.EventSystem.EmitWithTarget(t, EventDefine_1.EEventName.AiTaskWanderForResetEnd)));
         this.NavigationPath = void 0;
         this.FoundPath = !1;
